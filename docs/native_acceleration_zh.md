@@ -1,5 +1,7 @@
 # 可选 C++ 加速
 
+> **PiPlus端到端验证未通过：** 完整LAFAN1输入在原版/加速版均触发QP不可行，加速版还存在最大4.67°关节偏差。G1验证结论不能外推到PiPlus。详见[失败报告](piplus_acceleration_validation.md)。
+
 基于 `feat/piplus-local-region-umr` 的 `042e59490e91f4690912951c7757a991c27d7472` 迁入此前完整 G1 轨迹验证通过的工程优化。原有重定向脚本、目标函数、约束、精度设置、顺序 warm start 和轨迹滤波保持原样。局部分界入口默认仍为 `native`。
 
 ## 后端
@@ -64,4 +66,4 @@ python scripts/benchmark_acceleration.py --backend cpp_core \
 
 当前数值验证平台为 Ubuntu x86_64、MuJoCo 3.3.7、Clarabel 0.11.1。构建脚本包含 macOS 路径，但尚未在 macOS 上完成同等数值验证。未构建可选后端时，其相关测试会跳过；完整验证必须先构建。
 
-完整 G1 轨迹和 PiPlus 单元验证结果见 [验证记录](native_acceleration_validation.md)。PiPlus 的全轨迹局部分界重定向尚未完成端到端测量，不把 G1 数据当作 PiPlus 性能结论。
+完整 G1 轨迹和 PiPlus 单元验证结果见 [验证记录](native_acceleration_validation.md)。PiPlus 完整输入的端到端验证已尝试，但中途失败；不提供PiPlus全轨迹加速比，详见上述失败报告。

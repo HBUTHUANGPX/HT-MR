@@ -10,6 +10,7 @@ import argparse
 import ast
 import inspect
 import json
+import runpy
 import sys
 import textwrap
 import time
@@ -34,6 +35,36 @@ def assembly_function(fn):
     return ns["_assembly"]
 
 
+def run_local_region_entry(module, config, prepared, audit_dir, backend, soma_assets):
+    """Run production bindings around the instrumented, pinned main function."""
+    entry = Path(__file__).parent / "local_regions/retarget.py"
+    name = "retarget_smpl_to_humanoid_surface_vector"
+    previous = sys.modules.get(name)
+    argv = sys.argv
+    try:
+        sys.modules[name] = module
+        sys.argv = [
+            str(entry),
+            "--config",
+            str(config),
+            "--prepared",
+            str(prepared),
+            "--audit-dir",
+            str(audit_dir),
+            "--backend",
+            backend,
+        ]
+        if soma_assets is not None:
+            sys.argv += ["--soma-assets", str(soma_assets)]
+        runpy.run_path(str(entry), run_name="__main__")
+    finally:
+        sys.argv = argv
+        if previous is None:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = previous
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=BACKENDS, default="cpp")
@@ -44,6 +75,8 @@ def main():
         action="store_true",
         help="Capture float64 states/steps and check every accelerated matrix/distance; not clean speed timing",
     )
+    parser.add_argument("--local-region-prepared", type=Path)
+    parser.add_argument("--soma-assets", type=Path)
     parser.add_argument("native_args", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.repeats < 1:
@@ -186,13 +219,78 @@ def main():
                 if [str(c) for c in expected[4]] != [str(c) for c in actual[4]]:
                     raise AssertionError("Cone mismatch")
                 audit_counts["qp_matrices"] += 1
-            result = qp(*a, **kw)
+            try:
+                result = qp(*a, **kw)
+            except RuntimeError as error:
+                # Keep the failed input and completed prefix; never skip a frame
+                # or change the solve to make a validation run succeed.
+                from scipy import sparse
+
+                P, q, A, b, cones = native_assembly(*a, **kw)
+                sparse.save_npz(args.out / "failed_P.npz", P)
+                sparse.save_npz(args.out / "failed_A.npz", A)
+                state = inspect.currentframe().f_back.f_locals
+                values = {
+                    k: np.asarray(state[k])
+                    for k in (
+                        "qpos",
+                        "step_lower",
+                        "step_upper",
+                        "distances_self",
+                        "jacobians_self",
+                        "constraint_z",
+                        "constraint_slot_ids",
+                        "ineq_A",
+                        "ineq_b",
+                        "ineq_soft_costs_array",
+                    )
+                    if state.get(k) is not None
+                }
+                np.savez_compressed(
+                    args.out / "failure.npz",
+                    q=q,
+                    b=b,
+                    poses=np.asarray(poses),
+                    steps=np.asarray(steps),
+                    **values,
+                )
+                (args.out / "failure.json").write_text(
+                    json.dumps(
+                        dict(
+                            backend=args.backend,
+                            error=str(error),
+                            completed_frames=len(poses),
+                            successful_qp_steps=len(steps),
+                            frame_iteration=int(state.get("_iter", -1)),
+                            cones=[str(c) for c in cones],
+                            audit_counts=dict(audit_counts),
+                        ),
+                        indent=2,
+                    )
+                    + "\n"
+                )
+                raise
             steps.append(result.copy())
             return result
 
         module.solve_frame_body_segment_qp = capture_frame
         module.common.solve_clarabel_qp_step = capture_qp
-    module.main()
+    if args.local_region_prepared is None:
+        module.main()
+    else:
+        local_parser = argparse.ArgumentParser(
+            description="Local-region benchmark config"
+        )
+        local_parser.add_argument("--config", required=True, type=Path)
+        local = local_parser.parse_args(forwarded)
+        run_local_region_entry(
+            module,
+            local.config,
+            args.local_region_prepared,
+            args.out / "binding",
+            args.backend,
+            args.soma_assets,
+        )
 
 
 if __name__ == "__main__":

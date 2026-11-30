@@ -13,7 +13,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--config", type=Path, required=True)
 p.add_argument("--prepared", type=Path, required=True)
 p.add_argument("--audit-dir", type=Path, required=True)
-p.add_argument("--soma-assets", type=Path, required=True)
+p.add_argument("--soma-assets", type=Path, help="SOMA assets; not needed for SMPL-X input")
 p.add_argument("--backend", choices=("native", "cpp", "cpp_core"), default="native",
                help="Optional native acceleration; defaults to the original solver")
 args = p.parse_args()
@@ -23,8 +23,9 @@ OUT.mkdir(parents=True, exist_ok=False)
 UP = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(UP / "scripts"))
 sys.path.insert(0, str(UP))
-os.environ["UMR_SOMA_SMPLX_ASSETS_PATH"] = str(args.soma_assets.resolve())
-os.environ["UMR_SOMA_ASSETS_PATH"] = str(args.soma_assets.resolve())
+if args.soma_assets is not None:
+    os.environ["UMR_SOMA_SMPLX_ASSETS_PATH"] = str(args.soma_assets.resolve())
+    os.environ["UMR_SOMA_ASSETS_PATH"] = str(args.soma_assets.resolve())
 import retarget_smpl_to_humanoid_surface_vector as rt
 from umr_acceleration import enable
 enable(rt, args.backend)

@@ -1,5 +1,7 @@
 # 集成验证：2026-11-30
 
+> 后续[PiPlus完整输入验证](piplus_acceleration_validation.md)未通过；以下G1结果仍仅适用于G1。
+
 基于 `feat/piplus-local-region-umr` @ `042e59490e91f4690912951c7757a991c27d7472`，在独立检出目录验证新增包/入口。三个原始算法文件 SHA 保持不变。原始测量摘要见 [JSON](native_acceleration_validation.json)。
 
 ## 完整轨迹
