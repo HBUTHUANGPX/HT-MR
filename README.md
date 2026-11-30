@@ -1,3 +1,5 @@
+> **可选 C++ 加速：** 局部分界流程新增 `--backend cpp/cpp_core`，默认仍使用原实现。[构建、使用和验证范围](docs/native_acceleration_zh.md)。
+
 > **PiPlus 22DOF / 40V 0908：** 本分支包含匹配的机器人资产和局部分界重定向方法。[直接查看使用步骤](#piplus-22dof)。
 
 <h1 align="center">
