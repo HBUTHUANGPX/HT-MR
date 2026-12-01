@@ -793,3 +793,82 @@ full orchestration remain unfinished.
   Twelve normal CPU model cases remain byte-exact. Read-only re-review confirms
   the unsafe accesses are guarded and CSC layout remains unchanged.
 - This checkpoint still accepts 0/10 whole workflow groups. No speed claim.
+
+### NR legacy streaming and visualization continuation
+
+- Native legacy NR stream now passes 13 frames/chunk 5 and all 5509 frames/chunk
+  300 with bidirectional solve: all 12 result fields byte/semantic exact.
+  Fixtures reduce the original raw FBX to 5997 expanded vertices and use a
+  synthetic sparse label map. These validate the formerly rejected small-
+  topology branch, not useful retarget quality or compatibility of the full
+  108279-vertex mesh (which original legacy segmentation rejects).
+- External lafan_to_smplx pinned at d465aa7202ddc94f2cd557b682854437573e0dca.
+  Its unchanged CLI fails in the available GMR environment importing the old
+  load_lafan1_file symbol (current pinned GMR exposes load_bvh_file). Original
+  bundled dance NPZ did not have a local conversion reference. Raw conversion
+  equivalence remains unresolved; do not silently alter converter API/math.
+- Began native visualization data preparation: source/robot/ground overlays
+  and fixed camera framing. Renderer/UI integration remains unfinished; new
+  offline fixture suite is running. No rendering-completion claim.
+- Visualization data now passes 24 overlay/camera cases. XML scene normalization
+  passes 12 cases, including G1/PiPlus with 26 compiled model fields exact.
+- Four EGL render cases pass all defined scene fields. Pixel equality remains
+  UNACCEPTED: original-to-original and native-to-native runs differ in a few
+  lowest-bit channels. Original mjv_initGeom leaves decorative objtype/objid/
+  segid uninitialized; these undefined fields are explicitly excluded from
+  the defined-field audit, not represented as an exact full-memory match.
+- Native FFmpeg writer passes 114 Fraction.limit_denominator frame-rate cases.
+  Differential test caught incorrect forced CRF: imageio plugin passes quality
+  None, overriding the lower-level default. Removed quality flags. MP4/AVI/WMV
+  at 30 and 30000/1001 fps match encoded files exactly. MKV encoded packets and
+  decoded frames match, but container bytes differ also between original runs.
+  This does not establish byte-exact MKV containers or byte-exact rendered video.
+- Added native view CLI schema (84 declarations), fixed-size nargs parsing and
+  native view/pipeline recording routing. Thirteen parser cases and nine
+  load/frame-selection/record/error cases match the original; pipeline dry-run
+  view works with explicit false overlay flags. Process CTest passes after
+  extracting the reusable subprocess library and adding binary pipe writes.
+- Independent read-only review found no confirmed important defect in the
+  tested render/data/scene/video/process/parser subset. Removed an unused log
+  reference getter that could race the stderr reader if read before finish.
+  Entry-point integration was intentionally excluded from that review.
+- Viewer prop-motion migration reuses native CSV/quaternion conversion and
+  retains empty/missing-column -> None semantics. Fourteen numerical cases and
+  three absent-motion cases pass byte-exact positions/quaternions/row counts.
+  Object mesh insertion and playback integration remain unfinished.
+- Interactive UI, multi-result view, source/robot object rendering, all backend
+  variants and deployment gate are still unfinished. Whole-workflow acceptance
+  remains 0/10, with no new timing or speedup claim.
+- Isolated single-result video test now passes: 4/13 frames at 320x240, native
+  NPZ-to-MP4 inside bubblewrap with ELF libraries/assets only, no Python runtime.
+  strace records exactly native entrypoint and native FFmpeg execs, no successful
+  Python/libpython access. This is scoped deployment evidence, not full viewer.
+- Entry-point review found geom IDs were not remapped after floor insertion and
+  explicit relative default-looking result paths were rebased incorrectly.
+  Implemented name remapping for both saved geom-ID fields and schema-based
+  default path resolution; targeted regression is pending.
+- Targeted geom-ID regression now passes (saved geom 0 -> normalized geom 1
+  for robot and ground overlays). Parser rerun including explicit relative
+  default-looking path passes 14 cases.
+- XML object namespace/freejoint/alpha/scale transform passes eight success
+  cases and original missing-worldbody rejection. OBJ conversion passes six
+  byte-exact mesh text/bounds cases, including one-vertex BLAS dispatch,
+  300 vertices, zero normals, signed-axis conversion and large-scalar promotion.
+- XML/OBJ integration passes 12 source/robot visibility and coordinate/frame
+  cases: final per-frame qpos and 10 compiled MuJoCo model fields byte-exact.
+  HiPHI discovery reuses the existing native metadata resolver; expanded
+  integration and actual recording tests are in progress. Object resource
+  metadata needed by interactive/Viser UI is not yet migrated.
+- Extended object integration passes 18 cases including HiPHI shared metadata
+  paths; three representative XML/OBJ/HiPHI cases also complete real EGL/FFmpeg
+  recording. Per-frame qpos and 10 compiled model fields remain byte-exact.
+  Pixel/container equality of these recordings is not asserted.
+- Independent object-path review found existing-file shadowing of later valid
+  directory candidates. Introduced a directory-specific candidate traversal;
+  seven cases (shadowing, priority, missing, empty, legacy) match the original.
+- Full native test targets rebuilt after parser/process changes; all eight CTests
+  pass (2.27 s). Optional build wiring now exposes recording only when both EGL
+  rendering and native object preparation dependencies are available.
+- Checkpoint use and limitations documented in docs/native_view_recording.md.
+  Next work continues with multi-result scene/recording and interactive paths;
+  this checkpoint does not close any whole-workflow acceptance group.

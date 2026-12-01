@@ -83,27 +83,47 @@ Value parse_schema_arguments(const std::vector<std::string> &argv,
           throw Error("ArgumentError", "expected one argument: " + flag);
         supplied = argv[i];
       }
-      auto type = spec.find("type")->text;
-      if (type == "int") {
-        size_t n = 0;
-        auto integer = std::stoll(supplied, &n);
-        if (n != supplied.size())
-          throw Error("ArgumentError", "invalid int value");
-        value = Value::integer(std::to_string(integer));
-      } else if (type == "float") {
-        size_t n = 0;
-        double number = std::stod(supplied, &n);
-        if (n != supplied.size())
-          throw Error("ArgumentError", "invalid float value");
-        value = Value::floating(number);
-      } else
-        value = Value::string(supplied);
-      auto *choices = spec.find("choices");
-      if (choices->kind == Value::Kind::Array &&
-          std::none_of(
-              choices->items.begin(), choices->items.end(),
-              [&](const Value &v) { return v.json() == value.json(); }))
-        throw Error("ArgumentError", "invalid choice: " + supplied);
+      auto convert = [&](const std::string &supplied) {
+        Value value;
+        auto type = spec.find("type")->text;
+        if (type == "int") {
+          size_t n = 0;
+          auto integer = std::stoll(supplied, &n);
+          if (n != supplied.size())
+            throw Error("ArgumentError", "invalid int value");
+          value = Value::integer(std::to_string(integer));
+        } else if (type == "float") {
+          size_t n = 0;
+          double number = std::stod(supplied, &n);
+          if (n != supplied.size())
+            throw Error("ArgumentError", "invalid float value");
+          value = Value::floating(number);
+        } else
+          value = Value::string(supplied);
+        auto *choices = spec.find("choices");
+        if (choices->kind == Value::Kind::Array &&
+            std::none_of(
+                choices->items.begin(), choices->items.end(),
+                [&](const Value &v) { return v.json() == value.json(); }))
+          throw Error("ArgumentError", "invalid choice: " + supplied);
+        return value;
+      };
+      auto nargs = spec.find("nargs");
+      if (nargs && nargs->kind == Value::Kind::Integer) {
+        auto count = std::stoul(nargs->text);
+        if (count == 0 || (equals && count != 1))
+          throw Error("ArgumentError", "expected multiple arguments: " + flag);
+        value = Value::array();
+        value.items.push_back(convert(supplied));
+        for (size_t j = 1; j < count; ++j) {
+          if (++i >= argv.size())
+            throw Error("ArgumentError",
+                        "expected multiple arguments: " + flag);
+          value.items.push_back(convert(argv[i]));
+        }
+      } else {
+        value = convert(supplied);
+      }
     }
     if (action == "append") {
       auto *previous = out.find(spec.find("dest")->text);

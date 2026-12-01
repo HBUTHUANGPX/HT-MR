@@ -1,6 +1,8 @@
 #pragma once
+#include <cstddef>
 #include <filesystem>
 #include <map>
+#include <span>
 #include <string>
 #include <sys/types.h>
 #include <vector>
@@ -20,6 +22,7 @@ public:
   ChildProcess(const ChildProcess &) = delete;
   ChildProcess &operator=(const ChildProcess &) = delete;
   ~ChildProcess();
+  void write_bytes(std::span<const std::byte>);
   void write_line(const std::string &);
   bool read_line(std::string &);
   void close_input();

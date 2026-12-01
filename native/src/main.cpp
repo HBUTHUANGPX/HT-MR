@@ -1,3 +1,6 @@
+#ifdef UMR_VIEW_RENDER
+#include "umr/view_workflow.hpp"
+#endif
 #include "umr/nr_pipeline.hpp"
 #ifdef UMR_GRAIL_ASSETS
 #include "umr/grail_asset_cli.hpp"
@@ -72,6 +75,12 @@ umr::Value workflow_arguments(const std::vector<std::string> &cli,
 } // namespace
 int main(int argc, char **argv) {
   try {
+#ifdef UMR_VIEW_RENDER
+    if (argc >= 4 && std::string_view(argv[1]) == "view" && std::string_view(argv[2]) == "--root") {
+      umr::run_view_workflow(umr::parse_view_arguments({argv+4,argv+argc},argv[3]),argv[3]);
+      return 0;
+    }
+#endif
 #ifdef UMR_GRAIL_ASSETS
     if (argc == 2 && std::string_view(argv[1]) == "grail-asset-worker") {
       umr::run_grail_asset_worker();

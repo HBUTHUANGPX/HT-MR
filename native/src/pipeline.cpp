@@ -1,3 +1,6 @@
+#ifdef UMR_VIEW_RENDER
+#include "umr/view_workflow.hpp"
+#endif
 #include "umr/pipeline.hpp"
 #include "umr/adapt_prepare.hpp"
 #include "umr/adapt_viewer.hpp"
@@ -652,8 +655,27 @@ void run_pipeline(const Value &config, const Value &options,
       std::cout << "[HumanoidPipeline] would visualize " << result << "\n";
       return;
     }
-    throw Error("RuntimeError",
-                "Native visualization migration is not yet implemented");
+#ifdef UMR_VIEW_RENDER
+    Value view_args=Value::object();
+    view_args.set("result",Value::string(result.string()));
+    view_args.set("play",Value::logical(boolean(get(view,"play"),true)));
+    view_args.set("rate_limit",Value::logical(boolean(get(view,"rate_limit"),true)));
+    view_args.set("viewer_backend",Value::string("glfw-ui"));
+    if(get(view,"dry_run").truth()) view_args.set("dry_run",Value::logical(true));
+    for(auto &[key,value]:config_section(view,"extra_args").entries) view_args.set(key,value);
+    auto cli=list_of_args(view_args);
+    for(const char *key:{"show_source_slots","show_source_object_points","show_source_objects","show_robot_slots","show_robot_object_points","show_robot_objects","show_ground_contact_map","show_contact_links"}) {
+      auto p=view_args.find(key);
+      if(p && p->kind==Value::Kind::Bool && !p->boolean) {
+        std::string flag="--no-"+std::string(key);
+        std::replace(flag.begin(),flag.end(),'_','-');
+        cli.push_back(flag);
+      }
+    }
+    run_view_workflow(parse_view_arguments(cli,root),root);
+#else
+    throw Error("RuntimeError", "Native visualization requires the MuJoCo/EGL build");
+#endif
   }
 }
 } // namespace umr

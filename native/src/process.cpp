@@ -111,6 +111,10 @@ ChildProcess::~ChildProcess() {
   close_fd(output_);
 }
 void ChildProcess::write_line(const std::string &line) {
+  std::string data = line + '\n';
+  write_bytes({reinterpret_cast<const std::byte *>(data.data()), data.size()});
+}
+void ChildProcess::write_bytes(std::span<const std::byte> data) {
   // Block SIGPIPE only in this calling thread; do not mutate the application's
   // signal disposition or turn a dead child into a fatal parent signal.
   sigset_t set, old, pending;
@@ -119,7 +123,6 @@ void ChildProcess::write_line(const std::string &line) {
   pthread_sigmask(SIG_BLOCK, &set, &old);
   sigpending(&pending);
   bool had = sigismember(&pending, SIGPIPE);
-  std::string data = line + '\n';
   size_t offset = 0;
   int failure = 0;
   while (offset < data.size()) {
