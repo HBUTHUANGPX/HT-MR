@@ -179,3 +179,15 @@ Native Joblib compression/payload decoding, HSI/HiPHI/GRAIL motion reading, obje
 discovery and standard motion export pass their component fixtures. Complete HSI
 entrypoint orchestration and automatic object asset preparation are still pending.
 Evidence: `docs/native_full_evidence/object_hsi/`.
+
+## HSI/HiPHI entrypoint progress
+
+`umr-native hsi-pipeline --root ROOT ...` and `hiphi-pipeline` now execute native
+prepare/build/train/retarget orchestration, metadata patching and result reuse.
+HiPHI automatically creates missing object collision assets with native mesh
+processing and the pinned CoACD C ABI. `UMR_COACD_LIBRARY` selects `lib_coacd.so`;
+its default deployment location is `../lib/lib_coacd.so` beside the executable.
+No Python wrapper is loaded. Whole entrypoint and cold-object fixtures match 18
+final fields for 37 frames, including an ELF-only isolated run.
+GRAIL USD asset preparation and visualization are still explicit unfinished
+branches. The complete workflow has not passed final acceptance.

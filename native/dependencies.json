@@ -84,6 +84,19 @@
       "native_only_cold_start": "CPU MHR isolated fixture exact; GPU full body acceptance unresolved",
       "generated_source_manifest": "reference/soma_warp/provenance.json",
       "regeneration": "offline developer-only scripts/benchmarks/native_workflow/generate_soma_warp.py"
+    },
+    "coacd": {
+      "version": "1.0.5",
+      "reference_wrapper": "obj2mjcf 0.0.25",
+      "runtime": "native CoACD_run C ABI; no Python wrapper",
+      "selector": "UMR_COACD_LIBRARY or executable-relative ../lib/lib_coacd.so",
+      "validation": "raw decomposition, collision assets, isolated HSI entrypoint fixtures exact",
+      "full_equivalence": "wider input and deployment envelope pending"
+    },
+    "joblib_compression": {
+      "runtime": "zlib, libbz2, liblzma, liblz4 native libraries",
+      "validation": "28 protocol/compression fixtures exact; LZ4 frame generated with native library",
+      "full_equivalence": "legacy and malformed envelope pending"
     }
   },
   "fingerprints": "../docs/native_full_evidence/sha256.txt",

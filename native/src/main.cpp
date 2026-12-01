@@ -20,6 +20,7 @@
 #include <string_view>
 #ifdef UMR_PIPELINE
 #include "umr/batch.hpp"
+#include "umr/hsi_pipeline.hpp"
 #include "umr/pipeline.hpp"
 #endif
 namespace {
@@ -145,6 +146,16 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_PIPELINE
+    if (argc >= 4 &&
+        (std::string_view(argv[1]) == "hsi-pipeline" ||
+         std::string_view(argv[1]) == "hiphi-pipeline") &&
+        std::string_view(argv[2]) == "--root") {
+      std::vector<std::string> cli(argv + 4, argv + argc);
+      auto options = umr::parse_hsi_arguments(
+          cli, argv[3], std::string_view(argv[1]) == "hiphi-pipeline");
+      umr::execute_hsi_pipeline(options, argv[3]);
+      return 0;
+    }
     if (argc >= 5 && std::string_view(argv[1]) == "batch" &&
         std::string_view(argv[2]) == "--root") {
       std::vector<std::string> cli;
@@ -154,6 +165,16 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_PIPELINE
+    if (argc >= 4 &&
+        (std::string_view(argv[1]) == "hsi-pipeline" ||
+         std::string_view(argv[1]) == "hiphi-pipeline") &&
+        std::string_view(argv[2]) == "--root") {
+      std::vector<std::string> cli(argv + 4, argv + argc);
+      auto options = umr::parse_hsi_arguments(
+          cli, argv[3], std::string_view(argv[1]) == "hiphi-pipeline");
+      umr::execute_hsi_pipeline(options, argv[3]);
+      return 0;
+    }
     if (argc >= 5 &&
         (std::string_view(argv[1]) == "inspect-batch" ||
          std::string_view(argv[1]) == "inspect-batch-args") &&
@@ -171,6 +192,16 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_PIPELINE
+    if (argc >= 4 &&
+        (std::string_view(argv[1]) == "hsi-pipeline" ||
+         std::string_view(argv[1]) == "hiphi-pipeline") &&
+        std::string_view(argv[2]) == "--root") {
+      std::vector<std::string> cli(argv + 4, argv + argc);
+      auto options = umr::parse_hsi_arguments(
+          cli, argv[3], std::string_view(argv[1]) == "hiphi-pipeline");
+      umr::execute_hsi_pipeline(options, argv[3]);
+      return 0;
+    }
     if (argc >= 5 &&
         (std::string_view(argv[1]) == "pipeline" ||
          std::string_view(argv[1]) == "inspect-pipeline" ||

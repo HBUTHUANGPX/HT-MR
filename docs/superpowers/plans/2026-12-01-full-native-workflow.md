@@ -570,3 +570,31 @@ full orchestration remain unfinished.
   performance claim; whole-workflow acceptance remains 0/10.
 - Evidence: docs/native_full_evidence/object_hsi/. Original reference remains
   native_exact_20261201/repo; tests execute Python only as an offline oracle.
+
+### HSI/HiPHI entrypoint and collision assets checkpoint (migration continues)
+
+- Native `hsi-pipeline` / `hiphi-pipeline` now own argument parsing, sequence
+  selection (direct/split/manifest), standard export, runtime configuration,
+  build/train/retarget dispatch, shared correspondence selection, final metadata
+  patching and result reuse. Five prepare/config fixtures and five metadata/reuse
+  fixtures pass. Error messages and wider malformed-input coverage remain open.
+- Full 37-frame entrypoint matches all 18 final fields and warm result reuse.
+  The cold HiPHI object-asset variant also matches all 18 fields: native OBJ
+  loading/processing, convex-component extraction or CoACD C ABI, cache hull
+  sanitization, metadata, MJCF generation/validation and retargeting. An isolated
+  ELF/assets-only full run with no Python/venv available matches all 18 fields.
+- CoACD is pinned to the installed native 1.0.5 library and obj2mjcf 0.0.25 option
+  values. Raw convex/nonconvex C ABI outputs match (one/14 parts); whole OBJ-to-
+  MJCF tests match mesh arrays, metadata, compiled MuJoCo arrays and warm cache
+  preservation (one/19 parts). No change to decomposition parameters.
+- Six OBJ processing cases cover plain, duplicate/unreferenced, UV, normals,
+  negative indices and repeated multiple materials. Six convex-component cases
+  cover disconnected components, triangle/quad hole repair, convex and nonconvex
+  meshes. Preserved NumPy's non-stable label argsort; keeping source face order
+  was a real mismatch and is fixed.
+- Remaining: GRAIL USD/asset orchestration, complete HSI batch and CLI envelopes,
+  large OBJ attribute-index fallback and wider parser cases, composite racket,
+  remaining input paths, rendering, complete clean distribution and full final
+  benchmark matrix. Default GPU SOMA reference self-variance remains gated.
+  Whole-workflow acceptance remains 0/10; this is not final completion.
+- Evidence: docs/native_full_evidence/hsi_pipeline/. No new speedup claim.
