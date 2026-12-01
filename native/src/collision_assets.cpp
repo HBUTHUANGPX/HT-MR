@@ -180,6 +180,7 @@ void write_obj(const fs::path &file, const ConvexMesh &m) {
     out << "v " << v[0] << " " << v[1] << " " << v[2] << "\n";
   for (auto &f : m.faces)
     out << "f " << f[0] + 1 << " " << f[1] + 1 << " " << f[2] + 1 << "\n";
+  out << "\n";
   if (!out)
     throw Error("OSError", "Cannot save collision mesh");
 }
@@ -333,8 +334,8 @@ build_collision_assets(const fs::path &obj, const fs::path &dir,
   return {result, method};
 }
 void prepare_hiphi_object(const Value &item, double scale, bool overwrite,
-                          bool validate) {
-  if (!(scale > 0))
+                          bool validate, const CoacdOptions *custom_options) {
+  if (scale <= 0)
     throw Error("ValueError", "--mesh-scale must be positive");
   fs::path obj = text(item, "obj"), xml = text(item, "xml");
   if (!fs::is_regular_file(obj))
@@ -348,6 +349,8 @@ void prepare_hiphi_object(const Value &item, double scale, bool overwrite,
   options.threshold = .03;
   options.max_convex_hull = 32;
   options.mcts_iterations = 200;
+  if (custom_options)
+    options = *custom_options;
   auto expected = Value::object();
   expected.set("asset_version", Value::integer("2"));
   expected.set("source_obj", Value::string(obj.filename().string()));

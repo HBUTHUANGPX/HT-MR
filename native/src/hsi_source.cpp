@@ -126,6 +126,11 @@ Value discover_hsi_objects(const fs::path &input) {
   }
   if (!result.items.empty() || hsi_dataset_kind(path) != "hiphi")
     return result;
+  return resolve_hiphi_objects(path);
+}
+Value resolve_hiphi_objects(const fs::path &input) {
+  auto path = fs::weakly_canonical(input);
+  Value result = Value::array();
   auto metadata = read_json(path / "metadata.json");
   if (lower(get(metadata, "dataset")) != "hiphi")
     throw Error("ValueError", "metadata.json is not a HiPHI record");

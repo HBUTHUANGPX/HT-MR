@@ -1,3 +1,6 @@
+#ifdef UMR_GRAIL_ASSETS
+#include "umr/grail_asset_cli.hpp"
+#endif
 #ifdef UMR_REGION_PREPARE
 #include "umr/region_prepare.hpp"
 #endif
@@ -20,7 +23,9 @@
 #include <string_view>
 #ifdef UMR_PIPELINE
 #include "umr/batch.hpp"
+#include "umr/hiphi_batch.hpp"
 #include "umr/hsi_pipeline.hpp"
+#include "umr/object_asset_cli.hpp"
 #include "umr/pipeline.hpp"
 #endif
 namespace {
@@ -64,6 +69,16 @@ umr::Value workflow_arguments(const std::vector<std::string> &cli,
 } // namespace
 int main(int argc, char **argv) {
   try {
+#ifdef UMR_GRAIL_ASSETS
+    if (argc == 2 && std::string_view(argv[1]) == "grail-asset-worker") {
+      umr::run_grail_asset_worker();
+      return 0;
+    }
+    if (argc >= 4 && std::string_view(argv[1]) == "prepare-grail-objects" &&
+        std::string_view(argv[2]) == "--root")
+      return umr::run_grail_asset_cli(
+          std::vector<std::string>(argv + 4, argv + argc), argv[3]);
+#endif
 #if defined(UMR_RETARGET_WORKFLOW) && defined(UMR_SOURCE_WORKFLOW)
     if (argc == 4 &&
         (std::string_view(argv[1]) == "cpu-worker" ||
@@ -146,6 +161,16 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_PIPELINE
+    if (argc >= 4 && std::string_view(argv[1]) == "hiphi-batch" &&
+        std::string_view(argv[2]) == "--root")
+      return umr::run_hiphi_batch(
+          std::vector<std::string>(argv + 4, argv + argc), argv[3]);
+    if (argc >= 4 && std::string_view(argv[1]) == "prepare-hiphi-object" &&
+        std::string_view(argv[2]) == "--root") {
+      umr::run_hiphi_asset_cli(std::vector<std::string>(argv + 4, argv + argc),
+                               argv[3]);
+      return 0;
+    }
     if (argc >= 4 &&
         (std::string_view(argv[1]) == "hsi-pipeline" ||
          std::string_view(argv[1]) == "hiphi-pipeline") &&
@@ -165,16 +190,6 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_PIPELINE
-    if (argc >= 4 &&
-        (std::string_view(argv[1]) == "hsi-pipeline" ||
-         std::string_view(argv[1]) == "hiphi-pipeline") &&
-        std::string_view(argv[2]) == "--root") {
-      std::vector<std::string> cli(argv + 4, argv + argc);
-      auto options = umr::parse_hsi_arguments(
-          cli, argv[3], std::string_view(argv[1]) == "hiphi-pipeline");
-      umr::execute_hsi_pipeline(options, argv[3]);
-      return 0;
-    }
     if (argc >= 5 &&
         (std::string_view(argv[1]) == "inspect-batch" ||
          std::string_view(argv[1]) == "inspect-batch-args") &&
@@ -192,16 +207,6 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_PIPELINE
-    if (argc >= 4 &&
-        (std::string_view(argv[1]) == "hsi-pipeline" ||
-         std::string_view(argv[1]) == "hiphi-pipeline") &&
-        std::string_view(argv[2]) == "--root") {
-      std::vector<std::string> cli(argv + 4, argv + argc);
-      auto options = umr::parse_hsi_arguments(
-          cli, argv[3], std::string_view(argv[1]) == "hiphi-pipeline");
-      umr::execute_hsi_pipeline(options, argv[3]);
-      return 0;
-    }
     if (argc >= 5 &&
         (std::string_view(argv[1]) == "pipeline" ||
          std::string_view(argv[1]) == "inspect-pipeline" ||

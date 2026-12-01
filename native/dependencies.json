@@ -97,6 +97,16 @@
       "runtime": "zlib, libbz2, liblzma, liblz4 native libraries",
       "validation": "28 protocol/compression fixtures exact; LZ4 frame generated with native library",
       "full_equivalence": "legacy and malformed envelope pending"
+    },
+    "openusd": {
+      "version": "26.11",
+      "source_tag": "v26.11.0",
+      "source_commit": "5b3c21a1f20a77383fd6e7814ce6bde4e6c1895d",
+      "runtime": "C++ monolithic libusd_ms, PXR_ENABLE_PYTHON_SUPPORT=OFF; no Python symbols",
+      "tbb": "oneTBB 2021.12 headers, reference native libtbb-091225fa.so.12.12",
+      "build": "native/deps/build_openusd.sh; CMake 3.31.6",
+      "validation": "six USD fixtures plus failure case, four asset fixtures, 37 and 3945-frame GRAIL final 18 fields exact; ELF-only cold run; native asset CLI 1/2/4 workers",
+      "remaining": "wider USD input and complete release packaging pending"
     }
   },
   "fingerprints": "../docs/native_full_evidence/sha256.txt",

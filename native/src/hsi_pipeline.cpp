@@ -1,4 +1,7 @@
 #include "umr/hsi_pipeline.hpp"
+#ifdef UMR_GRAIL_ASSETS
+#include "umr/grail_assets.hpp"
+#endif
 #include "umr/arguments.hpp"
 #include "umr/collision_assets.hpp"
 #include "umr/hsi_config.hpp"
@@ -138,18 +141,25 @@ void execute_hsi_pipeline(const Value &options, const fs::path &root) {
   auto base =
       load_hsi_config(text(options, "config"), text(options, "defaults"), root);
   auto [key, source] = resolve_hsi_sequence(base, options, root);
-  if (is_grail_sequence(source))
-    throw Error(
-        "RuntimeError",
-        "Native GRAIL USD/object asset preparation is still being migrated");
+  fs::path object_dir = source;
+  if (is_grail_sequence(source)) {
+#ifdef UMR_GRAIL_ASSETS
+    object_dir = prepare_grail_assets(key, source, base,
+                                      get(options, "force_retarget").truth(),
+                                      dry, work, root);
+#else
+    throw Error("RuntimeError",
+                "Native GRAIL assets require the Python-free OpenUSD build");
+#endif
+  }
   auto motion = work / "motion" / (hsi_safe_name(key) + ".npz");
-  auto data = hsi_standard_motion(key, source);
+  auto data = hsi_standard_motion(key, source, object_dir);
   if (!dry) {
     fs::create_directories(motion.parent_path());
     save_result_npz(motion, data, true);
   }
-  auto config =
-      hsi_runtime_config(base, key, source, motion, work, options, root);
+  auto config = hsi_runtime_config(base, key, source, motion, work, options,
+                                   root, object_dir);
   validate_objects(config, source, dry);
   fs::path config_file = text(config, "_config_path");
   if (!dry) {
@@ -209,12 +219,12 @@ void execute_hsi_pipeline(const Value &options, const fs::path &root) {
     } else
       std::cout << "[HSIHOI] reuse retarget result: " << result << "\n";
     if (!dry)
-      patch_hsi_result(result, config, key, source);
+      patch_hsi_result(result, config, key, source, object_dir);
   }
   if (stage == "view" ||
       (stage == "all" && !get(options, "skip_view").truth())) {
     if (stage == "view" && !dry)
-      patch_hsi_result(result, config, key, source);
+      patch_hsi_result(result, config, key, source, object_dir);
     run(config, "view", options);
   }
 }

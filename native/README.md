@@ -176,8 +176,38 @@ Native object contact/collision loading now feeds full and streaming retargeting
 Three 37-frame interaction fixtures and a complete 3945-frame soft-contact case
 match all 12 final fields. This is correctness evidence, not a speed benchmark.
 Native Joblib compression/payload decoding, HSI/HiPHI/GRAIL motion reading, object
-discovery and standard motion export pass their component fixtures. Complete HSI
-entrypoint orchestration and automatic object asset preparation are still pending.
+discovery and standard motion export pass their component fixtures. HSI/HiPHI
+entrypoint orchestration and automatic HiPHI/GRAIL assets now pass 37-frame
+end-to-end and ELF-only cold-start tests (18 final fields exact). GRAIL supports
+raw Joblib plus textual/binary USD using native OpenUSD 26.11 with Python disabled.
+The original missing-UV-attribute failure is preserved. See
+`docs/native_full_evidence/grail/` for the scoped evidence.
+
+```sh
+umr-native hsi-pipeline --root ROOT --config CONFIG --stage all --skip-view
+umr-native hiphi-pipeline --root ROOT --config CONFIG --stage all --skip-view
+umr-native prepare-hiphi-object --root ROOT --data SEQUENCE --object-id OBJECT
+umr-native prepare-grail-objects --root ROOT --data-root DATASET --workers 4
+umr-native hiphi-batch --root ROOT --config CONFIG --batch-config BATCH_CONFIG
+```
+
+GRAIL asset conversion uses persistent native processes and preserves sequence
+locks, geometry-cache locks, manifest recovery and original fail-fast behavior.
+Normal 1/2/4-worker fixtures and worker-death/blocked-sibling injection pass.
+HiPHI batch integration and its broader failure/CLI envelope remain under test.
+
+Build OpenUSD with `native/deps/build_openusd.sh`, supplying the pinned source,
+matching oneTBB headers/library and CMake >=3.27 (tested 3.31.6). Configure UMR
+with `-DUMR_USD_ROOT=PREFIX -DUMR_TBB_INCLUDE_DIR=HEADERS`. Runtime needs
+`libusd_ms.so`, the native TBB library and USD schema/plugin resources; Python
+bindings and schema-generation templates are not runtime dependencies. A normal
+Python-enabled usd-core wheel library is **not** a valid substitute.
+
+Standalone asset CLI launchers replace the old Python executable selector with
+the native executable. Computational parameters, ordering and caches retain the
+original contract; this is an implementation-language change, not an algorithm
+change. Remaining formats, composite racket, rendering, broad malformed-input
+compatibility and full deployment/benchmark acceptance are still unfinished.
 Evidence: `docs/native_full_evidence/object_hsi/`.
 
 ## HSI/HiPHI entrypoint progress

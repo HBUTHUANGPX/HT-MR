@@ -422,11 +422,24 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   size_t current_frame = 0;
   bool current_reverse = false;
   auto *trace_path = args.find("trajectory_trace");
-  if (trace_path)
+  const char *progress_env = std::getenv("HUMANOID_BATCH_PROGRESS");
+  bool report_progress = progress_env && std::string_view(progress_env) == "1";
+  size_t completed_frames = 0;
+  if (report_progress)
+    std::cout << "__HUMANOID_BATCH_PROGRESS__ 0 "
+              << settings.frames * (settings.bidirectional ? 2 : 1)
+              << std::endl;
+  if (trace_path || report_progress)
     settings.observer = [&](size_t f, bool reverse, const FrameResult *solved) {
       current_frame = f;
       current_reverse = reverse;
-      if (solved) {
+      if (solved && report_progress) {
+        ++completed_frames;
+        std::cout << "__HUMANOID_BATCH_PROGRESS__ " << completed_frames << " "
+                  << settings.frames * (settings.bidirectional ? 2 : 1)
+                  << std::endl;
+      }
+      if (solved && trace_path) {
         trace_qpos.insert(trace_qpos.end(), solved->qpos.begin(),
                           solved->qpos.end());
         trace_cost.push_back(solved->cost);

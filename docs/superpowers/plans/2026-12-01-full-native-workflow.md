@@ -598,3 +598,50 @@ full orchestration remain unfinished.
   benchmark matrix. Default GPU SOMA reference self-variance remains gated.
   Whole-workflow acceptance remains 0/10; this is not final completion.
 - Evidence: docs/native_full_evidence/hsi_pipeline/. No new speedup claim.
+
+### GRAIL native assets checkpoint (migration continues)
+
+- Added native USD stage traversal/transforms/UV export, winding repair,
+  SciPy-compatible matrix-to-quaternion conversion, CSV writing, collision
+  preparation, texture localization, asset locking/cache/manifest orchestration.
+  OpenUSD 26.11 is compiled without Python; reference TBB native library retained.
+- Six text/binary USD cases match OBJ/MTL bytes. Missing `st` retains original
+  failure instead of adding a fallback. Four asset cases match geometry files,
+  semantic metadata, compiled MuJoCo arrays and warm reuse (including texture).
+- Raw Joblib + USD through the complete 37-frame GRAIL G1 entrypoint matches all
+  18 final fields. An ELF/assets-only cold run with Python inaccessible also
+  matches all 18 fields. This is correctness evidence, not a speed benchmark.
+- Native standalone HiPHI object CLI covers selection, custom decomposition
+  options, scale, overwrite and validation. Two parameter cases and four invalid
+  cases pass. GRAIL standalone command adds persistent native child processes;
+  three inputs at 1/2/4 workers match assets/manifest and warm cache behavior.
+- Internal launcher selection `grail_mjcf_python` is replaced by native dispatch;
+  it is not a runtime Python dependency. Error-envelope, crash/cancellation,
+  full HSI batch, remaining raw formats, composite objects, rendering, clean
+  release packaging and final complete-trajectory timing remain open. Default
+  GPU SOMA self-variance remains gated. Whole-workflow acceptance remains 0/10.
+- Fixed an OBJ writer serialization difference (missing final blank line).
+  Removed duplicate unreachable HSI command dispatch blocks. Checkpoint review
+  and remaining regression checks are ongoing; no full migration claim.
+
+- GRAIL full 3945-frame entrypoint now matches all 18 final fields and result
+  reuse. This uses the existing full human trajectory with a synthetic box prop;
+  it validates port equivalence, not a new dataset-quality or speed claim.
+- Checkpoint review found broken native GRAIL workers skipped manifest recovery
+  and failed to terminate surviving blocked children. Fixed both; worker-only
+  native process-death injection covers all-worker death and one death plus one
+  permanent block, with/without fail-fast. Non-fail-fast preserves prior indexes
+  and records every outstanding sequence; fail-fast preserves the old manifest.
+- Added complete native HiPHI batch dispatch: metadata discovery/filtering,
+  object deduplication/preprocessing, shared correspondence, thread/GPU assignment,
+  staged retarget children, result reuse, summaries and cleanup. Two mixed-length
+  inputs (37/23) match all final arrays at 1/2/4 workers. Object-only,
+  correspondence-only, missing-object failure and dry-run tests pass.
+- Native line-based worker/task progress replaces tqdm's terminal presentation;
+  original progress protocol and stage-profile records are retained. Review
+  corrected missing dry-run command display and unlabelled concurrent logs.
+  Enabled progress/profile preserves exact results. ELF-only cold batch with two
+  37-frame inputs matches both 18-field outputs, with no Python runtime access.
+- Wider malformed/legacy input, batch interruption/crash envelope, other source
+  branches, composite racket, visualization and final native distribution/timing
+  remain unfinished. No full-workflow group accepted and no new speed claim.
