@@ -4771,5 +4771,23 @@
       "fixture": "check_stage_profiles.py",
       "equivalence": "stage names, call counts, status; timing values measured"
     }
+  },
+  "piplus_preparation_checkpoint": {
+    "status": "partial_not_full_group_acceptance",
+    "native_sources": [
+      "native/src/region_prepare.cpp",
+      "native/src/proximity.cpp"
+    ],
+    "capture": "SMPL-X: 16 arrays + report exact",
+    "prepare": "4096 slots,2368 constrained:13 arrays + audit exact",
+    "chain": "29 arrays and2reports exact",
+    "isolated": "capture and prepare independently passed ELF-only no-Python runs",
+    "failure_cases": "6 malformed mapping cases match categories;8CLI cases match failure order;native audit ENOSPC reports failure",
+    "remaining": [
+      "SOMA capture",
+      "configuration helper",
+      "large-proximity memory/chunk/fallback envelope",
+      "full failure message and dtype envelope"
+    ]
   }
 }

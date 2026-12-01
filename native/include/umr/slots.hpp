@@ -8,6 +8,8 @@ struct SlotData {
 };
 SlotData load_slots(const std::filesystem::path &, std::string name,
                     const std::string &field);
+std::vector<double> robot_sample_qpos(const mjModel *, const Value &,
+                                      const std::string &);
 SlotTemplate bind_robot_slots(const mjModel *, const Value &config,
                               const std::vector<Float3> &points,
                               const std::string &source_type,

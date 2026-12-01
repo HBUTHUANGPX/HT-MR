@@ -453,3 +453,32 @@ full orchestration remain unfinished.
 - Whole-workflow groups remain 0/10: other sources/models, shared-beta transfer,
   PiPlus preparation, viewer/rendering, remaining lifecycle cases and final full
   timing matrix are still required. These checkpoints do not narrow the mandate.
+
+### PiPlus capture / preparation checkpoint (continuing migration)
+
+- Added native `capture-regions` for the SMPL-X path and `prepare-regions`.
+  Capture matches all 16 mapping arrays (including source binding faces/bary,
+  robot geometry/body IDs, qpos, selected flags) and report. Preparation matches
+  all 13 arrays and audit numbers for 4096 slots / 2368 constrained slots.
+  The chained native capture -> preparation run matches 29 arrays / 2 reports.
+- Region clipping retains inside-before-clipped triangle order, clipping
+  tolerances and arithmetic. Native libspatialindex 2.1.0 uses the same bulk
+  construction/intersection ordering; native SciPy KDTree, NumPy argsort tie
+  semantics and BLAS reductions preserve projection and face-normal choices.
+  Ten random/bounded/box-tie geometry fixtures match bytes in all fields.
+- Independent static review found malformed-array OOB risk, invalid geom index
+  risk, unchecked audit writes and capture CLI mismatch. Added checks; six
+  malformed mapping fixtures match reference failure categories, eight CLI
+  cases check required arguments/equal-sign syntax/failure ordering. Explicit
+  audit write ENOSPC injection exits with OSError instead of reporting success.
+  These tests do not establish equality of every possible malformed input.
+- Both capture and preparation execute in separate ELF-only bwrap filesystems
+  with exec/open traces, no interpreter/modules. Capture needs a writable copy
+  of robot assets because original XML preparation writes a floating-root XML.
+- Evidence on 4060: region_capture_parity_1, region_prepare_parity_2,
+  region_chain_parity, region_prepare_failures_2, isolated_region_capture_2,
+  isolated_region_prepare, region_audit_write_failure under native_full_20261201.
+- Not accepted yet: SOMA capture, local configuration helper, rendering,
+  large-candidate proximity memory/fallback semantics, full datatype/error
+  envelope and all other original workflow branches. Overall full groups remain
+  0/10. No final workflow speed claim is made from these functional tests.

@@ -1,3 +1,6 @@
+#ifdef UMR_REGION_PREPARE
+#include "umr/region_prepare.hpp"
+#endif
 #include "umr/arguments.hpp"
 #include "umr/array.hpp"
 #include "umr/config.hpp"
@@ -117,6 +120,27 @@ int main(int argc, char **argv) {
           reply.set("error", failure);
         std::cout << "__UMR_WORKER_DONE__" << reply.json() << std::endl;
       }
+      return 0;
+    }
+#endif
+#ifdef UMR_REGION_PREPARE
+    if (argc >= 5 && std::string_view(argv[1]) == "capture-regions" &&
+        std::string_view(argv[2]) == "--root") {
+      std::vector<std::string> cli;
+      for (int i = 4; i < argc; ++i)
+        cli.emplace_back(argv[i]);
+      auto capture = umr::parse_region_capture_arguments(cli);
+      umr::capture_regions(capture, argv[3], capture.find("out")->text);
+      return 0;
+    }
+#endif
+#ifdef UMR_REGION_PREPARE
+    if (argc >= 5 && std::string_view(argv[1]) == "prepare-regions" &&
+        std::string_view(argv[2]) == "--root") {
+      std::vector<std::string> cli;
+      for (int i = 4; i < argc; ++i)
+        cli.emplace_back(argv[i]);
+      umr::prepare_regions(umr::parse_region_prepare_arguments(cli, argv[3]));
       return 0;
     }
 #endif

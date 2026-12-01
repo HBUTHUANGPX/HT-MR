@@ -27,7 +27,9 @@ It does not mean identical ZIP timestamps or pickle encoding bytes.
 - PiPlus prepared local-region integration: all 5771 soccer frame states/costs,
   audit fields and 12 final fields match. The separate dance case preserves the
   original failure at zero-based frame 2080 (`PrimalInfeasible`) and all preceding
-  states. Preparing the local regions themselves still needs migration.
+  states. Native SMPL-X mapping capture and PiPlus region preparation now match
+  all 29 arrays and both reports in a chained 4096-slot run; each stage also
+  executes in an ELF-only filesystem without Python. SOMA capture remains pending.
 - Native correspondence trainer: normalization, sorting, Euclidean/geodesic
   neighbors, NumPy/Python RNG-compatible augmentation, Torch epoch ordering,
   model/loss/backprop, AdamW, scheduling, periodic/final checkpoints and 24 slots
@@ -70,6 +72,8 @@ exterior-filter mismatch observed during integration. No new speedup is claimed.
 ## Native entrypoints
 
 ```sh
+umr-native capture-regions --root ROOT --config CONFIG --slots SLOTS --out CAPTURE
+umr-native prepare-regions --root ROOT --mapping CAPTURE/mapping.npz --mapping-report CAPTURE/mapping.json --slots SLOTS --out PREPARED
 umr-native inspect-config --root ROOT CONFIG
 umr-native build-correspondence --root ROOT --config CONFIG --out DATASET.npz
 umr-native train-correspondence --data DATASET.npz --out-dir TRAIN_DIR --device cuda
@@ -98,6 +102,8 @@ See `CMakeLists.txt`, `dependencies.json`, and the plan for options and ABI gate
 `UMR_EMBREE_LIBRARY` selects native Embree 4.4.0; vendored headers match the
 verified official Linux release ABI. Full training deployment must include
 cuDNN component libraries loaded by `dlopen`, not just libraries listed by ldd.
+`UMR_SPATIALINDEX_LIBRARY` selects native libspatialindex 2.1.0 for region
+preparation; its C API preserves original RTree bulk-load and intersection order.
 No Python interpreter is required for native compilation or execution.
 
 The `.py` files under `scripts/benchmarks/native_workflow` are offline tests and
@@ -108,7 +114,7 @@ The original Python workflow is retained as the reference during migration.
 ## Remaining acceptance work
 
 All original source/model formats, shared-beta transfer, complete CLI/error
-compatibility, PiPlus preparation, remaining batch branches and failure/cancellation
+compatibility, PiPlus SOMA capture/configuration and full preparation error envelope, remaining batch branches and failure/cancellation
 coverage, rendering, clean deployment of
 all branches and the final full-trajectory timing matrix remain in scope.
 Complete workflow groups accepted: **0/10**. A passing default path does not

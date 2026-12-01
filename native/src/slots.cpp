@@ -174,6 +174,11 @@ sample_data(const mjModel *m, const Value &config,
   return data;
 }
 } // namespace
+std::vector<double> robot_sample_qpos(const mjModel *m, const Value &config,
+                                      const std::string &type) {
+  auto data = sample_data(m, config, type);
+  return {data->qpos, data->qpos + m->nq};
+}
 SlotTemplate bind_robot_slots(const mjModel *m, const Value &config,
                               const std::vector<Float3> &points,
                               const std::string &source_type, int nearest_k,

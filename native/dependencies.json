@@ -62,6 +62,14 @@
       "release_header_archive_sha256": "cb3d4402537fc9165c76c3316b8953dcfea523cd1eaf588e2de7639864ee3c57",
       "link": "native libembree4 only; no Python extension",
       "status": "20 surface fixtures, G1/PiPlus full4096 dataset fields and dynamic training exact; early transient mismatch documented in plan"
+    },
+    "spatialindex": {
+      "version": "2.1.0",
+      "baseline_binding": "Rtree 1.4.1 / trimesh 5.2.2",
+      "link": "libspatialindex native C API; no Python extension",
+      "sha256": "e4eec0695dee7d3864e5d6e6ec3b3ba80a5adf8e65e7586bf0d8ed4584b91449",
+      "validation": "10 clipping/proximity cases and real PiPlus 4096-slot preparation exact; standalone ELF-only preparation passed",
+      "remaining": "large-memory chunk/fallback envelope pending"
     }
   },
   "fingerprints": "../docs/native_full_evidence/sha256.txt",
