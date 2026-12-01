@@ -1,101 +1,91 @@
-# Complete native UMR migration — in progress
+# Native UMR workflow migration — in progress
 
-The destination is a C++/Rust runtime for **all** existing stages, not a Python
-pipeline calling isolated kernels. The current executable does **not** retarget
-trajectories yet. The governing plan is
-`docs/superpowers/plans/2026-12-01-full-native-workflow.md`.
+`umr-native` is a C++20 executable. It owns the migrated stages directly; Rust
+Clarabel is called through a C ABI. It does not launch or embed Python.
+The governing contract is
+[`2026-12-01-full-native-workflow.md`](../docs/superpowers/plans/2026-12-01-full-native-workflow.md).
+The complete existing workflow remains the target. This checkpoint is **not**
+a complete production replacement.
 
-## Implemented and checked on the 4060
+## Implemented paths and measured equivalence
 
-- Native ordered config values, arbitrary-precision JSON integers, JSON/YAML
-  parsing, inheritance/defaults and legacy config paths. Twenty synthetic cases
-  and 21 repository JSON configs match the original values, types, key order and
-  tested error categories. This is not exhaustive YAML or CLI coverage.
-- Scalar-dtype NPY reading via mmap; stored/compressed NPZ reading; native array
-  construction and export; atomic NPZ/cache publication. C/F layouts, endian,
-  Unicode/byte strings, complex/half values, signed zero and NaN payload bytes
-  are preserved in fixtures. Malformed/truncated inputs do not publish outputs.
-- Native chunk storage preallocates mapped NPY arrays, enforces consecutive frame
-  coverage, flushes before publishing, rejects incomplete buffers and cleans
-  staging on failure. Native-generated arrays are read back by the original
-  NumPy loader.
-- The actual 3945-frame source cache was read and exported natively: all 21
-  arrays / 677,849,020 data bytes match exactly. This is **cache equivalence**,
-  not retargeting equivalence or a speed measurement.
-- Config and full-cache commands run in an ELF-dependency-only filesystem with
-  neither a Python executable nor libpython mounted. The broader ATen/MuJoCo
-  probes only have the earlier hidden-venv deployment check so far.
-- A standalone Rust Clarabel 0.11.1 replay program enables `faer-sparse` and
-  exact JSON float roundtrips. Five diagnostic problems plus 3959 historical
-  trajectory QPs match Python bit-for-bit for x/s/z, objectives and residuals,
-  and exactly for status/iterations. Its JSON transport is a test interface;
-  the production C ABI and native trajectory state machine are still pending.
-- AddressSanitizer/UndefinedBehaviorSanitizer runs of the config/storage fixture
-  suite pass. This does not replace integration and full-workflow tests.
+Validation uses the pinned Ubuntu / RTX 4060 host and the unchanged original
+Python implementation as an **offline oracle**. Exact below means matching
+array dtype, shape and bytes, and matching semantic metadata/checkpoint state.
+It does not mean identical ZIP timestamps or pickle encoding bytes.
 
-## Build and inspect
+- Ordered JSON/YAML config, inheritance, argument conversion, native NPY/NPZ,
+  chunk caches and the tested legacy pickle schemas. Result writes preserve
+  the original direct-write/link behavior; internal caches retain staged atomic
+  publication. Less common input/error cases remain in the compatibility work.
+- Native SMPL-X asset loading, CPU/CUDA body forward pass, template/robot mesh
+  binding, source contacts, source feature preparation and motion selection.
+  Full 3945-frame body vertices/joints and 21 source-cache fields match.
+- Native sequential forward/reverse retargeting, QP assembly, Rust Clarabel,
+  MuJoCo integration, DP merge and SuperLU LQR. All 7890 directional frame states
+  and costs match, followed by all 12 final G1 result fields.
+- PiPlus prepared local-region integration: all 5771 soccer frame states/costs,
+  audit fields and 12 final fields match. The separate dance case preserves the
+  original failure at zero-based frame 2080 (`PrimalInfeasible`) and all preceding
+  states. Preparing the local regions themselves still needs migration.
+- Native correspondence trainer: normalization, sorting, Euclidean/geodesic
+  neighbors, NumPy/Python RNG-compatible augmentation, Torch epoch ordering,
+  model/loss/backprop, AdamW, scheduling, periodic/final checkpoints and 24 slots
+  fields. CPU/CUDA differential cases include single/multiple samples and dynamic
+  surface resampling. The real 4096-point dataset, 1024/512 network and 500 CUDA
+  epochs match checkpoints and exports exactly. These explicit test settings
+  are a correctness fixture, not a production-default or speed claim.
+- Native SMPL-X/robot cold dataset builder: G1 and PiPlus at 4096 points match
+  all 31 fields, including full meshes and sampled face IDs. Surface sampling
+  preserves weighted sampling/FPS and uses the pinned native Embree 4.4.0 for
+  exterior filtering. Other human model/source branches remain unfinished.
+- ELF-only filesystem checks ran G1 source/retarget, GPU training and cold G1
+  dataset construction without an available Python interpreter, module or
+  extension. The tested output fields match their original references. This
+  deployment check has not yet covered every workflow branch.
 
-C++ requires CMake >=3.22, a C++20 compiler, Boost headers, libyaml, minizip/zlib
-and pkg-config. No Python is required to compile or run these native commands.
+Evidence JSON is in [`docs/native_full_evidence`](../docs/native_full_evidence).
+The plan records test scope, review corrections and the unexplained transient
+exterior-filter mismatch observed during integration. No new speedup is claimed.
+
+## Native entrypoints
 
 ```sh
-cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
-cmake --build native/build -j2
-native/build/umr-native inspect-config --root /path/to/HT_UMR /path/to/config.json
-native/build/umr-native copy-cache /path/to/input.npycache /path/to/output.npz
-cargo build --release --locked --manifest-path native/clarabel_runtime/Cargo.toml
+umr-native inspect-config --root ROOT CONFIG
+umr-native build-correspondence --root ROOT --config CONFIG --out DATASET.npz
+umr-native train-correspondence --data DATASET.npz --out-dir TRAIN_DIR --device cuda
+umr-native prepare-source-cache --root ROOT --config CONFIG --source-feature-cache CACHE
+umr-native retarget --root ROOT --config CONFIG --out RESULT.npz
 ```
 
-Optional native dependency probes use `MUJOCO_ROOT`, `UMR_PROBE_TORCH` and
-`ATEN_ROOT`; see CMakeLists.txt. Offline differential scripts are in
-`scripts/benchmarks/native_workflow/`; Python there is the original oracle, not
-a native runtime dependency. Machine-readable evidence is under
-`docs/native_full_evidence/`.
+The trainer accepts the original training CLI options. Retarget supports the
+migrated original retarget options and optional `--source-feature-cache`.
+PiPlus prepared-region runs additionally use `--local-region-prepared` and
+`--local-region-audit-dir`; `--trajectory-trace` records differential diagnostics.
+Cold building and training are native stages; automatic cold orchestration and
+cache compatibility/reuse are still being migrated.
 
-## Remaining gates — not removed from scope
+## Building and native dependencies
 
-Structured/object dtype and legacy pickle/joblib input, less common YAML tags,
-non-string keys/cyclic aliases/timestamps, full CLI/helper behavior, raw source
-readers, models/preprocessing, correspondence construction/training, complete
-residual/constraint and trajectory loops, postprocessing, batch scheduling and
-rendering remain unfinished. Source cache chunk-view APIs and arbitrary-stride
-array writing still need migration. Generic non-array ZIP members and legacy
-ZIP-name encodings need compatibility work. Known gaps must not be treated as
-accepted behavior changes; do not use this experimental runtime as a production
-replacement yet.
+CMake >=3.22, C++20, Rust, Boost, libyaml, minizip/zlib, libxml2 and OpenSSL are
+required, plus the pinned native numerical libraries for the enabled stages.
+See `CMakeLists.txt`, `dependencies.json`, and the plan for options and ABI gates.
+`UMR_EMBREE_LIBRARY` selects native Embree 4.4.0; vendored headers match the
+verified official Linux release ABI. Full training deployment must include
+cuDNN component libraries loaded by `dlopen`, not just libraries listed by ldd.
+No Python interpreter is required for native compilation or execution.
 
-The standalone Rust replay does not establish equivalence for all wheel compile
-features or every cone/setting; unused Python/SDP/Pardiso/buildinfo features are
-not reproduced. It also does not establish PiPlus full-trajectory behavior.
-The original Python pipeline and its existing acceleration paths are unchanged.
+The `.py` files under `scripts/benchmarks/native_workflow` are offline tests and
+schema-generation tools. They execute the original implementation for comparison;
+they are not runtime adapters, callbacks or prerequisite user-data converters.
+The original Python workflow is retained as the reference during migration.
 
-Complete workflow groups verified: **0/10** inventory groups. No new end-to-end
-speedup, single-/multi-worker throughput gain or complete native migration is
-claimed by this checkpoint.
+## Remaining acceptance work
 
-## In-progress native frame runtime
-
-The new `umr-solver` owns the Rust Clarabel C ABI lifecycle; `umr-numerics`
-preserves the pinned NumPy/OpenBLAS operation dispatch and indirect sort order.
-`umr-kinematics` implements grouped slot transforms, per-linearization caches,
-MuJoCo Jacobians, joint bounds and collision rows. `umr-frame` now assembles
-residuals/constraints, solves, integrates and clamps each iteration in C++.
-The trajectory owner and bidirectional DP are being integrated and tested.
-
-Evidence so far: 3964 solver C ABI replay cases; 46 matmul cases; 209 sort/
-partition cases; 20 kinematics/bounds/ground/self-collision cases; 64 synthetic
-frame configurations with three iterations each. Three actual G1 frames (15,
-1, 1 iterations) match every captured J, residual, dq, integrated qpos and cost
-bit for bit. These are component/short-frame checks, **not complete trajectory
-or full workflow acceptance**. Native source preparation, training, full
-trajectory postprocessing and production batch integration remain pending.
-
-Subsequent full cached-source verification: all 3945 G1 frames in both directions
-(7890 frame calls) match original float64 states and costs exactly, followed by
-exact DP scores/selection and exact final float32 qpos after native SuperLU LQR.
-See `full_directional_raw_parity.json`, `full_dp_parity.json`, and
-`g1_final_qpos_parity.json`. The native slots NPZ/config-driven robot binding also
-matches all 4096 original slot geom IDs, local points and normals. This is still
-not raw-to-output workflow acceptance: reference normal setup, source model /
-feature computation, correspondence training and other workflow groups remain
-under migration. No speedup claim is made from these correctness runs.
+All original source/model formats, shared-beta transfer, complete CLI/error
+compatibility, PiPlus preparation, automatic stage orchestration/reuse, batch
+workers/admission/retry/resume/storage lifecycle, rendering, clean deployment of
+all branches and the final full-trajectory timing matrix remain in scope.
+Complete workflow groups accepted: **0/10**. A passing default path does not
+accept an unimplemented branch. Keep initialization/JIT separate, warm each
+algorithm and exclude rendering when the final performance comparison is run.

@@ -373,3 +373,28 @@ noise, dropout, permutation and post-call RNG state, including empty-keep
 failure), up to 4096 points. The final storage correction passed a fresh
 interpreter-free full G1 cached solve; all twelve output fields remain exact.
 Six native CTest checks pass, including local-region label boundary rejection.
+
+### Training and cold dataset checkpoint (2026-12-01, not whole-workflow acceptance)
+
+- Native `train-correspondence` now owns dataset reading, normalization/sorting, Euclidean/geodesic graphs, legacy NumPy/Python augmentation RNG, Torch epoch ordering, model/loss/backprop, AdamW, cosine scheduling, periodic/final checkpoint and all 24 slots fields. Native checkpoint ZIP/pickle is readable by original `torch.load`; no Python executes in the runtime.
+- Full CLI oracle: CPU/CUDA x three batch/scheduler/normalization combinations, three epochs each, exact latest/final checkpoints and slots. Another six cases include per-epoch dynamic resampling and geodesic graphs. Another six use the real SMPL-X/G1 meshes, including Embree first-hit filtering.
+- Production-sized oracle: real 4096-point G1 correspondence dataset, latent 1024/hidden 512, CUDA, batch 2, 500 epochs, cosine schedule; epoch 250 and epoch 500 checkpoint/model/optimizer/scheduler plus all slots fields exact. This is a correctness fixture, not a speed result or a claim that these override flags are original production defaults.
+- Model/AdamW standalone 10 cases, geometry 77 cases, epoch order/schedule 18 cases, surface sampling 20 cases including real meshes. Training args four fixtures plus existing retarget argument regression passed.
+- Isolated GPU trainer ran with only native ELF libraries, the data file and output directory mounted. cuDNN components loaded by `dlopen` are explicitly included (ldd alone missed them). No interpreter/modules/extensions were available. All 24 final slots fields matched the original. This does not yet establish isolated cold builder/full pipeline or all source formats.
+- Native cold dataset builder command is added for SMPL-X human templates and configured robot mesh sampling. G1 passed all 31 fields at 256 and full 4096 points; PiPlus passed all 31 at 256 points. Other model/source branches, reuse/invalidation and orchestration are still unfinished.
+- Review caught unchecked Embree allocation handles and constructor leaks; corrected with RAII and allocation checks, reviewed again. Fault injection remains unrun.
+- A transient real-G1 first-hit mask discrepancy (53 sampled candidates) occurred during initial integration. After rebuilding with verified official release headers, inputs and 465244 ray hits matched, six independent mask runs matched, full sampling and dynamic training matched. The causal explanation of that earlier mismatch is NOT proven; retain this fact and do not call it a numerically proven header fix.
+- Embree headers are from the exact official 4.4.0 Linux release used by embreex 4.4.0.post1, archive SHA256 verified. Link only native libembree4, never the Python extension.
+- Original trainer has no resume/load-checkpoint CLI; preserve its actual fresh-training/checkpoint-export contract. Batch resume/reuse remains required. Do not add an invented training-resume requirement.
+- Overall acceptance remains incomplete: full batch lifecycle, visualization, all reader/model branches, PiPlus preparation and final timing matrix are still pending. No final migration-complete or speed claim.
+
+Further cold-stage checks: full 4096-point PiPlus dataset also matches all 31
+fields. G1 cold builder passed in the ELF-only filesystem with all 31 fields
+exact. A separate 500-epoch training run on the freshly built G1 dataset passed
+all checkpoint/slots comparisons (the earlier historical dataset is not assumed
+to be identical). Linking training/Embree into the executable retained all 12
+full-trajectory G1 result fields in a fresh isolated cached-source regression.
+Dataset review found explicit human-slot aliases, optional missing gender models,
+and scalar/nested beta coercion differences. All three were corrected and four
+end-to-end builder regression fixtures passed. Other-source implementations and
+full orchestration remain unfinished.

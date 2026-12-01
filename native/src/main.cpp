@@ -2,6 +2,10 @@
 #include "umr/array.hpp"
 #include "umr/config.hpp"
 #include <iostream>
+#ifdef UMR_TRAINING_WORKFLOW
+#include "umr/correspondence_dataset.hpp"
+#include "umr/training_workflow.hpp"
+#endif
 #ifdef UMR_RETARGET_WORKFLOW
 #include "umr/retarget.hpp"
 #endif
@@ -50,6 +54,30 @@ umr::Value workflow_arguments(const std::vector<std::string> &cli,
 } // namespace
 int main(int argc, char **argv) {
   try {
+#ifdef UMR_TRAINING_WORKFLOW
+    if (argc == 8 && std::string_view(argv[1]) == "build-correspondence" &&
+        std::string_view(argv[2]) == "--root" &&
+        std::string_view(argv[4]) == "--config" &&
+        std::string_view(argv[6]) == "--out") {
+      auto config = umr::load_config(argv[5], argv[3]);
+      umr::build_correspondence_dataset(config, argv[3], argv[7]);
+      return 0;
+    }
+    if (argc >= 2 && std::string_view(argv[1]) == "train-correspondence") {
+      std::vector<std::string> args;
+      for (int i = 2; i < argc; ++i)
+        args.emplace_back(argv[i]);
+      umr::train_correspondence(umr::parse_training_arguments(args));
+      return 0;
+    }
+#endif
+    if (argc >= 2 && std::string_view(argv[1]) == "inspect-training-args") {
+      std::vector<std::string> args;
+      for (int i = 2; i < argc; ++i)
+        args.emplace_back(argv[i]);
+      std::cout << umr::parse_training_arguments(args).json() << '\n';
+      return 0;
+    }
 #ifdef UMR_SOURCE_WORKFLOW
     if (argc >= 5 && std::string_view(argv[1]) == "prepare-source-cache" &&
         std::string_view(argv[2]) == "--root") {

@@ -18,7 +18,7 @@
       "cxx11_abi": 1,
       "probe": "passed CPU/CUDA matrix and hidden-venv execution",
       "link_requirement": "retain libtorch_cuda registration with --no-as-needed",
-      "full_model_training_equivalence": "pending"
+      "full_model_training_equivalence": "SMPL-X CPU/CUDA and 500-epoch correspondence training exact on pinned fixtures; other body models and all workflow branches pending"
     },
     "clarabel": {
       "version": "0.11.1",
@@ -54,9 +54,18 @@
     "config": {
       "implementation": "native ordered Value; decimal arbitrary integers; libyaml 0.2.2; Boost multiprecision headers",
       "status": "20 synthetic config cases and 21 repository JSON configs pass; full YAML/schema/CLI coverage pending"
+    },
+    "embree": {
+      "version": "4.4.0",
+      "baseline_binding": "embreex 4.4.0.post1 / trimesh 5.2.2",
+      "native_library_sha256": "aa4eb9d81e30237d032418832efd9caee19bead50f49939fb08347a053898c7a",
+      "release_header_archive_sha256": "cb3d4402537fc9165c76c3316b8953dcfea523cd1eaf588e2de7639864ee3c57",
+      "link": "native libembree4 only; no Python extension",
+      "status": "20 surface fixtures, G1/PiPlus full4096 dataset fields and dynamic training exact; early transient mismatch documented in plan"
     }
   },
   "fingerprints": "../docs/native_full_evidence/sha256.txt",
   "final_native_only_rootfs": "not yet tested",
-  "native_config_storage_rootfs": "passed ELF-dependency-only filesystem without Python executable/libpython; full workflow still pending"
+  "native_config_storage_rootfs": "passed ELF-dependency-only filesystem without Python executable/libpython; full workflow still pending",
+  "native_stage_rootfs": "G1 source/retarget, cold dataset builder and GPU trainer passed ELF-only filesystem checks; all-branch deployment still pending"
 }

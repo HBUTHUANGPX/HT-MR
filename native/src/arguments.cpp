@@ -28,9 +28,8 @@ Value evaluate(const Value &expression,
   return p ? *p : evaluate(*expression.find("fallback"), sections);
 }
 } // namespace
-Value parse_retarget_arguments(const std::vector<std::string> &argv,
-                               const std::filesystem::path &root) {
-  auto schema = parse_json(schema_text);
+Value parse_schema_arguments(const std::vector<std::string> &argv,
+                             const Value &schema) {
   Value out = Value::object();
   std::map<std::string, const Value *> flags;
   for (auto &spec : schema.find("flags")->items) {
@@ -113,6 +112,12 @@ Value parse_retarget_arguments(const std::vector<std::string> &argv,
         out.find(spec.find("dest")->text)->kind == Value::Kind::Null)
       throw Error("ArgumentError",
                   "required argument: " + spec.find("flags")->items[0].text);
+  return out;
+}
+Value parse_retarget_arguments(const std::vector<std::string> &argv,
+                               const std::filesystem::path &root) {
+  auto schema = parse_json(schema_text);
+  auto out = parse_schema_arguments(argv, schema);
   auto config = load_config(out.find("config")->text, root);
   out.set("config_data", config);
   auto robot = robot_config(config);
@@ -168,5 +173,11 @@ Value parse_retarget_arguments(const std::vector<std::string> &argv,
        (root / ("output/" + name + "_retarget/smpl_motion_" + name + ".npz"))
            .string());
   return out;
+}
+Value parse_training_arguments(const std::vector<std::string> &argv) {
+  const char *schema =
+#include "umr/training_argument_schema.inc"
+      ;
+  return parse_schema_arguments(argv, parse_json(schema));
 }
 } // namespace umr

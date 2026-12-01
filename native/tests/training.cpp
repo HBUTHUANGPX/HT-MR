@@ -1,5 +1,7 @@
 #include "umr/training.hpp"
+#include "umr/arguments.hpp"
 #include "umr/smplx.hpp"
+#include "umr/training_checkpoint.hpp"
 #include <ATen/Parallel.h>
 #include <map>
 #include <torch/utils.h>
@@ -60,5 +62,12 @@ int main(int argc, char **argv) {
       add(prefix + ".counter", state.step);
     }
   }
+  auto args = umr::parse_training_arguments(
+      {"--epochs", "4", "--lr-scheduler", "none", "--device", argv[3]});
+  umr::save_training_checkpoint(
+      std::string(argv[2]) + ".pt", model, optimizer, args,
+      {"smplx_neutral", "unitree_g1"},
+      at::arange(input.at("template").size(0), at::kInt), input.at("edges"), 1,
+      .003);
   umr::save_cache(argv[2], result);
 }

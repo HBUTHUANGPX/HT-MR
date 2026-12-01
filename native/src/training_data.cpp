@@ -1,6 +1,8 @@
 #include "umr/training_data.hpp"
 #include "umr/value.hpp"
+#include <ATen/CPUGeneratorImpl.h>
 #include <cmath>
+#include <numbers>
 extern "C" {
 void cblas_sgemm64_(int, int, int, int64_t, int64_t, int64_t, float,
                     const float *, int64_t, const float *, int64_t, float,
@@ -59,5 +61,32 @@ at::Tensor augment_correspondence(at::Tensor target, LegacyRandom &numpy,
     for (int k = 0; k < 3; ++k)
       out[i * 3 + k] = data[order[i] * 3 + k];
   return result;
+}
+at::Tensor training_epoch_order(int64_t samples) {
+  if (samples <= 0)
+    throw Error("ValueError", "num_samples should be a positive integer value");
+  // DataLoader consumes a base seed before RandomSampler draws its own seed.
+  (void)at::empty({}, at::kLong).random_().item<int64_t>();
+  int64_t seed = at::empty({}, at::kLong).random_().item<int64_t>();
+  auto generator = at::make_generator<at::CPUGeneratorImpl>(uint64_t(seed));
+  auto order =
+      at::randperm(samples, generator, at::TensorOptions().dtype(at::kLong));
+  // RandomSampler generates the final remainder permutation even when the
+  // remainder is empty. It affects only its private generator, not global RNG.
+  (void)at::randperm(samples, generator, at::TensorOptions().dtype(at::kLong));
+  return order;
+}
+double cosine_learning_rate(double current, double base, double minimum,
+                            int64_t period, int64_t epoch) {
+  if (epoch == 0)
+    return current;
+  if (period == 0)
+    throw Error("ZeroDivisionError", "integer modulo by zero");
+  constexpr double pi = std::numbers::pi;
+  if ((epoch - 1 - period) % (2 * period) == 0)
+    return current + (base - minimum) * (1. - std::cos(pi / period)) / 2.;
+  return (1. + std::cos(pi * epoch / period)) /
+             (1. + std::cos(pi * (epoch - 1) / period)) * (current - minimum) +
+         minimum;
 }
 } // namespace umr

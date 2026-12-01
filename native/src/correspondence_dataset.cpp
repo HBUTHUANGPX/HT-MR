@@ -1,0 +1,416 @@
+#include "umr/correspondence_dataset.hpp"
+#include "umr/motion.hpp"
+#include "umr/pickle.hpp"
+#include "umr/source_setup.hpp"
+#include "umr/training_surface.hpp"
+#include <ATen/core/grad_mode.h>
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <iomanip>
+#include <iostream>
+#include <memory>
+#include <openssl/sha.h>
+#include <optional>
+#include <sstream>
+namespace umr {
+namespace {
+double number(const Value &v) {
+  return v.kind == Value::Kind::Float  ? v.real
+         : v.kind == Value::Kind::Bool ? v.boolean
+                                       : std::stod(v.text);
+}
+double num(const Value &v, const char *k, double fallback) {
+  auto *p = v.find(k);
+  return p ? number(*p) : fallback;
+}
+std::string text(const Value &v, const char *k, std::string fallback = {}) {
+  auto *p = v.find(k);
+  return p ? p->text : fallback;
+}
+bool boolean(const Value *v, bool fallback) {
+  if (!v || v->kind == Value::Kind::Null)
+    return fallback;
+  if (v->kind != Value::Kind::String)
+    return v->truth();
+  auto s = v->text;
+  auto first = s.find_first_not_of(" \r\n\t"),
+       last = s.find_last_not_of(" \r\n\t");
+  s = first == std::string::npos ? "" : s.substr(first, last - first + 1);
+  for (auto &c : s)
+    c = std::tolower(static_cast<unsigned char>(c));
+  return s != "" && s != "0" && s != "false" && s != "off" && s != "no";
+}
+std::vector<size_t> flatten_beta(const Value &v, std::vector<float> &out) {
+  if (v.kind != Value::Kind::Array) {
+    out.push_back(v.kind == Value::Kind::Null ? NAN : float(number(v)));
+    return {};
+  }
+  std::vector<size_t> child_shape;
+  for (size_t i = 0; i < v.items.size(); ++i) {
+    auto shape = flatten_beta(v.items[i], out);
+    if (i && shape != child_shape)
+      throw Error("ValueError", "setting an array element with a sequence");
+    child_shape = std::move(shape);
+  }
+  child_shape.insert(child_shape.begin(), v.items.size());
+  return child_shape;
+}
+at::Tensor beta_array(const Value &v) {
+  std::vector<float> b;
+  if (v.kind != Value::Kind::Null)
+    flatten_beta(v, b);
+  b.resize(10, 0.f);
+  return at::from_blob(b.data(), {10}, at::kFloat).clone();
+}
+struct Template {
+  std::string type, gender, name;
+  at::Tensor betas;
+};
+Template template_config(const Value &config,
+                         const std::filesystem::path &root) {
+  auto t = config_section(config, "smpl_template");
+  Template result{
+      text(t, "type", "smplx"), text(t, "gender", "neutral"), {}, at::Tensor()};
+  for (auto &c : result.gender)
+    c = std::tolower(static_cast<unsigned char>(c));
+  auto source = text(t, "source", "motion");
+  bool use = boolean(t.find("use_betas"), true);
+  if (use && source == "motion") {
+    auto motion = config_section(config, "motion");
+    auto path = resolve_path(text(motion, "data"), config, root);
+    if (!text(motion, "data").empty() && std::filesystem::exists(path)) {
+      auto selection = select_smpl_motion(path, text(motion, "seq_key"),
+                                          num(motion, "seq_index", 0));
+      auto b =
+          selection.second.betas.reshape({-1}).slice(0, 0, 10).to(at::kFloat);
+      if (b.numel() < 10)
+        b = at::constant_pad_nd(b, {0, 10 - b.numel()}, 0);
+      bool zero = true;
+      for (int i = 0; i < 10; ++i)
+        zero &= std::abs(b.data_ptr<float>()[i]) <= 1e-8;
+      if (!zero)
+        result.betas = b;
+      if (boolean(t.find("use_gender"), true))
+        result.gender = selection.second.gender;
+    }
+  } else if (use && (source == "manual" || source == "config")) {
+    auto *p = t.find("betas");
+    if (!p)
+      p = t.find("beta");
+    if (p && p->kind != Value::Kind::Null)
+      result.betas = beta_array(*p);
+  } else if (use && t.find("betas"))
+    result.betas = beta_array(*t.find("betas"));
+  result.name = text(t, "name");
+  if (result.name.empty() || result.name == "auto") {
+    result.name = result.type + "_" + result.gender;
+    if (result.betas.defined()) {
+      unsigned char digest[SHA_DIGEST_LENGTH];
+      SHA1(reinterpret_cast<unsigned char *>(result.betas.data_ptr<float>()),
+           40, digest);
+      std::ostringstream out;
+      for (auto b : digest)
+        out << std::hex << std::setw(2) << std::setfill('0') << int(b);
+      result.name += "_betas_" + out.str().substr(0, 10);
+    }
+  }
+  return result;
+}
+struct Sample {
+  std::string name, center;
+  at::Tensor points, vertices, faces, ids, offset, betas;
+};
+at::Tensor vector_points(const std::vector<Float3> &v) {
+  return at::from_blob(const_cast<Float3 *>(v.data()), {int64_t(v.size()), 3},
+                       at::kFloat)
+      .clone();
+}
+at::Tensor vector_faces(const std::vector<Face> &v) {
+  return at::from_blob(const_cast<Face *>(v.data()), {int64_t(v.size()), 3},
+                       at::kInt)
+      .clone();
+}
+std::optional<Sample> human_sample(const Value &spec, const std::string &gender,
+                                   const SurfaceSamplingOptions &options,
+                                   const std::string &center, double ratio,
+                                   const Value &config,
+                                   const std::filesystem::path &root) {
+  auto type = text(spec, "type", "smplx");
+  if (type != "smplx")
+    throw Error("ValueError",
+                "Native correspondence model path pending: " + type);
+  auto path = resolve_path(
+      text(spec, "dir", text(config, (type + "_model_dir").c_str(), "smpl")),
+      config, root);
+  auto *beta = spec.find("betas");
+  auto b = beta && beta->kind != Value::Kind::Null
+               ? beta_array(*beta)
+               : at::zeros({10}, at::kFloat);
+  at::NoGradGuard guard;
+  BodyOutput body;
+  Sample sample;
+  try {
+    SmplxModel model(path, at::kCPU, gender);
+    body = model.forward(b.unsqueeze(0), at::zeros({1, 66}, at::kFloat),
+                         at::zeros({1, 3}, at::kFloat));
+    sample.vertices = body.vertices[0].contiguous();
+    sample.faces = model.faces().to(at::kInt).cpu();
+  } catch (const std::exception &error) {
+    std::cout << "[Dataset] Skip " << type << "_" << gender << ": "
+              << error.what() << "\n";
+    return std::nullopt;
+  }
+  sample.offset = at::zeros({3}, at::kFloat);
+  sample.center = center;
+  if (center == "bbox_ratio") {
+    auto low = std::get<0>(sample.vertices.min(0)),
+         high = std::get<0>(sample.vertices.max(0));
+    sample.offset = .5 * (low + high);
+    auto *l = low.data_ptr<float>();
+    auto *h = high.data_ptr<float>();
+    sample.offset.data_ptr<float>()[1] =
+        double(l[1]) + ratio * double(h[1] - l[1]);
+    std::ostringstream s;
+    s << "bbox_ratio_" << std::fixed << std::setprecision(6) << ratio;
+    sample.center = s.str();
+  } else if (center == "pelvis" || center == "spine1")
+    sample.offset = body.joints[0][center == "pelvis" ? 0 : 3].clone();
+  else if (center != "model_origin")
+    throw Error("KeyError", center);
+  sample.vertices = sample.vertices - sample.offset.unsqueeze(0);
+  auto sampled =
+      sample_training_surface(sample.vertices, sample.faces, options);
+  sample.points = sampled.first;
+  sample.ids = sampled.second;
+  sample.betas =
+      beta && beta->kind != Value::Kind::Null ? b : at::empty({0}, at::kFloat);
+  sample.name = type + "_" + gender;
+  return sample;
+}
+Value sample_qpos(const Value &robot, const std::string &pose) {
+  auto *p = robot.find(pose + "_qpos");
+  if (!p || p->kind == Value::Kind::Null) {
+    if (pose != "default" && pose != "none" && pose != "raw" && pose != "off")
+      p = robot.find("tpose_qpos");
+    else
+      p = nullptr;
+  }
+  if (!p || p->kind == Value::Kind::Null)
+    return Value::object();
+  if (p->kind != Value::Kind::Object)
+    throw Error("ValueError", "robot pose qpos must be an object");
+  return *p;
+}
+Sample robot_sample(const Value &robot, const Value &qpos,
+                    const std::string &pose, const std::filesystem::path &xml,
+                    const std::string &center,
+                    const SurfaceSamplingOptions &o) {
+  char error[4096];
+  std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
+      mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
+  if (!model)
+    throw Error("ValueError", error);
+  std::unique_ptr<mjData, decltype(&mj_deleteData)> data(
+      mj_makeData(model.get()), mj_deleteData);
+  auto reset = text(robot, "reset_key");
+  if (reset.empty())
+    mj_resetData(model.get(), data.get());
+  else {
+    int id = mj_name2id(model.get(), mjOBJ_KEY, reset.c_str());
+    if (id < 0)
+      throw Error("ValueError", "Keyframe not found: " + reset);
+    mj_resetDataKeyframe(model.get(), data.get(), id);
+  }
+  if (pose != "default" && pose != "none" && pose != "raw" && pose != "off") {
+    for (auto &[name, value] : qpos.entries) {
+      int id = mj_name2id(model.get(), mjOBJ_JOINT, name.c_str());
+      if (id >= 0)
+        data->qpos[model->jnt_qposadr[id]] = number(value);
+    }
+    auto mimic = config_section(robot, "mimic_qpos");
+    for (auto &[name, spec] : mimic.entries) {
+      std::string source;
+      double multiplier = 1.;
+      if (spec.kind == Value::Kind::Object) {
+        source = text(spec, "source");
+        multiplier = num(spec, "multiplier", 1.);
+      } else if (spec.kind == Value::Kind::Array && spec.items.size() == 2) {
+        source = spec.items[0].text;
+        multiplier = number(spec.items[1]);
+      }
+      int a = mj_name2id(model.get(), mjOBJ_JOINT, name.c_str()),
+          b = mj_name2id(model.get(), mjOBJ_JOINT, source.c_str());
+      if (a >= 0 && b >= 0)
+        data->qpos[model->jnt_qposadr[a]] =
+            multiplier * data->qpos[model->jnt_qposadr[b]];
+    }
+  }
+  mj_forward(model.get(), data.get());
+  auto mesh = collect_root_mesh(model.get(), data.get(),
+                                surface_geoms(model.get(), "auto"),
+                                Value::string(center));
+  Sample s;
+  s.name = text(robot, "slot_name", text(robot, "name"));
+  s.center = center;
+  s.vertices = vector_points(mesh.mesh.vertices);
+  s.faces = vector_faces(mesh.mesh.faces);
+  if (boolean(robot.find("to_smpl_frame"), true))
+    s.vertices = s.vertices.index_select(1, at::tensor({1, 2, 0}, at::kLong));
+  auto sampled = sample_training_surface(s.vertices, s.faces, o);
+  s.points = sampled.first;
+  s.ids = sampled.second;
+  s.offset = at::zeros({3}, at::kFloat);
+  s.betas = at::empty({0}, at::kFloat);
+  return s;
+}
+} // namespace
+void build_correspondence_dataset(const Value &config,
+                                  const std::filesystem::path &root,
+                                  const std::filesystem::path &output) {
+  auto corr = config_section(config, "correspondence"),
+       dataset = config_section(corr, "dataset"), robot = robot_config(config);
+  auto t = template_config(config, root);
+  SurfaceSamplingOptions options;
+  options.points = num(dataset, "num_points", 4096);
+  options.seed = num(dataset, "seed", 0);
+  options.oversample = num(dataset, "surface_oversample_ratio", 8);
+  options.curvature_weight = num(dataset, "surface_curvature_weight", 0.);
+  options.curvature_power = num(dataset, "surface_curvature_power", 1.);
+  auto center = text(dataset, "smpl_center", "spine1");
+  double ratio = num(dataset, "bbox_center_ratio", .45);
+  auto base_seed = options.seed;
+  Value specs = Value::array();
+  if (auto *p = dataset.find("smpl_models"); p && p->kind != Value::Kind::Null)
+    specs = *p;
+  else {
+    auto v = Value::object();
+    v.set("type", Value::string("smplx"));
+    v.set("dir", Value::string(text(config, "smplx_model_dir", "smpl")));
+    specs.items.push_back(v);
+  }
+  if (specs.kind != Value::Kind::Array)
+    throw Error("ValueError",
+                "correspondence.dataset.smpl_models must be a list.");
+  if (t.betas.defined()) {
+    auto spec = Value::object(), genders = Value::array(),
+         betas = Value::array();
+    genders.items.push_back(Value::string(t.gender));
+    for (int i = 0; i < 10; ++i)
+      betas.items.push_back(Value::floating(t.betas.data_ptr<float>()[i]));
+    spec.set("type", Value::string(t.type));
+    spec.set("dir",
+             Value::string(text(config, (t.type + "_model_dir").c_str(),
+                                text(config, "smplx_model_dir", "smpl"))));
+    spec.set("genders", genders);
+    spec.set("betas", betas);
+    spec.set("name", Value::string(t.name));
+    specs.items = {spec};
+  }
+  std::vector<Sample> samples;
+  for (size_t i = 0; i < specs.items.size(); ++i) {
+    auto &spec = specs.items[i];
+    Value genders = Value::array();
+    genders.items.push_back(Value::string("neutral"));
+    if (auto *p = spec.find("genders"))
+      genders = *p;
+    for (size_t j = 0; j < genders.items.size(); ++j) {
+      options.seed = base_seed + 1000 * (i + 1) + 100 * j;
+      auto sample = human_sample(spec, genders.items[j].text, options, center,
+                                 ratio, config, root);
+      if (!sample)
+        continue;
+      auto name = text(spec, "name");
+      if (!name.empty())
+        sample->name = genders.items.size() == 1
+                           ? name
+                           : name + "_" + genders.items[j].text;
+      samples.push_back(std::move(*sample));
+    }
+  }
+  auto expected = text(corr, "smpl_name", "auto");
+  if (expected == "auto")
+    expected = t.name;
+  if (std::none_of(samples.begin(), samples.end(),
+                   [&](auto &s) { return s.name == expected; }))
+    throw Error("RuntimeError",
+                "Required human template could not be built: " + expected);
+  auto pose = t.type == "soma" ? "tpose" : text(robot, "sample_pose", "tpose");
+  auto qpos = sample_qpos(robot, pose);
+  auto retarget_center = text(robot, "point_cloud_center"),
+       robot_center = text(robot, "sample_point_cloud_center", retarget_center);
+  auto xml = resolve_path(text(robot, "xml"), config, root);
+  options.seed = base_seed + 9000;
+  options.exterior = boolean(dataset.find("exterior_surface"), true);
+  options.exterior_method = text(dataset, "exterior_method", "first_hit");
+  options.occlusion_distance = num(dataset, "exterior_occlusion_distance", .12);
+  options.ray_distance = num(dataset, "exterior_ray_distance", 0.);
+  samples.push_back(
+      robot_sample(robot, qpos, pose, xml, robot_center, options));
+  Cache fields;
+  auto add = [&](const std::string &key, at::Tensor v) {
+    fields.emplace_back(key, tensor_array(v));
+  };
+  auto string = [&](const char *key, const std::string &v) {
+    fields.emplace_back(key, unicode_scalar(v));
+  };
+  auto integer = [&](const char *key, int64_t v) {
+    add(key, at::scalar_tensor(v, at::kInt));
+  };
+  auto real = [&](const char *key, double v) {
+    add(key, at::scalar_tensor(v, at::kFloat));
+  };
+  std::vector<std::string> names, centers;
+  std::vector<at::Tensor> points, offsets;
+  for (auto &s : samples) {
+    names.push_back(s.name);
+    centers.push_back(s.center);
+    points.push_back(s.points);
+    offsets.push_back(s.offset);
+  }
+  fields.emplace_back("names", unicode_strings(names));
+  add("points", at::stack(points));
+  add("root_offsets", at::stack(offsets));
+  fields.emplace_back("center_modes", unicode_strings(centers));
+  integer("num_points", options.points);
+  integer("seed", base_seed);
+  integer("surface_oversample_ratio", options.oversample);
+  real("surface_curvature_weight", options.curvature_weight);
+  real("surface_curvature_power", options.curvature_power);
+  real("bbox_center_ratio", ratio);
+  fields.emplace_back(
+      "robot_exterior_surface",
+      make_array("|b1", {}, false, {std::byte(options.exterior)}));
+  real("robot_exterior_occlusion_distance", options.occlusion_distance);
+  string("robot_exterior_method", options.exterior_method);
+  real("robot_exterior_ray_distance", options.ray_distance);
+  string("custom_robot_name", samples.back().name);
+  string("custom_robot_xml", xml.string());
+  string("custom_robot_point_cloud_center", robot_center);
+  string("custom_robot_retarget_point_cloud_center", retarget_center);
+  string("custom_robot_root_body", robot_center);
+  string("custom_robot_retarget_root_body", retarget_center);
+  string("custom_robot_sample_pose", pose);
+  std::vector<std::string> qnames;
+  std::vector<float> qvalues;
+  for (auto &[name, value] : qpos.entries) {
+    qnames.push_back(name);
+    qvalues.push_back(number(value));
+  }
+  fields.emplace_back("custom_robot_sample_qpos_names",
+                      object_string_array(qnames));
+  add("custom_robot_sample_qpos_values",
+      at::from_blob(qvalues.data(), {int64_t(qvalues.size())}, at::kFloat)
+          .clone());
+  for (size_t i = 0; i < samples.size(); ++i) {
+    auto &s = samples[i];
+    auto suffix = std::to_string(i);
+    add("mesh_vertices_" + suffix, s.vertices);
+    add("mesh_faces_" + suffix, s.faces);
+    add("sample_face_ids_" + suffix, s.ids);
+    add("betas_" + suffix, s.betas);
+  }
+  std::filesystem::create_directories(output.parent_path());
+  save_result_npz(output, fields, true);
+}
+} // namespace umr

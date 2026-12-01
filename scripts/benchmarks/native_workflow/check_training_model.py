@@ -46,6 +46,17 @@ with tempfile.TemporaryDirectory() as tmp:
                         for label,field in [('average','exp_avg'),('square','exp_avg_sq'),('counter','step')]:expected[prefix+'.'+label]=optimizer.state[param][field].detach().cpu().numpy().copy()
                 if device=="cuda":torch.cuda.empty_cache()
                 subprocess.run([sys.argv[1],str(p/'input.npz'),str(p/'output.npz'),device,str(latent),str(hidden),str(int(zero))],check=True)
+                checkpoint=torch.load(str(p/'output.npz')+'.pt',weights_only=False)
+                state=model.state_dict()
+                assert checkpoint['model']._metadata==state._metadata
+                assert list(checkpoint['model'])==list(state)
+                for key,value in state.items():assert torch.equal(checkpoint['model'][key].cpu(),value.cpu()),('checkpoint',key)
+                assert checkpoint['optimizer']['param_groups']==optimizer.state_dict()['param_groups']
+                for index,fields in optimizer.state_dict()['state'].items():
+                    for key,value in fields.items():assert torch.equal(checkpoint['optimizer']['state'][index][key].cpu(),value.cpu()),('optimizer checkpoint',index,key)
+                assert isinstance(checkpoint['args']['data'],Path)
+                assert checkpoint['template_sort_index'].dtype==np.int32
+                np.testing.assert_array_equal(checkpoint['template_edge_index'],edges)
                 actual=np.load(p/'output.npz');bad=[]
                 for key,value in expected.items():
                     got=actual[key]
