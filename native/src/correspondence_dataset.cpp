@@ -491,4 +491,173 @@ void build_correspondence_dataset(const Value &config,
   std::filesystem::create_directories(output.parent_path());
   save_result_npz(output, fields, true);
 }
+void build_adapt_correspondence_dataset(const Value &config,
+                                        const std::filesystem::path &root,
+                                        const std::filesystem::path &output) {
+  auto corr = config_section(config, "correspondence"),
+       dataset = config_section(corr, "dataset"),
+       adapt = config_section(config, "adapt"), robot = robot_config(config);
+  auto load = [&](const char *key) {
+    auto p = adapt.find(key);
+    if (!p || p->kind == Value::Kind::Null)
+      throw Error("FileNotFoundError", std::string("AdaPT missing ") + key);
+    auto path = resolve_path(p->text, config, root);
+    if (!std::filesystem::exists(path))
+      throw Error("FileNotFoundError", path.string());
+    return load_cache(path);
+  };
+  auto field = [](const Cache &c, const char *k) -> const Array & {
+    for (auto &[key, v] : c)
+      if (key == k)
+        return v;
+    throw Error("KeyError", k);
+  };
+  auto body = load("source_tpose_npz"), racket = load("racket_tpose_npz");
+  auto body_vertices =
+           array_tensor(field(body, "vertices_world")).to(at::kFloat),
+       body_faces = array_tensor(field(body, "faces")).to(at::kInt),
+       joints = array_tensor(field(body, "joints_world")).to(at::kFloat),
+       racket_vertices =
+           array_tensor(field(racket, "vertices_world")).to(at::kFloat),
+       racket_faces = array_tensor(field(racket, "faces")).to(at::kInt);
+  if (joints.size(0) <= 3)
+    throw Error("IndexError", "AdaPT source T-pose has no spine1 joint");
+  Sample source;
+  source.name = text(adapt, "source_slot_name", "smplx_racket_tpose");
+  source.center = "spine1";
+  source.vertices =
+      at::cat({body_vertices - joints[3], racket_vertices - joints[3]}, 0);
+  source.faces = at::cat({body_faces, racket_faces + body_vertices.size(0)}, 0)
+                     .to(at::kInt);
+  source.offset = at::zeros({3}, at::kFloat);
+  source.betas = at::empty({0}, at::kFloat);
+  SurfaceSamplingOptions options;
+  options.points = num(dataset, "num_points", 4096);
+  options.seed = num(dataset, "seed", 0);
+  options.oversample = num(dataset, "surface_oversample_ratio", 8);
+  options.curvature_weight = num(dataset, "surface_curvature_weight", 0.);
+  options.curvature_power = num(dataset, "surface_curvature_power", 1.);
+  options.exterior = boolean(dataset.find("exterior_surface"), true);
+  options.occlusion_distance = num(dataset, "exterior_occlusion_distance", .12);
+  options.exterior_method = text(dataset, "exterior_method", "first_hit");
+  options.ray_distance = num(dataset, "exterior_ray_distance", 0.);
+  auto base_seed = options.seed;
+  options.seed = base_seed + 1000;
+  auto sampled =
+      sample_training_surface(source.vertices, source.faces, options);
+  source.points = sampled.first.to(at::kFloat);
+  source.ids = sampled.second.to(at::kInt);
+  int64_t source_count =
+      (source.ids >= body_faces.size(0)).sum().item<int64_t>();
+  auto type = text(config_section(config, "smpl_template"), "type", "smplx"),
+       pose = type == "soma" ? "tpose" : text(robot, "sample_pose", "tpose");
+  auto qpos = sample_qpos(robot, pose);
+  auto center = text(robot, "point_cloud_center"),
+       sample_center = text(robot, "sample_point_cloud_center", center);
+  auto xml = resolve_path(text(robot, "xml"), config, root);
+  options.seed = base_seed + 9000;
+  auto target = robot_sample(robot, qpos, pose, xml, sample_center, options);
+  char error[4096];
+  std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
+      mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
+  if (!model)
+    throw Error("ValueError", error);
+  int64_t offset = 0;
+  std::vector<int32_t> ranges;
+  for (int geom : surface_geoms(model.get(), "auto")) {
+    auto mesh = geom_local_mesh(model.get(), geom);
+    const char *gn = mj_id2name(model.get(), mjOBJ_GEOM, geom);
+    int mesh_id = model->geom_dataid[geom];
+    const char *mn =
+        mesh_id >= 0 ? mj_id2name(model.get(), mjOBJ_MESH, mesh_id) : nullptr;
+    std::string names = std::string(gn ? gn : "") + " " + (mn ? mn : "");
+    std::transform(names.begin(), names.end(), names.begin(),
+                   [](unsigned char c) { return std::tolower(c); });
+    int64_t end = offset + mesh.faces.size();
+    if (names.find("racket") != std::string::npos) {
+      ranges.push_back(offset);
+      ranges.push_back(end);
+    }
+    offset = end;
+  }
+  if (ranges.empty())
+    throw Error("ValueError",
+                "No racket geom or mesh found in " + xml.string());
+  if (*std::max_element(ranges.begin(), ranges.end()) > target.faces.size(0))
+    throw Error("ValueError",
+                "Racket face range exceeds the merged robot mesh");
+  auto mask = at::zeros_like(target.ids, at::kBool);
+  for (size_t i = 0; i < ranges.size(); i += 2)
+    mask |= (target.ids >= ranges[i]) & (target.ids < ranges[i + 1]);
+  auto target_count = mask.sum().item<int64_t>();
+  if (!target_count)
+    throw Error("ValueError", "No robot samples landed on racket ranges");
+  Cache fields;
+  auto add = [&](const std::string &k, at::Tensor t) {
+    fields.emplace_back(k, tensor_array(t));
+  };
+  auto str = [&](const char *k, const std::string &v) {
+    fields.emplace_back(k, unicode_scalar(v));
+  };
+  auto integer = [&](const char *k, int64_t v) {
+    add(k, at::scalar_tensor(v, at::kInt));
+  };
+  auto real = [&](const char *k, double v) {
+    add(k, at::scalar_tensor(v, at::kFloat));
+  };
+  fields.emplace_back("names", unicode_strings({source.name, target.name}));
+  add("points", at::stack({source.points, target.points}).to(at::kFloat));
+  add("root_offsets", at::stack({source.offset, target.offset}).to(at::kFloat));
+  fields.emplace_back("center_modes",
+                      unicode_strings({source.center, target.center}));
+  integer("num_points", options.points);
+  integer("seed", base_seed);
+  integer("surface_oversample_ratio", options.oversample);
+  real("surface_curvature_weight", options.curvature_weight);
+  real("surface_curvature_power", options.curvature_power);
+  real("bbox_center_ratio", num(dataset, "bbox_center_ratio", .45));
+  fields.emplace_back(
+      "robot_exterior_surface",
+      make_array("|b1", {}, false, {std::byte(options.exterior)}));
+  real("robot_exterior_occlusion_distance", options.occlusion_distance);
+  str("robot_exterior_method", options.exterior_method);
+  real("robot_exterior_ray_distance", options.ray_distance);
+  str("custom_robot_name", target.name);
+  str("custom_robot_xml", xml.string());
+  for (auto k : {"custom_robot_point_cloud_center",
+                 "custom_robot_retarget_point_cloud_center",
+                 "custom_robot_root_body", "custom_robot_retarget_root_body"})
+    str(k, center);
+  str("custom_robot_sample_pose", "tpose");
+  auto recorded_qpos = sample_qpos(robot, "tpose");
+  std::vector<std::string> names;
+  std::vector<float> values;
+  for (auto &[name, value] : recorded_qpos.entries) {
+    names.push_back(name);
+    values.push_back(number(value));
+  }
+  fields.emplace_back("custom_robot_sample_qpos_names",
+                      object_string_array(names));
+  add("custom_robot_sample_qpos_values",
+      at::from_blob(values.data(), {int64_t(values.size())}, at::kFloat)
+          .clone());
+  integer("source_racket_sample_count", source_count);
+  integer("robot_racket_sample_count", target_count);
+  integer("source_racket_face_start", body_faces.size(0));
+  add("robot_racket_face_ranges",
+      at::from_blob(ranges.data(), {int64_t(ranges.size() / 2), 2}, at::kInt)
+          .clone());
+  std::vector<Sample> samples{source, target};
+  for (size_t i = 0; i < samples.size(); ++i) {
+    auto suffix = std::to_string(i);
+    auto &s = samples[i];
+    add("mesh_vertices_" + suffix, s.vertices.to(at::kFloat));
+    add("mesh_faces_" + suffix, s.faces.to(at::kInt));
+    add("sample_face_ids_" + suffix, s.ids.to(at::kInt));
+    add("betas_" + suffix, s.betas.to(at::kFloat));
+  }
+  std::filesystem::create_directories(output.parent_path());
+  save_result_npz(output, fields, true);
+  std::cout << "[AdaPTCorr] saved " << output << "\n";
+}
 } // namespace umr

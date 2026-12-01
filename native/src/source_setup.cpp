@@ -1,4 +1,5 @@
 #include "umr/source_setup.hpp"
+#include "umr/composite_racket.hpp"
 #include "umr/config.hpp"
 #include "umr/local_regions.hpp"
 #include "umr/shared_slots.hpp"
@@ -297,6 +298,37 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   } else {
     out.parts = segments.label_slots(face_parts(), out.binding);
   }
+  auto body_config =
+      config_section(config_section(config, "solver"), "body_segment");
+  auto composite_config = config_section(body_config, "composite_racket");
+  auto enabled = composite_config.find("enabled"),
+       full = args.find("native_full_source");
+  if (enabled && enabled->truth() && full && full->truth()) {
+    if (text(body_config, "module") != "retarget_body_segment_surface_adapt")
+      throw Error("KeyError", "racket");
+    auto input = std::make_shared<CompositeRacketInputs>();
+    input->slots = slots.points;
+    input->nearest_k = number(args, "bind_nearest_vertex_k");
+    auto path = [&](const char *k) {
+      auto p = composite_config.find(k);
+      if (!p || p->kind == Value::Kind::Null)
+        throw Error("ValueError",
+                    "solver.body_segment.composite_racket requires "
+                    "source_tpose_npz, tpose_npz, and trajectory_npz");
+      return resolve_path(p->text, config, root);
+    };
+    input->source_tpose = path("source_tpose_npz");
+    input->tpose = path("tpose_npz");
+    input->trajectory = path("trajectory_npz");
+    std::vector<Float3> empty, empty_normals;
+    auto tpose_normals = out.binding.normals;
+    input->state = std::make_shared<CompositeRacket>(bind_composite_racket(
+        input->slots, out.reference, out.faces, empty, empty_normals, out.parts,
+        tpose_normals, {}, out.motion.output_up, 0., out.options.scale,
+        input->source_tpose, input->tpose, input->trajectory,
+        input->nearest_k));
+    out.options.composite = input;
+  }
   if (auto *prepared = args.find("local_region_prepared")) {
     auto regions = load_local_regions(fs::path(prepared->text) / "regions.npz");
     auto audit = calibrate_region_labels(out.parts, regions);
@@ -312,6 +344,9 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   out.point_costs = segments.costs(out.parts, false);
   out.normal_costs = segments.costs(out.parts, true);
   auto &o = out.options;
+  o.maximum_part = 0;
+  for (const auto &segment : segments.segments())
+    o.maximum_part = std::max(o.maximum_part, segment.id);
   if (soma) {
     o.left_toe = joint_index({"LeftToeBase", "LeftFoot"});
     o.right_toe = joint_index({"RightToeBase", "RightFoot"});

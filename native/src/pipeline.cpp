@@ -1,4 +1,6 @@
 #include "umr/pipeline.hpp"
+#include "umr/adapt_prepare.hpp"
+#include "umr/adapt_viewer.hpp"
 #include "umr/arguments.hpp"
 #include "umr/correspondence_dataset.hpp"
 #include "umr/motion.hpp"
@@ -515,10 +517,14 @@ bool pipeline_result_compatible(const fs::path &file, const Value &config,
                                 const fs::path &root) {
   return compatible_result(file, config, root);
 }
-Value parse_pipeline_arguments(const std::vector<std::string> &cli) {
+Value parse_pipeline_arguments(const std::vector<std::string> &cli,
+                               bool adapt) {
   Value schema = Value::object(), flags = Value::array();
   for (auto key : {"config", "defaults", "stage", "force_build", "force_train",
-                   "force_retarget", "skip_view", "dry_run"}) {
+                   "force_retarget", "force_prepare", "skip_view", "dry_run"}) {
+    if ((adapt && std::string(key) == "defaults") ||
+        (!adapt && std::string(key) == "force_prepare"))
+      continue;
     auto spec = Value::object(), names = Value::array();
     std::string flag = key;
     std::replace(flag.begin(), flag.end(), '_', '-');
@@ -534,10 +540,13 @@ Value parse_pipeline_arguments(const std::vector<std::string> &cli) {
                         : std::string(key) == "stage" ? Value::string("all")
                                                       : Value{});
     spec.set("required", Value::logical(std::string(key) == "config"));
-    spec.set("choices",
-             std::string(key) == "stage"
-                 ? strings({"all", "build", "train", "retarget", "view"})
-                 : Value{});
+    spec.set(
+        "choices",
+        std::string(key) == "stage"
+            ? (adapt ? strings({"all", "prepare", "build", "train", "retarget",
+                                "view", "correspondence-viewer"})
+                     : strings({"all", "build", "train", "retarget", "view"}))
+            : Value{});
     flags.items.push_back(spec);
   }
   schema.set("flags", flags);
@@ -545,13 +554,21 @@ Value parse_pipeline_arguments(const std::vector<std::string> &cli) {
 }
 void run_pipeline(const Value &config, const Value &options,
                   const fs::path &root) {
+  bool adapt = get(options, "native_adapt").truth();
+  bool dry = get(options, "dry_run").truth();
+  auto stage = text(options, "stage", "all");
+  if (adapt && (stage == "all" || stage == "prepare" || stage == "build" ||
+                stage == "train" || stage == "retarget"))
+    prepare_adapt_inputs(config, root, get(options, "force_prepare").truth(),
+                         dry);
+  if (adapt && stage == "prepare")
+    return;
   auto d = describe_pipeline(config, root);
   fs::path dataset = text(d, "dataset"), slots = text(d, "slots"),
            result = text(d, "result");
-  bool dry = get(options, "dry_run").truth();
   auto build = [&] {
     if (fs::exists(dataset) && !get(options, "force_build").truth() &&
-        compatible(dataset, config, d, false)) {
+        (adapt || compatible(dataset, config, d, false))) {
       std::cout << "[HumanoidPipeline] reuse correspondence dataset: "
                 << dataset << "\n";
       return;
@@ -561,7 +578,10 @@ void run_pipeline(const Value &config, const Value &options,
                 << dataset << "\n";
       return;
     }
-    build_correspondence_dataset(config, root, dataset);
+    if (adapt)
+      build_adapt_correspondence_dataset(config, root, dataset);
+    else
+      build_correspondence_dataset(config, root, dataset);
   };
   auto train = [&] {
     if (fs::exists(slots) && !get(options, "force_train").truth() &&
@@ -603,7 +623,6 @@ void run_pipeline(const Value &config, const Value &options,
     args.set("native_batch_source", *d.find("retarget_batch"));
     retarget_smpl_cached(std::move(args), root);
   };
-  auto stage = text(options, "stage", "all");
   if (stage == "all" || stage == "build")
     build();
   if (stage == "all" || stage == "train") {
@@ -618,6 +637,8 @@ void run_pipeline(const Value &config, const Value &options,
     }
     retarget();
   }
+  if (adapt && !dry && (stage == "all" || stage == "correspondence-viewer"))
+    export_adapt_viewer(config, root, dataset, slots);
   if (stage == "view" ||
       (stage == "all" && !get(options, "skip_view").truth())) {
     auto view = config_section(config, "view");

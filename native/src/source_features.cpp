@@ -1,5 +1,6 @@
 #include "umr/source_features.hpp"
 #include "umr/chunk_store.hpp"
+#include "umr/composite_racket.hpp"
 #include "umr/profile.hpp"
 #include "umr/soma_body.hpp"
 #include "umr/soma_mhr_source.hpp"
@@ -69,7 +70,8 @@ Cache finish_source_features(Cache payload,
   std::vector<SourceContact> maps(total);
   size_t maximum = 0;
   if (options.self_contacts) {
-    auto candidates = non_adjacent_source_pairs(parts, selected);
+    auto candidates =
+        non_adjacent_source_pairs(parts, selected, options.maximum_part);
     for (size_t f = 0; f < total; ++f) {
       std::vector<Float3> frame(source_points.begin() + f * slots,
                                 source_points.begin() + (f + 1) * slots);
@@ -408,6 +410,21 @@ Cache build_smpl_full_features(
                                            binding.face_ids, robot_normals);
       all_targets.insert(all_targets.end(), targets.begin(), targets.end());
     }
+  }
+  if (options.composite) {
+    auto &input = *options.composite;
+    auto labels = parts;
+    auto tpose_normals = binding.normals;
+    auto state = bind_composite_racket(
+        input.slots, reference, faces, all_slots, all_normals, labels,
+        tpose_normals, frames, motion.output_up, ground, options.scale,
+        input.source_tpose, input.tpose, input.trajectory, input.nearest_k);
+    if (labels != parts)
+      throw Error("ValueError", "Composite classification changed between "
+                                "template and motion stages");
+    if (options.normal_rotations)
+      transport_composite_normals(all_targets, robot_normals, state);
+    input.state = std::make_shared<CompositeRacket>(std::move(state));
   }
   Cache payload{
       {"source_slots", array(all_slots, "<f4", {total, slots, 3})},

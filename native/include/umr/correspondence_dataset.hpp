@@ -10,6 +10,9 @@ struct CorrespondenceTemplate {
 };
 CorrespondenceTemplate
 correspondence_template_config(const Value &, const std::filesystem::path &);
+void build_adapt_correspondence_dataset(const Value &,
+                                        const std::filesystem::path &,
+                                        const std::filesystem::path &);
 void build_correspondence_dataset(const Value &config,
                                   const std::filesystem::path &root,
                                   const std::filesystem::path &output);

@@ -1,4 +1,5 @@
 #include "umr/retarget.hpp"
+#include "umr/composite_racket.hpp"
 #include "umr/frame_options.hpp"
 #include "umr/local_regions.hpp"
 #include "umr/lqr.hpp"
@@ -53,6 +54,13 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   const std::string cache_filename = cached ? cache_path->text : "";
   bool batch_source = args.find("native_batch_source") &&
                       args.find("native_batch_source")->truth();
+  if (batch_source && text(args, "body_segment_module") ==
+                          "retarget_body_segment_surface_adapt")
+    throw Error(
+        "ValueError",
+        "Unsupported body-segment module "
+        "'retarget_body_segment_surface_adapt'; expected one of: "
+        "retarget_body_segment_surface, retarget_body_segment_surface_hoi_hsi");
   args.set("native_full_source", Value::logical(!cached && !batch_source));
   auto setup = prepare_smpl_source(args, root);
   Cache arrays;
@@ -240,6 +248,14 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
         setup.reference, setup.faces, setup.binding, setup.parts,
         setup.selected, reference, setup.options);
   }
+  if (const char *audit = std::getenv("UMR_SOURCE_FEATURE_AUDIT")) {
+    auto captured = arrays;
+    captured.emplace_back("point_costs", array(setup.point_costs, "<f8",
+                                               {setup.point_costs.size()}));
+    captured.emplace_back("normal_costs", array(setup.normal_costs, "<f8",
+                                                {setup.normal_costs.size()}));
+    save_result_npz(audit, captured, false);
+  }
   double stream_ground = streaming
                              ? estimate_smpl_stream_ground(
                                    runtime, text(args, "smplx_model_dir"),
@@ -287,15 +303,52 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   std::optional<ObjectSource> object_template;
   bool needs_object = options.object_cost > 0 || options.object_hard ||
                       options.object_penetration_cost > 0;
-  if (needs_object && !streaming) {
+  auto body_contact_config =
+      config_section(config_section(config, "solver"), "body_segment");
+  auto contact_target = body_contact_config.find("object_contact_target");
+  bool composite_contact = !batch_source && !cached && contact_target &&
+                           contact_target->text == "composite_racket_slots";
+  if (composite_contact &&
+      (!setup.options.composite || !setup.options.composite->state))
+    throw Error("ValueError", "composite_racket_slots object contact requires "
+                              "composite_racket source binding");
+  if ((needs_object || composite_contact) && !streaming) {
     auto points = array_tensor(field("source_slots")).contiguous();
     std::vector<Float3> source(points.numel() / 3);
     std::memcpy(source.data(), points.data_ptr<float>(),
                 points.numel() * sizeof(float));
-    object_source = load_object_source(args, root, setup.frames, source,
-                                       points.size(1), setup.options.scale);
-    object_collision = build_object_collision(
-        xml, object_source ? &*object_source : nullptr, m, args);
+    bool racket = composite_contact;
+    if (racket) {
+      if (!setup.options.composite || !setup.options.composite->state)
+        throw Error("ValueError", "composite_racket_slots object contact "
+                                  "requires composite_racket source binding");
+      auto &state = *setup.options.composite->state;
+      std::map<int, int> counts;
+      for (int id : state.slot_ids) {
+        int geom = slots.geom_ids.at(id);
+        if (geom < 0)
+          throw Error("ValueError", "negative geometry id in racket binding");
+        ++counts[geom];
+      }
+      int dominant = -1, maximum = -1;
+      for (auto &[geom, count] : counts)
+        if (count > maximum) {
+          maximum = count;
+          dominant = geom;
+        }
+      std::vector<int32_t> ids;
+      for (int id : state.slot_ids)
+        if (slots.geom_ids.at(id) == dominant)
+          ids.push_back(id);
+      object_source = composite_racket_contacts(
+          source, points.size(1), ids, state,
+          num(args, "object_contact_map_snap_threshold"));
+    } else {
+      object_source = load_object_source(args, root, setup.frames, source,
+                                         points.size(1), setup.options.scale);
+      object_collision = build_object_collision(
+          xml, object_source ? &*object_source : nullptr, m, args);
+    }
     if (object_collision)
       object_cache_view = object_collision->cache;
     options.object_cost = num(args, "object_contact_map_cost");

@@ -33,7 +33,7 @@ GroundContact source_ground_contacts(const std::vector<Float3> &points,
 }
 std::vector<std::array<int, 2>>
 non_adjacent_source_pairs(const std::vector<int> &parts,
-                          const std::vector<int> &selected) {
+                          const std::vector<int> &selected, int maximum_part) {
   static const std::set<std::pair<int, int>> adjacent{
       {10, 12}, {3, 12}, {3, 18},  {16, 18}, {3, 16}, {7, 16}, {1, 13},
       {9, 13},  {9, 19}, {17, 19}, {9, 17},  {7, 17}, {4, 7},  {7, 15},
@@ -42,7 +42,7 @@ non_adjacent_source_pairs(const std::vector<int> &parts,
   for (size_t i = 0; i < selected.size(); ++i)
     for (size_t j = i + 1; j < selected.size(); ++j) {
       int a = parts.at(selected[i]), b = parts.at(selected[j]);
-      if (a < 1 || a > 19 || b < 1 || b > 19 || a == b)
+      if (a < 1 || a > maximum_part || b < 1 || b > maximum_part || a == b)
         continue;
       if (a > b)
         std::swap(a, b);

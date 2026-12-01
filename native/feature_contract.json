@@ -26,8 +26,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/build_adapt_correspondence_dataset.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/correspondence_dataset.cpp",
+      "status": "partial",
+      "evidence": "docs/native_full_evidence/adapt/"
     },
     {
       "source": "scripts/build_correspondence_ae_dataset.py",
@@ -367,8 +368,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/export_adapt_correspondence_viewer.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/adapt_viewer.cpp",
+      "status": "partial",
+      "evidence": "docs/native_full_evidence/adapt/"
     },
     {
       "source": "scripts/humanoid_retarget_pipeline.py",
@@ -528,8 +530,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_adapt.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/pipeline.cpp",
+      "status": "partial",
+      "evidence": "docs/native_full_evidence/adapt/"
     },
     {
       "source": "scripts/humanoid_retarget_pipeline_batch.py",
@@ -4818,6 +4821,18 @@
       "render/view",
       "clean packaged deployment",
       "final complete trajectory timing matrix"
+    ]
+  },
+  "adapt_checkpoint": {
+    "status": "partial_not_full_group_acceptance",
+    "evidence": "docs/native_full_evidence/adapt/",
+    "implemented": "native synchronized preparation, composite dataset, training orchestration, full-path racket binding/normals/contacts, correspondence viewer export",
+    "validation": "cold 256-point 3-epoch CUDA training + 13-frame original G1 racket workflow: 25 artifacts exact; ELF-only run exact; 3945-frame full G1 with synthetic racket: 12 fields exact",
+    "original_limitation": "batch.py rejects AdaPT body module at argument parsing, including original default positive stream_chunk_frames; rejection preserved",
+    "remaining": [
+      "interactive rendering",
+      "broader malformed and legacy inputs",
+      "final clean distribution and timing matrix"
     ]
   }
 }

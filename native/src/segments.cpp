@@ -60,6 +60,8 @@ void BodySegments::configure(const Value &config) {
                            number(value, "ratio_start", 0),
                            number(value, "ratio_end", .3)});
   }
+  bool adapt =
+      text(*body, "module", "") == "retarget_body_segment_surface_adapt";
   if (auto *cost = body->find("cost_config");
       cost && cost->kind != Value::Kind::Null)
     for (auto &[name, value] : cost->entries) {
@@ -71,6 +73,9 @@ void BodySegments::configure(const Value &config) {
       it->point_cost = number(value, "point_cost", 0);
       it->normal_cost = number(value, "normal_cost", 0);
     }
+  // Base validation precedes the AdaPT wrapper's racket installation.
+  if (adapt)
+    segments_.push_back({"racket", 20, 50, 0., 5.});
 }
 std::vector<int>
 BodySegments::label_soma_nearest(const std::vector<Float3> &points,

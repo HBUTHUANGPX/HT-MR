@@ -13,7 +13,8 @@ GroundContact source_ground_contacts(const std::vector<Float3> &, size_t slots,
                                      double threshold = .005);
 std::vector<std::array<int, 2>>
 non_adjacent_source_pairs(const std::vector<int> &parts,
-                          const std::vector<int> &selected);
+                          const std::vector<int> &selected,
+                          int maximum_part = 19);
 struct SourceContactOptions {
   double threshold = .10;
   int max_pairs = 256, default_topk = 1;

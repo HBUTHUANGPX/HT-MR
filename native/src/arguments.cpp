@@ -105,11 +105,13 @@ Value parse_schema_arguments(const std::vector<std::string> &argv,
               [&](const Value &v) { return v.json() == value.json(); }))
         throw Error("ArgumentError", "invalid choice: " + supplied);
     }
-    if(action=="append") {
-      auto *previous=out.find(spec.find("dest")->text);
-      if(previous->kind==Value::Kind::Null)*previous=Value::array();
+    if (action == "append") {
+      auto *previous = out.find(spec.find("dest")->text);
+      if (previous->kind == Value::Kind::Null)
+        *previous = Value::array();
       previous->items.push_back(std::move(value));
-    }else out.set(spec.find("dest")->text, value);
+    } else
+      out.set(spec.find("dest")->text, value);
   }
   for (auto &spec : schema.find("flags")->items)
     if (spec.find("required")->truth() &&
@@ -136,7 +138,8 @@ Value parse_retarget_arguments(const std::vector<std::string> &argv,
   auto module = string(
       get(body, "module", Value::string("retarget_body_segment_surface")));
   if (module != "retarget_body_segment_surface" &&
-      module != "retarget_body_segment_surface_hoi_hsi")
+      module != "retarget_body_segment_surface_hoi_hsi" &&
+      module != "retarget_body_segment_surface_adapt")
     throw Error("ValueError", "Unsupported body-segment module: " + module);
   out.set("body_segment_module", Value::string(module));
   auto selected =

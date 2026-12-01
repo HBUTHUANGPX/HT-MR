@@ -337,7 +337,7 @@ ObjectContact ObjectSource::frame(size_t f) const {
     out.pose.push_back(pos.data_ptr<float>()[i]);
   for (int i = 0; i < 4; ++i)
     out.pose.push_back(quat.data_ptr<float>()[i]);
-  out.robot_slots = false;
+  out.robot_slots = text(metadata, "mode") == "robot_slot_object";
   return out;
 }
 } // namespace umr

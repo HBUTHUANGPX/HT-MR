@@ -22,6 +22,8 @@
 #endif
 #include <string_view>
 #ifdef UMR_PIPELINE
+#include "umr/adapt_prepare.hpp"
+#include "umr/adapt_viewer.hpp"
 #include "umr/batch.hpp"
 #include "umr/hiphi_batch.hpp"
 #include "umr/hsi_pipeline.hpp"
@@ -161,6 +163,39 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_PIPELINE
+    if (argc >= 4 && std::string_view(argv[1]) == "adapt-pipeline" &&
+        std::string_view(argv[2]) == "--root") {
+      auto cli = std::vector<std::string>(argv + 4, argv + argc);
+      if (std::none_of(cli.begin(), cli.end(), [](const std::string &arg) {
+            return arg == "--config" || arg.starts_with("--config=");
+          })) {
+        cli.push_back("--config");
+        cli.push_back((std::filesystem::path(argv[3]) /
+                       "robot_configs/"
+                       "humanoid_retarget_unitree_g1_racket_example_adapt.json")
+                          .string());
+      }
+      auto options = umr::parse_pipeline_arguments(cli, true);
+      options.set("native_adapt", umr::Value::logical(true));
+      umr::run_pipeline(umr::load_config(options.find("config")->text, argv[3]),
+                        options, argv[3]);
+      return 0;
+    }
+    if (argc == 10 && std::string_view(argv[1]) == "adapt-viewer" &&
+        std::string_view(argv[2]) == "--root" &&
+        std::string_view(argv[4]) == "--config" &&
+        std::string_view(argv[6]) == "--dataset" &&
+        std::string_view(argv[8]) == "--slots") {
+      umr::export_adapt_viewer(umr::load_config(argv[5], argv[3]), argv[3],
+                               argv[7], argv[9]);
+      return 0;
+    }
+    if (argc >= 4 && std::string_view(argv[1]) == "adapt-prepare" &&
+        std::string_view(argv[2]) == "--root") {
+      umr::run_adapt_prepare(std::vector<std::string>(argv + 4, argv + argc),
+                             argv[3]);
+      return 0;
+    }
     if (argc >= 4 && std::string_view(argv[1]) == "hiphi-batch" &&
         std::string_view(argv[2]) == "--root")
       return umr::run_hiphi_batch(
@@ -231,6 +266,25 @@ int main(int argc, char **argv) {
     }
 #endif
 
+#ifdef UMR_PIPELINE
+    if (argc >= 6 &&
+        std::string_view(argv[1]) == "build-adapt-correspondence" &&
+        std::string_view(argv[2]) == "--root" &&
+        std::string_view(argv[4]) == "--config") {
+      bool force = false;
+      for (int i = 6; i < argc; ++i) {
+        if (std::string_view(argv[i]) != "--force")
+          throw umr::Error("ArgumentError", "unrecognized argument");
+        force = true;
+      }
+      auto config = umr::load_config(argv[5], argv[3]);
+      auto d = umr::describe_pipeline(config, argv[3], false);
+      std::filesystem::path out = d.find("dataset")->text;
+      if (force || !std::filesystem::exists(out))
+        umr::build_adapt_correspondence_dataset(config, argv[3], out);
+      return 0;
+    }
+#endif
 #ifdef UMR_TRAINING_WORKFLOW
     if (argc == 8 && std::string_view(argv[1]) == "build-correspondence" &&
         std::string_view(argv[2]) == "--root" &&

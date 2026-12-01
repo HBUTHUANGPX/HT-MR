@@ -206,7 +206,7 @@ Python-enabled usd-core wheel library is **not** a valid substitute.
 Standalone asset CLI launchers replace the old Python executable selector with
 the native executable. Computational parameters, ordering and caches retain the
 original contract; this is an implementation-language change, not an algorithm
-change. Remaining formats, composite racket, rendering, broad malformed-input
+change. Remaining formats, rendering, broad malformed-input
 compatibility and full deployment/benchmark acceptance are still unfinished.
 Evidence: `docs/native_full_evidence/object_hsi/`.
 
@@ -219,5 +219,32 @@ processing and the pinned CoACD C ABI. `UMR_COACD_LIBRARY` selects `lib_coacd.so
 its default deployment location is `../lib/lib_coacd.so` beside the executable.
 No Python wrapper is loaded. Whole entrypoint and cold-object fixtures match 18
 final fields for 37 frames, including an ELF-only isolated run.
-GRAIL USD asset preparation and visualization are still explicit unfinished
-branches. The complete workflow has not passed final acceptance.
+GRAIL USD asset preparation now has native end-to-end coverage above; interactive
+visualization remains unfinished. The complete workflow has not passed final acceptance.
+
+
+## AdaPT composite workflow checkpoint
+
+`umr-native adapt-pipeline --root ROOT --config CONFIG --stage all --skip-view`
+runs synchronized raw NPZ preparation, native composite dataset construction,
+CUDA correspondence training, retargeting and the original static correspondence
+viewer export. Component commands are `adapt-prepare`,
+`build-adapt-correspondence`, and `adapt-viewer`. The runtime invokes no Python.
+
+Full retargeting includes racket classification, rigid tracked positions/normals,
+normal-target transport and robot-slot contact mapping. Self-contact enumeration
+uses the configured segment count, including racket part 20. The original fixed
+racket costs and rejection of explicit racket cost overrides are retained. The original **batch entrypoint rejects the
+AdaPT module**; this rejection remains explicit. To use the supported original
+full entrypoint, both paired configs set `stream_chunk_frames: 0`; this is not an
+automatic fallback from the original positive default.
+
+Cold 256-point/3-epoch CUDA training and 13-frame G1-racket integration matches
+25 artifacts, including model checkpoints, dataset, result and static viewer.
+An ELF/assets-only cold run matches those same artifacts. A 3945-frame G1
+retarget fixture matches all 12 final fields. These use existing body motion and
+synthetic racket tracks for equivalence, not production motion-quality or speed
+claims. Viewer binary/analysis arrays match exactly; JSON formatting is not
+byte-identical but parsed metadata matches. Interactive rendering, complete
+legacy/error envelopes and final distribution/timing acceptance remain open.
+Evidence: `docs/native_full_evidence/adapt/`.

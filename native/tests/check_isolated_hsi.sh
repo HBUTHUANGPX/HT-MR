@@ -48,7 +48,11 @@ mapfile -t drivers < <(ldconfig -p | awk '/libcuda.so.1 |libnvidia-ptxjitcompile
 for lib in "${drivers[@]}"; do args+=(--ro-bind "$lib" "/runtime/lib/$(basename "$lib")"); done
 args+=(--ro-bind "$root/robot_configs" "$root/robot_configs" --ro-bind "$root/assets/smplx_parts_segm.pkl" "$root/assets/smplx_parts_segm.pkl" --ro-bind "$model_dir/SMPLX_NEUTRAL.npz" "$model_dir/SMPLX_NEUTRAL.npz" --ro-bind "$slots" "$slots" --ro-bind "$binding" "$binding")
 args+=(--bind "$output/fixture" "$fixture" --bind "$output/robot_assets" "$robot_assets" --bind "$output" /audit --chdir "$root" --clearenv --setenv PXR_PLUGINPATH_NAME /runtime/lib/usd --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv HOME /audit --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 --setenv UMR_COACD_LIBRARY /runtime/lib/lib_coacd.so)
-if [[ "$mode" == hiphi-batch ]]; then
+if [[ "$mode" == adapt-pipeline ]]; then
+ rm -rf "$output/fixture/output"
+ args+=(--ro-bind "$root/static/adapt_correspondence_viewer" "$root/static/adapt_correspondence_viewer")
+ command=(adapt-pipeline --root "$root" --config "$fixture/config.json" --stage all --skip-view)
+elif [[ "$mode" == hiphi-batch ]]; then
  shared_config=$(realpath "${11}")
  shared_motion=$(realpath "${12}")
  args+=(--ro-bind "$shared_config" "$shared_config" --ro-bind "$shared_motion" "$shared_motion")
@@ -58,4 +62,4 @@ else
 fi
 bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o /audit/runtime.trace /bin/umr-native "${command[@]}" > "$output/runtime.log" 2>&1
 if grep -E 'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+' "$output/runtime.trace"; then echo 'Unexpected Python access' >&2; exit 1; fi
-printf '%s\n' 'Native HSI entrypoint with cold object assets completed in ELF-only filesystem'
+printf '%s\n' "Native $mode entrypoint completed in ELF-only filesystem"

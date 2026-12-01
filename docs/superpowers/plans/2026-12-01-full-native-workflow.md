@@ -645,3 +645,34 @@ full orchestration remain unfinished.
 - Wider malformed/legacy input, batch interruption/crash envelope, other source
   branches, composite racket, visualization and final native distribution/timing
   remain unfinished. No full-workflow group accepted and no new speed claim.
+
+### AdaPT native composite checkpoint (migration continues)
+
+- Added native synchronized NPZ body/racket preparation, composite correspondence
+  dataset, AdaPT stage orchestration, rigid racket source binding/normal transport,
+  robot-slot contact source, and static correspondence viewer export.
+- Preparation: 9 valid cases exact including object-string and numeric scalar
+  metadata, null-to-string semantics, reuse/dry-run; one invalid offset rejected.
+  Dataset: 3 sampling variants ×35 fields exact. Composite component: Y/Z-up,
+  offsets/clipping and selected target subset, 2×21 fields exact.
+- Full G1 with existing body motion and synthetic racket: 13 and 3945 frames,
+  all 12 final fields exact. A real migration bug was found and fixed: self-contact
+  pair enumeration previously excluded part 20, changing constraints and qpos.
+  Source positions/normals/targets, selected slots, costs, ground contacts and
+  packed self-contact pairs/distances/weights now match exactly.
+- Original G1 racket model cold all-stage fixture: 256 sample points, 3 CUDA
+  training epochs, 13 frames; 25 artifacts match including checkpoints, result,
+  static viewer. ELF/assets-only cold run matches all 25 without Python runtime
+  access. Static viewer JSON is semantically equal; binary/array data exact.
+- 14 paired stage/force/reuse/dry-run cases pass. Viewer 3×17 artifacts pass with
+  None/bool device and string/float epoch metadata. All 8 native CTests pass.
+- Original batch.py rejects AdaPT at argument parsing. Native retains this error;
+  original default positive stream_chunk_frames is not silently changed. Full
+  successful fixtures explicitly use stream_chunk_frames=0 on both implementations.
+- Runtime oracle corrected a review suggestion: cost_config.racket is rejected
+  by the base validator before the wrapper installs racket; native rejection
+  is retained. Review fixed a dangling
+  Tensor-size view, and viewer metadata casts. No new speed claim. Whole workflow
+  remains unaccepted: NR/FBX and remaining source/model/error envelopes, interactive
+  rendering, clean release packaging and final timing matrix remain. Default GPU
+  SOMA baseline self-variance remains gated. Continue migration after checkpoint.
