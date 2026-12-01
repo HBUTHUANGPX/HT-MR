@@ -1,0 +1,227 @@
+#include "umr/array.hpp"
+#include "umr/unicode_digits.hpp"
+#include "umr/value.hpp"
+#include <fstream>
+#include <iomanip>
+#include <limits>
+#include <minizip/unzip.h>
+#include <minizip/zip.h>
+#include <regex>
+#include <sstream>
+#include <unistd.h>
+namespace umr {
+namespace fs = std::filesystem;
+namespace {
+bool cache_filename(const std::string &name) {
+  if (!name.ends_with(".npy"))
+    return false;
+  size_t p = 0, count = 0, end = name.size() - 4;
+  while (p < end) {
+    unsigned char c = name[p++];
+    uint32_t cp = c;
+    int extra = 0;
+    if (c >= 0xf0) {
+      cp = c & 7;
+      extra = 3;
+    } else if (c >= 0xe0) {
+      cp = c & 15;
+      extra = 2;
+    } else if (c >= 0xc0) {
+      cp = c & 31;
+      extra = 1;
+    } else if (c >= 128)
+      return false;
+    for (int i = 0; i < extra; ++i) {
+      if (p == end)
+        return false;
+      unsigned char v = name[p++];
+      if ((v & 192) != 128)
+        return false;
+      cp = (cp << 6) | (v & 63);
+    }
+    bool digit = false;
+    for (auto [first, last] : decimal_digits)
+      if (cp >= first && cp <= last) {
+        digit = true;
+        break;
+      }
+    if (!digit)
+      return false;
+    ++count;
+  }
+  return count == 8;
+}
+std::string filename(size_t i) {
+  std::ostringstream s;
+  s << std::setw(8) << std::setfill('0') << i << ".npy";
+  return s.str();
+}
+struct Temp {
+  fs::path path;
+  ~Temp() {
+    if (!path.empty()) {
+      std::error_code ec;
+      fs::remove_all(path, ec);
+    }
+  }
+};
+void zip_bytes(zipFile file, const std::byte *data, size_t size) {
+  while (size) {
+    unsigned count = static_cast<unsigned>(std::min(size, size_t(1 << 20)));
+    if (zipWriteInFileInZip(file, data, count) != ZIP_OK)
+      throw Error("OSError", "NPZ write failed");
+    data += count;
+    size -= count;
+  }
+}
+} // namespace
+Cache load_cache(const fs::path &path) {
+  Cache out;
+  if (fs::is_directory(path)) {
+    std::ifstream file(path / "manifest.json");
+    if (!file)
+      throw Error("FileNotFoundError", "Missing cache manifest");
+    std::ostringstream s;
+    s << file.rdbuf();
+    auto manifest = parse_json(s.str());
+    auto *version = manifest.find("version");
+    auto *arrays = manifest.find("arrays");
+    if (!version ||
+        !((version->kind == Value::Kind::Integer && version->text == "1") ||
+          (version->kind == Value::Kind::Float && version->real == 1) ||
+          (version->kind == Value::Kind::Bool && version->boolean)) ||
+        !arrays || arrays->kind != Value::Kind::Object)
+      throw Error("ValueError", "Invalid source cache manifest");
+
+    for (auto &[key, v] : arrays->entries) {
+      if (v.kind != Value::Kind::String || !cache_filename(v.text))
+        throw Error("ValueError", "Invalid source cache array filename");
+      auto p = path / v.text;
+      if (fs::is_symlink(p))
+        throw Error("ValueError", "Source cache arrays must not be symlinks");
+      out.emplace_back(key, read_npy(p));
+    }
+    return out;
+  }
+  unzFile zip = unzOpen64(path.c_str());
+  if (!zip)
+    throw Error("ValueError", "Invalid NPZ archive: " + path.string());
+  try {
+    int status = unzGoToFirstFile(zip);
+    while (status == UNZ_OK) {
+      unz_file_info64 info{};
+      if (unzGetCurrentFileInfo64(zip, &info, nullptr, 0, nullptr, 0, nullptr,
+                                  0) != UNZ_OK)
+        throw Error("ValueError", "Invalid ZIP member");
+      std::vector<char> name(info.size_filename + 1, 0);
+      if (unzGetCurrentFileInfo64(zip, &info, name.data(), name.size(), nullptr,
+                                  0, nullptr, 0) != UNZ_OK)
+        throw Error("ValueError", "Invalid ZIP filename");
+      std::string key(name.data(), info.size_filename);
+      if (!key.ends_with(".npy"))
+        throw Error("ValueError", "Non-array NPZ member is not yet supported");
+      key.resize(key.size() - 4);
+      if (info.uncompressed_size > std::numeric_limits<size_t>::max())
+        throw Error("ValueError", "NPZ member too large");
+      auto bytes = std::make_shared<std::vector<std::byte>>(
+          static_cast<size_t>(info.uncompressed_size));
+      if (unzOpenCurrentFile(zip) != UNZ_OK)
+        throw Error("ValueError", "Cannot open NPZ member");
+      size_t done = 0;
+      while (done < bytes->size()) {
+        int n = unzReadCurrentFile(zip, bytes->data() + done,
+                                   static_cast<unsigned>(std::min(
+                                       bytes->size() - done, size_t(1 << 20))));
+        if (n <= 0)
+          throw Error("ValueError", "Truncated NPZ member");
+        done += n;
+      }
+      if (unzCloseCurrentFile(zip) != UNZ_OK)
+        throw Error("ValueError", "NPZ CRC mismatch");
+      out.emplace_back(key, decode_npy(bytes));
+      status = unzGoToNextFile(zip);
+    }
+    if (status != UNZ_END_OF_LIST_OF_FILE)
+      throw Error("ValueError", "Invalid ZIP directory");
+    unzClose(zip);
+    return out;
+  } catch (...) {
+    unzClose(zip);
+    throw;
+  }
+}
+void save_cache(const fs::path &path, const Cache &arrays, bool compressed) {
+  for (auto &[key, a] : arrays)
+    validate_array(a);
+  fs::path parent = path.parent_path();
+  if (parent.empty())
+    parent = ".";
+  fs::create_directories(parent);
+  bool directory = path.extension() == ".npycache";
+  if (directory && fs::exists(path))
+    throw Error("FileExistsError",
+                "Use a fresh source cache directory: " + path.string());
+  std::string pattern =
+      (parent / ("." + path.filename().string() + ".XXXXXX")).string();
+  std::vector<char> name(pattern.begin(), pattern.end());
+  name.push_back(0);
+  if (directory) {
+    if (!mkdtemp(name.data()))
+      throw Error("OSError", "Cannot create cache staging directory");
+  } else {
+    int fd = mkstemp(name.data());
+    if (fd < 0)
+      throw Error("OSError", "Cannot create cache staging file");
+    close(fd);
+  }
+  Temp temporary{fs::path(name.data())};
+  if (directory) {
+    auto manifest = Value::object();
+    manifest.set("version", Value::integer("1"));
+    auto members = Value::object();
+    for (size_t i = 0; i < arrays.size(); ++i) {
+      auto file = filename(i);
+      write_npy(temporary.path / file, arrays[i].second);
+      members.set(arrays[i].first, Value::string(file));
+    }
+    manifest.set("arrays", members);
+    std::ofstream file(temporary.path / "manifest.json");
+    file << manifest.json() << '\n';
+    file.close();
+    if (!file)
+      throw Error("OSError", "Cache manifest write failed");
+  } else {
+    zipFile zip = zipOpen64(temporary.path.c_str(), APPEND_STATUS_CREATE);
+    if (!zip)
+      throw Error("OSError", "Cannot create NPZ archive");
+    try {
+      for (auto &[key, a] : arrays) {
+        auto member = key + ".npy";
+        zip_fileinfo info{};
+        if (zipOpenNewFileInZip4_64(
+                zip, member.c_str(), &info, nullptr, 0, nullptr, 0, nullptr,
+                compressed ? Z_DEFLATED : 0,
+                compressed ? Z_DEFAULT_COMPRESSION : 0, 0, -MAX_WBITS,
+                DEF_MEM_LEVEL, Z_DEFAULT_STRATEGY, nullptr, 0, 0, 1u << 11,
+                1) != ZIP_OK)
+          throw Error("OSError", "Cannot create NPZ member");
+        zip_bytes(zip, a.prefix.data(), a.prefix.size());
+        zip_bytes(zip, a.data, a.nbytes);
+        if (zipCloseFileInZip(zip) != ZIP_OK)
+          throw Error("OSError", "Cannot finish NPZ member");
+      }
+      if (zipClose(zip, nullptr) != ZIP_OK) {
+        zip = nullptr;
+        throw Error("OSError", "Cannot finish NPZ archive");
+      }
+      zip = nullptr;
+    } catch (...) {
+      if (zip)
+        zipClose(zip, nullptr);
+      throw;
+    }
+  }
+  fs::rename(temporary.path, path);
+  temporary.path.clear();
+}
+} // namespace umr

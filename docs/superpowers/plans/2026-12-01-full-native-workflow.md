@@ -1,0 +1,184 @@
+# Full Native UMR Workflow Implementation Plan
+
+> Implement with superpowers:executing-plans. Independent plan review is required BEFORE implementation. This supersedes the scope and completion definition of the earlier native-exact plan; its experiments remain evidence, not final delivery.
+
+**Goal:** Run the complete existing UMR workflow in C++/Rust, without a Python runtime, preserving functionality, numerical process and results.
+
+**Architecture:** A C++20 executable owns config, data/model loading, correspondence construction/training, source preprocessing, sequential retargeting, postprocessing, batch execution and export. Rust owns the pinned Clarabel solver through a versioned C ABI. Existing cpp/cpp_core and exact CSC implementations are inputs to the port, accepted individually after equivalence checks; Python remains only the frozen offline oracle and development test tooling.
+
+**Tech Stack:** CMake/CTest, C++20, Rust/Clarabel 0.11.1, MuJoCo 3.3.7, matching native ATen/LibTorch, BLAS and SuperLU, native JSON/YAML/ZIP/NPY readers, native graphics and ffmpeg where used by existing rendering.
+
+**Spec:** User requirement: all remaining runtime Python must migrate; functional, process and result equivalence. Baseline 66441b7 plus documented old acceleration comparisons; do not silently redefine the reference as accelerated results.
+
+## Global constraints and final acceptance
+
+- No Python executable, embedded CPython, Python subprocess, Python callback, AST injection, libpython linkage, or fallback in the delivered runtime. No prerequisite Python conversion of user data, model assets or checkpoints.
+- Existing raw inputs, configurations, stages, robots and feature branches remain in scope. Unsupported branches are unfinished work, never a successful substitute.
+- Match dtype, shape, array bytes, field semantics, ordering, frame selection, warm starts, iterations, constraints/cones, QP matrices, settings, solver status, intermediate boundary states and final outputs on the pinned host. No tolerance relaxation. Preserve known failures and their first failing frame/state.
+- Floating-point compilation: -ffp-contract=off -fno-fast-math. Use baseline numerical operation order and native dependency versions. Do not assume Eigen/BLAS/LibTorch replacements are equivalent.
+- Scheduler interleaving and file container timestamps may differ; per-trajectory computational order, task identity, atomic publication, errors and output semantics may not. Numerical arrays remain exact. Threading changes require the same gate.
+- Clean native deployment must run with Python and the venv unavailable; bundle native shared libraries outside the venv. Audit exec, file accesses and dynamic library dependencies, including cold-start build/train and visualization.
+- Final benchmark: complete 3945-frame G1 trajectory and a separately baseline-successful complete PiPlus trajectory, with matched inputs/configs, warmed runs, initialization/JIT separated, no rendering in timing. Include one/many trajectories with 1/2/4 workers, mixed lengths, cold and warm cache. Report distributions and total end-to-end time, not only the fastest kernel.
+- No claimed speedup until the matching correctness case passes. A staged implementation is NOT completion of this plan.
+
+## Review focus
+
+1. Cold start without slots/cache must build and train natively (Task 5).
+2. PiPlus local-region/contact/HOI and known failure behavior cannot be dropped (Tasks 6–7).
+3. Legacy files, YAML inheritance, dtype/order and malformed input behavior need compatibility (Tasks 1–3).
+4. RNG, tied sort keys, reduction order and sparse solve ordering can cause hidden drift (Tasks 4–8).
+5. Worker failure, cancellation, full storage and colliding output paths must preserve task/output integrity (Tasks 2, 9).
+
+## Interfaces and ownership
+
+Create `native/CMakeLists.txt`, `native/include/umr/{config,array,motion,model,correspondence,retarget,batch,export}.hpp`, implementation under `native/src/`, tests under `native/tests/`, offline oracle tools under `scripts/benchmarks/native_workflow/`.
+
+- `Config load_config(path, root, use_default_extends)` retains insertion-ordered JSON values, provenance and path resolution. `RunOptions parse_cli(argv)` retains all entrypoint options.
+- `Array` carries dtype descriptor, shape, C/Fortran strides and owned/mapped bytes, without implicit conversion. `MotionCollection read_motion(path, Config)` retains original alias insertion order and metadata.
+- `Model load_model(Config)`; `SourceFeatures preprocess(Model&, Motion&, Config)`; `Correspondence build_and_train(Model&, Config)`.
+- `RetargetResult retarget(SourceFeatures&, Correspondence&, Robot&, Config, TraceSink&)`; the trajectory loop owns previous frames and anchors. `TraceSink` records ordered typed boundary values without changing arithmetic.
+- `BatchReport run_batch(Config, TaskExecutor&)`; worker executable is the same native binary. `void export_result(path, RetargetResult&, Config)` uses atomic publication.
+- Each interface must gain concrete fields from the corresponding frozen Python inputs before its implementation, with schema fixtures; interfaces above define ownership, not permission to omit fields.
+
+## Task 0 — Dependency feasibility and reference repeatability
+
+This gate precedes numerical implementation; config/file work can proceed independently. Create `native/probes/`, `native/dependencies.json`, and a native-only install directory. Record dependency source/version, binary hash, compiler/options, ABI, BLAS integer width, CUDA architectures and transitive shared libraries.
+
+- [ ] Compile/run standalone MuJoCo FK, ATen CPU/CUDA operators, BLAS reduction, actual SciPy sparse backend and Clarabel QP probes. Verify Clarabel wheel feature/backend equivalence, not version alone. Locate the Rust toolchain or install a pinned toolchain outside production environments. Trace runtime with venv/Python inaccessible; copying native libraries is allowed, loading Python extension modules is not.
+- [ ] Verify SOMA/Warp kernel generation and loading can be performed natively from shipped native source/assets; precompiled kernels alone cannot hide a required Python cold build. Record CUDA toolchain/runtime compatibility.
+- [ ] Repeat the unchanged original training/preprocessing/retarget configuration before expecting cross-language byte equality. Trace RNG states and the first self-divergence. Do not silently enable deterministic algorithms, alter batch size or change threads to make the reference repeatable. Such changes require a separate explicit baseline decision; until resolved the corresponding module remains blocked, not approximately accepted.
+- [ ] Differential probes compare complete solver diagnostics and matrix bytes, including single/multiple RHS sparse solves and anchored/unanchored paths. A different sparse backend may not be substituted merely because it is mathematically equivalent.
+
+## Task 1 — Freeze the whole feature contract and migrate config
+
+Sources: `humanoid_retarget_config.py`, every `humanoid_retarget_pipeline*.py`, batch config discovery and retarget argument parsers. The initial `native/feature_contract.json` now enumerates 22 source entrypoints and 494 argument declarations, plus 10 explicitly named workflow groups. These are inventory counts, not implemented-feature counts. Dynamic config/branch fixture expansion is still required. Create config module, CLI and config oracle tests.
+
+- [ ] Enumerate every runtime entrypoint, stage, config key, input format, robot-specific hook and output field into a machine-readable coverage table with source symbol, native owner, fixture, status. Mark all initially unimplemented.
+- [ ] Add differential config fixtures: JSON/YAML, implicit defaults, multiple extends, legacy configs redirects, null sections, root-relative vs dot-relative paths, aliases, ordered CLI conversion and invalid values. Assert equal normalized values/order or equivalent failure category; cycles must not become successful configs.
+- [ ] Implement config normalization and `umr-native inspect-config --root ROOT CONFIG`; no retarget success stub. JSON/YAML libraries must preserve baseline scalar types and map insertion order.
+- [ ] Run native CTest and Python oracle comparison; retain fixture hashes and exact results.
+
+## Task 2 — Native file and cache layer
+
+Sources: `source_feature_storage.py`, `batch_observability.py`, motion/model serializers. Create `array.cpp`, `archive.cpp`, `cache.cpp` and tests.
+
+- [ ] Freeze golden NPY/NPZ fixtures (C/F, endian, empty, strings, noncontiguous views serialized, compressed/uncompressed) and supported pickle/joblib model/motion schemas. Match legitimate schema semantics without executing Python code; inventory actual opcodes first.
+- [ ] Implement typed NPY/NPZ, mmap/chunk stores, metadata and native legacy schema decoder. No conversion subprocess. Preserve arrays and key insertion order; internal archive timestamps need not match.
+- [ ] Test short/reverse slices, truncated files, output collisions, failed writes, atomic replacement, cleanup and handle lifetimes. Never publish a partial successful output.
+
+## Task 3 — All source readers and robot assets
+
+Sources: `smpl_surface_retarget_common.py`, `soma_source.py`, `nr_source.py`, original LAFAN adapter, model loaders, local-region/configuration and object-source modules.
+
+- [ ] Locate and freeze raw LAFAN conversion as part of the end-to-end input contract, alongside SMPL/SMPLX NPZ/PKL/joblib, flat NPY, SOMA/BONES-SEED BVH/USD, NR and HOI/HSI assets.
+- [ ] Implement each parser natively with exact hierarchy/channel order, transforms/units, sequence aliases, frame slicing, shape and joint mapping. Keep G1 and PiPlus XML/assets and robot-specific handling unchanged.
+- [ ] Compare parsed arrays/metadata before any FK, including invalid channels, missing models and mixed directories; require a fixture for each format before marking it implemented.
+
+## Task 4 — Models and numerical compatibility
+
+Create native SMPL/SMPLX/SOMA and numerical compatibility modules. Reuse baseline native libraries outside Python packaging.
+
+- [ ] Inventory ATen operator graph, shape batching/OOM retries, RNG streams, sorting ties, BLAS dispatch and sparse solver version/order. Record versions and fingerprints.
+- [ ] Port model loading/LBS/FK and SOMA Warp functionality to native operators/CUDA with identical arithmetic and dtype. Reuse generated kernels only if callable without Python and validated; otherwise translate and compare intermediate operators.
+- [ ] Port NumPy-specific sort/reduction/matmul behavior where required; do not replace it by mathematically equivalent reordered sums. Match memory layouts/BLAS dispatch.
+- [ ] Validate CPU/GPU model outputs and preprocessing for every source path, including ground normalization, skinning, binding and collision preparation. First mismatch blocks downstream acceptance.
+
+## Task 5 — Cold correspondence construction and training
+
+Sources: build correspondence entrypoints, `train_correspondence_template_residual_ae.py`, local-region preparation. Create native builder/trainer.
+
+- [ ] Implement `native/src/numerics/rng_compat.cpp`: separately preserve CPython random, NumPy legacy RNG and Torch CPU/CUDA generator algorithms/state serialization, distribution transforms, consumption counts, DataLoader shuffle and worker seeding. Standard C++ distributions with the same seed are not substitutes. Compare full batches before parameter updates.
+- [ ] Capture seeded dataset generation, sample order, normalization, nearest-neighbor/geodesic ties, initial parameters, losses, gradients, optimizer/scheduler states and saved checkpoint schema.
+- [ ] Implement native mesh sampling/KD-tree/geodesics and LibTorch training retaining exact operators, seeds/RNG streams, parameter order, AdamW optimizer and checkpoint behavior. Verify actual Python `torch.save` checkpoints; matching C++ function names do not establish format compatibility. Python checkpoint files must be read/written natively where existing workflows use them.
+- [ ] Validate fresh training, resume and cached slots selection for G1/PiPlus. If GPU baseline itself is nondeterministic, diagnose/freeze the reference protocol; do not substitute statistical similarity as acceptance.
+
+## Task 6 — Complete residual, constraints and solver bridge
+
+Reuse `umr_acceleration/batch.cpp`, conic implementation, Clarabel Rust crate and `native_exact/constraints.cpp`; replace Python adapter/AST dispatch entirely.
+
+- [ ] Test old kernels separately against original arrays to locate drift before integration; retain equivalent components and fix the first differing operation in others.
+- [ ] Implement all kinematics, residual/Jacobian, contact selection, bounds, hard/soft constraints, slack/SOC branches and QP assembly in C++. Preserve sparse ordering and finite-bound semantics.
+- [ ] Extend versioned Rust ABI to all required settings/cones/dimensions and complete status/x/s/z/objective/residual diagnostics; preserve upstream errors, not only a generic negative status. No old dimension>35 Python fallback.
+- [ ] Verify individual QPs and ordered trajectory traces. Keep original construct/solve policy; solver reuse or a new solver is a separate optimization after equivalence, not bundled here.
+
+## Task 7 — Complete trajectory state machine
+
+Sources: surface/body-segment retargeters, forward/reverse processing, HOI/HSI and PiPlus local regions. Create `trajectory.cpp` and feature-specific modules.
+
+- [ ] Freeze frame-level warm starts, previous-two-frame states, anchor/contact transitions, iterations, early stopping, retries and failure paths.
+- [ ] Move the complete loop to native C++; no per-frame host callback. Preserve sequential warm start and direction merge; no trajectory-level reformulation.
+- [ ] Validate full G1 and PiPlus trajectories with exact ordered boundary traces. Preserve the existing PiPlus failing frame/status; additionally include a baseline-successful PiPlus input to prove successful output behavior.
+
+## Task 8 — Postprocessing, output and visualization
+
+Sources: DP/merge/LQR, output serializers and viewer/render entrypoints.
+
+- [ ] Freeze all postprocessing inputs/outputs and sparse solver dispatch. Use the same SuperLU implementation/options/order where baseline uses it, not an arbitrary Eigen substitute.
+- [ ] Implement output fields, metadata, sorting, frame IDs, velocities and configured smoothing exactly. Compare every serialized array and semantic metadata field.
+- [ ] Implement native visualization/render transport and MuJoCo rendering; retain existing frontend if appropriate with a native server. Compare robot poses, camera/time/asset behavior; rendered images need a separate deterministic rendering check and are excluded from speed measurements, not from functionality.
+
+## Task 9 — Entire batch execution and storage lifecycle
+
+Sources: batch entrypoints, dispatcher, persistent workers, admission, cache and observability modules.
+
+- [ ] Freeze task discovery/order/IDs, reservation accounting, preprocessing overlap, cache reuse/invalidation, worker initialization, failure quarantine, logs, progress, resume and cleanup.
+- [ ] Implement native persistent CPU workers and GPU preprocessing owners, bounded memory/storage admission, mmap data transfer and atomic output publication. Preserve task computations; avoid oversubscribing BLAS/OpenMP.
+- [ ] Test single/many trajectories with worker counts 1/2/4, mixed lengths, empty batch, preprocessing failure, worker crash, cancellation, write failure, duplicate outputs and restart. Check results and task accounting, not nondeterministic wall-clock log order.
+
+## Task 10 — Clean deployment and final release gate
+
+- [ ] Build a native-only install tree; audit linked libraries and process/file traces with Python, scripts and venv inaccessible. Exercise raw-input cold build/train, warm single/batch retarget and render, not just `--version`.
+- [ ] Require zero unimplemented entries in the reviewed feature contract. Offline Python tests may remain in repository but not in runtime dependency closure.
+- [ ] Run exact component/full-trajectory/error equivalence matrix on the 4060. Known PiPlus frame-2080 failure is a failure-equivalence test only, not a 3945-frame successful performance result. Report input frames, completed frames, directional frame calls and QP counts for every case. Use at least five alternating paired trials for performance. Report pure retargeting separately from end-to-end cold/warm workflow. Separate traced verification from clean timing; run repeated matched warmed trials and cold initialization, report stage times, total wall time, per-frame times, RSS/PSS and bytes read/written.
+- [ ] Fresh independent final review; fix findings; publish native binary/build instructions, coverage/equivalence artifacts and benchmark report on the new branch. State unsupported or unresolved items as incomplete, never as an accepted scope reduction.
+
+## Plan review and execution record
+
+Independent reviews completed 2026-12-01 before implementation:
+
+- Scope reviewer required a concrete entrypoint/stage inventory, early dependency gate and explicit RNG compatibility. Addressed by feature_contract.json, Task 0 and Task 5. AdaPT prepare/viewer, character, HiPHI default injection and batch branches are explicit inventory groups.
+- Numerical reviewer required unchanged-baseline repeatability, dependency/ABI probes and separation of successful PiPlus performance from its known failed trajectory. Addressed by Tasks 0, 5 and 10; no deterministic-mode baseline changes are authorized silently.
+- Self-review: all five review-focus risks map to tasks; runtime Python escape routes are prohibited. Initial inventory is not a complete fixture matrix, and numerical dependency feasibility is not yet established. These are explicit execution gates, not scope reductions.
+
+Disposition: plan accepted for execution with the above gates. Begin Task 0 probes and Task 1 contract/config work. Numerical implementation may proceed only after its dependency and repeatability gates pass. Final completion remains Task 10, never any intermediate milestone. Track status as verified workflow paths / inventoried workflow paths, with Python dependency closure separately reported.
+
+### Execution ledger — 2026-12-01
+
+- Started Task 0 and Task 1 after incorporating both independent plan reviews. No workflow group is complete.
+- Ruling: upgrade native C++ standard to C++20 because the pinned ATen headers reject C++17. This changes the build requirement, not the reference algorithm; compiler flags still prohibit contraction/fast-math.
+- MuJoCo and ATen CPU/CUDA native probes pass on 4060. The initial CUDA probe failed because `--as-needed` dropped the registration library; retaining that library fixed the probe. Hidden-venv deployment also passes. This does not prove whole-model equivalence or a Python-free complete runtime.
+- Initial JSON config loader has 12 oracle cases. Success cases match values/types/insertion order; error cases currently prove only normal nonzero exit. YAML, arbitrary-precision integers and structured failure-category compatibility remain release blockers. JSON depth-40 and upper-case YAML routing were added following review. Lossy integer saturation is rejected pending an exact representation.
+- Code review additionally corrected the deployment log scanner's POSIX regex. Final deployment must make all Python runtimes inaccessible, not merely hide the original venv.
+- Numerical implementation remains gated on remaining BLAS/sparse/Clarabel/SOMA feasibility and unchanged-baseline repeatability. Final benchmark and full-workflow release are not started or claimed complete.
+
+### Execution ledger — continued after user “开始干”
+
+- Replaced the lossy fixed-width json-c representation with native ordered values
+  carrying arbitrary integer digits. Added libyaml conversion and structured
+  error categories. RED: new YAML/big-integer/error fixtures failed; GREEN:
+  20 synthetic cases and 21 actual repository JSON configs match. Less common
+  YAML types/aliases and complete helper/CLI semantics remain pending.
+- Implemented scalar NPY/NPZ/mmap storage and new-array generation, including
+  atomic publication and native ChunkStore. RED: native cache command and chunk
+  interface absent; subsequent regressions caught Unicode ZIP flags, datetime
+  dtype syntax, malformed header acceptance and version comparison differences.
+  GREEN: mixed dtype/layout round trips, new arrays, chunk output/failure cleanup,
+  Unicode digit filenames, invalid headers and collision tests pass.
+- Full 3945-frame existing cache: 21 arrays, 677,849,020 bytes equal after native
+  export. A second run in an ELF-only root filesystem also matches. This is not
+  whole-trajectory numerical equivalence. ASan/UBSan fixture suite passes.
+- Found the existing scoped Rust toolchain under the prior engineering research
+  directory. The wheel advertises faer_sparse; its binary references faer 0.21.9.
+  Native standalone replay now enables faer-sparse and locks dependencies, with
+  serde_json float_roundtrip to avoid transport rounding. All 3964 diagnostic /
+  captured QPs match x/s/z/objective/residual bits and status/iterations. Production
+  C ABI, solver state integration and full trajectory tests remain pending.
+- No tolerances/objectives/constraints changed. No performance claim is made.
+  The original Python pipeline was not switched to these experimental modules.
+- Fresh storage/Rust checkpoint review found no blocking defect in the inspected
+  implemented paths. Added F-order multidimensional chunks, zero-width arrays,
+  shape/dtype changes and ZIP CRC corruption coverage; tests pass. Public Array
+  metadata remains an internal trusted API, not a validated foreign-buffer ABI.
+- Final checkpoint keeps all complete-workflow stages open. This commit is a
+  reproducible starting point for subsequent implementation, not a release or
+  permission request to continue.

@@ -1,0 +1,58 @@
+{
+  "status": "feasibility_in_progress_not_a_release_lock",
+  "host": "sunteng@192.168.150.63",
+  "compiler": "GCC 11.4.0",
+  "cxx_standard": 20,
+  "flags": [
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "components": {
+    "mujoco": {
+      "version": "3.3.7",
+      "probe": "passed native FK and hidden-venv execution",
+      "full_equivalence": "pending"
+    },
+    "aten": {
+      "baseline_torch_version": "2.15.0+cu132",
+      "cxx11_abi": 1,
+      "probe": "passed CPU/CUDA matrix and hidden-venv execution",
+      "link_requirement": "retain libtorch_cuda registration with --no-as-needed",
+      "full_model_training_equivalence": "pending"
+    },
+    "clarabel": {
+      "version": "0.11.1",
+      "native_abi_and_wheel_feature_equivalence": "pending",
+      "native_features": [
+        "serde",
+        "faer-sparse"
+      ],
+      "json_transport": "serde_json float_roundtrip enabled; offline replay transport only",
+      "native_replay": "3964 QPs bit-exact for x/s/z/objectives/residuals, status and iterations",
+      "production_c_abi": "pending",
+      "wheel_features_not_reproduced": [
+        "python",
+        "sdp",
+        "pardiso",
+        "buildinfo"
+      ],
+      "caveat": "Only tested QP/SOC paths accepted; not blanket wheel feature equivalence"
+    },
+    "blas": {
+      "status": "pending"
+    },
+    "sparse_solver": {
+      "status": "pending actual reference dispatch and native build equivalence"
+    },
+    "soma_warp": {
+      "status": "pending native cold build/load feasibility"
+    },
+    "config": {
+      "implementation": "native ordered Value; decimal arbitrary integers; libyaml 0.2.2; Boost multiprecision headers",
+      "status": "20 synthetic config cases and 21 repository JSON configs pass; full YAML/schema/CLI coverage pending"
+    }
+  },
+  "fingerprints": "../docs/native_full_evidence/sha256.txt",
+  "final_native_only_rootfs": "not yet tested",
+  "native_config_storage_rootfs": "passed ELF-dependency-only filesystem without Python executable/libpython; full workflow still pending"
+}

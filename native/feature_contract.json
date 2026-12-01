@@ -1,0 +1,4739 @@
+{
+  "baseline_commit": "66441b7",
+  "inventory_status": "entrypoint/options enumerated; dynamic config and branch fixture coverage still incomplete",
+  "completion_policy": "No unimplemented paths; no Python in runtime dependency closure; counts are verified paths, never source-line percentages",
+  "entrypoints": [
+    {
+      "source": "scripts/build_adapt_correspondence_dataset.py",
+      "sha256": "be6ffad534382a2dbfc1dbb60e60ad9b8b830ff3a8367a8e300a25991c14bc3e",
+      "options": [
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 207,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force"
+          ],
+          "choices_expression": null,
+          "line": 208,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/build_adapt_correspondence_dataset.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/build_correspondence_ae_dataset.py",
+      "sha256": "b5661f1ad0deac9998cae7bb5bd10144ca34dabe860daf488867f1e06df326b7",
+      "options": [
+        {
+          "flags": [
+            "--smpl-dir"
+          ],
+          "choices_expression": null,
+          "line": 102,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--smplx-dir"
+          ],
+          "choices_expression": null,
+          "line": 103,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--smplh-dir"
+          ],
+          "choices_expression": null,
+          "line": 104,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--g1-xml"
+          ],
+          "choices_expression": null,
+          "line": 105,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--include-original-g1"
+          ],
+          "choices_expression": null,
+          "line": 106,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--g1-brainco-hand-xml",
+            "--g1-brainco-hand-urdf"
+          ],
+          "choices_expression": null,
+          "line": 112,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--include-g1-brainco-hand"
+          ],
+          "choices_expression": null,
+          "line": 120,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-g1-brainco-hand"
+          ],
+          "choices_expression": null,
+          "line": 126,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--pipluspro-xml"
+          ],
+          "choices_expression": null,
+          "line": 132,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--include-pipluspro"
+          ],
+          "choices_expression": null,
+          "line": 138,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-pipluspro"
+          ],
+          "choices_expression": null,
+          "line": 144,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--pipluspro-root-body"
+          ],
+          "choices_expression": null,
+          "line": 150,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--pipluspro-pose"
+          ],
+          "choices_expression": "['tpose', 'default']",
+          "line": 156,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--include-supported-robots"
+          ],
+          "choices_expression": null,
+          "line": 162,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-supported-robots"
+          ],
+          "choices_expression": null,
+          "line": 171,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--supported-robot-names"
+          ],
+          "choices_expression": "SUPPORTED_ROBOT_SAMPLE_NAMES",
+          "line": 177,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--supported-robot-pose"
+          ],
+          "choices_expression": "['tpose', 'default']",
+          "line": 184,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--out"
+          ],
+          "choices_expression": null,
+          "line": 190,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--num-points"
+          ],
+          "choices_expression": null,
+          "line": 191,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--surface-oversample-ratio"
+          ],
+          "choices_expression": null,
+          "line": 192,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--surface-curvature-weight"
+          ],
+          "choices_expression": null,
+          "line": 193,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--surface-curvature-power"
+          ],
+          "choices_expression": null,
+          "line": 194,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seed"
+          ],
+          "choices_expression": null,
+          "line": 195,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--smpl-center"
+          ],
+          "choices_expression": "['spine1', 'pelvis', 'model_origin', 'bbox_ratio']",
+          "line": 196,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--bbox-center-ratio"
+          ],
+          "choices_expression": null,
+          "line": 202,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--g1-to-smpl-frame"
+          ],
+          "choices_expression": null,
+          "line": 211,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-g1-to-smpl-frame"
+          ],
+          "choices_expression": null,
+          "line": 217,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--g1-pose"
+          ],
+          "choices_expression": "['tpose', 'default']",
+          "line": 223,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-exterior-surface"
+          ],
+          "choices_expression": null,
+          "line": 229,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-robot-exterior-surface"
+          ],
+          "choices_expression": null,
+          "line": 236,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-exterior-occlusion-distance"
+          ],
+          "choices_expression": null,
+          "line": 242,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-exterior-method"
+          ],
+          "choices_expression": "['first_hit', 'normal_occlusion']",
+          "line": 249,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-exterior-ray-distance"
+          ],
+          "choices_expression": null,
+          "line": 259,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/build_correspondence_ae_dataset.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/export_adapt_correspondence_viewer.py",
+      "sha256": "67c1284503b89cf6624dc878c23ee723a9235354ccb434796efe8fde868095e8",
+      "options": [
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 170,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dataset"
+          ],
+          "choices_expression": null,
+          "line": 171,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--slots"
+          ],
+          "choices_expression": null,
+          "line": 172,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/export_adapt_correspondence_viewer.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline.py",
+      "sha256": "520fe066345eda0fca5d97bd2f12c32c1cadd09c9b41b68cc0185d60e62077d0",
+      "options": [
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 129,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--defaults"
+          ],
+          "choices_expression": null,
+          "line": 130,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stage"
+          ],
+          "choices_expression": "['all', 'build', 'train', 'retarget', 'view']",
+          "line": 136,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-build"
+          ],
+          "choices_expression": null,
+          "line": 142,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-train"
+          ],
+          "choices_expression": null,
+          "line": 143,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-retarget"
+          ],
+          "choices_expression": null,
+          "line": 144,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--skip-view"
+          ],
+          "choices_expression": null,
+          "line": 145,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dry-run"
+          ],
+          "choices_expression": null,
+          "line": 146,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_adapt.py",
+      "sha256": "e12f36d5ed81b8be09d02ddc49da85f41eedcfaff3d4e0b4388930ad0c6d1af1",
+      "options": [
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 30,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stage"
+          ],
+          "choices_expression": "['all', 'prepare', 'build', 'train', 'retarget', 'view', 'correspondence-viewer']",
+          "line": 31,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-prepare"
+          ],
+          "choices_expression": null,
+          "line": 36,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-build"
+          ],
+          "choices_expression": null,
+          "line": 37,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-train"
+          ],
+          "choices_expression": null,
+          "line": 38,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-retarget"
+          ],
+          "choices_expression": null,
+          "line": 39,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--skip-view"
+          ],
+          "choices_expression": null,
+          "line": 40,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dry-run"
+          ],
+          "choices_expression": null,
+          "line": 41,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_adapt.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_batch.py",
+      "sha256": "5d4fda35953961b8e10efdb49a4242433147cc917f2226c4c6a65f1c5160a194",
+      "options": [
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 63,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--batch-config"
+          ],
+          "choices_expression": null,
+          "line": 64,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--motion-folder"
+          ],
+          "choices_expression": null,
+          "line": 65,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--inventory-summary"
+          ],
+          "choices_expression": null,
+          "line": 66,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--motion-inventory"
+          ],
+          "choices_expression": null,
+          "line": 67,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--pattern"
+          ],
+          "choices_expression": null,
+          "line": 68,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--recursive"
+          ],
+          "choices_expression": null,
+          "line": 69,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--workers"
+          ],
+          "choices_expression": null,
+          "line": 70,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--correspondence-workers"
+          ],
+          "choices_expression": null,
+          "line": 71,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--retarget-cpu-threads"
+          ],
+          "choices_expression": null,
+          "line": 72,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-feature-cache-format"
+          ],
+          "choices_expression": "('npz', 'npy')",
+          "line": 73,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--retarget-gpus"
+          ],
+          "choices_expression": null,
+          "line": 74,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--correspondence-devices"
+          ],
+          "choices_expression": null,
+          "line": 75,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--output-root"
+          ],
+          "choices_expression": null,
+          "line": 76,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--temp-config-root"
+          ],
+          "choices_expression": null,
+          "line": 77,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--keep-temp-configs"
+          ],
+          "choices_expression": null,
+          "line": 78,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--limit"
+          ],
+          "choices_expression": null,
+          "line": 79,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-build"
+          ],
+          "choices_expression": null,
+          "line": 80,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-train"
+          ],
+          "choices_expression": null,
+          "line": 81,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-retarget"
+          ],
+          "choices_expression": null,
+          "line": 82,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-skip-existing"
+          ],
+          "choices_expression": null,
+          "line": 83,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--start"
+          ],
+          "choices_expression": null,
+          "line": 84,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--end"
+          ],
+          "choices_expression": null,
+          "line": 85,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stride"
+          ],
+          "choices_expression": null,
+          "line": 86,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-frames"
+          ],
+          "choices_expression": null,
+          "line": 87,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dry-run"
+          ],
+          "choices_expression": null,
+          "line": 88,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--correspondence-only"
+          ],
+          "choices_expression": null,
+          "line": 89,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_batch.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_character.py",
+      "sha256": "8fb8d7fcb422b5a1b5846d130225204cfa7c6633b66ed22e569f2e9ed1ce955f",
+      "options": [
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 41,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stage"
+          ],
+          "choices_expression": "['all', 'build', 'train', 'retarget', 'view']",
+          "line": 42,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-build"
+          ],
+          "choices_expression": null,
+          "line": 47,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-train"
+          ],
+          "choices_expression": null,
+          "line": 48,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-retarget"
+          ],
+          "choices_expression": null,
+          "line": 49,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--skip-view"
+          ],
+          "choices_expression": null,
+          "line": 50,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dry-run"
+          ],
+          "choices_expression": null,
+          "line": 51,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_character.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_hiphi.py",
+      "sha256": "7b6ec5f58efe7af5e13b2dc19429018c6b219a27227baa627798d2b1acaad39e",
+      "options": [],
+      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_hiphi.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_hiphi_batch.py",
+      "sha256": "8f8a1e03ac16fd06467f7c1b21c0c188ef0c1c075dee50a8177f04296171a26a",
+      "options": [
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 55,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--defaults"
+          ],
+          "choices_expression": null,
+          "line": 56,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--batch-config"
+          ],
+          "choices_expression": null,
+          "line": 57,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--data-root"
+          ],
+          "choices_expression": null,
+          "line": 58,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--sequence"
+          ],
+          "choices_expression": null,
+          "line": 59,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--output-root"
+          ],
+          "choices_expression": null,
+          "line": 60,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--workers"
+          ],
+          "choices_expression": null,
+          "line": 61,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-workers"
+          ],
+          "choices_expression": null,
+          "line": 62,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-cpu-threads"
+          ],
+          "choices_expression": null,
+          "line": 63,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--retarget-cpu-threads"
+          ],
+          "choices_expression": null,
+          "line": 64,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--retarget-gpus"
+          ],
+          "choices_expression": null,
+          "line": 65,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--limit"
+          ],
+          "choices_expression": null,
+          "line": 66,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--start"
+          ],
+          "choices_expression": null,
+          "line": 67,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--end"
+          ],
+          "choices_expression": null,
+          "line": 68,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stride"
+          ],
+          "choices_expression": null,
+          "line": 69,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-frames"
+          ],
+          "choices_expression": null,
+          "line": 70,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stream-chunk-frames"
+          ],
+          "choices_expression": null,
+          "line": 71,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-object-preprocess"
+          ],
+          "choices_expression": null,
+          "line": 77,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-build"
+          ],
+          "choices_expression": null,
+          "line": 78,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-train"
+          ],
+          "choices_expression": null,
+          "line": 79,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-retarget"
+          ],
+          "choices_expression": null,
+          "line": 80,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-skip-existing"
+          ],
+          "choices_expression": null,
+          "line": 81,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-only"
+          ],
+          "choices_expression": null,
+          "line": 82,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--correspondence-only"
+          ],
+          "choices_expression": null,
+          "line": 83,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dry-run"
+          ],
+          "choices_expression": null,
+          "line": 84,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_hiphi_batch.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_hsi_hoi.py",
+      "sha256": "b7dc65098ad3785142822003194842e3ddc12a003e7ee8dfd0ea91b165d44961",
+      "options": [
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 53,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--defaults"
+          ],
+          "choices_expression": null,
+          "line": 54,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stage"
+          ],
+          "choices_expression": "['all', 'build', 'train', 'retarget', 'view', 'prepare']",
+          "line": 55,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--data"
+          ],
+          "choices_expression": null,
+          "line": 61,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seq-key"
+          ],
+          "choices_expression": null,
+          "line": 62,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--out"
+          ],
+          "choices_expression": null,
+          "line": 63,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--start"
+          ],
+          "choices_expression": null,
+          "line": 64,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--end"
+          ],
+          "choices_expression": null,
+          "line": 65,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stride"
+          ],
+          "choices_expression": null,
+          "line": 66,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-frames"
+          ],
+          "choices_expression": null,
+          "line": 67,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stream-chunk-frames"
+          ],
+          "choices_expression": null,
+          "line": 68,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--work-dir"
+          ],
+          "choices_expression": null,
+          "line": 74,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-build"
+          ],
+          "choices_expression": null,
+          "line": 80,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-train"
+          ],
+          "choices_expression": null,
+          "line": 81,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-retarget"
+          ],
+          "choices_expression": null,
+          "line": 82,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--skip-view"
+          ],
+          "choices_expression": null,
+          "line": 83,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dry-run"
+          ],
+          "choices_expression": null,
+          "line": 84,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_hsi_hoi.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_nr.py",
+      "sha256": "1616218d4a769f9a4f23fc608a122123f76695eb46a4e213d2d8caaa6fc52607",
+      "options": [
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 46,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--defaults"
+          ],
+          "choices_expression": null,
+          "line": 47,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stage"
+          ],
+          "choices_expression": "['all', 'build', 'train', 'retarget', 'view', 'prepare']",
+          "line": 48,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--data"
+          ],
+          "choices_expression": null,
+          "line": 49,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seq-key"
+          ],
+          "choices_expression": null,
+          "line": 50,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--out"
+          ],
+          "choices_expression": null,
+          "line": 51,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--start"
+          ],
+          "choices_expression": null,
+          "line": 52,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--end"
+          ],
+          "choices_expression": null,
+          "line": 53,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stride"
+          ],
+          "choices_expression": null,
+          "line": 54,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-frames"
+          ],
+          "choices_expression": null,
+          "line": 55,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-build"
+          ],
+          "choices_expression": null,
+          "line": 56,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-train"
+          ],
+          "choices_expression": null,
+          "line": 57,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-retarget"
+          ],
+          "choices_expression": null,
+          "line": 58,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--skip-view"
+          ],
+          "choices_expression": null,
+          "line": 59,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dry-run"
+          ],
+          "choices_expression": null,
+          "line": 60,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_nr.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/retarget_accelerated.py",
+      "sha256": "7fd1fab02c1a4733645f43834814cd6e47671fd556564c56cf4575d2e499e096",
+      "options": [
+        {
+          "flags": [
+            "--backend"
+          ],
+          "choices_expression": "BACKENDS",
+          "line": 10,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "retarget_args"
+          ],
+          "choices_expression": null,
+          "line": 11,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/retarget_accelerated.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/retarget_body_segment_surface.py",
+      "sha256": "d9b918f06f769ceb8acc42a726fa105d64947fa2f7c9fb5da0e7687161ab4a84",
+      "options": [],
+      "native_owner": "native/src/pipeline/retarget_body_segment_surface.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/retarget_body_segment_surface_adapt.py",
+      "sha256": "267e67faaceaa4f4036cd89ab1c84a010c39aaa947333768334d21f5a7888452",
+      "options": [],
+      "native_owner": "native/src/pipeline/retarget_body_segment_surface_adapt.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/retarget_body_segment_surface_character.py",
+      "sha256": "ff0efcca298ac00ef3a7ef257535595683337c0cee44849a94689ebf01da1cd6",
+      "options": [],
+      "native_owner": "native/src/pipeline/retarget_body_segment_surface_character.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/retarget_body_segment_surface_hoi_hsi.py",
+      "sha256": "7a9f764ecd2b6518998c33fd2cc53c6d069b2f36ab20e0662d458dbe6cc972e9",
+      "options": [],
+      "native_owner": "native/src/pipeline/retarget_body_segment_surface_hoi_hsi.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/retarget_character_to_humanoid_surface_vector.py",
+      "sha256": "a39f91979d6cb33948fbb0708b7611451114aed24c2b0fd9c93217d3df3de460",
+      "options": [
+        {
+          "flags": [],
+          "choices_expression": null,
+          "line": 58,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 108,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seq-index"
+          ],
+          "choices_expression": null,
+          "line": 111,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-name"
+          ],
+          "choices_expression": null,
+          "line": 113,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--slots-field"
+          ],
+          "choices_expression": null,
+          "line": 116,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-name"
+          ],
+          "choices_expression": null,
+          "line": 117,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--start"
+          ],
+          "choices_expression": null,
+          "line": 119,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--end"
+          ],
+          "choices_expression": null,
+          "line": 120,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stride"
+          ],
+          "choices_expression": null,
+          "line": 121,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-frames"
+          ],
+          "choices_expression": null,
+          "line": 122,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-height"
+          ],
+          "choices_expression": null,
+          "line": 123,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-height"
+          ],
+          "choices_expression": null,
+          "line": 124,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-height-axis"
+          ],
+          "choices_expression": "('auto', 'max', 'x', 'y', 'z')",
+          "line": 125,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-height-axis"
+          ],
+          "choices_expression": "('auto', 'max', 'x', 'y', 'z')",
+          "line": 126,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--mat-height"
+          ],
+          "choices_expression": null,
+          "line": 127,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-ground-align"
+          ],
+          "choices_expression": "('ground_min', 'none')",
+          "line": 128,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 129,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-anchor-cost"
+          ],
+          "choices_expression": null,
+          "line": 130,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-threshold"
+          ],
+          "choices_expression": null,
+          "line": 131,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-snap-threshold"
+          ],
+          "choices_expression": null,
+          "line": 132,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-max-points"
+          ],
+          "choices_expression": null,
+          "line": 133,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 134,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-threshold"
+          ],
+          "choices_expression": null,
+          "line": 135,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-max-pairs"
+          ],
+          "choices_expression": null,
+          "line": 136,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--joint-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 137,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--surface-normal-cost-mode"
+          ],
+          "choices_expression": "('tpose_offset', 'direct')",
+          "line": 138,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--smooth-cost"
+          ],
+          "choices_expression": null,
+          "line": 139,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--temporal-smooth-cost"
+          ],
+          "choices_expression": null,
+          "line": 140,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--damping"
+          ],
+          "choices_expression": null,
+          "line": 141,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--collision-threshold"
+          ],
+          "choices_expression": null,
+          "line": 142,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-cost"
+          ],
+          "choices_expression": null,
+          "line": 143,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-tolerance"
+          ],
+          "choices_expression": null,
+          "line": 144,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--iters"
+          ],
+          "choices_expression": null,
+          "line": 145,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--pose-init-iters"
+          ],
+          "choices_expression": null,
+          "line": 146,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-dq"
+          ],
+          "choices_expression": null,
+          "line": 147,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seed"
+          ],
+          "choices_expression": null,
+          "line": 148,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--batch-size"
+          ],
+          "choices_expression": null,
+          "line": 149,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stream-chunk-frames"
+          ],
+          "choices_expression": null,
+          "line": 150,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--bind-nearest-vertex-k"
+          ],
+          "choices_expression": null,
+          "line": 151,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--project-robot-slots"
+          ],
+          "choices_expression": null,
+          "line": 152,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-project-robot-slots"
+          ],
+          "choices_expression": null,
+          "line": 153,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-no-floating-root"
+          ],
+          "choices_expression": null,
+          "line": 154,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/retarget_character_to_humanoid_surface_vector.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/retarget_composite_racket.py",
+      "sha256": "c57768337967e6a0284456fec5ca81200459f0c1870b26e97a20a75da5075bd4",
+      "options": [],
+      "native_owner": "native/src/pipeline/retarget_composite_racket.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/retarget_smpl_to_humanoid_surface_vector.py",
+      "sha256": "d767f5ca84866ed17efac811545a7e6603c9dd678a68e3a6e14f0e86a0753a6f",
+      "options": [
+        {
+          "flags": [],
+          "choices_expression": null,
+          "line": 116,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 126,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seq-index"
+          ],
+          "choices_expression": null,
+          "line": 129,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--slots-field"
+          ],
+          "choices_expression": null,
+          "line": 137,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--smpl-name"
+          ],
+          "choices_expression": null,
+          "line": 138,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-name"
+          ],
+          "choices_expression": null,
+          "line": 139,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--start"
+          ],
+          "choices_expression": null,
+          "line": 141,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--end"
+          ],
+          "choices_expression": null,
+          "line": 142,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stride"
+          ],
+          "choices_expression": null,
+          "line": 143,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-frames"
+          ],
+          "choices_expression": null,
+          "line": 144,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-height"
+          ],
+          "choices_expression": null,
+          "line": 145,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--human-height"
+          ],
+          "choices_expression": null,
+          "line": 146,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--mat-height"
+          ],
+          "choices_expression": null,
+          "line": 147,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-ground-align"
+          ],
+          "choices_expression": "('global_foot_joint', 'none')",
+          "line": 148,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--surface-normal-cost-mode",
+            "--surface-normal-mode"
+          ],
+          "choices_expression": "('tpose_offset', 'direct')",
+          "line": 153,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--zero-source-finger-pose"
+          ],
+          "choices_expression": null,
+          "line": 159,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-zero-source-finger-pose"
+          ],
+          "choices_expression": null,
+          "line": 160,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 161,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-anchor-cost"
+          ],
+          "choices_expression": null,
+          "line": 162,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-threshold"
+          ],
+          "choices_expression": null,
+          "line": 163,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-snap-threshold"
+          ],
+          "choices_expression": null,
+          "line": 164,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-max-points"
+          ],
+          "choices_expression": null,
+          "line": 165,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 166,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-ground-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 167,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-hard-constraint-mode"
+          ],
+          "choices_expression": "('surface_slots', 'surface_slots_all', 'mujoco_collision')",
+          "line": 168,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-margin"
+          ],
+          "choices_expression": null,
+          "line": 173,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 174,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-ground-penetration-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 175,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-hard-slack-cost"
+          ],
+          "choices_expression": null,
+          "line": 176,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-threshold"
+          ],
+          "choices_expression": null,
+          "line": 177,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-max-points"
+          ],
+          "choices_expression": null,
+          "line": 178,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 179,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-mode"
+          ],
+          "choices_expression": null,
+          "line": 180,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-threshold"
+          ],
+          "choices_expression": null,
+          "line": 181,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-max-pairs"
+          ],
+          "choices_expression": null,
+          "line": 182,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-body-topk",
+            "--self-contact-map-body-slot-caps"
+          ],
+          "choices_expression": null,
+          "line": 183,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 184,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-threshold"
+          ],
+          "choices_expression": null,
+          "line": 185,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-snap-threshold"
+          ],
+          "choices_expression": null,
+          "line": 186,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-max-points"
+          ],
+          "choices_expression": null,
+          "line": 187,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-samples"
+          ],
+          "choices_expression": null,
+          "line": 188,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--retarget-object-size"
+          ],
+          "choices_expression": "('scaled', 'original')",
+          "line": 189,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-penetration-soft-cost"
+          ],
+          "choices_expression": null,
+          "line": 190,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-hard-constraint",
+            "--robot-object-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 191,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-robot-object-hard-constraint",
+            "--no-robot-object-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 198,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-margin"
+          ],
+          "choices_expression": null,
+          "line": 204,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 205,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-robot-object-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 206,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-hard-slack-cost"
+          ],
+          "choices_expression": null,
+          "line": 207,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-threshold"
+          ],
+          "choices_expression": null,
+          "line": 208,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-max-pairs"
+          ],
+          "choices_expression": null,
+          "line": 209,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--joint-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 210,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--smooth-cost"
+          ],
+          "choices_expression": null,
+          "line": 211,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--temporal-smooth-cost"
+          ],
+          "choices_expression": null,
+          "line": 212,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-mode"
+          ],
+          "choices_expression": "('off', 'lqr')",
+          "line": 213,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-data-cost"
+          ],
+          "choices_expression": null,
+          "line": 214,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-velocity-cost"
+          ],
+          "choices_expression": null,
+          "line": 215,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-acceleration-cost"
+          ],
+          "choices_expression": null,
+          "line": 216,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-jerk-cost"
+          ],
+          "choices_expression": null,
+          "line": 217,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-root-translation"
+          ],
+          "choices_expression": null,
+          "line": 218,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-trajectory-filter-root-translation"
+          ],
+          "choices_expression": null,
+          "line": 219,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-anchor-start-frames"
+          ],
+          "choices_expression": null,
+          "line": 220,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-anchor-end-frames"
+          ],
+          "choices_expression": null,
+          "line": 221,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-warm-start-mode"
+          ],
+          "choices_expression": "('sequential', 'bidirectional')",
+          "line": 222,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-warm-start-bidirectional-continuity-cost"
+          ],
+          "choices_expression": null,
+          "line": 227,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-warm-start-bidirectional-switch-cost"
+          ],
+          "choices_expression": null,
+          "line": 228,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--damping"
+          ],
+          "choices_expression": null,
+          "line": 229,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--collision-threshold"
+          ],
+          "choices_expression": null,
+          "line": 230,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-cost"
+          ],
+          "choices_expression": null,
+          "line": 231,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 232,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-robot-self-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 233,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-margin"
+          ],
+          "choices_expression": null,
+          "line": 234,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 235,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-robot-self-penetration-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 236,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-hard-slack-cost"
+          ],
+          "choices_expression": null,
+          "line": 237,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-tolerance"
+          ],
+          "choices_expression": null,
+          "line": 238,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--iters"
+          ],
+          "choices_expression": null,
+          "line": 239,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--pose-init-iters"
+          ],
+          "choices_expression": null,
+          "line": 240,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--step-limit-mode"
+          ],
+          "choices_expression": "('box', 'l2', 'box_l2')",
+          "line": 241,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-dq"
+          ],
+          "choices_expression": null,
+          "line": 242,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--global-step-size"
+          ],
+          "choices_expression": null,
+          "line": 243,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-step-limit-mode"
+          ],
+          "choices_expression": "('off', 'box', 'l2', 'box_l2')",
+          "line": 244,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-max-translation-dq"
+          ],
+          "choices_expression": null,
+          "line": 245,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-max-rotation-dq"
+          ],
+          "choices_expression": null,
+          "line": 246,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-global-translation-step-size"
+          ],
+          "choices_expression": null,
+          "line": 247,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-global-rotation-step-size"
+          ],
+          "choices_expression": null,
+          "line": 248,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seed"
+          ],
+          "choices_expression": null,
+          "line": 249,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--batch-size"
+          ],
+          "choices_expression": null,
+          "line": 250,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--bind-nearest-vertex-k"
+          ],
+          "choices_expression": null,
+          "line": 251,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--project-robot-slots"
+          ],
+          "choices_expression": null,
+          "line": 252,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-project-robot-slots"
+          ],
+          "choices_expression": null,
+          "line": 253,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-no-floating-root"
+          ],
+          "choices_expression": null,
+          "line": 254,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/retarget_smpl_to_humanoid_surface_vector.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/retarget_smpl_to_humanoid_surface_vector_batch.py",
+      "sha256": "578b913fb1dec67cdd5ce00734cbfbf4858707f30520e1da09e80a53776a8a55",
+      "options": [
+        {
+          "flags": [],
+          "choices_expression": null,
+          "line": 109,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--config"
+          ],
+          "choices_expression": null,
+          "line": 119,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seq-index"
+          ],
+          "choices_expression": null,
+          "line": 122,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--slots-field"
+          ],
+          "choices_expression": null,
+          "line": 130,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--smpl-name"
+          ],
+          "choices_expression": null,
+          "line": 131,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-name"
+          ],
+          "choices_expression": null,
+          "line": 132,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--start"
+          ],
+          "choices_expression": null,
+          "line": 134,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--end"
+          ],
+          "choices_expression": null,
+          "line": 135,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stride"
+          ],
+          "choices_expression": null,
+          "line": 136,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-frames"
+          ],
+          "choices_expression": null,
+          "line": 137,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-height"
+          ],
+          "choices_expression": null,
+          "line": 138,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--human-height"
+          ],
+          "choices_expression": null,
+          "line": 139,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--mat-height"
+          ],
+          "choices_expression": null,
+          "line": 140,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-ground-align"
+          ],
+          "choices_expression": "('global_foot_joint', 'none')",
+          "line": 141,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--surface-normal-cost-mode",
+            "--surface-normal-mode"
+          ],
+          "choices_expression": "('tpose_offset', 'direct')",
+          "line": 146,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--zero-source-finger-pose"
+          ],
+          "choices_expression": null,
+          "line": 152,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-zero-source-finger-pose"
+          ],
+          "choices_expression": null,
+          "line": 153,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 154,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-anchor-cost"
+          ],
+          "choices_expression": null,
+          "line": 155,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-threshold"
+          ],
+          "choices_expression": null,
+          "line": 156,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-snap-threshold"
+          ],
+          "choices_expression": null,
+          "line": 157,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-max-points"
+          ],
+          "choices_expression": null,
+          "line": 158,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 159,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-ground-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 160,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-hard-constraint-mode"
+          ],
+          "choices_expression": "('surface_slots', 'surface_slots_all', 'mujoco_collision')",
+          "line": 161,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-margin"
+          ],
+          "choices_expression": null,
+          "line": 166,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 167,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-ground-penetration-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 168,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-hard-slack-cost"
+          ],
+          "choices_expression": null,
+          "line": 169,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-threshold"
+          ],
+          "choices_expression": null,
+          "line": 170,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-penetration-max-points"
+          ],
+          "choices_expression": null,
+          "line": 171,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 172,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-mode"
+          ],
+          "choices_expression": null,
+          "line": 173,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-threshold"
+          ],
+          "choices_expression": null,
+          "line": 174,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-max-pairs"
+          ],
+          "choices_expression": null,
+          "line": 175,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--self-contact-map-body-topk",
+            "--self-contact-map-body-slot-caps"
+          ],
+          "choices_expression": null,
+          "line": 176,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 177,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-threshold"
+          ],
+          "choices_expression": null,
+          "line": 178,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-snap-threshold"
+          ],
+          "choices_expression": null,
+          "line": 179,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-max-points"
+          ],
+          "choices_expression": null,
+          "line": 180,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-contact-map-samples"
+          ],
+          "choices_expression": null,
+          "line": 181,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--retarget-object-size"
+          ],
+          "choices_expression": "('scaled', 'original')",
+          "line": 182,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-penetration-soft-cost"
+          ],
+          "choices_expression": null,
+          "line": 183,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-hard-constraint",
+            "--robot-object-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 184,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-robot-object-hard-constraint",
+            "--no-robot-object-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 191,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-margin"
+          ],
+          "choices_expression": null,
+          "line": 197,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 198,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-robot-object-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 199,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-hard-slack-cost"
+          ],
+          "choices_expression": null,
+          "line": 200,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-threshold"
+          ],
+          "choices_expression": null,
+          "line": 201,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-max-pairs"
+          ],
+          "choices_expression": null,
+          "line": 202,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--joint-map-cost"
+          ],
+          "choices_expression": null,
+          "line": 203,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--smooth-cost"
+          ],
+          "choices_expression": null,
+          "line": 204,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--temporal-smooth-cost"
+          ],
+          "choices_expression": null,
+          "line": 205,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-mode"
+          ],
+          "choices_expression": "('off', 'lqr')",
+          "line": 206,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-data-cost"
+          ],
+          "choices_expression": null,
+          "line": 207,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-velocity-cost"
+          ],
+          "choices_expression": null,
+          "line": 208,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-acceleration-cost"
+          ],
+          "choices_expression": null,
+          "line": 209,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-jerk-cost"
+          ],
+          "choices_expression": null,
+          "line": 210,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-root-translation"
+          ],
+          "choices_expression": null,
+          "line": 211,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-trajectory-filter-root-translation"
+          ],
+          "choices_expression": null,
+          "line": 212,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-anchor-start-frames"
+          ],
+          "choices_expression": null,
+          "line": 213,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-filter-anchor-end-frames"
+          ],
+          "choices_expression": null,
+          "line": 214,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-warm-start-mode"
+          ],
+          "choices_expression": "('sequential', 'bidirectional')",
+          "line": 215,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-warm-start-bidirectional-continuity-cost"
+          ],
+          "choices_expression": null,
+          "line": 220,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--trajectory-warm-start-bidirectional-switch-cost"
+          ],
+          "choices_expression": null,
+          "line": 221,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--damping"
+          ],
+          "choices_expression": null,
+          "line": 222,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--collision-threshold"
+          ],
+          "choices_expression": null,
+          "line": 223,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-cost"
+          ],
+          "choices_expression": null,
+          "line": 224,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 225,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-robot-self-penetration-hard-constraint"
+          ],
+          "choices_expression": null,
+          "line": 226,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-margin"
+          ],
+          "choices_expression": null,
+          "line": 227,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 228,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-robot-self-penetration-hard-slack"
+          ],
+          "choices_expression": null,
+          "line": 229,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-hard-slack-cost"
+          ],
+          "choices_expression": null,
+          "line": 230,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-self-penetration-tolerance"
+          ],
+          "choices_expression": null,
+          "line": 231,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--iters"
+          ],
+          "choices_expression": null,
+          "line": 232,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--pose-init-iters"
+          ],
+          "choices_expression": null,
+          "line": 233,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--step-limit-mode"
+          ],
+          "choices_expression": "('box', 'l2', 'box_l2')",
+          "line": 234,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--max-dq"
+          ],
+          "choices_expression": null,
+          "line": 235,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--global-step-size"
+          ],
+          "choices_expression": null,
+          "line": 236,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-step-limit-mode"
+          ],
+          "choices_expression": "('off', 'box', 'l2', 'box_l2')",
+          "line": 237,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-max-translation-dq"
+          ],
+          "choices_expression": null,
+          "line": 238,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-max-rotation-dq"
+          ],
+          "choices_expression": null,
+          "line": 239,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-global-translation-step-size"
+          ],
+          "choices_expression": null,
+          "line": 240,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--root-global-rotation-step-size"
+          ],
+          "choices_expression": null,
+          "line": 241,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seed"
+          ],
+          "choices_expression": null,
+          "line": 242,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--batch-size"
+          ],
+          "choices_expression": null,
+          "line": 243,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--bind-nearest-vertex-k"
+          ],
+          "choices_expression": null,
+          "line": 244,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--project-robot-slots"
+          ],
+          "choices_expression": null,
+          "line": 245,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-project-robot-slots"
+          ],
+          "choices_expression": null,
+          "line": 246,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--force-no-floating-root"
+          ],
+          "choices_expression": null,
+          "line": 247,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--stream-chunk-frames"
+          ],
+          "choices_expression": null,
+          "line": 248,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-feature-cache"
+          ],
+          "choices_expression": null,
+          "line": 254,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--prepare-source-cache-only"
+          ],
+          "choices_expression": null,
+          "line": 260,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/retarget_smpl_to_humanoid_surface_vector_batch.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/train_correspondence_template_residual_ae.py",
+      "sha256": "90cb6e79f869fc424dad57252604fe33e8b2317f638a1cab63475d3b280d0df6",
+      "options": [
+        {
+          "flags": [
+            "--data"
+          ],
+          "choices_expression": null,
+          "line": 422,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--out-dir"
+          ],
+          "choices_expression": null,
+          "line": 423,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--template-name"
+          ],
+          "choices_expression": null,
+          "line": 424,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--template-sort"
+          ],
+          "choices_expression": "['none', 'x_y_z', 'y_z_x', 'z_y_x']",
+          "line": 425,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--num-points"
+          ],
+          "choices_expression": null,
+          "line": 426,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--latent-dim"
+          ],
+          "choices_expression": null,
+          "line": 427,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--hidden-dim"
+          ],
+          "choices_expression": null,
+          "line": 428,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--epochs"
+          ],
+          "choices_expression": null,
+          "line": 429,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--batch-size"
+          ],
+          "choices_expression": null,
+          "line": 430,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--fixed-template"
+          ],
+          "choices_expression": null,
+          "line": 431,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--lr"
+          ],
+          "choices_expression": null,
+          "line": 436,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--lr-scheduler"
+          ],
+          "choices_expression": "['none', 'cosine']",
+          "line": 437,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--min-lr"
+          ],
+          "choices_expression": null,
+          "line": 438,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--chamfer-weight"
+          ],
+          "choices_expression": null,
+          "line": 439,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--repulsion-weight"
+          ],
+          "choices_expression": null,
+          "line": 440,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--repulsion-k"
+          ],
+          "choices_expression": null,
+          "line": 441,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--repulsion-radius"
+          ],
+          "choices_expression": null,
+          "line": 442,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--residual-weight"
+          ],
+          "choices_expression": null,
+          "line": 443,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--edge-weight"
+          ],
+          "choices_expression": null,
+          "line": 444,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--edge-graph"
+          ],
+          "choices_expression": "['euclidean', 'geodesic']",
+          "line": 445,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--edge-k"
+          ],
+          "choices_expression": null,
+          "line": 446,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--noise-std"
+          ],
+          "choices_expression": null,
+          "line": 447,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dropout-ratio"
+          ],
+          "choices_expression": null,
+          "line": 448,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--normalize"
+          ],
+          "choices_expression": "['none', 'mean_radius', 'per_sample_height']",
+          "line": 449,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-height"
+          ],
+          "choices_expression": null,
+          "line": 450,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--resample-every"
+          ],
+          "choices_expression": null,
+          "line": 459,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--resample-surface-oversample-ratio"
+          ],
+          "choices_expression": null,
+          "line": 465,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--resample-surface-curvature-weight"
+          ],
+          "choices_expression": null,
+          "line": 471,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--resample-surface-curvature-power"
+          ],
+          "choices_expression": null,
+          "line": 477,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-zero-init-residual"
+          ],
+          "choices_expression": null,
+          "line": 483,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--log-every"
+          ],
+          "choices_expression": null,
+          "line": 484,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--save-every"
+          ],
+          "choices_expression": null,
+          "line": 485,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seed"
+          ],
+          "choices_expression": null,
+          "line": 486,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--device"
+          ],
+          "choices_expression": null,
+          "line": 487,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/train_correspondence_template_residual_ae.cpp",
+      "status": "unimplemented"
+    },
+    {
+      "source": "scripts/visualize_robot_retarget_result.py",
+      "sha256": "a75d35b39692f221d882c783ba4a1fca79875fcae6ce70cf8c36ebe3ac78261e",
+      "options": [
+        {
+          "flags": [
+            "--all"
+          ],
+          "choices_expression": null,
+          "line": 61,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--all-spacing"
+          ],
+          "choices_expression": null,
+          "line": 62,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--all-show-smpl-points"
+          ],
+          "choices_expression": null,
+          "line": 63,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-all-show-smpl-points"
+          ],
+          "choices_expression": null,
+          "line": 64,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--all-smpl-point-offset"
+          ],
+          "choices_expression": null,
+          "line": 65,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--all-smpl-point-radius"
+          ],
+          "choices_expression": null,
+          "line": 66,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--all-smpl-point-alpha"
+          ],
+          "choices_expression": null,
+          "line": 67,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--result"
+          ],
+          "choices_expression": null,
+          "line": 68,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--result-dir"
+          ],
+          "choices_expression": null,
+          "line": 69,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-xml"
+          ],
+          "choices_expression": null,
+          "line": 78,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--start"
+          ],
+          "choices_expression": null,
+          "line": 79,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--end"
+          ],
+          "choices_expression": null,
+          "line": 80,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--fps"
+          ],
+          "choices_expression": null,
+          "line": 81,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--seek-hold-speed"
+          ],
+          "choices_expression": null,
+          "line": 82,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--rate-limit"
+          ],
+          "choices_expression": null,
+          "line": 88,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-rate-limit"
+          ],
+          "choices_expression": null,
+          "line": 95,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--loop"
+          ],
+          "choices_expression": null,
+          "line": 101,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-loop"
+          ],
+          "choices_expression": null,
+          "line": 102,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--paused"
+          ],
+          "choices_expression": null,
+          "line": 103,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--play"
+          ],
+          "choices_expression": null,
+          "line": 104,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--dry-run"
+          ],
+          "choices_expression": null,
+          "line": 105,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--record-video"
+          ],
+          "choices_expression": null,
+          "line": 106,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--record-width"
+          ],
+          "choices_expression": null,
+          "line": 107,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--record-height"
+          ],
+          "choices_expression": null,
+          "line": 108,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--record-fps"
+          ],
+          "choices_expression": null,
+          "line": 109,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-source-slots"
+          ],
+          "choices_expression": null,
+          "line": 111,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-show-source-slots"
+          ],
+          "choices_expression": null,
+          "line": 112,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-slot-mode"
+          ],
+          "choices_expression": "['selected', 'all']",
+          "line": 113,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-slot-stride"
+          ],
+          "choices_expression": null,
+          "line": 119,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-slot-max"
+          ],
+          "choices_expression": null,
+          "line": 120,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-slot-radius"
+          ],
+          "choices_expression": null,
+          "line": 121,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-slot-alpha"
+          ],
+          "choices_expression": null,
+          "line": 122,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-slot-offset"
+          ],
+          "choices_expression": null,
+          "line": 123,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-source-object-points"
+          ],
+          "choices_expression": null,
+          "line": 124,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-show-source-object-points"
+          ],
+          "choices_expression": null,
+          "line": 125,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-source-objects"
+          ],
+          "choices_expression": null,
+          "line": 127,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-show-source-objects"
+          ],
+          "choices_expression": null,
+          "line": 128,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-object-offset"
+          ],
+          "choices_expression": null,
+          "line": 129,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-object-scale"
+          ],
+          "choices_expression": null,
+          "line": 136,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--source-object-alpha"
+          ],
+          "choices_expression": null,
+          "line": 137,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-robot-objects"
+          ],
+          "choices_expression": null,
+          "line": 138,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-show-robot-objects"
+          ],
+          "choices_expression": null,
+          "line": 139,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-object-offset"
+          ],
+          "choices_expression": null,
+          "line": 140,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-robot-slots"
+          ],
+          "choices_expression": null,
+          "line": 142,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-show-robot-slots"
+          ],
+          "choices_expression": null,
+          "line": 143,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-slot-mode"
+          ],
+          "choices_expression": "['selected', 'all']",
+          "line": 144,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-slot-stride"
+          ],
+          "choices_expression": null,
+          "line": 150,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-slot-max"
+          ],
+          "choices_expression": null,
+          "line": 151,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-slot-radius"
+          ],
+          "choices_expression": null,
+          "line": 152,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--robot-slot-alpha"
+          ],
+          "choices_expression": null,
+          "line": 153,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-robot-object-points"
+          ],
+          "choices_expression": null,
+          "line": 154,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-show-robot-object-points"
+          ],
+          "choices_expression": null,
+          "line": 155,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-ground-contact-map"
+          ],
+          "choices_expression": null,
+          "line": 157,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-show-ground-contact-map"
+          ],
+          "choices_expression": null,
+          "line": 158,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-contact-links"
+          ],
+          "choices_expression": null,
+          "line": 159,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-show-contact-links"
+          ],
+          "choices_expression": null,
+          "line": 160,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-threshold"
+          ],
+          "choices_expression": null,
+          "line": 161,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-max-points"
+          ],
+          "choices_expression": null,
+          "line": 167,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-radius"
+          ],
+          "choices_expression": null,
+          "line": 173,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ground-contact-map-alpha"
+          ],
+          "choices_expression": null,
+          "line": 174,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--camera-distance"
+          ],
+          "choices_expression": null,
+          "line": 176,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--camera-azimuth"
+          ],
+          "choices_expression": null,
+          "line": 177,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--camera-elevation"
+          ],
+          "choices_expression": null,
+          "line": 178,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--camera-mode"
+          ],
+          "choices_expression": "['root', 'robot-smpl-midpoint', 'fixed-robot-smpl-midpoint']",
+          "line": 179,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--lock-camera"
+          ],
+          "choices_expression": null,
+          "line": 185,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-lock-camera"
+          ],
+          "choices_expression": null,
+          "line": 191,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--camera-smooth"
+          ],
+          "choices_expression": null,
+          "line": 192,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--follow-root"
+          ],
+          "choices_expression": null,
+          "line": 198,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--no-follow-root"
+          ],
+          "choices_expression": null,
+          "line": 199,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-collision-geoms"
+          ],
+          "choices_expression": null,
+          "line": 200,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--collision-geom-alpha"
+          ],
+          "choices_expression": null,
+          "line": 206,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-left-ui"
+          ],
+          "choices_expression": null,
+          "line": 212,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--show-right-ui"
+          ],
+          "choices_expression": null,
+          "line": 213,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--viewer-backend"
+          ],
+          "choices_expression": "('passive', 'glfw-ui', 'viser')",
+          "line": 214,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ui-panel-width"
+          ],
+          "choices_expression": null,
+          "line": 223,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ui-window-width"
+          ],
+          "choices_expression": null,
+          "line": 224,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ui-window-height"
+          ],
+          "choices_expression": null,
+          "line": 225,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--viser-host"
+          ],
+          "choices_expression": null,
+          "line": 226,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--viser-port"
+          ],
+          "choices_expression": null,
+          "line": 227,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--viser-public-url"
+          ],
+          "choices_expression": null,
+          "line": 228,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--viser-label"
+          ],
+          "choices_expression": null,
+          "line": 233,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--object-render-source"
+          ],
+          "choices_expression": "('auto', 'xml', 'obj')",
+          "line": 234,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ghost-trail"
+          ],
+          "choices_expression": null,
+          "line": 240,
+          "status": "unimplemented",
+          "fixture": null
+        },
+        {
+          "flags": [
+            "--ghost-interval"
+          ],
+          "choices_expression": null,
+          "line": 241,
+          "status": "unimplemented",
+          "fixture": null
+        }
+      ],
+      "native_owner": "native/src/pipeline/visualize_robot_retarget_result.cpp",
+      "status": "unimplemented"
+    }
+  ],
+  "paths": [
+    {
+      "id": "base",
+      "stages": "all/build/train/retarget/view",
+      "sources": "SMPL,SMPLX,SOMA,BONES-SEED",
+      "targets": "configured robot",
+      "required_behavior": "implicit build/train, cache compatibility",
+      "status": "unimplemented",
+      "fixture": null
+    },
+    {
+      "id": "nr",
+      "stages": "all/prepare/build/train/retarget/view",
+      "sources": "NR",
+      "targets": "configured robot",
+      "required_behavior": "prepare before dependent stages",
+      "status": "unimplemented",
+      "fixture": null
+    },
+    {
+      "id": "hsi_hoi",
+      "stages": "all/prepare/build/train/retarget/view",
+      "sources": "SMPLX/object scenes",
+      "targets": "configured robot",
+      "required_behavior": "shared correspondence, scene/object transforms",
+      "status": "unimplemented",
+      "fixture": null
+    },
+    {
+      "id": "adapt",
+      "stages": "all/prepare/build/train/retarget/view/correspondence-viewer",
+      "sources": "AdaPT synchronized motion/racket",
+      "targets": "configured robot",
+      "required_behavior": "automatic prepare and correspondence viewer",
+      "status": "unimplemented",
+      "fixture": null
+    },
+    {
+      "id": "character",
+      "stages": "all/build/train/retarget/view",
+      "sources": "configured character motion",
+      "targets": "character/configured target",
+      "required_behavior": "sample-frame transforms and character-specific configuration",
+      "status": "unimplemented",
+      "fixture": null
+    },
+    {
+      "id": "hiphi",
+      "stages": "all/prepare/build/train/retarget/view",
+      "sources": "HiPHI",
+      "targets": "configured robot",
+      "required_behavior": "default robot/defaults injection before HSI/HOI",
+      "status": "unimplemented",
+      "fixture": null
+    },
+    {
+      "id": "batch",
+      "stages": "batch",
+      "sources": "all supported batch formats",
+      "targets": "configured robots",
+      "required_behavior": "CPU/GPU scheduling, bounded cache, workers, failures",
+      "status": "unimplemented",
+      "fixture": null
+    },
+    {
+      "id": "hiphi_batch",
+      "stages": "batch",
+      "sources": "HiPHI sequences/objects",
+      "targets": "configured robot",
+      "required_behavior": "metadata, layout, shared correspondence",
+      "status": "unimplemented",
+      "fixture": null
+    },
+    {
+      "id": "local_regions",
+      "stages": "build/train/retarget",
+      "sources": "configured source",
+      "targets": "PiPlus/G1",
+      "required_behavior": "local region bindings, anchors, segment constraints",
+      "status": "unimplemented",
+      "fixture": null
+    },
+    {
+      "id": "lafan_adapter",
+      "stages": "raw BVH preparation",
+      "sources": "LAFAN1 BVH",
+      "targets": "SMPLX intermediate then G1/PiPlus",
+      "required_behavior": "locate upstream fitting pipeline and preserve it",
+      "status": "unimplemented",
+      "fixture": null
+    }
+  ],
+  "components": {
+    "config": {
+      "status": "partial",
+      "fixtures": [
+        "check_config.py",
+        "check_repo_configs.py"
+      ],
+      "passed_cases": 41
+    },
+    "storage": {
+      "status": "partial",
+      "fixture": "check_storage.py",
+      "full_cache_arrays": 21,
+      "full_cache_bytes": 677849020
+    },
+    "clarabel": {
+      "status": "standalone replay passed; production C ABI pending",
+      "replayed_qps": 3964,
+      "fields": "x,s,z,obj_val,obj_val_dual,r_prim,r_dual bits; status; iterations"
+    }
+  }
+}

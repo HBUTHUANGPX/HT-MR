@@ -1,3 +1,5 @@
+> 已被 `../plans/2026-12-01-full-native-workflow.md` 的完整迁移范围取代。下文保留为首轮 CSC 实验的历史记录；“不采用旧 cpp/cpp_core”和保留 Python 运行入口不再是当前方案。
+
 # C++/Rust迁移：严格等价设计
 
 用户唯一原则：语义上的功能一致、过程一致、结果一致。基线66441b7，独立分支codex/native-exact-migration；本机与4060均保留原版。用户已授权计划后直接尝试。
