@@ -12,7 +12,8 @@ Vec3 cross(const Vec3 &a, const Vec3 &b) {
 }
 // SciPy 1.17.1 _from_matrix_orthogonal operation order; BSD license in
 // reference/.
-std::array<double, 4> quaternion(const double *r) {
+} // namespace
+std::array<double, 4> matrix_quaternion_wxyz(const double *r) {
   double decision[4] = {r[0], r[4], r[8], (r[0] + r[4]) + r[8]};
   int choice = 0;
   for (int i = 1; i < 4; ++i)
@@ -37,7 +38,6 @@ std::array<double, 4> quaternion(const double *r) {
     v /= norm;
   return {q[3], q[0], q[1], q[2]};
 }
-} // namespace
 std::array<double, 4> source_heading(const std::array<float, 3> &l,
                                      const std::array<float, 3> &r, bool soma) {
   Vec3 left;
@@ -72,7 +72,7 @@ std::array<double, 4> source_heading(const std::array<float, 3> &l,
     matrix[k * 3 + 1] = left[k];
     matrix[k * 3 + 2] = up[k];
   }
-  return quaternion(matrix);
+  return matrix_quaternion_wxyz(matrix);
 }
 std::vector<Vec3> transport_cached_normals(
     const float *rotations, const std::vector<std::array<float, 3>> &reference,

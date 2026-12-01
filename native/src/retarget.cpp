@@ -2,6 +2,8 @@
 #include "umr/frame_options.hpp"
 #include "umr/local_regions.hpp"
 #include "umr/lqr.hpp"
+#include "umr/object_collision.hpp"
+#include "umr/object_source.hpp"
 #include "umr/pickle.hpp"
 #include "umr/profile.hpp"
 #include "umr/robot_xml.hpp"
@@ -278,10 +280,29 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
     self_cache = all;
   if (options.ground_hard && options.ground_collision)
     ground_cache = all;
-  if (options.object_cost > 0 || options.object_hard ||
-      options.object_penetration_cost > 0)
-    throw Error("ValueError",
-                "Native object-contact source integration pending");
+  std::optional<ObjectSource> object_source;
+  std::unique_ptr<OwnedObjectCollision> object_collision;
+  ObjectCollisionCache object_cache_view{};
+  bool object_resolved = false;
+  std::optional<ObjectSource> object_template;
+  bool needs_object = options.object_cost > 0 || options.object_hard ||
+                      options.object_penetration_cost > 0;
+  if (needs_object && !streaming) {
+    auto points = array_tensor(field("source_slots")).contiguous();
+    std::vector<Float3> source(points.numel() / 3);
+    std::memcpy(source.data(), points.data_ptr<float>(),
+                points.numel() * sizeof(float));
+    object_source = load_object_source(args, root, setup.frames, source,
+                                       points.size(1), setup.options.scale);
+    object_collision = build_object_collision(
+        xml, object_source ? &*object_source : nullptr, m, args);
+    if (object_collision)
+      object_cache_view = object_collision->cache;
+    options.object_cost = num(args, "object_contact_map_cost");
+    options.object_hard = args.find("robot_object_hard_constraint")->truth();
+    options.object_penetration_cost =
+        num(args, "robot_object_penetration_soft_cost");
+  }
   bool soma_source = setup.model_type == "soma";
   auto joint_index = [&](std::initializer_list<const char *> names,
                          int fallback) {
@@ -304,8 +325,12 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
         soma_source);
   size_t source_calls = 0, chunk_begin = 0, chunk_end = 0;
   auto read_frame = [&](size_t f) {
-    if (!streaming)
-      return (*reader)(f);
+    if (!streaming) {
+      auto frame = (*reader)(f);
+      if (object_source)
+        frame.object_contact = object_source->frame(f);
+      return frame;
+    }
     size_t n = setup.frames.size();
     bool reverse = source_calls >= n;
     size_t step =
@@ -330,13 +355,53 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
           runtime, text(args, "smplx_model_dir"), setup.motion, frame_ids,
           setup.reference, setup.faces, setup.binding, setup.parts,
           setup.selected, reference, opts, stream_ground);
+      if (needs_object) {
+        auto entry =
+            std::find_if(features.begin(), features.end(),
+                         [](auto &v) { return v.first == "source_slots"; });
+        if (entry == features.end())
+          throw Error("KeyError", "source_slots");
+        auto points = array_tensor(entry->second).contiguous();
+        std::vector<Float3> source(points.numel() / 3);
+        std::memcpy(source.data(), points.data_ptr<float>(),
+                    points.numel() * sizeof(float));
+        if (!object_resolved) {
+          object_source =
+              load_object_source(args, root, frame_ids, source, points.size(1),
+                                 setup.options.scale);
+          object_resolved = true;
+          if (object_source) {
+            object_collision =
+                build_object_collision(xml, &*object_source, m, args);
+            if (object_collision)
+              object_cache_view = object_collision->cache;
+            object_template = ObjectSource{object_source->metadata, {}};
+            for (auto &entry : object_source->arrays)
+              if (entry.first == "source_points_local" ||
+                  entry.first == "retarget_points_local")
+                object_template->arrays.push_back(entry);
+          }
+          options.object_cost = num(args, "object_contact_map_cost");
+          options.object_hard =
+              args.find("robot_object_hard_constraint")->truth();
+          options.object_penetration_cost =
+              num(args, "robot_object_penetration_soft_cost");
+        } else if (object_template)
+          object_source = object_source_from_template(
+              args, *object_template, frame_ids, source, points.size(1),
+              setup.options.scale);
+      }
       reader = std::make_unique<CachedFrameReader>(
           std::move(features), prototype, reference, initial, normals,
           options.self_contact_cost > 0, root_joint, left_joint, right_joint,
           soma_source);
     }
     ++source_calls;
-    return (*reader)(reverse ? chunk_end - 1 - f : f - chunk_begin);
+    auto local = reverse ? chunk_end - 1 - f : f - chunk_begin;
+    auto frame = (*reader)(local);
+    if (object_source)
+      frame.object_contact = object_source->frame(local);
+    return frame;
   };
   TrajectoryOptions settings;
   settings.frames = setup.frames.size();
@@ -390,7 +455,8 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   try {
     result = solve_trajectory(m, d, slots, read_frame, options, settings,
                               self_cache ? &*self_cache : nullptr,
-                              ground_cache ? &*ground_cache : nullptr);
+                              ground_cache ? &*ground_cache : nullptr,
+                              needs_object ? &object_cache_view : nullptr);
   } catch (const std::exception &error) {
     save_trace(error.what());
     throw;

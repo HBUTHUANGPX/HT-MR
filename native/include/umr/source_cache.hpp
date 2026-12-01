@@ -2,6 +2,7 @@
 #include "umr/array.hpp"
 #include "umr/frame.hpp"
 namespace umr {
+std::array<double, 4> matrix_quaternion_wxyz(const double *rotation);
 std::array<double, 4> source_heading(const std::array<float, 3> &left,
                                      const std::array<float, 3> &right,
                                      bool soma);

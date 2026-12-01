@@ -123,7 +123,7 @@ The original Python workflow is retained as the reference during migration.
 
 ## Remaining acceptance work
 
-All remaining source/model formats (including BONES-SEED MHR), complete CLI/error
+Remaining source/model branches, default GPU SOMA repeatability, complete CLI/error
 compatibility, PiPlus identity-SOMA capture/configuration and full preparation error envelope, remaining batch branches and failure/cancellation
 coverage, rendering, clean deployment of
 all branches and the final full-trajectory timing matrix remain in scope.
@@ -151,9 +151,10 @@ Cold/warm transfer matches 4096 points and five cache fields; the full 3945-fram
 trajectory matches all 12 result fields. Tests also cover mismatched-name scalar
 cache IDs and NumPy's automatic `.npz` output suffix behavior.
 
-BONES-SEED MHR identity and procedural transforms remain explicitly unfinished;
-shape configurations must not silently publish a neutral body under an actor
-name. Evidence: `docs/native_full_evidence/soma_shared_checkpoint.json`.
+The fixed-SOMA checkpoint above predates the MHR implementation. Native MHR
+identity, procedural transforms and cold Warp compilation now pass the scoped
+CPU fixtures recorded in `docs/native_full_evidence/soma_mhr_native.json`.
+Default GPU end-to-end equality remains gated by measured reference self-variance.
 
 ## Native SOMA dependencies
 
@@ -168,3 +169,13 @@ cache. Without overrides, bundle/sources are resolved from `../share/umr`
 relative to the executable, and cache from `$HOME/.cache/umr/warp`.
 This dependency layout is tested in isolated fixtures; packaging all workflow
 libraries/assets is still part of the remaining deployment work.
+
+## Object interaction and HSI input progress
+
+Native object contact/collision loading now feeds full and streaming retargeting.
+Three 37-frame interaction fixtures and a complete 3945-frame soft-contact case
+match all 12 final fields. This is correctness evidence, not a speed benchmark.
+Native Joblib compression/payload decoding, HSI/HiPHI/GRAIL motion reading, object
+discovery and standard motion export pass their component fixtures. Complete HSI
+entrypoint orchestration and automatic object asset preparation are still pending.
+Evidence: `docs/native_full_evidence/object_hsi/`.

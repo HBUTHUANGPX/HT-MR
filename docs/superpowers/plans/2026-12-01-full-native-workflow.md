@@ -542,3 +542,31 @@ full orchestration remain unfinished.
 - Remaining input/config branches, rendering, full native deployment and
   final complete-trajectory/batch benchmarks remain open. Broad task checklist
   remains unchecked. Evidence: `docs/native_full_evidence/soma_mhr_native.json`.
+
+### Object interaction and HSI input checkpoint (migration continues)
+
+- C++ object CSV parsing/transforms, OBJ/MJCF surface sampling, source contact
+  assignment and appended-object MuJoCo collision model now feed full and chunked
+  retargeting. Contact-only, soft penetration and hard-with-slack fixtures match
+  all 12 final fields for 37 frames, both full and chunk-size-7 streaming paths.
+  The complete 3945-frame G1 soft-contact streaming case matches all 12 fields.
+  Its prop is a synthetic 37-row moving box, clipped by the original CSV rule;
+  it validates implementation equivalence, not motion quality or speed.
+- Review fixes: reject empty template KD-tree indices instead of indexing an
+  invalid vector; trim whitespace in original boolean-config string parsing.
+  Component regressions and eight existing CTests pass.
+- Native Joblib NumpyArrayWrapper payload/alignment and zlib/gzip/bzip2/xz/lzma/
+  LZ4 decoding added. Protocols 2–5, C/F arrays, scalar/empty/string arrays and
+  endian normalization pass 28 fixtures. LZ4 test uses the system C library to
+  frame the same uncompressed Joblib bytes because the reference Python LZ4
+  package is absent; it is not a Python-package parity claim.
+- HSI flat NPY, HiPHI packed NPZ and GRAIL nested Joblib motion loaders pass six
+  13-frame fixtures (nine fields), including alternate shapes/defaults. Native
+  object discovery and standard motion export match all 17 ordered fields,
+  including metadata JSON escaping and Unicode object paths.
+- These HSI functions are not yet a complete pipeline entrypoint. Runtime config,
+  dispatch/reuse, automatic convex assets, GRAIL USD preparation, composite racket,
+  visualization and broad malformed/legacy envelope remain unfinished. No new
+  performance claim; whole-workflow acceptance remains 0/10.
+- Evidence: docs/native_full_evidence/object_hsi/. Original reference remains
+  native_exact_20261201/repo; tests execute Python only as an offline oracle.

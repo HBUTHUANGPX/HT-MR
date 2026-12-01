@@ -1,4 +1,6 @@
 #include "umr/pickle.hpp"
+#include "umr/joblib_compression.hpp"
+#include "umr/npy_header.hpp"
 #include "umr/value.hpp"
 #include <algorithm>
 #include <bit>
@@ -212,6 +214,53 @@ class Reader {
       return;
     }
     if (target->kind == K::Instance) {
+      if (target->text == "joblib.numpy_pickle.NumpyArrayWrapper") {
+        auto dt = state->find("dtype"), sh = state->find("shape"),
+             order = state->find("order");
+        if (!dt || !sh || !order)
+          throw Error("ValueError", "incomplete joblib array wrapper");
+        auto d = dtype(dt);
+        if (d.find('O') != std::string::npos) {
+          // Object payloads have an independent pickle memo and stack.
+          Reader nested(bytes);
+          nested.pos = pos;
+          auto value = nested.run();
+          pos = nested.pos;
+          stack.back() = value;
+          return;
+        }
+        auto dims = shape(sh);
+        auto meta = parse_npy_header("{'descr': '" + d +
+                                     "', 'shape': (), 'fortran_order': False}");
+        size_t size = meta.itemsize;
+        for (size_t dim : dims) {
+          if (dim && size > std::numeric_limits<size_t>::max() / dim)
+            throw Error("ValueError", "joblib array size overflow");
+          size *= dim;
+        }
+        auto alignment = state->find("numpy_array_alignment_bytes");
+        if (alignment && alignment->kind != K::Null)
+          raw(byte());
+        auto payload = raw(size);
+        std::vector<std::byte> data(size);
+        std::memcpy(data.data(), payload.data(), size);
+        if (d[0] == '>') {
+          // joblib.load defaults to ensure_native_byte_order=True. Complex
+          // numbers swap each component, Unicode swaps each UCS-4 codepoint.
+          size_t unit = d[1] == 'U'   ? 4
+                        : d[1] == 'c' ? meta.itemsize / 2
+                                      : meta.itemsize;
+          for (size_t i = 0; i < size; i += unit)
+            std::reverse(data.begin() + i, data.begin() + i + unit);
+          d[0] = '<';
+        }
+        auto value = node(K::Array);
+        value->array = make_array(d, dims, order->text == "F", std::move(data));
+        // Like joblib, replace the stack entry without changing the wrapper
+        // held in the pickle memo.
+        stack.back() = value;
+        return;
+      }
       target->items.push_back(state);
       return;
     }
@@ -541,7 +590,7 @@ Pickle read_pickle(const std::filesystem::path &path) {
   std::vector<char> bytes{std::istreambuf_iterator<char>(file), {}};
   std::vector<std::byte> data(bytes.size());
   std::memcpy(data.data(), bytes.data(), bytes.size());
-  return decode_pickle(data);
+  return decode_pickle(decompress_joblib(std::move(data)));
 }
 Cache pickle_array_fields(const Pickle &root,
                           const std::set<std::string> &fields) {
