@@ -12,4 +12,7 @@ SlotTemplate bind_robot_slots(const mjModel *, const Value &config,
                               const std::vector<Float3> &points,
                               const std::string &source_type,
                               int nearest_k = 24, bool project = true);
+std::vector<Float3> robot_reference_normals(const mjModel *, const Value &,
+                                            const SlotTemplate &,
+                                            const std::string &source_type);
 } // namespace umr

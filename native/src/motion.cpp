@@ -1,0 +1,188 @@
+#include "umr/motion.hpp"
+#include <algorithm>
+#include <cstring>
+#include <map>
+#include <stdexcept>
+namespace umr {
+namespace {
+std::string lower(std::string s) {
+  std::transform(s.begin(), s.end(), s.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+  return s;
+}
+std::string scalar_string(const Array &a) {
+  size_t count = a.nbytes / a.itemsize;
+  if (count != 1)
+    throw std::invalid_argument("array string conversion not yet implemented "
+                                "for non-scalar motion metadata");
+  std::string text;
+  if (a.dtype[1] == 'S') {
+    text.assign(reinterpret_cast<const char *>(a.data), a.itemsize);
+    while (!text.empty() && text.back() == 0)
+      text.pop_back();
+    if (a.shape.empty())
+      text = "b'" + text + "'";
+    return text;
+  }
+  if (a.dtype[1] != 'U')
+    throw std::invalid_argument(
+        "non-string motion metadata conversion pending");
+  auto *p = reinterpret_cast<const uint32_t *>(a.data);
+  size_t n = a.itemsize / 4;
+  while (n && p[n - 1] == 0)
+    --n;
+  for (size_t i = 0; i < n; ++i) {
+    uint32_t c = p[i];
+    if (c < 128)
+      text += char(c);
+    else if (c < 2048) {
+      text += char(192 | (c >> 6));
+      text += char(128 | (c & 63));
+    } else if (c < 65536) {
+      text += char(224 | (c >> 12));
+      text += char(128 | ((c >> 6) & 63));
+      text += char(128 | (c & 63));
+    } else {
+      text += char(240 | (c >> 18));
+      text += char(128 | ((c >> 12) & 63));
+      text += char(128 | ((c >> 6) & 63));
+      text += char(128 | (c & 63));
+    }
+  }
+  return text;
+}
+} // namespace
+SmplMotion load_smpl_motion(const std::filesystem::path &path) {
+  bool flat = std::filesystem::is_directory(path);
+  std::map<std::string, Array> a;
+  if (flat) {
+    for (auto key :
+         {"poses", "smpl_pose_axis_angle", "transl", "trans", "betas", "gender",
+          "model_type", "mocap_framerate", "output_up", "scale"})
+      if (std::filesystem::exists(path / (std::string(key) + ".npy")))
+        a[key] = read_npy(path / (std::string(key) + ".npy"));
+  } else
+    for (auto &[key, value] : load_cache_fields(
+             path, {"poses", "pose_aa", "root_orient", "pose_body", "trans",
+                    "trans_orig", "betas", "beta", "gender", "mocap_frame_rate",
+                    "mocap_framerate", "fps", "samp_output_up", "output_up",
+                    "human_scale", "human_scale_mode"}))
+      a[key] = value;
+  auto tensor = [&](const char *key) {
+    return array_tensor(a.at(key)).to(at::kFloat);
+  };
+  auto string = [&](const char *key, const char *fallback) {
+    return a.contains(key) ? scalar_string(a.at(key)) : std::string(fallback);
+  };
+  auto scalar = [&](const char *key, double fallback) {
+    return a.contains(key) ? array_tensor(a.at(key)).item<double>() : fallback;
+  };
+  SmplMotion out;
+  if (flat) {
+    auto pose = tensor(a.contains("poses") ? "poses" : "smpl_pose_axis_angle");
+    out.pose = pose.reshape({pose.size(0), -1});
+    out.translation = tensor(a.contains("transl") ? "transl" : "trans")
+                          .reshape({out.pose.size(0), 3});
+    out.betas = tensor("betas").reshape({-1});
+    if (lower(string("model_type", "smplx")) != "smplx")
+      throw std::invalid_argument("Expected SMPL-X sequence");
+    out.fps = scalar("mocap_framerate", 30.);
+    out.output_up = lower(string("output_up", "z"));
+    out.human_scale = scalar("scale", 1.);
+    out.source_format = "smplx_npy_sequence";
+  } else {
+    if (a.contains("poses")) {
+      auto pose = tensor("poses");
+      out.pose = pose.reshape({pose.size(0), -1});
+    } else if (a.contains("pose_aa")) {
+      auto pose = tensor("pose_aa");
+      out.pose = pose.reshape({pose.size(0), -1});
+    } else if (a.contains("root_orient") && a.contains("pose_body")) {
+      auto root = tensor("root_orient").reshape({-1, 3});
+      auto body = tensor("pose_body").reshape({root.size(0), -1});
+      out.pose = at::cat({root, body}, 1);
+    } else
+      throw std::invalid_argument(
+          "motion does not contain poses, pose_aa, or root_orient/pose_body");
+    auto opts = at::TensorOptions().dtype(at::kFloat);
+    out.translation = a.contains("trans") ? tensor("trans")
+                      : a.contains("trans_orig")
+                          ? tensor("trans_orig")
+                          : at::zeros({out.pose.size(0), 3}, opts);
+    out.translation = out.translation.reshape({out.pose.size(0), 3});
+    out.betas = (a.contains("betas")  ? tensor("betas")
+                 : a.contains("beta") ? tensor("beta")
+                                      : at::zeros({10}, opts))
+                    .reshape({-1});
+    out.fps = scalar("mocap_frame_rate",
+                     scalar("mocap_framerate", scalar("fps", 30.)));
+    out.output_up = lower(a.contains("samp_output_up")
+                              ? scalar_string(a.at("samp_output_up"))
+                              : string("output_up", "z"));
+    out.human_scale = scalar("human_scale", 1.);
+    out.scale_mode = string("human_scale_mode", "off");
+    out.source_format = "smplx_npz";
+  }
+  out.gender = lower(string("gender", "neutral"));
+  out.source_file = path.string();
+  return out;
+}
+std::vector<int32_t> slice_frames(int64_t count, int64_t start, int64_t end,
+                                  int64_t stride, int64_t maximum) {
+  end = end < 0 ? count : std::min(end, count);
+  stride = std::max<int64_t>(1, stride);
+  std::vector<int32_t> out;
+  for (int64_t i = start; i < end; ++i) {
+    out.push_back(static_cast<int32_t>(i));
+    if (maximum > 0 && out.size() >= static_cast<size_t>(maximum))
+      break;
+    if (i > std::numeric_limits<int64_t>::max() - stride)
+      break;
+    i += stride - 1;
+  }
+  if (out.empty())
+    throw std::invalid_argument("No frames selected.");
+  return out;
+}
+BodyOutput smpl_motion_batch(const SmplxModel &model, const SmplMotion &motion,
+                             const std::vector<int32_t> &frames) {
+  std::vector<int64_t> indices(frames.begin(), frames.end());
+  for (auto &i : indices)
+    if (i < 0)
+      i += motion.pose.size(0);
+  auto ids =
+      at::from_blob(indices.data(), {static_cast<int64_t>(indices.size())},
+                    at::TensorOptions().dtype(at::kLong))
+          .clone();
+  auto pose = motion.pose.index_select(0, ids);
+  auto translation = motion.translation.index_select(0, ids);
+  auto betas = motion.betas.slice(0, 0, 10);
+  if (betas.numel() < 10)
+    betas = at::constant_pad_nd(betas, {0, 10 - betas.numel()}, 0);
+  betas = betas.unsqueeze(0).repeat({static_cast<int64_t>(frames.size()), 1});
+  auto output = model.forward(betas, pose, translation);
+  output.vertices = output.vertices.detach().to(at::kCPU).contiguous();
+  output.joints = output.joints.detach().to(at::kCPU).contiguous();
+  output.shaped = at::Tensor();
+  std::string mode = lower(motion.scale_mode);
+  bool close = std::abs(motion.human_scale - 1.) <= 1e-8 + 1e-5;
+  float scale = static_cast<float>(motion.human_scale);
+  if ((mode == "local" || mode == "world") && !close) {
+    auto trans = translation.contiguous();
+    auto *origin = trans.data_ptr<float>();
+    for (auto *t : {&output.vertices, &output.joints}) {
+      float *data = t->data_ptr<float>();
+      size_t points = t->size(1);
+      for (size_t f = 0; f < frames.size(); ++f)
+        for (size_t j = 0; j < points; ++j)
+          for (int k = 0; k < 3; ++k) {
+            auto &value = data[(f * points + j) * 3 + k];
+            value = mode == "local" ? (value - origin[f * 3 + k]) * scale +
+                                          origin[f * 3 + k]
+                                    : value * scale;
+          }
+    }
+  }
+  return output;
+}
+} // namespace umr

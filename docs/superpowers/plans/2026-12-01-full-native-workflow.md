@@ -220,3 +220,48 @@ Still pending: raw input families, full asset/legacy serialization, native
 source model/feature generation, correspondence construction/training,
 production CLI/batch/export integration, renderer, PiPlus full acceptance,
 full edge/error coverage, deployment without Python and final performance matrix.
+
+### Source-model migration checkpoint (continuing, not acceptance)
+
+Implemented direct native SMPL-X NPZ loading and ATen CPU/CUDA blend shapes,
+Rodrigues, joint transforms, skinning, landmarks and translation. The native
+runtime reads motion NPZ/flat NPY directories, frame slices, human scaling,
+model-directory/overlay assets, cached models, chunking, batch probing and
+OOM retry. Probing uses the original search procedure; **OOM-triggered batch
+selection and allocator-lifetime equivalence are not yet accepted**. Python
+remains only the offline reference in these tests, never called by this runtime.
+
+12 base-model and 12 overlay cases, 10 motion-reader/scaling cases, and 18
+runtime cases pass bitwise on the 4060. Full 3945-frame original motion, fixed
+300-frame CUDA batches: all 10475 vertices and 127 joints are byte-identical;
+see `docs/native_full_evidence/body_full_motion_parity.json`. This is the body
+forward stage, not a full end-to-end retarget acceptance.
+
+Native source surface samples/normals/face rotations, source-coordinate
+transforms and template centering pass 12 cases, including degenerate faces.
+Native ground maps, nonadjacent pair selection, threshold and per-body-pair
+clearance maps, rank weights and ordered merge pass 15 cases (up to 456 slots,
+including ties). Native actual G1 robot reference normals also match exactly.
+
+Still pending: PKL/object-array readers; all raw/source families; model and
+metadata edge cases; source-feature integration and full contact-cache replay;
+correspondence construction/training; full PiPlus, export/render/batch/CLI;
+isolated runtime and final performance/acceptance matrix. Completed workflow
+groups remain **0/10**. No speedup is claimed from these correctness checks.
+
+Follow-up: native PKL data decoder supports tested NumPy numeric array formats
+across protocols 0–5, including the repository's original segmentation PKL.
+13 format cases passed; PKL SMPL-X forward passes another 12 CPU/CUDA cases.
+Sparse/chumpy/custom-object model variants remain unaccepted. Native
+SeedSequence/PCG64 and without-replacement sampling pass 63 sequence-sensitive
+cases. Native segment labels, upper-arm split and slot sampling now replace the
+label/selection fixtures in the full source-feature run: all 16 numerical
+fields over 3945 frames match the existing cache byte-for-byte. The runner still
+uses a resolved-arguments fixture; CLI preparation is the next integration step.
+
+Native argparse/default resolution passes 14 valid config/override cases;
+the original oracle rejects two AdaPT configs (4 combinations), so those are
+not included as passing cases. XML floating-root/inertial/path rewriting passes
+15 cases with exact emitted bytes. All 5 CTest checks passed before the CLI/XML
+additions; component checks for those additions passed separately. Error-edge,
+HOI/HSI module differences and full raw/source-family scope remain pending.

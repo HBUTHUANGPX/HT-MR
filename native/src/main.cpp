@@ -1,9 +1,18 @@
+#include "umr/arguments.hpp"
 #include "umr/array.hpp"
 #include "umr/config.hpp"
 #include <iostream>
 #include <string_view>
 int main(int argc, char **argv) {
   try {
+    if (argc >= 5 && std::string_view(argv[1]) == "inspect-args" &&
+        std::string_view(argv[2]) == "--root") {
+      std::vector<std::string> args;
+      for (int i = 4; i < argc; ++i)
+        args.emplace_back(argv[i]);
+      std::cout << umr::parse_retarget_arguments(args, argv[3]).json() << '\n';
+      return 0;
+    }
     if (argc == 4 && std::string_view(argv[1]) == "copy-cache") {
       auto arrays = umr::load_cache(argv[2]);
       umr::save_cache(argv[3], arrays);

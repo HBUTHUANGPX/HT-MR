@@ -27,6 +27,8 @@ int main(int argc, char **argv) {
   add("pos", result.positions, "<f4", {result.positions.size(), 3});
   add("normal", result.normals, "<f4", {result.normals.size(), 3});
   add("slots", slots.points, "<f4", {slots.points.size(), 3});
+  auto reference = umr::robot_reference_normals(m, config, result, "smplx");
+  add("reference_normals", reference, "<f4", {reference.size(), 3});
   umr::save_cache(argv[6], out);
   mj_deleteModel(m);
 }

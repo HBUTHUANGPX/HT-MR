@@ -75,7 +75,8 @@ void zip_bytes(zipFile file, const std::byte *data, size_t size) {
   }
 }
 } // namespace
-Cache load_cache(const fs::path &path) {
+static Cache load_cache_selected(const fs::path &path,
+                                 const std::set<std::string> *fields) {
   Cache out;
   if (fs::is_directory(path)) {
     std::ifstream file(path / "manifest.json");
@@ -94,6 +95,8 @@ Cache load_cache(const fs::path &path) {
       throw Error("ValueError", "Invalid source cache manifest");
 
     for (auto &[key, v] : arrays->entries) {
+      if (fields && !fields->contains(key))
+        continue;
       if (v.kind != Value::Kind::String || !cache_filename(v.text))
         throw Error("ValueError", "Invalid source cache array filename");
       auto p = path / v.text;
@@ -121,6 +124,10 @@ Cache load_cache(const fs::path &path) {
       if (!key.ends_with(".npy"))
         throw Error("ValueError", "Non-array NPZ member is not yet supported");
       key.resize(key.size() - 4);
+      if (fields && !fields->contains(key)) {
+        status = unzGoToNextFile(zip);
+        continue;
+      }
       if (info.uncompressed_size > std::numeric_limits<size_t>::max())
         throw Error("ValueError", "NPZ member too large");
       auto bytes = std::make_shared<std::vector<std::byte>>(
@@ -149,6 +156,13 @@ Cache load_cache(const fs::path &path) {
     unzClose(zip);
     throw;
   }
+}
+Cache load_cache(const fs::path &path) {
+  return load_cache_selected(path, nullptr);
+}
+Cache load_cache_fields(const fs::path &path,
+                        const std::set<std::string> &fields) {
+  return load_cache_selected(path, &fields);
 }
 void save_cache(const fs::path &path, const Cache &arrays, bool compressed) {
   for (auto &[key, a] : arrays)

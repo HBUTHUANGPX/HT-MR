@@ -1,10 +1,12 @@
 #include "umr/slots.hpp"
 #include "umr/array.hpp"
 #include "umr/config.hpp"
+#include "umr/numerics.hpp"
 #include <algorithm>
 #include <bit>
 #include <cstring>
 #include <memory>
+#include <numeric>
 #include <stdexcept>
 namespace umr {
 namespace {
@@ -118,10 +120,10 @@ SlotData load_slots(const std::filesystem::path &path, std::string requested,
   }
   return result;
 }
-SlotTemplate bind_robot_slots(const mjModel *m, const Value &config,
-                              const std::vector<Float3> &points,
-                              const std::string &source_type, int nearest_k,
-                              bool project) {
+namespace {
+std::unique_ptr<mjData, decltype(&mj_deleteData)>
+sample_data(const mjModel *m, const Value &config,
+            const std::string &source_type) {
   auto robot = robot_config(config);
   std::string pose = source_type == "soma" ? "tpose"
                      : get(robot, "sample_pose")
@@ -169,6 +171,15 @@ SlotTemplate bind_robot_slots(const mjModel *m, const Value &config,
       }
   }
   mj_forward(m, data.get());
+  return data;
+}
+} // namespace
+SlotTemplate bind_robot_slots(const mjModel *m, const Value &config,
+                              const std::vector<Float3> &points,
+                              const std::string &source_type, int nearest_k,
+                              bool project) {
+  auto robot = robot_config(config);
+  auto data = sample_data(m, config, source_type);
   auto geoms = surface_geoms(m, get(robot, "visual_geom_policy")
                                     ? get(robot, "visual_geom_policy")->text
                                     : "auto");
@@ -188,5 +199,33 @@ SlotTemplate bind_robot_slots(const mjModel *m, const Value &config,
     }
   return bind_robot_mesh(m, data.get(), mesh, points, transform, nearest_k,
                          project);
+}
+std::vector<Float3> robot_reference_normals(const mjModel *m,
+                                            const Value &config,
+                                            const SlotTemplate &t,
+                                            const std::string &source_type) {
+  auto data = sample_data(m, config, source_type);
+  auto robot = robot_config(config);
+  auto center =
+      point_cloud_center(m, data.get(), *robot.find("point_cloud_center"));
+  std::vector<int> ids(t.geom_ids.size());
+  std::iota(ids.begin(), ids.end(), 0);
+  auto normals = template_world(data.get(), t, ids, true);
+  auto root = matmul(
+      {reinterpret_cast<double *>(normals.data()), normals.size(), 3, 3, 1},
+      {center.rotation.data(), 3, 3, 3, 1});
+  std::vector<Float3> out;
+  for (size_t i = 0; i < ids.size(); ++i) {
+    double norm = std::max(row_norm3(root.data() + i * 3), 1e-12);
+    Vec3 first;
+    for (int k = 0; k < 3; ++k)
+      first[k] = static_cast<float>(root[i * 3 + k] / norm);
+    norm = std::max(row_norm3(first.data()), 1e-12);
+    for (auto &x : first)
+      x /= norm;
+    out.push_back({static_cast<float>(first[1]), static_cast<float>(first[2]),
+                   static_cast<float>(first[0])});
+  }
+  return out;
 }
 } // namespace umr
