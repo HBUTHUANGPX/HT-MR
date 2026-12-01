@@ -76,6 +76,14 @@
       "asset_fingerprint": "docs/native_full_evidence/soma_shared_checkpoint.json",
       "numeric_contract": "NumPy 1.26.4 ILP64 inverse/matmul; SciPy 1.17.1 rotations; separate sin/cos calls, no compiler sincos fusion",
       "status": "fixed-body and wrap fixtures exact; MHR/procedural remains pending"
+    },
+    "warp_soma": {
+      "warp_version": "1.19.0",
+      "soma_version": "0.3.6",
+      "runtime": "native warp.so and warp-clang.so with native headers and checked-in generated C++/CUDA sources",
+      "native_only_cold_start": "CPU MHR isolated fixture exact; GPU full body acceptance unresolved",
+      "generated_source_manifest": "reference/soma_warp/provenance.json",
+      "regeneration": "offline developer-only scripts/benchmarks/native_workflow/generate_soma_warp.py"
     }
   },
   "fingerprints": "../docs/native_full_evidence/sha256.txt",

@@ -83,6 +83,9 @@ Array tensor_array(const at::Tensor &input) {
   auto t = input.detach().to(at::kCPU).contiguous();
   std::string dtype;
   switch (t.scalar_type()) {
+  case at::kBool:
+    dtype = "|b1";
+    break;
   case at::kFloat:
     dtype = "<f4";
     break;

@@ -65,6 +65,16 @@ It does not mean identical ZIP timestamps or pickle encoding bytes.
   isolated stages. Outputs/checkpoints match. Rendering, other input/model
   branches and packaged clean deployment remain unfinished.
 
+- BONES-SEED MHR mid/low/XLO body and source wrappers now run natively:
+  raw vendor TorchScript, USD rig, tetra/Laplacian shape transfer, native Warp
+  skeleton fitting, procedural twist transforms and dense skinning. CPU
+  37-frame source fixtures and all 12 G1 retarget fields match. Cold
+  correspondence construction matches 31 fields. An isolated raw retarget
+  run, including cold native Warp compilation, matches without Python visible.
+  These are scoped functional checks, not full-workflow or speed acceptance.
+  Original CUDA atomic reductions and sparse regression self-vary; GPU
+  shared-fit/deterministic diagnostics are not accepted production equivalence.
+
 Evidence JSON is in [`docs/native_full_evidence`](../docs/native_full_evidence).
 The plan records test scope, review corrections and the unexplained transient
 exterior-filter mismatch observed during integration. No new speedup is claimed.
@@ -144,3 +154,17 @@ cache IDs and NumPy's automatic `.npz` output suffix behavior.
 BONES-SEED MHR identity and procedural transforms remain explicitly unfinished;
 shape configurations must not silently publish a neutral body under an actor
 name. Evidence: `docs/native_full_evidence/soma_shared_checkpoint.json`.
+
+## Native SOMA dependencies
+
+Supply official `SOMA_neutral.npz`, `SOMA_template_rig.usda`, procedural JSON and
+MHR model/OBJ assets. Vendor `.pt` files load directly in C++; there is no
+prerequisite model conversion. `UMR_SOMA_ASSETS_PATH` and original BoneSeed
+shape discovery retain their meaning. The native Warp bundle contains only
+`bin/warp.so`, `bin/warp-clang.so` and `native/` headers/resources.
+`UMR_WARP_ROOT` selects that bundle, `UMR_WARP_SOURCES` selects
+`native/reference/soma_warp`, and `UMR_WARP_CACHE` selects the native artifact
+cache. Without overrides, bundle/sources are resolved from `../share/umr`
+relative to the executable, and cache from `$HOME/.cache/umr/warp`.
+This dependency layout is tested in isolated fixtures; packaging all workflow
+libraries/assets is still part of the remaining deployment work.

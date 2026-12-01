@@ -144,4 +144,136 @@ Array soma_global_transforms(const SomaRaw &s,
   return make_array("<f8", {frames.size(), joints, 4, 4}, false,
                     std::move(bytes));
 }
+Cache soma_bvh_pose(const SomaRaw &sequence, const std::vector<int32_t> &frames,
+                    const std::vector<std::string> &public_names,
+                    bool zero_fingers) {
+  auto &values = field(sequence, "motion_values"),
+       &starts = field(sequence, "channel_offsets");
+  validate_array(values);
+  validate_array(starts);
+  if (values.dtype != "<f4" || values.shape.size() != 2 ||
+      starts.dtype != "<i4" || starts.shape.size() != 1)
+    throw Error("ValueError", "Invalid BVH pose arrays");
+  auto channel_info = sequence.metadata.find("channels"),
+       names_info = sequence.metadata.find("joint_names");
+  if (!channel_info || !names_info ||
+      channel_info->items.size() != starts.shape[0] ||
+      names_info->items.size() != starts.shape[0] || public_names.empty())
+    throw Error("ValueError", "Invalid BVH pose metadata");
+  auto &channels = channel_info->items, &names = names_info->items;
+  auto n = frames.size(), joints = public_names.size() - 1,
+       width = values.shape[1];
+  auto data = reinterpret_cast<const float *>(values.data);
+  auto offsets = reinterpret_cast<const int32_t *>(starts.data);
+  std::vector<float> poses(n * joints * 3, 0.f), translation(n * 3, 0.f);
+  int64_t root = -1;
+  for (auto candidate : {"Hips", "Root"}) {
+    for (size_t j = 0; j < names.size(); ++j)
+      if (names[j].text == candidate) {
+        bool has = false;
+        for (auto &c : channels[j].items) {
+          auto name = c.text;
+          std::transform(name.begin(), name.end(), name.begin(),
+                         [](unsigned char c) { return std::tolower(c); });
+          has |= name.find("position") != std::string::npos;
+        }
+        if (has) {
+          root = j;
+          break;
+        }
+      }
+    if (root >= 0)
+      break;
+  }
+  for (size_t j = 0; j < names.size(); ++j) {
+    if (offsets[j] < 0 || size_t(offsets[j]) + channels[j].items.size() > width)
+      throw Error("IndexError", "BVH channel range out of bounds");
+    std::vector<std::pair<size_t, int>> rot, pos;
+    for (size_t k = 0; k < channels[j].items.size(); ++k) {
+      auto name = channels[j].items[k].text;
+      std::transform(name.begin(), name.end(), name.begin(),
+                     [](unsigned char c) { return std::tolower(c); });
+      int axis = name.empty() ? -1
+                              : (name[0] == 'x'   ? 0
+                                 : name[0] == 'y' ? 1
+                                 : name[0] == 'z' ? 2
+                                                  : -1);
+      if (name.find("rotation") != std::string::npos)
+        rot.emplace_back(k, axis);
+      if (name.find("position") != std::string::npos)
+        pos.emplace_back(k, axis);
+    }
+    auto lookup =
+        std::find(public_names.begin(), public_names.end(), names[j].text);
+    int64_t public_id =
+        lookup == public_names.end() ? -1 : lookup - public_names.begin();
+    bool zero = zero_fingers && finger(names[j].text);
+    if (!zero && !rot.empty()) {
+      if (rot.size() > 3)
+        throw Error("ValueError", "Expected up to three Euler axes");
+      for (size_t k = 0; k < rot.size(); ++k)
+        if (rot[k].second < 0 || (k && rot[k].second == rot[k - 1].second))
+          throw Error("ValueError", "Invalid Euler rotation order");
+    }
+    for (size_t frame = 0; frame < n; ++frame) {
+      int64_t fi = frames[frame];
+      if (fi < 0)
+        fi += values.shape[0];
+      if (fi < 0 || fi >= int64_t(values.shape[0]))
+        throw Error("IndexError", "BVH frame out of bounds");
+      auto input = data + fi * width + offsets[j];
+      if (int64_t(j) == root)
+        for (auto [k, axis] : pos)
+          if (axis >= 0)
+            translation[frame * 3 + axis] = input[k] * .01f;
+      if (zero || rot.empty())
+        continue;
+      std::array<double, 4> q{};
+      bool first = true;
+      for (auto [k, axis] : rot) {
+        double angle = double(input[k]) * (std::numbers::pi / 180.);
+        std::array<double, 4> r{};
+        r[3] = std::cos(angle / 2);
+        r[axis] = std::sin(angle / 2);
+        if (first) {
+          q = r;
+          first = false;
+        } else {
+          auto p = q;
+          std::array<double, 3> cross{p[1] * r[2] - p[2] * r[1],
+                                      p[2] * r[0] - p[0] * r[2],
+                                      p[0] * r[1] - p[1] * r[0]};
+          for (int axis = 0; axis < 3; ++axis)
+            q[axis] = p[3] * r[axis] + r[3] * p[axis] + cross[axis];
+          q[3] = p[3] * r[3] - p[0] * r[0] - p[1] * r[1] - p[2] * r[2];
+        }
+      }
+      if (q[3] < 0 || (q[3] == 0 && q[0] < 0) ||
+          (q[3] == 0 && q[0] == 0 && q[1] < 0) ||
+          (q[3] == 0 && q[0] == 0 && q[1] == 0 && q[2] < 0))
+        for (auto &x : q)
+          x *= -1.;
+      double angle =
+          2 *
+          std::atan2(std::sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2]), q[3]);
+      double scale;
+      if (angle <= 1e-3) {
+        double square = angle * angle;
+        scale = 2 + square / 12 + 7 * square * square / 2880;
+      } else
+        scale = angle / std::sin(angle / 2);
+      if (public_id > 0)
+        for (int axis = 0; axis < 3; ++axis)
+          poses[(frame * joints + public_id - 1) * 3 + axis] =
+              float(scale * q[axis]);
+    }
+  }
+  auto pack = [](const std::vector<float> &v, std::vector<size_t> shape) {
+    std::vector<std::byte> bytes(v.size() * sizeof(float));
+    std::memcpy(bytes.data(), v.data(), bytes.size());
+    return make_array("<f4", shape, false, std::move(bytes));
+  };
+  return {{"poses", pack(poses, {n, joints, 3})},
+          {"translation", pack(translation, {n, 3})}};
+}
 } // namespace umr

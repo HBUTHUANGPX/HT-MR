@@ -2,6 +2,7 @@
 #include "umr/motion.hpp"
 #include "umr/pickle.hpp"
 #include "umr/soma_body.hpp"
+#include "umr/soma_mhr_source.hpp"
 #include "umr/source_setup.hpp"
 #include "umr/training_surface.hpp"
 #include <ATen/core/grad_mode.h>
@@ -134,7 +135,8 @@ std::optional<Sample> human_sample(const Value &spec, const std::string &gender,
                                    const SurfaceSamplingOptions &options,
                                    const std::string &center, double ratio,
                                    const Value &config,
-                                   const std::filesystem::path &root) {
+                                   const std::filesystem::path &root,
+                                   const SomaRaw *soma_sequence = nullptr) {
   auto type = text(spec, "type", "smplx");
   if (type != "smplx" && type != "soma")
     throw Error("ValueError",
@@ -151,7 +153,9 @@ std::optional<Sample> human_sample(const Value &spec, const std::string &gender,
   Sample sample;
   std::vector<std::string> soma_names;
   if (type == "soma") {
-    auto soma = load_soma_bind_template(resolve_soma_assets(root));
+    auto soma = soma_sequence
+                    ? soma_mhr_template(*soma_sequence, root)
+                    : load_soma_bind_template(resolve_soma_assets(root));
     std::map<std::string, Array> a(soma.arrays.begin(), soma.arrays.end());
     sample.vertices = array_tensor(a.at("points")).clone();
     sample.faces = array_tensor(a.at("faces")).clone();
@@ -332,21 +336,54 @@ void build_correspondence_dataset(const Value &config,
     spec.set("name", Value::string(t.name));
     specs.items = {spec};
   }
+  std::shared_ptr<SomaRaw> template_soma_sequence;
   if (t.type == "soma") {
     auto template_config = config_section(config, "smpl_template");
-    if (text(template_config, "source") == "shape" ||
-        template_config.find("soma_shape_params_path"))
-      throw Error("ValueError",
-                  "BONES-SEED explicit shape identity layer migration pending");
-    if (t.soma_sequence &&
-        t.soma_sequence->metadata.find("soma_shape_params_path"))
-      throw Error("ValueError",
-                  "BONES-SEED dataset identity layer migration pending");
+    auto source = text(template_config, "source", "motion");
+    if (source == "shape") {
+      auto shape = template_config.find("soma_shape_params_path");
+      if (!shape || shape->kind == Value::Kind::Null)
+        throw Error("ValueError", "SOMA shape templates require "
+                                  "smpl_template.soma_shape_params_path");
+      auto path = resolve_path(shape->text, config, root);
+      if (!std::filesystem::exists(path))
+        throw Error("FileNotFoundError",
+                    "SOMA shape parameters not found: " + path.string());
+      template_soma_sequence = std::make_shared<SomaRaw>();
+      auto &m = template_soma_sequence->metadata;
+      m = Value::object();
+      auto variant =
+          text(template_config, "soma_shape_variant", "proportional");
+      for (char &c : variant)
+        c = std::tolower(static_cast<unsigned char>(c));
+      m.set("source_format", Value::string("soma_bvh_boneseed_" + variant));
+      m.set("soma_actor_id",
+            Value::string(text(template_config, "soma_actor_id")));
+      m.set("soma_template_name", Value::string(t.name));
+      m.set("soma_shape_params_path", Value::string(path.string()));
+      m.set("soma_lod",
+            Value::string(text(template_config, "soma_lod", "mid")));
+      m.set("soma_shape_variant", Value::string(variant));
+      auto assets = text(template_config, "soma_assets_path");
+      if (!assets.empty())
+        m.set("soma_assets_path",
+              Value::string(resolve_path(assets, config, root).string()));
+      auto device = text(template_config, "soma_device");
+      if (!device.empty())
+        m.set("soma_device", Value::string(device));
+    } else if (source == "motion" && t.soma_sequence &&
+               t.soma_sequence->metadata.find("soma_shape_params_path") &&
+               t.name == text(t.soma_sequence->metadata, "soma_template_name",
+                              "soma"))
+      template_soma_sequence = t.soma_sequence;
     auto spec = Value::object();
     spec.set("type", Value::string("soma"));
     spec.set("name", Value::string(t.name));
     specs.items = {spec};
   }
+  // Original beta-specific spec omits the SOMA sequence, even for shape source.
+  if (t.betas.defined())
+    template_soma_sequence.reset();
   std::vector<Sample> samples;
   for (size_t i = 0; i < specs.items.size(); ++i) {
     auto &spec = specs.items[i];
@@ -356,8 +393,9 @@ void build_correspondence_dataset(const Value &config,
       genders = *p;
     for (size_t j = 0; j < genders.items.size(); ++j) {
       options.seed = base_seed + 1000 * (i + 1) + 100 * j;
-      auto sample = human_sample(spec, genders.items[j].text, options, center,
-                                 ratio, config, root);
+      auto sample =
+          human_sample(spec, genders.items[j].text, options, center, ratio,
+                       config, root, template_soma_sequence.get());
       if (!sample)
         continue;
       auto name = text(spec, "name");

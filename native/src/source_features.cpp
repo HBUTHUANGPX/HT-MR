@@ -2,6 +2,7 @@
 #include "umr/chunk_store.hpp"
 #include "umr/profile.hpp"
 #include "umr/soma_body.hpp"
+#include "umr/soma_mhr_source.hpp"
 #include "umr/value.hpp"
 #include <cstring>
 #include <iostream>
@@ -19,8 +20,12 @@ BodyOutput source_motion(BodyRuntime &runtime,
   if (!motion.soma_template)
     throw Error("ValueError", "SOMA body template not initialized");
   ProfileStage profile("source_motion_with_D2H");
-  auto data = soma_motion(*motion.soma_sequence, *motion.soma_template, frames,
-                          options.batch_size, motion.zero_fingers);
+  auto data =
+      motion.soma_sequence->metadata.find("soma_shape_params_path")
+          ? soma_mhr_motion(*motion.soma_sequence, frames, options.batch_size,
+                            motion.zero_fingers)
+          : soma_motion(*motion.soma_sequence, *motion.soma_template, frames,
+                        options.batch_size, motion.zero_fingers);
   BodyOutput out;
   for (auto &[key, value] : data) {
     if (key == "vertices")

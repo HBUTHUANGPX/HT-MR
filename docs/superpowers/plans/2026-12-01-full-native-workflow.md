@@ -517,3 +517,28 @@ full orchestration remain unfinished.
   repository snapshot docs/native_full_evidence/soma_shared_checkpoint.json.
   MHR identity/procedural, remaining sources, renderer, complete lifecycle/error
   coverage and final timing matrix remain required. Full groups remain 0/10.
+
+### SOMA MHR migration checkpoint (continuing; not final acceptance)
+
+- Added native vendor TorchScript MHR loading, tetrahedral transfer, Laplacian
+  blending, USDA public/full rig derivation, sparse joint regression, native
+  Warp compilation/launch/cache, skeleton fitting, procedural twist transforms,
+  skinning and BONES-SEED template/motion source integration.
+- CPU mid/low complete source wrapper: 37-frame functional BVH, chunk sizes
+  7/16, fingers preserved/zeroed; six fields exact. Complete G1 retarget on the
+  same synthetic fixture: 12 result fields exact, including bidirectional
+  selection and LQR. This is not a long real-motion performance benchmark.
+- Isolated native-only CPU MHR model cold start and Warp compilation: ten
+  output fields exact. Offline kernel regeneration reproduces both checked-in
+  source SHA-256 hashes. Seven existing CTest cases pass after integration.
+- Original CUDA MHR index_add, sparse CSR joint regression and public weight
+  folding exhibit baseline self-variance. Diagnostic deterministic/shared-fit
+  tests isolate components only; default GPU complete equivalence remains
+  unaccepted. No production deterministic override, fallback or relaxed gate.
+- XLO CPU 37-frame source wrapper also passed; shape-only explicit/HOME/tilde
+  dataset discovery and null/false/off template capture matched. Full raw
+  BONES-SEED G1 37-frame run passed in an ELF-only filesystem with cold Warp
+  compilation (12 fields exact). Eight CTest cases pass.
+- Remaining input/config branches, rendering, full native deployment and
+  final complete-trajectory/batch benchmarks remain open. Broad task checklist
+  remains unchecked. Evidence: `docs/native_full_evidence/soma_mhr_native.json`.

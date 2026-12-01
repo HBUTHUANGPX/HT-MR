@@ -3,6 +3,7 @@
 #include "umr/local_regions.hpp"
 #include "umr/shared_slots.hpp"
 #include "umr/soma_body.hpp"
+#include "umr/soma_mhr_source.hpp"
 #include "umr/soma_wrap.hpp"
 #include <cmath>
 #include <cstring>
@@ -86,10 +87,20 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   if (soma) {
     out.model_type = "soma";
     out.motion.zero_fingers = args.find("zero_source_finger_pose")->truth();
-    if (out.motion.soma_sequence->metadata.find("soma_shape_params_path"))
-      throw Error("ValueError", "BONES-SEED identity layer migration pending");
+    auto sequence_name =
+        text(out.motion.soma_sequence->metadata, "soma_template_name", "soma");
+    auto template_name = text(template_cfg, "name");
+    if (template_name.empty() || template_name == "auto")
+      template_name =
+          source == "motion" && boolean(template_cfg.find("use_betas"), true)
+              ? sequence_name
+              : "soma";
+    bool identity_template =
+        source == "motion" && template_name == sequence_name &&
+        out.motion.soma_sequence->metadata.find("soma_shape_params_path");
     out.motion.soma_template = std::make_shared<SomaRaw>(
-        load_soma_bind_template(resolve_soma_assets(root)));
+        identity_template ? soma_mhr_template(*out.motion.soma_sequence, root)
+                          : load_soma_bind_template(resolve_soma_assets(root)));
     auto &body = *out.motion.soma_template;
     std::map<std::string, Array> fields(body.arrays.begin(), body.arrays.end());
     vertices = values<Float3>(fields.at("points"));
@@ -101,9 +112,7 @@ SmplSourceSetup prepare_smpl_source(Value &args,
     }
     for (auto &name : body.metadata.find("joint_short_names")->items)
       out.joint_names.push_back(name.text);
-    out.template_name = text(template_cfg, "name");
-    if (out.template_name.empty() || out.template_name == "auto")
-      out.template_name = "soma";
+    out.template_name = template_name;
     out.template_vertices = vertices;
     out.template_joints = joints;
   } else {

@@ -4802,5 +4802,19 @@
       "render/view",
       "final timing matrix"
     ]
+  },
+  "soma_mhr_checkpoint": {
+    "status": "partial_not_full_group_acceptance",
+    "evidence": "docs/native_full_evidence/soma_mhr_native.json",
+    "implemented": "C++ MHR TorchScript loader, tetra/Laplacian, rig, sparse regressor, native Warp compile/cache/launch, skeleton, procedural, skinning, mid/low/xlo, source template/motion integration",
+    "cpu_validation": "37-frame source wrappers, G1 final output, 31-field dataset and isolated raw retarget exact",
+    "gpu_gate": "original index_add and sparse CSR operations self-vary; unchanged production semantics retained, full GPU equivalence not accepted",
+    "remaining": [
+      "full format/error envelope",
+      "other sources/models",
+      "render/view",
+      "clean packaged deployment",
+      "final complete trajectory timing matrix"
+    ]
   }
 }
