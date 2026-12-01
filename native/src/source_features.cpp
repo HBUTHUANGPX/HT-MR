@@ -1,6 +1,7 @@
 #include "umr/source_features.hpp"
 #include "umr/chunk_store.hpp"
 #include "umr/profile.hpp"
+#include "umr/soma_body.hpp"
 #include "umr/value.hpp"
 #include <cstring>
 #include <iostream>
@@ -8,6 +9,27 @@
 #include <map>
 namespace umr {
 namespace {
+BodyOutput source_motion(BodyRuntime &runtime,
+                         const std::filesystem::path &model,
+                         const SmplMotion &motion,
+                         const std::vector<int32_t> &frames,
+                         const BodyBatchOptions &options) {
+  if (!motion.soma_sequence)
+    return runtime.motion(model, motion, frames, options);
+  if (!motion.soma_template)
+    throw Error("ValueError", "SOMA body template not initialized");
+  ProfileStage profile("source_motion_with_D2H");
+  auto data = soma_motion(*motion.soma_sequence, *motion.soma_template, frames,
+                          options.batch_size, motion.zero_fingers);
+  BodyOutput out;
+  for (auto &[key, value] : data) {
+    if (key == "vertices")
+      out.vertices = array_tensor(value);
+    else if (key == "joints")
+      out.joints = array_tensor(value);
+  }
+  return out;
+}
 template <class T>
 Array array(const std::vector<T> &v, const char *dtype,
             std::vector<size_t> shape) {
@@ -133,15 +155,17 @@ Cache collect_smpl_batch_features(
     auto body_options = options.body;
     body_options.batch_size = std::min<int>(body_options.batch_size, count);
     body_options.max_batch_size = std::min(body_options.max_batch_size, 10800);
-    auto output = runtime.motion(model, motion,
-                                 {frames.begin() + start, frames.begin() + end},
-                                 body_options);
+    auto output = source_motion(runtime, model, motion,
+                                {frames.begin() + start, frames.begin() + end},
+                                body_options);
     size_t vertex_count = output.vertices.size(1);
     joint_count = output.joints.size(1);
-    auto vertices = source_to_retarget_frame(points(output.vertices), "smplx",
+    auto vertices = source_to_retarget_frame(points(output.vertices),
+                                             motion.model_type,
                                              motion.output_up, vertex_count),
-         joints = source_to_retarget_frame(points(output.joints), "smplx",
-                                           motion.output_up, joint_count);
+         joints =
+             source_to_retarget_frame(points(output.joints), motion.model_type,
+                                      motion.output_up, joint_count);
     if (options.ground_align)
       for (size_t f = 0; f < count; ++f)
         for (int toe : {options.left_toe, options.right_toe})
@@ -313,11 +337,13 @@ double estimate_smpl_stream_ground(BodyRuntime &runtime,
     size_t end = std::min(frames.size(), start + step);
     auto body = options.body;
     body.batch_size = std::min<int>(body.batch_size, end - start);
-    auto output = runtime.motion(
-        model, motion, {frames.begin() + start, frames.begin() + end}, body);
+    auto output =
+        source_motion(runtime, model, motion,
+                      {frames.begin() + start, frames.begin() + end}, body);
     size_t joints_count = output.joints.size(1);
-    auto joints = source_to_retarget_frame(points(output.joints), "smplx",
-                                           motion.output_up, joints_count);
+    auto joints =
+        source_to_retarget_frame(points(output.joints), motion.model_type,
+                                 motion.output_up, joints_count);
     for (size_t f = 0; f < end - start; ++f)
       for (int toe : {options.left_toe, options.right_toe})
         ground = std::min(ground, double(joints.at(f * joints_count + toe)[2]));
@@ -333,14 +359,15 @@ Cache build_smpl_full_features(
     const MeshBinding &binding, const std::vector<int> &parts,
     const std::vector<int> &selected, const std::vector<Float3> &robot_normals,
     const SourceFeatureOptions &options, std::optional<double> stream_ground) {
-  auto output = runtime.motion(model, motion, frames, options.body);
+  auto output = source_motion(runtime, model, motion, frames, options.body);
   const size_t total = frames.size(), vertex_count = output.vertices.size(1),
                joint_count = output.joints.size(1),
                slots = binding.face_ids.size();
-  auto vertices = source_to_retarget_frame(points(output.vertices), "smplx",
-                                           motion.output_up, vertex_count);
-  auto joints = source_to_retarget_frame(points(output.joints), "smplx",
-                                         motion.output_up, joint_count);
+  auto vertices =
+      source_to_retarget_frame(points(output.vertices), motion.model_type,
+                               motion.output_up, vertex_count);
+  auto joints = source_to_retarget_frame(
+      points(output.joints), motion.model_type, motion.output_up, joint_count);
   double ground = stream_ground.value_or(0.);
   if (options.ground_align && !stream_ground) {
     ground = std::numeric_limits<double>::infinity();

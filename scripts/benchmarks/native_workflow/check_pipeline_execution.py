@@ -43,5 +43,5 @@ before={str(f.relative_to(output)):(hashlib.sha256(f.read_bytes()).hexdigest(),f
 with (root/'reuse.log').open('w') as log:subprocess.run([binary,'pipeline','--root',str(p.ROOT),*flags],env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
 after={str(f.relative_to(output)):(hashlib.sha256(f.read_bytes()).hexdigest(),f.stat().st_mtime_ns) for f in output.rglob('*') if f.is_file()}
 assert before==after,'Warm reuse rewrote files'
-report=dict(exact=True,files=files,warm_reuse_unchanged=True,scope='256 points, 3 training epochs, 12 retarget frames; functional integration fixture, not full trajectory or speed')
+report=dict(exact=True,files=files,warm_reuse_unchanged=True,scope='256 points, 3 training epochs, up to 12 retarget frames; functional integration fixture, not full trajectory or speed')
 (root/'parity.json').write_text(json.dumps(report,indent=2)+'\n');print(report,flush=True)

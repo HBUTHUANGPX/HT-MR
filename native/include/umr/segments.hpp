@@ -24,6 +24,9 @@ public:
   const std::vector<Segment> &segments() const { return segments_; }
   std::vector<int> label_slots(const std::vector<int> &face_parts,
                                const MeshBinding &) const;
+  std::vector<int> label_soma_nearest(const std::vector<Float3> &,
+                                      const std::vector<Float3> &,
+                                      const std::vector<std::string> &) const;
   std::vector<int> sample(const std::vector<int> &parts, uint64_t seed) const;
   std::vector<double> costs(const std::vector<int> &parts, bool normal) const;
 };

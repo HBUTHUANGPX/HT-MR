@@ -54,6 +54,23 @@ std::string scalar_string(const Array &a) {
 }
 } // namespace
 SmplMotion load_smpl_motion(const std::filesystem::path &path) {
+  auto extension = path.extension().string();
+  std::transform(extension.begin(), extension.end(), extension.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+  if (extension == ".bvh") {
+    SmplMotion out;
+    out.model_type = "soma";
+    out.soma_sequence = std::make_shared<SomaRaw>(read_soma_bvh(path, {}));
+    auto &m = out.soma_sequence->metadata;
+    out.pose =
+        at::empty({std::stoll(m.find("num_frames")->text), 0}, at::kFloat);
+    out.translation = at::zeros({out.pose.size(0), 3}, at::kFloat);
+    out.betas = at::zeros({10}, at::kFloat);
+    out.fps = m.find("fps")->real;
+    out.source_format = m.find("source_format")->text;
+    out.source_file = path.string();
+    return out;
+  }
   bool flat = std::filesystem::is_directory(path);
   std::map<std::string, Array> a;
   if (flat) {
@@ -168,9 +185,6 @@ select_smpl_motion(const std::filesystem::path &path, const std::string &key,
                     "No .npz or .bvh motion files found in " + path.string() +
                         ".");
       for (auto &file : files) {
-        if (file.extension() == ".bvh")
-          throw Error("ValueError",
-                      "Native BVH collection reader integration pending");
         auto motion = load_smpl_motion(file);
         add(file.stem().string(), motion);
         add(file.filename().string(), motion);

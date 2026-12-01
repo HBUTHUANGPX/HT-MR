@@ -113,10 +113,34 @@ The original Python workflow is retained as the reference during migration.
 
 ## Remaining acceptance work
 
-All original source/model formats, shared-beta transfer, complete CLI/error
-compatibility, PiPlus SOMA capture/configuration and full preparation error envelope, remaining batch branches and failure/cancellation
+All remaining source/model formats (including BONES-SEED MHR), complete CLI/error
+compatibility, PiPlus identity-SOMA capture/configuration and full preparation error envelope, remaining batch branches and failure/cancellation
 coverage, rendering, clean deployment of
 all branches and the final full-trajectory timing matrix remain in scope.
 Complete workflow groups accepted: **0/10**. A passing default path does not
 accept an unimplemented branch. Keep initialization/JIT separate, warm each
 algorithm and exclude rendering when the final performance comparison is run.
+
+## Fixed SOMA and shared SMPL-X checkpoint
+
+Native BVH/USD parsing, fixed SOMA bind/T-pose reconstruction, float64 FK and
+float32 skinning now feed the native source, dataset, training, retarget and batch
+paths. Both nearest-joint and optional SMPL-X wrap surface labels are implemented.
+Official wrap asset vertex/face ordering, labels and projection errors match the
+reference. The 37-frame perturbed SOMA fixture matches all 12 final fields; this
+is functional coverage, not a production motion benchmark.
+
+SOMA direct 2-worker, NPZ 1-worker and NPY persistent 4-worker fixtures match
+results and semantic summaries, including cache cleanup and warm reuse. An
+ELF/assets-only cold SOMA build/train/retarget run has no Python executable or
+modules available; all six generated artifacts match the reference (one-frame
+source, 256-point dataset, three training epochs).
+
+Shared SMPL-X beta transfer now reads/builds/reuses surface bindings natively.
+Cold/warm transfer matches 4096 points and five cache fields; the full 3945-frame
+trajectory matches all 12 result fields. Tests also cover mismatched-name scalar
+cache IDs and NumPy's automatic `.npz` output suffix behavior.
+
+BONES-SEED MHR identity and procedural transforms remain explicitly unfinished;
+shape configurations must not silently publish a neutral body under an actor
+name. Evidence: `docs/native_full_evidence/soma_shared_checkpoint.json`.

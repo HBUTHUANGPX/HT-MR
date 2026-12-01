@@ -147,7 +147,8 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
       options.dof_boxes.push_back({m->jnt_dofadr[j], maximum});
     }
   auto slots = profile_call("robot_binding", [&] {
-    return bind_robot_slots(m, config, setup.robot_slots.points, "smplx",
+    return bind_robot_slots(m, config, setup.robot_slots.points,
+                            setup.model_type,
                             num(args, "bind_nearest_vertex_k"),
                             args.find("project_robot_slots")->truth());
   });
@@ -156,7 +157,8 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
                                       "regions.npz");
     if (setup.parts != regions.parts)
       throw Error("AssertionError", "Source region labels differ");
-    auto audit = apply_local_regions(m, config, "smplx", slots, regions);
+    auto audit =
+        apply_local_regions(m, config, setup.model_type, slots, regions);
     if (auto *directory = args.find("local_region_audit_dir")) {
       std::filesystem::path path = directory->text;
       auto source =
@@ -225,8 +227,9 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
               << "\n";
   }
   bool normals = text(args, "surface_normal_cost_mode") == "tpose_offset";
-  auto reference = normals ? robot_reference_normals(m, config, slots, "smplx")
-                           : std::vector<Float3>{};
+  auto reference =
+      normals ? robot_reference_normals(m, config, slots, setup.model_type)
+              : std::vector<Float3>{};
   BodyRuntime runtime;
   bool streaming = !cached && batch_source;
   if (!cached && !streaming) {
@@ -279,11 +282,26 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
       options.object_penetration_cost > 0)
     throw Error("ValueError",
                 "Native object-contact source integration pending");
+  bool soma_source = setup.model_type == "soma";
+  auto joint_index = [&](std::initializer_list<const char *> names,
+                         int fallback) {
+    for (auto name : names) {
+      auto it =
+          std::find(setup.joint_names.begin(), setup.joint_names.end(), name);
+      if (it != setup.joint_names.end())
+        return int(it - setup.joint_names.begin());
+    }
+    return fallback;
+  };
+  int root_joint = soma_source ? joint_index({"Hips", "Root"}, 0) : 0,
+      left_joint = soma_source ? joint_index({"LeftLeg", "LeftShin"}, 0) : 1,
+      right_joint = soma_source ? joint_index({"RightLeg", "RightShin"}, 0) : 2;
   std::unique_ptr<CachedFrameReader> reader;
   if (!streaming)
-    reader = std::make_unique<CachedFrameReader>(arrays, prototype, reference,
-                                                 initial, normals,
-                                                 options.self_contact_cost > 0);
+    reader = std::make_unique<CachedFrameReader>(
+        arrays, prototype, reference, initial, normals,
+        options.self_contact_cost > 0, root_joint, left_joint, right_joint,
+        soma_source);
   size_t source_calls = 0, chunk_begin = 0, chunk_end = 0;
   auto read_frame = [&](size_t f) {
     if (!streaming)
@@ -314,7 +332,8 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
           setup.selected, reference, opts, stream_ground);
       reader = std::make_unique<CachedFrameReader>(
           std::move(features), prototype, reference, initial, normals,
-          options.self_contact_cost > 0);
+          options.self_contact_cost > 0, root_joint, left_joint, right_joint,
+          soma_source);
     }
     ++source_calls;
     return (*reader)(reverse ? chunk_end - 1 - f : f - chunk_begin);

@@ -1,6 +1,7 @@
 #include "umr/correspondence_dataset.hpp"
 #include "umr/motion.hpp"
 #include "umr/pickle.hpp"
+#include "umr/soma_body.hpp"
 #include "umr/source_setup.hpp"
 #include "umr/training_surface.hpp"
 #include <ATen/core/grad_mode.h>
@@ -29,7 +30,7 @@ std::string text(const Value &v, const char *k, std::string fallback = {}) {
   return p ? p->text : fallback;
 }
 bool boolean(const Value *v, bool fallback) {
-  return !v || v->kind==Value::Kind::Null ? fallback : v->truth();
+  return !v || v->kind == Value::Kind::Null ? fallback : v->truth();
 }
 std::vector<size_t> flatten_beta(const Value &v, std::vector<float> &out) {
   if (v.kind != Value::Kind::Array) {
@@ -53,9 +54,10 @@ at::Tensor beta_array(const Value &v) {
   b.resize(10, 0.f);
   return at::from_blob(b.data(), {10}, at::kFloat).clone();
 }
- } // namespace
-CorrespondenceTemplate correspondence_template_config(const Value &config,
-                         const std::filesystem::path &root) {
+} // namespace
+CorrespondenceTemplate
+correspondence_template_config(const Value &config,
+                               const std::filesystem::path &root) {
   auto t = config_section(config, "smpl_template");
   CorrespondenceTemplate result{
       text(t, "type", "smplx"), text(t, "gender", "neutral"), {}, at::Tensor()};
@@ -66,9 +68,14 @@ CorrespondenceTemplate correspondence_template_config(const Value &config,
   if (use && source == "motion") {
     auto motion = config_section(config, "motion");
     auto path = resolve_path(text(motion, "data"), config, root);
-    if (motion.find("data") && motion.find("data")->kind!=Value::Kind::Null && std::filesystem::exists(path)) {
+    if (motion.find("data") && motion.find("data")->kind != Value::Kind::Null &&
+        std::filesystem::exists(path)) {
       auto selection = select_smpl_motion(path, text(motion, "seq_key"),
                                           num(motion, "seq_index", 0));
+      if (selection.second.model_type == "soma") {
+        result.type = "soma";
+        result.soma_sequence = selection.second.soma_sequence;
+      }
       auto b =
           selection.second.betas.reshape({-1}).slice(0, 0, 10).to(at::kFloat);
       if (b.numel() < 10)
@@ -91,7 +98,11 @@ CorrespondenceTemplate correspondence_template_config(const Value &config,
     result.betas = beta_array(*t.find("betas"));
   result.name = text(t, "name");
   if (result.name.empty() || result.name == "auto") {
-    result.name = result.type + "_" + result.gender;
+    result.name =
+        result.type == "soma" ? "soma" : result.type + "_" + result.gender;
+    if (result.soma_sequence)
+      if (auto *p = result.soma_sequence->metadata.find("soma_template_name"))
+        result.name = p->text;
     if (result.betas.defined()) {
       unsigned char digest[SHA_DIGEST_LENGTH];
       SHA1(reinterpret_cast<unsigned char *>(result.betas.data_ptr<float>()),
@@ -125,7 +136,7 @@ std::optional<Sample> human_sample(const Value &spec, const std::string &gender,
                                    const Value &config,
                                    const std::filesystem::path &root) {
   auto type = text(spec, "type", "smplx");
-  if (type != "smplx")
+  if (type != "smplx" && type != "soma")
     throw Error("ValueError",
                 "Native correspondence model path pending: " + type);
   auto path = resolve_path(
@@ -138,17 +149,29 @@ std::optional<Sample> human_sample(const Value &spec, const std::string &gender,
   at::NoGradGuard guard;
   BodyOutput body;
   Sample sample;
-  try {
-    SmplxModel model(path, at::kCPU, gender);
-    body = model.forward(b.unsqueeze(0), at::zeros({1, 66}, at::kFloat),
-                         at::zeros({1, 3}, at::kFloat));
-    sample.vertices = body.vertices[0].contiguous();
-    sample.faces = model.faces().to(at::kInt).cpu();
-  } catch (const std::exception &error) {
-    std::cout << "[Dataset] Skip " << type << "_" << gender << ": "
-              << error.what() << "\n";
-    return std::nullopt;
-  }
+  std::vector<std::string> soma_names;
+  if (type == "soma") {
+    auto soma = load_soma_bind_template(resolve_soma_assets(root));
+    std::map<std::string, Array> a(soma.arrays.begin(), soma.arrays.end());
+    sample.vertices = array_tensor(a.at("points")).clone();
+    sample.faces = array_tensor(a.at("faces")).clone();
+    auto transforms = array_tensor(a.at("t_pose_world"));
+    body.joints =
+        transforms.slice(1, 0, 3).select(2, 3).unsqueeze(0).contiguous();
+    for (auto &name : soma.metadata.find("joint_short_names")->items)
+      soma_names.push_back(name.text);
+  } else
+    try {
+      SmplxModel model(path, at::kCPU, gender);
+      body = model.forward(b.unsqueeze(0), at::zeros({1, 66}, at::kFloat),
+                           at::zeros({1, 3}, at::kFloat));
+      sample.vertices = body.vertices[0].contiguous();
+      sample.faces = model.faces().to(at::kInt).cpu();
+    } catch (const std::exception &error) {
+      std::cout << "[Dataset] Skip " << type << "_" << gender << ": "
+                << error.what() << "\n";
+      return std::nullopt;
+    }
   sample.offset = at::zeros({3}, at::kFloat);
   sample.center = center;
   if (center == "bbox_ratio") {
@@ -162,18 +185,32 @@ std::optional<Sample> human_sample(const Value &spec, const std::string &gender,
     std::ostringstream s;
     s << "bbox_ratio_" << std::fixed << std::setprecision(6) << ratio;
     sample.center = s.str();
-  } else if (center == "pelvis" || center == "spine1")
-    sample.offset = body.joints[0][center == "pelvis" ? 0 : 3].clone();
-  else if (center != "model_origin")
+  } else if (center == "pelvis" || center == "spine1" ||
+             (type == "soma" && center == "hips")) {
+    int joint = center == "pelvis" ? 0 : 3;
+    if (type == "soma") {
+      joint = 0;
+      for (auto name : std::vector<std::string>{
+               center == "spine1" ? "Spine1" : "Hips", "Hips"}) {
+        auto it = std::find(soma_names.begin(), soma_names.end(), name);
+        if (it != soma_names.end()) {
+          joint = it - soma_names.begin();
+          break;
+        }
+      }
+    }
+    sample.offset = body.joints[0][joint].clone();
+  } else if (center != "model_origin" && type != "soma")
     throw Error("KeyError", center);
   sample.vertices = sample.vertices - sample.offset.unsqueeze(0);
   auto sampled =
       sample_training_surface(sample.vertices, sample.faces, options);
   sample.points = sampled.first;
   sample.ids = sampled.second;
-  sample.betas =
-      beta && beta->kind != Value::Kind::Null ? b : at::empty({0}, at::kFloat);
-  sample.name = type + "_" + gender;
+  sample.betas = type != "soma" && beta && beta->kind != Value::Kind::Null
+                     ? b
+                     : at::empty({0}, at::kFloat);
+  sample.name = type == "soma" ? "soma" : type + "_" + gender;
   return sample;
 }
 Value sample_qpos(const Value &robot, const std::string &pose) {
@@ -292,6 +329,21 @@ void build_correspondence_dataset(const Value &config,
                                 text(config, "smplx_model_dir", "smpl"))));
     spec.set("genders", genders);
     spec.set("betas", betas);
+    spec.set("name", Value::string(t.name));
+    specs.items = {spec};
+  }
+  if (t.type == "soma") {
+    auto template_config = config_section(config, "smpl_template");
+    if (text(template_config, "source") == "shape" ||
+        template_config.find("soma_shape_params_path"))
+      throw Error("ValueError",
+                  "BONES-SEED explicit shape identity layer migration pending");
+    if (t.soma_sequence &&
+        t.soma_sequence->metadata.find("soma_shape_params_path"))
+      throw Error("ValueError",
+                  "BONES-SEED dataset identity layer migration pending");
+    auto spec = Value::object();
+    spec.set("type", Value::string("soma"));
     spec.set("name", Value::string(t.name));
     specs.items = {spec};
   }

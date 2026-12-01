@@ -70,6 +70,12 @@
       "sha256": "e4eec0695dee7d3864e5d6e6ec3b3ba80a5adf8e65e7586bf0d8ed4584b91449",
       "validation": "10 clipping/proximity cases and real PiPlus 4096-slot preparation exact; standalone ELF-only preparation passed",
       "remaining": "large-memory chunk/fallback envelope pending"
+    },
+    "soma_fixed_body": {
+      "asset_version": "NVlabs/SOMA-X v0.1.0 da985d065b49393b0ba486e493895ea94d53c235",
+      "asset_fingerprint": "docs/native_full_evidence/soma_shared_checkpoint.json",
+      "numeric_contract": "NumPy 1.26.4 ILP64 inverse/matmul; SciPy 1.17.1 rotations; separate sin/cos calls, no compiler sincos fusion",
+      "status": "fixed-body and wrap fixtures exact; MHR/procedural remains pending"
     }
   },
   "fingerprints": "../docs/native_full_evidence/sha256.txt",

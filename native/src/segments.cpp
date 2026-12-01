@@ -72,6 +72,62 @@ void BodySegments::configure(const Value &config) {
       it->normal_cost = number(value, "normal_cost", 0);
     }
 }
+std::vector<int>
+BodySegments::label_soma_nearest(const std::vector<Float3> &points,
+                                 const std::vector<Float3> &joints,
+                                 const std::vector<std::string> &names) const {
+  if (joints.size() != names.size())
+    throw Error("ValueError", "SOMA template joints/names mismatch");
+  std::vector<Vec3> v, p;
+  for (auto x : joints)
+    v.push_back({x[0], x[1], x[2]});
+  for (auto x : points)
+    p.push_back({x[0], x[1], x[2]});
+  auto nearest = KDTree(v).query(p, 1);
+  std::vector<int> labels;
+  for (auto name : names) {
+    std::transform(name.begin(), name.end(), name.begin(),
+                   [](unsigned char c) { return std::tolower(c); });
+    std::string side = name.starts_with("left")    ? "left"
+                       : name.starts_with("right") ? "right"
+                                                   : "",
+                part;
+    if (!side.empty()) {
+      if (name.find("hand") != std::string::npos)
+        part = side + "Hand";
+      else if (name.find("forearm") != std::string::npos)
+        part = side + "ForeArm";
+      else if (name.find("shoulder") != std::string::npos)
+        part = side + "Shoulder";
+      else if (name.find("arm") != std::string::npos)
+        part = side + "UpperArm";
+      else if (name.find("shin") != std::string::npos)
+        part = side + "Leg";
+      else if (name.find("foot") != std::string::npos ||
+               name.find("toe") != std::string::npos)
+        part = side + "Foot";
+      else if (name.find("leg") != std::string::npos)
+        part = side + "UpLeg";
+    }
+    if (part.empty()) {
+      for (auto token : {"head", "neck", "jaw", "eye"})
+        if (name.find(token) != std::string::npos)
+          part = "head";
+      if (part.empty())
+        part = name == "root" || name == "hips" || name == "pelvis" ? "hips"
+                                                                    : "torso";
+    }
+    auto it = std::find_if(segments_.begin(), segments_.end(),
+                           [&](const auto &s) { return s.name == part; });
+    if (it == segments_.end())
+      throw Error("KeyError", part);
+    labels.push_back(it->id);
+  }
+  std::vector<int> out;
+  for (auto i : nearest)
+    out.push_back(labels.at(i));
+  return out;
+}
 std::vector<int> BodySegments::label_slots(const std::vector<int> &faces,
                                            const MeshBinding &binding) const {
   std::vector<int> out;

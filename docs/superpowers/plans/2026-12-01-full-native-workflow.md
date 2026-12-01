@@ -482,3 +482,38 @@ full orchestration remain unfinished.
   large-candidate proximity memory/fallback semantics, full datatype/error
   envelope and all other original workflow branches. Overall full groups remain
   0/10. No final workflow speed claim is made from these functional tests.
+
+
+### Fixed SOMA and shared-beta checkpoint (migration continues)
+
+- Ported raw USD/BVH metadata, hierarchy/channels, BoneSeed path discovery,
+  fixed-body CSC weights, bind-pose inversion, FK and chunked LBS to native C++.
+  Actual 3945-frame LAFAN FK and SOMA zero pose match the original; LAFAN FK
+  parity does not imply a newly invented 22-to-78 joint skinning adapter.
+- Preserved SciPy scalar rotation behavior by disabling compiler sin/cos fusion.
+  Earlier fused glibc sincos differed by one ULP on actual BVH angles; no rounding
+  tolerance was introduced. Mid/low body assets and six motion chunk/finger
+  fixtures match bytes. Ten malformed-input cases fail safely.
+- Integrated fixed SOMA source/model metadata into native cold dataset training,
+  capture and sequential retarget. A real discrepancy in root/left/right joint
+  selection was fixed; 37-frame perturbed motion now matches all 12 final fields.
+- Native optional SMPL-X wrap labeling preserves OBJ quad triangulation order,
+  nearest-face ordering and majority-label ties. Official asset geometry/labels/
+  errors match seven arrays; wrap-enabled 37-frame retarget remains exact.
+  General OBJ groups/material/mixed parser envelope is not fully accepted.
+- Cold SOMA 256-point / three-epoch / one-source-frame pipeline matches all six
+  artifacts and warm reuse. Repeated in ELF-only rootfs with no Python; all six
+  artifacts independently compared. Multi-clip direct2, NPZ1 and NPY4 persistent
+  worker paths match all result fields, semantic summaries, cleanup and reuse.
+- Review caught uppercase direct `.BVH` dispatch and explicit shape dataset
+  configurations silently selecting neutral shape. Uppercase capture now matches
+  16 fields/report. Unsupported identity shape branches fail before publication.
+- Native shared-SMPL-X transfer includes cold binding creation and warm reuse;
+  4096 slots and five binding fields match bytes. Full 3945-frame retarget matches
+  all 12 final fields. Review caught suffix publication and scalar-ID short-circuit
+  differences; regression first reproduced failure, then normal/mismatch/suffix
+  cold/warm fixtures passed after fixes.
+- Evidence: native_full_20261201/soma_shared_checkpoint.json and component logs;
+  repository snapshot docs/native_full_evidence/soma_shared_checkpoint.json.
+  MHR identity/procedural, remaining sources, renderer, complete lifecycle/error
+  coverage and final timing matrix remain required. Full groups remain 0/10.

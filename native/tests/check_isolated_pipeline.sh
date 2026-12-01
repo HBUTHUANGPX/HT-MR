@@ -34,8 +34,19 @@ mapfile -t drivers < <(ldconfig -p | awk '/libcuda.so.1 |libnvidia-ptxjitcompile
 for lib in "${drivers[@]}"; do args+=(--ro-bind "$lib" "/runtime/lib/$(basename "$lib")"); done
 args+=(--ro-bind "$source_root/robot_configs" "$source_root/robot_configs")
 args+=(--ro-bind "$source_root/assets/smplx_parts_segm.pkl" "$source_root/assets/smplx_parts_segm.pkl")
-for file in "$config" "$motion" "$model_dir/SMPLX_NEUTRAL.npz"; do args+=(--ro-bind "$file" "$file"); done
+for file in "$config" "$motion"; do args+=(--ro-bind "$file" "$file"); done
+if [[ -n "${9:-}" ]]; then
+  soma_assets=$(realpath "$9")
+  args+=(--ro-bind "$soma_assets/SOMA_neutral.npz" "$soma_assets/SOMA_neutral.npz")
+else
+  args+=(--ro-bind "$model_dir/SMPLX_NEUTRAL.npz" "$model_dir/SMPLX_NEUTRAL.npz")
+fi
 args+=(--bind "$output/robot_assets" "$robot_assets" --bind "$output" /audit --bind "$output/payload" "$original_output" --chdir "$source_root" --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 --setenv HOME /audit --setenv UMR_BATCH_PROFILE 1)
+if [[ -n "${9:-}" ]]; then args+=(--setenv UMR_SOMA_ASSETS_PATH "$soma_assets"); fi
+if [[ -n "${10:-}" ]]; then
+  wrap_assets=$(realpath "${10}")
+  args+=(--ro-bind "$wrap_assets/SMPLX/base_body.obj" "$wrap_assets/SMPLX/base_body.obj" --ro-bind "$wrap_assets/SMPLX/SOMA_wrap.obj" "$wrap_assets/SMPLX/SOMA_wrap.obj" --setenv UMR_SOMA_SMPLX_ASSETS_PATH "$wrap_assets")
+fi
 bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o /audit/pipeline.trace /bin/umr-native pipeline --root "$source_root" --config "$config" --stage all --skip-view > "$output/pipeline.log" 2>&1
 if grep -E 'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+' "$output/pipeline.trace"; then
   echo 'Unexpected Python access' >&2; exit 1

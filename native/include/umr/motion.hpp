@@ -1,8 +1,12 @@
 #pragma once
 #include "umr/smplx.hpp"
+#include "umr/soma_reader.hpp"
 namespace umr {
 struct SmplMotion {
   at::Tensor pose, translation, betas;
+  std::shared_ptr<SomaRaw> soma_sequence, soma_template;
+  std::string model_type = "smplx";
+  bool zero_fingers = false;
   std::string gender = "neutral", output_up = "z", scale_mode = "off",
               source_format, source_file;
   double fps = 30., human_scale = 1.;

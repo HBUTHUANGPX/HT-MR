@@ -1,6 +1,9 @@
 #include "umr/source_setup.hpp"
 #include "umr/config.hpp"
 #include "umr/local_regions.hpp"
+#include "umr/shared_slots.hpp"
+#include "umr/soma_body.hpp"
+#include "umr/soma_wrap.hpp"
 #include <cmath>
 #include <cstring>
 #include <fstream>
@@ -59,83 +62,6 @@ zero_model(SmplxModel &model, at::Tensor beta) {
           values<Float3>(tensor_array(out.joints))};
 }
 } // namespace
-Array unicode_scalar(const std::string &s) {
-  std::vector<uint32_t> points;
-  for (size_t i = 0; i < s.size();) {
-    unsigned char c = s[i++];
-    uint32_t value = c;
-    int extra = 0;
-    if (c >= 240) {
-      value = c & 7;
-      extra = 3;
-    } else if (c >= 224) {
-      value = c & 15;
-      extra = 2;
-    } else if (c >= 192) {
-      value = c & 31;
-      extra = 1;
-    }
-    for (int j = 0; j < extra; ++j) {
-      if (i == s.size())
-        throw Error("ValueError", "truncated UTF8");
-      value = (value << 6) | (static_cast<unsigned char>(s[i++]) & 63);
-    }
-    points.push_back(value);
-  }
-  size_t width = std::max<size_t>(1, points.size());
-  points.resize(width, 0);
-  std::vector<std::byte> bytes(width * 4);
-  std::memcpy(bytes.data(), points.data(), bytes.size());
-  return make_array("<U" + std::to_string(width), {}, false, std::move(bytes));
-}
-std::string unicode_scalar_text(const Array &a) {
-  if (a.nbytes != a.itemsize)
-    throw Error("ValueError", "expected scalar string");
-  if (a.dtype[1] == 'S') {
-    std::string s(reinterpret_cast<const char *>(a.data), a.itemsize);
-    while (!s.empty() && !s.back())
-      s.pop_back();
-    return s;
-  }
-  if (a.dtype[1] != 'U')
-    throw Error("ValueError", "expected unicode scalar");
-  std::string s;
-  auto *p = reinterpret_cast<const uint32_t *>(a.data);
-  for (size_t i = 0; i < a.itemsize / 4; ++i) {
-    uint32_t c = p[i];
-    if (!c)
-      continue;
-    if (c < 128)
-      s += char(c);
-    else if (c < 2048) {
-      s += char(192 | (c >> 6));
-      s += char(128 | (c & 63));
-    } else if (c < 65536) {
-      s += char(224 | (c >> 12));
-      s += char(128 | ((c >> 6) & 63));
-      s += char(128 | (c & 63));
-    } else {
-      s += char(240 | (c >> 18));
-      s += char(128 | ((c >> 12) & 63));
-      s += char(128 | ((c >> 6) & 63));
-      s += char(128 | (c & 63));
-    }
-  }
-  return s;
-}
-Array unicode_strings(const std::vector<std::string> &strings) {
-  std::vector<Array> encoded;
-  size_t width = 4;
-  for (auto &s : strings) {
-    encoded.push_back(unicode_scalar(s));
-    width = std::max(width, encoded.back().nbytes);
-  }
-  std::vector<std::byte> bytes(width * strings.size(), std::byte(0));
-  for (size_t i = 0; i < encoded.size(); ++i)
-    std::memcpy(bytes.data() + i * width, encoded[i].data, encoded[i].nbytes);
-  return make_array("<U" + std::to_string(width / 4), {strings.size()}, false,
-                    std::move(bytes));
-}
 SmplSourceSetup prepare_smpl_source(Value &args,
                                     const std::filesystem::path &root) {
   namespace fs = std::filesystem;
@@ -155,50 +81,79 @@ SmplSourceSetup prepare_smpl_source(Value &args,
        gender = text(template_cfg, "gender", out.motion.gender);
   for (char &c : gender)
     c = std::tolower(static_cast<unsigned char>(c));
-  if (type != "smplx")
-    throw Error("ValueError",
-                "Native source setup has not yet migrated source type: " +
-                    type);
-  at::Tensor beta;
-  bool use_betas = boolean(template_cfg.find("use_betas"), true),
-       use_gender = boolean(template_cfg.find("use_gender"), true);
-  if (use_betas && source == "motion") {
-    beta = coerce(out.motion.betas);
-    bool allzero = true;
-    for (int i = 0; i < 10; ++i)
-      allzero &= std::abs(beta.data_ptr<float>()[i]) <= 1e-8;
-    if (allzero)
-      beta = at::Tensor();
-    if (use_gender)
-      gender = out.motion.gender;
-  } else if (use_betas && (source == "manual" || source == "config")) {
-    auto *p = template_cfg.find("betas");
-    if (!p)
-      p = template_cfg.find("beta");
-    if (p && p->kind != Value::Kind::Null)
-      beta = betas(*p);
-  }
-  out.template_name = text(template_cfg, "name");
-  if (out.template_name.empty() || out.template_name == "auto") {
-    out.template_name = type + "_" + gender;
-    if (beta.defined()) {
-      unsigned char digest[SHA_DIGEST_LENGTH];
-      SHA1(reinterpret_cast<unsigned char *>(beta.data_ptr<float>()), 40,
-           digest);
-      std::ostringstream hex;
-      for (auto c : digest)
-        hex << std::hex << std::setfill('0') << std::setw(2) << int(c);
-      out.template_name += "_betas_" + hex.str().substr(0, 10);
+  std::vector<Float3> vertices, joints;
+  bool soma = out.motion.model_type == "soma";
+  if (soma) {
+    out.model_type = "soma";
+    out.motion.zero_fingers = args.find("zero_source_finger_pose")->truth();
+    if (out.motion.soma_sequence->metadata.find("soma_shape_params_path"))
+      throw Error("ValueError", "BONES-SEED identity layer migration pending");
+    out.motion.soma_template = std::make_shared<SomaRaw>(
+        load_soma_bind_template(resolve_soma_assets(root)));
+    auto &body = *out.motion.soma_template;
+    std::map<std::string, Array> fields(body.arrays.begin(), body.arrays.end());
+    vertices = values<Float3>(fields.at("points"));
+    out.faces = values<Face>(fields.at("faces"));
+    auto transforms = array_tensor(fields.at("t_pose_world")).contiguous();
+    for (int64_t i = 0; i < transforms.size(0); ++i) {
+      auto p = transforms.data_ptr<float>() + i * 16;
+      joints.push_back({p[3], p[7], p[11]});
     }
+    for (auto &name : body.metadata.find("joint_short_names")->items)
+      out.joint_names.push_back(name.text);
+    out.template_name = text(template_cfg, "name");
+    if (out.template_name.empty() || out.template_name == "auto")
+      out.template_name = "soma";
+    out.template_vertices = vertices;
+    out.template_joints = joints;
+  } else {
+    if (type != "smplx")
+      throw Error("ValueError",
+                  "Native source setup has not yet migrated source type: " +
+                      type);
+    at::Tensor beta;
+    bool use_betas = boolean(template_cfg.find("use_betas"), true),
+         use_gender = boolean(template_cfg.find("use_gender"), true);
+    if (use_betas && source == "motion") {
+      beta = coerce(out.motion.betas);
+      bool allzero = true;
+      for (int i = 0; i < 10; ++i)
+        allzero &= std::abs(beta.data_ptr<float>()[i]) <= 1e-8;
+      if (allzero)
+        beta = at::Tensor();
+      if (use_gender)
+        gender = out.motion.gender;
+    } else if (use_betas && (source == "manual" || source == "config")) {
+      auto *p = template_cfg.find("betas");
+      if (!p)
+        p = template_cfg.find("beta");
+      if (p && p->kind != Value::Kind::Null)
+        beta = betas(*p);
+    }
+    out.template_name = text(template_cfg, "name");
+    if (out.template_name.empty() || out.template_name == "auto") {
+      out.template_name = type + "_" + gender;
+      if (beta.defined()) {
+        unsigned char digest[SHA_DIGEST_LENGTH];
+        SHA1(reinterpret_cast<unsigned char *>(beta.data_ptr<float>()), 40,
+             digest);
+        std::ostringstream hex;
+        for (auto c : digest)
+          hex << std::hex << std::setfill('0') << std::setw(2) << int(c);
+        out.template_name += "_betas_" + hex.str().substr(0, 10);
+      }
+    }
+    if (!beta.defined())
+      beta = at::zeros({10}, at::kFloat);
+    fs::path model_path = text(args, "smplx_model_dir");
+    SmplxModel model(model_path, at::kCPU, gender);
+    auto zero = zero_model(model, beta);
+    vertices = std::move(zero.first);
+    joints = std::move(zero.second);
+    out.template_vertices = vertices;
+    out.template_joints = joints;
+    out.faces = values<Face>(tensor_array(model.faces().to(at::kInt)));
   }
-  if (!beta.defined())
-    beta = at::zeros({10}, at::kFloat);
-  fs::path model_path = text(args, "smplx_model_dir");
-  SmplxModel model(model_path, at::kCPU, gender);
-  auto [vertices, joints] = zero_model(model, beta);
-  out.template_vertices = vertices;
-  out.template_joints = joints;
-  out.faces = values<Face>(tensor_array(model.faces().to(at::kInt)));
   float low = vertices[0][1], high = low;
   for (auto &p : vertices) {
     low = std::min(low, p[1]);
@@ -246,40 +201,93 @@ SmplSourceSetup prepare_smpl_source(Value &args,
     args.set("robot_height", Value::floating(robot_height));
   }
   out.options.scale = robot_height / std::max(human_height, 1e-8);
-  auto centered = center_source_template(vertices, joints, slots.center_mode);
+  auto joint_index = [&](std::initializer_list<const char *> candidates,
+                         int fallback = 0) {
+    for (auto name : candidates) {
+      auto it = std::find(out.joint_names.begin(), out.joint_names.end(), name);
+      if (it != out.joint_names.end())
+        return int(it - out.joint_names.begin());
+    }
+    return fallback;
+  };
+  auto centered =
+      center_source_template(vertices, joints, slots.center_mode,
+                             soma ? joint_index({"Hips", "Root"}) : 0,
+                             soma ? joint_index({"Spine1", "Hips"}) : 3);
   out.reference = centered.vertices;
-  auto corr = config_section(config, "correspondence");
-  if (boolean(corr.find("reuse_across_smplx_betas"), false))
-    throw Error("ValueError",
-                "Shared SMPL-X slot transfer integration pending");
+  if (auto transferred = transfer_shared_slots(
+          config, root, text(args, "slots"), text(args, "slots_field"), slots,
+          out.reference, out.faces, out.model_type,
+          text(args, "smplx_model_dir"), number(args, "bind_nearest_vertex_k")))
+    slots.points = std::move(*transferred);
   if (slots.points.size() != out.robot_slots.points.size())
     throw Error("ValueError", "Source and robot slot counts differ");
   out.binding = bind_points_to_mesh(slots.points, out.reference, out.faces,
                                     number(args, "bind_nearest_vertex_k"));
-  std::vector<fs::path> mapping_candidates{
-      root / "visualizations/smplx_55_to_17_body_segments.json",
-      root.parent_path() / "visualizations/smplx_55_to_17_body_segments.json"};
-  fs::path mapping;
-  for (auto &p : mapping_candidates)
-    if (fs::exists(p)) {
-      mapping = p;
-      break;
-    }
-  std::vector<fs::path> seg_candidates{
-      root / "smplx_parts_segm.pkl", root / "assets/smplx_parts_segm.pkl",
-      root.parent_path() / "visualizations/smplx_parts_segm.pkl"};
-  fs::path segmentation;
-  for (auto &p : seg_candidates)
-    if (fs::exists(p)) {
-      segmentation = p;
-      break;
-    }
-  if (segmentation.empty())
-    throw Error("FileNotFoundError", "Could not find SMPL-X segmentation");
   BodySegments segments;
   segments.configure(config);
-  out.parts = segments.label_slots(load_smplx_face_parts(segmentation, mapping),
-                                   out.binding);
+  auto face_parts = [&]() {
+    std::vector<fs::path> mapping_candidates{
+        root / "visualizations/smplx_55_to_17_body_segments.json",
+        root.parent_path() /
+            "visualizations/smplx_55_to_17_body_segments.json"};
+    fs::path mapping;
+    for (auto &p : mapping_candidates)
+      if (fs::exists(p)) {
+        mapping = p;
+        break;
+      }
+    std::vector<fs::path> seg_candidates{
+        root / "smplx_parts_segm.pkl", root / "assets/smplx_parts_segm.pkl",
+        root.parent_path() / "visualizations/smplx_parts_segm.pkl"};
+    fs::path segmentation;
+    for (auto &p : seg_candidates)
+      if (fs::exists(p)) {
+        segmentation = p;
+        break;
+      }
+    if (segmentation.empty())
+      throw Error("FileNotFoundError", "Could not find SMPL-X segmentation");
+    return load_smplx_face_parts(segmentation, mapping);
+  };
+  if (soma) {
+    try {
+      auto wrap_directory = soma_wrap_assets(root);
+      auto labels = soma_wrap_labels(wrap_directory, face_parts());
+      if (vertices.size() != labels.vertices.size()) {
+        auto neutral = load_cache_fields(
+            resolve_soma_assets(root) / "SOMA_neutral.npz", {"lod_mid_to_low"});
+        if (neutral.empty())
+          throw Error("KeyError",
+                      "SOMA_neutral.npz does not contain lod_mid_to_low");
+        auto ids =
+            array_tensor(neutral.front().second).to(at::kLong).contiguous();
+        if (size_t(ids.numel()) != vertices.size())
+          throw Error(
+              "ValueError",
+              "SOMA-SMPLX body segment transfer requires mid or low topology");
+        std::vector<int> low;
+        for (int64_t i = 0; i < ids.numel(); ++i) {
+          auto id = ids.data_ptr<int64_t>()[i];
+          if (id < 0)
+            id += labels.vertices.size();
+          if (id < 0 || size_t(id) >= labels.vertices.size())
+            throw Error("IndexError", "SOMA low vertex index out of bounds");
+          low.push_back(labels.vertices[id]);
+        }
+        labels.vertices = std::move(low);
+      }
+      out.parts = segments.label_slots(
+          majority_face_labels(out.faces, labels.vertices), out.binding);
+    } catch (const Error &error) {
+      if (error.category != "FileNotFoundError")
+        throw;
+      out.parts = segments.label_soma_nearest(out.binding.points,
+                                              centered.joints, out.joint_names);
+    }
+  } else {
+    out.parts = segments.label_slots(face_parts(), out.binding);
+  }
   if (auto *prepared = args.find("local_region_prepared")) {
     auto regions = load_local_regions(fs::path(prepared->text) / "regions.npz");
     auto audit = calibrate_region_labels(out.parts, regions);
@@ -295,6 +303,10 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   out.point_costs = segments.costs(out.parts, false);
   out.normal_costs = segments.costs(out.parts, true);
   auto &o = out.options;
+  if (soma) {
+    o.left_toe = joint_index({"LeftToeBase", "LeftFoot"});
+    o.right_toe = joint_index({"RightToeBase", "RightFoot"});
+  }
   o.chunk_frames = number(args, "stream_chunk_frames");
   o.body.batch_size = number(args, "batch_size");
   o.body.device = text(args, "smplx_device");

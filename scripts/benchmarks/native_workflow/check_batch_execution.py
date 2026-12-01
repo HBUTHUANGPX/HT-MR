@@ -6,16 +6,24 @@ binary,scripts,base,work,kind,workers=sys.argv[1:];w=Path(work);w.mkdir(parents=
 sys.path.insert(0,scripts)
 import humanoid_retarget_pipeline as pipeline
 cfg=pipeline.load_config(Path(base));source=Path(cfg['motion']['data']);inputs=w/'inputs';inputs.mkdir()
-with np.load(source,allow_pickle=True) as data:
- payload={k:data[k] for k in data.files}
-frames=next(v.shape[0] for k,v in payload.items() if k in ('poses','pose_aa','smpl_pose_axis_angle'))
 clips=[('first',12),('second',7)]
 if int(workers)>=4:clips += [('third',9),('fourth',5)]
 elif kind=='failure':clips += [('third',9)]
-for name,count in clips:
- sliced={k:v[:count] if v.ndim>0 and v.shape[0]==frames else v for k,v in payload.items()}
- if kind=='failure' and name=='second':sliced['trans']=np.zeros((count,2),np.float32)
- np.savez(inputs/f'{name}.npz',**sliced)
+if source.suffix.lower()=='.bvh':
+ assert kind!='failure','BVH malformed-input oracle is separate'
+ header,motion=source.read_text().split('MOTION',1)
+ lines=motion.strip().splitlines();frame_time=lines[1];rows=lines[2:]
+ for name,count in clips:
+  assert len(rows)>=count
+  (inputs/f'{name}.bvh').write_text(header+'MOTION\nFrames: '+str(count)+'\n'+frame_time+'\n'+'\n'.join(rows[:count])+'\n')
+else:
+ with np.load(source,allow_pickle=True) as data:
+  payload={k:data[k] for k in data.files}
+ frames=next(v.shape[0] for k,v in payload.items() if k in ('poses','pose_aa','smpl_pose_axis_angle'))
+ for name,count in clips:
+  sliced={k:v[:count] if v.ndim>0 and v.shape[0]==frames else v for k,v in payload.items()}
+  if kind=='failure' and name=='second':sliced['trans']=np.zeros((count,2),np.float32)
+  np.savez(inputs/f'{name}.npz',**sliced)
 # Correspondence artifacts remain the already validated shared reference.
 config=w/'config.json';config.write_text(json.dumps(pipeline._clean_config(cfg)))
 batch={'batch':{'motion_folder':str(inputs),'output_root':str(w/'output'),'temp_config_root':str(w/'configs'),'workers':int(workers),'retarget_cpu_threads':1,'retarget_gpus':'0','persistent_workers':kind in ('npy','failure'),'progress_bars':False},'retarget':{'decoupled_source_preprocess':kind in ('npz','npy','failure'),'source_feature_cache_format':('npy' if kind=='failure' else kind) if kind in ('npz','npy','failure') else 'npz','source_feature_workers_per_gpu':1,'source_feature_cache_root':str(w/'cache'),'stream_chunk_frames':5},'motion':{'max_frames':0}}

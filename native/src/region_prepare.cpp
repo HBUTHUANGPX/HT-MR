@@ -377,11 +377,11 @@ void capture_regions(Value args, const std::filesystem::path &root,
   if (!m)
     throw Error("ValueError", error);
   auto &config = field(args, "config_data");
-  auto slots =
-      bind_robot_slots(m.get(), config, setup.robot_slots.points, "smplx",
-                       std::stoi(field(args, "bind_nearest_vertex_k").text),
-                       field(args, "project_robot_slots").truth());
-  auto q = robot_sample_qpos(m.get(), config, "smplx");
+  auto slots = bind_robot_slots(
+      m.get(), config, setup.robot_slots.points, setup.model_type,
+      std::stoi(field(args, "bind_nearest_vertex_k").text),
+      field(args, "project_robot_slots").truth());
+  auto q = robot_sample_qpos(m.get(), config, setup.model_type);
   std::unique_ptr<mjData, decltype(&mj_deleteData)> d(mj_makeData(m.get()),
                                                       mj_deleteData);
   std::copy(q.begin(), q.end(), d->qpos);
@@ -413,7 +413,9 @@ void capture_regions(Value args, const std::filesystem::path &root,
       {{"source_points", arr(source.points, "<f4", {n, 3})},
        {"source_joints",
         arr(setup.template_joints, "<f4", {setup.template_joints.size(), 3})},
-       {"source_joint_names", object_none_scalar()},
+       {"source_joint_names", setup.joint_names.empty()
+                                  ? object_none_scalar()
+                                  : unicode_strings(setup.joint_names)},
        {"source_vertices", arr(setup.template_vertices, "<f4",
                                {setup.template_vertices.size(), 3})},
        {"source_faces", arr(setup.faces, "<i4", {setup.faces.size(), 3})},
@@ -458,7 +460,13 @@ void capture_regions(Value args, const std::filesystem::path &root,
   report.set("groups", groups);
   report.set("source_segmentation",
              Value::string("official SMPLX-SOMA correspondence"));
-  report.set("source_joint_names", Value{});
+  Value joint_labels;
+  if (!setup.joint_names.empty()) {
+    joint_labels = Value::array();
+    for (auto &name : setup.joint_names)
+      joint_labels.items.push_back(Value::string(name));
+  }
+  report.set("source_joint_names", joint_labels);
   std::ofstream output(out / "mapping.json");
   output << report.json();
   output.close();
