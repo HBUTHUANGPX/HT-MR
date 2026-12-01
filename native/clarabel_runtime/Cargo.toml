@@ -8,3 +8,7 @@ publish = false
 clarabel = { version = "=0.11.1", features = ["faer-sparse"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+
+[lib]
+name = "umr_clarabel_runtime"
+crate-type = ["cdylib", "rlib"]

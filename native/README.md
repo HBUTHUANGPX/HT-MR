@@ -72,3 +72,30 @@ The original Python pipeline and its existing acceleration paths are unchanged.
 Complete workflow groups verified: **0/10** inventory groups. No new end-to-end
 speedup, single-/multi-worker throughput gain or complete native migration is
 claimed by this checkpoint.
+
+## In-progress native frame runtime
+
+The new `umr-solver` owns the Rust Clarabel C ABI lifecycle; `umr-numerics`
+preserves the pinned NumPy/OpenBLAS operation dispatch and indirect sort order.
+`umr-kinematics` implements grouped slot transforms, per-linearization caches,
+MuJoCo Jacobians, joint bounds and collision rows. `umr-frame` now assembles
+residuals/constraints, solves, integrates and clamps each iteration in C++.
+The trajectory owner and bidirectional DP are being integrated and tested.
+
+Evidence so far: 3964 solver C ABI replay cases; 46 matmul cases; 209 sort/
+partition cases; 20 kinematics/bounds/ground/self-collision cases; 64 synthetic
+frame configurations with three iterations each. Three actual G1 frames (15,
+1, 1 iterations) match every captured J, residual, dq, integrated qpos and cost
+bit for bit. These are component/short-frame checks, **not complete trajectory
+or full workflow acceptance**. Native source preparation, training, full
+trajectory postprocessing and production batch integration remain pending.
+
+Subsequent full cached-source verification: all 3945 G1 frames in both directions
+(7890 frame calls) match original float64 states and costs exactly, followed by
+exact DP scores/selection and exact final float32 qpos after native SuperLU LQR.
+See `full_directional_raw_parity.json`, `full_dp_parity.json`, and
+`g1_final_qpos_parity.json`. The native slots NPZ/config-driven robot binding also
+matches all 4096 original slot geom IDs, local points and normals. This is still
+not raw-to-output workflow acceptance: reference normal setup, source model /
+feature computation, correspondence training and other workflow groups remain
+under migration. No speedup claim is made from these correctness runs.

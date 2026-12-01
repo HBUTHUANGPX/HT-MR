@@ -1,0 +1,192 @@
+#include "umr/slots.hpp"
+#include "umr/array.hpp"
+#include "umr/config.hpp"
+#include <algorithm>
+#include <bit>
+#include <cstring>
+#include <memory>
+#include <stdexcept>
+namespace umr {
+namespace {
+template <class T> T read(const std::byte *p, bool swap) {
+  std::array<std::byte, sizeof(T)> bytes;
+  std::copy_n(p, sizeof(T), bytes.begin());
+  if (swap)
+    std::reverse(bytes.begin(), bytes.end());
+  T value;
+  std::memcpy(&value, bytes.data(), sizeof(T));
+  return value;
+}
+bool swap(const Array &a) {
+  return a.dtype[0] == '>' && std::endian::native == std::endian::little;
+}
+std::string text(const Array &a, size_t index) {
+  auto *p = a.data + index * a.strides.at(0);
+  std::string out;
+  if (a.dtype[1] == 'U') {
+    size_t count = a.itemsize / 4;
+    while (count && read<uint32_t>(p + (count - 1) * 4, swap(a)) == 0)
+      --count;
+    for (size_t i = 0; i < count; ++i) {
+      uint32_t c = read<uint32_t>(p + i * 4, swap(a));
+      if (c <= 0x7f)
+        out += char(c);
+      else if (c <= 0x7ff) {
+        out += char(0xc0 | (c >> 6));
+        out += char(0x80 | (c & 63));
+      } else if (c <= 0xffff) {
+        out += char(0xe0 | (c >> 12));
+        out += char(0x80 | ((c >> 6) & 63));
+        out += char(0x80 | (c & 63));
+      } else if (c <= 0x10ffff) {
+        out += char(0xf0 | (c >> 18));
+        out += char(0x80 | ((c >> 12) & 63));
+        out += char(0x80 | ((c >> 6) & 63));
+        out += char(0x80 | (c & 63));
+      } else
+        throw std::invalid_argument("invalid Unicode code point in slots");
+    }
+  } else if (a.dtype[1] == 'S') {
+    out.assign(reinterpret_cast<const char *>(p), a.itemsize);
+    while (!out.empty() && out.back() == 0)
+      out.pop_back();
+    for (unsigned char c : out)
+      if (c > 127)
+        throw std::invalid_argument(
+            "non-ASCII byte slot name cannot convert to Unicode");
+  } else
+    throw std::invalid_argument("slot name dtype conversion pending");
+  return out;
+}
+double number(const Value &v) {
+  if (v.kind == Value::Kind::Float)
+    return v.real;
+  if (v.kind == Value::Kind::Bool)
+    return v.boolean ? 1. : 0.;
+  return std::stod(v.text);
+}
+const Value *get(const Value &v, const char *key) {
+  auto *p = v.find(key);
+  return p && p->kind != Value::Kind::Null ? p : nullptr;
+}
+} // namespace
+SlotData load_slots(const std::filesystem::path &path, std::string requested,
+                    const std::string &field) {
+  auto cache = load_cache(path);
+  auto array = [&](const std::string &key) -> const Array & {
+    for (auto &[name, a] : cache)
+      if (name == key)
+        return a;
+    throw std::invalid_argument("slot field missing: " + key);
+  };
+  auto &names = array("names");
+  std::vector<std::string> decoded;
+  for (size_t i = 0; i < names.shape.at(0); ++i)
+    decoded.push_back(text(names, i));
+  if (requested == "auto")
+    requested = std::find(decoded.begin(), decoded.end(), "smplx_neutral") !=
+                        decoded.end()
+                    ? "smplx_neutral"
+                    : decoded.at(0);
+  auto it = std::find(decoded.begin(), decoded.end(), requested);
+  if (it == decoded.end())
+    throw std::invalid_argument("Slot sample not found: " + requested);
+  size_t index = it - decoded.begin();
+  auto &points = array(field);
+  if (points.shape.size() != 3 || points.shape[2] != 3 ||
+      index >= points.shape[0])
+    throw std::invalid_argument("slot points require shape (samples,slots,3)");
+  SlotData result;
+  result.name = requested;
+  result.center_mode = "unknown";
+  for (auto &[name, a] : cache)
+    if (name == "center_modes")
+      result.center_mode = text(a, index);
+  for (size_t i = 0; i < points.shape[1]; ++i) {
+    Float3 point;
+    for (int k = 0; k < 3; ++k) {
+      auto *p = points.data + index * points.strides[0] +
+                i * points.strides[1] + k * points.strides[2];
+      if (points.dtype[1] == 'f' && points.itemsize == 4)
+        point[k] = read<float>(p, swap(points));
+      else if (points.dtype[1] == 'f' && points.itemsize == 8)
+        point[k] = read<double>(p, swap(points));
+      else
+        throw std::invalid_argument("slot numeric dtype conversion pending");
+    }
+    result.points.push_back(point);
+  }
+  return result;
+}
+SlotTemplate bind_robot_slots(const mjModel *m, const Value &config,
+                              const std::vector<Float3> &points,
+                              const std::string &source_type, int nearest_k,
+                              bool project) {
+  auto robot = robot_config(config);
+  std::string pose = source_type == "soma" ? "tpose"
+                     : get(robot, "sample_pose")
+                         ? get(robot, "sample_pose")->text
+                         : "tpose";
+  std::unique_ptr<mjData, decltype(&mj_deleteData)> data(mj_makeData(m),
+                                                         mj_deleteData);
+  mj_resetData(m, data.get());
+  bool apply =
+      pose != "default" && pose != "none" && pose != "raw" && pose != "off";
+  if (apply) {
+    auto *values = get(robot, (pose + "_qpos").c_str());
+    if (!values)
+      values = get(robot, "tpose_qpos");
+    if (values) {
+      if (values->kind != Value::Kind::Object)
+        throw std::invalid_argument("robot qpos values must be an object");
+      for (auto &[name, value] : values->entries) {
+        int joint = mj_name2id(m, mjOBJ_JOINT, name.c_str());
+        if (joint >= 0)
+          data->qpos[m->jnt_qposadr[joint]] = number(value);
+      }
+    }
+    if (auto *mimic = get(robot, "mimic_qpos"))
+      for (auto &[name, spec] : mimic->entries) {
+        std::string source;
+        double multiplier = 1.;
+        if (spec.kind == Value::Kind::Object) {
+          auto *s = get(spec, "source");
+          if (!s || !s->truth())
+            continue;
+          source = s->text;
+          if (auto *v = get(spec, "multiplier"))
+            multiplier = number(*v);
+        } else if (spec.kind == Value::Kind::Array && spec.items.size() == 2) {
+          source = spec.items[0].text;
+          multiplier = number(spec.items[1]);
+        } else
+          continue;
+        int target = mj_name2id(m, mjOBJ_JOINT, name.c_str()),
+            origin = mj_name2id(m, mjOBJ_JOINT, source.c_str());
+        if (target >= 0 && origin >= 0)
+          data->qpos[m->jnt_qposadr[target]] =
+              multiplier * data->qpos[m->jnt_qposadr[origin]];
+      }
+  }
+  mj_forward(m, data.get());
+  auto geoms = surface_geoms(m, get(robot, "visual_geom_policy")
+                                    ? get(robot, "visual_geom_policy")->text
+                                    : "auto");
+  auto mesh = collect_root_mesh(m, data.get(), geoms,
+                                *robot.find("point_cloud_center"));
+  std::array<float, 9> transform = {0, 0, 1, 1, 0, 0, 0, 1, 0};
+  if (auto *frame = get(robot, "frame_transform"))
+    if (auto *matrix = get(*frame, "smpl_to_robot_root_matrix")) {
+      if (matrix->kind != Value::Kind::Array || matrix->items.size() != 3)
+        throw std::invalid_argument("frame transform must be 3x3");
+      for (int i = 0; i < 3; ++i) {
+        if (matrix->items[i].items.size() != 3)
+          throw std::invalid_argument("frame transform must be 3x3");
+        for (int j = 0; j < 3; ++j)
+          transform[i * 3 + j] = number(matrix->items[i].items[j]);
+      }
+    }
+  return bind_robot_mesh(m, data.get(), mesh, points, transform, nearest_k,
+                         project);
+}
+} // namespace umr

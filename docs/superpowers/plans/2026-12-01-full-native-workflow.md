@@ -182,3 +182,41 @@ Disposition: plan accepted for execution with the above gates. Begin Task 0 prob
 - Final checkpoint keeps all complete-workflow stages open. This commit is a
   reproducible starting point for subsequent implementation, not a release or
   permission request to continue.
+
+### Continuing execution ledger — native numerical core
+
+Ruling: implement and verify the complete cached-source numerical chain before
+raw-source/model/training integration. This is dependency-led execution, not a
+scope reduction; no complete workflow group is marked finished.
+
+Implemented C ABI Rust Clarabel ownership, reference BLAS dispatch, indirect
+sorting, grouped slot kinematics/caches, bounds/clamp, residual/constraint frame
+iteration, sequential/bidirectional trajectory ownership, DP selection, cached
+source normal transport/heading, pinned native SuperLU and LQR assembly/anchors.
+Original Python production entrypoints are unchanged.
+
+Evidence: complete 3945-frame G1, 7890 directional frame calls, original reference
+rerun. Forward/backward **float64** states and costs are bit-exact; float32
+trajectories/costs, DP scores/mask/selected trajectory and post-LQR final float32
+qpos are bit-exact. This uses existing source cache and captured robot binding;
+it does not accept raw-source preprocessing or full native deployment.
+Additional tests: 64 frame configurations x 3 iterations; 10 bidirectional
+12-frame trajectories; 2000 heading cases; 256 transported normals; 15 sparse
+solves; 25 LQR cases. Geometry migration: native SciPy cKDTree plus CPython
+integer-set insertion order, 24 cases; mesh binding, 12 cases; five primitive
+meshes plus transformations/binding, 3 cases. Actual G1 4096-slot binding geom
+IDs/local positions/local normals all bit-exact. Native config-driven binding
+and slot-file reader are next integration work.
+
+Ruling: an additional requesting-code-review pass was performed at this large
+numerical-core boundary before upstream integration; final whole-branch fresh
+review remains mandatory. Reviewer found missing CSC validation in SuperLU
+adapter. Reproduced the malformed-input segfault in an isolated test process,
+added dimension/CSC endpoint/monotonicity/index/narrowing checks, and verified
+five malformed cases now reject cleanly while 15 valid sparse cases remain exact.
+Review was static and non-exhaustive, not final acceptance.
+
+Still pending: raw input families, full asset/legacy serialization, native
+source model/feature generation, correspondence construction/training,
+production CLI/batch/export integration, renderer, PiPlus full acceptance,
+full edge/error coverage, deployment without Python and final performance matrix.

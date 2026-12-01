@@ -29,7 +29,7 @@
       ],
       "json_transport": "serde_json float_roundtrip enabled; offline replay transport only",
       "native_replay": "3964 QPs bit-exact for x/s/z/objectives/residuals, status and iterations",
-      "production_c_abi": "pending",
+      "production_c_abi": "implemented; 3964 replay cases exact; full feature envelope pending",
       "wheel_features_not_reproduced": [
         "python",
         "sdp",
@@ -39,10 +39,14 @@
       "caveat": "Only tested QP/SOC paths accepted; not blanket wheel feature equivalence"
     },
     "blas": {
-      "status": "pending"
+      "numpy_reference": "NumPy 1.26.4 OpenBLAS ILP64 0.3.23.dev",
+      "scipy_reference": "SciPy 1.17.1 scipy-openblas LP64 0.3.30",
+      "status": "native dispatch passed 46 matrix cases; deployment bundling pending"
     },
     "sparse_solver": {
-      "status": "pending actual reference dispatch and native build equivalence"
+      "source": "SciPy 1.17.1 bundled SuperLU 6.0.1 with SciPy patches",
+      "status": "native dgssv with native allocation hooks; 15 direct solve and 25 LQR cases exact; complete G1 final qpos exact",
+      "unimplemented": "generic singular warning/error envelope and sparse formats beyond CSC"
     },
     "soma_warp": {
       "status": "pending native cold build/load feasibility"
