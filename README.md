@@ -377,6 +377,8 @@ large-scale retargeting.
 For decoupled GPU preprocessing, optional `--source-feature-cache-format npy`
 uses read-only memory-mapped source arrays. The default remains NPZ; see
 [configuration, validation and memory limits](docs/batch_source_cache.md).
+For direct chunk production, persistent CPU workers, bounded task admission and
+measured tradeoffs, see [batch pipeline optimization](docs/batch_pipeline_optimization.md).
 
 Results are saved under `output/batch_retarget/<robot-name>/`;
 `batch_summary.json` records each clip status.
