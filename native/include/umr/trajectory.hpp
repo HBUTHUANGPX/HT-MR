@@ -13,6 +13,7 @@ struct BidirectionalSelection {
   std::vector<double> scores;
 };
 struct TrajectoryOptions {
+  std::function<void(size_t, bool, const FrameResult *)> observer;
   size_t frames = 0;
   int initial_iterations = 0;
   bool bidirectional = false;

@@ -7,6 +7,8 @@ struct SmplMotion {
               source_format, source_file;
   double fps = 30., human_scale = 1.;
 };
+std::pair<std::string, SmplMotion>
+select_smpl_motion(const std::filesystem::path &, const std::string &, int64_t);
 SmplMotion load_smpl_motion(const std::filesystem::path &);
 std::vector<int32_t> slice_frames(int64_t count, int64_t start, int64_t end,
                                   int64_t stride, int64_t maximum);

@@ -201,6 +201,8 @@ class Reader {
       if (d.find('O') != std::string::npos) {
         target->items = s[4]->items;
         target->text = d;
+        target->object_shape = shape(s[1]);
+        target->object_fortran = s[3]->boolean || s[3]->integer != 0;
         return;
       }
       std::vector<std::byte> data(s[4]->text.size());
@@ -555,4 +557,101 @@ Cache pickle_array_fields(const Pickle &root,
     }
   return out;
 }
+} // namespace umr
+namespace umr {
+namespace {
+Array object_array(const std::vector<std::string> &strings, bool none) {
+  std::vector<std::byte> data;
+  auto byte = [&](unsigned v) { data.push_back(std::byte(v)); };
+  auto raw = [&](const std::string &s) {
+    for (unsigned char c : s)
+      byte(c);
+  };
+  auto little = [&](uint64_t v, int n) {
+    for (int i = 0; i < n; ++i)
+      byte((v >> (8 * i)) & 255);
+  };
+  auto integer = [&](int64_t v) {
+    if (v >= 0 && v < 256) {
+      byte('K');
+      byte(v);
+    } else if (v >= 0 && v < 65536) {
+      byte('M');
+      little(v, 2);
+    } else {
+      byte('J');
+      little(v, 4);
+    }
+  };
+  auto unicode = [&](const std::string &s) {
+    byte('X');
+    little(s.size(), 4);
+    raw(s);
+  };
+  auto global = [&](const std::string &module, const std::string &name) {
+    byte('c');
+    raw(module);
+    byte('\n');
+    raw(name);
+    byte('\n');
+  };
+  byte(0x80);
+  byte(3);
+  global("numpy.core.multiarray", "_reconstruct");
+  global("numpy", "ndarray");
+  integer(0);
+  byte(0x85);
+  byte('C');
+  byte(1);
+  byte('b');
+  byte(0x87);
+  byte('R');
+  byte('(');
+  integer(1);
+  if (none)
+    byte(')');
+  else {
+    integer(strings.size());
+    byte(0x85);
+  }
+  global("numpy", "dtype");
+  unicode("O8");
+  byte(0x89);
+  byte(0x88);
+  byte(0x87);
+  byte('R');
+  byte('(');
+  integer(3);
+  unicode("|");
+  byte('N');
+  byte('N');
+  byte('N');
+  integer(-1);
+  integer(-1);
+  integer(63);
+  byte('t');
+  byte('b');
+  byte(0x89);
+  byte(']');
+  if (none) {
+    byte('N');
+    byte('a');
+  } else if (!strings.empty()) {
+    byte('(');
+    for (auto &s : strings)
+      unicode(s);
+    byte('e');
+  }
+  byte('t');
+  byte('b');
+  byte('.');
+  return make_array(
+      "|O", none ? std::vector<size_t>{} : std::vector<size_t>{strings.size()},
+      false, std::move(data));
+}
+} // namespace
+Array object_string_array(const std::vector<std::string> &strings) {
+  return object_array(strings, false);
+}
+Array object_none_scalar() { return object_array({}, true); }
 } // namespace umr

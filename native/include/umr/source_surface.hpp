@@ -1,6 +1,10 @@
 #pragma once
 #include "umr/mesh_binding.hpp"
 namespace umr {
+std::vector<Float3> source_normal_targets(
+    const std::vector<Float3> &vertices, const std::vector<Float3> &reference,
+    const std::vector<Face> &faces, const std::vector<int> &face_ids,
+    const std::vector<Float3> &robot_normals);
 struct SourceSurface {
   std::vector<Float3> points, normals;
 };

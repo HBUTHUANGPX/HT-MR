@@ -84,8 +84,12 @@ TrajectoryResult solve_trajectory(mjModel *m, mjData *d, const SlotTemplate &t,
       auto frame_options = options;
       if (!previous && settings.initial_iterations > 0)
         frame_options.iterations = settings.initial_iterations;
+      if (settings.observer)
+        settings.observer(frame, reverse, nullptr);
       auto solved = solve_frame(m, d, t, input, frame_options, anchors,
                                 self_cache, ground_cache, false, object_cache);
+      if (settings.observer)
+        settings.observer(frame, reverse, &solved);
       out.qp_calls += std::max(1, frame_options.iterations);
       for (size_t j = 0; j < out.nq; ++j)
         out.qpos[frame * out.nq + j] = static_cast<float>(solved.qpos[j]);

@@ -1,4 +1,5 @@
 #include "umr/motion.hpp"
+#include "umr/value.hpp"
 #include <algorithm>
 #include <cstring>
 #include <map>
@@ -126,6 +127,70 @@ SmplMotion load_smpl_motion(const std::filesystem::path &path) {
   out.gender = lower(string("gender", "neutral"));
   out.source_file = path.string();
   return out;
+}
+std::pair<std::string, SmplMotion>
+select_smpl_motion(const std::filesystem::path &path, const std::string &key,
+                   int64_t index) {
+  namespace fs = std::filesystem;
+  std::vector<std::pair<std::string, SmplMotion>> motions;
+  auto add = [&](const std::string &name, const SmplMotion &motion) {
+    for (auto &[existing, value] : motions)
+      if (existing == name) {
+        value = motion;
+        return;
+      }
+    motions.emplace_back(name, motion);
+  };
+  if (fs::is_directory(path)) {
+    bool flat =
+        (fs::exists(path / "poses.npy") ||
+         fs::exists(path / "smpl_pose_axis_angle.npy")) &&
+        (fs::exists(path / "transl.npy") || fs::exists(path / "trans.npy")) &&
+        fs::exists(path / "betas.npy");
+    if (flat) {
+      auto motion = load_smpl_motion(path);
+      add(path.filename().string(), motion);
+      add(path.stem().string(), motion);
+    } else {
+      std::vector<fs::path> files;
+      for (auto &entry : fs::directory_iterator(path))
+        if (entry.path().extension() == ".npz" ||
+            entry.path().extension() == ".bvh")
+          files.push_back(entry.path());
+      std::sort(files.begin(), files.end());
+      if (files.empty())
+        throw Error("FileNotFoundError",
+                    "No .npz or .bvh motion files found in " + path.string() +
+                        ".");
+      for (auto &file : files) {
+        if (file.extension() == ".bvh")
+          throw Error("ValueError",
+                      "Native BVH collection reader integration pending");
+        auto motion = load_smpl_motion(file);
+        add(file.stem().string(), motion);
+        add(file.filename().string(), motion);
+      }
+    }
+  } else
+    add(path.stem().string(), load_smpl_motion(path));
+  if (!key.empty()) {
+    for (auto &entry : motions)
+      if (entry.first == key)
+        return entry;
+    std::string first;
+    for (size_t i = 0; i < std::min(size_t(8), motions.size()); ++i) {
+      if (i)
+        first += ", ";
+      first += motions[i].first;
+    }
+    throw Error("KeyError",
+                "Sequence key '" + key + "' not found. First keys: " + first);
+  }
+  if (index < 0 || size_t(index) >= motions.size())
+    throw Error("IndexError", "seq_index=" + std::to_string(index) +
+                                  " outside [0, " +
+                                  std::to_string(motions.size()) + ")");
+  return motions[index];
 }
 std::vector<int32_t> slice_frames(int64_t count, int64_t start, int64_t end,
                                   int64_t stride, int64_t maximum) {

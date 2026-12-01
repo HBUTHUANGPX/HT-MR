@@ -3,10 +3,14 @@
 #include <ATen/Parallel.h>
 #include <fstream>
 int main(int argc, char **argv) {
-  if (argc != 5)
+  if (argc != 5 && argc != 7)
     return 2;
   at::set_num_threads(1);
-  auto motion = umr::load_smpl_motion(argv[1]);
+  auto chosen =
+      argc == 7 ? umr::select_smpl_motion(argv[1], argv[5], std::stoll(argv[6]))
+                : std::pair<std::string, umr::SmplMotion>{
+                      "", umr::load_smpl_motion(argv[1])};
+  auto &motion = chosen.second;
   umr::Cache out{{"pose_aa", umr::tensor_array(motion.pose)},
                  {"trans_orig", umr::tensor_array(motion.translation)},
                  {"beta", umr::tensor_array(motion.betas)}};
@@ -19,6 +23,8 @@ int main(int argc, char **argv) {
   }
   umr::save_cache(argv[3], out);
   auto meta = umr::Value::object();
+  if (argc == 7)
+    meta.set("sequence_key", umr::Value::string(chosen.first));
   meta.set("gender", umr::Value::string(motion.gender));
   meta.set("fps", umr::Value::floating(motion.fps));
   meta.set("output_up", umr::Value::string(motion.output_up));

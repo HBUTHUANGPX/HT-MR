@@ -29,9 +29,13 @@ struct PickleValue {
   std::vector<Pickle> items;
   std::vector<std::pair<Pickle, Pickle>> entries;
   std::optional<umr::Array> array;
+  std::vector<size_t> object_shape;
+  bool object_fortran = false;
   Pickle find(const std::string &) const;
 };
 Pickle decode_pickle(const std::vector<std::byte> &);
 Pickle read_pickle(const std::filesystem::path &);
+Array object_none_scalar();
+Array object_string_array(const std::vector<std::string> &);
 Cache pickle_array_fields(const Pickle &, const std::set<std::string> &);
 } // namespace umr

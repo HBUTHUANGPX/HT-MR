@@ -281,6 +281,7 @@ SlotTemplate bind_robot_mesh(const mjModel *m, const mjData *d,
     for (int k = 0; k < 3; ++k)
       world[i * 3 + k] += mesh.center.position[k];
   SlotTemplate out;
+  out.root_points = bound;
   out.positions.resize(points.size());
   out.normals.resize(points.size());
   std::map<int, std::vector<size_t>> groups;

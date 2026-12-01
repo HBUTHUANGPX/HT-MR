@@ -7,7 +7,7 @@ namespace umr {
 using Vec3 = std::array<double, 3>;
 struct SlotTemplate {
   std::vector<int> geom_ids;
-  std::vector<std::array<float, 3>> positions, normals;
+  std::vector<std::array<float, 3>> positions, normals, root_points;
 };
 std::vector<Vec3> template_world(const mjData *, const SlotTemplate &,
                                  const std::vector<int> &,

@@ -58,6 +58,32 @@ SourceSurface source_surface(const std::vector<Float3> &v,
   }
   return out;
 }
+std::vector<Float3> source_normal_targets(const std::vector<Float3> &v,
+                                          const std::vector<Float3> &ref,
+                                          const std::vector<Face> &faces,
+                                          const std::vector<int> &ids,
+                                          const std::vector<Float3> &normals) {
+  if (ids.size() != normals.size())
+    throw std::invalid_argument("normal slot count mismatch");
+  std::vector<Float3> out(ids.size());
+  for (size_t s = 0; s < ids.size(); ++s) {
+    auto a = basis(v, faces.at(ids[s])), b = basis(ref, faces.at(ids[s]));
+    auto rotation = matmul({a.data(), 3, 3, 3, 1}, {b.data(), 3, 3, 1, 3});
+    Vec3 n{normals[s][0], normals[s][1], normals[s][2]};
+    n = normalized(n);
+    Vec3 target;
+    for (int row = 0; row < 3; ++row) {
+      double sum = 0.;
+      for (int k = 0; k < 3; ++k)
+        sum += rotation[row * 3 + k] * n[k];
+      target[row] = sum;
+    }
+    target = normalized(target);
+    for (int k = 0; k < 3; ++k)
+      out[s][k] = float(target[k]);
+  }
+  return out;
+}
 std::vector<std::array<float, 9>> source_face_rotations(
     const std::vector<Float3> &v, const std::vector<Float3> &ref,
     const std::vector<Face> &faces, const std::vector<int> &ids) {

@@ -1,6 +1,7 @@
 #include "umr/array.hpp"
 #include "umr/unicode_digits.hpp"
 #include "umr/value.hpp"
+#include <fcntl.h>
 #include <fstream>
 #include <iomanip>
 #include <limits>
@@ -8,6 +9,7 @@
 #include <minizip/zip.h>
 #include <regex>
 #include <sstream>
+#include <sys/stat.h>
 #include <unistd.h>
 namespace umr {
 namespace fs = std::filesystem;
@@ -164,14 +166,15 @@ Cache load_cache_fields(const fs::path &path,
                         const std::set<std::string> &fields) {
   return load_cache_selected(path, &fields);
 }
-void save_cache(const fs::path &path, const Cache &arrays, bool compressed) {
+static void save_cache_impl(const fs::path &path, const Cache &arrays,
+                            bool compressed, bool result) {
   for (auto &[key, a] : arrays)
     validate_array(a);
   fs::path parent = path.parent_path();
   if (parent.empty())
     parent = ".";
   fs::create_directories(parent);
-  bool directory = path.extension() == ".npycache";
+  bool directory = !result && path.extension() == ".npycache";
   if (directory && fs::exists(path))
     throw Error("FileExistsError",
                 "Use a fresh source cache directory: " + path.string());
@@ -182,13 +185,14 @@ void save_cache(const fs::path &path, const Cache &arrays, bool compressed) {
   if (directory) {
     if (!mkdtemp(name.data()))
       throw Error("OSError", "Cannot create cache staging directory");
-  } else {
+  } else if (!result) {
     int fd = mkstemp(name.data());
     if (fd < 0)
       throw Error("OSError", "Cannot create cache staging file");
     close(fd);
   }
-  Temp temporary{fs::path(name.data())};
+  Temp temporary{result ? fs::path{} : fs::path(name.data())};
+  const auto &destination = result ? path : temporary.path;
   if (directory) {
     auto manifest = Value::object();
     manifest.set("version", Value::integer("1"));
@@ -205,7 +209,7 @@ void save_cache(const fs::path &path, const Cache &arrays, bool compressed) {
     if (!file)
       throw Error("OSError", "Cache manifest write failed");
   } else {
-    zipFile zip = zipOpen64(temporary.path.c_str(), APPEND_STATUS_CREATE);
+    zipFile zip = zipOpen64(destination.c_str(), APPEND_STATUS_CREATE);
     if (!zip)
       throw Error("OSError", "Cannot create NPZ archive");
     try {
@@ -235,7 +239,16 @@ void save_cache(const fs::path &path, const Cache &arrays, bool compressed) {
       throw;
     }
   }
-  fs::rename(temporary.path, path);
-  temporary.path.clear();
+  if (!result) {
+    fs::rename(temporary.path, path);
+    temporary.path.clear();
+  }
+}
+void save_cache(const fs::path &path, const Cache &arrays, bool compressed) {
+  save_cache_impl(path, arrays, compressed, false);
+}
+void save_result_npz(const fs::path &path, const Cache &arrays,
+                     bool compressed) {
+  save_cache_impl(path, arrays, compressed, true);
 }
 } // namespace umr

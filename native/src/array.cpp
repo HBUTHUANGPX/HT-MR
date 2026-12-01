@@ -1,5 +1,6 @@
 #include "umr/array.hpp"
 #include "umr/npy_header.hpp"
+#include "umr/pickle.hpp"
 #include "umr/value.hpp"
 #include <cstring>
 #include <fcntl.h>
@@ -46,6 +47,16 @@ Array parse(const std::byte *bytes, size_t size,
     count = product(count, d);
   a.nbytes = product(count, a.itemsize);
   size_t offset = start + length;
+  if (a.dtype.find('O') != std::string::npos) {
+    a.nbytes = size - offset;
+    std::vector<std::byte> payload(bytes + offset, bytes + size);
+    auto object = decode_pickle(payload);
+    if (object->kind != PickleValue::Kind::Array ||
+        object->object_shape != a.shape || object->object_fortran != a.fortran)
+      throw Error("ValueError", "Object NPY metadata mismatch");
+    if (object->items.size() != count)
+      throw Error("ValueError", "Object NPY element count mismatch");
+  }
   if (a.nbytes > size - offset)
     throw Error("ValueError", "Truncated NPY data");
   a.data = bytes + offset;
@@ -86,6 +97,8 @@ Array read_npy(const std::filesystem::path &path, bool writable) {
 }
 Array allocate_npy(const std::filesystem::path &path, const std::string &dtype,
                    const std::vector<size_t> &shape) {
+  if (dtype.find('O') != std::string::npos)
+    throw Error("ValueError", "Object arrays cannot be memory-mapped");
   auto prefix = make_npy_prefix(dtype, shape, false);
   auto meta = parse_npy_header(std::string(
       reinterpret_cast<const char *>(prefix.data() + 10), prefix.size() - 10));
@@ -135,8 +148,8 @@ void validate_array(const Array &a) {
   size_t bytes = metadata.itemsize;
   for (auto d : a.shape)
     bytes = product(bytes, d);
-  if (bytes != a.nbytes || a.itemsize != metadata.itemsize ||
-      (bytes && (!a.owner || !a.data)))
+  if ((a.dtype.find('O') == std::string::npos && bytes != a.nbytes) ||
+      a.itemsize != metadata.itemsize || (bytes && (!a.owner || !a.data)))
     throw Error("ValueError", "Invalid Array ownership or byte count");
   size_t stride = a.itemsize;
   if (a.strides.size() != a.shape.size())

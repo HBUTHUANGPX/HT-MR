@@ -265,3 +265,111 @@ not included as passing cases. XML floating-root/inertial/path rewriting passes
 15 cases with exact emitted bytes. All 5 CTest checks passed before the CLI/XML
 additions; component checks for those additions passed separately. Error-edge,
 HOI/HSI module differences and full raw/source-family scope remain pending.
+
+### CLI integration and interpreter-free G1 evidence (continuing)
+
+Added native `prepare-source-cache` and cached-source `retarget` commands. They
+accept original config/CLI arguments, read the original SMPL-X motion/model and
+slots, derive template betas/name/scale, bind and label source slots, generate
+features on CUDA, build robot XML and geometry, configure limits/collision
+caches, solve both directions, merge, LQR-filter, and write the original 12 NPZ
+fields including object-dtype joint names. No Python preprocessing fixture is
+required by these commands. Existing correspondence slots remain an input;
+this does NOT cover correspondence cold construction/training.
+
+`native/tests/check_isolated_retarget.sh ... true` ran both native commands in
+an ELF/asset-only bubblewrap filesystem on the 4060. CUDA device nodes and
+native driver libraries were explicitly mounted. No interpreter, repository
+scripts, Python module or Python extension was mounted. Successful access to
+Python executables/libpython/.py/.pyc was absent from both strace logs. Complete
+3945-frame G1 output matches the original result in **all 12 fields**, including
+bitwise qpos and exact object-array names. Source CLI cache matches all 21
+fields. See `isolated_g1_end_to_end_parity.json` and
+`native_cli_features_parity.json` in the evidence directory.
+
+The earlier host CLI comparison used a different output basename and therefore
+had a different derived XML path; the isolated comparison uses the same basename
+and passes all metadata as well. Native result writes now preserve the original
+umask-derived new-file permissions and existing-file mode (the later link-semantics review below corrects the initial atomic result writer).
+
+Not accepted yet: uncached reverse streaming, shared-beta correspondence
+transfer, raw BVH/SOMA/NR/HOI/etc., compressed joblib collections, sparse/custom
+PKL objects, metadata edge cases, correspondence training/resume, full PiPlus,
+batch/export/render matrices, OOM selection equivalence and performance. Keep
+workflow-group acceptance at 0/10 until each complete group satisfies its plan.
+
+### PiPlus/non-batch migration and training core (continuing)
+
+The native CLI now also implements the original non-batch SMPL-X feature order:
+full-body evaluation, ground subtraction before scaling, and float64 face
+rotations before casting transported normal targets to float32. This is kept
+separate from the batch cache path, whose different order/rotation precision is
+part of its existing contract. It does not change either reference algorithm.
+
+`--local-region-prepared` loads the existing prepared region artifacts, restores
+at most ten calibrated boundary labels before sampling/cost construction, and
+applies body/geom-ordinal local bindings. The original audit pose's omission of
+mimic updates is preserved separately from normal binding. `--local-region-audit-dir`
+writes source calibration, mapping NPZ (including object None joint names), and
+per-part mapping JSON. The source XML path in mapping metadata is deliberately
+the original configured XML, while result metadata names the generated floating
+XML, matching the two original consumers.
+
+Verified on RTX 4060:
+
+- All 4096 PiPlus binding slots, including root points, and projection error are
+  bitwise equal to the original local-region adapter.
+- Full 3945-frame PiPlus source pass: sixteen captured fields are bitwise equal,
+  including all 4096 transported normal targets and source contact data.
+- The original dance failure is preserved at frame 2080 with
+  `PrimalInfeasible`. All preceding 2080 float64 poses/costs are bitwise equal;
+  final failure status and all mapping/audit fields agree after correcting the
+  XML metadata field. This remains an expected failure, not a successful clip.
+- A separate complete 5771-frame OmniContact soccer sequence succeeds with the
+  same PiPlus solver/constraints and an explicit fixed SMPL-X template matching
+  the existing correspondence. All 5771 float64 poses/costs, mapping/audit data,
+  and all twelve final result fields match exactly. See
+  `piplus_soccer_protocol.json` for the input/template distinction. An independent
+  repeat of the original run regenerated its final export after a shared output
+  path collision; the ambiguous interim copy is excluded from acceptance.
+- G1 regression after these changes: isolated ELF-only GPU source generation
+  and complete 3945-frame bidirectional retarget still pass. All 21 cache fields
+  and all 12 result fields match; no Python runtime access in syscall traces.
+- Directory NPZ collection aliases, ordering, sequence indexing and rejected
+  selectors: 23 differential cases. BVH/legacy collections remain pending.
+- Native PointNet residual AE initialization, forward/loss/backward, BatchNorm
+  state and three AdamW steps match Python on CPU and CUDA for 8 initial cases.
+  CUDA uses ATen foreach operations in the same order as Python AdamW rather
+  than the C++ frontend optimizer's different implementation. Production-shape
+  checks are in progress; this is not yet a cold-training workflow acceptance.
+
+Further work is still required: dataset sampling and augmentation RNG,
+DataLoader ordering, scheduling/checkpoint/export integration, source formats,
+shared-beta transfer, complete batch/renderer/orchestration, and final paired
+performance matrix. Broad workflow acceptance remains 0/10; no timing claim
+is made from overlapping correctness jobs.
+
+
+Checkpoint review correction: direct result writes must follow the original
+`np.savez` open/truncate behavior, including symlinks and hard links. The earlier
+plan's blanket atomic-publication wording is too broad: staging/rename belongs
+to the existing cache/batch publication layers, not to every direct CLI result
+save. A failing symlink test reproduced the review finding; direct native NPZ
+writes now preserve links, inode and permissions (five tests pass). The cache
+writer keeps staging/rename. Non-batch ground-alignment configuration aliases
+and invalid values are now matched separately from cache-construction behavior
+(seven actual source-path differential cases pass). Independent static review
+confirmed both corrections; full-workflow acceptance is still outstanding.
+
+The training numerical suite now includes the production 4096-point,
+1024-latent/512-hidden network on CPU and CUDA: ten cases, three AdamW updates
+each, exact parameters, gradients, buffers, losses and optimizer states. Legacy
+NumPy MT19937/Gaussian/permutation/choice and CPython integer-seeded uniform RNG
+match twenty interleaved-stream cases. Dataset augmentation and full training
+integration continue.
+
+Native training augmentation now passes 27 sequence-sensitive cases (rotation,
+noise, dropout, permutation and post-call RNG state, including empty-keep
+failure), up to 4096 points. The final storage correction passed a fresh
+interpreter-free full G1 cached solve; all twelve output fields remain exact.
+Six native CTest checks pass, including local-region label boundary rejection.

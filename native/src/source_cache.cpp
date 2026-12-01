@@ -141,7 +141,9 @@ FrameInput CachedFrameReader::operator()(size_t frame) const {
   input.source = vectors("source_slots");
   input.normals = vectors("source_slot_normals");
   input.normal_targets.reset();
-  if (normals_offset_)
+  if (normals_offset_ && arrays_.contains("normal_targets"))
+    input.normal_targets = vectors("normal_targets");
+  else if (normals_offset_)
     input.normal_targets =
         transport_cached_normals(floats("source_face_rotations"), reference_,
                                  input.selected, *input.normals);

@@ -18,6 +18,96 @@ std::vector<Float3> points(const at::Tensor &t) {
   std::memcpy(out.data(), cpu.data_ptr<float>(), out.size() * sizeof(Float3));
   return out;
 }
+Cache finish_source_features(Cache payload,
+                             const std::vector<Float3> &source_points,
+                             size_t slots, size_t total,
+                             const std::vector<int> &parts,
+                             const std::vector<int> &selected,
+                             const SourceFeatureOptions &options) {
+  auto contact =
+      options.ground_contacts
+          ? source_ground_contacts(source_points, slots, options.ground_snap)
+          : GroundContact{};
+  for (auto entry : {std::pair{"ground", &contact.ground},
+                     std::pair{"raw_ground", &contact.raw},
+                     std::pair{"ground_weights", &contact.weights}})
+    payload.emplace_back(entry.first,
+                         array(*entry.second, "<f4",
+                               options.ground_contacts
+                                   ? std::vector<size_t>{total, slots}
+                                   : std::vector<size_t>{0, 0}));
+  std::vector<SourceContact> maps(total);
+  size_t maximum = 0;
+  if (options.self_contacts) {
+    auto candidates = non_adjacent_source_pairs(parts, selected);
+    for (size_t f = 0; f < total; ++f) {
+      std::vector<Float3> frame(source_points.begin() + f * slots,
+                                source_points.begin() + (f + 1) * slots);
+      auto [threshold, clearance] =
+          source_self_contacts(frame, parts, candidates, options.contact);
+      std::vector<SourceContact> groups;
+      for (auto &mode : options.contact_modes) {
+        if (mode == "threshold_global_topk")
+          groups.push_back(threshold);
+        else if (mode == "source_clearance_body_pair_topk")
+          groups.push_back(clearance);
+        else
+          throw std::invalid_argument("Unknown self-contact map mode: " + mode);
+      }
+      maps[f] = merge_source_contacts(groups);
+      maximum = std::max(maximum, maps[f].pairs.size());
+    }
+  }
+  std::vector<std::array<int, 2>> pairs(total * maximum, {-1, -1});
+  std::vector<float> distances(total * maximum, 0), weights(total * maximum, 0);
+  std::vector<int> counts;
+  for (size_t f = 0; f < total; ++f) {
+    counts.push_back(maps[f].pairs.size());
+    std::copy(maps[f].pairs.begin(), maps[f].pairs.end(),
+              pairs.begin() + f * maximum);
+    std::copy(maps[f].distances.begin(), maps[f].distances.end(),
+              distances.begin() + f * maximum);
+    std::copy(maps[f].weights.begin(), maps[f].weights.end(),
+              weights.begin() + f * maximum);
+  }
+  payload.emplace_back("self_contact_pair_ids",
+                       array(pairs, "<i4", {total, maximum, 2}));
+  payload.emplace_back("self_contact_distances",
+                       array(distances, "<f4", {total, maximum}));
+  payload.emplace_back("self_contact_weights",
+                       array(weights, "<f4", {total, maximum}));
+  payload.emplace_back("self_contact_counts", array(counts, "<i4", {total}));
+  for (auto &item : options.metadata)
+    payload.push_back(item);
+  Cache ordered;
+  for (const auto *key : {"version",
+                          "source_data",
+                          "source_sequence_key",
+                          "template_name",
+                          "slots_path",
+                          "frame_ids",
+                          "smpl_scale",
+                          "ground_z",
+                          "source_slots",
+                          "source_slot_normals",
+                          "source_face_rotations",
+                          "joints_scaled",
+                          "source_slot_part_ids",
+                          "selected_slot_ids",
+                          "ground",
+                          "raw_ground",
+                          "ground_weights",
+                          "self_contact_pair_ids",
+                          "self_contact_distances",
+                          "self_contact_weights",
+                          "self_contact_counts"}) {
+    auto it = std::find_if(payload.begin(), payload.end(),
+                           [&](const auto &item) { return item.first == key; });
+    if (it != payload.end())
+      ordered.push_back(*it);
+  }
+  return ordered;
+}
 } // namespace
 void build_smpl_source_features(
     const std::filesystem::path &destination, BodyRuntime &runtime,
@@ -121,59 +211,79 @@ void build_smpl_source_features(
   payload.emplace_back("source_slot_part_ids",
                        array(parts, "<i4", {parts.size()}));
   payload.emplace_back("frame_ids", array(frames, "<i4", {total}));
-  auto contact =
-      options.ground_contacts
-          ? source_ground_contacts(source_points, slots, options.ground_snap)
-          : GroundContact{};
-  for (auto entry : {std::pair{"ground", &contact.ground},
-                     std::pair{"raw_ground", &contact.raw},
-                     std::pair{"ground_weights", &contact.weights}})
-    payload.emplace_back(entry.first,
-                         array(*entry.second, "<f4",
-                               options.ground_contacts
-                                   ? std::vector<size_t>{total, slots}
-                                   : std::vector<size_t>{0, 0}));
-  std::vector<SourceContact> maps(total);
-  size_t maximum = 0;
-  if (options.self_contacts) {
-    auto candidates = non_adjacent_source_pairs(parts, selected);
-    for (size_t f = 0; f < total; ++f) {
-      std::vector<Float3> frame(source_points.begin() + f * slots,
-                                source_points.begin() + (f + 1) * slots);
-      auto [threshold, clearance] =
-          source_self_contacts(frame, parts, candidates, options.contact);
-      std::vector<SourceContact> groups;
-      for (auto &mode : options.contact_modes) {
-        if (mode == "threshold_global_topk")
-          groups.push_back(threshold);
-        else if (mode == "source_clearance_body_pair_topk")
-          groups.push_back(clearance);
-        else
-          throw std::invalid_argument("Unknown self-contact map mode: " + mode);
-      }
-      maps[f] = merge_source_contacts(groups);
-      maximum = std::max(maximum, maps[f].pairs.size());
+  store.finish(finish_source_features(std::move(payload), source_points, slots,
+                                      total, parts, selected, options));
+}
+} // namespace umr
+
+namespace umr {
+Cache build_smpl_full_features(
+    BodyRuntime &runtime, const std::filesystem::path &model,
+    const SmplMotion &motion, const std::vector<int32_t> &frames,
+    const std::vector<Float3> &reference, const std::vector<Face> &faces,
+    const MeshBinding &binding, const std::vector<int> &parts,
+    const std::vector<int> &selected, const std::vector<Float3> &robot_normals,
+    const SourceFeatureOptions &options) {
+  auto output = runtime.motion(model, motion, frames, options.body);
+  const size_t total = frames.size(), vertex_count = output.vertices.size(1),
+               joint_count = output.joints.size(1),
+               slots = binding.face_ids.size();
+  auto vertices = source_to_retarget_frame(points(output.vertices), "smplx",
+                                           motion.output_up, vertex_count);
+  auto joints = source_to_retarget_frame(points(output.joints), "smplx",
+                                         motion.output_up, joint_count);
+  double ground = 0.;
+  if (options.ground_align) {
+    ground = std::numeric_limits<double>::infinity();
+    for (size_t f = 0; f < total; ++f)
+      for (int toe : {options.left_toe, options.right_toe})
+        ground = std::min(ground, double(joints.at(f * joint_count + toe)[2]));
+    if (ground >= options.mat_height)
+      ground -= options.mat_height;
+    for (auto *v : {&vertices, &joints})
+      for (auto &p : *v)
+        p[2] -= float(ground);
+  }
+  for (auto *v : {&vertices, &joints})
+    for (auto &p : *v)
+      for (float &x : p)
+        x *= float(options.scale);
+  std::vector<Float3> all_slots, all_normals, all_targets;
+  all_slots.reserve(total * slots);
+  all_normals.reserve(total * slots);
+  if (options.normal_rotations)
+    all_targets.reserve(total * slots);
+  for (size_t f = 0; f < total; ++f) {
+    std::vector<Float3> frame(vertices.begin() + f * vertex_count,
+                              vertices.begin() + (f + 1) * vertex_count);
+    auto surface = source_surface(frame, faces, binding);
+    all_slots.insert(all_slots.end(), surface.points.begin(),
+                     surface.points.end());
+    all_normals.insert(all_normals.end(), surface.normals.begin(),
+                       surface.normals.end());
+    if (options.normal_rotations) {
+      auto targets = source_normal_targets(frame, reference, faces,
+                                           binding.face_ids, robot_normals);
+      all_targets.insert(all_targets.end(), targets.begin(), targets.end());
     }
   }
-  std::vector<std::array<int, 2>> pairs(total * maximum, {-1, -1});
-  std::vector<float> distances(total * maximum, 0), weights(total * maximum, 0);
-  std::vector<int> counts;
-  for (size_t f = 0; f < total; ++f) {
-    counts.push_back(maps[f].pairs.size());
-    std::copy(maps[f].pairs.begin(), maps[f].pairs.end(),
-              pairs.begin() + f * maximum);
-    std::copy(maps[f].distances.begin(), maps[f].distances.end(),
-              distances.begin() + f * maximum);
-    std::copy(maps[f].weights.begin(), maps[f].weights.end(),
-              weights.begin() + f * maximum);
-  }
-  payload.emplace_back("self_contact_pair_ids",
-                       array(pairs, "<i4", {total, maximum, 2}));
-  payload.emplace_back("self_contact_distances",
-                       array(distances, "<f4", {total, maximum}));
-  payload.emplace_back("self_contact_weights",
-                       array(weights, "<f4", {total, maximum}));
-  payload.emplace_back("self_contact_counts", array(counts, "<i4", {total}));
-  store.finish(payload);
+  Cache payload{
+      {"source_slots", array(all_slots, "<f4", {total, slots, 3})},
+      {"source_slot_normals", array(all_normals, "<f4", {total, slots, 3})},
+      {"joints_scaled", array(joints, "<f4", {total, joint_count, 3})},
+      {"source_face_rotations",
+       array(std::vector<float>{}, "<f4", {total, 0, 3, 3})},
+      {"ground_z", array(std::vector<float>{float(ground)}, "<f4", {1})},
+      {"smpl_scale",
+       array(std::vector<float>{float(options.scale)}, "<f4", {1})},
+      {"selected_slot_ids", array(selected, "<i4", {selected.size()})},
+      {"source_slot_part_ids", array(parts, "<i4", {parts.size()})},
+      {"frame_ids", array(frames, "<i4", {total})}};
+  auto result = finish_source_features(std::move(payload), all_slots, slots,
+                                       total, parts, selected, options);
+  if (options.normal_rotations)
+    result.emplace_back("normal_targets",
+                        array(all_targets, "<f4", {total, slots, 3}));
+  return result;
 }
 } // namespace umr

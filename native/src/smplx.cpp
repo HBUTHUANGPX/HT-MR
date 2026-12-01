@@ -10,30 +10,72 @@
 namespace umr {
 using at::indexing::Slice;
 at::Tensor array_tensor(const Array &a) {
-  at::ScalarType dtype;
-  if (a.dtype == "<f4")
-    dtype = at::kFloat;
-  else if (a.dtype == "<f8")
-    dtype = at::kDouble;
-  else if (a.dtype == "<i8")
-    dtype = at::kLong;
-  else if (a.dtype == "<i4")
-    dtype = at::kInt;
-  else if (a.dtype == "<u4") {
-    std::vector<int64_t> v(a.nbytes / 4);
-    auto *p = reinterpret_cast<const uint32_t *>(a.data);
-    for (size_t i = 0; i < v.size(); ++i)
-      v[i] = p[i];
-    std::vector<int64_t> shape(a.shape.begin(), a.shape.end());
-    return at::from_blob(v.data(), shape, at::TensorOptions().dtype(at::kLong))
+  std::vector<int64_t> shape(a.shape.begin(), a.shape.end()), strides;
+  for (auto stride : a.strides)
+    strides.push_back(stride / a.itemsize);
+  if (a.dtype.find('O') != std::string::npos) {
+    auto object =
+        decode_pickle(std::vector<std::byte>(a.data, a.data + a.nbytes));
+    std::vector<double> values;
+    for (auto &item : object->items) {
+      if (item->kind == PickleValue::Kind::Integer)
+        values.push_back(double(item->integer));
+      else if (item->kind == PickleValue::Kind::Float)
+        values.push_back(item->real);
+      else if (item->kind == PickleValue::Kind::Bool)
+        values.push_back(item->boolean);
+      else if (item->kind == PickleValue::Kind::String ||
+               item->kind == PickleValue::Kind::Bytes) {
+        size_t end = 0;
+        double v = std::stod(item->text, &end);
+        if (end != item->text.size())
+          throw std::invalid_argument("invalid object numeric string");
+        values.push_back(v);
+      } else
+        throw std::invalid_argument("unsupported object tensor element");
+    }
+    return at::from_blob(values.data(), shape,
+                         at::TensorOptions().dtype(at::kDouble))
         .clone();
-  } else
+  }
+  std::string kind = a.dtype.substr(1);
+  at::ScalarType dtype;
+  if (kind == "f4")
+    dtype = at::kFloat;
+  else if (kind == "f8")
+    dtype = at::kDouble;
+  else if (kind == "f2")
+    dtype = at::kHalf;
+  else if (kind == "i8")
+    dtype = at::kLong;
+  else if (kind == "i4")
+    dtype = at::kInt;
+  else if (kind == "i2")
+    dtype = at::kShort;
+  else if (kind == "i1")
+    dtype = at::kChar;
+  else if (kind == "u1")
+    dtype = at::kByte;
+  else if (kind == "u2")
+    dtype = at::kUInt16;
+  else if (kind == "u4")
+    dtype = at::kUInt32;
+  else if (kind == "u8")
+    dtype = at::kUInt64;
+  else if (kind == "b1")
+    dtype = at::kBool;
+  else
     throw std::invalid_argument("unsupported native tensor asset dtype: " +
                                 a.dtype);
-  std::vector<int64_t> shape(a.shape.begin(), a.shape.end()), strides;
-  for (auto s : a.strides)
-    strides.push_back(s / a.itemsize);
-  return at::from_blob(const_cast<std::byte *>(a.data), shape, strides,
+  std::vector<std::byte> swapped;
+  const std::byte *data = a.data;
+  if (a.dtype[0] == '>' && a.itemsize > 1) {
+    swapped.assign(a.data, a.data + a.nbytes);
+    for (size_t i = 0; i < swapped.size(); i += a.itemsize)
+      std::reverse(swapped.begin() + i, swapped.begin() + i + a.itemsize);
+    data = swapped.data();
+  }
+  return at::from_blob(const_cast<std::byte *>(data), shape, strides,
                        at::TensorOptions().dtype(dtype))
       .clone();
 }

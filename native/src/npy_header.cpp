@@ -127,6 +127,7 @@ struct Parser {
   }
 };
 size_t itemsize(const std::string &dtype) {
+  if(dtype=="|O"||dtype=="|O8"||dtype=="<O8")return 8;
   std::smatch m;
   static const std::regex r(
       R"(^[<>=|]([biufcSUVmM])([0-9]+)(\[([0-9]*)(Y|M|W|D|h|m|s|ms|us|ns|ps|fs|as)\])?$)");

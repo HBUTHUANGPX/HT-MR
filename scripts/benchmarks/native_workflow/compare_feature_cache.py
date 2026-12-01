@@ -7,5 +7,5 @@ reference=load_cache(Path(sys.argv[2]));native=load_cache(Path(sys.argv[3]));rep
 for key,value in native.items():
  expected=reference[key]
  exact=value.shape==expected.shape and value.dtype==expected.dtype and value.tobytes()==expected.tobytes()
- report['fields'][key]={'shape':list(value.shape),'dtype':str(value.dtype),'exact':exact,'max_abs':float(np.max(np.abs(value.astype(np.float64)-expected.astype(np.float64)))) if value.size and value.shape==expected.shape else None}
+ report['fields'][key]={'shape':list(value.shape),'dtype':str(value.dtype),'exact':exact,'max_abs':float(np.max(np.abs(value.astype(np.float64)-expected.astype(np.float64)))) if value.size and value.shape==expected.shape and value.dtype.kind in "fiub" else None}
 report['exact']=all(x['exact'] for x in report['fields'].values());Path(sys.argv[4]).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));assert report['exact']

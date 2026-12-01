@@ -31,6 +31,10 @@ int main(int argc, char **argv) {
                         umr::make_array(dtype, shape, false, std::move(b)));
   };
   size_t n = binding.face_ids.size();
+  auto targets = umr::source_normal_targets(
+      vertices, values<umr::Float3>(a.at("reference")), faces, binding.face_ids,
+      values<umr::Float3>(a.at("robot_normals")));
+  add("targets", targets, "<f4", {n, 3});
   add("points", out.points, "<f4", {n, 3});
   add("normals", out.normals, "<f4", {n, 3});
   add("rotations", rotations, "<f4", {n, 3, 3});
