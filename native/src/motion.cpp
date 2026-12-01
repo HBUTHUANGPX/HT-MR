@@ -2,6 +2,7 @@
 #include "umr/value.hpp"
 #include <algorithm>
 #include <cstring>
+#include <fstream>
 #include <map>
 #include <stdexcept>
 namespace umr {
@@ -169,7 +170,63 @@ select_smpl_motion(const std::filesystem::path &path, const std::string &key,
          fs::exists(path / "smpl_pose_axis_angle.npy")) &&
         (fs::exists(path / "transl.npy") || fs::exists(path / "trans.npy")) &&
         fs::exists(path / "betas.npy");
-    if (flat) {
+    std::vector<fs::path> nr_models;
+    for (auto &entry : fs::directory_iterator(path))
+      if (entry.path().extension() == ".fbx")
+        nr_models.push_back(entry.path());
+    bool nr = !nr_models.empty() &&
+              fs::is_directory(path / "motion_actor_retarget_205_with_ids");
+    if (nr) {
+      std::sort(nr_models.begin(), nr_models.end());
+      std::vector<fs::path> files;
+      for (auto &entry :
+           fs::directory_iterator(path / "motion_actor_retarget_205_with_ids"))
+        if (entry.path().extension() == ".bvh")
+          files.push_back(entry.path());
+      std::sort(files.begin(), files.end());
+      if (files.empty())
+        throw Error("FileNotFoundError", "No NR BVH motions found under " +
+                                             fs::absolute(path).string());
+      for (auto &file : files) {
+        std::ifstream input(file);
+        std::string line;
+        int64_t count = 0;
+        double dt = 0.;
+        bool have_count = false, have_time = false;
+        while (std::getline(input, line)) {
+          auto pos = line.find_first_not_of(" \t\r\n");
+          line = pos == std::string::npos ? "" : line.substr(pos);
+          if (line.starts_with("Frames:")) {
+            count = std::stoll(line.substr(7));
+            have_count = true;
+          } else if (line.starts_with("Frame Time:")) {
+            dt = std::stod(line.substr(11));
+            have_time = true;
+            break;
+          }
+        }
+        if (!have_count || !have_time)
+          throw Error("ValueError",
+                      "BVH motion header is incomplete: " + file.string());
+        if (dt == 0.)
+          throw Error("ZeroDivisionError", "float division by zero");
+        SmplMotion motion;
+        motion.nr_sequence = std::make_shared<NrSequence>();
+        motion.nr_sequence->root = fs::canonical(path);
+        motion.nr_sequence->fbx_path = fs::canonical(nr_models.front());
+        motion.nr_sequence->bvh_path = fs::canonical(file);
+        motion.pose = at::empty({count, 0}, at::kFloat);
+        motion.translation = at::zeros({count, 3}, at::kFloat);
+        motion.betas = at::zeros({10}, at::kFloat);
+        motion.model_type = "nr_fbx";
+        motion.source_format = "nr_fbx_bvh";
+        motion.source_file = motion.nr_sequence->bvh_path.string();
+        motion.output_up = "y";
+        motion.fps = 1. / dt;
+        add(file.stem().string(), motion);
+        add(file.filename().string(), motion);
+      }
+    } else if (flat) {
       auto motion = load_smpl_motion(path);
       add(path.filename().string(), motion);
       add(path.stem().string(), motion);

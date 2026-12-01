@@ -676,3 +676,56 @@ full orchestration remain unfinished.
   remains unaccepted: NR/FBX and remaining source/model/error envelopes, interactive
   rendering, clean release packaging and final timing matrix remain. Default GPU
   SOMA baseline self-variance remains gated. Continue migration after checkpoint.
+
+### NR raw-source migration in progress
+
+- Native binary FBX document/mesh/skin extraction now matches all 18 fields on
+  the existing xuzeyan model. Numeric fields compare bytes; object bone names
+  compare values. Offline oracle uses Node 24.22.3 Linux and the pinned original
+  Three.js exporter. Native runtime does not invoke Node or Python.
+- Ported Three arithmetic and V8 fdlibm sin/cos to preserve Linux Node arithmetic;
+  retained upstream licensing. ASCII FBX and broader mesh/deformer cases remain
+  unaccepted. No whole-workflow acceptance or speed claim.
+- Native NR BVH tracks, bone FK, vertex skinning, bound points/normals/joints:
+  seven synthetic Euler channel cases, each 15 fields byte-exact. Includes
+  missing tracks, negative frame indices and degenerate triangles. Actual
+  5509-frame input sampled at [0,last,-1,1] matches bound points, normals and
+  68-joint coordinates byte-for-byte. Full trajectory still needs verification.
+- Motion collection routing regression captured: NR root previously selected
+  the root-level bone_final BVH as SOMA instead of the motion subdirectory.
+  Added native NR root detection, sorted model/motion discovery, stem/name
+  aliases and header-only metadata loading. Verification currently in progress.
+- Production source setup, correspondence dataset, optimized NR normal transport,
+  rendering and final deployment/benchmark matrix remain unfinished.
+- NR collection routing: stem/name aliases selected by key or index, all four
+  actual-root cases pass. Cold raw-FBX dataset construction now passes four
+  center modes (spine1, bbox ratio with curvature weighting, model origin, hips),
+  each 31 fields exact. NR vector transport extends synthetic coverage to 16
+  exact fields per Euler case. Production uniform-source setup/feature branch
+  is implemented; end-to-end retarget oracle is running, not yet accepted.
+- NR end-to-end 13-frame test caught a module-default bug: hoi_hsi normal costs
+  for arms/forearms/shoulders/upper arms were inherited from base. Captured all
+  source slots/normals/joints/targets/selected IDs/point costs byte-exact; only
+  normal cost differed (reference 1.776315789..., native 2.359649122...). Applied
+  HSI defaults before explicit overrides; end-to-end rerun and existing-module
+  regression gates pending. Do not label this fixture accepted until rerun passes.
+- HSI module default correction verified: same-output-name 13-frame and complete
+  5509-frame existing NR/G1 trajectories now match all 12 final fields exactly.
+  An initial test used different output basenames, affecting generated XML path;
+  corrected both oracle runs to use the identical destination (no field ignored).
+- Cold raw NR dataset -> 3 CUDA training epochs -> 13-frame G1 retarget matches
+  all six produced files (dataset, result, final/latest checkpoints and slots).
+  Same cold workflow in ELF/assets-only filesystem matches all six; Python/Node
+  are unavailable. Trace audit reports no Python access. Existing 8 CTests pass.
+- NR stream oracle currently fails in original HSI segmentation loader requesting
+  repo/smpl/SMPLX_NEUTRAL.pkl. Stream behavior is NOT accepted from the full-path
+  results. ASCII FBX reader is under implementation; actual-model text fixture
+  has been verified readable by the original Node exporter before native testing.
+- ASCII standard and legacy whitespace Properties70 cases now match 18 fields,
+  including canonical NaN bytes after the original JSON boundary. Binary 7400
+  compressed and original 7500 regression each match 18 fields. Twelve module
+  default/schema/override cases pass (base, HSI, AdaPT ×17/19×override on/off).
+- Checkpoint build and all 8 CTests pass. Next: specialized NR wrapper and stage
+  semantics, streaming legacy path, broader FBX transformations/deformers/errors,
+  remaining model/LAFAN and visualization/distribution gates. Still 0/10 whole
+  workflow groups accepted; this checkpoint is not final delivery.

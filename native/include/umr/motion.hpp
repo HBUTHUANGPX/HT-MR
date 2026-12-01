@@ -2,7 +2,14 @@
 #include "umr/smplx.hpp"
 #include "umr/soma_reader.hpp"
 namespace umr {
+struct NrBvh;
+struct NrSequence {
+  std::filesystem::path root, fbx_path, bvh_path;
+  std::shared_ptr<Cache> asset;
+  std::shared_ptr<NrBvh> bvh;
+};
 struct SmplMotion {
+  std::shared_ptr<NrSequence> nr_sequence;
   at::Tensor pose, translation, betas;
   std::shared_ptr<SomaRaw> soma_sequence, soma_template;
   std::string model_type = "smplx";

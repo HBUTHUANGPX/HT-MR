@@ -1,5 +1,6 @@
 #include "umr/correspondence_dataset.hpp"
 #include "umr/motion.hpp"
+#include "umr/nr_fbx.hpp"
 #include "umr/pickle.hpp"
 #include "umr/soma_body.hpp"
 #include "umr/soma_mhr_source.hpp"
@@ -130,6 +131,87 @@ at::Tensor vector_faces(const std::vector<Face> &v) {
   return at::from_blob(const_cast<Face *>(v.data()), {int64_t(v.size()), 3},
                        at::kInt)
       .clone();
+}
+Sample nr_sample(const Value &config, const std::filesystem::path &root,
+                 const SurfaceSamplingOptions &options,
+                 const std::string &center, double ratio,
+                 const std::string &name) {
+  auto motion = config_section(config, "motion");
+  auto chosen =
+      select_smpl_motion(resolve_path(text(motion, "data"), config, root),
+                         text(motion, "seq_key"), num(motion, "seq_index", 0));
+  if (!chosen.second.nr_sequence)
+    throw Error("ValueError", "NR FBX correspondence requires motion.data to "
+                              "point to an NR dataset root");
+  auto data = load_nr_fbx(chosen.second.nr_sequence->fbx_path);
+  std::map<std::string, Array> fields(data.begin(), data.end());
+  Sample sample;
+  sample.name = name;
+  sample.center = center;
+  sample.vertices = array_tensor(fields.at("template_vertices_world")) * .01f;
+  sample.faces = array_tensor(fields.at("faces"));
+  sample.offset = at::zeros({3}, at::kFloat);
+  if (center == "bbox_ratio") {
+    auto low = std::get<0>(sample.vertices.min(0)),
+         high = std::get<0>(sample.vertices.max(0));
+    sample.offset = .5 * (low + high);
+    sample.offset.data_ptr<float>()[1] =
+        double(low.data_ptr<float>()[1]) +
+        ratio * double(high.data_ptr<float>()[1] - low.data_ptr<float>()[1]);
+    std::ostringstream label;
+    label << "bbox_ratio_" << std::fixed << std::setprecision(6) << ratio;
+    sample.center = label.str();
+  } else if (center != "model_origin") {
+    auto &array = fields.at("bone_match_names");
+    auto names = decode_pickle(
+        std::vector<std::byte>(array.data, array.data + array.nbytes));
+    std::string target = center == "spine1" ? "Spine1" : "Hips";
+    int joint = -1;
+    for (size_t i = 0; i < names->items.size(); ++i)
+      if (names->items[i]->text == target) {
+        joint = i;
+        break;
+      }
+    if (joint < 0)
+      throw Error("ValueError", "NR FBX has no '" + target +
+                                    "' joint for center_mode='" + center + "'");
+    sample.offset = array_tensor(fields.at("bone_rest_world_matrices"))[joint]
+                        .slice(0, 0, 3)
+                        .select(1, 3)
+                        .contiguous() *
+                    .01f;
+  }
+  auto centered = (sample.vertices - sample.offset.unsqueeze(0)).contiguous();
+  std::vector<Float3> vertices(centered.size(0));
+  std::memcpy(vertices.data(), centered.data_ptr<float>(),
+              vertices.size() * sizeof(Float3));
+  auto unique = vertices;
+  std::sort(unique.begin(), unique.end());
+  unique.erase(std::unique(unique.begin(), unique.end()), unique.end());
+  std::vector<int> inverse;
+  for (auto &v : vertices)
+    inverse.push_back(std::lower_bound(unique.begin(), unique.end(), v) -
+                      unique.begin());
+  std::vector<Face> faces;
+  auto original = sample.faces.contiguous();
+  for (int64_t i = 0; i < original.size(0); ++i) {
+    Face f;
+    for (int k = 0; k < 3; ++k)
+      f[k] = inverse.at(original.data_ptr<int32_t>()[i * 3 + k]);
+    if (f[0] != f[1] && f[1] != f[2] && f[2] != f[0])
+      faces.push_back(f);
+  }
+  if (faces.empty())
+    throw Error("ValueError", "NR FBX mesh has no nondegenerate faces after "
+                              "welding duplicate vertices");
+  sample.vertices = vector_points(unique);
+  sample.faces = vector_faces(faces);
+  auto sampled =
+      sample_training_surface(sample.vertices, sample.faces, options);
+  sample.points = sampled.first;
+  sample.ids = sampled.second;
+  sample.betas = at::empty({0}, at::kFloat);
+  return sample;
 }
 std::optional<Sample> human_sample(const Value &spec, const std::string &gender,
                                    const SurfaceSamplingOptions &options,
@@ -385,6 +467,11 @@ void build_correspondence_dataset(const Value &config,
   if (t.betas.defined())
     template_soma_sequence.reset();
   std::vector<Sample> samples;
+  if (t.type == "nr_fbx" && !t.betas.defined()) {
+    options.seed = base_seed + 1000;
+    samples.push_back(nr_sample(config, root, options, center, ratio, t.name));
+    specs.items.clear();
+  }
   for (size_t i = 0; i < specs.items.size(); ++i) {
     auto &spec = specs.items[i];
     Value genders = Value::array();

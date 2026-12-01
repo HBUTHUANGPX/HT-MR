@@ -356,7 +356,7 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
     options.object_penetration_cost =
         num(args, "robot_object_penetration_soft_cost");
   }
-  bool soma_source = setup.model_type == "soma";
+  bool soma_source = setup.model_type == "soma" || setup.model_type == "nr_fbx";
   auto joint_index = [&](std::initializer_list<const char *> names,
                          int fallback) {
     for (auto name : names) {

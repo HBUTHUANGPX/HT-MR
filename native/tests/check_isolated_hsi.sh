@@ -52,6 +52,11 @@ if [[ "$mode" == adapt-pipeline ]]; then
  rm -rf "$output/fixture/output"
  args+=(--ro-bind "$root/static/adapt_correspondence_viewer" "$root/static/adapt_correspondence_viewer")
  command=(adapt-pipeline --root "$root" --config "$fixture/config.json" --stage all --skip-view)
+elif [[ "$mode" == nr-pipeline ]]; then
+ raw_nr=$(realpath "${11}")
+ rm -rf "$output/fixture/output"
+ args+=(--ro-bind "$raw_nr" "$raw_nr")
+ command=(pipeline --root "$root" --config "$fixture/config.json" --stage all --skip-view)
 elif [[ "$mode" == hiphi-batch ]]; then
  shared_config=$(realpath "${11}")
  shared_motion=$(realpath "${12}")

@@ -2,6 +2,10 @@
 #include "umr/composite_racket.hpp"
 #include "umr/config.hpp"
 #include "umr/local_regions.hpp"
+#include "umr/nr_fbx.hpp"
+#include "umr/nr_source.hpp"
+#include "umr/pickle.hpp"
+#include "umr/random.hpp"
 #include "umr/shared_slots.hpp"
 #include "umr/soma_body.hpp"
 #include "umr/soma_mhr_source.hpp"
@@ -10,6 +14,7 @@
 #include <cstring>
 #include <fstream>
 #include <iomanip>
+#include <numeric>
 #include <openssl/sha.h>
 #include <sstream>
 namespace umr {
@@ -84,8 +89,35 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   for (char &c : gender)
     c = std::tolower(static_cast<unsigned char>(c));
   std::vector<Float3> vertices, joints;
-  bool soma = out.motion.model_type == "soma";
-  if (soma) {
+  bool soma = out.motion.model_type == "soma",
+       nr = bool(out.motion.nr_sequence);
+  if (nr) {
+    out.model_type = "nr_fbx";
+    auto &sequence = *out.motion.nr_sequence;
+    sequence.asset = std::make_shared<Cache>(load_nr_fbx(sequence.fbx_path));
+    sequence.bvh = std::make_shared<NrBvh>(read_nr_bvh(sequence.bvh_path));
+    std::map<std::string, Array> fields(sequence.asset->begin(),
+                                        sequence.asset->end());
+    vertices = values<Float3>(fields.at("template_vertices_world"));
+    for (auto &p : vertices)
+      for (auto &x : p)
+        x *= .01f;
+    auto transforms =
+        values<std::array<float, 16>>(fields.at("bone_rest_world_matrices"));
+    for (auto &m : transforms)
+      joints.push_back({m[3] * .01f, m[7] * .01f, m[11] * .01f});
+    out.faces = values<Face>(fields.at("faces"));
+    auto &names = fields.at("bone_match_names");
+    auto decoded = decode_pickle(
+        std::vector<std::byte>(names.data, names.data + names.nbytes));
+    for (auto &name : decoded->items)
+      out.joint_names.push_back(name->text);
+    out.template_name = text(template_cfg, "name");
+    if (out.template_name.empty() || out.template_name == "auto")
+      out.template_name = type + "_" + gender;
+    out.template_vertices = vertices;
+    out.template_joints = joints;
+  } else if (soma) {
     out.model_type = "soma";
     out.motion.zero_fingers = args.find("zero_source_finger_pose")->truth();
     auto sequence_name =
@@ -220,10 +252,10 @@ SmplSourceSetup prepare_smpl_source(Value &args,
     }
     return fallback;
   };
-  auto centered =
-      center_source_template(vertices, joints, slots.center_mode,
-                             soma ? joint_index({"Hips", "Root"}) : 0,
-                             soma ? joint_index({"Spine1", "Hips"}) : 3);
+  auto centered = center_source_template(
+      vertices, joints, slots.center_mode,
+      (soma || nr) ? joint_index({"Hips", "Root"}) : 0,
+      (soma || nr) ? joint_index({"Spine1", "Hips"}) : 3);
   out.reference = centered.vertices;
   if (auto transferred = transfer_shared_slots(
           config, root, text(args, "slots"), text(args, "slots_field"), slots,
@@ -232,10 +264,57 @@ SmplSourceSetup prepare_smpl_source(Value &args,
     slots.points = std::move(*transferred);
   if (slots.points.size() != out.robot_slots.points.size())
     throw Error("ValueError", "Source and robot slot counts differ");
-  out.binding = bind_points_to_mesh(slots.points, out.reference, out.faces,
-                                    number(args, "bind_nearest_vertex_k"));
   BodySegments segments;
   segments.configure(config);
+  if (nr) {
+    auto cfg = config_section(config_section(config, "solver"), "body_segment");
+    int total = 0;
+    for (auto &segment : segments.segments())
+      total += segment.samples;
+    int wanted = cfg.find("uniform_sample_slots")
+                     ? int(num(*cfg.find("uniform_sample_slots")))
+                     : total;
+    wanted = std::min(int(slots.points.size()), std::max(1, wanted));
+    if (wanted < int(slots.points.size())) {
+      std::vector<std::array<double, 6>> pairs(slots.points.size());
+      for (int side = 0; side < 2; ++side) {
+        auto &points = side ? out.robot_slots.points : slots.points;
+        double low = points.front()[1], high = low;
+        for (auto &p : points) {
+          low = std::min(low, double(p[1]));
+          high = std::max(high, double(p[1]));
+        }
+        double height = std::max(high - low, 1e-8);
+        for (size_t i = 0; i < points.size(); ++i)
+          for (int k = 0; k < 3; ++k)
+            pairs[i][side * 3 + k] = double(points[i][k]) / height;
+      }
+      Pcg64 rng(uint64_t(number(args, "seed")));
+      std::vector<int> chosen{int(rng.bounded(pairs.size() - 1))};
+      std::vector<double> distances(pairs.size(), INFINITY);
+      while (int(chosen.size()) < wanted) {
+        for (size_t i = 0; i < pairs.size(); ++i) {
+          double d = 0.;
+          for (int k = 0; k < 6; ++k) {
+            double x = pairs[i][k] - pairs[chosen.back()][k];
+            d += x * x;
+          }
+          distances[i] = std::min(distances[i], d);
+        }
+        chosen.push_back(std::max_element(distances.begin(), distances.end()) -
+                         distances.begin());
+      }
+      std::sort(chosen.begin(), chosen.end());
+      for (auto *points : {&slots.points, &out.robot_slots.points}) {
+        std::vector<Float3> subset;
+        for (int i : chosen)
+          subset.push_back(points->at(i));
+        *points = std::move(subset);
+      }
+    }
+  }
+  out.binding = bind_points_to_mesh(slots.points, out.reference, out.faces,
+                                    number(args, "bind_nearest_vertex_k"));
   auto face_parts = [&]() {
     std::vector<fs::path> mapping_candidates{
         root / "visualizations/smplx_55_to_17_body_segments.json",
@@ -295,6 +374,8 @@ SmplSourceSetup prepare_smpl_source(Value &args,
       out.parts = segments.label_soma_nearest(out.binding.points,
                                               centered.joints, out.joint_names);
     }
+  } else if (nr) {
+    out.parts.assign(out.binding.face_ids.size(), 0);
   } else {
     out.parts = segments.label_slots(face_parts(), out.binding);
   }
@@ -343,11 +424,31 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   out.selected = segments.sample(out.parts, number(args, "seed"));
   out.point_costs = segments.costs(out.parts, false);
   out.normal_costs = segments.costs(out.parts, true);
+  if (nr) {
+    out.selected.resize(out.parts.size());
+    std::iota(out.selected.begin(), out.selected.end(), 0);
+    double pc = 0., nc = 0.;
+    int total = 0;
+    for (auto &segment : segments.segments()) {
+      total += segment.samples;
+      pc += segment.point_cost * segment.samples;
+      nc += segment.normal_cost * segment.samples;
+    }
+    pc /= std::max(1, total);
+    nc /= std::max(1, total);
+    if (auto p = body_config.find("uniform_point_cost"))
+      pc = num(*p);
+    if (auto p = body_config.find("uniform_normal_cost"))
+      nc = num(*p);
+    out.point_costs.assign(out.parts.size(), pc);
+    out.normal_costs.assign(out.parts.size(), nc);
+    args.set("self_contact_map_cost", Value::floating(0.));
+  }
   auto &o = out.options;
   o.maximum_part = 0;
   for (const auto &segment : segments.segments())
     o.maximum_part = std::max(o.maximum_part, segment.id);
-  if (soma) {
+  if (soma || nr) {
     o.left_toe = joint_index({"LeftToeBase", "LeftFoot"});
     o.right_toe = joint_index({"RightToeBase", "RightFoot"});
   }

@@ -1,6 +1,7 @@
 #include "umr/source_features.hpp"
 #include "umr/chunk_store.hpp"
 #include "umr/composite_racket.hpp"
+#include "umr/nr_source.hpp"
 #include "umr/profile.hpp"
 #include "umr/soma_body.hpp"
 #include "umr/soma_mhr_source.hpp"
@@ -366,6 +367,72 @@ Cache build_smpl_full_features(
     const MeshBinding &binding, const std::vector<int> &parts,
     const std::vector<int> &selected, const std::vector<Float3> &robot_normals,
     const SourceFeatureOptions &options, std::optional<double> stream_ground) {
+  if (motion.nr_sequence) {
+    auto &sequence = *motion.nr_sequence;
+    if (!sequence.asset || !sequence.bvh)
+      throw Error("ValueError", "NR source not initialized");
+    auto surface =
+        nr_skin_surface(*sequence.asset, *sequence.bvh, frames, faces, binding);
+    size_t total = frames.size(), slots = binding.face_ids.size(),
+           joint_count = surface.joints.size() / total;
+    auto positions = source_to_retarget_frame(surface.points, "nr_fbx",
+                                              motion.output_up, slots);
+    auto normals = source_to_retarget_frame(surface.normals, "nr_fbx",
+                                            motion.output_up, slots);
+    auto joints = source_to_retarget_frame(surface.joints, "nr_fbx",
+                                           motion.output_up, joint_count);
+    auto normalize = [](std::vector<Float3> &v) {
+      for (auto &p : v) {
+        float n = std::max(std::sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]),
+                           1e-12f);
+        for (auto &x : p)
+          x /= n;
+      }
+    };
+    normalize(normals);
+    double ground = stream_ground.value_or(0.);
+    if (options.ground_align && !stream_ground) {
+      ground = INFINITY;
+      for (size_t f = 0; f < total; ++f)
+        for (int toe : {options.left_toe, options.right_toe})
+          ground =
+              std::min(ground, double(joints.at(f * joint_count + toe)[2]));
+      if (ground >= options.mat_height)
+        ground -= options.mat_height;
+    }
+    for (auto *v : {&positions, &joints})
+      for (auto &p : *v) {
+        if (options.ground_align || stream_ground)
+          p[2] -= float(ground);
+        for (auto &x : p)
+          x *= float(options.scale);
+      }
+    Cache payload{
+        {"source_slots", array(positions, "<f4", {total, slots, 3})},
+        {"source_slot_normals", array(normals, "<f4", {total, slots, 3})},
+        {"joints_scaled", array(joints, "<f4", {total, joint_count, 3})},
+        {"source_face_rotations",
+         array(std::vector<float>{}, "<f4", {total, 0, 3, 3})},
+        {"ground_z", array(std::vector<float>{float(ground)}, "<f4", {1})},
+        {"smpl_scale",
+         array(std::vector<float>{float(options.scale)}, "<f4", {1})},
+        {"selected_slot_ids", array(selected, "<i4", {selected.size()})},
+        {"source_slot_part_ids", array(parts, "<i4", {parts.size()})},
+        {"frame_ids", array(frames, "<i4", {total})}};
+    auto result = finish_source_features(std::move(payload), positions, slots,
+                                         total, parts, selected, options);
+    if (options.normal_rotations) {
+      auto target =
+          nr_transport_vectors(*sequence.asset, *sequence.bvh, frames,
+                               reference, faces, binding, robot_normals);
+      target =
+          source_to_retarget_frame(target, "nr_fbx", motion.output_up, slots);
+      normalize(target);
+      result.emplace_back("normal_targets",
+                          array(target, "<f4", {total, slots, 3}));
+    }
+    return result;
+  }
   auto output = source_motion(runtime, model, motion, frames, options.body);
   const size_t total = frames.size(), vertex_count = output.vertices.size(1),
                joint_count = output.joints.size(1),

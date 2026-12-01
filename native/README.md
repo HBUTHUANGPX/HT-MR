@@ -248,3 +248,25 @@ claims. Viewer binary/analysis arrays match exactly; JSON formatting is not
 byte-identical but parsed metadata matches. Interactive rendering, complete
 legacy/error envelopes and final distribution/timing acceptance remain open.
 Evidence: `docs/native_full_evidence/adapt/`.
+
+## NR raw-source checkpoint (migration continues)
+
+The native `pipeline` and full `retarget` entries now consume an NR root containing
+its original FBX and `motion_actor_retarget_205_with_ids/*.bvh`. Native readers
+cover binary 7400/7500 and ASCII FBX, Three transform/skin arithmetic, BVH Euler
+tracks, bone FK, selected-vertex skinning, uniform correspondence selection,
+normal transport and NR correspondence mesh welding/sampling. No Python or Node
+is invoked by these paths. Python/Node scripts under `scripts/benchmarks` are
+strictly offline reference comparisons, not deployment prerequisites.
+
+On the pinned Linux host, the existing 5509-frame NR/G1 trajectory matches all
+12 final fields exactly. Cold 128-point/3-epoch CUDA training plus 13-frame
+retarget matches six artifacts, including full checkpoints. The same cold run
+passes in an ELF/assets-only filesystem with no Python or Node available.
+Module-specific HSI normal-cost defaults are now applied before user overrides;
+12 default/schema/override cases match the original modules.
+
+This does **not** accept the entire NR workflow. Its specialized `nr-pipeline`
+wrapper, streaming behavior, broader FBX/error cases and interactive rendering
+still require migration/verification. Whole-workflow acceptance and final speed
+comparison remain open. Evidence: `docs/native_full_evidence/nr/`.

@@ -42,6 +42,15 @@ void BodySegments::configure(const Value &config) {
     body = &empty;
   auto schema = text(*body, "schema", "smplx_55_to_19_upper_arm_v1");
   segments_ = defaults();
+  // The HSI module deliberately disables arm/shoulder normal costs before
+  // applying explicit per-segment overrides. Its defaults differ from base.
+  if (text(*body, "module", "") == "retarget_body_segment_surface_hoi_hsi")
+    for (auto &segment : segments_)
+      if (segment.name == "leftArm" || segment.name == "rightArm" ||
+          segment.name == "leftForeArm" || segment.name == "rightForeArm" ||
+          segment.name == "leftShoulder" || segment.name == "rightShoulder" ||
+          segment.name == "leftUpperArm" || segment.name == "rightUpperArm")
+        segment.normal_cost = 0.;
   if (schema == "17" || schema == "smplx_55_to_17_body_segments")
     segments_.resize(17);
   else if (schema != "19" && schema != "smplx_55_to_19_upper_arm_v1")
