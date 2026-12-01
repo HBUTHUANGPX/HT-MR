@@ -1,6 +1,8 @@
 #include "umr/arguments.hpp"
 #include "umr/array.hpp"
 #include "umr/config.hpp"
+#include "umr/profile.hpp"
+#include <csignal>
 #include <iostream>
 #ifdef UMR_TRAINING_WORKFLOW
 #include "umr/correspondence_dataset.hpp"
@@ -13,6 +15,10 @@
 #include "umr/source_setup.hpp"
 #endif
 #include <string_view>
+#ifdef UMR_PIPELINE
+#include "umr/batch.hpp"
+#include "umr/pipeline.hpp"
+#endif
 namespace {
 umr::Value workflow_arguments(const std::vector<std::string> &cli,
                               const std::filesystem::path &root) {
@@ -54,6 +60,117 @@ umr::Value workflow_arguments(const std::vector<std::string> &cli,
 } // namespace
 int main(int argc, char **argv) {
   try {
+#if defined(UMR_RETARGET_WORKFLOW) && defined(UMR_SOURCE_WORKFLOW)
+    if (argc == 4 &&
+        (std::string_view(argv[1]) == "cpu-worker" ||
+         std::string_view(argv[1]) == "source-worker") &&
+        std::string_view(argv[2]) == "--root") {
+      umr::BodyRuntime runtime;
+      std::string line;
+      while (std::getline(std::cin, line)) {
+        auto request = umr::parse_json(line);
+        auto *identity = request.find("id"), *arguments = request.find("argv");
+        int code = 0;
+        auto failure = umr::Value::object();
+        try {
+          umr::ProfileRun profile;
+          if (!arguments || arguments->kind != umr::Value::Kind::Array)
+            throw umr::Error("TypeError", "Worker argv must be an array");
+          std::vector<std::string> cli;
+          for (auto &v : arguments->items) {
+            if (v.kind != umr::Value::Kind::String)
+              throw umr::Error("TypeError", "Worker argv must contain strings");
+            cli.push_back(v.text);
+          }
+          auto args = workflow_arguments(cli, argv[3]);
+          if (std::string_view(argv[1]) == "cpu-worker") {
+            args.set("native_batch_source", umr::Value::logical(true));
+            umr::retarget_smpl_cached(std::move(args), argv[3]);
+          } else {
+            auto *destination = args.find("source_feature_cache");
+            if (!destination || destination->kind == umr::Value::Kind::Null)
+              throw umr::Error("ValueError",
+                               "Source worker requires --source-feature-cache");
+            auto setup = umr::prepare_smpl_source(args, argv[3]);
+            umr::build_smpl_source_features(
+                destination->text, runtime, args.find("smplx_model_dir")->text,
+                setup.motion, setup.frames, setup.reference, setup.faces,
+                setup.binding, setup.parts, setup.selected, setup.options);
+          }
+        } catch (const umr::Error &error) {
+          std::cerr << "[NativeWorker] " << error.what() << std::endl;
+          code = error.category == "ArgumentError" ? 2 : 1;
+          failure.set("category", umr::Value::string(error.category));
+          failure.set("message", umr::Value::string(error.what()));
+        } catch (const std::exception &error) {
+          std::cerr << "[NativeWorker] " << error.what() << std::endl;
+          code = 1;
+          failure.set("category", umr::Value::string("RuntimeError"));
+          failure.set("message", umr::Value::string(error.what()));
+        }
+        if (!identity)
+          throw umr::Error("KeyError", "id");
+        auto reply = umr::Value::object();
+        reply.set("id", *identity);
+        reply.set("code", umr::Value::integer(std::to_string(code)));
+        if (code && std::string_view(argv[1]) == "source-worker")
+          reply.set("error", failure);
+        std::cout << "__UMR_WORKER_DONE__" << reply.json() << std::endl;
+      }
+      return 0;
+    }
+#endif
+#ifdef UMR_PIPELINE
+    if (argc >= 5 && std::string_view(argv[1]) == "batch" &&
+        std::string_view(argv[2]) == "--root") {
+      std::vector<std::string> cli;
+      for (int i = 4; i < argc; ++i)
+        cli.emplace_back(argv[i]);
+      return umr::run_batch(umr::parse_batch_arguments(cli, argv[3]), argv[3]);
+    }
+#endif
+#ifdef UMR_PIPELINE
+    if (argc >= 5 &&
+        (std::string_view(argv[1]) == "inspect-batch" ||
+         std::string_view(argv[1]) == "inspect-batch-args") &&
+        std::string_view(argv[2]) == "--root") {
+      std::vector<std::string> cli;
+      for (int i = 4; i < argc; ++i)
+        cli.emplace_back(argv[i]);
+      auto args = umr::parse_batch_arguments(cli, argv[3]);
+      std::cout << (std::string_view(argv[1]) == "inspect-batch-args"
+                        ? args
+                        : umr::describe_batch(args, argv[3]))
+                       .json()
+                << std::endl;
+      return 0;
+    }
+#endif
+#ifdef UMR_PIPELINE
+    if (argc >= 5 &&
+        (std::string_view(argv[1]) == "pipeline" ||
+         std::string_view(argv[1]) == "inspect-pipeline" ||
+         std::string_view(argv[1]) == "inspect-pipeline-config") &&
+        std::string_view(argv[2]) == "--root") {
+      std::vector<std::string> cli;
+      for (int i = 4; i < argc; ++i)
+        cli.emplace_back(argv[i]);
+      auto options = umr::parse_pipeline_arguments(cli);
+      if (std::string_view(argv[1]) == "pipeline")
+        umr::execute_pipeline(options, argv[3]);
+      else {
+        auto config = umr::load_pipeline_config(
+            options.find("config")->text, argv[3], *options.find("defaults"));
+        std::cout << (std::string_view(argv[1]) == "inspect-pipeline-config"
+                          ? config
+                          : umr::describe_pipeline(config, argv[3]))
+                         .json()
+                  << "\n";
+      }
+      return 0;
+    }
+#endif
+
 #ifdef UMR_TRAINING_WORKFLOW
     if (argc == 8 && std::string_view(argv[1]) == "build-correspondence" &&
         std::string_view(argv[2]) == "--root" &&
@@ -84,6 +201,7 @@ int main(int argc, char **argv) {
       std::vector<std::string> cli;
       for (int i = 4; i < argc; ++i)
         cli.emplace_back(argv[i]);
+      umr::ProfileRun profile;
       auto args = workflow_arguments(cli, argv[3]);
       auto *destination = args.find("source_feature_cache");
       if (!destination || destination->kind == umr::Value::Kind::Null)
@@ -98,12 +216,17 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_RETARGET_WORKFLOW
-    if (argc >= 5 && std::string_view(argv[1]) == "retarget" &&
+    if (argc >= 5 &&
+        (std::string_view(argv[1]) == "retarget" ||
+         std::string_view(argv[1]) == "retarget-batch") &&
         std::string_view(argv[2]) == "--root") {
       std::vector<std::string> cli;
       for (int i = 4; i < argc; ++i)
         cli.emplace_back(argv[i]);
+      umr::ProfileRun profile;
       auto args = workflow_arguments(cli, argv[3]);
+      if (std::string_view(argv[1]) == "retarget-batch")
+        args.set("native_batch_source", umr::Value::logical(true));
       umr::retarget_smpl_cached(args, argv[3]);
       return 0;
     }
@@ -135,7 +258,12 @@ int main(int argc, char **argv) {
     out.set("error", umr::Value::string(e.category));
     out.set("message", umr::Value::string(e.what()));
     std::cerr << out.json() << '\n';
-    return 1;
+    if (e.category == "KeyboardInterrupt") {
+      std::signal(SIGINT, SIG_DFL);
+      std::raise(SIGINT);
+      return 130;
+    }
+    return e.category == "ArgumentError" ? 2 : 1;
   } catch (const std::exception &e) {
     auto out = umr::Value::object();
     out.set("error", umr::Value::string("RuntimeError"));

@@ -1,4 +1,5 @@
 #include "umr/chunk_store.hpp"
+#include "umr/profile.hpp"
 #include "umr/value.hpp"
 #include <algorithm>
 #include <cstring>
@@ -40,6 +41,7 @@ ChunkStore::~ChunkStore() {
 }
 void ChunkStore::write(const std::string &key, size_t start, size_t end,
                        const Array &value) {
+  ProfileStage profile("cache_chunk_write");
   if (finished_)
     throw Error("ValueError", "Chunk store already published");
   validate_array(value);
@@ -93,6 +95,7 @@ Array ChunkStore::array(const std::string &key) const {
   return it->array;
 }
 void ChunkStore::finish(const Cache &payload) {
+  ProfileStage profile("cache_publish");
   if (finished_)
     throw Error("ValueError", "Chunk store already published");
   for (auto &slot : slots_)

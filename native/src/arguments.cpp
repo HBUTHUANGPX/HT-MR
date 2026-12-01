@@ -105,7 +105,11 @@ Value parse_schema_arguments(const std::vector<std::string> &argv,
               [&](const Value &v) { return v.json() == value.json(); }))
         throw Error("ArgumentError", "invalid choice: " + supplied);
     }
-    out.set(spec.find("dest")->text, value);
+    if(action=="append") {
+      auto *previous=out.find(spec.find("dest")->text);
+      if(previous->kind==Value::Kind::Null)*previous=Value::array();
+      previous->items.push_back(std::move(value));
+    }else out.set(spec.find("dest")->text, value);
   }
   for (auto &spec : schema.find("flags")->items)
     if (spec.find("required")->truth() &&

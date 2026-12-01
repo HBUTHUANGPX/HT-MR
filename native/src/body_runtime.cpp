@@ -1,4 +1,5 @@
 #include "umr/body_runtime.hpp"
+#include "umr/profile.hpp"
 #include <ATen/DeviceAccelerator.h>
 #include <algorithm>
 #include <cstdlib>
@@ -117,6 +118,7 @@ BodyOutput BodyRuntime::motion(const std::filesystem::path &path,
                                const SmplMotion &sequence,
                                const std::vector<int32_t> &frames,
                                const BodyBatchOptions &options) {
+  ProfileStage profile("source_motion_with_D2H");
   if (frames.empty())
     throw std::invalid_argument("need at least one array to concatenate");
   auto device = resolve_body_device(options.device);

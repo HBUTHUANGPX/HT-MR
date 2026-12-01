@@ -3,6 +3,7 @@
 #include "umr/local_regions.hpp"
 #include "umr/lqr.hpp"
 #include "umr/pickle.hpp"
+#include "umr/profile.hpp"
 #include "umr/robot_xml.hpp"
 #include "umr/source_cache.hpp"
 #include "umr/trajectory.hpp"
@@ -48,9 +49,14 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   auto *cache_path = args.find("source_feature_cache");
   bool cached = cache_path && cache_path->kind != Value::Kind::Null;
   const std::string cache_filename = cached ? cache_path->text : "";
-  args.set("native_full_source", Value::logical(!cached));
+  bool batch_source = args.find("native_batch_source") &&
+                      args.find("native_batch_source")->truth();
+  args.set("native_full_source", Value::logical(!cached && !batch_source));
   auto setup = prepare_smpl_source(args, root);
   Cache arrays;
+  std::optional<ProfileStage> cache_profile;
+  if (cached)
+    cache_profile.emplace("cache_load");
   if (cached)
     arrays = load_cache(cache_filename);
   auto field = [&](const char *key) -> const Array & {
@@ -86,6 +92,7 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
       throw Error("ValueError",
                   "Incompatible source feature cache: smpl_scale");
   }
+  cache_profile.reset();
   auto xml = prepare_robot_xml(args, root);
   char error[4096];
   std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
@@ -139,9 +146,11 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
         throw Error("ValueError", "dof_max_dq_box must be positive finite");
       options.dof_boxes.push_back({m->jnt_dofadr[j], maximum});
     }
-  auto slots = bind_robot_slots(m, config, setup.robot_slots.points, "smplx",
-                                num(args, "bind_nearest_vertex_k"),
-                                args.find("project_robot_slots")->truth());
+  auto slots = profile_call("robot_binding", [&] {
+    return bind_robot_slots(m, config, setup.robot_slots.points, "smplx",
+                            num(args, "bind_nearest_vertex_k"),
+                            args.find("project_robot_slots")->truth());
+  });
   if (auto *prepared = args.find("local_region_prepared")) {
     auto regions = load_local_regions(std::filesystem::path(prepared->text) /
                                       "regions.npz");
@@ -218,14 +227,23 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   bool normals = text(args, "surface_normal_cost_mode") == "tpose_offset";
   auto reference = normals ? robot_reference_normals(m, config, slots, "smplx")
                            : std::vector<Float3>{};
-  if (!cached) {
-    BodyRuntime runtime;
+  BodyRuntime runtime;
+  bool streaming = !cached && batch_source;
+  if (!cached && !streaming) {
     arrays = build_smpl_full_features(
         runtime, text(args, "smplx_model_dir"), setup.motion, setup.frames,
         setup.reference, setup.faces, setup.binding, setup.parts,
         setup.selected, reference, setup.options);
   }
-  float ground = array_tensor(field("ground_z")).reshape({-1})[0].item<float>();
+  double stream_ground = streaming
+                             ? estimate_smpl_stream_ground(
+                                   runtime, text(args, "smplx_model_dir"),
+                                   setup.motion, setup.frames, setup.options)
+                             : 0.;
+  float ground =
+      streaming
+          ? float(stream_ground)
+          : array_tensor(field("ground_z")).reshape({-1})[0].item<float>();
   mj_resetData(m, d);
   std::vector<double> initial(d->qpos, d->qpos + m->nq);
   for (int q : prototype.joint_qpos)
@@ -261,8 +279,46 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
       options.object_penetration_cost > 0)
     throw Error("ValueError",
                 "Native object-contact source integration pending");
-  CachedFrameReader reader(arrays, prototype, reference, initial, normals,
-                           options.self_contact_cost > 0);
+  std::unique_ptr<CachedFrameReader> reader;
+  if (!streaming)
+    reader = std::make_unique<CachedFrameReader>(arrays, prototype, reference,
+                                                 initial, normals,
+                                                 options.self_contact_cost > 0);
+  size_t source_calls = 0, chunk_begin = 0, chunk_end = 0;
+  auto read_frame = [&](size_t f) {
+    if (!streaming)
+      return (*reader)(f);
+    size_t n = setup.frames.size();
+    bool reverse = source_calls >= n;
+    size_t step =
+        setup.options.chunk_frames > 0 ? size_t(setup.options.chunk_frames) : n;
+    if (source_calls % n % step == 0) {
+      std::vector<int32_t> frame_ids;
+      if (!reverse) {
+        chunk_begin = f;
+        chunk_end = std::min(n, f + step);
+        for (size_t i = chunk_begin; i < chunk_end; ++i)
+          frame_ids.push_back(setup.frames[i]);
+      } else {
+        chunk_end = f + 1;
+        chunk_begin = chunk_end > step ? chunk_end - step : 0;
+        for (size_t i = chunk_end; i-- > chunk_begin;)
+          frame_ids.push_back(setup.frames[i]);
+      }
+      auto opts = setup.options;
+      opts.body.batch_size =
+          std::min<int>(opts.body.batch_size, frame_ids.size());
+      auto features = build_smpl_full_features(
+          runtime, text(args, "smplx_model_dir"), setup.motion, frame_ids,
+          setup.reference, setup.faces, setup.binding, setup.parts,
+          setup.selected, reference, opts, stream_ground);
+      reader = std::make_unique<CachedFrameReader>(
+          std::move(features), prototype, reference, initial, normals,
+          options.self_contact_cost > 0);
+    }
+    ++source_calls;
+    return (*reader)(reverse ? chunk_end - 1 - f : f - chunk_begin);
+  };
   TrajectoryOptions settings;
   settings.frames = setup.frames.size();
   settings.initial_iterations = num(args, "pose_init_iters");
@@ -313,10 +369,9 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   };
   TrajectoryResult result;
   try {
-    result = solve_trajectory(
-        m, d, slots, [&](size_t f) { return reader(f); }, options, settings,
-        self_cache ? &*self_cache : nullptr,
-        ground_cache ? &*ground_cache : nullptr);
+    result = solve_trajectory(m, d, slots, read_frame, options, settings,
+                              self_cache ? &*self_cache : nullptr,
+                              ground_cache ? &*ground_cache : nullptr);
   } catch (const std::exception &error) {
     save_trace(error.what());
     throw;
@@ -333,8 +388,10 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
         args.find("trajectory_filter_root_translation")->truth();
     filter.anchor_start = num(args, "trajectory_filter_anchor_start_frames");
     filter.anchor_end = num(args, "trajectory_filter_anchor_end_frames");
-    auto smoothed = lqr_smooth(m, {qpos.begin(), qpos.end()}, settings.frames,
-                               prototype.joint_qpos, options.limits, filter);
+    auto smoothed = profile_call("trajectory_filter", [&] {
+      return lqr_smooth(m, {qpos.begin(), qpos.end()}, settings.frames,
+                        prototype.joint_qpos, options.limits, filter);
+    });
     qpos.assign(smoothed.qpos.begin(), smoothed.qpos.end());
   }
   for (float value : qpos)
@@ -367,7 +424,10 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   auto destination = text(args, "out");
   if (!destination.ends_with(".npz"))
     destination += ".npz";
-  save_result_npz(destination, payload, compression == "compressed");
+  if (batch_source)
+    publish_result_npz(destination, payload, compression == "compressed");
+  else
+    save_result_npz(destination, payload, compression == "compressed");
   std::cout << "[NativeRetarget] saved " << destination << "\n";
 }
 } // namespace umr

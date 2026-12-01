@@ -447,8 +447,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/pipeline.cpp",
+      "status": "partial",
+      "coverage_note": "See components and scoped evidence; option inventory is not a completion claim"
     },
     {
       "source": "scripts/humanoid_retarget_pipeline_adapt.py",
@@ -778,8 +779,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_batch.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/batch.cpp",
+      "status": "partial",
+      "coverage_note": "See components and scoped evidence; option inventory is not a completion claim"
     },
     {
       "source": "scripts/humanoid_retarget_pipeline_character.py",
@@ -2676,8 +2678,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/retarget_smpl_to_humanoid_surface_vector.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/retarget.cpp",
+      "status": "partial",
+      "coverage_note": "See components and scoped evidence; option inventory is not a completion claim"
     },
     {
       "source": "scripts/retarget_smpl_to_humanoid_surface_vector_batch.py",
@@ -3541,8 +3544,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/retarget_smpl_to_humanoid_surface_vector_batch.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/retarget.cpp",
+      "status": "partial",
+      "coverage_note": "See components and scoped evidence; option inventory is not a completion claim"
     },
     {
       "source": "scripts/train_correspondence_template_residual_ae.py",
@@ -3855,8 +3859,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/train_correspondence_template_residual_ae.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/training_workflow.cpp",
+      "status": "partial",
+      "coverage_note": "See components and scoped evidence; option inventory is not a completion claim"
     },
     {
       "source": "scripts/visualize_robot_retarget_result.py",
@@ -4684,8 +4689,9 @@
       "sources": "all supported batch formats",
       "targets": "configured robots",
       "required_behavior": "CPU/GPU scheduling, bounded cache, workers, failures",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "partial",
+      "fixture": "docs/native_full_evidence",
+      "remaining": "All-source support and remaining stage/lifecycle coverage; no full workflow acceptance"
     },
     {
       "id": "hiphi_batch",
@@ -4702,8 +4708,9 @@
       "sources": "configured source",
       "targets": "PiPlus/G1",
       "required_behavior": "local region bindings, anchors, segment constraints",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "partial",
+      "fixture": "docs/native_full_evidence",
+      "remaining": "All-source support and remaining stage/lifecycle coverage; no full workflow acceptance"
     },
     {
       "id": "lafan_adapter",
@@ -4731,9 +4738,38 @@
       "full_cache_bytes": 677849020
     },
     "clarabel": {
-      "status": "standalone replay passed; production C ABI pending",
+      "status": "native Rust C ABI and full sequential G1/PiPlus integration passed; broader cone/settings/error coverage remains under release gate",
       "replayed_qps": 3964,
       "fields": "x,s,z,obj_val,obj_val_dual,r_prim,r_dual bits; status; iterations"
+    },
+    "pipeline": {
+      "status": "partial",
+      "fixtures": [
+        "check_pipeline_description.py",
+        "check_pipeline_defaults.py",
+        "check_pipeline_execution.py",
+        "check_pipeline_reuse_names.py"
+      ],
+      "cold_isolated_fixture": "docs/native_full_evidence/isolated_pipeline_cold_parity.json",
+      "remaining": "view and other source/model paths"
+    },
+    "batch": {
+      "status": "partial",
+      "fixtures": [
+        "check_batch_description.py",
+        "check_batch_inventory.py",
+        "check_batch_execution.py",
+        "check_native_worker.py",
+        "check_thread_start_failure.py",
+        "check_batch_interrupt.py"
+      ],
+      "isolated_fixture": "docs/native_full_evidence/isolated_batch_4_parity.json",
+      "remaining": "other sources, exhaustive failure/cancellation coverage, full-trajectory batch timing"
+    },
+    "profiling": {
+      "status": "tested five execution paths",
+      "fixture": "check_stage_profiles.py",
+      "equivalence": "stage names, call counts, status; timing values measured"
     }
   }
 }

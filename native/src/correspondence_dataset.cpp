@@ -29,17 +29,7 @@ std::string text(const Value &v, const char *k, std::string fallback = {}) {
   return p ? p->text : fallback;
 }
 bool boolean(const Value *v, bool fallback) {
-  if (!v || v->kind == Value::Kind::Null)
-    return fallback;
-  if (v->kind != Value::Kind::String)
-    return v->truth();
-  auto s = v->text;
-  auto first = s.find_first_not_of(" \r\n\t"),
-       last = s.find_last_not_of(" \r\n\t");
-  s = first == std::string::npos ? "" : s.substr(first, last - first + 1);
-  for (auto &c : s)
-    c = std::tolower(static_cast<unsigned char>(c));
-  return s != "" && s != "0" && s != "false" && s != "off" && s != "no";
+  return !v || v->kind==Value::Kind::Null ? fallback : v->truth();
 }
 std::vector<size_t> flatten_beta(const Value &v, std::vector<float> &out) {
   if (v.kind != Value::Kind::Array) {
@@ -63,14 +53,11 @@ at::Tensor beta_array(const Value &v) {
   b.resize(10, 0.f);
   return at::from_blob(b.data(), {10}, at::kFloat).clone();
 }
-struct Template {
-  std::string type, gender, name;
-  at::Tensor betas;
-};
-Template template_config(const Value &config,
+ } // namespace
+CorrespondenceTemplate correspondence_template_config(const Value &config,
                          const std::filesystem::path &root) {
   auto t = config_section(config, "smpl_template");
-  Template result{
+  CorrespondenceTemplate result{
       text(t, "type", "smplx"), text(t, "gender", "neutral"), {}, at::Tensor()};
   for (auto &c : result.gender)
     c = std::tolower(static_cast<unsigned char>(c));
@@ -79,7 +66,7 @@ Template template_config(const Value &config,
   if (use && source == "motion") {
     auto motion = config_section(config, "motion");
     auto path = resolve_path(text(motion, "data"), config, root);
-    if (!text(motion, "data").empty() && std::filesystem::exists(path)) {
+    if (motion.find("data") && motion.find("data")->kind!=Value::Kind::Null && std::filesystem::exists(path)) {
       auto selection = select_smpl_motion(path, text(motion, "seq_key"),
                                           num(motion, "seq_index", 0));
       auto b =
@@ -117,6 +104,7 @@ Template template_config(const Value &config,
   }
   return result;
 }
+namespace {
 struct Sample {
   std::string name, center;
   at::Tensor points, vertices, faces, ids, offset, betas;
@@ -270,7 +258,7 @@ void build_correspondence_dataset(const Value &config,
                                   const std::filesystem::path &output) {
   auto corr = config_section(config, "correspondence"),
        dataset = config_section(corr, "dataset"), robot = robot_config(config);
-  auto t = template_config(config, root);
+  auto t = correspondence_template_config(config, root);
   SurfaceSamplingOptions options;
   options.points = num(dataset, "num_points", 4096);
   options.seed = num(dataset, "seed", 0);

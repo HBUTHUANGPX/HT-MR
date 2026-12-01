@@ -67,5 +67,5 @@
   "fingerprints": "../docs/native_full_evidence/sha256.txt",
   "final_native_only_rootfs": "not yet tested",
   "native_config_storage_rootfs": "passed ELF-dependency-only filesystem without Python executable/libpython; full workflow still pending",
-  "native_stage_rootfs": "G1 source/retarget, cold dataset builder and GPU trainer passed ELF-only filesystem checks; all-branch deployment still pending"
+  "native_stage_rootfs": "G1 source/retarget, cold dataset, GPU training, combined cold pipeline, and GPU feeder plus 4 CPU workers passed ELF/assets-only checks; no Python available. Other sources/render/deployment packaging pending."
 }

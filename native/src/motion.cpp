@@ -110,6 +110,11 @@ SmplMotion load_smpl_motion(const std::filesystem::path &path) {
                       : a.contains("trans_orig")
                           ? tensor("trans_orig")
                           : at::zeros({out.pose.size(0), 3}, opts);
+    if (out.translation.numel() != out.pose.size(0) * 3)
+      throw Error("ValueError", "cannot reshape array of size " +
+                                    std::to_string(out.translation.numel()) +
+                                    " into shape (" +
+                                    std::to_string(out.pose.size(0)) + ",3)");
     out.translation = out.translation.reshape({out.pose.size(0), 3});
     out.betas = (a.contains("betas")  ? tensor("betas")
                  : a.contains("beta") ? tensor("beta")

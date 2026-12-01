@@ -1,5 +1,6 @@
 #include "umr/frame.hpp"
 #include "umr/numerics.hpp"
+#include "umr/profile.hpp"
 #include "umr/sort.hpp"
 #include <algorithm>
 #include <cmath>
@@ -74,6 +75,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
                         const CollisionCache *self_cache,
                         const CollisionCache *ground_cache, bool trace,
                         ObjectCollisionCache *object_cache) {
+  ProfileStage profile("solve_frames");
   FrameResult result;
   result.qpos = in.qpos;
   auto &q = result.qpos;

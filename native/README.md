@@ -16,8 +16,8 @@ It does not mean identical ZIP timestamps or pickle encoding bytes.
 
 - Ordered JSON/YAML config, inheritance, argument conversion, native NPY/NPZ,
   chunk caches and the tested legacy pickle schemas. Result writes preserve
-  the original direct-write/link behavior; internal caches retain staged atomic
-  publication. Less common input/error cases remain in the compatibility work.
+  the full-frame entrypoint's direct-write/link behavior; batch results and
+  internal caches use the original staged atomic publication. Less common input/error cases remain in the compatibility work.
 - Native SMPL-X asset loading, CPU/CUDA body forward pass, template/robot mesh
   binding, source contacts, source feature preparation and motion selection.
   Full 3945-frame body vertices/joints and 21 source-cache fields match.
@@ -39,10 +39,29 @@ It does not mean identical ZIP timestamps or pickle encoding bytes.
   all 31 fields, including full meshes and sampled face IDs. Surface sampling
   preserves weighted sampling/FPS and uses the pinned native Embree 4.4.0 for
   exterior filtering. Other human model/source branches remain unfinished.
-- ELF-only filesystem checks ran G1 source/retarget, GPU training and cold G1
-  dataset construction without an available Python interpreter, module or
-  extension. The tested output fields match their original references. This
-  deployment check has not yet covered every workflow branch.
+- Native pipeline orchestration includes default merging/path ownership, cold
+  build/train/retarget, explicit force flags and cache compatibility/reuse. A
+  256-point, three-epoch, 12-frame cold pipeline matches dataset, checkpoints,
+  slots and result, including a run with no Python or prepared slots available.
+- `retarget-batch` preserves the uncached streaming arithmetic separately from
+  source-cache arithmetic: ground subtraction/scaling order, float64 normal
+  transport before float32 output, and forward/reverse chunk membership. The
+  full 3945-frame uncached oracle matches all 7890 float64 directional states and
+  costs, plus all 12 output fields. Cached and uncached baseline paths must not
+  be silently interchanged: the original itself can produce different last bits.
+- Native batch discovery, template deduplication, inventory reuse, configuration
+  generation, CPU workers, GPU feeders, bounded cache admission, journals,
+  summaries and cache cleanup are implemented for the tested SMPL-X paths.
+  Mixed 12/7/9/5-frame fixtures pass for direct 2-worker, NPZ 1-worker and NPY
+  persistent 2/4-worker modes. A failed source task does not stop later tasks.
+  These are functional fixtures, not full-trajectory batch speed measurements.
+- Stage profiling preserves original stage names, call counts and statuses in
+  five tested cache/stream/error paths. Timings remain measured values; nested
+  stages overlap. Set `UMR_BATCH_PROFILE=1` to emit structured reports.
+- ELF-only filesystem checks now cover the cold build/train/retarget pipeline
+  and a GPU feeder with four persistent CPU workers, alongside the earlier
+  isolated stages. Outputs/checkpoints match. Rendering, other input/model
+  branches and packaged clean deployment remain unfinished.
 
 Evidence JSON is in [`docs/native_full_evidence`](../docs/native_full_evidence).
 The plan records test scope, review corrections and the unexplained transient
@@ -56,14 +75,20 @@ umr-native build-correspondence --root ROOT --config CONFIG --out DATASET.npz
 umr-native train-correspondence --data DATASET.npz --out-dir TRAIN_DIR --device cuda
 umr-native prepare-source-cache --root ROOT --config CONFIG --source-feature-cache CACHE
 umr-native retarget --root ROOT --config CONFIG --out RESULT.npz
+umr-native retarget-batch --root ROOT --config CONFIG --stream-chunk-frames 300
+umr-native pipeline --root ROOT --config CONFIG --stage all --skip-view
+umr-native batch --root ROOT --config CONFIG --batch-config BATCH_CONFIG
+umr-native inspect-pipeline --root ROOT --config CONFIG
+umr-native inspect-batch --root ROOT --config CONFIG --batch-config BATCH_CONFIG
 ```
 
 The trainer accepts the original training CLI options. Retarget supports the
 migrated original retarget options and optional `--source-feature-cache`.
 PiPlus prepared-region runs additionally use `--local-region-prepared` and
 `--local-region-audit-dir`; `--trajectory-trace` records differential diagnostics.
-Cold building and training are native stages; automatic cold orchestration and
-cache compatibility/reuse are still being migrated.
+The pipeline and batch commands consume existing JSON configurations. `view` is
+still explicitly unfinished; `--skip-view` is necessary for the validated cold
+pipeline path. Worker subprocesses are the same native executable, never Python.
 
 ## Building and native dependencies
 
@@ -83,8 +108,8 @@ The original Python workflow is retained as the reference during migration.
 ## Remaining acceptance work
 
 All original source/model formats, shared-beta transfer, complete CLI/error
-compatibility, PiPlus preparation, automatic stage orchestration/reuse, batch
-workers/admission/retry/resume/storage lifecycle, rendering, clean deployment of
+compatibility, PiPlus preparation, remaining batch branches and failure/cancellation
+coverage, rendering, clean deployment of
 all branches and the final full-trajectory timing matrix remain in scope.
 Complete workflow groups accepted: **0/10**. A passing default path does not
 accept an unimplemented branch. Keep initialization/JIT separate, warm each

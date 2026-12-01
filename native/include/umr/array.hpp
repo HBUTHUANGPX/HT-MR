@@ -31,6 +31,8 @@ using Cache = std::vector<std::pair<std::string, Array>>;
 Cache load_cache(const std::filesystem::path &path);
 Cache load_cache_fields(const std::filesystem::path &path,
                         const std::set<std::string> &fields);
+void publish_result_npz(const std::filesystem::path &, const Cache &,
+                        bool compressed);
 void save_result_npz(const std::filesystem::path &, const Cache &,
                      bool compressed);
 void save_cache(const std::filesystem::path &path, const Cache &arrays,

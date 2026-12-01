@@ -1,8 +1,11 @@
 #include "umr/source_features.hpp"
 #include "umr/chunk_store.hpp"
+#include "umr/profile.hpp"
+#include "umr/value.hpp"
 #include <cstring>
 #include <iostream>
 #include <limits>
+#include <map>
 namespace umr {
 namespace {
 template <class T>
@@ -109,15 +112,14 @@ Cache finish_source_features(Cache payload,
   return ordered;
 }
 } // namespace
-void build_smpl_source_features(
-    const std::filesystem::path &destination, BodyRuntime &runtime,
-    const std::filesystem::path &model, const SmplMotion &motion,
-    const std::vector<int32_t> &frames, const std::vector<Float3> &reference,
-    const std::vector<Face> &faces, const MeshBinding &binding,
-    const std::vector<int> &parts, const std::vector<int> &selected,
-    const SourceFeatureOptions &options) {
+template <class Store>
+Cache collect_smpl_batch_features(
+    Store &store, BodyRuntime &runtime, const std::filesystem::path &model,
+    const SmplMotion &motion, const std::vector<int32_t> &frames,
+    const std::vector<Float3> &reference, const std::vector<Face> &faces,
+    const MeshBinding &binding, const std::vector<int> &parts,
+    const std::vector<int> &selected, const SourceFeatureOptions &options) {
   size_t total = frames.size(), slots = binding.face_ids.size();
-  ChunkStore store(destination, total);
   int chunk = std::max(
       1, std::min(options.chunk_frames ? options.chunk_frames : int(total),
                   10800));
@@ -211,19 +213,126 @@ void build_smpl_source_features(
   payload.emplace_back("source_slot_part_ids",
                        array(parts, "<i4", {parts.size()}));
   payload.emplace_back("frame_ids", array(frames, "<i4", {total}));
-  store.finish(finish_source_features(std::move(payload), source_points, slots,
-                                      total, parts, selected, options));
+  return finish_source_features(std::move(payload), source_points, slots, total,
+                                parts, selected, options);
+}
+namespace {
+class MemoryFeatureStore {
+  size_t frames_;
+  Cache arrays_;
+  std::map<std::string, size_t> written_;
+
+public:
+  explicit MemoryFeatureStore(size_t frames) : frames_(frames) {}
+  void write(const std::string &key, size_t start, size_t end,
+             const Array &chunk) {
+    if (start != written_[key] || end > frames_ || chunk.shape.empty() ||
+        chunk.shape[0] != end - start)
+      throw Error("ValueError", "Nonconsecutive memory feature chunk");
+    auto it = std::find_if(arrays_.begin(), arrays_.end(),
+                           [&](auto &item) { return item.first == key; });
+    if (it == arrays_.end()) {
+      auto shape = chunk.shape;
+      shape[0] = frames_;
+      size_t bytes = chunk.itemsize;
+      for (auto n : shape)
+        bytes *= n;
+      arrays_.emplace_back(key, make_array(chunk.dtype, shape, false,
+                                           std::vector<std::byte>(bytes)));
+      it = arrays_.end() - 1;
+    }
+    auto &target = it->second;
+    if (target.dtype != chunk.dtype ||
+        target.shape.size() != chunk.shape.size() ||
+        !std::equal(target.shape.begin() + 1, target.shape.end(),
+                    chunk.shape.begin() + 1))
+      throw Error("ValueError", "Memory feature chunk shape changed");
+    std::memcpy(const_cast<std::byte *>(target.data) +
+                    start * target.strides[0],
+                chunk.data, chunk.nbytes);
+    written_[key] = end;
+  }
+  Array array(const std::string &key) const {
+    auto found = written_.find(key);
+    if (found == written_.end() || found->second != frames_)
+      throw Error("ValueError", "Incomplete memory feature array");
+    for (auto &[name, a] : arrays_)
+      if (name == key)
+        return a;
+    throw Error("KeyError", key);
+  }
+};
+} // namespace
+void build_smpl_source_features(
+    const std::filesystem::path &destination, BodyRuntime &runtime,
+    const std::filesystem::path &model, const SmplMotion &motion,
+    const std::vector<int32_t> &frames, const std::vector<Float3> &reference,
+    const std::vector<Face> &faces, const MeshBinding &binding,
+    const std::vector<int> &parts, const std::vector<int> &selected,
+    const SourceFeatureOptions &options) {
+  ProfileStage profile("source_prepare_total");
+  if (destination.extension() == ".npycache") {
+    ChunkStore store(destination, frames.size());
+    store.finish(collect_smpl_batch_features(store, runtime, model, motion,
+                                             frames, reference, faces, binding,
+                                             parts, selected, options));
+  } else {
+    MemoryFeatureStore store(frames.size());
+    save_cache(destination,
+               collect_smpl_batch_features(store, runtime, model, motion,
+                                           frames, reference, faces, binding,
+                                           parts, selected, options),
+               false);
+  }
+}
+Cache build_smpl_batch_features(
+    BodyRuntime &runtime, const std::filesystem::path &model,
+    const SmplMotion &motion, const std::vector<int32_t> &frames,
+    const std::vector<Float3> &reference, const std::vector<Face> &faces,
+    const MeshBinding &binding, const std::vector<int> &parts,
+    const std::vector<int> &selected, const SourceFeatureOptions &options) {
+  MemoryFeatureStore store(frames.size());
+  return collect_smpl_batch_features(store, runtime, model, motion, frames,
+                                     reference, faces, binding, parts, selected,
+                                     options);
 }
 } // namespace umr
 
 namespace umr {
+double estimate_smpl_stream_ground(BodyRuntime &runtime,
+                                   const std::filesystem::path &model,
+                                   const SmplMotion &motion,
+                                   const std::vector<int32_t> &frames,
+                                   const SourceFeatureOptions &options) {
+  if (!options.ground_align)
+    return 0.;
+  double ground = std::numeric_limits<double>::infinity();
+  size_t step = std::max(1, options.chunk_frames ? options.chunk_frames
+                                                 : options.body.batch_size);
+  for (size_t start = 0; start < frames.size(); start += step) {
+    size_t end = std::min(frames.size(), start + step);
+    auto body = options.body;
+    body.batch_size = std::min<int>(body.batch_size, end - start);
+    auto output = runtime.motion(
+        model, motion, {frames.begin() + start, frames.begin() + end}, body);
+    size_t joints_count = output.joints.size(1);
+    auto joints = source_to_retarget_frame(points(output.joints), "smplx",
+                                           motion.output_up, joints_count);
+    for (size_t f = 0; f < end - start; ++f)
+      for (int toe : {options.left_toe, options.right_toe})
+        ground = std::min(ground, double(joints.at(f * joints_count + toe)[2]));
+  }
+  if (ground >= options.mat_height)
+    ground -= options.mat_height;
+  return ground;
+}
 Cache build_smpl_full_features(
     BodyRuntime &runtime, const std::filesystem::path &model,
     const SmplMotion &motion, const std::vector<int32_t> &frames,
     const std::vector<Float3> &reference, const std::vector<Face> &faces,
     const MeshBinding &binding, const std::vector<int> &parts,
     const std::vector<int> &selected, const std::vector<Float3> &robot_normals,
-    const SourceFeatureOptions &options) {
+    const SourceFeatureOptions &options, std::optional<double> stream_ground) {
   auto output = runtime.motion(model, motion, frames, options.body);
   const size_t total = frames.size(), vertex_count = output.vertices.size(1),
                joint_count = output.joints.size(1),
@@ -232,18 +341,19 @@ Cache build_smpl_full_features(
                                            motion.output_up, vertex_count);
   auto joints = source_to_retarget_frame(points(output.joints), "smplx",
                                          motion.output_up, joint_count);
-  double ground = 0.;
-  if (options.ground_align) {
+  double ground = stream_ground.value_or(0.);
+  if (options.ground_align && !stream_ground) {
     ground = std::numeric_limits<double>::infinity();
     for (size_t f = 0; f < total; ++f)
       for (int toe : {options.left_toe, options.right_toe})
         ground = std::min(ground, double(joints.at(f * joint_count + toe)[2]));
     if (ground >= options.mat_height)
       ground -= options.mat_height;
+  }
+  if (options.ground_align || stream_ground)
     for (auto *v : {&vertices, &joints})
       for (auto &p : *v)
         p[2] -= float(ground);
-  }
   for (auto *v : {&vertices, &joints})
     for (auto &p : *v)
       for (float &x : p)

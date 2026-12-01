@@ -1,6 +1,9 @@
 #include "umr/array.hpp"
+#include "umr/profile.hpp"
 #include "umr/unicode_digits.hpp"
 #include "umr/value.hpp"
+#include <cerrno>
+#include <cstring>
 #include <fcntl.h>
 #include <fstream>
 #include <iomanip>
@@ -9,6 +12,7 @@
 #include <minizip/zip.h>
 #include <regex>
 #include <sstream>
+#include <sys/random.h>
 #include <sys/stat.h>
 #include <unistd.h>
 namespace umr {
@@ -245,10 +249,55 @@ static void save_cache_impl(const fs::path &path, const Cache &arrays,
   }
 }
 void save_cache(const fs::path &path, const Cache &arrays, bool compressed) {
+  ProfileStage profile("cache_write_total");
   save_cache_impl(path, arrays, compressed, false);
+}
+void publish_result_npz(const fs::path &path, const Cache &arrays,
+                        bool compressed) {
+  ProfileStage profile("result_write");
+  auto parent = path.parent_path();
+  if (parent.empty())
+    parent = ".";
+  fs::create_directories(parent);
+  unsigned char random[16];
+  size_t done = 0;
+  while (done < sizeof(random)) {
+    auto n = getrandom(random + done, sizeof(random) - done, 0);
+    if (n < 0) {
+      if (errno == EINTR)
+        continue;
+      throw Error("OSError", std::strerror(errno));
+    }
+    done += n;
+  }
+  static const char *hex = "0123456789abcdef";
+  std::string token;
+  for (auto b : random) {
+    token += hex[b >> 4];
+    token += hex[b & 15];
+  }
+  Temp temporary{parent /
+                 ("." + path.filename().string() + "." + token + ".tmp")};
+  int fd = open(temporary.path.c_str(), O_CREAT | O_EXCL | O_WRONLY | O_CLOEXEC,
+                0666);
+  if (fd < 0) {
+    temporary.path.clear();
+    throw Error("OSError", std::strerror(errno));
+  }
+  close(fd);
+  save_cache_impl(temporary.path, arrays, compressed, true);
+  if (fs::exists(path)) {
+    struct stat info{};
+    if (stat(path.c_str(), &info) ||
+        chmod(temporary.path.c_str(), info.st_mode & 07777))
+      throw Error("OSError", std::strerror(errno));
+  }
+  fs::rename(temporary.path, path);
+  temporary.path.clear();
 }
 void save_result_npz(const fs::path &path, const Cache &arrays,
                      bool compressed) {
+  ProfileStage profile("result_write");
   save_cache_impl(path, arrays, compressed, true);
 }
 } // namespace umr

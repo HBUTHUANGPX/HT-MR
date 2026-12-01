@@ -398,3 +398,58 @@ Dataset review found explicit human-slot aliases, optional missing gender models
 and scalar/nested beta coercion differences. All three were corrected and four
 end-to-end builder regression fixtures passed. Other-source implementations and
 full orchestration remain unfinished.
+
+
+### Pipeline and batch checkpoint (2026-12-02; whole-workflow acceptance still incomplete)
+
+- Added native pipeline stage orchestration, explicit-defaults merge/path ownership,
+  compatibility checks, force/reuse handling and native batch CLI/worker IPC.
+  Six description/argv fixtures, eight defaults fixtures, three primitive
+  object-name reuse fixtures and two inventory/correspondence-only fixtures pass.
+- Cold pipeline fixture: 256 points, three CUDA epochs, 12 frames. Dataset,
+  latest/final Torch checkpoint, slots and all result fields exact; warm reuse
+  preserves file bytes and mtimes. Repeated in an ELF/assets-only filesystem,
+  without mounting prepared datasets/slots, with matching checkpoint contents.
+- Integration caught a real semantic distinction: uncached original streaming
+  and cached original preprocessing differ in intermediate normal precision and
+  ground operation order. The first attempted native integration matched the
+  cached original, but differed from uncached qpos by up to 5.9604645e-08 on a
+  12-frame fixture. Restored uncached normal transport, ground-before-scale and
+  direction-specific chunk/model execution. Full 3945-frame uncached test now
+  matches 7890 float64 states/costs and all 12 final fields. Reference outputs
+  were preserved before rerunning at identical paths; output-derived robot XML
+  names are not ignored as numerical noise.
+- Native memory and NPY-cache preparation retain all 21 fields. Native batch
+  performs shell-free process spawning, persistent CPU/GPU worker requests,
+  admission across preprocessing/queue/consumption, journals and summaries.
+  Mixed-length direct 2-worker, NPZ 1-worker and NPY persistent 2/4-worker
+  fixtures match results and semantic summary fields. Timing values, UUIDs and
+  physical archive sizes are measured separately, not forced equal.
+- Failed-source recovery fixture runs good/bad/good inputs: original and native
+  retain both successful results, report the reshape failure, and remove all
+  source caches. Reuse reruns only the failed input. Four workers also pass in
+  an ELF/assets-only filesystem with no interpreter/modules available.
+- Profiling names/call counts/statuses match original for NPZ preparation, NPY
+  preparation, cached solve, uncached stream and invalid CLI. No speed claim.
+- Independent process review found standard-descriptor collisions; promote pipe
+  descriptors above 2 before posix_spawn actions. Seven process tests include
+  closed stdio. Worker tests include malformed argv, argparse error exit 2,
+  then repeated successful jobs with exact qpos.
+- Independent scheduler review found unjoined threads on startup EAGAIN; added
+  jthread ownership plus shutdown predicates/guards. Three injected thread-create
+  failures exit normally with code 1, without abort or deadlock.
+- Parent-only SIGINT baseline drains admitted work, cleans caches and exits via
+  signal 2. Native RED left a published source cache; GREEN cleans it and leaves
+  no active children or summary. Finished in-flight count may differ with signal
+  timing (original 0, native 1 in these runs); neither admits all remaining clips.
+  Correspondence-stage cancellation and additional failure scenarios remain to
+  be verified; no blanket cancellation-equivalence claim.
+- Full-frame original output writing is direct, while the batch original uses
+  atomic replacement. Keep separate native writers instead of applying one set
+  of symlink/hardlink semantics to both entrypoints. Eight paired publication
+  fixtures pass: creation, existing/read-only mode, symlink/hardlink/dangling
+  link, destination directory and injected ENOSPC. Failed publication preserves
+  the old destination and removes its private temporary file.
+- Whole-workflow groups remain 0/10: other sources/models, shared-beta transfer,
+  PiPlus preparation, viewer/rendering, remaining lifecycle cases and final full
+  timing matrix are still required. These checkpoints do not narrow the mandate.

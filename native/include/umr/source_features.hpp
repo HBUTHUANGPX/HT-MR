@@ -2,6 +2,7 @@
 #include "umr/body_runtime.hpp"
 #include "umr/source_contacts.hpp"
 #include "umr/source_surface.hpp"
+#include <optional>
 namespace umr {
 struct SourceFeatureOptions {
   BodyBatchOptions body;
@@ -24,10 +25,20 @@ void build_smpl_source_features(
     const std::vector<Face> &faces, const MeshBinding &,
     const std::vector<int> &parts, const std::vector<int> &selected,
     const SourceFeatureOptions &);
+Cache build_smpl_batch_features(
+    BodyRuntime &, const std::filesystem::path &, const SmplMotion &,
+    const std::vector<int32_t> &, const std::vector<Float3> &,
+    const std::vector<Face> &, const MeshBinding &, const std::vector<int> &,
+    const std::vector<int> &, const SourceFeatureOptions &);
+double estimate_smpl_stream_ground(BodyRuntime &, const std::filesystem::path &,
+                                   const SmplMotion &,
+                                   const std::vector<int32_t> &,
+                                   const SourceFeatureOptions &);
 Cache build_smpl_full_features(
     BodyRuntime &, const std::filesystem::path &model, const SmplMotion &,
     const std::vector<int32_t> &frames, const std::vector<Float3> &reference,
     const std::vector<Face> &faces, const MeshBinding &,
     const std::vector<int> &parts, const std::vector<int> &selected,
-    const std::vector<Float3> &robot_normals, const SourceFeatureOptions &);
+    const std::vector<Float3> &robot_normals, const SourceFeatureOptions &,
+    std::optional<double> stream_ground = std::nullopt);
 } // namespace umr
