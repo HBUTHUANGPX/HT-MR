@@ -112,7 +112,7 @@
       ],
       "mapping_fields": 16,
       "report_equal": true,
-      "log": "soma_mhr/umr_boneseed_template_selection.log"
+      "log": "soma_mhr/umr_boneseed_template_selection.txt"
     },
     {
       "name": "CTest including malformed quaternion/Rodrigues shape guards",
