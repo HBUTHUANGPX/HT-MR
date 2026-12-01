@@ -32,6 +32,7 @@ if str(SCRIPTS) not in sys.path:
 import smpl_surface_retarget_common as common  # noqa: E402
 import retarget_smpl_to_humanoid_surface_vector as full_retarget  # noqa: E402
 import shared_smplx_correspondence  # noqa: E402
+from source_feature_storage import save_cache, load_cache  # noqa: E402
 from humanoid_retarget_config import load_config, resolve_path, robot_config, section  # noqa: E402
 from mujoco_geom_surface import geom_local_mesh, surface_geom_ids  # noqa: E402
 from mujoco_point_cloud_center import point_cloud_center_frame  # noqa: E402
@@ -1720,10 +1721,9 @@ def save_source_feature_cache(
 
     cache_path = Path(cache_path)
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = cache_path.with_name(f".{cache_path.name}.tmp.{os.getpid()}")
-    with temporary.open("wb") as handle:
-        np.savez(
-            handle,
+    save_cache(
+        cache_path,
+        dict(
             version=np.asarray([SOURCE_FEATURE_CACHE_VERSION], dtype=np.int32),
             source_data=np.asarray(str(Path(args.data).resolve())),
             source_sequence_key=np.asarray(str(seq_key)),
@@ -1732,21 +1732,21 @@ def save_source_feature_cache(
             frame_ids=np.asarray(frame_ids, dtype=np.int32),
             smpl_scale=np.asarray([float(smpl_scale)], dtype=np.float32),
             ground_z=np.asarray([float(ground_z)], dtype=np.float32),
-            source_slots=source_slots.astype(np.float32),
-            source_slot_normals=source_slot_normals.astype(np.float32),
-            source_face_rotations=source_face_rotations.astype(np.float32),
-            joints_scaled=joints_scaled.astype(np.float32),
+            source_slots=source_slots.astype(np.float32, copy=False),
+            source_slot_normals=source_slot_normals.astype(np.float32, copy=False),
+            source_face_rotations=source_face_rotations.astype(np.float32, copy=False),
+            joints_scaled=joints_scaled.astype(np.float32, copy=False),
             source_slot_part_ids=np.asarray(source_slot_part_ids, dtype=np.int32),
             selected_slot_ids=np.asarray(selected_slot_ids, dtype=np.int32),
-            ground=ground.astype(np.float32),
-            raw_ground=raw_ground.astype(np.float32),
-            ground_weights=ground_weights.astype(np.float32),
-            self_contact_pair_ids=pair_ids.astype(np.int32),
-            self_contact_distances=pair_distances.astype(np.float32),
-            self_contact_weights=pair_weights.astype(np.float32),
-            self_contact_counts=pair_counts.astype(np.int32),
-        )
-    os.replace(temporary, cache_path)
+            ground=ground.astype(np.float32, copy=False),
+            raw_ground=raw_ground.astype(np.float32, copy=False),
+            ground_weights=ground_weights.astype(np.float32, copy=False),
+            self_contact_pair_ids=pair_ids.astype(np.int32, copy=False),
+            self_contact_distances=pair_distances.astype(np.float32, copy=False),
+            self_contact_weights=pair_weights.astype(np.float32, copy=False),
+            self_contact_counts=pair_counts.astype(np.int32, copy=False),
+        ),
+    )
     print(
         f"[SourceFeatureFeeder] saved {cache_path} frames={len(frame_ids)} "
         f"slots={source_slots.shape[1]} ground_z={ground_z:.6f}",
@@ -1758,8 +1758,7 @@ def load_source_feature_cache(cache_path, *, args, seq_key, frame_ids, template_
     path = Path(cache_path)
     if not path.exists():
         raise FileNotFoundError(f"Source feature cache not found: {path}")
-    with np.load(path, allow_pickle=False) as payload:
-        cache = {key: np.asarray(payload[key]) for key in payload.files}
+    cache = load_cache(path)
     if int(cache["version"].reshape(-1)[0]) != SOURCE_FEATURE_CACHE_VERSION:
         raise ValueError(f"Unsupported source feature cache version in {path}")
     checks = (

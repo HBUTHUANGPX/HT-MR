@@ -13,6 +13,7 @@ import sys
 import tempfile
 import threading
 import zipfile
+import uuid
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, ThreadPoolExecutor, as_completed, wait
 from pathlib import Path
 from queue import Queue
@@ -33,6 +34,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 import soma_source  # noqa: E402
+from source_feature_storage import remove_cache  # noqa: E402
 from humanoid_retarget_config import load_config, resolve_path, robot_config, section  # noqa: E402
 from humanoid_retarget_pipeline import (  # noqa: E402
     build_correspondence_dataset,
@@ -63,6 +65,7 @@ def parse_args():
     parser.add_argument("--workers", type=int, default=None)
     parser.add_argument("--correspondence-workers", type=int, default=None)
     parser.add_argument("--retarget-cpu-threads", type=int, default=None, help="OpenMP/BLAS threads allowed per retarget worker.")
+    parser.add_argument("--source-feature-cache-format", choices=("npz", "npy"), default=None, help="Decoupled source handoff: legacy NPZ or read-only memory-mapped NPY arrays.")
     parser.add_argument("--retarget-gpus", type=str, default=None, help="Comma-separated GPU ids, 'auto', or 'none' for retarget workers.")
     parser.add_argument("--correspondence-devices", type=str, default=None, help="Comma-separated CUDA device indices assigned round-robin to correspondence templates.")
     parser.add_argument("--output-root", type=Path, default=None)
@@ -640,6 +643,15 @@ def set_bar_state(progress_bar, total: int, done: int, description: str | None =
     progress_bar.refresh()
 
 
+def validate_unique_outputs(entries):
+    seen = {}
+    for entry in entries:
+        output = str(Path(entry["out_path"]).resolve())
+        if output in seen:
+            raise ValueError(f"Batch output collision: {seen[output]} and {entry['motion_file']} map to {output}")
+        seen[output] = str(entry["motion_file"])
+
+
 def run_one(task: dict[str, Any], print_lock: threading.Lock, progress_bar=None):
     worker = task["worker"]
     index = task["index"]
@@ -703,6 +715,7 @@ def run_one(task: dict[str, Any], print_lock: threading.Lock, progress_bar=None)
             else:
                 with print_lock:
                     print(f"{prefix} {filtered}")
+    proc.stdout.close()
     code = proc.wait()
     if code != 0:
         progress_total = (progress_bar.total or 1) if progress_bar is not None else 1
@@ -720,7 +733,7 @@ def run_one(task: dict[str, Any], print_lock: threading.Lock, progress_bar=None)
             print(f"{prefix} done {out_path}")
     source_feature_cache = task.get("source_feature_cache")
     if source_feature_cache:
-        Path(source_feature_cache).unlink(missing_ok=True)
+        remove_cache(source_feature_cache)
     return {"status": "ok", "motion": str(motion_file), "out": str(out_path)}
 
 
@@ -1094,6 +1107,12 @@ def main():
         return
 
     decoupled_source_preprocess = bool(batch_retarget.get("decoupled_source_preprocess", False))
+    source_cache_format = args.source_feature_cache_format or str(batch_retarget.get("source_feature_cache_format", "npz"))
+    if source_cache_format not in {"npz", "npy"}:
+        raise ValueError("source_feature_cache_format must be npz or npy")
+    if source_cache_format == "npy" and not decoupled_source_preprocess:
+        raise ValueError("NPY source cache requires decoupled_source_preprocess=true")
+    source_cache_run_id = uuid.uuid4().hex
     source_feature_workers_per_gpu = max(1, int(batch_retarget.get("source_feature_workers_per_gpu", 2)))
     source_feeder_devices = [
         gpu_id
@@ -1114,6 +1133,7 @@ def main():
             atexit.register(source_cache_tmp.cleanup)
             source_cache_root = Path(source_cache_tmp.name)
 
+    validate_unique_outputs(clip_entries)
     tasks = []
     for entry in clip_entries:
         idx = int(entry["index"])
@@ -1166,7 +1186,10 @@ def main():
         source_feature_cache = None
         preprocess_argv = None
         if decoupled_source_preprocess:
-            source_feature_cache = source_cache_root / f"{stem}_{robot_name}.source_features.npz"
+            if source_cache_format == "npy":
+                source_feature_cache = source_cache_root / f"{stem}_{robot_name}.{source_cache_run_id}.{idx}.npycache"
+            else:
+                source_feature_cache = source_cache_root / f"{stem}_{robot_name}.source_features.npz"
             cmd.extend(["--source-feature-cache", str(source_feature_cache)])
             preprocess_argv = [
                 *cmd[2:],
@@ -1314,6 +1337,7 @@ def main():
         "decoupled_source_preprocess": decoupled_source_preprocess,
         "source_feature_feeders": len(source_feeder_devices) if decoupled_source_preprocess else 0,
         "source_feature_workers_per_gpu": source_feature_workers_per_gpu,
+        "source_feature_cache_format": source_cache_format,
         "stream_chunk_frames": int(batch_retarget.get("stream_chunk_frames", 0)),
         "results": sorted(results, key=lambda item: item["motion"]),
     }

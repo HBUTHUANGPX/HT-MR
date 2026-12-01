@@ -374,6 +374,10 @@ large-scale retargeting.
 | `--retarget-gpus` | Control GPU assignment. |
 | `--force-retarget` | Rebuild existing results. |
 
+For decoupled GPU preprocessing, optional `--source-feature-cache-format npy`
+uses read-only memory-mapped source arrays. The default remains NPZ; see
+[configuration, validation and memory limits](docs/batch_source_cache.md).
+
 Results are saved under `output/batch_retarget/<robot-name>/`;
 `batch_summary.json` records each clip status.
 
