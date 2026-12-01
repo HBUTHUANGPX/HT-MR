@@ -10,6 +10,7 @@
 #include <iostream>
 #include <limits>
 #include <map>
+#include <numeric>
 namespace umr {
 namespace {
 BodyOutput source_motion(BodyRuntime &runtime,
@@ -17,6 +18,38 @@ BodyOutput source_motion(BodyRuntime &runtime,
                          const SmplMotion &motion,
                          const std::vector<int32_t> &frames,
                          const BodyBatchOptions &options) {
+  if (motion.nr_sequence) {
+    auto &sequence = *motion.nr_sequence;
+    if (!sequence.asset || !sequence.bvh)
+      throw Error("ValueError", "NR source not initialized");
+    size_t vertices = 0, bones = 0;
+    for (auto &[key, value] : *sequence.asset) {
+      if (key == "positions")
+        vertices = value.shape[0];
+      if (key == "bone_parents")
+        bones = value.shape[0];
+    }
+    std::vector<int32_t> ids(vertices);
+    std::iota(ids.begin(), ids.end(), 0);
+    auto world = nr_bone_world_matrices(*sequence.asset, *sequence.bvh, frames);
+    auto points = nr_skin_vertices(*sequence.asset, world, frames.size(), ids);
+    std::vector<Float3> joints(frames.size() * bones);
+    for (size_t f = 0; f < frames.size(); ++f)
+      for (size_t b = 0; b < bones; ++b)
+        for (int k = 0; k < 3; ++k)
+          joints[f * bones + b][k] =
+              float(world[(f * bones + b) * 16 + k * 4 + 3]) * .01f;
+    BodyOutput out;
+    out.vertices = at::from_blob(points.data(),
+                                 {int64_t(frames.size()), int64_t(vertices), 3},
+                                 at::kFloat)
+                       .clone();
+    out.joints =
+        at::from_blob(joints.data(),
+                      {int64_t(frames.size()), int64_t(bones), 3}, at::kFloat)
+            .clone();
+    return out;
+  }
   if (!motion.soma_sequence)
     return runtime.motion(model, motion, frames, options);
   if (!motion.soma_template)
@@ -367,7 +400,7 @@ Cache build_smpl_full_features(
     const MeshBinding &binding, const std::vector<int> &parts,
     const std::vector<int> &selected, const std::vector<Float3> &robot_normals,
     const SourceFeatureOptions &options, std::optional<double> stream_ground) {
-  if (motion.nr_sequence) {
+  if (motion.nr_sequence && options.nr_uniform) {
     auto &sequence = *motion.nr_sequence;
     if (!sequence.asset || !sequence.bvh)
       throw Error("ValueError", "NR source not initialized");

@@ -626,13 +626,14 @@ void run_pipeline(const Value &config, const Value &options,
   if (stage == "all" || stage == "build")
     build();
   if (stage == "all" || stage == "train") {
-    if (!dry)
+    if (!dry && (!get(options, "native_nr").truth() || !fs::exists(dataset)))
       build();
     train();
   }
   if (stage == "all" || stage == "retarget") {
     if (!dry && (!fs::exists(slots) || !compatible(slots, config, d, true))) {
-      build();
+      if (!get(options, "native_nr").truth() || !fs::exists(dataset))
+        build();
       train();
     }
     retarget();

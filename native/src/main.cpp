@@ -1,3 +1,4 @@
+#include "umr/nr_pipeline.hpp"
 #ifdef UMR_GRAIL_ASSETS
 #include "umr/grail_asset_cli.hpp"
 #endif
@@ -163,6 +164,9 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_PIPELINE
+    if(argc>=4&&std::string_view(argv[1])=="nr-pipeline"&&std::string_view(argv[2])=="--root"){
+      umr::execute_nr_pipeline(umr::parse_nr_pipeline_arguments(std::vector<std::string>(argv+4,argv+argc),argv[3]),argv[3]);return 0;
+    }
     if (argc >= 4 && std::string_view(argv[1]) == "adapt-pipeline" &&
         std::string_view(argv[2]) == "--root") {
       auto cli = std::vector<std::string>(argv + 4, argv + argc);

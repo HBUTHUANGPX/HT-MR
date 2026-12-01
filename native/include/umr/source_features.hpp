@@ -12,6 +12,7 @@ struct SourceFeatureOptions {
   int chunk_frames = 300;
   int maximum_part = 19;
   double scale = 1., mat_height = 0., ground_snap = .005;
+  bool nr_uniform = true;
   bool ground_align = false, ground_contacts = true, self_contacts = true,
        normal_rotations = true;
   std::vector<std::string> contact_modes{"threshold_global_topk",

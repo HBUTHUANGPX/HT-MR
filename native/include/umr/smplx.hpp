@@ -12,13 +12,16 @@ class SmplxModel {
       weights_, faces_, landmark_faces_, landmark_bary_, extra_joints_;
   std::vector<int64_t> parent_ids_;
   at::Device device_;
+  std::string model_type_;
 
 public:
   explicit SmplxModel(const std::filesystem::path &npz,
                       at::Device device = at::kCPU,
-                      std::string gender = "neutral");
+                      std::string gender = "neutral",
+                      std::string model_type = "smplx");
   BodyOutput forward(at::Tensor betas, at::Tensor pose,
                      at::Tensor translation) const;
+  int64_t num_betas() const { return shapedirs_.size(2); }
   const at::Tensor &faces() const { return faces_; }
 };
 } // namespace umr

@@ -729,3 +729,67 @@ full orchestration remain unfinished.
   semantics, streaming legacy path, broader FBX transformations/deformers/errors,
   remaining model/LAFAN and visualization/distribution gates. Still 0/10 whole
   workflow groups accepted; this checkpoint is not final delivery.
+
+### Dedicated NR wrapper in progress (after b64bb9b)
+
+- Added native nr-pipeline config merge, CLI overrides, suffix/key selection,
+  runtime config, stage dispatch, stale-result checks through base compatibility,
+  and minimal NR metadata patch. Three config cases match the original exactly.
+- Dedicated wrapper cold build/train/retarget matches six artifacts and warm
+  reuse. Seventeen stage/force/dry-run/invalid-input cases match behavior (view
+  exercised only with view disabled or dry-run; rendering remains unfinished).
+- Found and corrected improper cross-entrypoint substitution: NR retarget-batch
+  had used full NR uniform setup. It now follows original legacy semantic-label
+  dependency checks; actual fixture reproduces missing SMPLX_NEUTRAL.pkl
+  AssertionError instead of publishing a false success. Valid small-topology
+  legacy NR/SMPL transfer remains an explicit unfinished branch. Added generic
+  NR full-vertex path and separate uniform option; further verification pending.
+- Dedicated NR wrapper isolated cold workflow also matches all six artifacts;
+  runtime Python/Node are unavailable. Sparse categorical transfer now reads the
+  raw model_transfer.zip member and CSR/CSC/COO pickle structures natively.
+  Twenty-one tests pass, including stored/deflated ZIP, signed/NaN weights,
+  duplicates, and cancellation. Stable sorting initially changed 31/128 labels;
+  fixed to the pinned SciPy std::sort and duplicate summation order. Broad
+  integer/complex and other sparse layouts remain unaccepted.
+
+### SMPL family raw asset work in progress
+
+- Retrieved original SMPL, SMPLH and SMPL-X PKL assets from the user-authorized
+  ModelScope revision 75ec396f444f511b958fac5e0fef86d93d35faf9; SHA-256 verified.
+  Files remain in the staging deps directory, not the frozen oracle repo.
+- Added native SMPL/SMPLH model selection, LBS shape/pose/joint branches,
+  CSC/CSR model regressors and bare Chumpy array-state decoding. No interpreter
+  or user preconversion. SMPLH retains 16 shape coefficients on the actual
+  asset, matching the original warning/behavior; explicit 10-coefficient input
+  must retain its original failure rather than silently truncate the model.
+- Initial SMPL zero-pose mismatch (~2.98e-8) traced to SciPy CSC.toarray default
+  Fortran layout versus native row-major. Preserve original strides to retain
+  ATen einsum reduction dispatch. Strict rerun currently pending.
+- Offline SMPL oracle alone uses separately installed Chumpy/six plus NumPy and
+  inspect compatibility aliases. The frozen original production environment
+  still lacks Chumpy and retains that dependency failure. Do not conflate
+  this diagnostic oracle with an unchanged-environment success claim.
+- Rechecked LAFAN provenance: original measured input was the repository's
+  bundled dance1_subject2.npz, not a locally executed BVH-to-SMPL-X converter.
+  Root-velocity correlation establishes frame alignment only. Raw BVH fitting
+  remains a separate unfinished input-contract gate, not an existing exact
+  conversion result that can be assumed reproducible.
+- SMPL-family rerun passes 12 CPU and 12 CUDA model cases (zero/random pose,
+  batches 1/3). The CSC layout correction restores byte-exact SMPL outputs.
+- Dataset oracle passes 11 successful cases ×31 fields plus the original SMPLH
+  explicit-10-beta rejection with no published result. Source/model order,
+  centers and curvature-weighted sampling included. Three ELF-only cold dataset
+  runs (SMPL, SMPLH, raw-PKL SMPL-X) each match all 31 fields; no Python available.
+  Eight CTests pass. Reports saved under docs/native_full_evidence/smpl_family.
+- Retarget dispatch audit caught another existing asymmetry: non-SOMA/non-NR
+  templates use SMPL-X regardless of the dataset model type. Added differential
+  test; original completes but native rejected template.type=smpl. Removing the
+  extra native rejection, retaining actual SMPL-X dispatch; rerun pending.
+- Retarget dispatch rerun passes: configured SMPL and SMPLH template types each
+  match all 12 final fields using the original SMPL-X body dispatch.
+- Independent checkpoint review found missing sparse-model boundary validation.
+  Added required-state/shape/1D-array/pointer/index checks before raw access;
+  20 damaged CSR/CSC input tests now exit normally with an error and no result.
+  Twelve normal CPU model cases remain byte-exact. Read-only re-review confirms
+  the unsafe accesses are guarded and CSC layout remains unchanged.
+- This checkpoint still accepts 0/10 whole workflow groups. No speed claim.

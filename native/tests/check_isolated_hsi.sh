@@ -52,6 +52,12 @@ if [[ "$mode" == adapt-pipeline ]]; then
  rm -rf "$output/fixture/output"
  args+=(--ro-bind "$root/static/adapt_correspondence_viewer" "$root/static/adapt_correspondence_viewer")
  command=(adapt-pipeline --root "$root" --config "$fixture/config.json" --stage all --skip-view)
+elif [[ "$mode" == nr-wrapper ]]; then
+ raw_nr=$(realpath "${11}")
+ mkdir -p "$output/nr_data" "$output/nr_output"
+ args+=(--ro-bind "$raw_nr" "$raw_nr" --ro-bind "$root/humanoid_retarget_defaults_nr.json" "$root/humanoid_retarget_defaults_nr.json")
+ args+=(--bind "$output/nr_data" "$root/data" --bind "$output/nr_output" "$root/output")
+ command=(nr-pipeline --root "$root" --config "$fixture/config.json" --defaults "$root/humanoid_retarget_defaults_nr.json" --out "$fixture/result.npz" --stage all --skip-view)
 elif [[ "$mode" == nr-pipeline ]]; then
  raw_nr=$(realpath "${11}")
  rm -rf "$output/fixture/output"

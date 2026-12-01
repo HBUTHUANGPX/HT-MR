@@ -220,7 +220,7 @@ std::optional<Sample> human_sample(const Value &spec, const std::string &gender,
                                    const std::filesystem::path &root,
                                    const SomaRaw *soma_sequence = nullptr) {
   auto type = text(spec, "type", "smplx");
-  if (type != "smplx" && type != "soma")
+  if (type != "smplx" && type != "soma" && type != "smpl" && type != "smplh")
     throw Error("ValueError",
                 "Native correspondence model path pending: " + type);
   auto path = resolve_path(
@@ -248,7 +248,9 @@ std::optional<Sample> human_sample(const Value &spec, const std::string &gender,
       soma_names.push_back(name.text);
   } else
     try {
-      SmplxModel model(path, at::kCPU, gender);
+      SmplxModel model(path, at::kCPU, gender, type);
+      if (!beta || beta->kind == Value::Kind::Null)
+        b = at::zeros({model.num_betas()}, at::kFloat);
       body = model.forward(b.unsqueeze(0), at::zeros({1, 66}, at::kFloat),
                            at::zeros({1, 3}, at::kFloat));
       sample.vertices = body.vertices[0].contiguous();
@@ -498,8 +500,13 @@ void build_correspondence_dataset(const Value &config,
     expected = t.name;
   if (std::none_of(samples.begin(), samples.end(),
                    [&](auto &s) { return s.name == expected; }))
-    throw Error("RuntimeError",
-                "Required human template could not be built: " + expected);
+    throw Error(
+        "RuntimeError",
+        "Required human template '" + expected +
+            "' could not be built. "
+            "Robot sampling was not started and no correspondence dataset "
+            "was written. Check the configured SMPL/SMPL-X model path and "
+            "template gender/betas.");
   auto pose = t.type == "soma" ? "tpose" : text(robot, "sample_pose", "tpose");
   auto qpos = sample_qpos(robot, pose);
   auto retarget_center = text(robot, "point_cloud_center"),

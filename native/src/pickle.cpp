@@ -320,6 +320,15 @@ class Reader {
         return a[0];
       throw Error("ValueError", "unsupported bytes constructor arguments");
     }
+    if (name == "copy_reg._reconstructor" || name == "copyreg._reconstructor") {
+      if (a.size() != 3 || a[0]->kind != K::Global ||
+          (a[1]->text != "__builtin__.object" &&
+           a[1]->text != "builtins.object"))
+        throw Error("ValueError", "unsupported pickle reconstructor base");
+      auto n = node(K::Instance, a[0]->text);
+      n->items.push_back(args);
+      return n;
+    }
     if (name == "collections.OrderedDict") {
       auto n = node(K::Dict);
       if (!a.empty())

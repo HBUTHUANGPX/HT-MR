@@ -266,7 +266,27 @@ passes in an ELF/assets-only filesystem with no Python or Node available.
 Module-specific HSI normal-cost defaults are now applied before user overrides;
 12 default/schema/override cases match the original modules.
 
-This does **not** accept the entire NR workflow. Its specialized `nr-pipeline`
-wrapper, streaming behavior, broader FBX/error cases and interactive rendering
-still require migration/verification. Whole-workflow acceptance and final speed
+The dedicated `nr-pipeline` wrapper now covers config merge, stages, force and
+reuse behavior: cold and isolated workflows match six artifacts; 17 stage/error
+cases pass. Streaming follows the original legacy semantic-label path rather
+than substituting uniform full-source behavior. Its missing-model failure is
+preserved; valid streaming topology coverage remains unfinished. Sparse transfer
+reads raw ZIP/CSR/CSC/COO with 21 differential cases.
+
+This does **not** accept the entire NR workflow. Broader streaming topology,
+FBX/error cases and interactive rendering still require migration/verification. Whole-workflow acceptance and final speed
 comparison remain open. Evidence: `docs/native_full_evidence/nr/`.
+
+
+## Raw SMPL-family model checkpoint
+
+Native correspondence construction now reads original SMPL PKL (including bare
+Chumpy array state and CSC regressors), SMPLH NPZ and SMPL-X PKL. Model tests
+match 12 CPU and 12 CUDA cases exactly. Eleven dataset cases match all 31 fields;
+one preserves the original SMPLH 16-versus-10-beta failure without publishing a
+result. Each model also passes cold construction in an ELF/assets-only root.
+
+The SMPL diagnostic oracle has separate Chumpy/six compatibility dependencies;
+the frozen baseline environment itself still lacks Chumpy. No such dependency
+is required by native execution. This is model/dataset evidence, not complete
+workflow or performance acceptance. See `docs/native_full_evidence/smpl_family/`.

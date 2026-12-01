@@ -1,6 +1,7 @@
 #include "umr/source_setup.hpp"
 #include "umr/composite_racket.hpp"
 #include "umr/config.hpp"
+#include "umr/label_transfer.hpp"
 #include "umr/local_regions.hpp"
 #include "umr/nr_fbx.hpp"
 #include "umr/nr_source.hpp"
@@ -91,6 +92,8 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   std::vector<Float3> vertices, joints;
   bool soma = out.motion.model_type == "soma",
        nr = bool(out.motion.nr_sequence);
+  bool nr_legacy = nr && args.find("native_batch_source") &&
+                   args.find("native_batch_source")->truth();
   if (nr) {
     out.model_type = "nr_fbx";
     auto &sequence = *out.motion.nr_sequence;
@@ -149,10 +152,8 @@ SmplSourceSetup prepare_smpl_source(Value &args,
     out.template_vertices = vertices;
     out.template_joints = joints;
   } else {
-    if (type != "smplx")
-      throw Error("ValueError",
-                  "Native source setup has not yet migrated source type: " +
-                      type);
+    // The original retarget entrypoint always uses SMPL-X here, even when
+    // template.type is smpl/smplh. Dataset construction has separate dispatch.
     at::Tensor beta;
     bool use_betas = boolean(template_cfg.find("use_betas"), true),
          use_gender = boolean(template_cfg.find("use_gender"), true);
@@ -266,7 +267,7 @@ SmplSourceSetup prepare_smpl_source(Value &args,
     throw Error("ValueError", "Source and robot slot counts differ");
   BodySegments segments;
   segments.configure(config);
-  if (nr) {
+  if (nr && !nr_legacy) {
     auto cfg = config_section(config_section(config, "solver"), "body_segment");
     int total = 0;
     for (auto &segment : segments.segments())
@@ -374,6 +375,49 @@ SmplSourceSetup prepare_smpl_source(Value &args,
       out.parts = segments.label_soma_nearest(out.binding.points,
                                               centered.joints, out.joint_names);
     }
+  } else if (nr_legacy) {
+    auto labels = face_parts();
+    int maximum = -1;
+    for (auto &face : out.faces)
+      for (int vertex : face)
+        maximum = std::max(maximum, vertex);
+    if (maximum + 1 == 10475 && out.faces.size() == labels.size()) {
+      out.parts = segments.label_slots(labels, out.binding);
+    } else {
+      if (labels.size() != 20908)
+        throw Error("ValueError",
+                    "Expected SMPL-X 55-class segmentation faces=20908, got " +
+                        std::to_string(labels.size()) + ".");
+      auto path = root / "smpl/SMPLX_NEUTRAL.pkl";
+      if (!fs::exists(path))
+        throw Error("AssertionError",
+                    "Path " + path.string() + " does not exist!");
+      SmplxModel model(path, at::kCPU, "neutral");
+      auto model_faces = values<Face>(tensor_array(model.faces().to(at::kInt)));
+      if (model_faces.size() != labels.size())
+        throw Error("ValueError",
+                    "SMPL-X model faces=" + std::to_string(model_faces.size()) +
+                        " does not match segmentation faces=" +
+                        std::to_string(labels.size()) + ".");
+      if (maximum + 1 > 10475)
+        throw Error("ValueError",
+                    "Template faces reference " + std::to_string(maximum + 1) +
+                        " vertices, which is not compatible with SMPL (6890) "
+                        "or SMPLX (10475) body segment labels.");
+      std::vector<std::array<int, 18>> votes(10475);
+      for (size_t i = 0; i < model_faces.size(); ++i)
+        if (labels[i] > 0)
+          for (int vertex : model_faces[i])
+            ++votes.at(vertex).at(labels[i]);
+      std::vector<int> vertex_labels;
+      for (auto &vote : votes)
+        vertex_labels.push_back(std::max_element(vote.begin(), vote.end()) -
+                                vote.begin());
+      if (maximum + 1 <= 6890)
+        vertex_labels = load_smpl_transfer_labels(root, vertex_labels);
+      out.parts = segments.label_slots(
+          majority_face_labels(out.faces, vertex_labels), out.binding);
+    }
   } else if (nr) {
     out.parts.assign(out.binding.face_ids.size(), 0);
   } else {
@@ -424,7 +468,7 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   out.selected = segments.sample(out.parts, number(args, "seed"));
   out.point_costs = segments.costs(out.parts, false);
   out.normal_costs = segments.costs(out.parts, true);
-  if (nr) {
+  if (nr && !nr_legacy) {
     out.selected.resize(out.parts.size());
     std::iota(out.selected.begin(), out.selected.end(), 0);
     double pc = 0., nc = 0.;
@@ -445,6 +489,7 @@ SmplSourceSetup prepare_smpl_source(Value &args,
     args.set("self_contact_map_cost", Value::floating(0.));
   }
   auto &o = out.options;
+  o.nr_uniform = !nr_legacy;
   o.maximum_part = 0;
   for (const auto &segment : segments.segments())
     o.maximum_part = std::max(o.maximum_part, segment.id);
