@@ -44,6 +44,8 @@ Latest compatibility changes and versioned evidence: [2026-12-02 continuation](.
 
 Current targeted optimization and full mixed-motion evidence: [source-contact grouping reuse](../docs/native_source_contact_optimization.md).
 
+Matched Python / cpp / cpp_core / full-native timing: [five-round full G1 benchmark](../docs/unified_backend_benchmark.md).
+
 ## Native commands
 
 ```sh

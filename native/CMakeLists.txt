@@ -269,6 +269,14 @@ if(TARGET umr-source-setup)
   add_test(NAME local_region_calibration_boundaries COMMAND umr-test-local-regions)
 endif()
 if(TARGET umr-retarget)
+  add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/unified_retarget.cpp"
+    COMMAND "${CMAKE_COMMAND}" -DINPUT=${CMAKE_CURRENT_SOURCE_DIR}/src/retarget.cpp
+      -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/unified_retarget.cpp
+      -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/unified_timer.cmake"
+    DEPENDS src/retarget.cpp tests/unified_timer.cmake VERBATIM)
+  add_executable(umr-test-unified-retarget tests/warm_retarget.cpp
+    "${CMAKE_CURRENT_BINARY_DIR}/unified_retarget.cpp")
+  target_link_libraries(umr-test-unified-retarget PRIVATE umr-retarget)
   add_executable(umr-test-warm-retarget tests/warm_retarget.cpp)
   target_link_libraries(umr-test-warm-retarget PRIVATE umr-retarget)
   add_executable(umr-test-full-source tests/full_source.cpp)
