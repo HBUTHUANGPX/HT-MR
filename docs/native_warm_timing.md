@@ -66,3 +66,14 @@ column is a stage metric, not an end-to-end speedup. Pure solve time is not the
 whole warm retarget call.
 
 Cold/warm batch, one/many trajectories and 1/2/4 workers remain pending.
+
+## QP counts for the successful full-motion cases
+
+The unchanged frame loop executes `max(1, frame_iters)` QPs with no early exit;
+the first frame of each direction uses `pose_init_iters` when positive. Thus the
+successful G1 case (1 iteration, 15 initial) performs
+`2 * (15 + 3944 * 1) = 7918` QPs, and PiPlus (3 iterations, 60 initial) performs
+`60 + 5770 * 3 = 17370` QPs. These counts are derived from the verified completed
+frame calls, recorded configs and fixed loop bounds, not a separately sampled
+solver-counter measurement. Failed trajectories must not use this formula for
+uncompleted frames.

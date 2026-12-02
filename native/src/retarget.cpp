@@ -63,6 +63,18 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
         "retarget_body_segment_surface, retarget_body_segment_surface_hoi_hsi");
   args.set("native_full_source", Value::logical(!cached && !batch_source));
   auto setup = prepare_smpl_source(args, root);
+  if (batch_source && args.find("prepare_source_cache_only") &&
+      args.find("prepare_source_cache_only")->truth()) {
+    if (!cached)
+      throw Error("ValueError",
+                  "--prepare-source-cache-only requires --source-feature-cache");
+    BodyRuntime runtime;
+    build_smpl_source_features(
+        cache_filename, runtime, text(args, "smplx_model_dir"), setup.motion,
+        setup.frames, setup.reference, setup.faces, setup.binding, setup.parts,
+        setup.selected, setup.options);
+    return;
+  }
   Cache arrays;
   std::optional<ProfileStage> cache_profile;
   if (cached)
