@@ -51,24 +51,12 @@ non_adjacent_source_pairs(const std::vector<int> &parts,
     }
   return out;
 }
-std::pair<SourceContact, SourceContact>
-source_self_contacts(const std::vector<Float3> &frame,
-                     const std::vector<int> &parts,
-                     const std::vector<std::array<int, 2>> &pairs,
-                     const SourceContactOptions &options) {
-  std::vector<float> distances;
-  std::map<std::pair<int, int>, std::vector<size_t>> groups;
-  for (size_t i = 0; i < pairs.size(); ++i) {
-    auto pair = pairs[i];
-    auto &a = frame.at(pair[0]);
-    auto &b = frame.at(pair[1]);
-    float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
-    distances.push_back(std::sqrt((x * x + y * y) + z * z));
-    int pa = parts.at(pair[0]), pb = parts.at(pair[1]);
-    if (pa > pb)
-      std::swap(pa, pb);
-    groups[{pa, pb}].push_back(i);
-  }
+namespace {
+std::pair<SourceContact, SourceContact> evaluate_contacts(
+    const std::vector<float> &distances,
+    const std::vector<std::array<int, 2>> &pairs,
+    const std::map<std::pair<int, int>, std::vector<size_t>> &groups,
+    const SourceContactOptions &options) {
   auto ordered = [&](const std::vector<size_t> &ids) {
     std::vector<double> values;
     for (auto id : ids)
@@ -119,6 +107,52 @@ source_self_contacts(const std::vector<Float3> &frame,
   }
   return {threshold, clearance};
 }
+} // namespace
+std::pair<SourceContact, SourceContact>
+source_self_contacts(const std::vector<Float3> &frame,
+                     const std::vector<int> &parts,
+                     const std::vector<std::array<int, 2>> &pairs,
+                     const SourceContactOptions &options) {
+  std::vector<float> distances;
+  std::map<std::pair<int, int>, std::vector<size_t>> groups;
+  for (size_t i = 0; i < pairs.size(); ++i) {
+    auto pair = pairs[i];
+    auto &a = frame.at(pair[0]);
+    auto &b = frame.at(pair[1]);
+    float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    distances.push_back(std::sqrt((x * x + y * y) + z * z));
+    int pa = parts.at(pair[0]), pb = parts.at(pair[1]);
+    if (pa > pb)
+      std::swap(pa, pb);
+    groups[{pa, pb}].push_back(i);
+  }
+  return evaluate_contacts(distances, pairs, groups, options);
+}
+PreparedSourceContacts::PreparedSourceContacts(
+    const std::vector<int> &parts,
+    const std::vector<std::array<int, 2>> &pairs) : pairs_(pairs) {
+  for (size_t i = 0; i < pairs_.size(); ++i) {
+    auto pair = pairs_[i];
+    int pa = parts.at(pair[0]), pb = parts.at(pair[1]);
+    if (pa > pb)
+      std::swap(pa, pb);
+    groups_[{pa, pb}].push_back(i);
+  }
+}
+std::pair<SourceContact, SourceContact> PreparedSourceContacts::evaluate(
+    const std::vector<Float3> &frame,
+    const SourceContactOptions &options) const {
+  std::vector<float> distances;
+  for (size_t i = 0; i < pairs_.size(); ++i) {
+    auto pair = pairs_[i];
+    auto &a = frame.at(pair[0]);
+    auto &b = frame.at(pair[1]);
+    float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    distances.push_back(std::sqrt((x * x + y * y) + z * z));
+  }
+  return evaluate_contacts(distances, pairs_, groups_, options);
+}
+
 SourceContact merge_source_contacts(const std::vector<SourceContact> &groups) {
   SourceContact out;
   std::map<std::array<int, 2>, size_t> indices;

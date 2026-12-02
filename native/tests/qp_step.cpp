@@ -1,5 +1,6 @@
 #include "umr/qp_step.hpp"
 #include "umr/array.hpp"
+#include "umr/profile.hpp"
 #include <cstring>
 #include <fstream>
 #include <iostream>
@@ -51,7 +52,10 @@ int main(int argc, char **argv) {
       group.label = g.find("label")->text;
       input.groups.push_back(group);
     }
-    auto result = umr::solve_qp_step(input);
+    auto result = [&] {
+      umr::ProfileRun profile;
+      return umr::solve_qp_step(input);
+    }();
     auto &p = result.problem;
     std::vector<uint32_t> kinds;
     std::vector<size_t> dims;

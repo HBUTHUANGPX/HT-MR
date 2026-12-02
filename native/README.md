@@ -42,6 +42,8 @@ not silently substitute the cache path for uncached processing.
 
 Latest compatibility changes and versioned evidence: [2026-12-02 continuation](../docs/native_continuation_20261202.md).
 
+Current targeted optimization and full mixed-motion evidence: [source-contact grouping reuse](../docs/native_source_contact_optimization.md).
+
 ## Native commands
 
 ```sh

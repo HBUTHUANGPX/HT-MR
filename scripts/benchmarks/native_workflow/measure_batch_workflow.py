@@ -8,7 +8,13 @@ microbenchmarks. One pair is an observation only; use >=5 pairs for speed claims
 import argparse,json,os,subprocess,time
 from pathlib import Path
 import numpy as np
-p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--native',type=Path,required=True);p.add_argument('--config',type=Path,required=True);p.add_argument('--slots',type=Path,required=True);p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--pairs',type=int,default=1);p.add_argument('--description',required=True);p.add_argument('--clean',action='store_true',help='Wall-only timing without stage profiling');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
+def workload(value):
+ try:
+  jobs,workers=map(int,value.split(':'))
+  if jobs<1 or workers<1:raise ValueError
+  return jobs,workers
+ except ValueError:raise argparse.ArgumentTypeError('expected positive JOBS:WORKERS')
+p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--native',type=Path,required=True);p.add_argument('--config',type=Path,required=True);p.add_argument('--slots',type=Path,required=True);p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--pairs',type=int,default=1);p.add_argument('--description',required=True);p.add_argument('--case',type=workload,action='append',help='Run only selected JOBS:WORKERS cases; repeat to select several');p.add_argument('--clean',action='store_true',help='Wall-only timing without stage profiling');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
 import sys
 sys.path[:0]=[str(a.root/'scripts'),str(a.root)]
 import humanoid_retarget_pipeline as ref
@@ -17,7 +23,7 @@ cfg=a.out/'config.json';cfg.write_text(json.dumps(config,indent=2))
 env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',UMR_BATCH_PROFILE='1')
 if a.clean:env.pop('UMR_BATCH_PROFILE',None)
 report={'measurement_mode':'clean_wall_only' if a.clean else 'observed','protocol':'production batch; existing matched correspondence; cold source-feature cache each run; process startup and full workflow included; no rendering or OS page-cache flush','inputs_description':a.description,'pairs':a.pairs,'cases':[]}
-for count,workers in [(1,1),(4,1),(4,2),(4,4)]:
+for count,workers in (a.case or [(1,1),(4,1),(4,2),(4,4)]):
  d=a.out/f'jobs{count}_workers{workers}';d.mkdir();outputs=d/'output';cache=d/'cache'
  settings={'batch':{'motion_folder':str(a.inputs),'patterns':['*.npz'],'output_root':str(outputs),'temp_config_root':str(d/'configs'),'workers':workers,'retarget_cpu_threads':1,'retarget_gpus':'0','persistent_workers':True,'progress_bars':False},'retarget':{'decoupled_source_preprocess':True,'source_feature_cache_format':'npy','source_feature_workers_per_gpu':1,'source_feature_cache_root':str(cache),'stream_chunk_frames':300},'motion':{'max_frames':0}}
  bf=d/'batch.json';bf.write_text(json.dumps(settings,indent=2));cli=['--config',str(cfg),'--batch-config',str(bf),'--limit',str(count),'--force-retarget'];case={'jobs':count,'workers':workers,'trials':[]};golden=None

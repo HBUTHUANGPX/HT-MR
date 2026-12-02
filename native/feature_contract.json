@@ -10808,6 +10808,13 @@
       "docs/native_full_evidence/dataset_cli/output_paths.json",
       "docs/native_full_evidence/20261202_hsi_reuse_preparation/scope.json",
       "docs/native_full_evidence/2026-12-02-batch-failure-logging/report.json"
-    ]
+    ],
+    "bundle9_checkpoint": "docs/native_full_evidence/deployment_final/scope.json",
+    "mixed_full_e2e_diagnostic": "docs/native_full_evidence/e2e_mixed_diagnostic/report.json",
+    "prepared_contacts_components": "docs/native_full_evidence/prepared_source_contacts/components.json",
+    "prepared_contacts_full_cache": "docs/native_full_evidence/prepared_source_contacts/full_cache.json",
+    "prepared_contacts_full_g1": "docs/native_full_evidence/prepared_source_contacts/full_g1_mixed.json",
+    "prepared_contacts_full_piplus": "docs/native_full_evidence/prepared_contact_regression/piplus_full.json",
+    "prepared_contacts_timing_scope": "docs/native_full_evidence/prepared_source_contacts/timing_scope.json"
   }
 }

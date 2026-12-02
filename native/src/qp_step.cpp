@@ -1,9 +1,11 @@
 #include "umr/qp_step.hpp"
 #include "umr/numerics.hpp"
+#include "umr/profile.hpp"
 #include <algorithm>
 #include <climits>
 #include <cmath>
 #include <numeric>
+#include <optional>
 extern "C" int pack_constraints(int, int, int, const double *, const double *,
                                 const double *, const double *, const uint8_t *,
                                 const int32_t *, const int32_t *,
@@ -11,6 +13,9 @@ extern "C" int pack_constraints(int, int, int, const double *, const double *,
                                 double *, double *) noexcept;
 namespace umr {
 QpStepResult solve_qp_step(const QpStepInput &in) {
+  ProfileStage total_profile("qp_step_total");
+  std::optional<ProfileStage> assembly_profile;
+  assembly_profile.emplace("qp_assembly");
   size_t n = in.variables, m = in.inequality_bounds.size();
   if (n > INT_MAX || m > INT_MAX || in.rows > size_t(PTRDIFF_MAX))
     throw Error("ValueError", "QP dimensions exceed supported index range");
@@ -159,11 +164,19 @@ QpStepResult solve_qp_step(const QpStepInput &in) {
               std::all_of(p.cones.begin(), p.cones.end(), [](const Cone &c) {
                 return c.kind == 1 || c.kind == 2;
               });
-  if (core)
+  assembly_profile.reset();
+  if (core) {
+    ProfileStage legacy_profile("qp_legacy_core");
     result = solve_legacy_core(p);
-  else {
+  } else {
+    std::optional<ProfileStage> initialize_profile;
+    initialize_profile.emplace("qp_solver_initialize");
     Solver solver(p.p, p.q, p.a, p.b, p.cones, settings);
-    result = solver.solve();
+    initialize_profile.reset();
+    {
+      ProfileStage solve_profile("qp_solver_solve");
+      result = solver.solve();
+    }
   }
   if (result.status != "Solved" && result.status != "AlmostSolved")
     throw Error("RuntimeError",

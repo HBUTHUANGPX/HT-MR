@@ -48,6 +48,16 @@ Measured deployment checks (correctness, not performance):
 
 Evidence is in `docs/native_full_evidence/deployment`. Cold/capture evidence uses
 the first bundle; the full G1 check also includes the later NPZ member fix.
-Final batch/other-source bundle acceptance and complete clean speed trials remain
-open. Preserve version/ABI pins from `native/dependencies.json`; the bundle is
-not a claim of arbitrary-host or arbitrary-driver numerical equivalence.
+Final package alignment is recorded in `docs/native_full_evidence/deployment_final`:
+bundle9 uses the binary built from commit `81e90e6935d855e00d71cb5593d5fb69f0101f51`.
+All 761 tracked native files were hash-compared with the build workspace; the
+only initially stale file was the non-compiled feature contract, synchronized
+before packaging. Binary hashes and the bundle file-manifest hash are recorded.
+A fresh isolated 256-point dataset, three CUDA training epochs and 12-frame G1
+run matched all six existing oracle artifacts, including checkpoint contents.
+Fresh outputs were mounted at the oracle's logical paths to preserve metadata;
+the oracle payload itself was not exposed to the isolated process. The trace
+recorded no Python/venv access. This final check is correctness evidence, not a
+new performance measurement or a repeat of every earlier source/viewer test.
+Preserve version/ABI pins from `native/dependencies.json`; the bundle is not a
+claim of arbitrary-host or arbitrary-driver numerical equivalence.

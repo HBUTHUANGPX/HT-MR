@@ -104,13 +104,14 @@ Cache finish_source_features(Cache payload,
   std::vector<SourceContact> maps(total);
   size_t maximum = 0;
   if (options.self_contacts) {
+    ProfileStage contact_profile("source_self_contacts");
     auto candidates =
         non_adjacent_source_pairs(parts, selected, options.maximum_part);
+    PreparedSourceContacts prepared(parts, candidates);
     for (size_t f = 0; f < total; ++f) {
       std::vector<Float3> frame(source_points.begin() + f * slots,
                                 source_points.begin() + (f + 1) * slots);
-      auto [threshold, clearance] =
-          source_self_contacts(frame, parts, candidates, options.contact);
+      auto [threshold, clearance] = prepared.evaluate(frame, options.contact);
       std::vector<SourceContact> groups;
       for (auto &mode : options.contact_modes) {
         if (mode == "threshold_global_topk")
@@ -221,17 +222,20 @@ Cache collect_smpl_batch_features(
     std::vector<std::array<float, 9>> rotations;
     all_slots.reserve(count * slots);
     all_normals.reserve(count * slots);
-    for (size_t f = 0; f < count; ++f) {
-      std::vector<Float3> frame(vertices.begin() + f * vertex_count,
-                                vertices.begin() + (f + 1) * vertex_count);
-      auto surface = source_surface(frame, faces, binding);
-      all_slots.insert(all_slots.end(), surface.points.begin(),
-                       surface.points.end());
-      all_normals.insert(all_normals.end(), surface.normals.begin(),
-                         surface.normals.end());
-      if (options.normal_rotations) {
-        auto r = source_face_rotations(frame, reference, faces, face_ids);
-        rotations.insert(rotations.end(), r.begin(), r.end());
+    {
+      ProfileStage surface_profile("source_surface_binding_and_rotations");
+      for (size_t f = 0; f < count; ++f) {
+        std::vector<Float3> frame(vertices.begin() + f * vertex_count,
+                                  vertices.begin() + (f + 1) * vertex_count);
+        auto surface = source_surface(frame, faces, binding);
+        all_slots.insert(all_slots.end(), surface.points.begin(),
+                         surface.points.end());
+        all_normals.insert(all_normals.end(), surface.normals.begin(),
+                           surface.normals.end());
+        if (options.normal_rotations) {
+          auto r = source_face_rotations(frame, reference, faces, face_ids);
+          rotations.insert(rotations.end(), r.begin(), r.end());
+        }
       }
     }
     store.write("source_slots", start, end,
