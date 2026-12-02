@@ -1,3 +1,6 @@
+#ifdef UMR_LAFAN_CONVERT
+#include "umr/lafan.hpp"
+#endif
 #ifdef UMR_VIEW_RENDER
 #include "umr/view_workflow.hpp"
 #endif
@@ -76,8 +79,10 @@ umr::Value workflow_arguments(const std::vector<std::string> &cli,
 int main(int argc, char **argv) {
   try {
 #ifdef UMR_VIEW_RENDER
-    if (argc >= 4 && std::string_view(argv[1]) == "view" && std::string_view(argv[2]) == "--root") {
-      umr::run_view_workflow(umr::parse_view_arguments({argv+4,argv+argc},argv[3]),argv[3]);
+    if (argc >= 4 && std::string_view(argv[1]) == "view" &&
+        std::string_view(argv[2]) == "--root") {
+      umr::run_view_workflow(
+          umr::parse_view_arguments({argv + 4, argv + argc}, argv[3]), argv[3]);
       return 0;
     }
 #endif
@@ -173,8 +178,13 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_PIPELINE
-    if(argc>=4&&std::string_view(argv[1])=="nr-pipeline"&&std::string_view(argv[2])=="--root"){
-      umr::execute_nr_pipeline(umr::parse_nr_pipeline_arguments(std::vector<std::string>(argv+4,argv+argc),argv[3]),argv[3]);return 0;
+    if (argc >= 4 && std::string_view(argv[1]) == "nr-pipeline" &&
+        std::string_view(argv[2]) == "--root") {
+      umr::execute_nr_pipeline(
+          umr::parse_nr_pipeline_arguments(
+              std::vector<std::string>(argv + 4, argv + argc), argv[3]),
+          argv[3]);
+      return 0;
     }
     if (argc >= 4 && std::string_view(argv[1]) == "adapt-pipeline" &&
         std::string_view(argv[2]) == "--root") {
@@ -366,6 +376,34 @@ int main(int argc, char **argv) {
       std::cout << umr::parse_retarget_arguments(args, argv[3]).json() << '\n';
       return 0;
     }
+#ifdef UMR_LAFAN_CONVERT
+    if (argc >= 2 && std::string_view(argv[1]) == "convert-lafan") {
+      std::filesystem::path input, model, output;
+      std::string type = "smplx";
+      for (int i = 2; i < argc; ++i) {
+        std::string key = argv[i];
+        if (++i == argc)
+          throw umr::Error("ArgumentError", "Missing value for " + key);
+        if (key == "--bvh-file" || key == "--bvh_file")
+          input = argv[i];
+        else if (key == "--model-path" || key == "--smplx_model_path")
+          model = argv[i];
+        else if (key == "--out" || key == "--output_file")
+          output = argv[i];
+        else if (key == "--model-type" || key == "--model_type")
+          type = argv[i];
+        else
+          throw umr::Error("ArgumentError",
+                           "Unknown LAFAN conversion option: " + key);
+      }
+      if (input.empty() || model.empty() || output.empty())
+        throw umr::Error(
+            "ArgumentError",
+            "convert-lafan requires --bvh-file, --model-path and --out");
+      umr::convert_lafan(input, model, output, type);
+      return 0;
+    }
+#endif
     if (argc == 4 && std::string_view(argv[1]) == "copy-cache") {
       auto arrays = umr::load_cache(argv[2]);
       umr::save_cache(argv[3], arrays);

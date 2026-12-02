@@ -973,3 +973,33 @@ remain open; this checkpoint does not close the 0/10 whole-task ledger.
   from default-GPU failure equivalence, not a silent retarget baseline change.
 - Full acceptance ledger remains open: final feature audit, remaining source/GPU
   repeatability gates, PiPlus/batch bundle checks, and five-pair speed matrix.
+
+### Raw LAFAN native conversion in progress
+
+- Native float64 BVH reader/FK matches all six intermediate arrays over 3945
+  frames and 22 bones against the unchanged converter's pinned GMR dependency.
+- Fixed bone-offset mapping initially differs up to 1.33e-15 in float64 poses.
+  RED→GREEN by preserving SciPy quaternion cross-product parentheses and
+  small-angle expression order; every pose64 byte now matches.
+- First centroid conversion fails at model shape multiplication because converter
+  supplies 16 betas while the existing native default uses 10. Added an explicit
+  constructor beta-count parameter only for this call; existing defaults unchanged.
+  Complete converter/output validation is still running; no acceptance yet.
+
+### Raw LAFAN conversion and PiPlus deployment evidence
+
+- Complete 3945-frame SMPL-X and SMPL conversions: five fields each exact.
+  Public suffix handling and directory model lookup verified.
+- Six Euler orders plus missing final row: seven arrays exact; zero frames,
+  unequal row widths and NaN rotations rejected by reference and native.
+- Newly converted full G1 motion: all 12 fields exact with matched output paths.
+  Existing bundled input differs in translation; it remains the unchanged timing
+  baseline. No hidden input replacement.
+- Relocated Python-free package: raw BVH conversion five fields exact; PiPlus
+  full 5771-frame soccer result all 12 fields exact. Timings were traced, so they
+  are excluded from the clean speed matrix.
+- Initial body-family regression command mistakenly selected body-runtime instead
+  of the model-forward test binary; corrected CPU/CUDA regressions tracked
+  separately. Full acceptance and clean timing remain open.
+- Corrected body-family regressions: all 12 CPU and 12 CUDA cases exact;
+  full build plus 11 CTests pass (2.61 s).

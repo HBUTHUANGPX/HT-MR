@@ -18,7 +18,8 @@ public:
   explicit SmplxModel(const std::filesystem::path &npz,
                       at::Device device = at::kCPU,
                       std::string gender = "neutral",
-                      std::string model_type = "smplx");
+                      std::string model_type = "smplx",
+                      int64_t requested_betas = -1);
   BodyOutput forward(at::Tensor betas, at::Tensor pose,
                      at::Tensor translation) const;
   int64_t num_betas() const { return shapedirs_.size(2); }

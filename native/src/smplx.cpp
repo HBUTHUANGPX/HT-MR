@@ -196,7 +196,8 @@ Cache model_pickle_arrays(const std::filesystem::path &path,
 }
 } // namespace
 SmplxModel::SmplxModel(const std::filesystem::path &path, at::Device device,
-                       std::string gender, std::string model_type)
+                       std::string gender, std::string model_type,
+                       int64_t requested_betas)
     : device_(device), model_type_(std::move(model_type)) {
   BodyAsset asset;
   if (model_type_ == "smplx")
@@ -237,6 +238,9 @@ SmplxModel::SmplxModel(const std::filesystem::path &path, at::Device device,
   auto load = [&](const char *key) { return array_tensor(arrays.at(key)); };
   auto shape = load("shapedirs");
   int64_t betas = shape.size(2) < 300 ? shape.size(2) : 10;
+  if (requested_betas >= 0)
+    betas = std::min<int64_t>(requested_betas,
+                              std::min<int64_t>(shape.size(2), 300));
   int64_t expression_start = shape.size(2) < 400 ? 10 : 300;
   shapedirs_ = shape.slice(2, 0, betas).to(at::kFloat).contiguous().to(device_);
   expr_dirs_ = shape.slice(2, expression_start, expression_start + 10)
