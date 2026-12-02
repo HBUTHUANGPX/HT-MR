@@ -19,3 +19,51 @@ Reference: the frozen UMR checkout on the RTX 4060 host, installed Viser 1.1.1, 
 GUI tests caught global order counting and deferred create-props mutation. Initial camera-button color must remain the RGB tuple on the wire, not a visually equivalent CSS hex string. Shared props are carried by `ViserEnvelope::live_props` so moving a create message into the persistent buffer does not freeze it prematurely. `flatten_viser_window()` takes the current props snapshot under the owner's state lock.
 
 Still required: public viewer integration; bootstrap/static browser asset deployment; inbound GUI/camera dispatch; coordinated persistent/per-client delivery, replay and backpressure; full overlay update lifecycle; result-directory clip browser; browser snapshot/render requests, exact image resizing, downloads and recording; standalone deployment audit and end-to-end original comparison. Existing EGL reference self-variation and the full-workflow acceptance gaps remain open. No speedup is claimed by this checkpoint.
+
+## Integrated single/all viewer checkpoint
+
+The public `umr-native view --viewer-backend viser` route now supports a single
+result and `--all`. C++ owns model/overlay updates, inbound GUI/camera events,
+per-client replay/delivery, render requests, PNG snapshots and FFmpeg recording.
+The bundled Viser 1.1.1 browser asset is unchanged (Apache-2.0); JavaScript remains
+the original browser renderer, not a server-side Python fallback.
+
+Additional differential evidence (`docs/native_full_evidence/viser/`):
+
+- Inline MessagePack binary: 14 direct/nested cases, including 1 MiB.
+- Bootstrap: 16 messages; camera handle: 1,000 setters plus 12 rollback errors.
+- Point clouds: initial visibility, empty arrays, NaN, signed zero and reconnect
+  replay. Creation arrays are snapshots; GUI creation props remain shared.
+- Public single viewer: 67 initial messages, camera handshake, 11 GUI actions,
+  three malformed messages (close 1011; server survives). Overlay integration:
+  75 initial messages and the same action/error sequence. G1 plus PiPlus all-mode:
+  647 initial messages and the same sequence. Metadata and array bytes match;
+  UUIDs/run IDs are normalized and network window boundaries are excluded.
+- Delivery: eight reconnects with 400 history messages each; 10,000 updates to
+  one node coalesce to its latest state. Only one write window is outstanding per
+  client. This is not a measured blocked-network memory bound.
+- Image processing: 12 RGB/RGBA/Lanczos cases are byte-exact. PNG/JPEG decoding:
+  27 cases. PNG encoding: 15 cases, including random 2560x1440, whole-file exact.
+  The encoder uses namespaced zlib 1.2.11; JPEG decoding uses the native Pillow
+  libjpeg-turbo 3.2.0 ABI 62 library with matching vendored headers, not Python.
+- Actual WebSocket capture: successful snapshot, supersampling fallback, total
+  failure, recording start/next/stop, simultaneous snapshot/record, pending-render
+  disconnect/reconnect. PNG and two-frame MP4 bytes match. GUI final properties
+  match; transient finishing labels can coalesce differently under asynchronous
+  scheduling. Ordered scene/render/download messages are compared separately.
+- A test caught render requests overtaking current-frame poses. Render delivery
+  now waits for the existing broadcast watermark before private capture requests.
+  Another audit removed a state/render lock inversion. Workers stop and join
+  before transport destruction, including exception unwinding.
+- `native/tests/check_isolated_viser.sh` runs the capture suite in an ELF-only
+  filesystem with no Python interpreter, modules or libpython exposed. Its strace
+  filter passes. The host-side Python driver is only an offline oracle.
+- Actual in-app browser: G1 visible, Next advances 0 to 1, snapshot downloads as
+  a 2560x1440 PNG. This confirms browser execution, not cross-GPU pixel equality.
+- All native targets build; all 10 CTests pass (2.59 seconds). Read-only review
+  found no remaining confirmed high-risk capture issue. A proposed difference
+  about stop-button blocking was withdrawn after checking the original lock scope.
+
+Still unfinished: live result-directory browser, broad deployment/package options,
+remaining whole-workflow parity gates and final trajectory/batch timing. No new
+speedup or complete-migration claim is made.

@@ -169,7 +169,11 @@ struct ViserTransport::Impl::Connection
   ws::stream<tcp::socket> socket;
   beast::flat_buffer buffer;
   http::request<http::string_body> request;
-  std::deque<std::shared_ptr<WireBytes>> outgoing;
+  struct PendingWrite {
+    std::shared_ptr<WireBytes> bytes;
+    std::shared_ptr<std::promise<bool>> completion;
+  };
+  std::deque<PendingWrite> outgoing;
   uint64_t id = 0;
   bool live = false, closed = false;
   Connection(Impl &s, tcp::socket socket)
@@ -186,6 +190,10 @@ struct ViserTransport::Impl::Connection
     if (closed)
       return;
     closed = true;
+    for (auto &entry : outgoing)
+      if (entry.completion)
+        entry.completion->set_value(false);
+    outgoing.clear();
     beast::error_code ignored;
     socket.next_layer().cancel(ignored);
     socket.next_layer().close(ignored);
@@ -333,24 +341,31 @@ struct ViserTransport::Impl::Connection
           }
         });
   }
-  void send(std::shared_ptr<WireBytes> data) {
-    if (closed)
+  void send(std::shared_ptr<WireBytes> data,
+            std::shared_ptr<std::promise<bool>> completion = {}) {
+    if (closed) {
+      if (completion)
+        completion->set_value(false);
       return;
+    }
     bool idle = outgoing.empty();
-    outgoing.push_back(std::move(data));
+    outgoing.push_back({std::move(data), std::move(completion)});
     if (idle)
       write();
   }
   void write() {
-    socket.async_write(
-        asio::buffer(*outgoing.front()),
-        [self = shared_from_this()](beast::error_code e, size_t) {
-          if (e)
-            return self->fail();
-          self->outgoing.pop_front();
-          if (!self->outgoing.empty())
-            self->write();
-        });
+    auto bytes = outgoing.front().bytes;
+    socket.async_write(asio::buffer(*bytes), [self = shared_from_this(), bytes](
+                                                 beast::error_code e, size_t) {
+      if (e || self->closed)
+        return self->fail();
+      auto completion = self->outgoing.front().completion;
+      self->outgoing.pop_front();
+      if (completion)
+        completion->set_value(true);
+      if (!self->outgoing.empty())
+        self->write();
+    });
   }
 };
 void ViserTransport::Impl::accept() {
@@ -401,16 +416,27 @@ ViserTransport::~ViserTransport() { impl_->stop(); }
 int ViserTransport::port() const { return impl_->bound_port; }
 void ViserTransport::send(uint64_t client, Value messages,
                           std::vector<WireBytes> buffers) {
+  (void)send_tracked(client, std::move(messages), std::move(buffers));
+}
+std::future<bool> ViserTransport::send_tracked(uint64_t client, Value messages,
+                                               std::vector<WireBytes> buffers) {
+  auto completion = std::make_shared<std::promise<bool>>();
+  auto result = completion->get_future();
   auto bytes = std::make_shared<WireBytes>(
       encode_viser_window(messages, timestamp(), buffers));
   std::lock_guard posting(impl_->post_mutex);
-  if (impl_->stopping)
-    return;
-  asio::post(impl_->io, [p = impl_, client, bytes] {
+  if (impl_->stopping) {
+    completion->set_value(false);
+    return result;
+  }
+  asio::post(impl_->io, [p = impl_, client, bytes, completion] {
     auto c = p->clients.find(client);
     if (c != p->clients.end())
-      c->second->send(bytes);
+      c->second->send(bytes, completion);
+    else
+      completion->set_value(false);
   });
+  return result;
 }
 void ViserTransport::broadcast(Value messages, std::vector<WireBytes> buffers) {
   auto bytes = std::make_shared<WireBytes>(
@@ -424,4 +450,14 @@ void ViserTransport::broadcast(Value messages, std::vector<WireBytes> buffers) {
   });
 }
 void ViserTransport::stop() { impl_->stop(); }
+void ViserTransport::close_client(uint64_t client) {
+  std::lock_guard posting(impl_->post_mutex);
+  if (impl_->stopping)
+    return;
+  asio::post(impl_->io, [p = impl_, client] {
+    auto c = p->clients.find(client);
+    if (c != p->clients.end())
+      c->second->close_internal_error();
+  });
+}
 } // namespace umr

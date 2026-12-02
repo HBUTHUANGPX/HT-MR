@@ -28,7 +28,19 @@ int main(int argc, char **argv) try {
   } else {
     auto value = umr::parse_json(text);
     umr::WireBytes bytes;
-    if (mode == "window") {
+    if (mode == "binary") {
+      std::string data;
+      for (auto &b : value.find("bytes")->items)
+        data += char(std::stoi(b.text));
+      auto payload = umr::Value::binary(data);
+      if (value.find("nested")->truth()) {
+        auto m = umr::Value::object();
+        m.set("type", umr::Value::string("FileTransferPart"));
+        m.set("content", payload);
+        payload = m;
+      }
+      bytes = umr::encode_viser_metadata(payload);
+    } else if (mode == "window") {
       std::vector<umr::WireBytes> buffers;
       for (auto &b : value.find("buffers")->items) {
         umr::WireBytes data;

@@ -6,6 +6,9 @@
 #include "umr/view_passive.hpp"
 #endif
 #include "umr/view_scene.hpp"
+#ifdef UMR_VIEW_VISER
+#include "umr/view_viser.hpp"
+#endif
 #include "umr/view_workflow.hpp"
 #include <ATen/TensorIndexing.h>
 #include <fstream>
@@ -210,6 +213,15 @@ void run_all_view_workflow(const Value &options,
     throw Error("ValueError",
                 "all-mode root position requires three qpos columns");
   if (options.find("record_video")->kind == Value::Kind::Null) {
+#ifdef UMR_VIEW_VISER
+    if (options.find("viewer_backend")->text == "viser") {
+      run_viser_viewer(pattern, tensor_array(q), options, overlays, fps, root,
+                       true,
+                       std::max(number(options, "camera_distance"),
+                                spacing * std::max(2.5, .7 * entries.size())));
+      return;
+    }
+#endif
 #ifdef UMR_VIEW_PASSIVE
     // Original --all uses passive for both passive and glfw-ui selections.
     if (options.find("viewer_backend")->text != "viser") {

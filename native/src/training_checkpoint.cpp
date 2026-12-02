@@ -90,6 +90,8 @@ public:
     case Value::Kind::String:
       unicode(v.text);
       break;
+    case Value::Kind::Binary:
+      throw Error("TypeError", "Binary Value is reserved for viewer transport");
     case Value::Kind::Array:
       byte(']');
       byte('(');

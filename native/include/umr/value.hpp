@@ -12,7 +12,7 @@ struct Error : std::runtime_error {
 // Integers retain canonical decimal digits; conversion for a numeric consumer
 // must be explicit and checked. Object entries retain Python dict order.
 struct Value {
-  enum class Kind { Null, Bool, Integer, Float, String, Array, Object };
+  enum class Kind { Null, Bool, Integer, Float, String, Array, Object, Binary };
   Kind kind = Kind::Null;
   std::string text;
   double real = 0;
@@ -20,6 +20,7 @@ struct Value {
   std::vector<Value> items;
   std::vector<std::pair<std::string, Value>> entries;
   static Value string(std::string s);
+  static Value binary(std::string bytes);
   static Value integer(std::string digits);
   static Value floating(double x);
   static Value logical(bool x);

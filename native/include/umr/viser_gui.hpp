@@ -4,6 +4,7 @@
 #include <memory>
 #include <string>
 namespace umr {
+std::string viser_uuid4();
 class ViserGui {
   std::map<std::string, std::shared_ptr<Value>> handles_;
 
@@ -17,6 +18,7 @@ public:
   void playback_panel(const std::string &title, int frames, double fps,
                       bool playing, bool loop, bool follow);
   void keyboard_shortcuts();
+  bool receive(const std::string &key, Value value, Value &echo);
   std::shared_ptr<const Value> creation_props(const std::string &uuid) const;
 };
 } // namespace umr

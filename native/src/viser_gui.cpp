@@ -5,9 +5,7 @@
 #include <iomanip>
 #include <sstream>
 namespace umr {
-namespace {
-std::atomic<int64_t> global_order{0};
-std::string uuid4() {
+std::string viser_uuid4() {
   std::array<unsigned char, 16> bytes;
   std::ifstream random("/dev/urandom", std::ios::binary);
   if (!random.read(reinterpret_cast<char *>(bytes.data()), bytes.size()))
@@ -23,6 +21,8 @@ std::string uuid4() {
   }
   return out.str();
 }
+namespace {
+std::atomic<int64_t> global_order{0};
 Value prop(const std::string &name, Value value) {
   auto v = Value::object();
   v.set(name, std::move(value));
@@ -65,7 +65,7 @@ std::string ViserGui::add(const std::string &key, const std::string &kind,
   if (ids.contains(key))
     throw Error("ValueError", "Duplicate GUI key: " + key);
   auto message = *found;
-  auto id = uuid4();
+  auto id = viser_uuid4();
   ids[key] = id;
   message.set("uuid", Value::string(id));
   message.set("container_uuid", Value::string(container));
@@ -152,6 +152,30 @@ void ViserGui::playback_panel(const std::string &title, int frames, double fps,
   folder = add("capture", "folder");
   button("snapshot", "Snapshot (Ctrl/Cmd+P)", folder);
   button("record", "Record screen (Ctrl+V)", folder);
+}
+bool ViserGui::receive(const std::string &key, Value value, Value &echo) {
+  auto &h = *handles_.at(key);
+  auto old = h.find("value");
+  if (!old)
+    throw Error("AssertionError", "GUI element has no value");
+  if (old->kind == Value::Kind::Float) {
+    if (value.kind == Value::Kind::Integer)
+      value = Value::floating(std::stod(value.text));
+    else if (value.kind == Value::Kind::Bool)
+      value = Value::floating(value.boolean ? 1. : 0.);
+  } else if (old->kind == Value::Kind::Bool)
+    value = Value::logical(value.truth());
+  bool button = h.find("type")->text == "GuiButtonMessage";
+  if (!button && old->json() == value.json())
+    return false;
+  h.set("value", value);
+  echo = {};
+  if (!button) {
+    echo = prop("uuid", Value::string(ids.at(key)));
+    echo.set("type", Value::string("GuiUpdateMessage"));
+    echo.set("updates", prop("value", value));
+  }
+  return true;
 }
 std::shared_ptr<const Value>
 ViserGui::creation_props(const std::string &uuid) const {

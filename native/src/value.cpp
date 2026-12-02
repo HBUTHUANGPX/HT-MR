@@ -10,6 +10,12 @@ Value Value::string(std::string s) {
   v.text = std::move(s);
   return v;
 }
+Value Value::binary(std::string bytes) {
+  Value v;
+  v.kind = Kind::Binary;
+  v.text = std::move(bytes);
+  return v;
+}
 Value Value::integer(std::string s) {
   Value v;
   v.kind = Kind::Integer;
@@ -49,6 +55,7 @@ bool Value::truth() const {
   case Kind::Float:
     return real != 0;
   case Kind::String:
+  case Kind::Binary:
     return !text.empty();
   case Kind::Array:
     return !items.empty();
@@ -322,6 +329,8 @@ std::string Value::json() const {
     return text;
   case Kind::String:
     return quote(text);
+  case Kind::Binary:
+    throw Error("TypeError", "Object of type bytes is not JSON serializable");
   case Kind::Float: {
     if (std::isnan(real))
       return "NaN";

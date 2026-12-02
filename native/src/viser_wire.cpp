@@ -88,6 +88,24 @@ void pack(WireBytes &out, const Value &v, size_t depth) {
     }
     break;
   }
+  case Value::Kind::Binary: {
+    auto n = v.text.size();
+    if (n <= 255) {
+      byte(out, 0xc4);
+      big(out, n, 1);
+    } else if (n <= 65535) {
+      byte(out, 0xc5);
+      big(out, n, 2);
+    } else {
+      if (n > UINT32_MAX)
+        throw Error("OverflowError", "Messagepack binary too large");
+      byte(out, 0xc6);
+      big(out, n, 4);
+    }
+    for (unsigned char c : v.text)
+      byte(out, c);
+    break;
+  }
   case Value::Kind::String: {
     auto n = v.text.size();
     if (n < 32)

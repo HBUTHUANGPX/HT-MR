@@ -30,6 +30,9 @@ Value parse_view_arguments(const std::vector<std::string> &args,
 #include "umr/view_glfw.hpp"
 #endif
 #include "umr/view_scene.hpp"
+#ifdef UMR_VIEW_VISER
+#include "umr/view_viser.hpp"
+#endif
 #include <ATen/TensorIndexing.h>
 #include <fstream>
 #include <iostream>
@@ -249,6 +252,12 @@ void run_view_workflow(const Value &options,
   if (options.find("dry_run")->truth())
     return;
   if (options.find("record_video")->kind == Value::Kind::Null) {
+#ifdef UMR_VIEW_VISER
+    if (options.find("viewer_backend")->text == "viser") {
+      run_viser_viewer(loadxml, tensor_array(q), options, overlays, fps, root);
+      return;
+    }
+#endif
 #ifdef UMR_VIEW_GLFW
     if (options.find("viewer_backend")->text == "glfw-ui") {
       run_glfw_viewer(loadxml, tensor_array(q), options, overlays, fps, root);

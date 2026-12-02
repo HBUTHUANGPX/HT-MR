@@ -913,3 +913,17 @@ full orchestration remain unfinished.
 ### Viser native component checkpoint (not full viewer acceptance)
 
 Native wire/HTTP/WebSocket, meshes/scene, overlay data, playback clock, message buffer/replay, playback GUI and camera state components now have differential evidence. See `docs/native_viser_migration.md` and `docs/native_full_evidence/viser/`. GUI includes cross-buffer shared creation props; browser JavaScript is preserved. Public viewer, clip browser, browser capture/recording and standalone delivery are still pending. This does not change the 0/10 full-task acceptance ledger, resolve reference self-variation, or establish a new speedup.
+
+### Integrated Viser single/all viewer and capture (partial checkpoint)
+
+Public single/all routes, unchanged browser asset, delivery/replay, camera handle,
+overlay lifecycle and screenshot/recording are now native. Actual WebSocket tests
+compare public single (67 initial messages), overlays (75), G1+PiPlus all-mode
+(647), camera and 11 controls plus malformed close behavior. PNG/MP4 capture bytes
+match; asynchronous GUI comparison explicitly uses final properties. Snapshot and
+record concurrency plus pending-render disconnect/reconnect pass. ELF-only capture
+suite has no Python/libpython access. Real browser G1 rendering, Next and 2560x1440
+snapshot download verified. All targets build and 10 CTests pass (2.59 s).
+See docs/native_viser_migration.md for pinned codec versions and exact boundaries.
+Result-folder navigation, remaining full-workflow gates and final speed measurements
+remain open; this checkpoint does not close the 0/10 whole-task ledger.
