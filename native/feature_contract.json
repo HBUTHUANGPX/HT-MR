@@ -10803,6 +10803,11 @@
     "current_bundle_g1_cached": "docs/native_full_evidence/deployment_continuation/g1_cached_bundle8.json",
     "current_bundle_hashes": "docs/native_full_evidence/deployment_continuation/bundle8_hashes.txt",
     "formatter_correction": "docs/native_full_evidence/20261202_metadata_publication_fix/formatter.json",
-    "clean_timing": "running; no result claimed"
+    "clean_timing": "docs/native_full_evidence/batch_clean_partial/scope.json",
+    "workflow_edge_fixes": [
+      "docs/native_full_evidence/dataset_cli/output_paths.json",
+      "docs/native_full_evidence/20261202_hsi_reuse_preparation/scope.json",
+      "docs/native_full_evidence/2026-12-02-batch-failure-logging/report.json"
+    ]
   }
 }

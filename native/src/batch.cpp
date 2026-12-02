@@ -1,4 +1,7 @@
 #include "umr/batch.hpp"
+#include "umr/batch_log.hpp"
+#include <iomanip>
+#include <sstream>
 #include "umr/arguments.hpp"
 #include "umr/correspondence_dataset.hpp"
 #include "umr/motion.hpp"
@@ -856,7 +859,7 @@ struct WorkerSession {
 };
 int request_worker(ChildProcess &child, size_t id,
                    const std::vector<std::string> &argv, std::ostream &log,
-                   Value &profile) {
+                   Value &profile, BatchChildLog *output = nullptr) {
   auto request = Value::object();
   request.set("id", Value::integer(std::to_string(id)));
   request.set("argv", strings(argv));
@@ -874,8 +877,11 @@ int request_worker(ChildProcess &child, size_t id,
     }
     if (line.starts_with("__UMR_STAGE_PROFILE__"))
       profile = parse_json(line.substr(21));
-    else
+    else {
       log << line << '\n';
+      if (output)
+        output->line(line);
+    }
   }
   throw Error("RuntimeError", "Native worker exited before task completion: " +
                                   std::to_string(child.wait()));
@@ -905,6 +911,8 @@ int run_batch(Value args, const fs::path &root) {
        skip = get(batch, "skip_existing", Value::logical(true)).truth() &&
               !get(args, "no_skip_existing").truth() &&
               !get(args, "force_retarget").truth();
+  bool compact_log = get(batch, "compact_log", Value::logical(true)).truth();
+  auto tail_lines = integer(get(batch, "tail_lines_on_error", Value::integer("80")));
   bool deferred = get(plan, "deferred_boneseed_discovery").truth();
   Value entries = Value::array(),
         templates = deferred ? *plan.find("templates") : Value::object();
@@ -1290,6 +1298,19 @@ int run_batch(Value args, const fs::path &root) {
         double queue =
             task.ready == Clock::time_point{} ? 0. : seconds(task.ready);
         auto result = base_result(task);
+        std::ostringstream prefix_stream;
+        prefix_stream << "[BatchRetarget][W" << std::setfill('0') << std::setw(2)
+                      << worker + 1 << "][" << std::setw(4)
+                      << integer(*task.entry.find("index")) << "/"
+                      << std::setw(4) << tasks.size() << "]";
+        auto prefix = prefix_stream.str();
+        auto emit = [&](const std::string &line) {
+          std::lock_guard guard(logs_mutex);
+          std::cout << line << std::endl;
+        };
+        BatchChildLog child_log(compact_log, tail_lines, prefix, emit);
+        emit(prefix + " loading " +
+             fs::path(text(task.entry, "motion_file")).filename().string());
         auto start = Clock::now();
         Value profile;
         try {
@@ -1309,7 +1330,7 @@ int run_batch(Value args, const fs::path &root) {
               }
               code = request_worker(*session.child,
                                     integer(*task.entry.find("index")),
-                                    task.argv, log, profile);
+                                    task.argv, log, profile, &child_log);
             } else {
               std::vector<std::string> cmd = {native_executable(),
                                               "retarget-batch", "--root",
@@ -1322,8 +1343,10 @@ int run_batch(Value args, const fs::path &root) {
               while (child.read_line(line)) {
                 if (line.starts_with("__UMR_STAGE_PROFILE__"))
                   profile = parse_json(line.substr(21));
-                else
+                else {
                   log << line << '\n';
+                  child_log.line(line);
+                }
               }
               code = child.wait();
             }
@@ -1347,6 +1370,15 @@ int run_batch(Value args, const fs::path &root) {
           result.set("status", Value::string("failed"));
           result.set("code", Value::integer("-1"));
           result.set("error", Value::string(e.what()));
+        }
+        if (!dry) {
+          if (text(result, "status") == "failed") {
+            if (auto *error = result.find("error"))
+              child_log.line("RuntimeError: " + error->text);
+            child_log.finished(integer(get(result, "code", Value::integer("-1"))),
+                               text(task.entry, "temp_config_path"));
+          } else
+            emit(prefix + " done " + text(task.entry, "out_path"));
         }
         try {
           remove_source_cache(task.cache);

@@ -242,14 +242,15 @@
     },
     {
       "id": "clean_timing",
-      "remaining": "Five-pair observed warm matrix exists; distinct clean wall-only matrix not archived at audit time",
+      "remaining": "Five paired single-job/worker clean trials verified; remainder intentionally stopped after user requested faster delivery. Older full observed matrix remains separate.",
       "evidence": [
+        "docs/native_full_evidence/batch_clean_partial/scope.json",
         "docs/native_full_evidence/batch_warm_full_5pairs/report.json"
       ]
     },
     {
       "id": "current_bundle",
-      "remaining": "Current bundle cold small workflow and full cached G1 passed. Earlier broader source/viewer deployment coverage remains versioned separately.",
+      "remaining": "Bundle8 verifies the pre-edge-fix binary. Final three workflow edge corrections have rebuilt-target regression evidence, not a new bundle8 hash.",
       "evidence": [
         "docs/native_full_evidence/deployment_continuation/cold_bundle8.json",
         "docs/native_full_evidence/deployment_continuation/g1_cached_bundle8.json",

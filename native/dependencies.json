@@ -18,7 +18,7 @@
       "cxx11_abi": 1,
       "probe": "passed CPU/CUDA matrix and hidden-venv execution",
       "link_requirement": "retain libtorch_cuda registration with --no-as-needed",
-      "full_model_training_equivalence": "SMPL/SMPL-H/SMPL-X CPU/CUDA 24 forward cases and 500-epoch correspondence training exact; character port and full GPU SOMA repeatability remain open"
+      "full_model_training_equivalence": "SMPL/SMPL-H/SMPL-X CPU/CUDA 24 forward cases and 500-epoch correspondence training exact; Character cold78-frame/4096-point/500-epoch workflow exact; full GPU SOMA repeatability remains open"
     },
     "clarabel": {
       "version": "0.11.1",
@@ -107,6 +107,19 @@
       "build": "native/deps/build_openusd.sh; CMake 3.31.6",
       "validation": "six USD fixtures plus failure case, four asset fixtures, 37 and 3945-frame GRAIL final 18 fields exact; ELF-only cold run; native asset CLI 1/2/4 workers",
       "remaining": "wider USD input envelope pending; native-only runtime plugins packaged"
+    },
+    "legacy_clarabel_core": {
+      "version": "0.11.1",
+      "implementation": "Original locked historical crate linked through native C ABI; no Python adapter in runtime",
+      "build": "cargo build --release --locked; rustc 1.100.1 on pinned target",
+      "source_sha256": {
+        "Cargo.toml": "0950e37e5b862a4b6d5458caa61ae74cb7c7ba6af11a625f49909aa8ef064474",
+        "Cargo.lock": "78eac7daadd3602ad34406ff14e8bb51d33bebc401e0304a53768faead7373e3",
+        "src/lib.rs": "8ade1da29cd862b8424941d8fce145848d33789ddcaddfae8a0a7d6fc91ee442"
+      },
+      "eligibility": "Historical full QP dimension <=35 including slack and original supported cone types; remaining cases use native general solver",
+      "acceptance": "24 QP boundary cases per backend; G1 3945/PiPlus 5771 exact against each historical backend; native is separately exact against unaccelerated original",
+      "evidence": "docs/native_full_evidence/2026-12-02-legacy-backends/"
     }
   },
   "fingerprints": "../docs/native_full_evidence/sha256.txt",

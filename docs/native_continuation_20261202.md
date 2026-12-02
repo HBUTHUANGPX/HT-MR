@@ -37,6 +37,14 @@
 
 ## 性能与尚未关闭的验收边界
 
-此前完整暖批量 consumer 矩阵，各工况五组交替对照，约 4.5 倍加速，详见[带观测的旧版本报告](native_full_evidence/batch_warm_full_5pairs/)。该计时启用了 profile 与采样，且使用本轮兼容性修复之前的二进制。当前二进制的 clean 完整矩阵正在单独测量，不以旧数字冒充新测量。
+此前完整暖批量 consumer 矩阵，各工况五组交替对照，约 4.5 倍加速，详见[带观测的旧版本报告](native_full_evidence/batch_warm_full_5pairs/)。该计时启用了 profile 与采样，且使用本轮兼容性修复之前的二进制。`f53b92b` 的 clean 单任务单 worker 已完成五组，中位数 82.990→18.528 秒，4.479 倍；四任务单 worker 已完成的组单独保留。按用户要求加快交付，停止了其余重复长测，没有声称 clean 完整矩阵或原始输入全流程计时已完成。详见 [clean 结果与范围](native_full_evidence/batch_clean_partial/)。后续三项流程补漏不在该计时二进制中。
 
 默认 SOMA GPU 的原始 `index_add`/CSR 操作自身存在跨次变化；NVIDIA EGL 像素也存在原版自变化。这些不能凭 CPU exact 或 GLFW/Viser 成功判为全部严格相等，也没有擅自切换确定性模式、容差或目标函数。配置/错误输入的无限组合不由现有有限测试完全证明；feature contract 分开记录实现、参数解析、执行案例和待验证项。
+
+## 收尾流程补漏（计时之后）
+
+- standalone dataset 的合法无后缀/大写后缀/空格路径，按原 NumPy 行为补 `.npz`；4 个真实差分案例全部产物精确。
+- HSI/HiPHI 非 shared 模式先准备不兼容 slots，再判断复用结果；8 个真实流程案例通过，成功分支 build/train 各一次的局部计数对照通过。
+- batch 普通/persistent worker 消费 compact/tail 设置，失败诊断在临时目录删除前输出；40 个本地原版差分与4个真实失败集成案例通过。
+
+[dataset](native_full_evidence/dataset_cli/output_paths.json)、[HSI](native_full_evidence/20261202_hsi_reuse_preparation/scope.json)、[batch](native_full_evidence/2026-12-02-batch-failure-logging/report.json)。这三项修复完成后目标机重新构建并验收；bundle8 是前一版的隔离部署证据，不将其 hash 冒充最后修复后的二进制。

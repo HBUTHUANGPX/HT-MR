@@ -163,7 +163,12 @@ void build_dataset_cli(const Value &args, const std::filesystem::path &root) {
     add("mesh_faces_" + suffix, samples[i].faces.to(at::kInt));
     add("sample_face_ids_" + suffix, samples[i].ids.to(at::kInt));
   }
-  save_result_npz(output, fields, true);
+  // np.savez_compressed receives a path here (not an open file handle) and
+  // appends the suffix case-sensitively. Keep the requested path for logging.
+  auto archive_output = output;
+  if (!archive_output.string().ends_with(".npz"))
+    archive_output += ".npz";
+  save_result_npz(archive_output, fields, true);
   std::cout << "[Dataset] Saved " << samples.size() << " templates to "
             << output << '\n';
 }

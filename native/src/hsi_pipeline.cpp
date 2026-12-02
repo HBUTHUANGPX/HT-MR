@@ -210,6 +210,11 @@ void execute_hsi_pipeline(const Value &options, const fs::path &root) {
         throw Error(
             "RuntimeError",
             "Shared correspondence remains incompatible after training");
+    } else if (!compatible && !dry) {
+      // The original prepares correspondence before deciding whether the
+      // existing retarget result can be reused, even when no solve is needed.
+      // The train-stage dispatcher already performs the preceding build.
+      run(config, "train", options);
     }
     if (get(options, "force_retarget").truth() ||
         !hsi_result_compatible(result, config, motion, key, source)) {
