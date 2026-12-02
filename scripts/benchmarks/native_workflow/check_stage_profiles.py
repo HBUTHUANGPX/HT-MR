@@ -10,6 +10,7 @@ def run(command):
  assert math.isfinite(profile['call_seconds']) and profile['call_seconds']>=0
  for value in profile['stages'].values():assert value['seconds']>=0 and math.isfinite(value['seconds'])
  return p.returncode,profile
+EXTRA_STAGES={"trajectory_solve_and_selection","qp_step_total","qp_assembly","qp_solver_initialize","qp_solver_solve","qp_legacy_core","source_self_contacts","source_surface_binding_and_rotations"}
 reports={}
 with tempfile.TemporaryDirectory() as tmp:
  w=Path(tmp);base[base.index('--out')+1]=str(w/'result.npz')
@@ -25,6 +26,14 @@ with tempfile.TemporaryDirectory() as tmp:
   native_code,actual=run([binary,command,'--root',str(root),*a])
   assert code==native_code,(mode,code,native_code)
   assert expected['status']==actual['status'] and expected['note']==actual['note'],mode
-  ec={k:v['calls'] for k,v in expected['stages'].items()};ac={k:v['calls'] for k,v in actual['stages'].items()};assert ec==ac,(mode,ec,ac)
+  ec={k:v['calls'] for k,v in expected['stages'].items()};ac={k:v['calls'] for k,v in actual['stages'].items()}
+  assert set(ec)<=set(ac),(mode,'missing reference stages',set(ec)-set(ac))
+  assert all(ac[k]==v for k,v in ec.items()),(mode,ec,ac)
+  assert set(ac)-set(ec)<=EXTRA_STAGES,(mode,'unknown extras',set(ac)-set(ec)-EXTRA_STAGES)
+  if actual['status']=='ok' and 'qp_step_total' in ac:
+   total=ac['qp_step_total'];assembly=ac.get('qp_assembly',0);init=ac.get('qp_solver_initialize',0);solve=ac.get('qp_solver_solve',0);legacy=ac.get('qp_legacy_core',0)
+   assert total==assembly and init==solve and total==solve+legacy,(mode,'QP call accounting',ac)
+  elif any(k.startswith('qp_') for k in ac):
+   assert ac.get('qp_step_total',0)>=ac.get('qp_solver_initialize',0)+ac.get('qp_legacy_core',0)>=ac.get('qp_solver_solve',0),(mode,'failed QP accounting',ac)
   reports[mode]=ac
-print(json.dumps(dict(exact=True,stage_calls=reports)))
+print(json.dumps(dict(exact=True,scope="Reference stage names/calls/status/note exact; only whitelisted native diagnostics allowed",native_extra_whitelist=sorted(EXTRA_STAGES),stage_calls=reports)))

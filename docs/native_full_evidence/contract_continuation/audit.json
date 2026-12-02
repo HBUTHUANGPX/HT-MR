@@ -250,11 +250,9 @@
     },
     {
       "id": "current_bundle",
-      "remaining": "Bundle8 verifies the pre-edge-fix binary. Final three workflow edge corrections have rebuilt-target regression evidence, not a new bundle8 hash.",
+      "remaining": "Bundle10 aligned to d23d949; isolated cold 256-point/3-CUDA-epoch/12-frame G1 fixture exact, no Python access. This is scoped acceptance, not every configuration.",
       "evidence": [
-        "docs/native_full_evidence/deployment_continuation/cold_bundle8.json",
-        "docs/native_full_evidence/deployment_continuation/g1_cached_bundle8.json",
-        "docs/native_full_evidence/deployment_continuation/bundle8_hashes.txt"
+        "docs/native_full_evidence/deployment_optimized/identity.json"
       ],
       "status": "verified_scoped"
     },

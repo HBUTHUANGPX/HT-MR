@@ -61,3 +61,12 @@ recorded no Python/venv access. This final check is correctness evidence, not a
 new performance measurement or a repeat of every earlier source/viewer test.
 Preserve version/ABI pins from `native/dependencies.json`; the bundle is not a
 claim of arbitrary-host or arbitrary-driver numerical equivalence.
+
+The optimized final package is bundle10, aligned to commit `d23d949` without
+changing compiled sources. The source audit found only documentation/contract
+metadata differences, synchronized before packaging. Evidence and exact binary
+and bundle-manifest hashes are in `docs/native_full_evidence/deployment_optimized`.
+A fresh isolated cold run again matched all six oracle artifacts (256 points,
+three CUDA epochs, 12 G1 frames), retaining the same logical metadata paths.
+The isolation trace passed the Python/venv-access rejection check. This is a
+correctness regression only, not a new performance result.

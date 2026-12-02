@@ -19,3 +19,5 @@ Ledger:
 - Task 3 complete: prepared contacts241 cases exact; full3945 cache21fields exact; G1 dance3945+soccer5771 final12fields each exact; affected PiPlus5771 final12fields exact; CTest13/13. Observed contacts12.458→9.790s, source16.499→13.825s, mixed native export68.420→61.450s. No repeated-performance claim.
 - Fresh independent review: no concrete P0/P1/P2 findings; shared-helper unit checks are supplemented by independent original cache and full output comparisons.
 - Task 4 active: explicit native diagnostic-profile extensions, final optimized package, evidence and push.
+
+- Task 4 verification complete: five profile modes GREEN; bundle10 aligned to d23d949, six cold artifacts exact, no Python/venv accesses. Final evidence-only commit and push follow; no production source changes after validated runtime.

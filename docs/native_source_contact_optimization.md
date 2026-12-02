@@ -39,3 +39,7 @@ The explicit internal difference is **integer grouping once per trajectory inste
 - Affected PiPlus 5771 full regression: all 12 fields match the immutable original reference; reference hash unchanged. [Evidence](native_full_evidence/prepared_contact_regression/piplus_full.json). Final optimized package provenance is recorded separately.
 
 Original GPU SOMA and NVIDIA EGL self-variation remain explicit acceptance boundaries; this work does not silently change their baseline or relax tolerances. No additional broad audit or full repeated worker matrix was performed.
+
+## Final delivery verification
+
+Bundle10 is aligned with runtime source commit `d23d949`; its isolated cold workflow matched six original artifacts and passed the Python/venv-access rejection check. See `native_full_evidence/deployment_optimized/identity.json`. The final delivery commit only updates offline profile validation and documentation/evidence. All five profile modes passed, preserving original stage names/calls/status/note while explicitly allowing the additional diagnostic stages. Before/after source profiles are archived as `prepared_source_contacts/source_profile_before.json` and `source_profile_after.json`.

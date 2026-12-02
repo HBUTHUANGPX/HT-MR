@@ -10682,7 +10682,7 @@
     "profiling": {
       "status": "tested five execution paths",
       "fixture": "check_stage_profiles.py",
-      "equivalence": "stage names, call counts, status; timing values measured"
+      "equivalence": "Reference stage names/calls/status/note exact; explicitly whitelisted additional native diagnostics; five execution paths verified."
     }
   },
   "piplus_preparation_checkpoint": {
@@ -10799,9 +10799,6 @@
   "continuation_release_evidence": {
     "legacy_full": "docs/native_full_evidence/2026-12-02-legacy-backends/validation_scope.json",
     "runtime_source_audit": "docs/native_full_evidence/deployment_continuation/runtime_source_audit.json",
-    "current_bundle_cold": "docs/native_full_evidence/deployment_continuation/cold_bundle8.json",
-    "current_bundle_g1_cached": "docs/native_full_evidence/deployment_continuation/g1_cached_bundle8.json",
-    "current_bundle_hashes": "docs/native_full_evidence/deployment_continuation/bundle8_hashes.txt",
     "formatter_correction": "docs/native_full_evidence/20261202_metadata_publication_fix/formatter.json",
     "clean_timing": "docs/native_full_evidence/batch_clean_partial/scope.json",
     "workflow_edge_fixes": [
@@ -10815,6 +10812,11 @@
     "prepared_contacts_full_cache": "docs/native_full_evidence/prepared_source_contacts/full_cache.json",
     "prepared_contacts_full_g1": "docs/native_full_evidence/prepared_source_contacts/full_g1_mixed.json",
     "prepared_contacts_full_piplus": "docs/native_full_evidence/prepared_contact_regression/piplus_full.json",
-    "prepared_contacts_timing_scope": "docs/native_full_evidence/prepared_source_contacts/timing_scope.json"
+    "prepared_contacts_timing_scope": "docs/native_full_evidence/prepared_source_contacts/timing_scope.json",
+    "historical_bundle8_cold": "docs/native_full_evidence/deployment_continuation/cold_bundle8.json",
+    "historical_bundle8_g1_cached": "docs/native_full_evidence/deployment_continuation/g1_cached_bundle8.json",
+    "historical_bundle8_hashes": "docs/native_full_evidence/deployment_continuation/bundle8_hashes.txt",
+    "current_bundle": "docs/native_full_evidence/deployment_optimized/identity.json",
+    "prepared_contacts_profile_schema": "docs/native_full_evidence/prepared_source_contacts/profile_schema.json"
   }
 }
