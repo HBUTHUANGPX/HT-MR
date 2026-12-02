@@ -1,5 +1,6 @@
 #include "umr/trajectory.hpp"
 #include "umr/numerics.hpp"
+#include "umr/profile.hpp"
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -58,6 +59,7 @@ TrajectoryResult solve_trajectory(mjModel *m, mjData *d, const SlotTemplate &t,
                                   const CollisionCache *self_cache,
                                   const CollisionCache *ground_cache,
                                   ObjectCollisionCache *object_cache) {
+  ProfileStage profile("trajectory_solve_and_selection");
   if (settings.frames == 0)
     throw std::invalid_argument("empty trajectory");
   TrajectoryResult result;
