@@ -157,6 +157,8 @@ std::string text(const Array &a, size_t index) {
     using K = PickleValue::Kind;
     if (value->kind == K::String)
       return value->text;
+    if (value->kind == K::BigInteger)
+      return value->text;
     if (value->kind == K::Integer)
       return value->text.empty() ? std::to_string(value->integer) : value->text;
     if (value->kind == K::Bool)

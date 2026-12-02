@@ -10,7 +10,7 @@ template <class T> std::vector<T> vector_of(const umr::Array &a) {
 }
 int main(int argc, char **argv) {
   try {
-    if (argc != 5 && argc != 6)
+    if (argc < 5 || argc > 7)
       return 2;
     char error[2048];
     auto *m = mj_loadXML(argv[1], nullptr, error, sizeof(error));
@@ -56,6 +56,17 @@ int main(int argc, char **argv) {
       in.object_contact = contact;
     }
     umr::FrameOptions o;
+    bool trajectory = false;
+    for (int i = 5; i < argc; ++i) {
+      std::string option = argv[i];
+      if (option == "trajectory")
+        trajectory = true;
+      else if (option == "cpp" || option == "cpp_core") {
+        o.legacy_geometry = true;
+        o.legacy_core = option == "cpp_core";
+      } else
+        throw std::runtime_error("unknown test mode");
+    }
     o.object_cost = .3;
     o.object_threshold = .1;
     o.object_maximum = 5;
@@ -106,7 +117,7 @@ int main(int argc, char **argv) {
       add("r" + suffix, trace.residual, {trace.residual.size()});
       add("dq" + suffix, trace.qp.dq, {trace.qp.dq.size()});
     }
-    if (argc == 6) {
+    if (trajectory) {
       umr::TrajectoryOptions options;
       options.frames = 12;
       options.initial_iterations = 5;

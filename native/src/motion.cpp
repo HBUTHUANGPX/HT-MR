@@ -1,4 +1,5 @@
 #include "umr/motion.hpp"
+#include "umr/python_string.hpp"
 #include "umr/value.hpp"
 #include <algorithm>
 #include <cstring>
@@ -12,47 +13,7 @@ std::string lower(std::string s) {
                  [](unsigned char c) { return std::tolower(c); });
   return s;
 }
-std::string scalar_string(const Array &a) {
-  size_t count = a.nbytes / a.itemsize;
-  if (count != 1)
-    throw std::invalid_argument("array string conversion not yet implemented "
-                                "for non-scalar motion metadata");
-  std::string text;
-  if (a.dtype[1] == 'S') {
-    text.assign(reinterpret_cast<const char *>(a.data), a.itemsize);
-    while (!text.empty() && text.back() == 0)
-      text.pop_back();
-    if (a.shape.empty())
-      text = "b'" + text + "'";
-    return text;
-  }
-  if (a.dtype[1] != 'U')
-    throw std::invalid_argument(
-        "non-string motion metadata conversion pending");
-  auto *p = reinterpret_cast<const uint32_t *>(a.data);
-  size_t n = a.itemsize / 4;
-  while (n && p[n - 1] == 0)
-    --n;
-  for (size_t i = 0; i < n; ++i) {
-    uint32_t c = p[i];
-    if (c < 128)
-      text += char(c);
-    else if (c < 2048) {
-      text += char(192 | (c >> 6));
-      text += char(128 | (c & 63));
-    } else if (c < 65536) {
-      text += char(224 | (c >> 12));
-      text += char(128 | ((c >> 6) & 63));
-      text += char(128 | (c & 63));
-    } else {
-      text += char(240 | (c >> 18));
-      text += char(128 | ((c >> 12) & 63));
-      text += char(128 | ((c >> 6) & 63));
-      text += char(128 | (c & 63));
-    }
-  }
-  return text;
-}
+
 } // namespace
 SmplMotion load_smpl_motion(const std::filesystem::path &path) {
   auto extension = path.extension().string();
@@ -91,10 +52,23 @@ SmplMotion load_smpl_motion(const std::filesystem::path &path) {
     return array_tensor(a.at(key)).to(at::kFloat);
   };
   auto string = [&](const char *key, const char *fallback) {
-    return a.contains(key) ? scalar_string(a.at(key)) : std::string(fallback);
+    return a.contains(key) ? array_metadata_string(a.at(key), flat)
+                           : std::string(fallback);
   };
   auto scalar = [&](const char *key, double fallback) {
-    return a.contains(key) ? array_tensor(a.at(key)).item<double>() : fallback;
+    if (!a.contains(key))
+      return fallback;
+    auto value = array_tensor(a.at(key));
+    if (flat) {
+      if (!value.numel())
+        throw Error("IndexError",
+                    "index 0 is out of bounds for axis 0 with size 0");
+      return value.reshape({-1})[0].item<double>();
+    }
+    if (value.numel() != 1)
+      throw Error("TypeError",
+                  "only length-1 arrays can be converted to Python scalars");
+    return value.item<double>();
   };
   SmplMotion out;
   if (flat) {
@@ -141,7 +115,7 @@ SmplMotion load_smpl_motion(const std::filesystem::path &path) {
     out.fps = scalar("mocap_frame_rate",
                      scalar("mocap_framerate", scalar("fps", 30.)));
     out.output_up = lower(a.contains("samp_output_up")
-                              ? scalar_string(a.at("samp_output_up"))
+                              ? array_metadata_string(a.at("samp_output_up"))
                               : string("output_up", "z"));
     out.human_scale = scalar("human_scale", 1.);
     out.scale_mode = string("human_scale_mode", "off");

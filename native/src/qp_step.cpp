@@ -152,8 +152,19 @@ QpStepResult solve_qp_step(const QpStepInput &in) {
     p.cones.push_back({2, size_t(offsets[g + 1] - offsets[g]) + 1, 0.});
   auto settings = Value::object();
   settings.set("verbose", Value::logical(false));
-  Solver solver(p.p, p.q, p.a, p.b, p.cones, settings);
-  auto result = solver.solve();
+  SolverResult result;
+  // This entrypoint constructs only default settings with verbose=False;
+  // dimensions include soft slacks, exactly as the original selector does.
+  bool core = in.legacy_core && p.p.rows <= 35 &&
+              std::all_of(p.cones.begin(), p.cones.end(), [](const Cone &c) {
+                return c.kind == 1 || c.kind == 2;
+              });
+  if (core)
+    result = solve_legacy_core(p);
+  else {
+    Solver solver(p.p, p.q, p.a, p.b, p.cones, settings);
+    result = solver.solve();
+  }
   if (result.status != "Solved" && result.status != "AlmostSolved")
     throw Error("RuntimeError",
                 "Clarabel QP failed with status=" + result.status);

@@ -27,7 +27,7 @@ parsing checks, execution fixtures and remaining coverage.
 | NR | Raw FBX/BVH, original preparation, reduced mesh and retarget | [NR evidence](../docs/native_full_evidence/nr/), complete 5,509-frame fixture |
 | AdaPT / objects | Racket composition, object contacts/collisions, asset preparation and correspondence viewer | [AdaPT evidence](../docs/native_full_evidence/adapt/), complete 3,945-frame case |
 | HSI / HiPHI / GRAIL | Joblib input, native CoACD/OpenUSD assets, prepare/build/train/retarget orchestration and metadata | [GRAIL](../docs/native_full_evidence/grail/) and [object/HSI](../docs/native_full_evidence/object_hsi/) cases, including full GRAIL and worker failure checks |
-| Batch | Discovery, template deduplication, persistent CPU workers, GPU feeders, bounded cache admission, atomic publication, progress, journals, cancellation and cleanup | 1/2/4-worker, mixed-length, failure/recovery and isolated fixtures; full warm throughput matrix is being measured |
+| Batch | Discovery, template deduplication, persistent CPU workers, GPU feeders, bounded cache admission, atomic publication, progress, journals, cancellation and cleanup | 1/2/4-worker, mixed-length, failure/recovery and isolated fixtures; [full warm 1/2/4-worker throughput matrix](../docs/native_full_evidence/batch_warm_full_5pairs/) completed for the documented pre-continuation binary |
 | Viewer | Native HTTP/WebSocket transport, existing Viser frontend, single/all/folder scenes, playback/camera controls, snapshots/video; MuJoCo EGL/GLFW | [Viewer evidence and boundaries](../docs/native_viser_migration.md), [recording](../docs/native_view_recording.md) |
 
 “Exact” means matching dtype, shape, numerical bytes and semantic metadata/state
@@ -40,6 +40,8 @@ The cached and uncached streaming reference paths have different floating-point
 operation orders. Native `retarget-batch` preserves each path separately; it does
 not silently substitute the cache path for uncached processing.
 
+Latest compatibility changes and versioned evidence: [2026-12-02 continuation](../docs/native_continuation_20261202.md).
+
 ## Native commands
 
 ```sh
@@ -49,6 +51,7 @@ umr-native build-correspondence --root ROOT --config CONFIG --out DATASET.npz
 umr-native train-correspondence --data DATASET.npz --out-dir TRAIN_DIR --device cuda
 umr-native prepare-source-cache --root ROOT --config CONFIG --source-feature-cache CACHE
 umr-native retarget --root ROOT --config CONFIG --out RESULT.npz
+umr-native retarget-accelerated --root ROOT --backend cpp_core -- --config CONFIG --out RESULT.npz
 umr-native retarget-batch --root ROOT --config CONFIG --stream-chunk-frames 300
 umr-native pipeline --root ROOT --config CONFIG --stage all --skip-view
 umr-native batch --root ROOT --config CONFIG --batch-config BATCH_CONFIG

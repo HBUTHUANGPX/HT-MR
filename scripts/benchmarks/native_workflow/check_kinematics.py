@@ -6,6 +6,13 @@ import mujoco
 sys.path.insert(0,sys.argv[2])
 import smpl_surface_retarget_common as common
 from retarget_smpl_to_humanoid_surface_vector import ground_penetration_constraint_slots
+legacy = len(sys.argv) > 3 and sys.argv[3] == '--legacy'
+ensure = '--ensure' in sys.argv
+if legacy:
+ from legacy_oracle import prepare
+ prepare(Path(sys.argv[2]).parent)
+ from umr_acceleration.kinematics import install
+ install(common)
 xml='''<mujoco><worldbody><geom name="floor" type="plane" size="3 3 .1"/><body pos="0.1 0.2 0.8"><freejoint/><geom type="sphere" size=".1"/><body pos=".1 .2 .3"><joint type="hinge" axis="1 2 3"/><geom type="box" size=".1 .2 .3" quat=".9 .1 .2 .3"/></body></body></worldbody></mujoco>'''
 rng=np.random.default_rng(615);count=0
 with tempfile.TemporaryDirectory() as tmp:
@@ -17,6 +24,10 @@ with tempfile.TemporaryDirectory() as tmp:
    qpos=model.qpos0.copy();qpos[:3]+=rng.normal(size=3);qpos[3:7]=rng.normal(size=4);qpos[3:7]/=np.linalg.norm(qpos[3:7]);qpos[-1]=rng.normal();common.set_qpos(model,data,qpos)
    ids=rng.integers(0,size,size*2,dtype=np.int32);cache=common.TemplateSlotKinematicsCache(model,data,template)
    expected={};expected['z_before']=cache.points_z(ids);expected['points']=cache.points(ids);expected['z_after']=cache.points_z(ids);expected['normals']=cache.normals(ids)
+   if ensure:
+    assert legacy
+    cache.point_rotation_jacobians(ids[0])
+    cache.ensure(ids)
    for i,slot in enumerate(ids):
     expected[f'jp{i}'],expected[f'jr{i}']=cache.point_rotation_jacobians(slot);expected[f'jn{i}']=cache.normal_jacobian(slot)
    limits={7:dict(joint_id=1,dof_id=6,lower=-.2,upper=.3)}
@@ -31,10 +42,10 @@ with tempfile.TemporaryDirectory() as tmp:
     expected[f'collision_d{mode}']=np.array(d,dtype=np.float64);expected[f'collision_j{mode}']=np.array(j,dtype=np.float64).reshape(-1,model.nv)
    expected['margins']=model.geom_margin.copy()
    np.savez(p/'in.npz'  ,geom=template['geom_ids'],pos=template['local_pos'],normal=template['local_normals'],qpos=qpos,ids=ids)
-   subprocess.run([sys.argv[1],str(p/'model.xml'),str(p/'in.npz'),str(p/'out.npz')],check=True)
+   subprocess.run([sys.argv[1],str(p/'model.xml'),str(p/'in.npz'),str(p/'out.npz')]+(['--legacy'] if legacy else [])+(['--ensure'] if ensure else []),check=True)
    with np.load(p/'out.npz') as result:
     for name,value in expected.items():
      assert value.shape==result[name].shape
      assert value.tobytes()==result[name].tobytes(),(size,repeat,name,np.max(np.abs(value-result[name])))
    count+=1
-print(json.dumps(dict(exact=True,cases=count)))
+print(json.dumps(dict(exact=True,cases=count,backend="cpp" if legacy else "native")))

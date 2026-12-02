@@ -1,6 +1,9 @@
 #pragma once
 #include "umr/config.hpp"
 namespace umr {
+std::filesystem::path
+pipeline_correspondence_path(const Value &, const std::filesystem::path &,
+                             bool slots);
 std::string safe_pipeline_component(const std::string &);
 void train_pipeline_correspondence(const Value &, const std::filesystem::path &,
                                    const std::filesystem::path &, bool, bool);

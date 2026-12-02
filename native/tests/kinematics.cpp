@@ -5,7 +5,7 @@
 #include <cstring>
 #include <stdexcept>
 int main(int argc, char **argv) {
-  if (argc != 4)
+  if (argc < 4 || argc > 6)
     return 2;
   char error[2048];
   auto *m = mj_loadXML(argv[1], nullptr, error, sizeof(error));
@@ -28,7 +28,7 @@ int main(int argc, char **argv) {
   mj_forward(m, d);
   auto *ids_ptr = reinterpret_cast<const int *>(a.at("ids").data);
   std::vector<int> ids(ids_ptr, ids_ptr + a.at("ids").shape[0]);
-  umr::SlotKinematics cache(m, d, t);
+  umr::SlotKinematics cache(m, d, t, argc >= 5);
   umr::Cache out;
   auto add = [&](std::string name, const auto &v, std::vector<size_t> shape) {
     std::vector<std::byte> bytes(v.size() * sizeof(v[0]));
@@ -40,6 +40,10 @@ int main(int argc, char **argv) {
   add("points", cache.points(ids), {ids.size(), 3});
   add("z_after", cache.points_z(ids), {ids.size()});
   add("normals", cache.normals(ids), {ids.size(), 3});
+  if (argc == 6) {
+    cache.jacobians(ids.at(0));
+    cache.ensure(ids);
+  }
   for (size_t i = 0; i < ids.size(); ++i) {
     auto &j = cache.jacobians(ids[i]);
     add("jp" + std::to_string(i), j.first, {3, static_cast<size_t>(m->nv)});

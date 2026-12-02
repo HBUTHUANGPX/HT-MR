@@ -9,6 +9,7 @@
 #include "umr/pickle.hpp"
 #include "umr/pipeline.hpp"
 #include "umr/profile.hpp"
+#include "umr/python_string.hpp"
 #include "umr/retarget.hpp"
 #include "umr/source_setup.hpp"
 #include "umr/training_workflow.hpp"
@@ -118,44 +119,9 @@ MotionInfo motion_info(const Value &config, const fs::path &root) {
   return {result.first, result.second.source_format};
 }
 std::vector<std::string> array_names(const Array &a) {
-  if (a.dtype[1] == 'O') {
-    auto p = decode_pickle(std::vector<std::byte>(a.data, a.data + a.nbytes));
-    std::vector<std::string> out;
-    for (auto &x : p->items) {
-      if (x->kind == PickleValue::Kind::String)
-        out.push_back(x->text);
-      else if (x->kind == PickleValue::Kind::Integer)
-        out.push_back(x->text.empty() ? std::to_string(x->integer) : x->text);
-      else if (x->kind == PickleValue::Kind::Bool)
-        out.push_back(x->boolean ? "True" : "False");
-      else if (x->kind == PickleValue::Kind::Null)
-        out.push_back("None");
-      else
-        throw Error("ValueError",
-                    "Non-scalar object names compatibility pending");
-    }
-    return out;
-  }
-  size_t n = 1;
-  for (auto d : a.shape)
-    n *= d;
-  std::vector<std::string> out;
-  for (size_t i = 0; i < n; ++i) {
-    size_t rem = i;
-    ptrdiff_t offset = 0;
-    for (size_t axis = a.shape.size(); axis-- > 0;) {
-      offset += (rem % a.shape[axis]) * a.strides[axis];
-      rem /= a.shape[axis];
-    }
-    auto scalar = a;
-    scalar.shape.clear();
-    scalar.strides.clear();
-    scalar.data += offset;
-    scalar.nbytes = a.itemsize;
-    out.push_back(unicode_scalar_text(scalar));
-  }
-  return out;
+  return array_item_strings(a);
 }
+
 const Array &field(const Cache &cache, const std::string &key) {
   for (auto &[name, a] : cache)
     if (name == key)
@@ -381,6 +347,41 @@ void execute_pipeline(const Value &options, const fs::path &root) {
   config.set("_config_dir", Value::string(temporary.path.string()));
   run_pipeline(config, options, root);
 }
+std::filesystem::path pipeline_correspondence_path(const Value &config,
+                                                   const fs::path &root,
+                                                   bool slots_path) {
+  auto corr_early = config_section(config, "correspondence");
+  if (slots_path && get(corr_early, "slots").truth())
+    return path(corr_early, "slots", {}, config, root);
+  auto t = correspondence_template_config(config, root);
+  auto robot = robot_config(config),
+       corr = config_section(config, "correspondence"),
+       dataset = config_section(corr, "dataset");
+  auto pose = t.type == "soma" ? "tpose" : text(robot, "sample_pose", "tpose");
+  auto pose_suffix = pose.empty() || pose == "tpose" ? "" : "_" + safe(pose);
+  auto center = text(dataset, "smpl_center", "spine1");
+  std::string center_suffix;
+  if (center == "bbox_ratio") {
+    std::ostringstream value;
+    value << std::fixed << std::setprecision(6)
+          << number(get(dataset, "bbox_center_ratio", Value::floating(.45)));
+    center_suffix = "_bboxcenter_" + safe(value.str());
+  } else if (center != "spine1")
+    center_suffix = "_smplcenter_" + safe(center);
+  auto suffix =
+      !t.betas.defined() && t.name == "smplx_neutral" && pose_suffix.empty()
+          ? center_suffix
+          : "_" + safe(t.name) + pose_suffix + center_suffix;
+  if (!slots_path)
+    return path(
+        dataset, "out",
+        root / ("data/correspondence_" + text(robot, "name") + suffix + ".npz"),
+        config, root);
+  return path(config_section(corr,"train"), "out_dir",
+              root / ("output/correspondence_" + text(robot, "name") + suffix),
+              config, root) /
+         "correspondence_slots_final.npz";
+}
 Value describe_pipeline(const Value &config, const fs::path &root,
                         bool include_retarget) {
   auto t = correspondence_template_config(config, root);
@@ -523,8 +524,8 @@ bool pipeline_result_compatible(const fs::path &file, const Value &config,
                                 const fs::path &root) {
   return compatible_result(file, config, root);
 }
-Value parse_pipeline_arguments(const std::vector<std::string> &cli,
-                               bool adapt, bool character) {
+Value parse_pipeline_arguments(const std::vector<std::string> &cli, bool adapt,
+                               bool character) {
   Value schema = Value::object(), flags = Value::array();
   for (auto key : {"config", "defaults", "stage", "force_build", "force_train",
                    "force_retarget", "force_prepare", "skip_view", "dry_run"}) {

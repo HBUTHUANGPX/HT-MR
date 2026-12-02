@@ -65,7 +65,7 @@ Evidence: `native_full_evidence/timing/piplus_warm_full.json` and
 column is a stage metric, not an end-to-end speedup. Pure solve time is not the
 whole warm retarget call.
 
-Cold/warm batch, one/many trajectories and 1/2/4 workers remain pending.
+The [full warmed batch consumer matrix](native_full_evidence/batch_warm_full_5pairs/) now covers one/four jobs and 1/2/4 workers, five alternating pairs each. It uses four copies of the same full G1 motion, immutable source caches, and the documented pre-continuation binary. Cold raw-input end-to-end export is a separate measurement.
 
 ## QP counts for the successful full-motion cases
 

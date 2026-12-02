@@ -8,6 +8,7 @@ struct L2Group {
   std::string label;
 };
 struct QpStepInput {
+  bool legacy_core = false;
   size_t rows = 0, variables = 0;
   std::vector<double> jacobian, residual, lower, upper, inequality_matrix,
       inequality_bounds;
@@ -27,5 +28,6 @@ struct QpStepResult {
   SolverResult solution;
   QpProblem problem;
 };
+SolverResult solve_legacy_core(const QpProblem &);
 QpStepResult solve_qp_step(const QpStepInput &input);
 } // namespace umr

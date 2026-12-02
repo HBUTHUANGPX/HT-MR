@@ -2,6 +2,13 @@
 #include "umr/numerics.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <numeric>
+extern "C" void geometry(int, const int *, const int *, const double *,
+                         const double *, const double *, int, double *);
+extern "C" void batch_jac(uintptr_t, uintptr_t, int, const int *,
+                          const double *, const double *, double *, double *,
+                          double *);
 namespace umr {
 namespace {
 std::map<int, std::vector<size_t>> groups(const SlotTemplate &t,
@@ -54,7 +61,31 @@ std::vector<double> template_world_z(const mjData *d, const SlotTemplate &t,
   }
   return out;
 }
+std::vector<Vec3> legacy_template_world(const mjData *d, const SlotTemplate &t,
+                                        const std::vector<int> &ids,
+                                        bool normal) {
+  std::vector<double> local;
+  for (const auto &v : normal ? t.normals : t.positions)
+    local.insert(local.end(), v.begin(), v.end());
+  // The historical ABI expects contiguous binary64 locals, including all slots.
+  std::vector<Vec3> out(ids.size());
+  for (int id : ids)
+    (void)t.geom_ids.at(id);
+  geometry(static_cast<int>(ids.size()), ids.data(), t.geom_ids.data(),
+           local.data(), d->geom_xmat, d->geom_xpos, !normal,
+           reinterpret_cast<double *>(out.data()));
+  return out;
+}
 std::vector<Vec3> SlotKinematics::points(const std::vector<int> &ids) {
+  if (legacy_ && points_.empty()) {
+    std::vector<int> all(template_.geom_ids.size());
+    std::iota(all.begin(), all.end(), 0);
+    auto dense = legacy_template_world(data_, template_, all);
+    for (size_t i = 0; i < all.size(); ++i) {
+      points_[all[i]] = dense[i];
+      z_[all[i]] = dense[i][2];
+    }
+  }
   std::vector<int> missing;
   for (int id : ids)
     if (!points_.contains(id))
@@ -70,6 +101,17 @@ std::vector<Vec3> SlotKinematics::points(const std::vector<int> &ids) {
   return out;
 }
 std::vector<Vec3> SlotKinematics::normals(const std::vector<int> &ids) {
+  if (legacy_ && normals_.empty()) {
+    std::vector<int> all(template_.geom_ids.size());
+    std::iota(all.begin(), all.end(), 0);
+    auto dense = legacy_template_world(data_, template_, all, true);
+    for (size_t i = 0; i < all.size(); ++i) {
+      double divisor = std::max(row_norm3(dense[i].data()), 1e-12);
+      for (auto &v : dense[i])
+        v /= divisor;
+      normals_[all[i]] = dense[i];
+    }
+  }
   std::vector<int> missing;
   for (int id : ids)
     if (!normals_.contains(id))
@@ -83,6 +125,13 @@ std::vector<Vec3> SlotKinematics::normals(const std::vector<int> &ids) {
   return out;
 }
 std::vector<double> SlotKinematics::points_z(const std::vector<int> &ids) {
+  if (legacy_) {
+    auto p = points(ids);
+    std::vector<double> z;
+    for (const auto &v : p)
+      z.push_back(v[2]);
+    return z;
+  }
   std::vector<int> missing;
   for (int id : ids)
     if (!z_.contains(id) && !points_.contains(id))
@@ -94,6 +143,30 @@ std::vector<double> SlotKinematics::points_z(const std::vector<int> &ids) {
   for (int id : ids)
     out.push_back(points_.contains(id) ? points_.at(id)[2] : z_.at(id));
   return out;
+}
+void SlotKinematics::ensure(const std::vector<int> &ids) {
+  auto ordered = ids;
+  std::sort(ordered.begin(), ordered.end());
+  ordered.erase(std::unique(ordered.begin(), ordered.end()), ordered.end());
+  for (int id : ordered) {
+    if (!legacy_) {
+      jacobians(id);
+      continue;
+    }
+    if (jac_.contains(id))
+      continue;
+    const auto &p = point(id);
+    const auto &n = normal(id);
+    auto &j = jac_[id];
+    j.first.resize(3 * model_->nv);
+    j.second.resize(3 * model_->nv);
+    auto &jn = normal_jac_[id];
+    jn.resize(3 * model_->nv);
+    int body = model_->geom_bodyid[template_.geom_ids.at(id)];
+    batch_jac(reinterpret_cast<uintptr_t>(model_),
+              reinterpret_cast<uintptr_t>(data_), 1, &body, p.data(), n.data(),
+              j.first.data(), j.second.data(), jn.data());
+  }
 }
 const Vec3 &SlotKinematics::point(int id) {
   if (!points_.contains(id))
@@ -112,8 +185,8 @@ SlotKinematics::jacobians(int id) {
     auto &j = jac_[id];
     j.first.resize(3 * model_->nv);
     j.second.resize(3 * model_->nv);
-    mj_jac(model_, data_, j.first.data(), j.second.data(), p.data(),
-           model_->geom_bodyid[template_.geom_ids.at(id)]);
+    int body = model_->geom_bodyid[template_.geom_ids.at(id)];
+    mj_jac(model_, data_, j.first.data(), j.second.data(), p.data(), body);
   }
   return jac_.at(id);
 }

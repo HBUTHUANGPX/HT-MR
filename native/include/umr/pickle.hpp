@@ -10,6 +10,7 @@ struct PickleValue {
     Null,
     Bool,
     Integer,
+    BigInteger,
     Float,
     String,
     Bytes,

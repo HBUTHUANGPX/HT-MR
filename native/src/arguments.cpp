@@ -47,6 +47,13 @@ Value parse_schema_arguments(const std::vector<std::string> &argv,
     for (auto &flag : spec.find("flags")->items)
       flags[flag.text] = &spec;
   }
+  // argparse installs help independently of required arguments/default loading.
+  auto help = Value::object(), help_flags = Value::array();
+  help_flags.items = {Value::string("-h"), Value::string("--help")};
+  help.set("flags", help_flags);
+  help.set("action", Value::string("help"));
+  flags["-h"] = &help;
+  flags["--help"] = &help;
   for (size_t i = 0; i < argv.size(); ++i) {
     auto flag = argv[i];
     std::string supplied;
@@ -72,6 +79,38 @@ Value parse_schema_arguments(const std::vector<std::string> &argv,
     }
     auto &spec = *it->second;
     auto action = spec.find("action")->text;
+    if (action == "help") {
+      if (equals)
+        throw Error("ArgumentError", "ignored explicit argument: " + flag);
+      std::string usage =
+          "Options:\n  -h, --help  show this help message and exit\n";
+      for (const auto &option : schema.find("flags")->items) {
+        usage += "  ";
+        for (size_t k = 0; k < option.find("flags")->items.size(); ++k) {
+          if (k)
+            usage += ", ";
+          usage += option.find("flags")->items[k].text;
+        }
+        auto action_name = option.find("action")->text;
+        if (action_name != "store_true" && action_name != "store_false") {
+          if (auto *choices = option.find("choices");
+              choices && choices->kind == Value::Kind::Array) {
+            usage += " {";
+            for (size_t k = 0; k < choices->items.size(); ++k) {
+              if (k)
+                usage += ",";
+              usage += string(choices->items[k]);
+            }
+            usage += "}";
+          } else
+            usage += " " + option.find("dest")->text;
+        }
+        if (get(option, "required").truth())
+          usage += " (required)";
+        usage += '\n';
+      }
+      throw Error("HelpRequested", usage);
+    }
     Value value;
     if (action == "store_true" || action == "store_false") {
       if (equals)
@@ -121,7 +160,8 @@ Value parse_schema_arguments(const std::vector<std::string> &argv,
                         "expected multiple arguments: " + flag);
           value.items.push_back(convert(argv[i]));
         }
-      } else if (nargs && nargs->kind == Value::Kind::String && nargs->text == "+") {
+      } else if (nargs && nargs->kind == Value::Kind::String &&
+                 nargs->text == "+") {
         value = Value::array();
         value.items.push_back(convert(supplied));
         while (i + 1 < argv.size() && !argv[i + 1].starts_with('-'))

@@ -35,7 +35,10 @@ std::vector<int> transfer_vertex_labels(const Pickle &matrix,
                                         const std::vector<int> &labels,
                                         size_t source_count) {
   auto s = state(matrix), shape = s->find("_shape");
-  if (!shape || shape->items.size() != 2)
+  if (!shape || shape->items.size() != 2 ||
+      shape->items[0]->kind!=PickleValue::Kind::Integer ||
+      shape->items[1]->kind!=PickleValue::Kind::Integer ||
+      shape->items[0]->integer<0 || shape->items[1]->integer<0)
     throw Error("ValueError",
                 "Expected two-dimensional sparse transfer matrix");
   size_t rows = shape->items[0]->integer, cols = shape->items[1]->integer;
@@ -76,7 +79,7 @@ std::vector<int> transfer_vertex_labels(const Pickle &matrix,
           .emplace_back(c.data_ptr<int64_t>()[i], data.data_ptr<double>()[i]);
     auto canonical = s->find("has_canonical_format");
     bool already_canonical =
-        canonical && (canonical->boolean || canonical->integer != 0);
+        canonical && (canonical->boolean || canonical->kind==PickleValue::Kind::BigInteger || canonical->integer != 0);
     for (auto &entry : entries) {
       if (already_canonical)
         continue;

@@ -44,6 +44,29 @@
 #include "umr/pipeline.hpp"
 #endif
 namespace {
+umr::Value adapt_standalone_arguments(const std::vector<std::string> &cli,
+                                      bool viewer) {
+  auto schema = umr::Value::object(), flags = umr::Value::array();
+  std::vector<std::string> names =
+      viewer ? std::vector<std::string>{"config", "dataset", "slots"}
+             : std::vector<std::string>{"config", "force"};
+  for (const auto &name : names) {
+    auto spec = umr::Value::object(), spellings = umr::Value::array();
+    spellings.items.push_back(umr::Value::string("--" + name));
+    spec.set("flags", spellings);
+    spec.set("dest", umr::Value::string(name));
+    spec.set("type", umr::Value::string("Path"));
+    spec.set("action",
+             umr::Value::string(name == "force" ? "store_true" : "store"));
+    spec.set("default",
+             name == "force" ? umr::Value::logical(false) : umr::Value{});
+    spec.set("required", umr::Value::logical(name == "config"));
+    spec.set("choices", umr::Value{});
+    flags.items.push_back(spec);
+  }
+  schema.set("flags", flags);
+  return umr::parse_schema_arguments(cli, schema);
+}
 umr::Value workflow_arguments(const std::vector<std::string> &cli,
                               const std::filesystem::path &root) {
   std::vector<std::string> rest;
@@ -85,12 +108,20 @@ umr::Value workflow_arguments(const std::vector<std::string> &cli,
 int main(int argc, char **argv) {
   try {
 #ifdef UMR_CHARACTER_PIPELINE
-    if(argc>=5 && std::string_view(argv[2])=="--root" &&
-       (std::string_view(argv[1])=="character-pipeline" ||
-        std::string_view(argv[1])=="inspect-character-pipeline")) {
-      auto options=umr::parse_pipeline_arguments({argv+4,argv+argc},false,true);
-      if(std::string_view(argv[1])=="character-pipeline")umr::execute_character_pipeline(options,argv[3]);
-      else std::cout<<umr::describe_character_pipeline(umr::load_character_pipeline_config(options.find("config")->text,argv[3]),argv[3]).json()<<'\n';
+    if (argc >= 5 && std::string_view(argv[2]) == "--root" &&
+        (std::string_view(argv[1]) == "character-pipeline" ||
+         std::string_view(argv[1]) == "inspect-character-pipeline")) {
+      auto options =
+          umr::parse_pipeline_arguments({argv + 4, argv + argc}, false, true);
+      if (std::string_view(argv[1]) == "character-pipeline")
+        umr::execute_character_pipeline(options, argv[3]);
+      else
+        std::cout << umr::describe_character_pipeline(
+                         umr::load_character_pipeline_config(
+                             options.find("config")->text, argv[3]),
+                         argv[3])
+                         .json()
+                  << '\n';
       return 0;
     }
 #endif
@@ -98,8 +129,9 @@ int main(int argc, char **argv) {
     if (argc >= 5 && std::string_view(argv[1]) == "character-retarget" &&
         std::string_view(argv[2]) == "--root") {
       umr::ProfileRun profile;
-      umr::retarget_character(umr::parse_character_arguments(
-          {argv + 4, argv + argc}, argv[3]), argv[3]);
+      umr::retarget_character(
+          umr::parse_character_arguments({argv + 4, argv + argc}, argv[3]),
+          argv[3]);
       return 0;
     }
 #endif
@@ -229,13 +261,19 @@ int main(int argc, char **argv) {
                         options, argv[3]);
       return 0;
     }
-    if (argc == 10 && std::string_view(argv[1]) == "adapt-viewer" &&
-        std::string_view(argv[2]) == "--root" &&
-        std::string_view(argv[4]) == "--config" &&
-        std::string_view(argv[6]) == "--dataset" &&
-        std::string_view(argv[8]) == "--slots") {
-      umr::export_adapt_viewer(umr::load_config(argv[5], argv[3]), argv[3],
-                               argv[7], argv[9]);
+    if (argc >= 4 && std::string_view(argv[1]) == "adapt-viewer" &&
+        std::string_view(argv[2]) == "--root") {
+      auto args = adapt_standalone_arguments({argv + 4, argv + argc}, true);
+      auto config = umr::load_config(args.find("config")->text, argv[3]);
+      std::filesystem::path dataset =
+          args.find("dataset")->truth()
+              ? std::filesystem::path(args.find("dataset")->text)
+              : umr::pipeline_correspondence_path(config, argv[3], false);
+      std::filesystem::path slots =
+          args.find("slots")->truth()
+              ? std::filesystem::path(args.find("slots")->text)
+              : umr::pipeline_correspondence_path(config, argv[3], true);
+      umr::export_adapt_viewer(config, argv[3], dataset, slots);
       return 0;
     }
     if (argc >= 4 && std::string_view(argv[1]) == "adapt-prepare" &&
@@ -315,30 +353,29 @@ int main(int argc, char **argv) {
 #endif
 
 #ifdef UMR_PIPELINE
-    if (argc >= 6 &&
+    if (argc >= 4 &&
         std::string_view(argv[1]) == "build-adapt-correspondence" &&
-        std::string_view(argv[2]) == "--root" &&
-        std::string_view(argv[4]) == "--config") {
-      bool force = false;
-      for (int i = 6; i < argc; ++i) {
-        if (std::string_view(argv[i]) != "--force")
-          throw umr::Error("ArgumentError", "unrecognized argument");
-        force = true;
-      }
-      auto config = umr::load_config(argv[5], argv[3]);
-      auto d = umr::describe_pipeline(config, argv[3], false);
-      std::filesystem::path out = d.find("dataset")->text;
+        std::string_view(argv[2]) == "--root") {
+      auto args = adapt_standalone_arguments({argv + 4, argv + argc}, false);
+      bool force = args.find("force")->truth();
+      auto config = umr::load_config(args.find("config")->text, argv[3]);
+      std::filesystem::path out =
+          umr::pipeline_correspondence_path(config, argv[3], false);
       if (force || !std::filesystem::exists(out))
         umr::build_adapt_correspondence_dataset(config, argv[3], out);
       return 0;
     }
 #endif
 #ifdef UMR_TRAINING_WORKFLOW
-    if(argc>=4 && std::string_view(argv[2])=="--root" &&
-       (std::string_view(argv[1])=="build-dataset" || std::string_view(argv[1])=="inspect-dataset-args")) {
-      auto args=umr::parse_dataset_arguments({argv+4,argv+argc},argv[3]);
-      if(std::string_view(argv[1])=="inspect-dataset-args")std::cout<<args.json()<<'\n';
-      else umr::build_dataset_cli(args,argv[3]);
+    if (argc >= 4 && std::string_view(argv[2]) == "--root" &&
+        (std::string_view(argv[1]) == "build-dataset" ||
+         std::string_view(argv[1]) == "inspect-dataset-args")) {
+      auto args =
+          umr::parse_dataset_arguments({argv + 4, argv + argc}, argv[3]);
+      if (std::string_view(argv[1]) == "inspect-dataset-args")
+        std::cout << args.json() << '\n';
+      else
+        umr::build_dataset_cli(args, argv[3]);
       return 0;
     }
     if (argc == 8 && std::string_view(argv[1]) == "build-correspondence" &&
@@ -385,6 +422,52 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_RETARGET_WORKFLOW
+    if (argc >= 4 && std::string_view(argv[1]) == "retarget-accelerated" &&
+        std::string_view(argv[2]) == "--root") {
+      std::string backend = "cpp";
+      auto validate_backend = [&] {
+        if (backend != "native" && backend != "cpp" && backend != "cpp_core")
+          throw umr::Error("ArgumentError", "invalid backend: " + backend);
+      };
+      int first = 4;
+      while (first < argc) {
+        std::string option = argv[first];
+        if (option == "--") {
+          ++first;
+          break;
+        }
+        if (option == "-h" || option == "--help" || option == "--hel" ||
+            option == "--he" || option == "--h") {
+          std::cout << "Usage: umr-native retarget-accelerated --root ROOT "
+                       "[--backend {native,cpp,cpp_core}] -- "
+                       "RETARGET_ARGS\nDefault backend: cpp\n";
+          return 0;
+        }
+        auto equals = option.find('=');
+        auto name = option.substr(0, equals);
+        bool selector = name.starts_with("--") &&
+                        std::string("--backend").starts_with(name);
+        if (selector && equals == std::string::npos) {
+          if (++first == argc)
+            throw umr::Error("ArgumentError", "--backend requires a value");
+          backend = argv[first++];
+          validate_backend();
+        } else if (selector) {
+          backend = option.substr(equals + 1);
+          validate_backend();
+          ++first;
+        } else if (option.starts_with("-"))
+          throw umr::Error("ArgumentError",
+                           "unrecognized arguments: " + option);
+        else
+          break;
+      }
+      umr::ProfileRun profile;
+      auto args = workflow_arguments({argv + first, argv + argc}, argv[3]);
+      args.set("native_legacy_backend", umr::Value::string(backend));
+      umr::retarget_smpl_cached(std::move(args), argv[3]);
+      return 0;
+    }
     if (argc >= 5 &&
         (std::string_view(argv[1]) == "retarget" ||
          std::string_view(argv[1]) == "retarget-batch") &&
@@ -451,6 +534,10 @@ int main(int argc, char **argv) {
     std::cout << umr::load_config(argv[4], argv[3]).json() << '\n';
     return 0;
   } catch (const umr::Error &e) {
+    if (e.category == "HelpRequested") {
+      std::cout << e.what();
+      return 0;
+    }
     auto out = umr::Value::object();
     out.set("error", umr::Value::string(e.category));
     out.set("message", umr::Value::string(e.what()));

@@ -75,6 +75,74 @@ std::string trim(std::string s) {
   auto a = s.find_first_not_of(" \n\r\t"), b = s.find_last_not_of(" \n\r\t");
   return a == std::string::npos ? "" : s.substr(a, b - a + 1);
 }
+std::string pattern_list_repr(const std::vector<std::string> &patterns) {
+  std::string out = "[";
+  for (size_t i = 0; i < patterns.size(); ++i) {
+    if (i)
+      out += ", ";
+    const auto &p = patterns[i];
+    char quote =
+        p.find('\'') != std::string::npos && p.find('"') == std::string::npos
+            ? '"'
+            : '\'';
+    out += quote;
+    for (unsigned char c : p) {
+      if (c == quote || c == '\\') {
+        out += '\\';
+        out += c;
+      } else if (c == '\n')
+        out += "\\n";
+      else if (c == '\r')
+        out += "\\r";
+      else if (c == '\t')
+        out += "\\t";
+      else if (c < 32 || c == 127) {
+        const char *hex = "0123456789abcdef";
+        out += "\\x";
+        out += hex[c >> 4];
+        out += hex[c & 15];
+      } else
+        out += c;
+    }
+    out += quote;
+  }
+  return out + "]";
+}
+std::string boneseed_variant(const fs::path &path) {
+  std::set<std::string> names;
+  for (auto p = path;; p = p.parent_path()) {
+    names.insert(p.filename().string());
+    if (p == p.parent_path())
+      break;
+  }
+  if (names.contains("motions_uniform"))
+    return "uniform";
+  if (names.contains("motions_proportional") || names.contains("motions"))
+    return "proportional";
+  return {};
+}
+std::string fast_boneseed_name(const fs::path &path) {
+  if (lower(path.extension().string()) != ".bvh")
+    return {};
+  auto variant = boneseed_variant(path);
+  if (variant == "uniform")
+    return "soma_uniform";
+  if (variant.empty())
+    return {};
+  std::smatch match;
+  auto name = path.filename().string();
+  if (!std::regex_search(
+          name, match,
+          std::regex("__(A[0-9]+)(?:_M)?\\.bvh$", std::regex::icase)))
+    throw Error(
+        "ValueError",
+        "BONES-SEED proportional BVH filename has no '__Axxx' actor ID: " +
+            path.string());
+  auto actor = match[1].str();
+  for (char &c : actor)
+    c = std::toupper(static_cast<unsigned char>(c));
+  return "soma_" + actor;
+}
 Value strings(const std::vector<std::string> &values) {
   auto v = Value::array();
   for (auto &s : values)
@@ -310,6 +378,110 @@ Value batch_template_config(const Value &base, const fs::path &motion,
   }
   return config;
 }
+Value boneseed_template_configs(const Value &base, const fs::path &folder,
+                                const Value &batch, const fs::path &root) {
+  auto enabled = get(batch, "boneseed_preload_templates", Value::logical(true));
+  if (enabled.kind == Value::Kind::Bool && !enabled.boolean)
+    return Value::object();
+  auto resolve = [&](Value value) {
+    if (value.kind != Value::Kind::String)
+      throw Error("TypeError", "expected path string");
+    std::string s = value.text;
+    if ((s == "~" || s.starts_with("~/")) && getenv("HOME"))
+      s = std::string(getenv("HOME")) + s.substr(1);
+    fs::path p = s;
+    return resolved_path(p.is_absolute() ? p : root / p);
+  };
+  fs::path shape, boneseed;
+  std::string variant;
+  if (get(batch, "correspondence_shape_root").truth()) {
+    shape = resolve(*batch.find("correspondence_shape_root"));
+    variant = shape.filename().string().find("uniform") != std::string::npos
+                  ? "uniform"
+                  : "proportional";
+    boneseed = shape.parent_path().parent_path();
+  } else {
+    variant = boneseed_variant(folder);
+    if (variant.empty())
+      return Value::object();
+    for (auto p = resolved_path(folder);; p = p.parent_path()) {
+      if (fs::is_directory(p / "shapes")) {
+        boneseed = p;
+        break;
+      }
+      if (p == p.parent_path())
+        break;
+    }
+    if (boneseed.empty())
+      throw Error(
+          "FileNotFoundError",
+          "Could not find the BONES-SEED root containing shapes/ above " +
+              folder.string());
+    shape = boneseed / "shapes" /
+            (variant == "uniform" ? "soma_uniform_fit_mhr_params"
+                                  : "soma_proportion_fit_mhr_params");
+  }
+  auto assets_override = get(batch, "correspondence_soma_assets");
+  if (!assets_override.truth() && getenv("UMR_SOMA_ASSETS_PATH"))
+    assets_override = Value::string(getenv("UMR_SOMA_ASSETS_PATH"));
+  auto assets = assets_override.truth() ? resolve(assets_override)
+                                        : boneseed / "soma_assets";
+  if (!fs::is_directory(shape))
+    throw Error("FileNotFoundError",
+                "BONES-SEED shape directory not found: " + shape.string());
+  if (!fs::is_directory(assets))
+    throw Error(
+        "FileNotFoundError",
+        "BONES-SEED SOMA asset directory not found: " + assets.string() +
+            ". See sample_data/bones-seed/README.md.");
+  std::vector<fs::path> paths;
+  if (variant == "uniform")
+    paths.push_back(shape / "soma_base_fit_mhr_params.npz");
+  else {
+    for (auto &entry : fs::directory_iterator(shape))
+      if (entry.path().filename().string().starts_with("A") &&
+          entry.path().extension() == ".npz")
+        paths.push_back(entry.path());
+    std::sort(paths.begin(), paths.end());
+  }
+  auto configs = Value::object();
+  for (auto &p : paths) {
+    if (!fs::is_regular_file(p))
+      continue;
+    std::string actor = variant == "uniform" ? "" : p.stem().string();
+    for (char &c : actor)
+      c = std::toupper(static_cast<unsigned char>(c));
+    auto name = variant == "uniform" ? "soma_uniform" : "soma_" + actor;
+    auto cfg = absolute_config(base, root),
+         t = config_section(cfg, "smpl_template");
+    t.set("source", Value::string("shape"));
+    t.set("type", Value::string("soma"));
+    t.set("name", Value::string(name));
+    t.set("soma_actor_id", Value::string(actor));
+    t.set("soma_shape_params_path", Value::string(resolved_path(p).string()));
+    t.set("soma_assets_path", Value::string(resolved_path(assets).string()));
+    t.set("soma_lod", get(t, "soma_lod", Value::string("mid")));
+    t.set("soma_shape_variant", Value::string(variant));
+    t.set("use_betas", Value::logical(false));
+    t.set("use_gender", Value::logical(false));
+    cfg.set("smpl_template", t);
+    section(section(cfg, "correspondence"), "train")
+        .set("template_name", Value::string(name));
+    section(cfg, "motion")
+        .set("seq_key", Value::string(actor.empty() ? name : actor));
+    section(cfg, "motion").set("seq_index", Value::integer("0"));
+    configs.set(name, cfg);
+  }
+  if (configs.entries.empty())
+    throw Error("FileNotFoundError", "No BONES-SEED " + variant +
+                                         " shape files (" +
+                                         (variant == "uniform"
+                                              ? "soma_base_fit_mhr_params.npz"
+                                              : "A*.npz") +
+                                         ") found in " +
+                                         shape.string());
+  return configs;
+}
 Value describe_batch(const Value &args, const fs::path &root) {
   auto base = load_config(text(args, "config"), root);
   fs::path batch_file = text(args, "batch_config");
@@ -391,6 +563,9 @@ Value describe_batch(const Value &args, const fs::path &root) {
     return resolved_path(path);
   };
   std::vector<fs::path> motions;
+  auto preloaded = (!summary_inventory && !full_inventory)
+                       ? boneseed_template_configs(base, folder, batch, root)
+                       : Value::object();
   Value inventory_templates = Value::object();
   std::map<std::string, std::string> inventory_names;
   if (summary_inventory || full_inventory) {
@@ -417,14 +592,14 @@ Value describe_batch(const Value &args, const fs::path &root) {
       }
       inventory_templates = records;
     }
-  } else
+  } else if (preloaded.entries.empty())
     motions =
         discover_batch_motions(folder, patterns, recurse,
                                get(batch, "include_flat_smplx_dirs").truth());
   auto limit = integer(get(args, "limit", Value::integer("0")));
   if (limit > 0 && size_t(limit) < motions.size())
     motions.resize(limit);
-  if (motions.empty())
+  if (motions.empty() && preloaded.entries.empty())
     throw Error("FileNotFoundError",
                 "No motion files found in " + folder.string());
   for (auto key : {"start", "end", "stride", "max_frames"})
@@ -434,7 +609,7 @@ Value describe_batch(const Value &args, const fs::path &root) {
   auto robot_name = text(robot, "name");
   auto result_root = out / robot_name,
        config_root = temp_root.empty() ? fs::path() : temp_root / robot_name;
-  auto entries = Value::array(), templates = Value::object(),
+  auto entries = Value::array(), templates = preloaded,
        inventory_configs = Value::object();
   for (auto &[expected, item] : inventory_templates.entries) {
     auto cfg = batch_template_config(base, expand(text(item, "example_motion")),
@@ -455,8 +630,11 @@ Value describe_batch(const Value &args, const fs::path &root) {
     auto cfg =
         existing ? *existing
                  : batch_template_config(base, motion, motion_overrides, root);
-    if (found == inventory_names.end())
-      name = correspondence_template_config(cfg, root).name;
+    if (found == inventory_names.end()) {
+      name = fast_boneseed_name(motion);
+      if (name.empty())
+        name = correspondence_template_config(cfg, root).name;
+    }
     if (!templates.find(name))
       templates.set(name, cfg);
     auto entry = Value::object();
@@ -490,6 +668,10 @@ Value describe_batch(const Value &args, const fs::path &root) {
   result.set("motion_overrides", motion_overrides);
   result.set("templates", templates);
   result.set("entries", entries);
+  if (!preloaded.entries.empty()) {
+    result.set("deferred_boneseed_discovery", Value::logical(true));
+    result.set("recursive", Value::logical(recurse));
+  }
   return result;
 }
 } // namespace umr
@@ -723,7 +905,9 @@ int run_batch(Value args, const fs::path &root) {
        skip = get(batch, "skip_existing", Value::logical(true)).truth() &&
               !get(args, "no_skip_existing").truth() &&
               !get(args, "force_retarget").truth();
-  Value entries = Value::array(), templates = Value::object();
+  bool deferred = get(plan, "deferred_boneseed_discovery").truth();
+  Value entries = Value::array(),
+        templates = deferred ? *plan.find("templates") : Value::object();
   for (auto &entry : plan.find("entries")->items) {
     auto name = text(entry, "template_name");
     auto cfg = clip_config(base, entry, motion, name, root);
@@ -750,6 +934,10 @@ int run_batch(Value args, const fs::path &root) {
     ++ti;
   }
   auto slots_by_template = Value::object(), smpl_by_template = Value::object();
+  std::map<std::string, std::string> correspondence_environment;
+  auto build_device = trim(text(batch, "correspondence_build_device"));
+  if (!build_device.empty())
+    correspondence_environment["UMR_SOMA_DEVICE"] = build_device;
   std::mutex logs_mutex;
   check_interrupted();
   auto prepare = [&](size_t index) {
@@ -776,15 +964,29 @@ int run_batch(Value args, const fs::path &root) {
           std::replace(f.begin(), f.end(), '_', '-');
           cmd.push_back("--" + f);
         }
-      ChildProcess child(cmd, {}, root);
+      ChildProcess child(cmd, correspondence_environment, root);
       child.close_input();
       std::ofstream log(config_root /
                         ("template_" + std::to_string(index) + ".log"));
       std::string line;
-      while (child.read_line(line))
+      Value child_error;
+      while (child.read_line(line)) {
         log << line << '\n';
-      if (child.wait())
+        if (line.starts_with("{")) {
+          try {
+            auto value = parse_json(line);
+            if (get(value, "error").kind == Value::Kind::String &&
+                get(value, "message").kind == Value::Kind::String)
+              child_error = value;
+          } catch (const std::exception &) {
+          }
+        }
+      }
+      if (child.wait()) {
+        if (child_error.kind == Value::Kind::Object)
+          throw Error(text(child_error, "error"), text(child_error, "message"));
         throw Error("RuntimeError", "Native correspondence failed: " + name);
+      }
     }
     std::lock_guard guard(logs_mutex);
     slots_by_template.set(name, Value::string(slots.string()));
@@ -813,6 +1015,8 @@ int run_batch(Value args, const fs::path &root) {
           std::lock_guard guard(logs_mutex);
           if (!prepare_error)
             prepare_error = std::current_exception();
+          if (corr_workers == 1)
+            break;
         }
       }
     });
@@ -821,6 +1025,55 @@ int run_batch(Value args, const fs::path &root) {
   if (prepare_error)
     std::rethrow_exception(prepare_error);
   check_interrupted();
+  if (deferred) {
+    std::vector<std::string> patterns;
+    for (auto &v : plan.find("patterns")->items)
+      patterns.push_back(v.text);
+    auto folder = fs::path(text(plan, "motion_folder"));
+    auto motions =
+        discover_batch_motions(folder, patterns, get(plan, "recursive").truth(),
+                               get(batch, "include_flat_smplx_dirs").truth());
+    auto limit = integer(get(args, "limit", Value::integer("0")));
+    if (limit > 0 && size_t(limit) < motions.size())
+      motions.resize(limit);
+    if (motions.empty())
+      throw Error("FileNotFoundError",
+                  "No motion files found in " + folder.string() +
+                      " for patterns=" + pattern_list_repr(patterns));
+    for (size_t i = 0; i < motions.size(); ++i) {
+      auto name = fast_boneseed_name(motions[i]);
+      if (name.empty())
+        name = correspondence_template_config(
+                   batch_template_config(base, motions[i], motion, root), root)
+                   .name;
+      if (!slots_by_template.find(name))
+        throw Error(
+            "KeyError",
+            "No correspondence was prepared for " + name +
+                "; motion=" + motions[i].string() +
+                ". Check the matching BONES-SEED shape file under shapes/.");
+      auto stem = batch_motion_stem(motions[i], folder);
+      auto entry = Value::object();
+      entry.set("index", Value::integer(std::to_string(i + 1)));
+      entry.set("motion_file", Value::string(motions[i].string()));
+      entry.set("stem", Value::string(stem));
+      entry.set(
+          "out_path",
+          Value::string(
+              (result_root / (stem + "_" + robot_name + ".npz")).string()));
+      entry.set(
+          "temp_config_path",
+          Value::string(
+              (config_root / (stem + "_" + robot_name + ".json")).string()));
+      entry.set("template_name", Value::string(name));
+      plan.find("entries")->items.push_back(entry);
+      auto cfg = clip_config(base, entry, motion, name, root);
+      if (skip && fs::exists(text(entry, "out_path")) &&
+          pipeline_result_compatible(text(entry, "out_path"), cfg, root))
+        continue;
+      entries.items.push_back(entry);
+    }
+  }
   if (get(args, "correspondence_only").truth()) {
     auto summary = Value::object(), assignment = Value::array(),
          records = Value::object();

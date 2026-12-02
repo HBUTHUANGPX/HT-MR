@@ -1,6 +1,8 @@
-> **PiPlus验证状态：未通过。** 完整LAFAN1输入发现原版QP不可行及加速轨迹偏差；请勿将G1一致性结果外推到PiPlus。[失败报告](docs/piplus_acceleration_validation.md)。
+> **完整 C++/Rust 工作流（验收中）：** 本分支新增 `umr-native`，原生执行读取、对应点构建与训练、源运动预处理、逐帧 QP、后处理、批量导出和可视化。使用入口、依赖和验证边界见 [native/README.md](native/README.md)。仓库中的原 Python 实现保留作离线对照；继续运行旧 Python 命令仍会走旧工作流。
 
-> **可选 C++ 加速：** 局部分界流程新增 `--backend cpp/cpp_core`，默认仍使用原实现。[构建、使用和验证范围](docs/native_acceleration_zh.md)。
+> **PiPlus 状态须区分路径与输入：** 新原生精确路径已验证完整 5,771 帧 soccer 及全部 12 个输出字段；dance 在原实现第 2,080 帧的失败被保留。旧 `cpp/cpp_core` 的轨迹偏差与失败记录仍有效，不能用新路径结果替代它们的验证：[历史报告](docs/piplus_acceleration_validation.md)。完整迁移尚未通过最终发布验收。
+
+> **历史可选加速：** 原 Python 局部分界流程的 `--backend cpp/cpp_core` 构建与使用方式仍见 [旧加速说明](docs/native_acceleration_zh.md)；它与完整原生运行入口不同。
 
 > **PiPlus 22DOF / 40V 0908：** 本分支包含匹配的机器人资产和局部分界重定向方法。[直接查看使用步骤](#piplus-22dof)。
 

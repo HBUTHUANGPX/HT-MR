@@ -5,6 +5,12 @@ sys.path.insert(0,sys.argv[2])
 import smpl_surface_retarget_common as common
 import retarget_body_segment_surface as body
 from retarget_smpl_to_humanoid_surface_vector_batch import merge_self_contact_maps
+legacy='--legacy' in sys.argv
+if legacy:
+ from legacy_oracle import prepare
+ prepare(Path(sys.argv[2]).parent)
+ from umr_acceleration.source import install
+ install()
 rng=np.random.default_rng(1141);count=0
 with tempfile.TemporaryDirectory() as tmp:
  p=Path(tmp)
@@ -25,4 +31,4 @@ with tempfile.TemporaryDirectory() as tmp:
    with np.load(p/'out.npz') as actual:
     for key,value in expected.items():assert value.shape==actual[key].shape and value.tobytes()==actual[key].tobytes(),(n,mode,key,np.max(np.abs(value-actual[key])) if value.size else 0)
    count+=1
-print(json.dumps(dict(exact=True,cases=count)))
+print(json.dumps(dict(exact=True,cases=count,backend="cpp" if legacy else "native")))

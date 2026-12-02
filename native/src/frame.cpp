@@ -9,6 +9,7 @@
 #include <stdexcept>
 namespace umr {
 namespace {
+
 double clipped(double x, double lo, double hi) {
   return x < lo ? lo : (x > hi ? hi : x);
 }
@@ -127,8 +128,11 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
       local.push_back(i);
   for (int iteration = 0; iteration < std::max(1, o.iterations); ++iteration) {
     set_qpos(m, d, q);
-    SlotKinematics cache(m, d, t);
+    SlotKinematics cache(m, d, t, o.legacy_geometry);
+    if (o.legacy_geometry)
+      cache.ensure(in.selected);
     QpStepInput qp;
+    qp.legacy_core = o.legacy_core;
     qp.variables = m->nv;
     qp.damping = o.damping;
     auto append = [&](const std::vector<double> &jac,
@@ -147,7 +151,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
       double cost = static_cast<size_t>(id) < in.point_costs.size()
                         ? in.point_costs[id]
                         : 0.;
-      if (cost <= 0)
+      if (o.legacy_geometry ? !(cost > 0) : cost <= 0)
         continue;
       append(cache.jacobians(id).first, vec_res(points[i], in.source.at(id)),
              std::sqrt(cost));
@@ -163,10 +167,13 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
         double cost = static_cast<size_t>(id) < in.normal_costs->size()
                           ? (*in.normal_costs)[id]
                           : 0.;
-        if (cost <= 0)
+        if (o.legacy_geometry ? !(cost > 0) : cost <= 0)
           continue;
         auto target = targets.at(id);
-        double divisor = std::max(norm3(target.data()), 1e-12);
+        double divisor =
+            std::max(o.legacy_geometry ? legacy_target_norm3(target.data())
+                                       : norm3(target.data()),
+                     1e-12);
         for (auto &x : target)
           x /= divisor;
         append(cache.normal_jacobian(id), vec_res(normals[i], target),
@@ -398,10 +405,18 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
           candidates.resize(t.geom_ids.size());
           std::iota(candidates.begin(), candidates.end(), 0);
         }
-        auto z = template_world_z(d, t, candidates);
+        std::vector<double> z;
+        if (o.legacy_geometry) {
+          auto legacy = legacy_template_world(d, t, candidates);
+          for (const auto &p : legacy)
+            z.push_back(p[2]);
+        } else
+          z = template_world_z(d, t, candidates);
         auto selected =
             ground_penetration_slots(z, candidates, o.ground_maximum,
                                      o.ground_threshold, o.ground_margin);
+        if (o.legacy_geometry)
+          cache.ensure(selected.ids);
         for (size_t i = 0; i < selected.ids.size(); ++i) {
           auto &jac = cache.jacobians(selected.ids[i]).first;
           constraint(std::vector<double>(jac.begin() + 2 * m->nv, jac.end()),

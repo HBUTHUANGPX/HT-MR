@@ -7,6 +7,12 @@ import mujoco
 sys.path.insert(0,sys.argv[2])
 import smpl_surface_retarget_common as common
 import retarget_smpl_to_humanoid_surface_vector as retarget
+backend=next((v.split('=',1)[1] for v in sys.argv if v.startswith('--backend=')), 'native')
+if backend!='native':
+ from legacy_oracle import prepare
+ prepare(Path(sys.argv[2]).parent)
+ from umr_acceleration import enable
+ enable(retarget,backend)
 xml='''<mujoco><worldbody><geom name="floor" type="plane" size="3 3 .1"/><body pos="0.1 0.2 0.8"><freejoint/><geom type="sphere" size=".1"/><body pos=".1 .2 .3"><joint type="hinge" axis="1 2 3"/><geom type="box" size=".1 .2 .3" quat=".9 .1 .2 .3"/></body></body></worldbody></mujoco>'''
 args=SimpleNamespace(iters=3,damping=.01,smooth_cost=.2,temporal_smooth_cost=.1,ground_contact_map_threshold=.1,ground_contact_map_max_points=3,self_contact_map_cost=.3,object_contact_map_threshold=.1,object_contact_map_max_points=5,ground_contact_anchor_cost=.4,ground_contact_map_cost=2.,object_contact_map_cost=.3,robot_self_penetration_cost=0.,robot_self_penetration_hard_constraint=False,robot_object_penetration_soft_cost=0.,robot_object_hard_constraint=False,step_limit_mode='box_l2',root_step_limit_mode='box_l2',max_dq=.2,global_step_size=.2,root_max_translation_dq=.15,root_max_rotation_dq=.1,root_global_translation_step_size=.15,root_global_rotation_step_size=.1,ground_penetration_hard_constraint_mode='surface_slots_all',ground_penetration_hard_constraint=False,ground_penetration_max_points=3,ground_penetration_threshold=.2,ground_penetration_margin=.001,ground_penetration_hard_slack=True,ground_penetration_hard_slack_cost=20.)
 trajectory_test='--trajectory' in sys.argv
@@ -24,6 +30,10 @@ with tempfile.TemporaryDirectory() as tmp:
  for mode in (range(0,64,7) if trajectory_test else range(64)):
   size=16;template=dict(geom_ids=rng.integers(1,3,size,dtype=np.int32),local_pos=(rng.normal(size=(size,3))*.1).astype(np.float32),local_normals=rng.normal(size=(size,3)).astype(np.float32));qpos=model.qpos0.copy();qpos[2]=.15;qpos[-1]=rng.normal()*.1;common.set_qpos(model,data,qpos);ids=np.arange(size,dtype=np.int32);source=common.template_points_to_world(data,template,ids)+rng.normal(size=(size,3))*.02;prev=qpos+rng.normal(size=len(qpos))*.01;prev2=prev+rng.normal(size=len(qpos))*.01;costs=rng.uniform(.1,2,size);targets=rng.normal(size=(size,3));normal_costs=rng.uniform(.01,.1,size);ground=np.zeros(size);ground_weight=rng.uniform(0,.1,size);pairs=np.array([[0,1],[3,4],[2,8],[5,9]],np.int32);pair_dist=np.full(4,.7);pair_weight=rng.uniform(.1,1,4)
   object_dist=rng.uniform(0,.2,size);object_ids=rng.integers(-1,size+1,size,dtype=np.int32);object_vectors=rng.normal(size=(size,3))*.1
+  if '--edge' in sys.argv:
+   assert backend!='native','NaN costs exercise legacy positive-mask semantics'
+   ids=rng.permutation(np.concatenate([ids,ids[::3]])).astype(np.int32)
+   costs[0]=np.nan;costs[2]=-1.;normal_costs[1]=np.nan;normal_costs[3]=0.
   np.savez(p/'in.npz' ,geom=template['geom_ids'],pos=template['local_pos'],normal=template['local_normals'],qpos=qpos,prev=prev,prev2=prev2,source=source,ids=ids,costs=costs,targets=targets,normal_costs=normal_costs,ground=ground,ground_weight=ground_weight,pairs=pairs,pair_dist=pair_dist,pair_weight=pair_weight,object_dist=object_dist,object_ids=object_ids,object_vectors=object_vectors)
   expected={};iteration=[0]
   def capture(J,r,*a,**kw):
@@ -46,10 +56,10 @@ with tempfile.TemporaryDirectory() as tmp:
    mask,dp=select_dp(*directions[0],*directions[1]);selected_q=directions[0][0].copy();selected_c=directions[0][1].copy();selected_q[mask]=directions[1][0][mask];selected_c[mask]=directions[1][1][mask]
    for prefix,(qq,cc) in zip(['forward','backward','selected'],directions+[(selected_q,selected_c)]):expected[prefix+'_qpos']=qq.astype(np.float64);expected[prefix+'_costs']=cc.astype(np.float64)
    expected['dp']=dp;expected['mask']=mask.astype(np.float64)
-  subprocess.run([sys.argv[1],str(p/'model.xml'),str(p/'in.npz'),str(p/'out.npz'),str(mode)]+(['trajectory'] if trajectory_test else []),check=True)
+  subprocess.run([sys.argv[1],str(p/'model.xml'),str(p/'in.npz'),str(p/'out.npz'),str(mode)]+(['trajectory'] if trajectory_test else [])+([backend] if backend!='native' else []),check=True)
   with np.load(p/'out.npz') as actual:
    for key,value in expected.items():
     assert value.shape==actual[key].shape,(mode,key,value.shape,actual[key].shape)
     assert value.tobytes()==actual[key].tobytes(),(mode,key,np.max(np.abs(value-actual[key])))
   count+=1
-print(json.dumps(dict(exact=True,cases=count,iterations=3)))
+print(json.dumps(dict(exact=True,cases=count,iterations=3,backend=backend,edge="--edge" in sys.argv)))

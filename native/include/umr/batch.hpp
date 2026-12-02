@@ -4,6 +4,8 @@ namespace umr {
 Value parse_batch_arguments(const std::vector<std::string> &,
                             const std::filesystem::path &);
 Value describe_batch(const Value &, const std::filesystem::path &);
+Value boneseed_template_configs(const Value &, const std::filesystem::path &,
+                                const Value &, const std::filesystem::path &);
 std::vector<std::filesystem::path>
 discover_batch_motions(const std::filesystem::path &,
                        const std::vector<std::string> &, bool, bool);

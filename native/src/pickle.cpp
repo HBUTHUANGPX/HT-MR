@@ -27,6 +27,54 @@ Pickle integer(int64_t v) {
   n->integer = v;
   return n;
 }
+Pickle decimal_integer(std::string s) {
+  size_t pos = 0;
+  bool negative = false;
+  if (!s.empty() && (s[0] == '+' || s[0] == '-')) {
+    negative = s[0] == '-';
+    pos = 1;
+  }
+  if (pos == s.size() ||
+      s.find_first_not_of("0123456789", pos) != std::string::npos)
+    throw Error("ValueError", "invalid literal for int()");
+  auto first = s.find_first_not_of('0', pos);
+  s = first == std::string::npos ? "0"
+                                 : (negative ? "-" : "") + s.substr(first);
+  try {
+    return integer(std::stoll(s));
+  } catch (const std::out_of_range &) {
+    return node(K::BigInteger, s);
+  }
+}
+Pickle binary_integer(std::string bytes) {
+  bool negative =
+      !bytes.empty() && (static_cast<unsigned char>(bytes.back()) & 128);
+  if (negative) {
+    unsigned carry = 1;
+    for (char &c : bytes) {
+      unsigned x = (255 - static_cast<unsigned char>(c)) + carry;
+      c = char(x & 255);
+      carry = x >> 8;
+    }
+  }
+  std::string decimal = "0";
+  for (size_t i = bytes.size(); i-- > 0;) {
+    unsigned carry = static_cast<unsigned char>(bytes[i]);
+    for (char &digit : decimal) {
+      unsigned x = unsigned(digit - '0') * 256 + carry;
+      digit = char('0' + x % 10);
+      carry = x / 10;
+    }
+    while (carry) {
+      decimal += char('0' + carry % 10);
+      carry /= 10;
+    }
+  }
+  while (decimal.size() > 1 && decimal.back() == '0')
+    decimal.pop_back();
+  std::reverse(decimal.begin(), decimal.end());
+  return decimal_integer(negative ? "-" + decimal : decimal);
+}
 void utf8(std::string &out, uint32_t c) {
   if (c < 128)
     out += char(c);
@@ -168,6 +216,9 @@ class Reader {
   std::vector<size_t> shape(Pickle tuple) {
     std::vector<size_t> out;
     for (auto &v : tuple->items) {
+      if (v->kind == K::BigInteger)
+        throw Error("OverflowError",
+                    "Python int too large to convert to C long");
       if (v->integer < 0)
         throw Error("ValueError", "negative pickle array dimension");
       out.push_back(v->integer);
@@ -204,13 +255,13 @@ class Reader {
         target->items = s[4]->items;
         target->text = d;
         target->object_shape = shape(s[1]);
-        target->object_fortran = s[3]->boolean || s[3]->integer != 0;
+        target->object_fortran = s[3]->boolean || s[3]->kind==K::BigInteger || s[3]->integer != 0;
         return;
       }
       std::vector<std::byte> data(s[4]->text.size());
       std::memcpy(data.data(), s[4]->text.data(), data.size());
       target->array = make_array(
-          d, shape(s[1]), s[3]->boolean || s[3]->integer != 0, std::move(data));
+          d, shape(s[1]), s[3]->boolean || s[3]->kind==K::BigInteger || s[3]->integer != 0, std::move(data));
       return;
     }
     if (target->kind == K::Instance) {
@@ -393,14 +444,14 @@ public:
           n->boolean = s == "01";
           stack.push_back(n);
         } else
-          stack.push_back(integer(std::stoll(s)));
+          stack.push_back(decimal_integer(s));
         break;
       }
       case 'L': {
         auto s = line();
         if (s.ends_with('L'))
           s.pop_back();
-        stack.push_back(integer(std::stoll(s)));
+        stack.push_back(decimal_integer(s));
         break;
       }
       case 'J':
@@ -415,8 +466,10 @@ public:
       case 0x8a:
       case 0x8b: {
         size_t n = op == 0x8a ? byte() : little(4);
-        if (n > 8)
-          throw Error("OverflowError", "pickle integer exceeds int64");
+        if (n > 8) {
+          stack.push_back(binary_integer(raw(n)));
+          break;
+        }
         uint64_t value = little(n);
         if (n && n < 8 && (value & (uint64_t(1) << (n * 8 - 1))))
           value |= (~uint64_t(0)) << (n * 8);

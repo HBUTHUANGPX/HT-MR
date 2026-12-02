@@ -23,7 +23,7 @@ umr::Array array(const std::vector<T> &v, const char *dtype) {
 }
 int main(int argc, char **argv) {
   try {
-    if (argc != 4)
+    if (argc != 4 && argc != 5)
       return 2;
     auto cache = umr::load_cache(argv[1]);
     std::ifstream file(argv[2]);
@@ -31,6 +31,7 @@ int main(int argc, char **argv) {
     text << file.rdbuf();
     auto config = umr::parse_json(text.str());
     umr::QpStepInput input;
+    input.legacy_core = argc == 5;
     auto &j = field(cache, "J");
     input.rows = j.shape.at(0);
     input.variables = j.shape.at(1);

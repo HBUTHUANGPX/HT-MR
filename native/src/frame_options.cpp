@@ -16,6 +16,10 @@ FrameOptions frame_options(const Value &v) {
   auto integer = [&](const char *name) { return static_cast<int>(real(name)); };
   auto boolean = [&](const char *name) { return required(name).truth(); };
   FrameOptions o;
+  if (auto *backend = v.find("native_legacy_backend")) {
+    o.legacy_geometry = backend->text == "cpp" || backend->text == "cpp_core";
+    o.legacy_core = backend->text == "cpp_core";
+  }
 #define REAL(field, key) o.field = real(key)
 #define INT(field, key) o.field = integer(key)
 #define BOOL(field, key) o.field = boolean(key)

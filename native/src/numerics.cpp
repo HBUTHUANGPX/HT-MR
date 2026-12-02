@@ -52,6 +52,12 @@ double dot(const double *a, ptrdiff_t sa, const double *b, ptrdiff_t sb,
   return sum;
 }
 double norm3(const double *x) { return std::sqrt(dot(x, 1, x, 1, 3)); }
+// NumPy 1.26.4 einsum_sumprod.c.src, contiguous row contraction with
+// SSE2 baseline: two lanes accumulate x0^2+x2^2 and x1^2, then reduce.
+// This deliberately differs from both row_norm3 and BLAS norm3.
+double legacy_target_norm3(const double *x) {
+  return std::sqrt((x[0] * x[0] + x[2] * x[2]) + x[1] * x[1]);
+}
 double row_norm3(const double *x) {
   double a = x[0] * x[0], b = x[1] * x[1], c = x[2] * x[2];
   return std::sqrt((a + b) + c);

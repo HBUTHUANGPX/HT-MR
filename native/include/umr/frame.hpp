@@ -28,6 +28,7 @@ struct FrameInput {
   std::optional<std::vector<double>> ground_distances, ground_weights;
 };
 struct FrameOptions {
+  bool legacy_geometry = false, legacy_core = false;
   int iterations = 1;
   double damping = 0, smooth = 0, temporal_smooth = 0;
   double self_contact_cost = 0, ground_cost = 0, anchor_cost = 0,

@@ -14,5 +14,6 @@ std::vector<double> matmul(MatrixView a, MatrixView b);
 double dot(const double *a, ptrdiff_t stride_a, const double *b,
            ptrdiff_t stride_b, size_t n);
 double norm3(const double *data);
+double legacy_target_norm3(const double *data);
 double row_norm3(const double *data);
 } // namespace umr
