@@ -4651,8 +4651,10 @@
       "sources": "SMPL,SMPLX,SOMA,BONES-SEED",
       "targets": "configured robot",
       "required_behavior": "implicit build/train, cache compatibility",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/isolated_pipeline_cold_parity.json",
+      "native_owner": "native/src/pipeline.cpp",
+      "remaining": "Default GPU SOMA self-variation and remaining dynamic config/error envelope"
     },
     {
       "id": "nr",
@@ -4660,8 +4662,10 @@
       "sources": "NR",
       "targets": "configured robot",
       "required_behavior": "prepare before dependent stages",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/nr/",
+      "native_owner": "native/src/nr_pipeline.cpp",
+      "remaining": "Remaining malformed FBX/BVH and isolated all-stage/view envelope"
     },
     {
       "id": "hsi_hoi",
@@ -4669,8 +4673,10 @@
       "sources": "SMPLX/object scenes",
       "targets": "configured robot",
       "required_behavior": "shared correspondence, scene/object transforms",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/object_hsi/",
+      "native_owner": "native/src/hsi_pipeline.cpp",
+      "remaining": "Remaining scene configuration, asset failures and full isolated workflow variants"
     },
     {
       "id": "adapt",
@@ -4678,8 +4684,10 @@
       "sources": "AdaPT synchronized motion/racket",
       "targets": "configured robot",
       "required_behavior": "automatic prepare and correspondence viewer",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/adapt/",
+      "native_owner": "native/src/adapt_prepare.cpp",
+      "remaining": "Remaining dynamic configuration and malformed input envelope"
     },
     {
       "id": "character",
@@ -4687,8 +4695,10 @@
       "sources": "configured character motion",
       "targets": "character/configured target",
       "required_behavior": "sample-frame transforms and character-specific configuration",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/character/",
+      "native_owner": "native/src/character_pipeline.cpp",
+      "remaining": "Remaining configuration/view/error-order branches; full cold default and isolated workflow verified"
     },
     {
       "id": "hiphi",
@@ -4696,8 +4706,10 @@
       "sources": "HiPHI",
       "targets": "configured robot",
       "required_behavior": "default robot/defaults injection before HSI/HOI",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/grail/",
+      "native_owner": "native/src/hsi_pipeline.cpp",
+      "remaining": "Remaining dynamic config and malformed asset envelope"
     },
     {
       "id": "batch",
@@ -4705,9 +4717,10 @@
       "sources": "all supported batch formats",
       "targets": "configured robots",
       "required_behavior": "CPU/GPU scheduling, bounded cache, workers, failures",
-      "status": "partial",
-      "fixture": "docs/native_full_evidence",
-      "remaining": "All-source support and remaining stage/lifecycle coverage; no full workflow acceptance"
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/",
+      "remaining": "Full timing matrix and remaining source/configuration/lifecycle branches",
+      "native_owner": "native/src/batch.cpp"
     },
     {
       "id": "hiphi_batch",
@@ -4715,8 +4728,10 @@
       "sources": "HiPHI sequences/objects",
       "targets": "configured robot",
       "required_behavior": "metadata, layout, shared correspondence",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/grail/",
+      "native_owner": "native/src/hiphi_batch.cpp",
+      "remaining": "Remaining all-format batch lifecycle/configuration envelope"
     },
     {
       "id": "local_regions",
@@ -4724,9 +4739,10 @@
       "sources": "configured source",
       "targets": "PiPlus/G1",
       "required_behavior": "local region bindings, anchors, segment constraints",
-      "status": "partial",
-      "fixture": "docs/native_full_evidence",
-      "remaining": "All-source support and remaining stage/lifecycle coverage; no full workflow acceptance"
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/piplus_region_chain.json",
+      "remaining": "SOMA identity/configuration and complete failure envelope",
+      "native_owner": "native/src/region_prepare.cpp"
     },
     {
       "id": "lafan_adapter",
@@ -4734,8 +4750,10 @@
       "sources": "LAFAN1 BVH",
       "targets": "SMPLX intermediate then G1/PiPlus",
       "required_behavior": "locate upstream fitting pipeline and preserve it",
-      "status": "unimplemented",
-      "fixture": null
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "fixture": "docs/native_full_evidence/lafan/",
+      "native_owner": "native/src/lafan.cpp",
+      "remaining": "Original converter CUDA device-mixing failure retained; native CPU conversion and raw chain verified"
     }
   ],
   "components": {
@@ -4751,7 +4769,12 @@
       "status": "partial",
       "fixture": "check_storage.py",
       "full_cache_arrays": 21,
-      "full_cache_bytes": 677849020
+      "full_cache_bytes": 677849020,
+      "additional_fixtures": [
+        "check_unicode_scalars.py",
+        "check_slot_dtypes.py"
+      ],
+      "strided_serialization": "negative strides, broadcast and transpose checked against NumPy"
     },
     "clarabel": {
       "status": "native Rust C ABI and full sequential G1/PiPlus integration passed; broader cone/settings/error coverage remains under release gate",
@@ -4767,7 +4790,7 @@
         "check_pipeline_reuse_names.py"
       ],
       "cold_isolated_fixture": "docs/native_full_evidence/isolated_pipeline_cold_parity.json",
-      "remaining": "view and other source/model paths"
+      "remaining": "Remaining source/configuration/view/lifecycle envelope; implemented default views no longer absent"
     },
     "batch": {
       "status": "partial",

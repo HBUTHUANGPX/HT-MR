@@ -1,90 +1,50 @@
-# Native UMR workflow migration — in progress
+# Native UMR workflow — implementation and acceptance status
 
-`umr-native` is a C++20 executable. It owns the migrated stages directly; Rust
-Clarabel is called through a C ABI. It does not launch or embed Python.
-The governing contract is
-[`2026-12-01-full-native-workflow.md`](../docs/superpowers/plans/2026-12-01-full-native-workflow.md).
-The complete existing workflow remains the target. This checkpoint is **not**
-a complete production replacement.
+`umr-native` is a C++20 executable. It loads raw inputs, models and checkpoints,
+constructs and trains correspondence, runs sequential retargeting, exports batches
+and serves the existing viewer frontend. Rust Clarabel is called through a C ABI.
+Worker subprocesses are the same native executable. There is no embedded Python,
+Python callback, Python subprocess or prerequisite Python data conversion in the
+native runtime. The original Python code remains an offline reference.
 
-## Implemented paths and measured equivalence
+The complete migration is still under acceptance. A successful default path does
+not establish equivalence for every configuration, malformed input or legacy
+backend. The governing plan is
+[`full-native-workflow`](../docs/superpowers/plans/2026-12-01-full-native-workflow.md);
+[`feature_contract.json`](feature_contract.json) distinguishes implemented paths,
+parsing checks, execution fixtures and remaining coverage.
 
-Validation uses the pinned Ubuntu / RTX 4060 host and the unchanged original
-Python implementation as an **offline oracle**. Exact below means matching
-array dtype, shape and bytes, and matching semantic metadata/checkpoint state.
-It does not mean identical ZIP timestamps or pickle encoding bytes.
+## What runs natively
 
-- Ordered JSON/YAML config, inheritance, argument conversion, native NPY/NPZ,
-  chunk caches and the tested legacy pickle schemas. Result writes preserve
-  the full-frame entrypoint's direct-write/link behavior; batch results and
-  internal caches use the original staged atomic publication. Less common input/error cases remain in the compatibility work.
-- Native SMPL-X asset loading, CPU/CUDA body forward pass, template/robot mesh
-  binding, source contacts, source feature preparation and motion selection.
-  Full 3945-frame body vertices/joints and 21 source-cache fields match.
-- Native sequential forward/reverse retargeting, QP assembly, Rust Clarabel,
-  MuJoCo integration, DP merge and SuperLU LQR. All 7890 directional frame states
-  and costs match, followed by all 12 final G1 result fields.
-- PiPlus prepared local-region integration: all 5771 soccer frame states/costs,
-  audit fields and 12 final fields match. The separate dance case preserves the
-  original failure at zero-based frame 2080 (`PrimalInfeasible`) and all preceding
-  states. Native SMPL-X mapping capture and PiPlus region preparation now match
-  all 29 arrays and both reports in a chained 4096-slot run; each stage also
-  executes in an ELF-only filesystem without Python. SOMA capture remains pending.
-- Native correspondence trainer: normalization, sorting, Euclidean/geodesic
-  neighbors, NumPy/Python RNG-compatible augmentation, Torch epoch ordering,
-  model/loss/backprop, AdamW, scheduling, periodic/final checkpoints and 24 slots
-  fields. CPU/CUDA differential cases include single/multiple samples and dynamic
-  surface resampling. The real 4096-point dataset, 1024/512 network and 500 CUDA
-  epochs match checkpoints and exports exactly. These explicit test settings
-  are a correctness fixture, not a production-default or speed claim.
-- Native SMPL-X/robot cold dataset builder: G1 and PiPlus at 4096 points match
-  all 31 fields, including full meshes and sampled face IDs. Surface sampling
-  preserves weighted sampling/FPS and uses the pinned native Embree 4.4.0 for
-  exterior filtering. Other human model/source branches remain unfinished.
-- Native pipeline orchestration includes default merging/path ownership, cold
-  build/train/retarget, explicit force flags and cache compatibility/reuse. A
-  256-point, three-epoch, 12-frame cold pipeline matches dataset, checkpoints,
-  slots and result, including a run with no Python or prepared slots available.
-- `retarget-batch` preserves the uncached streaming arithmetic separately from
-  source-cache arithmetic: ground subtraction/scaling order, float64 normal
-  transport before float32 output, and forward/reverse chunk membership. The
-  full 3945-frame uncached oracle matches all 7890 float64 directional states and
-  costs, plus all 12 output fields. Cached and uncached baseline paths must not
-  be silently interchanged: the original itself can produce different last bits.
-- Native batch discovery, template deduplication, inventory reuse, configuration
-  generation, CPU workers, GPU feeders, bounded cache admission, journals,
-  summaries and cache cleanup are implemented for the tested SMPL-X paths.
-  Mixed 12/7/9/5-frame fixtures pass for direct 2-worker, NPZ 1-worker and NPY
-  persistent 2/4-worker modes. A failed source task does not stop later tasks.
-  These are functional fixtures, not full-trajectory batch speed measurements.
-- Stage profiling preserves original stage names, call counts and statuses in
-  five tested cache/stream/error paths. Timings remain measured values; nested
-  stages overlap. Set `UMR_BATCH_PROFILE=1` to emit structured reports.
-- ELF-only filesystem checks now cover the cold build/train/retarget pipeline
-  and a GPU feeder with four persistent CPU workers, alongside the earlier
-  isolated stages. Outputs/checkpoints match. Rendering, other input/model
-  branches and packaged clean deployment remain unfinished.
+| Workflow | Implemented work | Verified evidence |
+|---|---|---|
+| SMPL / SMPL-X / SMPL-H | Raw NPZ/PKL model loading, CPU/CUDA LBS, source preprocessing, binding, contacts | [Model family cases](../docs/native_full_evidence/smpl_family/); full G1 3,945 frames |
+| LAFAN1 | BVH hierarchy/channels/FK and original SMPL/SMPL-X pose conversion | [Raw conversion and chained G1](../docs/native_lafan_conversion.md) |
+| G1 / PiPlus | Original sequential warm starts, forward/reverse selection, all QP assembly, pinned Rust Clarabel, MuJoCo integration and SuperLU LQR | G1 7,890 directional states; PiPlus 5,771-frame soccer; all 12 final fields exact; original dance failure at frame 2,080 preserved |
+| Correspondence | Native mesh sampling, original RNG consumption, normalization, training, AdamW, scheduling, checkpoint and slot export | 4,096-point / 500-epoch CUDA fixture plus CPU component cases; [standalone dataset CLI](../docs/native_dataset_cli.md) |
+| MimicKit Character | Raw PKL/YAML/MJCF, original exponential-map FK, binding, dataset, training, retarget and orchestration | [Full 78-frame / 4,096-point / 500-epoch cold workflow](../docs/native_character_migration.md), including isolated deployment |
+| SOMA / BONES-SEED | Raw BVH/USD, fixed body, MHR CPU identity/shape transfer, procedural transforms, native Warp cold compilation | CPU mid/low/XLO 37-frame exact cases; default GPU MHR equality remains blocked by original self-variation |
+| NR | Raw FBX/BVH, original preparation, reduced mesh and retarget | [NR evidence](../docs/native_full_evidence/nr/), complete 5,509-frame fixture |
+| AdaPT / objects | Racket composition, object contacts/collisions, asset preparation and correspondence viewer | [AdaPT evidence](../docs/native_full_evidence/adapt/), complete 3,945-frame case |
+| HSI / HiPHI / GRAIL | Joblib input, native CoACD/OpenUSD assets, prepare/build/train/retarget orchestration and metadata | [GRAIL](../docs/native_full_evidence/grail/) and [object/HSI](../docs/native_full_evidence/object_hsi/) cases, including full GRAIL and worker failure checks |
+| Batch | Discovery, template deduplication, persistent CPU workers, GPU feeders, bounded cache admission, atomic publication, progress, journals, cancellation and cleanup | 1/2/4-worker, mixed-length, failure/recovery and isolated fixtures; full warm throughput matrix is being measured |
+| Viewer | Native HTTP/WebSocket transport, existing Viser frontend, single/all/folder scenes, playback/camera controls, snapshots/video; MuJoCo EGL/GLFW | [Viewer evidence and boundaries](../docs/native_viser_migration.md), [recording](../docs/native_view_recording.md) |
 
-- BONES-SEED MHR mid/low/XLO body and source wrappers now run natively:
-  raw vendor TorchScript, USD rig, tetra/Laplacian shape transfer, native Warp
-  skeleton fitting, procedural twist transforms and dense skinning. CPU
-  37-frame source fixtures and all 12 G1 retarget fields match. Cold
-  correspondence construction matches 31 fields. An isolated raw retarget
-  run, including cold native Warp compilation, matches without Python visible.
-  These are scoped functional checks, not full-workflow or speed acceptance.
-  Original CUDA atomic reductions and sparse regression self-vary; GPU
-  shared-fit/deterministic diagnostics are not accepted production equivalence.
+“Exact” means matching dtype, shape, numerical bytes and semantic metadata/state
+on the pinned host. ZIP timestamps and equivalent pickle encodings are not part
+of numerical equality. Some malformed-input fixtures currently verify rejection
+by both implementations rather than identical error text; individual reports say
+which. Missing robot assets are rejection evidence, not successful validation.
 
-Evidence JSON is in [`docs/native_full_evidence`](../docs/native_full_evidence).
-The plan records test scope, review corrections and the unexplained transient
-exterior-filter mismatch observed during integration. No new speedup is claimed.
+The cached and uncached streaming reference paths have different floating-point
+operation orders. Native `retarget-batch` preserves each path separately; it does
+not silently substitute the cache path for uncached processing.
 
-## Native entrypoints
+## Native commands
 
 ```sh
-umr-native capture-regions --root ROOT --config CONFIG --slots SLOTS --out CAPTURE
-umr-native prepare-regions --root ROOT --mapping CAPTURE/mapping.npz --mapping-report CAPTURE/mapping.json --slots SLOTS --out PREPARED
-umr-native inspect-config --root ROOT CONFIG
+umr-native convert-lafan --bvh-file INPUT.bvh --model-path MODEL_ROOT --out MOTION.npz --model-type smplx
+umr-native build-dataset --root ROOT [original standalone dataset flags]
 umr-native build-correspondence --root ROOT --config CONFIG --out DATASET.npz
 umr-native train-correspondence --data DATASET.npz --out-dir TRAIN_DIR --device cuda
 umr-native prepare-source-cache --root ROOT --config CONFIG --source-feature-cache CACHE
@@ -92,213 +52,74 @@ umr-native retarget --root ROOT --config CONFIG --out RESULT.npz
 umr-native retarget-batch --root ROOT --config CONFIG --stream-chunk-frames 300
 umr-native pipeline --root ROOT --config CONFIG --stage all --skip-view
 umr-native batch --root ROOT --config CONFIG --batch-config BATCH_CONFIG
-umr-native inspect-pipeline --root ROOT --config CONFIG
-umr-native inspect-batch --root ROOT --config CONFIG --batch-config BATCH_CONFIG
-```
-
-The trainer accepts the original training CLI options. Retarget supports the
-migrated original retarget options and optional `--source-feature-cache`.
-PiPlus prepared-region runs additionally use `--local-region-prepared` and
-`--local-region-audit-dir`; `--trajectory-trace` records differential diagnostics.
-The pipeline and batch commands consume existing JSON configurations. Native
-`view` supports recording, passive/GLFW windows, Viser single/all scenes and result
-folders. See `../docs/native_viser_migration.md` for tested behavior and boundaries.
-Worker subprocesses are the same native executable, never Python. The cold
-training fixture uses `--skip-view` so that it can finish unattended.
-
-## Building and native dependencies
-
-CMake >=3.22, C++20, Rust, Boost, libyaml, minizip/zlib, libxml2 and OpenSSL are
-required, plus the pinned native numerical libraries for the enabled stages.
-See `CMakeLists.txt`, `dependencies.json`, and the plan for options and ABI gates.
-`UMR_EMBREE_LIBRARY` selects native Embree 4.4.0; vendored headers match the
-verified official Linux release ABI. Full training deployment must include
-cuDNN component libraries loaded by `dlopen`, not just libraries listed by ldd.
-`UMR_SPATIALINDEX_LIBRARY` selects native libspatialindex 2.1.0 for region
-preparation; its C API preserves original RTree bulk-load and intersection order.
-No Python interpreter is required for native compilation or execution.
-
-The `.py` files under `scripts/benchmarks/native_workflow` are offline tests and
-schema-generation tools. They execute the original implementation for comparison;
-they are not runtime adapters, callbacks or prerequisite user-data converters.
-The original Python workflow is retained as the reference during migration.
-
-## Remaining acceptance work
-
-Remaining source/model branches, default GPU SOMA repeatability, complete CLI/error
-compatibility, PiPlus identity-SOMA capture/configuration and full preparation error envelope, remaining batch branches and failure/cancellation
-coverage, rendering, clean deployment of
-all branches and the final full-trajectory timing matrix remain in scope.
-Complete workflow groups accepted: **0/10**. A passing default path does not
-accept an unimplemented branch. Keep initialization/JIT separate, warm each
-algorithm and exclude rendering when the final performance comparison is run.
-
-## Fixed SOMA and shared SMPL-X checkpoint
-
-Native BVH/USD parsing, fixed SOMA bind/T-pose reconstruction, float64 FK and
-float32 skinning now feed the native source, dataset, training, retarget and batch
-paths. Both nearest-joint and optional SMPL-X wrap surface labels are implemented.
-Official wrap asset vertex/face ordering, labels and projection errors match the
-reference. The 37-frame perturbed SOMA fixture matches all 12 final fields; this
-is functional coverage, not a production motion benchmark.
-
-SOMA direct 2-worker, NPZ 1-worker and NPY persistent 4-worker fixtures match
-results and semantic summaries, including cache cleanup and warm reuse. An
-ELF/assets-only cold SOMA build/train/retarget run has no Python executable or
-modules available; all six generated artifacts match the reference (one-frame
-source, 256-point dataset, three training epochs).
-
-Shared SMPL-X beta transfer now reads/builds/reuses surface bindings natively.
-Cold/warm transfer matches 4096 points and five cache fields; the full 3945-frame
-trajectory matches all 12 result fields. Tests also cover mismatched-name scalar
-cache IDs and NumPy's automatic `.npz` output suffix behavior.
-
-The fixed-SOMA checkpoint above predates the MHR implementation. Native MHR
-identity, procedural transforms and cold Warp compilation now pass the scoped
-CPU fixtures recorded in `docs/native_full_evidence/soma_mhr_native.json`.
-Default GPU end-to-end equality remains gated by measured reference self-variance.
-
-## Native SOMA dependencies
-
-Supply official `SOMA_neutral.npz`, `SOMA_template_rig.usda`, procedural JSON and
-MHR model/OBJ assets. Vendor `.pt` files load directly in C++; there is no
-prerequisite model conversion. `UMR_SOMA_ASSETS_PATH` and original BoneSeed
-shape discovery retain their meaning. The native Warp bundle contains only
-`bin/warp.so`, `bin/warp-clang.so` and `native/` headers/resources.
-`UMR_WARP_ROOT` selects that bundle, `UMR_WARP_SOURCES` selects
-`native/reference/soma_warp`, and `UMR_WARP_CACHE` selects the native artifact
-cache. Without overrides, bundle/sources are resolved from `../share/umr`
-relative to the executable, and cache from `$HOME/.cache/umr/warp`.
-This dependency layout is tested in isolated fixtures; packaging all workflow
-libraries/assets is still part of the remaining deployment work.
-
-## Object interaction and HSI input progress
-
-Native object contact/collision loading now feeds full and streaming retargeting.
-Three 37-frame interaction fixtures and a complete 3945-frame soft-contact case
-match all 12 final fields. This is correctness evidence, not a speed benchmark.
-Native Joblib compression/payload decoding, HSI/HiPHI/GRAIL motion reading, object
-discovery and standard motion export pass their component fixtures. HSI/HiPHI
-entrypoint orchestration and automatic HiPHI/GRAIL assets now pass 37-frame
-end-to-end and ELF-only cold-start tests (18 final fields exact). GRAIL supports
-raw Joblib plus textual/binary USD using native OpenUSD 26.11 with Python disabled.
-The original missing-UV-attribute failure is preserved. See
-`docs/native_full_evidence/grail/` for the scoped evidence.
-
-```sh
+umr-native character-retarget --root ROOT --config CONFIG --slots SLOTS --out RESULT.npz
+umr-native character-pipeline --root ROOT --config CONFIG --stage all --skip-view
+umr-native nr-pipeline --root ROOT --config CONFIG --stage all --skip-view
+umr-native adapt-pipeline --root ROOT --config CONFIG --stage all --skip-view
 umr-native hsi-pipeline --root ROOT --config CONFIG --stage all --skip-view
 umr-native hiphi-pipeline --root ROOT --config CONFIG --stage all --skip-view
-umr-native prepare-hiphi-object --root ROOT --data SEQUENCE --object-id OBJECT
-umr-native prepare-grail-objects --root ROOT --data-root DATASET --workers 4
 umr-native hiphi-batch --root ROOT --config CONFIG --batch-config BATCH_CONFIG
+umr-native capture-regions --root ROOT --config CONFIG --slots SLOTS --out CAPTURE
+umr-native prepare-regions --root ROOT --mapping CAPTURE/mapping.npz --mapping-report CAPTURE/mapping.json --slots SLOTS --out PREPARED
+umr-native view --root ROOT [original viewer flags]
 ```
 
-GRAIL asset conversion uses persistent native processes and preserves sequence
-locks, geometry-cache locks, manifest recovery and original fail-fast behavior.
-Normal 1/2/4-worker fixtures and worker-death/blocked-sibling injection pass.
-HiPHI batch integration and its broader failure/CLI envelope remain under test.
+Retarget's PiPlus prepared-region options are `--local-region-prepared` and
+`--local-region-audit-dir`; `--trajectory-trace` writes differential diagnostics.
+`retarget-batch --prepare-source-cache-only --source-feature-cache CACHE` also
+preserves the original preparation-only entrypoint. Set `UMR_BATCH_PROFILE=1`
+for stage reports; nested stages overlap and must not be summed as wall time.
 
-Build OpenUSD with `native/deps/build_openusd.sh`, supplying the pinned source,
-matching oneTBB headers/library and CMake >=3.27 (tested 3.31.6). Configure UMR
-with `-DUMR_USD_ROOT=PREFIX -DUMR_TBB_INCLUDE_DIR=HEADERS`. Runtime needs
-`libusd_ms.so`, the native TBB library and USD schema/plugin resources; Python
-bindings and schema-generation templates are not runtime dependencies. A normal
-Python-enabled usd-core wheel library is **not** a valid substitute.
+## Performance protocol
 
-Standalone asset CLI launchers replace the old Python executable selector with
-the native executable. Computational parameters, ordering and caches retain the
-original contract; this is an implementation-language change, not an algorithm
-change. Remaining formats, rendering, broad malformed-input
-compatibility and full deployment/benchmark acceptance are still unfinished.
-Evidence: `docs/native_full_evidence/object_hsi/`.
+[Five alternating warmed full-motion pairs](../docs/native_warm_timing.md) compare
+the frozen original and native workflow with identical inputs/configs. G1 whole
+retarget-call median is 106.224 → 36.895 seconds (2.88×); pure trajectory stage is
+79.395 → 17.339 seconds (4.58×). PiPlus whole-call median is 221.331 → 67.984 seconds
+(3.26×); trajectory stage is 177.834 → 39.228 seconds (4.53×). Every measured output
+matches the uninstrumented original. Rendering is excluded. Initialization plus
+one complete warmup is reported separately, not mislabeled as isolated JIT time.
+These single-trajectory numbers do not establish batch throughput or completion.
 
-## HSI/HiPHI entrypoint progress
+## Build and deployment
 
-`umr-native hsi-pipeline --root ROOT ...` and `hiphi-pipeline` now execute native
-prepare/build/train/retarget orchestration, metadata patching and result reuse.
-HiPHI automatically creates missing object collision assets with native mesh
-processing and the pinned CoACD C ABI. `UMR_COACD_LIBRARY` selects `lib_coacd.so`;
-its default deployment location is `../lib/lib_coacd.so` beside the executable.
-No Python wrapper is loaded. Whole entrypoint and cold-object fixtures match 18
-final fields for 37 frames, including an ELF-only isolated run.
-GRAIL USD asset preparation now has native end-to-end coverage above; interactive
-visualization remains unfinished. The complete workflow has not passed final acceptance.
+CMake >=3.22, C++20, Rust, Boost, libyaml, minizip/zlib, libxml2 and OpenSSL plus
+the pinned native numerical dependencies are required. See `CMakeLists.txt`,
+[`dependencies.json`](dependencies.json) and [packaging instructions](packaging/README.md).
+Compiler flags prohibit fast-math and contraction. Native compilation/execution
+does not require a Python interpreter; dependency acquisition and offline oracle
+work may use development tooling.
 
+Pin ATen/LibTorch, MuJoCo, BLAS, Clarabel and patched SuperLU to the recorded ABI
+and versions. Embree 4.4.0 and libspatialindex 2.1.0 retain original geometry query
+behavior. Include cuDNN components loaded dynamically, not only `ldd` dependencies.
+OpenUSD 26.11 is built with Python disabled via `deps/build_openusd.sh`; a normal
+Python-enabled usd-core wheel is not a substitute. CoACD uses its native C ABI.
 
-## AdaPT composite workflow checkpoint
+The relocatable bundle includes native libraries, Warp compiler/headers/generated
+sources, native USD plugins, FFmpeg and the existing Viser frontend. Models and
+robot assets are supplied separately. Robot asset workspaces must permit original
+modified-MJCF cache writes, or use a private writable copy. The host supplies its
+NVIDIA driver. Isolated filesystem checks cover cold build/train/retarget, G1,
+PiPlus, Character, LAFAN conversion, batch and rendering fixtures; they do not
+constitute complete deployment coverage for every source/configuration.
 
-`umr-native adapt-pipeline --root ROOT --config CONFIG --stage all --skip-view`
-runs synchronized raw NPZ preparation, native composite dataset construction,
-CUDA correspondence training, retargeting and the original static correspondence
-viewer export. Component commands are `adapt-prepare`,
-`build-adapt-correspondence`, and `adapt-viewer`. The runtime invokes no Python.
+SOMA assets retain original discovery and `UMR_SOMA_ASSETS_PATH` behavior.
+`UMR_WARP_ROOT`, `UMR_WARP_SOURCES`, `UMR_WARP_CACHE` can override native resources;
+default resources resolve relative to the executable and cache under
+`$HOME/.cache/umr/warp`. Vendor TorchScript `.pt` files load directly in C++.
 
-Full retargeting includes racket classification, rigid tracked positions/normals,
-normal-target transport and robot-slot contact mapping. Self-contact enumeration
-uses the configured segment count, including racket part 20. The original fixed
-racket costs and rejection of explicit racket cost overrides are retained. The original **batch entrypoint rejects the
-AdaPT module**; this rejection remains explicit. To use the supported original
-full entrypoint, both paired configs set `stream_chunk_frames: 0`; this is not an
-automatic fallback from the original positive default.
+## Open release gates
 
-Cold 256-point/3-epoch CUDA training and 13-frame G1-racket integration matches
-25 artifacts, including model checkpoints, dataset, result and static viewer.
-An ELF/assets-only cold run matches those same artifacts. A 3945-frame G1
-retarget fixture matches all 12 final fields. These use existing body motion and
-synthetic racket tracks for equivalence, not production motion-quality or speed
-claims. Viewer binary/analysis arrays match exactly; JSON formatting is not
-byte-identical but parsed metadata matches. Interactive rendering, complete
-legacy/error envelopes and final distribution/timing acceptance remain open.
-Evidence: `docs/native_full_evidence/adapt/`.
+- Default GPU SOMA/MHR original atomic/sparse reductions self-vary; deterministic
+  or shared-fit diagnostics are not accepted replacements for that baseline.
+- Dynamic configuration, legacy scalar/schema and malformed-input envelope;
+  historical `cpp`/`cpp_core` selector compatibility must not silently substitute
+  different numerical semantics.
+- Remaining source-specific isolated deployment and viewer/lifecycle branches.
+- Complete cold/warm batch end-to-end performance matrix, mixed full motions,
+  final current-binary regression, independent whole-branch review and release.
 
-## NR raw-source checkpoint (migration continues)
-
-The native `pipeline` and full `retarget` entries now consume an NR root containing
-its original FBX and `motion_actor_retarget_205_with_ids/*.bvh`. Native readers
-cover binary 7400/7500 and ASCII FBX, Three transform/skin arithmetic, BVH Euler
-tracks, bone FK, selected-vertex skinning, uniform correspondence selection,
-normal transport and NR correspondence mesh welding/sampling. No Python or Node
-is invoked by these paths. Python/Node scripts under `scripts/benchmarks` are
-strictly offline reference comparisons, not deployment prerequisites.
-
-On the pinned Linux host, the existing 5509-frame NR/G1 trajectory matches all
-12 final fields exactly. Cold 128-point/3-epoch CUDA training plus 13-frame
-retarget matches six artifacts, including full checkpoints. The same cold run
-passes in an ELF/assets-only filesystem with no Python or Node available.
-Module-specific HSI normal-cost defaults are now applied before user overrides;
-12 default/schema/override cases match the original modules.
-
-The dedicated `nr-pipeline` wrapper now covers config merge, stages, force and
-reuse behavior: cold and isolated workflows match six artifacts; 17 stage/error
-cases pass. Streaming follows the original legacy semantic-label path rather
-than substituting uniform full-source behavior. Its missing-model failure is
-preserved; valid streaming topology coverage remains unfinished. Sparse transfer
-reads raw ZIP/CSR/CSC/COO with 21 differential cases.
-
-This does **not** accept the entire NR workflow. Broader streaming topology,
-FBX/error cases and interactive rendering still require migration/verification. Whole-workflow acceptance and final speed
-comparison remain open. Evidence: `docs/native_full_evidence/nr/`.
-
-
-## Raw SMPL-family model checkpoint
-
-Native correspondence construction now reads original SMPL PKL (including bare
-Chumpy array state and CSC regressors), SMPLH NPZ and SMPL-X PKL. Model tests
-match 12 CPU and 12 CUDA cases exactly. Eleven dataset cases match all 31 fields;
-one preserves the original SMPLH 16-versus-10-beta failure without publishing a
-result. Each model also passes cold construction in an ELF/assets-only root.
-
-The SMPL diagnostic oracle has separate Chumpy/six compatibility dependencies;
-the frozen baseline environment itself still lacks Chumpy. No such dependency
-is required by native execution. This is model/dataset evidence, not complete
-workflow or performance acceptance. See `docs/native_full_evidence/smpl_family/`.
-
-## Relocatable native runtime bundle
-
-See [packaging/README.md](packaging/README.md). The bundle includes the native
-dependency closure, FFmpeg, Viser frontend, Warp compiler resources and OpenUSD
-plugins. Models, robot assets and inputs remain external. On the pinned 4060,
-relocation to `/opt/umr` inside an isolated filesystem passes cold CUDA training
-and retargeting, all 12 fields of the full 3945-frame G1 result, browser capture,
-and EGL video export without Python or venv files available. Broader deployment
-coverage and the final timed matrix remain pending; this is not full acceptance.
+All original runtime Python files remain in the repository as reference. Their
+presence is distinct from runtime dependence; the native dependency closure is
+checked by linked-library inspection and exec/file traces in isolated filesystems.

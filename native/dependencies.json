@@ -49,7 +49,7 @@
       "unimplemented": "generic singular warning/error envelope and sparse formats beyond CSC"
     },
     "soma_warp": {
-      "status": "pending native cold build/load feasibility"
+      "status": "Native cold build/load and CPU MHR isolated fixtures passed; see warp_soma; default GPU equivalence remains gated"
     },
     "config": {
       "implementation": "native ordered Value; decimal arbitrary integers; libyaml 0.2.2; Boost multiprecision headers",

@@ -1003,3 +1003,52 @@ remain open; this checkpoint does not close the 0/10 whole-task ledger.
   separately. Full acceptance and clean timing remain open.
 - Corrected body-family regressions: all 12 CPU and 12 CUDA cases exact;
   full build plus 11 CTests pass (2.61 s).
+
+### Final inventory correction: independent character workflow still open
+
+The independent MimicKit character group was not covered by prior NR/SMPL work.
+It remains mandatory. Reviewed implementation sequence is in
+`docs/native_character_migration.md`: raw PKL/YAML and XML/FK, template/binding,
+streamed retarget, then complete pipeline. New native source modules and offline
+oracles are in development; syntax checks do not establish numerical acceptance.
+The frozen dataset YAML's undefined RMP_ROOT is an explicit failure-equivalence
+case, distinct from working PKL/view-motion YAML inputs. No source substitution.
+
+Full G1 warmed timing harness now runs uninstrumented original first, checks
+instrumented/original/native artifacts exactly, accounts complete warmup under
+initialization and alternates five pairs. It reports total call, trajectory
+solve+selection and frame-solver sums separately, plus RSS/PSS and I/O counters.
+No rendering or strace in timings. Runs are still in progress; later character
+builds are queued after the benchmark driver exits to avoid CPU/GPU interference.
+- G1 five alternating pairs completed: all 12 fields exact in all runs. Median
+  trajectory solve+selection 79.395→17.339 s (4.58x); full retarget call including
+  preprocessing/save 106.224→36.895 s (2.88x). Initialization includes full warmup
+  and is separate. RSS/PSS/I/O observer overhead retained equally; OS cache warm.
+  See docs/native_warm_timing.md. PiPlus/batch matrix and full migration stay open.
+
+### Current continuation: Character, dataset CLI and storage
+
+- Character raw input, FK, surface binding, sampling, cold dataset/training,
+  sequential retargeting and pipeline orchestration are native. Full bundled
+  78-frame motion, 4,096 points, 500 epochs matches all four artifacts, including
+  a fresh relocated native bundle in an isolated filesystem without Python.
+  Ten retarget options/selection cases and component tests are recorded in
+  `docs/native_full_evidence/character/`. Zero-quaternion NaN sign lowering and
+  missing default self-contact weights were fixed, not tolerated.
+- Standalone 33-flag dataset CLI is native. Eleven execution fixtures cover
+  available robots and preserve missing-asset failures. Character dataset frame
+  conversion/inversion cases are exact. No missing robot was substituted.
+- Unicode scalar endian/interior-NUL decoding, Viser same-name replacement and
+  noncontiguous array serialization now have differential tests. Native batch
+  `--prepare-source-cache-only` routing was added; complete 3,945-frame output
+  matches 21 fields including key order.
+- Independent read-only source review of e1fce1a..3720568 found no confirmed
+  actionable issue in its bounded scope. This is not the final whole-branch
+  review; subsequent changes and remaining gates still require review.
+- README and feature inventory now distinguish implemented/checked paths from
+  release acceptance. Historical 0/10 notes above describe their checkpoints;
+  they must not be interpreted as zero implemented workflows. No whole-group
+  release acceptance is inferred from these scoped checks.
+- Full warmed batch consumer matrix is underway with immutable matched caches;
+  four copies of a complete trajectory are explicitly throughput copies, not
+  diverse full motions. Cold production-scheduler timing remains separate.
