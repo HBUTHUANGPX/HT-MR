@@ -1,4 +1,5 @@
 #include "umr/view_viser.hpp"
+#include "umr/process.hpp"
 #include "umr/smplx.hpp"
 #include "umr/video_writer.hpp"
 #include "umr/viser_bootstrap.hpp"
@@ -504,9 +505,8 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
                           recording->height, "jpeg");
       auto rgb = viser_rgb_frame(frame, recording->width, recording->height);
       if (!recording->writer) {
-        auto ffmpeg = std::getenv("IMAGEIO_FFMPEG_EXE");
         recording->writer = std::make_unique<VideoWriter>(
-            ffmpeg ? ffmpeg : "ffmpeg", recording->path, recording->width,
+            native_ffmpeg(), recording->path, recording->width,
             recording->height, recording->fps);
       }
       recording->writer->append(
@@ -1090,6 +1090,9 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
   auto asset = root / "native/assets/viser-1.1.1";
   if (auto configured = std::getenv("UMR_VISER_CLIENT_ROOT"))
     asset = configured;
+  else if (!std::filesystem::is_regular_file(asset / "index.html"))
+    asset = std::filesystem::path(native_executable()).parent_path() /
+            "../share/umr/viser-1.1.1";
   if (!std::filesystem::is_regular_file(asset / "index.html"))
     throw Error("FileNotFoundError",
                 "Missing bundled Viser client: " + asset.string());

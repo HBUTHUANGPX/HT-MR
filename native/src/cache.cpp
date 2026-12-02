@@ -8,6 +8,7 @@
 #include <fstream>
 #include <iomanip>
 #include <limits>
+#include <map>
 #include <minizip/unzip.h>
 #include <minizip/zip.h>
 #include <regex>
@@ -116,6 +117,13 @@ static Cache load_cache_selected(const fs::path &path,
   if (!zip)
     throw Error("ValueError", "Invalid NPZ archive: " + path.string());
   try {
+    struct Member {
+      unz64_file_pos position;
+      uint64_t size;
+    };
+    std::map<std::string, Member> members;
+    std::vector<std::string> keys;
+    std::set<std::string> seen;
     int status = unzGoToFirstFile(zip);
     while (status == UNZ_OK) {
       unz_file_info64 info{};
@@ -126,18 +134,31 @@ static Cache load_cache_selected(const fs::path &path,
       if (unzGetCurrentFileInfo64(zip, &info, name.data(), name.size(), nullptr,
                                   0, nullptr, 0) != UNZ_OK)
         throw Error("ValueError", "Invalid ZIP filename");
-      std::string key(name.data(), info.size_filename);
-      if (!key.ends_with(".npy"))
-        throw Error("ValueError", "Non-array NPZ member is not yet supported");
-      key.resize(key.size() - 4);
-      if (fields && !fields->contains(key)) {
-        status = unzGoToNextFile(zip);
-        continue;
-      }
-      if (info.uncompressed_size > std::numeric_limits<size_t>::max())
+      std::string filename(name.data(), info.size_filename);
+      unz64_file_pos position{};
+      if (unzGetFilePos64(zip, &position) != UNZ_OK)
+        throw Error("ValueError", "Invalid ZIP position");
+      // ZipFile.NameToInfo retains the last duplicate member. The cache dict
+      // retains the first insertion position of each normalized key.
+      members[filename] = {position, info.uncompressed_size};
+      auto key = filename.ends_with(".npy")
+                     ? filename.substr(0, filename.size() - 4)
+                     : filename;
+      if ((!fields || fields->contains(key)) && seen.insert(key).second)
+        keys.push_back(key);
+      status = unzGoToNextFile(zip);
+    }
+    if (status != UNZ_END_OF_LIST_OF_FILE)
+      throw Error("ValueError", "Invalid ZIP directory");
+    for (auto &key : keys) {
+      // NpzFile gives an exact raw filename precedence over the .npy alias.
+      auto &member = members.at(members.contains(key) ? key : key + ".npy");
+      if (unzGoToFilePos64(zip, &member.position) != UNZ_OK)
+        throw Error("ValueError", "Invalid ZIP member position");
+      if (member.size > std::numeric_limits<size_t>::max())
         throw Error("ValueError", "NPZ member too large");
       auto bytes = std::make_shared<std::vector<std::byte>>(
-          static_cast<size_t>(info.uncompressed_size));
+          static_cast<size_t>(member.size));
       if (unzOpenCurrentFile(zip) != UNZ_OK)
         throw Error("ValueError", "Cannot open NPZ member");
       size_t done = 0;
@@ -151,11 +172,17 @@ static Cache load_cache_selected(const fs::path &path,
       }
       if (unzCloseCurrentFile(zip) != UNZ_OK)
         throw Error("ValueError", "NPZ CRC mismatch");
-      out.emplace_back(key, decode_npy(bytes));
-      status = unzGoToNextFile(zip);
+      if (bytes->size() >= 6 && std::memcmp(bytes->data(), "\x93NUMPY", 6) == 0)
+        out.emplace_back(key, decode_npy(bytes));
+      else {
+        // Original cache loading uses np.asarray(payload[key]); raw ZIP bytes
+        // become a scalar fixed-width byte string, including trailing NULs.
+        size_t width = std::max<size_t>(bytes->size(), 1);
+        bytes->resize(width);
+        out.emplace_back(key, make_array("|S" + std::to_string(width), {},
+                                         false, std::move(*bytes)));
+      }
     }
-    if (status != UNZ_END_OF_LIST_OF_FILE)
-      throw Error("ValueError", "Invalid ZIP directory");
     unzClose(zip);
     return out;
   } catch (...) {

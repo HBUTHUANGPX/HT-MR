@@ -1,3 +1,4 @@
+#include "umr/process.hpp"
 #include "umr/smplx.hpp"
 #include "umr/unicode.hpp"
 #include "umr/video_writer.hpp"
@@ -239,13 +240,12 @@ void run_all_view_workflow(const Value &options,
   if (!(video_fps > 0))
     video_fps = fps;
   video_fps = std::max(video_fps, 1e-6);
-  auto executable = std::getenv("IMAGEIO_FFMPEG_EXE");
   std::unique_ptr<VideoWriter> writer;
   render_view_frames(pattern, tensor_array(q), options, overlays,
                      [&](size_t, std::span<const std::byte> bytes) {
                        if (!writer)
                          writer = std::make_unique<VideoWriter>(
-                             executable ? executable : "ffmpeg",
+                             native_ffmpeg(),
                              options.find("record_video")->text,
                              number(options, "record_width"),
                              number(options, "record_height"), video_fps);

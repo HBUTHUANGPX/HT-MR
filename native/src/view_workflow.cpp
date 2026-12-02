@@ -1,4 +1,5 @@
 #include "umr/view_workflow.hpp"
+#include "umr/process.hpp"
 namespace umr {
 Value parse_view_arguments(const std::vector<std::string> &args,
                            const std::filesystem::path &root) {
@@ -321,8 +322,7 @@ void run_view_workflow(const Value &options,
   if (!(video_fps > 0))
     video_fps = fps;
   video_fps = std::max(video_fps, 1e-6);
-  const char *configured = std::getenv("IMAGEIO_FFMPEG_EXE");
-  fs::path ffmpeg = configured ? configured : "ffmpeg";
+  fs::path ffmpeg = native_ffmpeg();
   std::unique_ptr<VideoWriter> writer;
   render_view_frames(loadxml, tensor_array(q), options, overlays,
                      [&](size_t, std::span<const std::byte> rgb) {

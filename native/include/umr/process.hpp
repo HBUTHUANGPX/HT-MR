@@ -31,4 +31,5 @@ public:
   void terminate();
 };
 std::string native_executable();
+std::filesystem::path native_ffmpeg();
 } // namespace umr

@@ -946,3 +946,30 @@ remain open; this checkpoint does not close the 0/10 whole-task ledger.
   spawn; rerun with pinned binary passes. Native release packaging must supply it.
 - Remaining full-workflow audit, dependency install bundle, nondeterministic
   reference gates and final full-trajectory timing still open. No speedup claimed.
+
+### Relocatable native dependency bundle and NPZ compatibility
+
+- Added developer-only native install script: relative ELF RPATHs, complete linked
+  closure, dynamic cuDNN/NVRTC components, FFmpeg, Warp source/compiler resources,
+  USD plugins, browser assets and provenance hashes. No Python wrapper installed.
+  Loader self-RPATH mutation caused a startup segfault; retaining original loader
+  bytes resolves it. Native FFmpeg/browser discovery now supports install layout.
+- Isolated relocation to /opt/umr: six cold CUDA build/train/retarget artifacts
+  exact; eight browser capture cases exact; four-frame EGL-to-MP4 success. Missing
+  /project in the first viewer harness caused load failure; corrected the isolated
+  root directory, without changing viewer behavior.
+- Latest bundle completes full 3945-frame G1 raw-SMPL-X preprocessing and 7890
+  directional solver calls; all 12 final fields match the unchanged original.
+  Traced run timings are not clean performance measurements.
+- NPZ RED: extra raw member rejected before reading requested arrays. Ported
+  NumPy member alias/last-duplicate semantics and cache np.asarray(bytes) behavior.
+  Ten member cases exact; six x 12-array round trips, four object-array cases,
+  ten motion/body CPU/CUDA cases (including ignored corrupt members) pass.
+  Full build and 11 CTests pass, 2.54 s.
+- Raw LAFAN reference investigation: pinning GMR 81ce42e restores the converter's
+  renamed load_lafan1_file API. Unmodified converter still fails on GPU due to
+  CPU/CUDA tensor mixing. Its original CPU route successfully exports all 3945
+  frames with CUDA_VISIBLE_DEVICES empty; this explicit CPU reference is separate
+  from default-GPU failure equivalence, not a silent retarget baseline change.
+- Full acceptance ledger remains open: final feature audit, remaining source/GPU
+  repeatability gates, PiPlus/batch bundle checks, and five-pair speed matrix.

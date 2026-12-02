@@ -1,4 +1,5 @@
 #include "umr/view_glfw.hpp"
+#include "umr/process.hpp"
 #include "umr/smplx.hpp"
 #include "umr/view_capture.hpp"
 #include "umr/view_ui_panel.hpp"
@@ -468,10 +469,8 @@ void run_glfw_viewer(const std::filesystem::path &xml, const Array &input,
           double video_fps = get(options, "record_fps", 0);
           if (!(video_fps > 0))
             video_fps = 60.;
-          auto executable = std::getenv("IMAGEIO_FFMPEG_EXE");
           captures.active = std::make_unique<AsyncViewVideoWriter>(
-              executable ? executable : "ffmpeg", path, 2560, 1440,
-              std::max(video_fps, 1e-6));
+              native_ffmpeg(), path, 2560, 1440, std::max(video_fps, 1e-6));
           set("record_writer", Value::logical(true));
           set("recording", Value::logical(true));
           set("record_path", Value::string(path.string()));

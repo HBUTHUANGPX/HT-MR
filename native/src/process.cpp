@@ -15,6 +15,16 @@
 #include <unistd.h>
 extern char **environ;
 namespace umr {
+std::filesystem::path native_ffmpeg() {
+  if (auto configured = std::getenv("IMAGEIO_FFMPEG_EXE");
+      configured && *configured)
+    return configured;
+  auto bundled =
+      std::filesystem::path(native_executable()).parent_path() / "ffmpeg";
+  if (std::filesystem::is_regular_file(bundled))
+    return bundled;
+  return "ffmpeg";
+}
 namespace {
 void close_fd(int &fd) {
   if (fd >= 0) {

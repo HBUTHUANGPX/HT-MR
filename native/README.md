@@ -100,9 +100,11 @@ The trainer accepts the original training CLI options. Retarget supports the
 migrated original retarget options and optional `--source-feature-cache`.
 PiPlus prepared-region runs additionally use `--local-region-prepared` and
 `--local-region-audit-dir`; `--trajectory-trace` records differential diagnostics.
-The pipeline and batch commands consume existing JSON configurations. `view` is
-still explicitly unfinished; `--skip-view` is necessary for the validated cold
-pipeline path. Worker subprocesses are the same native executable, never Python.
+The pipeline and batch commands consume existing JSON configurations. Native
+`view` supports recording, passive/GLFW windows, Viser single/all scenes and result
+folders. See `../docs/native_viser_migration.md` for tested behavior and boundaries.
+Worker subprocesses are the same native executable, never Python. The cold
+training fixture uses `--skip-view` so that it can finish unattended.
 
 ## Building and native dependencies
 
@@ -290,3 +292,13 @@ The SMPL diagnostic oracle has separate Chumpy/six compatibility dependencies;
 the frozen baseline environment itself still lacks Chumpy. No such dependency
 is required by native execution. This is model/dataset evidence, not complete
 workflow or performance acceptance. See `docs/native_full_evidence/smpl_family/`.
+
+## Relocatable native runtime bundle
+
+See [packaging/README.md](packaging/README.md). The bundle includes the native
+dependency closure, FFmpeg, Viser frontend, Warp compiler resources and OpenUSD
+plugins. Models, robot assets and inputs remain external. On the pinned 4060,
+relocation to `/opt/umr` inside an isolated filesystem passes cold CUDA training
+and retargeting, all 12 fields of the full 3945-frame G1 result, browser capture,
+and EGL video export without Python or venv files available. Broader deployment
+coverage and the final timed matrix remain pending; this is not full acceptance.
