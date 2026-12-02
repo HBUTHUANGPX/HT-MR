@@ -909,3 +909,7 @@ full orchestration remain unfinished.
 - Viser/browser-result navigation, all deployment/options, and final full
   trajectory/batch timing remain unfinished. Whole-workflow acceptance stays
   0/10. No new speedup claim.
+
+### Viser native component checkpoint (not full viewer acceptance)
+
+Native wire/HTTP/WebSocket, meshes/scene, overlay data, playback clock, message buffer/replay, playback GUI and camera state components now have differential evidence. See `docs/native_viser_migration.md` and `docs/native_full_evidence/viser/`. GUI includes cross-buffer shared creation props; browser JavaScript is preserved. Public viewer, clip browser, browser capture/recording and standalone delivery are still pending. This does not change the 0/10 full-task acceptance ledger, resolve reference self-variation, or establish a new speedup.
