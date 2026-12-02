@@ -67,3 +67,35 @@ Additional differential evidence (`docs/native_full_evidence/viser/`):
 Still unfinished: live result-directory browser, broad deployment/package options,
 remaining whole-workflow parity gates and final trajectory/batch timing. No new
 speedup or complete-migration claim is made.
+
+## Native result-folder workflow
+
+`view --result-dir DIR --viewer-backend viser` now scans and selects results,
+loads clips asynchronously after the synchronous initial load, updates controls,
+retains unlocked cameras, removes old scenes, and supports snapshot/recording.
+It shares the single-result preparation path, including source objects and slot
+and contact overlays. No Python runtime participates. Snapshot tasks use a lazy
+32-worker pool, with render requests serialized as in the original.
+
+Differential evidence includes 13 G1/PiPlus mixed-directory states with all three
+overlays, 14 initially-empty-folder states, eight capture/concurrency/error cases,
+and eight capture cases in an ELF-only filesystem. Persistent scene comparison
+ignores removal tombstones whose retention depends on client delivery timing;
+the garbage-collection policy is separately compared over 120 buffer operations.
+Directory scanning covers hidden files, symlinks, malformed archives and Unicode
+sort order. Fifteen filename/path boundaries and 32 advertised-URL cases match.
+Single/all regressions, 18 object/HiPHI preparation cases (10 model fields and qpos)
+and nine public view success/error cases pass after the shared preparation change.
+Three of the object cases also produce video; this is not a new pixel-exact claim.
+
+The original folder's 3-millisecond positive notifications and failed-load behavior
+are preserved: a descriptor failure removes the existing scene, and a subsequent
+step callback fails without terminating the server. Tests include recovery by
+loading another valid clip. Sibling node removal order and thread scheduling are
+not asserted identical. Real browser single-result rendering/screenshot was checked;
+folder capture evidence uses the actual protocol with a test render client.
+
+The recording regressions require the pinned native FFmpeg executable on PATH or
+`IMAGEIO_FFMPEG_EXE`. A run without either failed to spawn FFmpeg, and passed after
+restoring that dependency. The final install bundle must include it. These results
+are functional migration evidence, not the final deployment or speed gate.

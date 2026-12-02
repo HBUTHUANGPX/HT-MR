@@ -53,6 +53,9 @@ Value ViserScene::binary(std::span<const std::byte> bytes,
 }
 void ViserScene::pose(const std::string &name, std::array<double, 3> position,
                       std::array<double, 4> wxyz, bool position_first) {
+  if (!positions.contains(name))
+    throw Error("RuntimeError",
+                "Cannot assign to 'position' on a removed FrameHandle.");
   auto close = [](const auto &a, const auto &b) {
     for (size_t i = 0; i < a.size(); ++i)
       if (!(a[i] == b[i] ||
@@ -197,5 +200,33 @@ void ViserScene::add_model(const mjModel *m, const mjData *d,
 void ViserScene::update_bodies(const mjData *d) {
   for (auto &[id, name] : bodies)
     pose(name, position32(d->xpos + 3 * id), quat(d->xmat + 9 * id), true);
+}
+} // namespace umr
+
+namespace umr {
+void ViserScene::remove_by_name(std::string name) {
+  while (name.size() > 1 && name.back() == '/')
+    name.pop_back();
+  if (!names.contains(name))
+    return;
+  std::vector<std::string> removed{name};
+  for (size_t i = 0; i < removed.size(); ++i)
+    for (auto &candidate : names) {
+      auto slash = candidate.find_last_of('/');
+      if (slash != std::string::npos &&
+          candidate.substr(0, slash) == removed[i])
+        removed.push_back(candidate);
+    }
+  for (auto &node : removed) {
+    names.erase(node);
+    positions.erase(node);
+    orientations.erase(node);
+
+    auto message = Value::object();
+    message.set("name", Value::string(node));
+    message.set("owner", Value::string(""));
+    message.set("type", Value::string("RemoveSceneNodeMessage"));
+    messages.items.push_back(std::move(message));
+  }
 }
 } // namespace umr

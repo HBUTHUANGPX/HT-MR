@@ -1,4 +1,5 @@
 #include "umr/viser_gui.hpp"
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <fstream>
@@ -97,7 +98,12 @@ bool ViserGui::update(const std::string &key, const std::string &property,
                                           value.kind == Value::Kind::Integer)
       value = Value::floating(std::stod(value.text));
   }
-  if (auto old = target.find(property); old && old->json() == value.json())
+  const bool dropdown_options =
+      h.find("type")->text == "GuiDropdownMessage" && property == "options";
+  if (dropdown_options && value.items.empty())
+    throw Error("ValueError", "Dropdown requires at least one option.");
+  if (auto old = target.find(property);
+      !dropdown_options && old && old->json() == value.json())
     return false;
   target.set(property, value);
   // Original create messages share the handle props object until serialized.
@@ -113,6 +119,12 @@ bool ViserGui::update(const std::string &key, const std::string &property,
   m.set("type", Value::string("GuiUpdateMessage"));
   m.set("updates", prop(property, value));
   messages.items.push_back(m);
+  if (dropdown_options) {
+    auto current = h.find("value")->json();
+    if (std::none_of(value.items.begin(), value.items.end(),
+                     [&](auto &v) { return v.json() == current; }))
+      update(key, "value", value.items.front());
+  }
   return true;
 }
 void ViserGui::playback_panel(const std::string &title, int frames, double fps,
@@ -210,5 +222,75 @@ void ViserGui::keyboard_shortcuts() {
                "style=\"position:absolute;width:1px;height:1px;opacity:0;"
                "pointer-events:none;border:0\" srcdoc=\"" +
                escape(script) + "\"></iframe>")));
+}
+} // namespace umr
+
+namespace umr {
+void ViserGui::result_folder_panel(const std::string &title,
+                                   const std::string &directory, bool loop,
+                                   bool follow) {
+  auto markdown = [&](const char *key, const std::string &text) {
+    add(key, "markdown", prop("_markdown", Value::string(text)));
+  };
+  auto button = [&](const char *key, const char *label,
+                    const std::string &folder, bool disabled) {
+    auto p = prop("label", Value::string(label));
+    p.set("disabled", Value::logical(disabled));
+    add(key, "button", p, {}, folder);
+  };
+  markdown("title", "**" + title + "**  \nBatch folder: `" + directory + "`");
+  markdown("status", "No results found. The viewer is ready; run batch "
+                     "retargeting, then select **Refresh**.");
+  markdown("results_title", "**Results**");
+  auto folder = add("results", "folder");
+  auto p = prop("label", Value::string("Result clip"));
+  p.set("options", parse_json("[\"No results found\"]"));
+  p.set("disabled", Value::logical(true));
+  add("result", "dropdown", p, Value::string("No results found"), folder);
+  button("refresh", "Refresh", folder, false);
+  button("previous_clip", "Previous clip", folder, true);
+  button("next_clip", "Next clip", folder, true);
+  result_scrollbar();
+  markdown("playback_title", "**Playback**");
+  folder = add("playback", "folder");
+  for (auto [key, label] : {std::pair{"play", "Play (Space)"},
+                            {"reset", "Reset (R)"},
+                            {"step_back", "Previous frame (A)"},
+                            {"step_forward", "Next frame (D)"},
+                            {"seek_back", "-1 second (Q)"},
+                            {"seek_forward", "+1 second (E)"}})
+    button(key, label, folder, true);
+  p = prop("max", Value::integer("1"));
+  p.set("disabled", Value::logical(true));
+  add("frame", "slider_int", p, Value::floating(0), folder);
+  add("speed", "slider_float", Value::object(), Value::floating(1), folder);
+  add("loop", "checkbox", Value::object(), Value::logical(loop), folder);
+  markdown("view_title", "**View**");
+  folder = add("view", "folder");
+  p = prop("label", Value::string(follow ? "Fixed camera (F): ON"
+                                         : "Fixed camera (F): OFF"));
+  p.set("color", follow ? parse_json("[51,122,184]") : Value{});
+  p.set("disabled", Value::logical(true));
+  add("camera", "button", p, {}, folder);
+  markdown("capture_title", "**Capture**");
+  folder = add("capture", "folder");
+  button("snapshot", "Snapshot (Ctrl/Cmd+P)", folder, true);
+  button("record", "Record screen (Ctrl+V)", folder, true);
+}
+void ViserGui::result_scrollbar() {
+  std::string script =
+#include "umr/viser_result_scrollbar.inc"
+      ;
+  auto token = std::string("__DROPDOWN_UUID__");
+  script.replace(script.find(token), token.size(),
+                 Value::string(ids.at("result")).json());
+  add("result_scrollbar", "html",
+      prop(
+          "content",
+          Value::string(
+              "<iframe title=\"UMR result dropdown scrollbar\" tabindex=\"-1\" "
+              "style=\"position:absolute;width:1px;height:1px;opacity:0;"
+              "pointer-events:none;border:0\" srcdoc=\"" +
+              escape(script) + "\"></iframe>")));
 }
 } // namespace umr

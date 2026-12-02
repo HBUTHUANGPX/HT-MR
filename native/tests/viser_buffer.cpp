@@ -54,7 +54,12 @@ int main(int argc, char **argv) try {
         excluded = std::stoull(p->text);
       buffer.push({*message, {}, excluded});
     } else if (auto op = e.find("op")) {
-      if (op->text == "connect")
+      if (op->text == "gc") {
+        std::optional<int64_t> floor;
+        if (auto p = e.find("floor"); p && p->kind != umr::Value::Kind::Null)
+          floor = std::stoll(p->text);
+        buffer.collect_garbage(floor, e.find("force")->truth());
+      } else if (op->text == "connect")
         cursor = buffer.replay_cursor();
       else if (op->text == "atomic_start")
         buffer.atomic_start();

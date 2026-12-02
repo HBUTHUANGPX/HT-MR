@@ -23,5 +23,6 @@ struct ViserScene {
   void add_model(const mjModel *, const mjData *,
                  const std::string &root = "/world");
   void update_bodies(const mjData *);
+  void remove_by_name(std::string);
 };
 } // namespace umr

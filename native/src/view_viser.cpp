@@ -6,11 +6,14 @@
 #include "umr/viser_codec.hpp"
 #include "umr/viser_delivery.hpp"
 #include "umr/viser_gui.hpp"
+#include "umr/viser_network.hpp"
 #include "umr/viser_overlay.hpp"
 #include "umr/viser_playback.hpp"
 #include "umr/viser_png.hpp"
 #include "umr/viser_point_cloud.hpp"
 #include "umr/viser_render_requests.hpp"
+#include "umr/viser_result_scan.hpp"
+#include "umr/viser_tasks.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -19,6 +22,7 @@
 #include <deque>
 #include <fstream>
 #include <future>
+#include <iomanip>
 #include <iostream>
 #include <mutex>
 #include <sstream>
@@ -64,13 +68,35 @@ Value vector(ViserPoint p) {
 }
 } // namespace
 void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
-                      const Value &options, const Cache &overlays, double fps,
-                      const std::filesystem::path &root, bool all_mode,
-                      double all_distance) {
+                      const Value &options, const Cache &input_overlays,
+                      double fps, const std::filesystem::path &root,
+                      bool all_mode, double all_distance,
+                      std::filesystem::path folder, ViewClipLoader loader) {
   ViewerSignal signals;
+  const bool folder_mode = !folder.empty();
+  Cache overlays = input_overlays;
+  std::optional<PreparedViewClip> active_clip;
+  std::vector<std::filesystem::path> result_paths;
+  Value result_labels = Value::array();
+  std::string active_root;
+  int64_t generation = 0;
+  bool loading = false;
+  std::future<PreparedViewClip> pending_clip;
+  std::optional<uint64_t> loading_client;
+  std::filesystem::path loading_path;
   char error[4096]{};
   std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
-      mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
+      folder_mode ? nullptr
+                  : mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)),
+      mj_deleteModel);
+  if (folder_mode) {
+    std::unique_ptr<mjSpec, decltype(&mj_deleteSpec)> spec(
+        mj_parseXMLString("<mujoco/>", nullptr, error, sizeof(error)),
+        mj_deleteSpec);
+    if (!spec)
+      throw Error("ValueError", error);
+    model.reset(mj_compile(spec.get(), nullptr));
+  }
   if (!model)
     throw Error("ValueError", error);
   configure_view_model(model.get(), options);
@@ -81,16 +107,22 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
     throw Error("ValueError", "Viser viewer requires valid nonempty qpos");
   fps = std::max(fps, 1e-6);
   auto set_frame = [&](int64_t frame) {
-    std::copy_n(q.data_ptr<double>() + frame * q.size(1), q.size(1),
-                data->qpos);
+    if (q.size(1))
+      std::copy_n(q.data_ptr<double>() + frame * q.size(1), q.size(1),
+                  data->qpos);
     mj_forward(model.get(), data.get());
   };
   set_frame(0);
-  auto fixed = prepare_view_camera(input, options);
-  auto look = array_tensor(fixed[0].second).contiguous();
-  double distance = array_tensor(fixed[1].second).item<double>();
+  auto fixed = folder_mode ? Cache{} : prepare_view_camera(input, options);
+  double distance = number(options, "camera_distance");
   ViserCameraState camera;
-  std::copy_n(look.data_ptr<double>(), 3, camera.initial_lookat.begin());
+  if (folder_mode)
+    camera.initial_lookat = {0., 0., .7};
+  else {
+    auto look = array_tensor(fixed[0].second).contiguous();
+    distance = array_tensor(fixed[1].second).item<double>();
+    std::copy_n(look.data_ptr<double>(), 3, camera.initial_lookat.begin());
+  }
   if (all_mode) {
     camera.initial_lookat = {0., 0., .7};
     distance = all_distance;
@@ -123,34 +155,39 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
              scene.defaults("AmbientLightMessage"));
   scene.node("DirectionalLightMessage", "/lights/key",
              scene.defaults("DirectionalLightMessage"), {3.5, -4.5, 6.});
-  scene.add_model(model.get(), data.get());
+  if (!folder_mode)
+    scene.add_model(model.get(), data.get());
   std::map<std::string, std::unique_ptr<ViserPointCloud>> clouds;
-  std::map<std::string, Array> source(overlays.begin(), overlays.end());
-  auto initial =
-      prepare_viser_overlay_frame(model.get(), data.get(), overlays, 0);
-  std::map<std::string, Array> points(initial.begin(), initial.end());
-  for (auto kind : {"source", "robot", "ground"}) {
-    std::string k = kind;
-    if (!points.contains(k + ".points"))
-      continue;
-    auto p = points.at(k + ".points"), c = points.at(k + ".colors");
-    bool visible = true;
-    if (k == "ground" && p.shape[0] == 0) {
-      visible = false;
-      p = make_array("<f4", {1, 3}, false, std::vector<std::byte>(12));
-      c = make_array("|u1", {1, 3}, false,
-                     {std::byte{255}, std::byte{20}, std::byte{10}});
+  auto make_clouds = [&](const std::string &clip_root) {
+    clouds.clear();
+    std::map<std::string, Array> source(overlays.begin(), overlays.end());
+    auto initial =
+        prepare_viser_overlay_frame(model.get(), data.get(), overlays, 0);
+    std::map<std::string, Array> points(initial.begin(), initial.end());
+    for (auto kind : {"source", "robot", "ground"}) {
+      std::string k = kind;
+      if (!points.contains(k + ".points"))
+        continue;
+      auto p = points.at(k + ".points"), c = points.at(k + ".colors");
+      bool visible = true;
+      if (k == "ground" && p.shape[0] == 0) {
+        visible = false;
+        p = make_array("<f4", {1, 3}, false, std::vector<std::byte>(12));
+        c = make_array("|u1", {1, 3}, false,
+                       {std::byte{255}, std::byte{20}, std::byte{10}});
+      }
+      auto name = clip_root + "/overlays/" +
+                  std::string(k == "source"  ? "source_motion"
+                              : k == "robot" ? "robot_surface"
+                                             : "ground_contact");
+      clouds[k] = std::make_unique<ViserPointCloud>(
+          scene, name, p, c,
+          std::max(k == "ground" ? .006 : .004,
+                   array_tensor(source.at(k + ".radius")).item<double>() * 2),
+          visible);
     }
-    auto name =
-        "/world/overlays/" + std::string(k == "source"  ? "source_motion"
-                                         : k == "robot" ? "robot_surface"
-                                                        : "ground_contact");
-    clouds[k] = std::make_unique<ViserPointCloud>(
-        scene, name, p, c,
-        std::max(k == "ground" ? .006 : .004,
-                 array_tensor(source.at(k + ".radius")).item<double>() * 2),
-        visible);
-  }
+  };
+  make_clouds("/world");
   auto flush_scene = [&] {
     auto arrays =
         std::make_shared<std::vector<WireBytes>>(std::move(scene.buffers));
@@ -171,8 +208,12 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
   flush_scene();
   for (size_t i = bootstrap.items.size() - 3; i < bootstrap.items.size(); ++i)
     delivery.broadcast.push({bootstrap.items[i], {}, {}, {}});
-  gui.playback_panel(title, q.size(0), fps, state.find("playing")->truth(),
-                     state.find("loop")->truth(), camera.follow);
+  if (folder_mode)
+    gui.result_folder_panel(title, folder.string(), state.find("loop")->truth(),
+                            camera.follow);
+  else
+    gui.playback_panel(title, q.size(0), fps, state.find("playing")->truth(),
+                       state.find("loop")->truth(), camera.follow);
   gui.keyboard_shortcuts();
   auto flush_gui = [&] {
     for (auto &m : gui.messages.items) {
@@ -205,6 +246,43 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
       c.set("wxyz", rotation);
     }
   };
+  auto select_camera = [&](uint64_t id) {
+    camera_client = id;
+    auto &c = client_cameras.at(id);
+    camera.client_position = point(*c.find("position"));
+    camera.client_lookat = point(*c.find("look_at"));
+    camera.client_up = point(*c.find("up_direction"));
+    for (int i = 0; i < 4; ++i)
+      camera.client_wxyz[i] = number(c.find("wxyz")->items.at(i));
+  };
+  auto reset_all_cameras = [&](bool initial) {
+    if (initial) {
+      auto defaults = viser_bootstrap(title, "unused", camera.initial_lookat,
+                                      camera.initial_position);
+      for (size_t i = defaults.items.size() - 3; i < defaults.items.size(); ++i)
+        delivery.broadcast.push({defaults.items[i], {}, {}, {}});
+    }
+    auto selected = camera_client;
+    auto previous = camera;
+    for (auto &[id, c] : client_cameras) {
+      select_camera(id);
+      if (initial)
+        camera.initialize_client();
+      else
+        camera.reset_nonroot();
+      camera_commands();
+    }
+    camera_client = selected;
+    if (selected && client_cameras.contains(*selected))
+      select_camera(*selected);
+    else {
+      camera.client_position = previous.client_position;
+      camera.client_lookat = previous.client_lookat;
+      camera.client_up = previous.client_up;
+      camera.client_wxyz = previous.client_wxyz;
+    }
+  };
+  std::function<void()> update_navigation = [] {};
   ViserTransport *transport_ptr = nullptr;
   const auto main_thread = std::this_thread::get_id();
   std::unique_lock<std::recursive_mutex> *active_state_lock = nullptr;
@@ -246,7 +324,12 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
   };
   auto notify = [&](uint64_t id, const std::string &title,
                     const std::string &body, bool success) {
-    send_private(id, viser_notification(viser_uuid4(), title, body, success));
+    auto message = viser_notification(viser_uuid4(), title, body, success);
+    // Folder notify() uses deprecated auto_close=3.0 (milliseconds), unlike
+    // the single viewer's explicit auto_close_seconds=3.0. Preserve the wire.
+    if (folder_mode && success)
+      message.find("props")->set("auto_close_seconds", Value::floating(.003));
+    send_private(id, std::move(message));
   };
   auto timestamp_name = [](const std::string &prefix,
                            const std::string &suffix) {
@@ -308,6 +391,7 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
           "Render request failed: the client could not capture a frame.");
     }
   };
+  ViserTasks snapshot_workers;
   auto snapshot = [&](uint64_t id) {
     std::erase_if(snapshots, [](auto &job) {
       if (job.wait_for(std::chrono::seconds(0)) != std::future_status::ready)
@@ -315,7 +399,7 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
       job.get();
       return true;
     });
-    snapshots.push_back(std::async(std::launch::async, [&, id] {
+    snapshots.push_back(snapshot_workers.submit([&, id] {
       try {
         std::optional<ViserImage> image;
         double selected = 0.;
@@ -436,6 +520,8 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
     }
   };
   auto toggle_recording = [&](uint64_t id) {
+    if (folder_mode && loading && !recording)
+      return;
     if (recording) {
       if (state.find("record_stopping")->truth())
         return;
@@ -470,11 +556,19 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
         throw Error("OSError", "Cannot create recording temporary file");
       close(fd);
       job->path = pattern;
-      job->filename = timestamp_name("umr_recording_", ".mp4");
+      job->filename = timestamp_name(
+          folder_mode && active_clip
+              ? viser_recording_prefix(active_clip->path.stem().string()) + "_"
+              : "umr_recording_",
+          ".mp4");
       recording = job;
     } catch (const std::exception &e) {
       notify(id, "Recording failed", e.what(), false);
       return;
+    }
+    if (folder_mode) {
+      gui.update("result", "disabled", Value::logical(true));
+      gui.update("refresh", "disabled", Value::logical(true));
     }
     state.set("recording", Value::logical(true));
     state.set("record_stopping", Value::logical(false));
@@ -482,6 +576,10 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
     gui.update("record", "label", Value::string("Stop recording (Ctrl+V)"));
     gui.update("record", "color", parse_json("[51,122,184]"));
     flush_gui();
+    if (folder_mode) {
+      update_navigation();
+      flush_gui();
+    }
     capture_record();
     notify(id, "Recording started", "Press Ctrl+V again to stop and download.",
            true);
@@ -500,7 +598,13 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
     recording.reset();
     gui.update("record", "label", Value::string("Record screen (Ctrl+V)"));
     gui.update("record", "color", {});
-    gui.update("record", "disabled", Value::logical(false));
+    gui.update("record", "disabled",
+               Value::logical(folder_mode && !active_clip));
+    if (folder_mode) {
+      gui.update("result", "disabled", Value::logical(result_paths.empty()));
+      gui.update("refresh", "disabled", Value::logical(false));
+      update_navigation();
+    }
     flush_gui();
     if (!result.error.empty())
       std::cerr << "[RetargetVis][Viser][WARN] recording failed: "
@@ -508,6 +612,8 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
   };
 
   auto draw = [&](int64_t frame) {
+    if (folder_mode && (!active_clip || loading))
+      return;
     frame = std::clamp<int64_t>(frame, 0, q.size(0) - 1);
     set_frame(frame);
     state.set("frame", Value::integer(std::to_string(frame)));
@@ -544,6 +650,8 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
                         data->qpos[1] + .5 * offset[1], 0};
     } else if (options.find("follow_root")->truth())
       goal = ViserPoint{data->qpos[0], data->qpos[1], data->qpos[2]};
+    if (folder_mode && camera.follow && goal && camera.mode != "root")
+      reset_all_cameras(false);
     scene.pose("/world", camera.draw(goal, frame == 0), {1, 0, 0, 0});
     camera_commands();
     gui.update("frame", "value", Value::floating(frame));
@@ -554,7 +662,252 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
       capture_record();
   };
   draw(0);
+  auto controls = [&](bool enabled) {
+    for (auto key : {"play", "reset", "step_back", "step_forward", "seek_back",
+                     "seek_forward", "frame", "camera", "snapshot", "record"})
+      gui.update(key, "disabled", Value::logical(!enabled || loading));
+  };
+  update_navigation = [&] {
+    int index = -1;
+    if (active_clip) {
+      auto it = std::find(result_paths.begin(), result_paths.end(),
+                          active_clip->path);
+      if (it != result_paths.end())
+        index = it - result_paths.begin();
+    }
+    bool busy = loading || state.find("recording")->truth() ||
+                state.find("record_stopping")->truth();
+    gui.update("previous_clip", "disabled", Value::logical(busy || index <= 0));
+    gui.update("next_clip", "disabled",
+               Value::logical(busy || index < 0 ||
+                              index >= int(result_paths.size()) - 1));
+  };
+  auto select_path = [&](const std::filesystem::path &path) {
+    auto it = std::find(result_paths.begin(), result_paths.end(), path);
+    if (it != result_paths.end())
+      gui.update("result", "value",
+                 result_labels.items.at(it - result_paths.begin()));
+  };
+  auto folder_notify = [&](std::optional<uint64_t> id, const std::string &title,
+                           const std::string &body, bool success = true) {
+    if (id)
+      notify(*id, title, body, success);
+  };
+  auto start_load = [&](const std::filesystem::path &path,
+                        std::optional<uint64_t> client) {
+    if (state.find("recording")->truth() ||
+        state.find("record_stopping")->truth()) {
+      folder_notify(client, "Viewer busy",
+                    "Stop the current recording before changing clips.");
+      return;
+    }
+    if (active_clip && active_clip->path == path) {
+      select_path(path);
+      update_navigation();
+      return;
+    }
+    if (loading) {
+      folder_notify(client, "Viewer busy", "A result is already loading.");
+      return;
+    }
+    loading = true;
+    loading_client = client;
+    loading_path = path;
+    controls(false);
+    gui.update("refresh", "disabled", Value::logical(true));
+    gui.update("result", "disabled", Value::logical(true));
+    update_navigation();
+    gui.update("status", "_markdown",
+               Value::string("Loading `" + path.filename().string() + "`…"));
+    flush_gui();
+    pending_clip =
+        std::async(std::launch::async, [&, path] { return loader(path); });
+  };
+  auto collect_clip = [&] {
+    if (!pending_clip.valid() || pending_clip.wait_for(std::chrono::seconds(
+                                     0)) != std::future_status::ready)
+      return;
+    try {
+      auto clip = pending_clip.get();
+      auto next_fixed = prepare_view_camera(clip.qpos, options);
+      char load_error[4096]{};
+      std::unique_ptr<mjModel, decltype(&mj_deleteModel)> next_model(
+          mj_loadXML(clip.xml.c_str(), nullptr, load_error, sizeof(load_error)),
+          mj_deleteModel);
+      if (!next_model)
+        throw Error("ValueError", load_error);
+      configure_view_model(next_model.get(), options);
+      std::unique_ptr<mjData, decltype(&mj_deleteData)> next_data(
+          mj_makeData(next_model.get()), mj_deleteData);
+      auto next_q = array_tensor(clip.qpos).to(at::kDouble).contiguous();
+      std::copy_n(next_q.data_ptr<double>(), next_model->nq, next_data->qpos);
+      mj_forward(next_model.get(), next_data.get());
+      ++generation;
+      std::ostringstream path;
+      path << "/world/clips/clip_" << std::setfill('0') << std::setw(6)
+           << generation;
+      auto old_root = active_root;
+      bool preserve = active_clip && !camera.follow;
+      // Keep the previous clip resources alive through new-scene construction.
+      auto old_clip = std::move(active_clip);
+      auto old_model = std::move(model);
+      auto old_data = std::move(data);
+      auto old_q = q;
+      auto old_overlays = overlays;
+      auto old_clouds = std::move(clouds);
+      auto old_scene = scene;
+      try {
+        model = std::move(next_model);
+        data = std::move(next_data);
+        q = next_q;
+        overlays = clip.overlays;
+        scene.bodies.clear();
+        scene.node("FrameMessage", path.str(), scene.defaults("FrameMessage"));
+        scene.add_model(model.get(), data.get(), path.str());
+        make_clouds(path.str());
+        flush_scene();
+      } catch (...) {
+        model = std::move(old_model);
+        data = std::move(old_data);
+        q = old_q;
+        overlays = std::move(old_overlays);
+        clouds = std::move(old_clouds);
+        scene = std::move(old_scene);
+        active_clip = std::move(old_clip);
+        throw;
+      }
+      active_clip = std::move(clip);
+      active_root = path.str();
+      fps = std::max(active_clip->fps, 1e-6);
+      auto fixed = std::move(next_fixed);
+      auto look = array_tensor(fixed[0].second).contiguous();
+      std::copy_n(look.data_ptr<double>(), 3, camera.initial_lookat.begin());
+      camera.initial_position = viser_camera_position(
+          camera.initial_lookat, array_tensor(fixed[1].second).item<double>(),
+          number(options, "camera_azimuth"),
+          number(options, "camera_elevation"));
+      camera.target = camera.anchor = camera.initial_lookat;
+      if (!preserve)
+        camera.offset = {0, 0, 0};
+      loading = false;
+      state.set("frame", Value::integer("0"));
+      state.set("playback_clock_reset", Value::logical(true));
+      gui.update(
+          "frame", "max",
+          Value::integer(std::to_string(std::max<int64_t>(1, q.size(0) - 1))));
+      gui.update("frame", "value", Value::floating(0));
+      gui.update("play", "label",
+                 Value::string(state.find("playing")->truth()
+                                   ? "Pause (Space)"
+                                   : "Play (Space)"));
+      gui.update("title", "_markdown",
+                 Value::string("**" + title + "**  \nBatch folder: `" +
+                               folder.string() + "`"));
+      std::ostringstream status;
+      status << "`"
+             << active_clip->path.lexically_relative(folder).generic_string()
+             << "`  \n"
+             << q.size(0) << " frames · " << std::fixed << std::setprecision(3)
+             << fps << " FPS · MuJoCo kinematics / browser WebGL rendering";
+      gui.update("status", "_markdown", Value::string(status.str()));
+      select_path(active_clip->path);
+      controls(true);
+      gui.update("result", "disabled", Value::logical(false));
+      gui.update("refresh", "disabled", Value::logical(false));
+      update_navigation();
+      if (!preserve)
+        reset_all_cameras(true);
+      draw(0);
+      if (!old_root.empty()) {
+        scene.remove_by_name(old_root);
+        flush_scene();
+      }
+      folder_notify(loading_client, "Result loaded",
+                    active_clip->path.filename().string());
+    } catch (const std::exception &e) {
+      // Match the original failed-load cleanup, including its
+      // current-generation root.
+      std::ostringstream partial;
+      partial << "/world/clips/clip_" << std::setfill('0') << std::setw(6)
+              << generation;
+      scene.remove_by_name(partial.str());
+      flush_scene();
+      gui.update("status", "_markdown",
+                 Value::string("**Failed to load `" +
+                               loading_path.filename().string() + "`:** `" +
+                               e.what() + "`"));
+      loading = false;
+      if (active_clip)
+        select_path(active_clip->path);
+      controls(bool(active_clip));
+      gui.update("result", "disabled", Value::logical(result_paths.empty()));
+      gui.update("refresh", "disabled", Value::logical(false));
+      update_navigation();
+      folder_notify(loading_client, "Result failed to load", e.what(), false);
+    }
+    flush_gui();
+  };
+  auto refresh = [&](std::optional<uint64_t> client) {
+    bool busy = state.find("recording")->truth() ||
+                state.find("record_stopping")->truth();
+    if (loading || busy) {
+      folder_notify(
+          client, "Viewer busy",
+          busy ? "Stop the current recording before refreshing results."
+               : "Wait for the current result to finish loading.");
+      return;
+    }
+    result_paths = scan_viser_result_files(folder);
+    result_labels = viser_result_labels(folder, result_paths);
+    gui.update("result", "options",
+               result_paths.empty() ? parse_json("[\"No results found\"]")
+                                    : result_labels);
+    if (active_clip)
+      select_path(active_clip->path);
+    gui.update("result", "disabled", Value::logical(result_paths.empty()));
+    update_navigation();
+    if (result_paths.empty()) {
+      if (active_clip) {
+        scene.remove_by_name(active_root);
+        flush_scene();
+        active_clip.reset();
+        clouds.clear();
+      }
+      controls(false);
+      gui.update("status", "_markdown",
+                 Value::string("No results found. The viewer is ready; run "
+                               "batch retargeting, then select **Refresh**."));
+      scene.pose("/world", {0, 0, 0}, {1, 0, 0, 0});
+      flush_scene();
+      camera.initial_lookat = {0, 0, .7};
+      camera.initial_position = viser_camera_position(
+          camera.initial_lookat, number(options, "camera_distance"),
+          number(options, "camera_azimuth"),
+          number(options, "camera_elevation"));
+      reset_all_cameras(true);
+      folder_notify(client, "Results refreshed",
+                    "No complete retarget results found.");
+    } else {
+      auto target =
+          active_clip && std::find(result_paths.begin(), result_paths.end(),
+                                   active_clip->path) != result_paths.end()
+              ? active_clip->path
+              : result_paths.front();
+      if (!active_clip || target != active_clip->path)
+        start_load(target, client);
+      else {
+        update_navigation();
+        folder_notify(client, "Results refreshed",
+                      "Found " + std::to_string(result_paths.size()) +
+                          " result(s).");
+      }
+    }
+    flush_gui();
+  };
+
+  bool dispatching_gui_callback = false;
   auto handle_message = [&](uint64_t id, Value message) {
+    dispatching_gui_callback = false;
     auto type = message.find("type");
     if (!type || type->kind != Value::Kind::String)
       throw Error("KeyError", "Missing or invalid Viser message type");
@@ -605,6 +958,38 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
         delivery.broadcast.push({echo, {}, id, {}});
       if (!client_cameras.contains(id))
         return;
+      dispatching_gui_callback = true;
+      if (folder_mode) {
+        if (key == "refresh") {
+          refresh(id);
+          return;
+        }
+        if (key == "result") {
+          for (size_t i = 0; i < result_labels.items.size(); ++i)
+            if (result_labels.items[i].text == value->text) {
+              start_load(result_paths[i], id);
+              break;
+            }
+          flush_gui();
+          return;
+        }
+        if (key == "previous_clip" || key == "next_clip") {
+          if (active_clip) {
+            auto it = std::find(result_paths.begin(), result_paths.end(),
+                                active_clip->path);
+            if (it != result_paths.end()) {
+              auto index = std::clamp<int64_t>(
+                  it - result_paths.begin() + (key == "next_clip" ? 1 : -1), 0,
+                  result_paths.size() - 1);
+              start_load(result_paths[index], id);
+            }
+          }
+          flush_gui();
+          return;
+        }
+        if (!active_clip && key != "speed" && key != "loop")
+          return;
+      }
       int64_t frame = number(state, "frame");
       auto second = std::max<int64_t>(1, std::nearbyint(fps));
       if (key == "play") {
@@ -715,21 +1100,37 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
   struct WorkerCleanup {
     ViserRenderRequests &requests;
     std::vector<std::future<void>> &workers;
+    ViserTasks &pool;
     ~WorkerCleanup() {
       requests.stop();
+      pool.finish();
       for (auto &worker : workers)
         if (worker.valid())
           worker.wait();
     }
-  } worker_cleanup{requests, snapshots};
-  std::cout << "[RetargetVis][Viser] http://"
-            << options.find("viser_host")->text << ":" << transport.port()
-            << std::endl;
+  } worker_cleanup{requests, snapshots, snapshot_workers};
+  auto network =
+      viser_network_rows(options.find("viser_host")->text, transport.port(),
+                         *options.find("viser_public_url"));
+  for (auto &row : network.items)
+    std::cout << "[RetargetVis][Viser] " << row.items[0].text << ": "
+              << row.items[1].text << std::endl;
+  // The original initial refresh finishes before playback/sleep_forever starts.
+  // Later user-requested loads stay asynchronous so busy controls remain
+  // usable.
+  if (folder_mode) {
+    refresh({});
+    if (pending_clip.valid()) {
+      pending_clip.wait();
+      collect_clip();
+    }
+  }
   if (auto path = std::getenv("UMR_VISER_TEST_PORT")) {
     std::ofstream out(path);
     out << transport.port();
   }
   auto timing = initial_viser_timing(now());
+  bool playback_alive = true;
   int64_t iterations = 0, limit = 0;
   if (auto p = std::getenv("UMR_VISER_TEST_ITERATIONS"))
     limit = std::stoll(p);
@@ -748,23 +1149,42 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
       for (auto &event : events) {
         if (event.kind == 1)
           delivery.connect(event.client, event.cursor);
-        else if (event.kind == 2)
+        else if (event.kind == 2) {
           delivery.disconnect(event.client);
-        else
+          client_cameras.erase(event.client);
+        } else
           try {
             handle_message(event.client, std::move(event.message));
           } catch (const std::exception &e) {
             std::cerr << "[Viser] message failed: " << e.what() << '\n';
-            transport.close_client(event.client);
+            // Original callback failures are isolated by its executor; input
+            // decoding/GUI coercion failures still close the connection.
+            if (!dispatching_gui_callback)
+              transport.close_client(event.client);
           }
       }
       collect_recording();
-      auto tick = begin_viser_tick(state, timing, q.size(0), fps,
+      if (folder_mode)
+        collect_clip();
+      auto tick_state = state;
+      if (!playback_alive || (folder_mode && (!active_clip || loading)))
+        tick_state.set("playing", Value::logical(false));
+      auto tick = begin_viser_tick(tick_state, timing, q.size(0), fps,
                                    options.find("rate_limit")->truth(), now());
+      state.set("playback_clock_reset",
+                *tick_state.find("playback_clock_reset"));
+      if (tick.stopped_playing)
+        state.set("playing", Value::logical(false));
       if (tick.stopped_playing)
         gui.update("play", "label", Value::string("Play (Space)"));
-      if (tick.frame)
-        draw(*tick.frame);
+      if (tick.frame) {
+        try {
+          draw(*tick.frame);
+        } catch (const std::exception &e) {
+          playback_alive = false;
+          std::cerr << "[Viser] playback failed: " << e.what() << '\n';
+        }
+      }
       end_viser_tick(timing, tick, now());
       flush_gui();
       delivery.pump(transport, now());
@@ -786,5 +1206,16 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
   transport.stop();
   for (auto &job : snapshots)
     job.get();
+}
+} // namespace umr
+
+namespace umr {
+void run_viser_result_folder(const Value &options,
+                             const std::filesystem::path &root,
+                             ViewClipLoader loader) {
+  auto folder =
+      resolve_viser_result_directory(options.find("result_dir")->text);
+  run_viser_viewer({}, make_array("<f8", {1, 0}, false, {}), options, {}, 1.,
+                   root, false, 0., folder, std::move(loader));
 }
 } // namespace umr

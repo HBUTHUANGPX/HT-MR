@@ -18,6 +18,10 @@ public:
   void playback_panel(const std::string &title, int frames, double fps,
                       bool playing, bool loop, bool follow);
   void keyboard_shortcuts();
+  void result_folder_panel(const std::string &title,
+                           const std::string &directory, bool loop,
+                           bool follow);
+  void result_scrollbar();
   bool receive(const std::string &key, Value value, Value &echo);
   std::shared_ptr<const Value> creation_props(const std::string &uuid) const;
 };

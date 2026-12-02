@@ -33,6 +33,7 @@ public:
   void push(ViserEnvelope);
   void remove_entity_state(const std::string &entity, const std::string &id);
   Value audit() const;
+  void collect_garbage(std::optional<int64_t> floor = {}, bool force = false);
   void atomic_start();
   void atomic_end();
   ViserReplayCursor replay_cursor() const;

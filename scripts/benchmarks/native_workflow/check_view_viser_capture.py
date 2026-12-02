@@ -10,6 +10,9 @@ if len(sys.argv)>1 and sys.argv[1]=='--oracle':
   port.write_text(str(self.get_port()))
   while not stop.exists():time.sleep(.01)
  viser.ViserServer.sleep_forever=wait
+ if os.environ.get('UMR_CAPTURE_FOLDER'):
+  sys.argv+=['--result-dir',str(motion.parent),'--robot-xml',str(xml),'--viewer-backend','viser']
+  ref.main();sys.exit(0)
  def frame(i):data.qpos[:]=q[i];mujoco.mj_forward(model,data)
  look=ref.fixed_camera_lookat(args,q,None);distance=ref.fixed_camera_distance(args,q,None,look)
  run_viser_viewer(args=args,model=model,data=data,frame_count=len(q),fps=30.,set_frame=frame,source_overlay=None,robot_overlay=None,ground_overlay=None,fixed_lookat=look,fixed_distance=distance,camera_lookat=lambda i:ref.camera_frame_lookat(args,data,None,i,look),title=args.viser_label)
@@ -49,7 +52,7 @@ def normalize(messages,labels):
   for key in ('uuid','transfer_uuid','render_uuid'):
    if key in m:m[key]=ids.get(m[key],key.upper())
   def norm(x):
-   if isinstance(x,str):return re.sub(r'umr_(snapshot|recording)_\d{8}_\d{6}',r'umr_\1_TIME',x)
+   if isinstance(x,str):return re.sub(r'(umr_snapshot|umr_recording|motion)_\d{8}_\d{6}',r'\1_TIME',x)
    if isinstance(x,bytes):return {'size':len(x),'sha256':hashlib.sha256(x).hexdigest()}
    if isinstance(x,dict):return {k:norm(v) for k,v in x.items()}
    if isinstance(x,list):return [norm(v) for v in x]
@@ -61,6 +64,8 @@ try:
  for native in (False,True):
   folder=out/('native' if native else 'reference');folder.mkdir();log=(folder/'log').open('w')
   command=[str(binary.resolve()),str(xml),str(motion),str(native_root),'--record-width','96','--record-height','64','--record-fps','23.976'] if native else [sys.executable,__file__,'--oracle',str(repo),str(xml),str(motion),str(folder/'port'),str(folder/'stop')]
+  if native and os.environ.get('UMR_CAPTURE_FOLDER'):
+   command=[str(binary.resolve()),'view','--root',str(native_root),'--result-dir',str(out),'--robot-xml',str(xml),'--viewer-backend','viser','--paused','--viser-host','127.0.0.1','--viser-port','0','--record-width','96','--record-height','64','--record-fps','23.976']
   process=subprocess.Popen(command,stdout=log,stderr=log,env={**os.environ,'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','UMR_VISER_TEST_PORT':str(folder/'port'),'UMR_VISER_TEST_STOP':str(folder/'stop')});processes.append((process,folder,log))
   deadline=time.monotonic()+30
   while not (folder/'port').exists():
@@ -69,7 +74,9 @@ try:
  labels=[]
  for ws in sockets:
   initial=drain(ws);labels.append({m['props']['label']:m['uuid'] for m in initial if m['type'] in ('GuiButtonMessage','GuiSliderMessage','GuiCheckboxMessage')});ws.send(msgspec.msgpack.encode(camera));drain(ws)
- def click(i,label):sockets[i].send(msgspec.msgpack.encode(dict(type='GuiUpdateMessage',uuid=labels[i][label],updates=dict(value=True))))
+ def click(i,label):
+  if os.environ.get('UMR_CAPTURE_FOLDER') and label=='Next (D)':label='Next frame (D)'
+  sockets[i].send(msgspec.msgpack.encode(dict(type='GuiUpdateMessage',uuid=labels[i][label],updates=dict(value=True))))
  def capture(i,mode,stop_when):
   messages=[];renders=0;deadline=time.monotonic()+45
   while not stop_when(messages):

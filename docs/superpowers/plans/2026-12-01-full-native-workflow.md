@@ -927,3 +927,22 @@ snapshot download verified. All targets build and 10 CTests pass (2.59 s).
 See docs/native_viser_migration.md for pinned codec versions and exact boundaries.
 Result-folder navigation, remaining full-workflow gates and final speed measurements
 remain open; this checkpoint does not close the 0/10 whole-task ledger.
+
+### Native result-folder integration and regression
+
+- Implemented folder scan/load/navigation/refresh, shared clip preparation,
+  scene removal/GC, bounded snapshot workers, and network URL reporting.
+- G1/PiPlus plus three overlays: 13 persistent-state checkpoints exact; initially
+  empty folder: 14. Eight folder capture cases also pass in ELF-only isolation.
+  GC policy: 120 exact states; scanner: three root cases and 15 boundaries;
+  URL formatting: 32 cases including Unicode whitespace (RED then corrected).
+- Preserved original failure semantics: failed descriptor load removes current
+  scene; subsequent step callback fails but server survives. Preserved deprecated
+  folder notification timeout of 3 ms. No behavioral cleanup bundled into port.
+- Full build and 11 CTests pass (2.76 s). All-mode 647 initial messages, controls
+  and malformed cases pass; GUI 32 cases pass. Shared object preparation matches
+  18 cases and 10 model fields; public view nine cases plus pipeline view pass.
+- Recording regressions initially lacked the configured FFmpeg path and failed
+  spawn; rerun with pinned binary passes. Native release packaging must supply it.
+- Remaining full-workflow audit, dependency install bundle, nondeterministic
+  reference gates and final full-trajectory timing still open. No speedup claimed.

@@ -246,3 +246,24 @@ flatten_viser_window(const std::vector<ViserEnvelope> &window) {
   return {messages, buffers};
 }
 } // namespace umr
+
+namespace umr {
+void ViserMessageBuffer::collect_garbage(std::optional<int64_t> floor,
+                                         bool force) {
+  std::lock_guard lock(mutex_);
+  std::set<std::pair<std::string, std::string>> removed;
+  std::vector<int64_t> ids;
+  for (auto &[id, e] : messages_)
+    if (e.phase == "remove") {
+      auto meta = metadata(e.envelope.message, id);
+      removed.emplace(meta.entity, meta.id);
+      if (force || !floor || id <= *floor)
+        ids.push_back(id);
+    }
+  for (auto &[id, e] : messages_)
+    if (!e.entity.empty() && removed.contains({e.entity, e.id}))
+      ids.push_back(id);
+  for (auto id : ids)
+    erase(id);
+}
+} // namespace umr

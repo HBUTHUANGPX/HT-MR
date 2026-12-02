@@ -21,6 +21,7 @@ Value parse_view_arguments(const std::vector<std::string> &args,
 #include "umr/smplx.hpp"
 #include "umr/unicode.hpp"
 #include "umr/video_writer.hpp"
+#include "umr/view_clip.hpp"
 #include "umr/view_objects.hpp"
 #include "umr/view_render.hpp"
 #ifdef UMR_VIEW_PASSIVE
@@ -32,6 +33,7 @@ Value parse_view_arguments(const std::vector<std::string> &args,
 #include "umr/view_scene.hpp"
 #ifdef UMR_VIEW_VISER
 #include "umr/view_viser.hpp"
+#include "umr/viser_result_scan.hpp"
 #endif
 #include <ATen/TensorIndexing.h>
 #include <fstream>
@@ -68,17 +70,14 @@ struct ViewTemp {
       std::filesystem::remove(path, ec);
   }
 };
+struct ViewClipResources {
+  ViewObjectTemp objects;
+  ViewTemp xml;
+};
 } // namespace
-void run_view_workflow(const Value &options,
-                       const std::filesystem::path &root) {
+PreparedViewClip prepare_view_clip(const Value &options,
+                                   const std::filesystem::path &root) {
   namespace fs = std::filesystem;
-  if (options.find("all")->truth()) {
-    run_all_view_workflow(options, root);
-    return;
-  }
-  if (options.find("result_dir")->truth())
-    throw Error("RuntimeError",
-                "Native multi-result browser migration is pending");
   fs::path result = options.find("result")->text;
   if (!fs::exists(result))
     throw Error("FileNotFoundError",
@@ -127,15 +126,14 @@ void run_view_workflow(const Value &options,
   q = q.index({at::indexing::Slice(start, end)}).contiguous();
   std::vector<int32_t> frame_ids(ids.data_ptr<int32_t>(),
                                  ids.data_ptr<int32_t>() + ids.numel());
-  ViewObjectTemp object_temp;
-  auto objects =
-      prepare_view_objects(fields, options, frame_ids, root, object_temp.path);
+  auto resources = std::make_shared<ViewClipResources>();
+  auto objects = prepare_view_objects(fields, options, frame_ids, root,
+                                      resources->objects.path);
   std::ifstream in(xml);
   std::string text{std::istreambuf_iterator<char>(in), {}};
   auto normalized = normalize_view_scene_xml(text, xml, root, !objects.empty());
   for (auto &object : objects)
     normalized = insert_view_object_xml(normalized, object.xml);
-  ViewTemp temporary;
   fs::path loadxml = xml;
   if (normalized != text) {
     std::string pattern = (root / ".retargetvis_XXXXXX.xml").string();
@@ -143,7 +141,7 @@ void run_view_workflow(const Value &options,
     if (fd < 0)
       throw Error("OSError", "Cannot create viewer XML temporary file");
     close(fd);
-    temporary.path = pattern;
+    resources->xml.path = pattern;
     loadxml = pattern;
     std::ofstream out(loadxml);
     out << normalized;
@@ -247,8 +245,54 @@ void run_view_workflow(const Value &options,
     fps = array_tensor(*a).reshape({-1})[0].item<double>();
   if (view_number(options, "fps") > 0)
     fps = view_number(options, "fps");
+  return {result, loadxml,          tensor_array(q), std::move(overlays),
+          fps,    savedq->shape[0], resources};
+}
+void run_view_workflow(const Value &options,
+                       const std::filesystem::path &root) {
+  namespace fs = std::filesystem;
+  if (options.find("result_dir")->kind != Value::Kind::Null) {
+    if (options.find("all")->truth())
+      throw Error("ValueError", "--result-dir cannot be combined with --all.");
+    if (options.find("viewer_backend")->text != "viser")
+      throw Error(
+          "ValueError",
+          "--result-dir is available only with --viewer-backend viser.");
+    if (options.find("record_video")->kind != Value::Kind::Null)
+      throw Error("ValueError",
+                  "--result-dir cannot be combined with --record-video.");
+#ifdef UMR_VIEW_VISER
+    if (options.find("dry_run")->truth()) {
+      auto paths = scan_viser_result_files(options.find("result_dir")->text);
+      std::cout << "[RetargetVis][Viser] folder="
+                << options.find("result_dir")->text
+                << ", results=" << paths.size() << '\n';
+      for (auto &p : paths)
+        std::cout << p.string() << '\n';
+      return;
+    }
+    run_viser_result_folder(options, root, [&](const fs::path &path) {
+      auto settings = options;
+      settings.set("result", Value::string(fs::absolute(path).string()));
+      return prepare_view_clip(settings, root);
+    });
+    return;
+#else
+    throw Error("RuntimeError", "Native Viser backend was not built");
+#endif
+  }
+  if (options.find("all")->truth()) {
+    run_all_view_workflow(options, root);
+    return;
+  }
+  auto clip = prepare_view_clip(options, root);
+  const auto &result = clip.path;
+  const auto &loadxml = clip.xml;
+  const auto &overlays = clip.overlays;
+  auto q = array_tensor(clip.qpos);
+  double fps = clip.fps;
   std::cout << "[RetargetVis] result=" << result << ", frames=" << q.size(0)
-            << "/" << savedq->shape[0] << ", fps=" << fps << '\n';
+            << "/" << clip.total_frames << ", fps=" << fps << '\n';
   if (options.find("dry_run")->truth())
     return;
   if (options.find("record_video")->kind == Value::Kind::Null) {

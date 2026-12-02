@@ -1,6 +1,10 @@
 #include "umr/viser_delivery.hpp"
 namespace umr {
 void ViserDelivery::connect(uint64_t id, ViserReplayCursor cursor) {
+  std::optional<int64_t> floor;
+  for (auto &[other, c] : clients_)
+    floor = floor ? std::min(*floor, c->replay.last) : c->replay.last;
+  broadcast.collect_garbage(floor);
   auto client = std::make_unique<Client>();
   client->replay = cursor;
   clients_[id] = std::move(client);
