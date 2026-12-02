@@ -2,8 +2,12 @@
 #include "umr/array.hpp"
 #include "umr/config.hpp"
 #include "umr/numerics.hpp"
+#include "umr/pickle.hpp"
+#include "umr/unicode.hpp"
 #include <algorithm>
 #include <bit>
+#include <charconv>
+#include <cmath>
 #include <cstring>
 #include <memory>
 #include <numeric>
@@ -20,7 +24,99 @@ template <class T> T read(const std::byte *p, bool swap) {
   return value;
 }
 bool swap(const Array &a) {
-  return a.dtype[0] == '>' && std::endian::native == std::endian::little;
+  return (a.dtype[0] == '>' && std::endian::native == std::endian::little) ||
+         (a.dtype[0] == '<' && std::endian::native == std::endian::big);
+}
+template <class T> std::string float_text(T value) {
+  if (std::isnan(value))
+    return "nan";
+  if (std::isinf(value))
+    return value < 0 ? "-inf" : "inf";
+  char buffer[64];
+  auto r = std::to_chars(buffer, buffer + sizeof(buffer), value,
+                         std::chars_format::scientific);
+  std::string s(buffer, r.ptr);
+  auto e = s.find('e');
+  int exponent = std::stoi(s.substr(e + 1));
+  if (exponent < -4 || exponent >= 16)
+    return s;
+  bool negative = s[0] == '-';
+  auto digits = s.substr(negative ? 1 : 0, e - (negative ? 1 : 0));
+  digits.erase(std::remove(digits.begin(), digits.end(), '.'), digits.end());
+  int point = exponent + 1;
+  std::string out;
+  if (point <= 0)
+    out = "0." + std::string(-point, '0') + digits;
+  else if (size_t(point) >= digits.size())
+    out = digits + std::string(point - digits.size(), '0') + ".0";
+  else
+    out = digits.substr(0, point) + "." + digits.substr(point);
+  return negative ? "-" + out : out;
+}
+float half_value(uint16_t h) {
+  uint32_t sign = uint32_t(h & 0x8000) << 16;
+  uint32_t fraction = h & 1023, exponent = (h >> 10) & 31;
+  if (exponent == 31)
+    return std::bit_cast<float>(sign | 0x7f800000u | (fraction << 13));
+  if (!exponent)
+    return std::copysign(std::ldexp(float(fraction), -24), sign ? -1.f : 1.f);
+  return std::bit_cast<float>(sign | ((exponent + 112) << 23) |
+                              (fraction << 13));
+}
+float numeric_float(const Array &a, const std::byte *p) {
+  bool s = swap(a);
+  char kind = a.dtype[1];
+  size_t width = a.itemsize;
+  if (kind == 'c') {
+    kind = 'f';
+    width /= 2;
+  }
+  if (kind == 'f') {
+    if (width == 2)
+      return half_value(read<uint16_t>(p, s));
+    if (width == 4)
+      return read<float>(p, s);
+    if (width == 8)
+      return read<double>(p, s);
+  }
+  if (kind == 'b')
+    return read<uint8_t>(p, false) != 0;
+  if (kind == 'i') {
+    if (width == 1)
+      return read<int8_t>(p, s);
+    if (width == 2)
+      return read<int16_t>(p, s);
+    if (width == 4)
+      return read<int32_t>(p, s);
+    if (width == 8)
+      return read<int64_t>(p, s);
+  }
+  if (kind == 'u') {
+    if (width == 1)
+      return read<uint8_t>(p, s);
+    if (width == 2)
+      return read<uint16_t>(p, s);
+    if (width == 4)
+      return read<uint32_t>(p, s);
+    if (width == 8)
+      return read<uint64_t>(p, s);
+  }
+  if (kind == 'S' || kind == 'U') {
+    auto scalar = a;
+    scalar.data = p;
+    scalar.nbytes = scalar.itemsize;
+    auto value = unicode_scalar_text(scalar);
+    char *end = nullptr;
+    float out = std::strtof(value.c_str(), &end);
+    if (end == value.c_str())
+      throw Error("ValueError", "could not convert string to float");
+    while (*end && std::isspace(static_cast<unsigned char>(*end)))
+      ++end;
+    if (*end)
+      throw Error("ValueError", "could not convert string to float");
+    return out;
+  }
+  throw Error("TypeError", "Cannot cast slot points to float32");
 }
 std::string text(const Array &a, size_t index) {
   auto *p = a.data + index * a.strides.at(0);
@@ -56,8 +152,44 @@ std::string text(const Array &a, size_t index) {
       if (c > 127)
         throw std::invalid_argument(
             "non-ASCII byte slot name cannot convert to Unicode");
+  } else if (a.dtype[1] == 'O') {
+    auto value = decode_pickle({a.data, a.data + a.nbytes})->items.at(index);
+    using K = PickleValue::Kind;
+    if (value->kind == K::String)
+      return value->text;
+    if (value->kind == K::Integer)
+      return value->text.empty() ? std::to_string(value->integer) : value->text;
+    if (value->kind == K::Bool)
+      return value->boolean ? "True" : "False";
+    if (value->kind == K::Null)
+      return "None";
+    if (value->kind == K::Float)
+      return float_text(value->real);
+    throw Error("ValueError", "setting an array element with a sequence");
+  } else if (a.dtype[1] == 'b')
+    return read<uint8_t>(p, false) ? "True" : "False";
+  else if (a.dtype[1] == 'i') {
+    if (a.itemsize == 1)
+      return std::to_string(read<int8_t>(p, swap(a)));
+    if (a.itemsize == 2)
+      return std::to_string(read<int16_t>(p, swap(a)));
+    if (a.itemsize == 4)
+      return std::to_string(read<int32_t>(p, swap(a)));
+    return std::to_string(read<int64_t>(p, swap(a)));
+  } else if (a.dtype[1] == 'u') {
+    if (a.itemsize == 1)
+      return std::to_string(read<uint8_t>(p, swap(a)));
+    if (a.itemsize == 2)
+      return std::to_string(read<uint16_t>(p, swap(a)));
+    if (a.itemsize == 4)
+      return std::to_string(read<uint32_t>(p, swap(a)));
+    return std::to_string(read<uint64_t>(p, swap(a)));
+  } else if (a.dtype[1] == 'f') {
+    if (a.itemsize == 8)
+      return float_text(read<double>(p, swap(a)));
+    return float_text(numeric_float(a, p));
   } else
-    throw std::invalid_argument("slot name dtype conversion pending");
+    throw Error("TypeError", "Cannot convert slot name to string");
   return out;
 }
 double number(const Value &v) {
@@ -109,12 +241,7 @@ SlotData load_slots(const std::filesystem::path &path, std::string requested,
     for (int k = 0; k < 3; ++k) {
       auto *p = points.data + index * points.strides[0] +
                 i * points.strides[1] + k * points.strides[2];
-      if (points.dtype[1] == 'f' && points.itemsize == 4)
-        point[k] = read<float>(p, swap(points));
-      else if (points.dtype[1] == 'f' && points.itemsize == 8)
-        point[k] = read<double>(p, swap(points));
-      else
-        throw std::invalid_argument("slot numeric dtype conversion pending");
+      point[k] = numeric_float(points, p);
     }
     result.points.push_back(point);
   }
