@@ -193,7 +193,10 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
     auto arrays =
         std::make_shared<std::vector<WireBytes>>(std::move(scene.buffers));
     scene.buffers.clear();
-    for (auto &m : scene.messages.items) {
+    for (size_t i = 0; i < scene.messages.items.size(); ++i) {
+      auto &m = scene.messages.items[i];
+      if (auto p = scene.replacement_purges.find(i); p != scene.replacement_purges.end())
+        delivery.broadcast.remove_entity_state("scene", p->second);
       ViserEnvelope envelope{m, arrays, {}, {}};
       if (m.find("type")->text == "PointCloudMessage") {
         auto name = m.find("name")->text;
@@ -205,6 +208,7 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
       delivery.broadcast.push(std::move(envelope));
     }
     scene.messages.items.clear();
+    scene.replacement_purges.clear();
   };
   flush_scene();
   for (size_t i = bootstrap.items.size() - 3; i < bootstrap.items.size(); ++i)

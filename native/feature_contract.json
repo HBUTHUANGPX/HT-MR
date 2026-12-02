@@ -1,6 +1,6 @@
 {
   "baseline_commit": "66441b7",
-  "inventory_status": "entrypoint/options enumerated; dynamic config and branch fixture coverage still incomplete",
+  "inventory_status": "Entrypoints and declared arguments mapped; dynamic config/branch coverage remains incomplete. Parsing coverage is not execution acceptance.",
   "completion_policy": "No unimplemented paths; no Python in runtime dependency closure; counts are verified paths, never source-line percentages",
   "entrypoints": [
     {
@@ -40,8 +40,8 @@
           ],
           "choices_expression": null,
           "line": 102,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -49,8 +49,8 @@
           ],
           "choices_expression": null,
           "line": 103,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -58,8 +58,8 @@
           ],
           "choices_expression": null,
           "line": 104,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -67,8 +67,8 @@
           ],
           "choices_expression": null,
           "line": 105,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -76,8 +76,8 @@
           ],
           "choices_expression": null,
           "line": 106,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -86,8 +86,8 @@
           ],
           "choices_expression": null,
           "line": 112,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -95,8 +95,8 @@
           ],
           "choices_expression": null,
           "line": 120,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -104,8 +104,8 @@
           ],
           "choices_expression": null,
           "line": 126,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -113,8 +113,8 @@
           ],
           "choices_expression": null,
           "line": 132,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -122,8 +122,8 @@
           ],
           "choices_expression": null,
           "line": 138,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -131,8 +131,8 @@
           ],
           "choices_expression": null,
           "line": 144,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -140,8 +140,8 @@
           ],
           "choices_expression": null,
           "line": 150,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -149,8 +149,8 @@
           ],
           "choices_expression": "['tpose', 'default']",
           "line": 156,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -158,8 +158,8 @@
           ],
           "choices_expression": null,
           "line": 162,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -167,8 +167,8 @@
           ],
           "choices_expression": null,
           "line": 171,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -176,8 +176,8 @@
           ],
           "choices_expression": "SUPPORTED_ROBOT_SAMPLE_NAMES",
           "line": 177,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -185,8 +185,8 @@
           ],
           "choices_expression": "['tpose', 'default']",
           "line": 184,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -194,8 +194,8 @@
           ],
           "choices_expression": null,
           "line": 190,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -203,8 +203,8 @@
           ],
           "choices_expression": null,
           "line": 191,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -212,8 +212,8 @@
           ],
           "choices_expression": null,
           "line": 192,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -221,8 +221,8 @@
           ],
           "choices_expression": null,
           "line": 193,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -230,8 +230,8 @@
           ],
           "choices_expression": null,
           "line": 194,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -239,8 +239,8 @@
           ],
           "choices_expression": null,
           "line": 195,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -248,8 +248,8 @@
           ],
           "choices_expression": "['spine1', 'pelvis', 'model_origin', 'bbox_ratio']",
           "line": 196,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -257,8 +257,8 @@
           ],
           "choices_expression": null,
           "line": 202,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -266,8 +266,8 @@
           ],
           "choices_expression": null,
           "line": 211,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -275,8 +275,8 @@
           ],
           "choices_expression": null,
           "line": 217,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -284,8 +284,8 @@
           ],
           "choices_expression": "['tpose', 'default']",
           "line": 223,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -293,8 +293,8 @@
           ],
           "choices_expression": null,
           "line": 229,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -302,8 +302,8 @@
           ],
           "choices_expression": null,
           "line": 236,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -311,8 +311,8 @@
           ],
           "choices_expression": null,
           "line": 242,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -320,8 +320,8 @@
           ],
           "choices_expression": "['first_hit', 'normal_occlusion']",
           "line": 249,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         },
         {
           "flags": [
@@ -329,12 +329,13 @@
           ],
           "choices_expression": null,
           "line": 259,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/dataset_cli/"
         }
       ],
-      "native_owner": "native/src/pipeline/build_correspondence_ae_dataset.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/correspondence_dataset.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": "docs/native_full_evidence/dataset_cli/"
     },
     {
       "source": "scripts/export_adapt_correspondence_viewer.py",
@@ -854,8 +855,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_character.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/character_pipeline.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": "docs/native_full_evidence/character/"
     },
     {
       "source": "scripts/humanoid_retarget_pipeline_hiphi.py",
@@ -1401,8 +1403,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/humanoid_retarget_pipeline_nr.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/nr_pipeline.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": "docs/native_full_evidence/nr/"
     },
     {
       "source": "scripts/retarget_accelerated.py",
@@ -1434,29 +1437,33 @@
       "source": "scripts/retarget_body_segment_surface.py",
       "sha256": "d9b918f06f769ceb8acc42a726fa105d64947fa2f7c9fb5da0e7687161ab4a84",
       "options": [],
-      "native_owner": "native/src/pipeline/retarget_body_segment_surface.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/segments.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": null
     },
     {
       "source": "scripts/retarget_body_segment_surface_adapt.py",
       "sha256": "267e67faaceaa4f4036cd89ab1c84a010c39aaa947333768334d21f5a7888452",
       "options": [],
-      "native_owner": "native/src/pipeline/retarget_body_segment_surface_adapt.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/segments.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": "docs/native_full_evidence/adapt/"
     },
     {
       "source": "scripts/retarget_body_segment_surface_character.py",
       "sha256": "ff0efcca298ac00ef3a7ef257535595683337c0cee44849a94689ebf01da1cd6",
       "options": [],
-      "native_owner": "native/src/pipeline/retarget_body_segment_surface_character.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/character_segments.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": "docs/native_full_evidence/character/"
     },
     {
       "source": "scripts/retarget_body_segment_surface_hoi_hsi.py",
       "sha256": "7a9f764ecd2b6518998c33fd2cc53c6d069b2f36ab20e0662d458dbe6cc972e9",
       "options": [],
-      "native_owner": "native/src/pipeline/retarget_body_segment_surface_hoi_hsi.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/segments.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": "docs/native_full_evidence/grail/"
     },
     {
       "source": "scripts/retarget_character_to_humanoid_surface_vector.py",
@@ -1466,8 +1473,8 @@
           "flags": [],
           "choices_expression": null,
           "line": 58,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1475,8 +1482,8 @@
           ],
           "choices_expression": null,
           "line": 108,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1484,8 +1491,8 @@
           ],
           "choices_expression": null,
           "line": 111,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1493,8 +1500,8 @@
           ],
           "choices_expression": null,
           "line": 113,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1502,8 +1509,8 @@
           ],
           "choices_expression": null,
           "line": 116,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1511,8 +1518,8 @@
           ],
           "choices_expression": null,
           "line": 117,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1520,8 +1527,8 @@
           ],
           "choices_expression": null,
           "line": 119,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1529,8 +1536,8 @@
           ],
           "choices_expression": null,
           "line": 120,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1538,8 +1545,8 @@
           ],
           "choices_expression": null,
           "line": 121,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1547,8 +1554,8 @@
           ],
           "choices_expression": null,
           "line": 122,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1556,8 +1563,8 @@
           ],
           "choices_expression": null,
           "line": 123,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1565,8 +1572,8 @@
           ],
           "choices_expression": null,
           "line": 124,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1574,8 +1581,8 @@
           ],
           "choices_expression": "('auto', 'max', 'x', 'y', 'z')",
           "line": 125,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1583,8 +1590,8 @@
           ],
           "choices_expression": "('auto', 'max', 'x', 'y', 'z')",
           "line": 126,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1592,8 +1599,8 @@
           ],
           "choices_expression": null,
           "line": 127,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1601,8 +1608,8 @@
           ],
           "choices_expression": "('ground_min', 'none')",
           "line": 128,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1610,8 +1617,8 @@
           ],
           "choices_expression": null,
           "line": 129,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1619,8 +1626,8 @@
           ],
           "choices_expression": null,
           "line": 130,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1628,8 +1635,8 @@
           ],
           "choices_expression": null,
           "line": 131,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1637,8 +1644,8 @@
           ],
           "choices_expression": null,
           "line": 132,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1646,8 +1653,8 @@
           ],
           "choices_expression": null,
           "line": 133,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1655,8 +1662,8 @@
           ],
           "choices_expression": null,
           "line": 134,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1664,8 +1671,8 @@
           ],
           "choices_expression": null,
           "line": 135,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1673,8 +1680,8 @@
           ],
           "choices_expression": null,
           "line": 136,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1682,8 +1689,8 @@
           ],
           "choices_expression": null,
           "line": 137,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1691,8 +1698,8 @@
           ],
           "choices_expression": "('tpose_offset', 'direct')",
           "line": 138,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1700,8 +1707,8 @@
           ],
           "choices_expression": null,
           "line": 139,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1709,8 +1716,8 @@
           ],
           "choices_expression": null,
           "line": 140,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1718,8 +1725,8 @@
           ],
           "choices_expression": null,
           "line": 141,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1727,8 +1734,8 @@
           ],
           "choices_expression": null,
           "line": 142,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1736,8 +1743,8 @@
           ],
           "choices_expression": null,
           "line": 143,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1745,8 +1752,8 @@
           ],
           "choices_expression": null,
           "line": 144,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1754,8 +1761,8 @@
           ],
           "choices_expression": null,
           "line": 145,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1763,8 +1770,8 @@
           ],
           "choices_expression": null,
           "line": 146,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1772,8 +1779,8 @@
           ],
           "choices_expression": null,
           "line": 147,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1781,8 +1788,8 @@
           ],
           "choices_expression": null,
           "line": 148,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1790,8 +1797,8 @@
           ],
           "choices_expression": null,
           "line": 149,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1799,8 +1806,8 @@
           ],
           "choices_expression": null,
           "line": 150,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1808,8 +1815,8 @@
           ],
           "choices_expression": null,
           "line": 151,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1817,8 +1824,8 @@
           ],
           "choices_expression": null,
           "line": 152,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1826,8 +1833,8 @@
           ],
           "choices_expression": null,
           "line": 153,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         },
         {
           "flags": [
@@ -1835,19 +1842,21 @@
           ],
           "choices_expression": null,
           "line": 154,
-          "status": "unimplemented",
-          "fixture": null
+          "status": "native_parsing_verified_execution_matrix_partial",
+          "fixture": "docs/native_full_evidence/character/"
         }
       ],
-      "native_owner": "native/src/pipeline/retarget_character_to_humanoid_surface_vector.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/character_retarget.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": "docs/native_full_evidence/character/"
     },
     {
       "source": "scripts/retarget_composite_racket.py",
       "sha256": "c57768337967e6a0284456fec5ca81200459f0c1870b26e97a20a75da5075bd4",
       "options": [],
-      "native_owner": "native/src/pipeline/retarget_composite_racket.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/composite_racket.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": "docs/native_full_evidence/adapt/"
     },
     {
       "source": "scripts/retarget_smpl_to_humanoid_surface_vector.py",
@@ -4630,8 +4639,9 @@
           "fixture": null
         }
       ],
-      "native_owner": "native/src/pipeline/visualize_robot_retarget_result.cpp",
-      "status": "unimplemented"
+      "native_owner": "native/src/view_workflow.cpp",
+      "status": "implemented_scoped_validation_full_envelope_pending",
+      "evidence": "docs/native_full_evidence/viser/"
     }
   ],
   "paths": [

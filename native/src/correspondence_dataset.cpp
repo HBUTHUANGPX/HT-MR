@@ -1,6 +1,8 @@
 #include "umr/correspondence_dataset.hpp"
+#include "umr/arguments.hpp"
 #include "umr/motion.hpp"
 #include "umr/nr_fbx.hpp"
+#include "umr/numerics.hpp"
 #include "umr/pickle.hpp"
 #include "umr/soma_body.hpp"
 #include "umr/soma_mhr_source.hpp"
@@ -10,12 +12,24 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <memory>
 #include <openssl/sha.h>
 #include <optional>
+#include <regex>
 #include <sstream>
+extern "C" {
+void dgesv_64_(const int64_t *, const int64_t *, double *, const int64_t *,
+               int64_t *, double *, const int64_t *, int64_t *);
+void cblas_sgemm64_(int, int, int, int64_t, int64_t, int64_t, float,
+                    const float *, int64_t, const float *, int64_t, float,
+                    float *, int64_t);
+void cblas_sgemv64_(int, int, int64_t, int64_t, float, const float *, int64_t,
+                    const float *, int64_t, float, float *, int64_t);
+}
 namespace umr {
 namespace {
 double number(const Value &v) {
@@ -317,11 +331,30 @@ Value sample_qpos(const Value &robot, const std::string &pose) {
 }
 Sample robot_sample(const Value &robot, const Value &qpos,
                     const std::string &pose, const std::filesystem::path &xml,
-                    const std::string &center,
-                    const SurfaceSamplingOptions &o) {
+                    const std::string &center, const SurfaceSamplingOptions &o,
+                    const std::filesystem::path &root) {
   char error[4096];
+  std::ifstream input(xml);
+  if (!input)
+    throw Error("FileNotFoundError", xml.string());
+  std::string raw((std::istreambuf_iterator<char>(input)), {});
+  const std::regex absolute_assets(R"(/[^"'<>\s]*/assets/)");
+  auto rewritten = std::regex_replace(raw, absolute_assets,
+                                      (root / "assets").string() + "/");
+  mjVFS vfs;
+  mj_defaultVFS(&vfs);
+  struct VfsGuard {
+    mjVFS *v;
+    ~VfsGuard() { mj_deleteVFS(v); }
+  } vfs_guard{&vfs};
+  bool inline_xml = rewritten != raw;
+  if (inline_xml && mj_addBufferVFS(&vfs, "__umr_dataset_inline__.xml",
+                                    rewritten.data(), rewritten.size()) != 0)
+    throw Error("ValueError", "Cannot create inline MuJoCo XML");
   std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
-      mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
+      mj_loadXML(inline_xml ? "__umr_dataset_inline__.xml" : xml.c_str(),
+                 inline_xml ? &vfs : nullptr, error, sizeof(error)),
+      mj_deleteModel);
   if (!model)
     throw Error("ValueError", error);
   std::unique_ptr<mjData, decltype(&mj_deleteData)> data(
@@ -360,9 +393,42 @@ Sample robot_sample(const Value &robot, const Value &qpos,
     }
   }
   mj_forward(model.get(), data.get());
-  auto mesh = collect_root_mesh(model.get(), data.get(),
-                                surface_geoms(model.get(), "auto"),
-                                Value::string(center));
+  auto geoms = surface_geoms(model.get(), "auto");
+  RootMesh mesh;
+  if (center.starts_with("bbox_ratio_")) {
+    double ratio = std::stod(center.substr(11));
+    if (!(ratio >= 0 && ratio <= 1))
+      throw Error("ValueError", "Bounding-box center ratio must be in [0, 1]");
+    Vec3 lo{INFINITY, INFINITY, INFINITY}, hi{-INFINITY, -INFINITY, -INFINITY};
+    size_t count = 0;
+    for (int g : geoms) {
+      auto local = geom_local_mesh(model.get(), g);
+      std::vector<Vec3> v;
+      for (auto p : local.vertices)
+        v.push_back({p[0], p[1], p[2]});
+      auto w = matmul({reinterpret_cast<double *>(v.data()), v.size(), 3, 3, 1},
+                      {data->geom_xmat + g * 9, 3, 3, 1, 3});
+      count += v.size();
+      for (size_t i = 0; i < v.size(); ++i)
+        for (int k = 0; k < 3; ++k) {
+          double x = w[i * 3 + k] + data->geom_xpos[g * 3 + k];
+          lo[k] = std::min(lo[k], x);
+          hi[k] = std::max(hi[k], x);
+        }
+    }
+    if (!count)
+      throw Error("ValueError",
+                  "Cannot resolve a bounding-box center from zero vertices");
+    CenterFrame frame;
+    for (int k = 0; k < 3; ++k)
+      frame.position[k] = .5 * (lo[k] + hi[k]);
+    frame.position[2] = lo[2] + ratio * (hi[2] - lo[2]);
+    frame.rotation = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    frame.label = center;
+    mesh = collect_root_mesh_frame(model.get(), data.get(), geoms, frame);
+  } else
+    mesh = collect_root_mesh(model.get(), data.get(), geoms,
+                             Value::string(center));
   Sample s;
   s.name = text(robot, "slot_name", text(robot, "name"));
   s.center = center;
@@ -378,6 +444,155 @@ Sample robot_sample(const Value &robot, const Value &qpos,
   return s;
 }
 } // namespace
+void build_character_correspondence_dataset(
+    const Value &config, const std::filesystem::path &root,
+    const std::filesystem::path &output) {
+  auto corr = config_section(config, "correspondence"),
+       dataset = config_section(corr, "dataset"),
+       source = config_section(config, "source_character"),
+       robot = robot_config(config);
+  SurfaceSamplingOptions options;
+  options.points = num(dataset, "num_points", 4096);
+  options.seed = num(dataset, "seed", 0);
+  options.oversample = num(dataset, "surface_oversample_ratio", 8);
+  options.curvature_weight = num(dataset, "surface_curvature_weight", 0.);
+  options.curvature_power = num(dataset, "surface_curvature_power", 1.);
+  options.exterior = boolean(dataset.find("exterior_surface"), true);
+  options.occlusion_distance = num(dataset, "exterior_occlusion_distance", .12);
+  options.exterior_method = text(dataset, "exterior_method", "first_hit");
+  options.ray_distance = num(dataset, "exterior_ray_distance", 0.);
+  auto seed = options.seed;
+  auto source_xml =
+      resolve_path(text(source, "xml", text(robot, "xml")), config, root);
+  auto source_name = text(
+      source, "name", text(corr, "source_name", "mimickit_humanoid_character"));
+  auto source_center =
+      text(source, "point_cloud_center", text(robot, "point_cloud_center"));
+  source.set("slot_name", Value::string(source_name));
+  options.seed = seed + 1000;
+  auto source_qpos = config_section(source, "tpose_qpos");
+  auto a =
+      robot_sample(source, source_qpos, text(source, "sample_pose", "tpose"),
+                   source_xml, source_center, options, root);
+  auto xml = resolve_path(text(robot, "xml"), config, root);
+  auto center = text(robot, "point_cloud_center"),
+       sample_center = text(robot, "sample_point_cloud_center", center);
+  auto transform = config_section(robot, "frame_transform");
+  auto *raw = transform.find("smpl_to_robot_root_matrix");
+  auto matrix = at::eye(3, at::kFloat);
+  if (raw && raw->kind != Value::Kind::Null) {
+    if (raw->kind != Value::Kind::Array || raw->items.size() != 3)
+      throw Error("ValueError", "frame transform matrix must be 3x3");
+    for (int i = 0; i < 3; ++i) {
+      if (raw->items[i].kind != Value::Kind::Array ||
+          raw->items[i].items.size() != 3)
+        throw Error("ValueError", "frame transform matrix must be 3x3");
+      for (int j = 0; j < 3; ++j)
+        matrix.data_ptr<float>()[i * 3 + j] = number(raw->items[i].items[j]);
+    }
+  }
+  // NumPy linalg.inv promotes float32 to its double LAPACK loop, then casts
+  // back.
+  double lu[9], rhs[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+  for (int i = 0; i < 3; ++i)
+    for (int j = 0; j < 3; ++j)
+      lu[j * 3 + i] = matrix.data_ptr<float>()[i * 3 + j];
+  int64_t n = 3, nrhs = 3, pivots[3], info;
+  dgesv_64_(&n, &nrhs, lu, &n, pivots, rhs, &n, &info);
+  if (info)
+    throw Error("LinAlgError", "Singular matrix");
+  auto inverse = at::empty({3, 3}, at::kFloat);
+  bool identity = true;
+  for (int i = 0; i < 3; ++i)
+    for (int j = 0; j < 3; ++j) {
+      float x = rhs[j * 3 + i];
+      inverse.data_ptr<float>()[i * 3 + j] = x;
+      identity &=
+          std::abs(double(x) - (i == j ? 1. : 0.)) <= 1e-8 + 1e-5 * (i == j);
+    }
+  options.seed = seed + 9000;
+  auto b = robot_sample(robot, sample_qpos(robot, "tpose"),
+                        text(robot, "sample_pose", "tpose"), xml, sample_center,
+                        options, root);
+  if (!identity) {
+    auto rotate = [&](at::Tensor v) {
+      auto input = v.contiguous(), out = at::empty_like(input);
+      if (v.dim() == 1)
+        cblas_sgemv64_(101, 111, 3, 3, 1, inverse.data_ptr<float>(), 3,
+                       input.data_ptr<float>(), 1, 0, out.data_ptr<float>(), 1);
+      else if (v.size(0) == 1)
+        cblas_sgemv64_(101, 111, 3, 3, 1, inverse.data_ptr<float>(), 3,
+                       input.data_ptr<float>(), 1, 0, out.data_ptr<float>(), 1);
+      else if (v.size(0))
+        cblas_sgemm64_(101, 111, 112, v.size(0), 3, 3, 1,
+                       input.data_ptr<float>(), 3, inverse.data_ptr<float>(), 3,
+                       0, out.data_ptr<float>(), 3);
+      return out;
+    };
+    b.points = rotate(b.points);
+    b.vertices = rotate(b.vertices);
+    b.offset = rotate(b.offset);
+  }
+  Cache fields;
+  auto add = [&](const std::string &k, at::Tensor v) {
+    fields.emplace_back(k, tensor_array(v));
+  };
+  auto str = [&](const char *k, const std::string &v) {
+    fields.emplace_back(k, unicode_scalar(v));
+  };
+  auto integer = [&](const char *k, int64_t v) {
+    add(k, at::scalar_tensor(v, at::kInt));
+  };
+  auto real = [&](const char *k, double v) {
+    add(k, at::scalar_tensor(v, at::kFloat));
+  };
+  fields.emplace_back("names", unicode_strings({a.name, b.name}));
+  add("points", at::stack({a.points, b.points}).to(at::kFloat));
+  add("root_offsets", at::stack({a.offset, b.offset}).to(at::kFloat));
+  fields.emplace_back("center_modes", unicode_strings({a.center, b.center}));
+  integer("num_points", options.points);
+  integer("seed", seed);
+  integer("surface_oversample_ratio", options.oversample);
+  real("surface_curvature_weight", options.curvature_weight);
+  real("surface_curvature_power", options.curvature_power);
+  fields.emplace_back(
+      "robot_exterior_surface",
+      make_array("|b1", {}, false, {std::byte(options.exterior)}));
+  real("robot_exterior_occlusion_distance", options.occlusion_distance);
+  str("robot_exterior_method", options.exterior_method);
+  real("robot_exterior_ray_distance", options.ray_distance);
+  str("correspondence_frame_name", text(corr, "frame_name"));
+  str("source_character_name", source_name);
+  str("source_character_xml", source_xml.string());
+  str("source_character_point_cloud_center", source_center);
+  fields.emplace_back(
+      "source_character_to_smpl_frame",
+      make_array("|b1", {1}, false,
+                 {std::byte(boolean(source.find("to_smpl_frame"), true))}));
+  str("custom_robot_name", b.name);
+  str("custom_robot_xml", xml.string());
+  str("custom_robot_point_cloud_center", sample_center);
+  str("custom_robot_retarget_point_cloud_center", center);
+  fields.emplace_back(
+      "custom_robot_to_smpl_frame",
+      make_array("|b1", {1}, false,
+                 {std::byte(boolean(robot.find("to_smpl_frame"), true))}));
+  add("custom_robot_frame_transform", matrix);
+  add("custom_robot_root_to_correspondence_matrix", inverse);
+  int index = 0;
+  for (auto &s : {a, b}) {
+    auto suffix = std::to_string(index++);
+    add("mesh_vertices_" + suffix, s.vertices.to(at::kFloat));
+    add("mesh_faces_" + suffix, s.faces.to(at::kInt));
+    add("sample_face_ids_" + suffix, s.ids.to(at::kInt));
+    add("betas_" + suffix, at::empty({0}, at::kFloat));
+  }
+  if (!output.parent_path().empty())
+    std::filesystem::create_directories(output.parent_path());
+  save_result_npz(output, fields, true);
+  std::cout << "[CharacterPipeline] saved correspondence dataset: " << output
+            << "\n";
+}
 void build_correspondence_dataset(const Value &config,
                                   const std::filesystem::path &root,
                                   const std::filesystem::path &output) {
@@ -518,7 +733,7 @@ void build_correspondence_dataset(const Value &config,
   options.occlusion_distance = num(dataset, "exterior_occlusion_distance", .12);
   options.ray_distance = num(dataset, "exterior_ray_distance", 0.);
   samples.push_back(
-      robot_sample(robot, qpos, pose, xml, robot_center, options));
+      robot_sample(robot, qpos, pose, xml, robot_center, options, root));
   Cache fields;
   auto add = [&](const std::string &key, at::Tensor v) {
     fields.emplace_back(key, tensor_array(v));
@@ -650,7 +865,8 @@ void build_adapt_correspondence_dataset(const Value &config,
        sample_center = text(robot, "sample_point_cloud_center", center);
   auto xml = resolve_path(text(robot, "xml"), config, root);
   options.seed = base_seed + 9000;
-  auto target = robot_sample(robot, qpos, pose, xml, sample_center, options);
+  auto target =
+      robot_sample(robot, qpos, pose, xml, sample_center, options, root);
   char error[4096];
   std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
       mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
@@ -754,4 +970,5 @@ void build_adapt_correspondence_dataset(const Value &config,
   save_result_npz(output, fields, true);
   std::cout << "[AdaPTCorr] saved " << output << "\n";
 }
+#include "umr/dataset_cli_impl.inc"
 } // namespace umr

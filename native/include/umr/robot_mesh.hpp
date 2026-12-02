@@ -21,6 +21,8 @@ std::vector<int> surface_geoms(const mjModel *, const std::string &policy);
 CenterFrame point_cloud_center(const mjModel *, const mjData *, const Value &);
 RootMesh collect_root_mesh(const mjModel *, const mjData *,
                            const std::vector<int> &geoms, const Value &center);
+RootMesh collect_root_mesh_frame(const mjModel *, const mjData *,
+                                 const std::vector<int> &, const CenterFrame &);
 SlotTemplate bind_robot_mesh(const mjModel *, const mjData *, const RootMesh &,
                              const std::vector<Float3> &points_smpl,
                              const std::array<float, 9> &transform,

@@ -234,7 +234,7 @@ void run_all_view_workflow(const Value &options,
     }
 #endif
     throw Error("RuntimeError",
-                "Native all-mode browser viewer migration is pending");
+                "Requested all-mode viewer backend is not enabled in this native build");
   }
   double video_fps = number(options, "record_fps");
   if (!(video_fps > 0))

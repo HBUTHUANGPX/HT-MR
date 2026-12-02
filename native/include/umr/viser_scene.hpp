@@ -12,6 +12,9 @@ struct ViserScene {
   std::map<int, std::string> bodies;
   std::map<std::string, std::array<double, 3>> positions;
   std::map<std::string, std::array<double, 4>> orientations;
+  // Purge retained per-axis state immediately before each replacement create.
+  // This is a buffer operation, not a message sent to the browser.
+  std::map<size_t, std::string> replacement_purges;
   Value defaults(const std::string &) const;
   Value binary(std::span<const std::byte>, const std::string &dtype);
   void node(const std::string &type, const std::string &name, Value props,

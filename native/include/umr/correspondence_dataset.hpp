@@ -3,6 +3,12 @@
 #include "umr/soma_reader.hpp"
 #include <ATen/ATen.h>
 namespace umr {
+Value parse_dataset_arguments(const std::vector<std::string> &,
+                              const std::filesystem::path &);
+void build_dataset_cli(const Value &, const std::filesystem::path &);
+void build_character_correspondence_dataset(const Value &,
+                                            const std::filesystem::path &,
+                                            const std::filesystem::path &);
 struct CorrespondenceTemplate {
   std::string type, gender, name;
   at::Tensor betas;

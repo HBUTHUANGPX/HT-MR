@@ -50,7 +50,7 @@ Meta metadata(const Value &message, int64_t counter) {
       m.key = type + "-" + field(message, "request_uuid");
     else
       throw Error("RuntimeError",
-                  "Viser redundancy override migration pending: " + type);
+                  "Unknown redundancy override in pinned Viser schema: " + type);
   } else if (!m.entity.empty() && !m.phase.empty() && !idfield.empty()) {
     auto prefix = m.entity + ":" + m.id + ":";
     if (m.phase == "create" || m.phase == "remove")

@@ -39,6 +39,8 @@ Measured deployment checks (correctness, not performance):
   checkpoint, slots and output artifacts match the original.
 - Complete 3945-frame G1 with raw SMPL-X input preprocessing: all 12 result fields
   match; 7890 directional solver calls complete without Python visible.
+- Complete 5771-frame PiPlus soccer: all 12 fields match.
+- Complete 3945-frame raw LAFAN BVH conversion: all five fields match.
 - Eight folder screenshot/recording/concurrency/failure scenarios match the
   original wire responses and encoded downloads.
 - Four-frame G1 EGL render and FFmpeg MP4 export complete without a configured
@@ -46,6 +48,6 @@ Measured deployment checks (correctness, not performance):
 
 Evidence is in `docs/native_full_evidence/deployment`. Cold/capture evidence uses
 the first bundle; the full G1 check also includes the later NPZ member fix.
-Final PiPlus/batch/other-source bundle acceptance and clean speed trials remain
+Final batch/other-source bundle acceptance and complete clean speed trials remain
 open. Preserve version/ABI pins from `native/dependencies.json`; the bundle is
 not a claim of arbitrary-host or arbitrary-driver numerical equivalence.

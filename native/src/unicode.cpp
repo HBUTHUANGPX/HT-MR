@@ -1,6 +1,7 @@
 #include "umr/unicode.hpp"
 #include "umr/value.hpp"
 #include <algorithm>
+#include <bit>
 #include <cstring>
 namespace umr {
 Array unicode_scalar(const std::string &s) {
@@ -44,11 +45,22 @@ std::string unicode_scalar_text(const Array &a) {
   if (a.dtype[1] != 'U')
     throw Error("ValueError", "expected unicode scalar");
   std::string s;
-  auto *p = reinterpret_cast<const uint32_t *>(a.data);
-  for (size_t i = 0; i < a.itemsize / 4; ++i) {
-    uint32_t c = p[i];
-    if (!c)
-      continue;
+  auto codepoint = [&](size_t i) {
+    uint32_t c;
+    std::memcpy(&c, a.data + i * 4, 4);
+    if ((a.dtype[0] == '>' && std::endian::native == std::endian::little) ||
+        (a.dtype[0] == '<' && std::endian::native == std::endian::big))
+      c = (c >> 24) | ((c >> 8) & 0xff00) | ((c << 8) & 0xff0000) | (c << 24);
+    return c;
+  };
+  size_t count = a.itemsize / 4;
+  while (count && codepoint(count - 1) == 0)
+    --count;
+  for (size_t i = 0; i < count; ++i) {
+    uint32_t c = codepoint(i);
+    if (c > 0x10ffff)
+      throw Error("SystemError",
+                  "invalid maximum character in NumPy unicode scalar");
     if (c < 128)
       s += char(c);
     else if (c < 2048) {

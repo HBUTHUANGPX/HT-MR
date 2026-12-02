@@ -1,13 +1,13 @@
 #ifdef UMR_VIEW_RENDER
 #include "umr/view_workflow.hpp"
 #endif
-#include "umr/pipeline.hpp"
 #include "umr/adapt_prepare.hpp"
 #include "umr/adapt_viewer.hpp"
 #include "umr/arguments.hpp"
 #include "umr/correspondence_dataset.hpp"
 #include "umr/motion.hpp"
 #include "umr/pickle.hpp"
+#include "umr/pipeline.hpp"
 #include "umr/profile.hpp"
 #include "umr/retarget.hpp"
 #include "umr/source_setup.hpp"
@@ -345,6 +345,9 @@ Value load_pipeline_config(const fs::path &file, const fs::path &root,
   merged.set("_config_dir", *override.find("_config_dir"));
   return merged;
 }
+std::string safe_pipeline_component(const std::string &value) {
+  return safe(value);
+}
 void execute_pipeline(const Value &options, const fs::path &root) {
   auto defaults = get(options, "defaults");
   auto config = load_pipeline_config(text(options, "config"), root, defaults);
@@ -521,11 +524,11 @@ bool pipeline_result_compatible(const fs::path &file, const Value &config,
   return compatible_result(file, config, root);
 }
 Value parse_pipeline_arguments(const std::vector<std::string> &cli,
-                               bool adapt) {
+                               bool adapt, bool character) {
   Value schema = Value::object(), flags = Value::array();
   for (auto key : {"config", "defaults", "stage", "force_build", "force_train",
                    "force_retarget", "force_prepare", "skip_view", "dry_run"}) {
-    if ((adapt && std::string(key) == "defaults") ||
+    if (((adapt || character) && std::string(key) == "defaults") ||
         (!adapt && std::string(key) == "force_prepare"))
       continue;
     auto spec = Value::object(), names = Value::array();
@@ -645,37 +648,73 @@ void run_pipeline(const Value &config, const Value &options,
     export_adapt_viewer(config, root, dataset, slots);
   if (stage == "view" ||
       (stage == "all" && !get(options, "skip_view").truth())) {
-    auto view = config_section(config, "view");
-    auto enabled = get(view, "enabled", Value::logical(true));
-    if (enabled.kind == Value::Kind::Bool && !enabled.boolean) {
-      std::cout << "[HumanoidPipeline] view disabled by config.\n";
-      return;
-    }
-    if (dry) {
-      std::cout << "[HumanoidPipeline] would visualize " << result << "\n";
-      return;
-    }
-#ifdef UMR_VIEW_RENDER
-    Value view_args=Value::object();
-    view_args.set("result",Value::string(result.string()));
-    view_args.set("play",Value::logical(boolean(get(view,"play"),true)));
-    view_args.set("rate_limit",Value::logical(boolean(get(view,"rate_limit"),true)));
-    view_args.set("viewer_backend",Value::string("glfw-ui"));
-    if(get(view,"dry_run").truth()) view_args.set("dry_run",Value::logical(true));
-    for(auto &[key,value]:config_section(view,"extra_args").entries) view_args.set(key,value);
-    auto cli=list_of_args(view_args);
-    for(const char *key:{"show_source_slots","show_source_object_points","show_source_objects","show_robot_slots","show_robot_object_points","show_robot_objects","show_ground_contact_map","show_contact_links"}) {
-      auto p=view_args.find(key);
-      if(p && p->kind==Value::Kind::Bool && !p->boolean) {
-        std::string flag="--no-"+std::string(key);
-        std::replace(flag.begin(),flag.end(),'_','-');
-        cli.push_back(flag);
-      }
-    }
-    run_view_workflow(parse_view_arguments(cli,root),root);
-#else
-    throw Error("RuntimeError", "Native visualization requires the MuJoCo/EGL build");
-#endif
+    visualize_pipeline_result(config, result, root, dry);
   }
+}
+void train_pipeline_correspondence(const Value &config, const fs::path &dataset,
+                                   const fs::path &root, bool force, bool dry) {
+  auto d = describe_pipeline(config, root, false);
+  fs::path slots = text(d, "slots");
+  if (fs::exists(slots) && !force && compatible(slots, config, d, true)) {
+    std::cout << "[HumanoidPipeline] reuse correspondence slots: " << slots
+              << "\n";
+    return;
+  }
+  if (!dry && !compatible(dataset, config, d, false))
+    throw Error("ValueError",
+                "Correspondence dataset is missing or incompatible: " +
+                    dataset.string());
+  auto cli = argv(*d.find("train_argv"));
+  // The imported Python helper receives dataset_path independently of config.
+  auto data = std::find(cli.begin(), cli.end(), "--data");
+  if (data != cli.end() && data + 1 != cli.end())
+    *(data + 1) = dataset.string();
+  if (dry) {
+    std::cout << "[HumanoidPipeline] native train "
+              << d.find("train_argv")->json() << "\n";
+    return;
+  }
+  train_correspondence(parse_training_arguments(cli));
+}
+void visualize_pipeline_result(const Value &config, const fs::path &result,
+                               const fs::path &root, bool dry) {
+  auto view = config_section(config, "view");
+  auto enabled = get(view, "enabled", Value::logical(true));
+  if (enabled.kind == Value::Kind::Bool && !enabled.boolean) {
+    std::cout << "[HumanoidPipeline] view disabled by config.\n";
+    return;
+  }
+  if (dry) {
+    std::cout << "[HumanoidPipeline] would visualize " << result << "\n";
+    return;
+  }
+#ifdef UMR_VIEW_RENDER
+  Value view_args = Value::object();
+  view_args.set("result", Value::string(result.string()));
+  view_args.set("play", Value::logical(boolean(get(view, "play"), true)));
+  view_args.set("rate_limit",
+                Value::logical(boolean(get(view, "rate_limit"), true)));
+  view_args.set("viewer_backend", Value::string("glfw-ui"));
+  if (get(view, "dry_run").truth())
+    view_args.set("dry_run", Value::logical(true));
+  for (auto &[key, value] : config_section(view, "extra_args").entries)
+    view_args.set(key, value);
+  auto cli = list_of_args(view_args);
+  for (const char *key :
+       {"show_source_slots", "show_source_object_points", "show_source_objects",
+        "show_robot_slots", "show_robot_object_points", "show_robot_objects",
+        "show_ground_contact_map", "show_contact_links"}) {
+    auto p = view_args.find(key);
+    if (p && p->kind == Value::Kind::Bool && !p->boolean) {
+      std::string flag = "--no-" + std::string(key);
+      std::replace(flag.begin(), flag.end(), '_', '-');
+      cli.push_back(flag);
+    }
+  }
+  run_view_workflow(parse_view_arguments(cli, root), root);
+#else
+  throw Error("RuntimeError",
+              "Native visualization requires the MuJoCo/EGL build");
+#endif
 }
 } // namespace umr

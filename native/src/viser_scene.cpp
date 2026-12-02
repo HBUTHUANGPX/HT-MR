@@ -90,18 +90,19 @@ void ViserScene::pose(const std::string &name, std::array<double, 3> position,
     p();
   }
 }
-void ViserScene::node(const std::string &type, const std::string &name,
+void ViserScene::node(const std::string &type, const std::string &raw_name,
                       Value props, std::array<double, 3> position,
                       std::array<double, 4> wxyz, bool virtual_node) {
+  const auto name = raw_name.starts_with('/') ? raw_name : "/" + raw_name;
   auto slash = name.find_last_of('/');
   auto parent =
       slash == std::string::npos ? std::string() : name.substr(0, slash);
   if (!parent.empty() && !names.contains(parent))
     node("FrameMessage", parent, defaults("FrameMessage"), {0, 0, 0},
          {1, 0, 0, 0}, true);
-  if (names.contains(name))
-    throw Error("RuntimeError",
-                "Viser same-name replacement migration pending");
+  bool replacement = names.contains(name);
+  if (replacement)
+    replacement_purges[messages.items.size()] = name;
   auto m = Value::object();
   m.set("name", Value::string(name));
   m.set("owner", Value::string(""));
@@ -113,6 +114,18 @@ void ViserScene::node(const std::string &type, const std::string &name,
   positions[name] = {0, 0, 0};
   orientations[name] = {1, 0, 0, 0};
   pose(name, position, wxyz);
+  if (replacement) {
+    auto reset = [&](const char *type, const char *key, Value value) {
+      auto update = Value::object();
+      update.set("name", Value::string(name));
+      update.set(key, std::move(value));
+      update.set("owner", Value::string(""));
+      update.set("type", Value::string(type));
+      messages.items.push_back(std::move(update));
+    };
+    reset("SetOrientationMessage", "wxyz", numbers(orientations.at(name)));
+    reset("SetPositionMessage", "position", numbers(positions.at(name)));
+  }
   m = Value::object();
   m.set("name", Value::string(name));
   m.set("visible", Value::logical(true));

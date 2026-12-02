@@ -216,8 +216,13 @@ CenterFrame point_cloud_center(const mjModel *m, const mjData *d,
 }
 RootMesh collect_root_mesh(const mjModel *m, const mjData *d,
                            const std::vector<int> &geoms, const Value &center) {
+  return collect_root_mesh_frame(m, d, geoms, point_cloud_center(m, d, center));
+}
+RootMesh collect_root_mesh_frame(const mjModel *m, const mjData *d,
+                                 const std::vector<int> &geoms,
+                                 const CenterFrame &center) {
   RootMesh out;
-  out.center = point_cloud_center(m, d, center);
+  out.center = center;
   for (int geom : geoms) {
     auto local = geom_local_mesh(m, geom);
     std::vector<Vec3> v;

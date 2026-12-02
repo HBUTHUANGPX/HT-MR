@@ -316,7 +316,7 @@ void run_view_workflow(const Value &options,
     }
 #endif
     throw Error("RuntimeError",
-                "Requested native viewer backend migration is pending");
+                "Requested viewer backend is not enabled in this native build");
   }
   double video_fps = view_number(options, "record_fps");
   if (!(video_fps > 0))

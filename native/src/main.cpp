@@ -1,6 +1,12 @@
 #ifdef UMR_LAFAN_CONVERT
 #include "umr/lafan.hpp"
 #endif
+#ifdef UMR_CHARACTER_RETARGET
+#include "umr/character_retarget.hpp"
+#endif
+#ifdef UMR_CHARACTER_PIPELINE
+#include "umr/character_pipeline.hpp"
+#endif
 #ifdef UMR_VIEW_RENDER
 #include "umr/view_workflow.hpp"
 #endif
@@ -78,6 +84,25 @@ umr::Value workflow_arguments(const std::vector<std::string> &cli,
 } // namespace
 int main(int argc, char **argv) {
   try {
+#ifdef UMR_CHARACTER_PIPELINE
+    if(argc>=5 && std::string_view(argv[2])=="--root" &&
+       (std::string_view(argv[1])=="character-pipeline" ||
+        std::string_view(argv[1])=="inspect-character-pipeline")) {
+      auto options=umr::parse_pipeline_arguments({argv+4,argv+argc},false,true);
+      if(std::string_view(argv[1])=="character-pipeline")umr::execute_character_pipeline(options,argv[3]);
+      else std::cout<<umr::describe_character_pipeline(umr::load_character_pipeline_config(options.find("config")->text,argv[3]),argv[3]).json()<<'\n';
+      return 0;
+    }
+#endif
+#ifdef UMR_CHARACTER_RETARGET
+    if (argc >= 5 && std::string_view(argv[1]) == "character-retarget" &&
+        std::string_view(argv[2]) == "--root") {
+      umr::ProfileRun profile;
+      umr::retarget_character(umr::parse_character_arguments(
+          {argv + 4, argv + argc}, argv[3]), argv[3]);
+      return 0;
+    }
+#endif
 #ifdef UMR_VIEW_RENDER
     if (argc >= 4 && std::string_view(argv[1]) == "view" &&
         std::string_view(argv[2]) == "--root") {
@@ -309,6 +334,13 @@ int main(int argc, char **argv) {
     }
 #endif
 #ifdef UMR_TRAINING_WORKFLOW
+    if(argc>=4 && std::string_view(argv[2])=="--root" &&
+       (std::string_view(argv[1])=="build-dataset" || std::string_view(argv[1])=="inspect-dataset-args")) {
+      auto args=umr::parse_dataset_arguments({argv+4,argv+argc},argv[3]);
+      if(std::string_view(argv[1])=="inspect-dataset-args")std::cout<<args.json()<<'\n';
+      else umr::build_dataset_cli(args,argv[3]);
+      return 0;
+    }
     if (argc == 8 && std::string_view(argv[1]) == "build-correspondence" &&
         std::string_view(argv[2]) == "--root" &&
         std::string_view(argv[4]) == "--config" &&

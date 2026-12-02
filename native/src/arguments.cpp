@@ -121,6 +121,11 @@ Value parse_schema_arguments(const std::vector<std::string> &argv,
                         "expected multiple arguments: " + flag);
           value.items.push_back(convert(argv[i]));
         }
+      } else if (nargs && nargs->kind == Value::Kind::String && nargs->text == "+") {
+        value = Value::array();
+        value.items.push_back(convert(supplied));
+        while (i + 1 < argv.size() && !argv[i + 1].starts_with('-'))
+          value.items.push_back(convert(argv[++i]));
       } else {
         value = convert(supplied);
       }

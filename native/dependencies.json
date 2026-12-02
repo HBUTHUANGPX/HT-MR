@@ -1,5 +1,5 @@
 {
-  "status": "feasibility_in_progress_not_a_release_lock",
+  "status": "pinned_host_native_bundle_verified_full_feature_acceptance_open",
   "host": "sunteng@192.168.150.63",
   "compiler": "GCC 11.4.0",
   "cxx_standard": 20,
@@ -18,7 +18,7 @@
       "cxx11_abi": 1,
       "probe": "passed CPU/CUDA matrix and hidden-venv execution",
       "link_requirement": "retain libtorch_cuda registration with --no-as-needed",
-      "full_model_training_equivalence": "SMPL-X CPU/CUDA and 500-epoch correspondence training exact on pinned fixtures; other body models and all workflow branches pending"
+      "full_model_training_equivalence": "SMPL/SMPL-H/SMPL-X CPU/CUDA 24 forward cases and 500-epoch correspondence training exact; character port and full GPU SOMA repeatability remain open"
     },
     "clarabel": {
       "version": "0.11.1",
@@ -41,7 +41,7 @@
     "blas": {
       "numpy_reference": "NumPy 1.26.4 OpenBLAS ILP64 0.3.23.dev",
       "scipy_reference": "SciPy 1.17.1 scipy-openblas LP64 0.3.30",
-      "status": "native dispatch passed 46 matrix cases; deployment bundling pending"
+      "status": "native dispatch passed 46 matrix cases; pinned native libraries packaged and exercised in isolated full G1/PiPlus"
     },
     "sparse_solver": {
       "source": "SciPy 1.17.1 bundled SuperLU 6.0.1 with SciPy patches",
@@ -75,7 +75,7 @@
       "asset_version": "NVlabs/SOMA-X v0.1.0 da985d065b49393b0ba486e493895ea94d53c235",
       "asset_fingerprint": "docs/native_full_evidence/soma_shared_checkpoint.json",
       "numeric_contract": "NumPy 1.26.4 ILP64 inverse/matmul; SciPy 1.17.1 rotations; separate sin/cos calls, no compiler sincos fusion",
-      "status": "fixed-body and wrap fixtures exact; MHR/procedural remains pending"
+      "status": "fixed body/wrap and MHR CPU mid/low/xlo fixtures exact; default GPU MHR baseline self-variation remains unaccepted"
     },
     "warp_soma": {
       "warp_version": "1.19.0",
@@ -106,11 +106,11 @@
       "tbb": "oneTBB 2021.12 headers, reference native libtbb-091225fa.so.12.12",
       "build": "native/deps/build_openusd.sh; CMake 3.31.6",
       "validation": "six USD fixtures plus failure case, four asset fixtures, 37 and 3945-frame GRAIL final 18 fields exact; ELF-only cold run; native asset CLI 1/2/4 workers",
-      "remaining": "wider USD input and complete release packaging pending"
+      "remaining": "wider USD input envelope pending; native-only runtime plugins packaged"
     }
   },
   "fingerprints": "../docs/native_full_evidence/sha256.txt",
-  "final_native_only_rootfs": "not yet tested",
+  "final_native_only_rootfs": "Relocated bundle: cold build/train/retarget six artifacts, G1 3945 frames 12 fields, PiPlus 5771 frames 12 fields, raw LAFAN conversion five fields, browser capture eight cases. Not complete release acceptance.",
   "native_config_storage_rootfs": "passed ELF-dependency-only filesystem without Python executable/libpython; full workflow still pending",
-  "native_stage_rootfs": "G1 source/retarget, cold dataset, GPU training, combined cold pipeline, and GPU feeder plus 4 CPU workers passed ELF/assets-only checks; no Python available. Other sources/render/deployment packaging pending."
+  "native_stage_rootfs": "G1 source/retarget, dataset, GPU training, cold pipeline, GPU feeder plus four CPU workers, PiPlus, raw LAFAN and viewer checks pass without Python. Other-source package checks and remaining feature migration stay open."
 }
