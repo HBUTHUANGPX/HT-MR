@@ -23,6 +23,12 @@ Value parse_view_arguments(const std::vector<std::string> &args,
 #include "umr/video_writer.hpp"
 #include "umr/view_objects.hpp"
 #include "umr/view_render.hpp"
+#ifdef UMR_VIEW_PASSIVE
+#include "umr/view_passive.hpp"
+#endif
+#ifdef UMR_VIEW_GLFW
+#include "umr/view_glfw.hpp"
+#endif
 #include "umr/view_scene.hpp"
 #include <ATen/TensorIndexing.h>
 #include <fstream>
@@ -63,9 +69,13 @@ struct ViewTemp {
 void run_view_workflow(const Value &options,
                        const std::filesystem::path &root) {
   namespace fs = std::filesystem;
-  if (options.find("all")->truth() || options.find("result_dir")->truth())
+  if (options.find("all")->truth()) {
+    run_all_view_workflow(options, root);
+    return;
+  }
+  if (options.find("result_dir")->truth())
     throw Error("RuntimeError",
-                "Native multi-result viewer migration is pending");
+                "Native multi-result browser migration is pending");
   fs::path result = options.find("result")->text;
   if (!fs::exists(result))
     throw Error("FileNotFoundError",
@@ -238,9 +248,22 @@ void run_view_workflow(const Value &options,
             << "/" << savedq->shape[0] << ", fps=" << fps << '\n';
   if (options.find("dry_run")->truth())
     return;
-  if (options.find("record_video")->kind == Value::Kind::Null)
+  if (options.find("record_video")->kind == Value::Kind::Null) {
+#ifdef UMR_VIEW_GLFW
+    if (options.find("viewer_backend")->text == "glfw-ui") {
+      run_glfw_viewer(loadxml, tensor_array(q), options, overlays, fps, root);
+      return;
+    }
+#endif
+#ifdef UMR_VIEW_PASSIVE
+    if (options.find("viewer_backend")->text == "passive") {
+      run_passive_viewer(loadxml, tensor_array(q), options, overlays, fps);
+      return;
+    }
+#endif
     throw Error("RuntimeError",
-                "Native interactive viewer migration is pending");
+                "Requested native viewer backend migration is pending");
+  }
   double video_fps = view_number(options, "record_fps");
   if (!(video_fps > 0))
     video_fps = fps;

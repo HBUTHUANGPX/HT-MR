@@ -295,18 +295,7 @@ void draw(mjvScene &scene, const mjModel *m, const mjData *d, const Tensors &o,
   }
 }
 } // namespace
-void render_view_frames(const std::filesystem::path &xml, const Array &qpos,
-                        const Value &options, const Cache &overlays,
-                        const ViewFrameSink &sink) {
-  int width = number(options, "record_width", 1920),
-      height = number(options, "record_height", 1080);
-  if (width <= 0 || height <= 0)
-    throw Error("ValueError", "record dimensions must be positive");
-  char error[2048]{};
-  std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
-      mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
-  if (!model)
-    throw Error("ValueError", error);
+void configure_view_model(mjModel *model, const Value &options) {
   for (int i = 0; i < model->ngeom; ++i)
     if (model->geom_type[i] == mjGEOM_PLANE)
       model->geom_pos[i * 3 + 2] = 0.;
@@ -324,10 +313,32 @@ void render_view_frames(const std::filesystem::path &xml, const Array &qpos,
           flag(options, "show_collision_geoms", false)
               ? std::clamp(number(options, "collision_geom_alpha", .22), 0., 1.)
               : 0.;
+}
+void draw_view_overlays(mjvScene &scene, const mjModel *model,
+                        const mjData *data, const Cache &fields,
+                        int64_t frame) {
+  Tensors tensors;
+  for (auto &[name, a] : fields)
+    tensors[name] = array_tensor(a);
+  draw(scene, model, data, tensors, frame);
+}
+void render_view_frames(const std::filesystem::path &xml, const Array &qpos,
+                        const Value &options, const Cache &overlays,
+                        const ViewFrameSink &sink) {
+  int width = number(options, "record_width", 1920),
+      height = number(options, "record_height", 1080);
+  if (width <= 0 || height <= 0)
+    throw Error("ValueError", "record dimensions must be positive");
+  char error[2048]{};
+  std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
+      mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
+  if (!model)
+    throw Error("ValueError", error);
+  configure_view_model(model.get(), options);
   std::unique_ptr<mjData, decltype(&mj_deleteData)> data(
       mj_makeData(model.get()), mj_deleteData);
   auto q = array_tensor(qpos).to(at::kDouble).contiguous();
-  if (q.dim() != 2 || q.size(1) != model->nq)
+  if (q.dim() != 2 || q.size(1) != model->nq || q.size(1) < 3)
     throw Error("ValueError", "Viewer qpos width mismatch");
   Tensors o;
   for (auto &[name, a] : overlays)

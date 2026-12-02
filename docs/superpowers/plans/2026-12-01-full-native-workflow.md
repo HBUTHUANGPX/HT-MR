@@ -872,3 +872,40 @@ full orchestration remain unfinished.
 - Checkpoint use and limitations documented in docs/native_view_recording.md.
   Next work continues with multi-result scene/recording and interactive paths;
   this checkpoint does not close any whole-workflow acceptance group.
+
+### Continued native multi-result and window viewers (partial checkpoint)
+- All-mode merges XML assets/body/default references, combines per-robot qpos
+  offsets, and prepares source overlays natively. Five scene cases match 28
+  compiled model fields; six workflow cases match qpos and five source fields.
+  Seven success/error cases preserve low-DOF dry-run vs recording behavior.
+- GLFW UI state (4 x 84 events), timing (12 x 100 events), panel layout
+  (24 cases x 24 drawing commands/12 controls) match offline original callbacks.
+  Actual 800x600 Xvfb GLFW first frame is pixel-exact and three-iteration state
+  is exact. Shared NVIDIA EGL rerun retains defined-scene equality, but its
+  original self-repeat RGB variation is unresolved; no relaxation was applied.
+- Native libpng snapshots, bounded recording queue, async FFmpeg writer and
+  public GLFW routing implemented. Four deterministic queue traces match;
+  three decoded PNG sizes are pixel-exact but encoded PNG bytes differ.
+  Actual 2560x1440 interactive snapshot pixels and two-frame MP4 bytes match;
+  final state matches excluding wall-clock pulse timestamps. Concurrent queue
+  race interleavings and hung encoder shutdown are not fully validated.
+- Passive backend compiles official MuJoCo 3.3.7 Simulate directly, preserving
+  its UI instead of emulating it. Uses native X11 held-key queries, callbacks,
+  camera updates, and playback loop. Six public-entry cases x 20 syncs match
+  frame/pause/lock/camera states. Two all-mode cases x 12 syncs match; original
+  --all --viewer-backend glfw-ui also uses passive, deliberately preserved.
+- Initial Simulate stack allocation crashed; moving this large upstream object
+  to heap (as original Python binding does) resolved the crash and all six
+  cases pass. No change to MuJoCo source or numerical settings.
+- ELF-only filesystem isolation passes for both public window backends, three
+  iterations each on isolated Xvfb :199, with no Python/libpython access in
+  strace. This does not validate user-display behavior or all capture failures.
+- Read-only review found optional GLFW build lacked required PNG dependency;
+  fixed target gate and verified PNG-disabled configure omits GLFW targets.
+  Passive review found no confirmed important defect; oversized user_scn and
+  exceptional RenderLoop shutdown remain review/test boundaries.
+- Rebuilt all targets and all eight CTests pass (2.52 s). Evidence is in
+  docs/native_full_evidence/view/{all_*,ui_*,glfw*,capture,passive,render}.json.
+- Viser/browser-result navigation, all deployment/options, and final full
+  trajectory/batch timing remain unfinished. Whole-workflow acceptance stays
+  0/10. No new speedup claim.

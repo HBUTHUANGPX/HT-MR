@@ -11,7 +11,11 @@ resolve_view_source_directory(const std::vector<std::filesystem::path> &,
 std::string normalize_view_scene_xml(const std::string &,
                                      const std::filesystem::path &xml_path,
                                      const std::filesystem::path &root,
-                                     bool insert_objects = false);
+                                     bool insert_objects = false,
+                                     bool normalize_scene = true);
+std::string all_view_scene_xml(
+    const std::vector<std::pair<std::string, std::filesystem::path>> &,
+    const std::filesystem::path &root);
 struct ViewObjectXml {
   std::string asset_xml, body_xml, freejoint_name, prefix;
 };

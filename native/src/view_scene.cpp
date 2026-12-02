@@ -1,5 +1,6 @@
 #include "umr/view_scene.hpp"
 #include "umr/value.hpp"
+#include <fstream>
 #include <functional>
 #include <iomanip>
 #include <libxml/parser.h>
@@ -163,8 +164,8 @@ fs::path resolve_view_source_directory(const std::vector<fs::path> &paths,
 }
 std::string normalize_view_scene_xml(const std::string &input,
                                      const fs::path &xml_path,
-                                     const fs::path &root,
-                                     bool insert_objects) {
+                                     const fs::path &root, bool insert_objects,
+                                     bool normalize_scene) {
   if (!insert_objects && input.find("<include") != std::string::npos &&
       !std::regex_search(input, legacy))
     return input;
@@ -219,7 +220,7 @@ std::string normalize_view_scene_xml(const std::string &input,
     xmlUnsetProp(compiler, BAD_CAST "texturedir");
   }
   auto worlds = children(top, "worldbody");
-  if (!worlds.empty()) {
+  if (normalize_scene && !worlds.empty()) {
     if (assets.empty()) {
       auto asset = xmlNewNode(nullptr, BAD_CAST "asset");
       xmlAddPrevSibling(worlds[0], asset);
@@ -317,6 +318,100 @@ std::string format_numbers(const std::vector<double> &v, int precision) {
   return out.str();
 }
 } // namespace
+std::string
+all_view_scene_xml(const std::vector<std::pair<std::string, fs::path>> &entries,
+                   const fs::path &root) {
+  std::string initial =
+      "<mujoco model=\"all_supported_retarget\"><compiler "
+      "angle=\"radian\"/><option timestep=\"0.002\"/><worldbody/></mujoco>";
+  auto normalized = normalize_view_scene_xml(initial, root / "scene.xml", root);
+  std::unique_ptr<xmlDoc, decltype(&xmlFreeDoc)> doc(
+      xmlReadMemory(normalized.data(), normalized.size(), nullptr, nullptr,
+                    XML_PARSE_NONET),
+      xmlFreeDoc);
+  auto *top = xmlDocGetRootElement(doc.get()),
+       *asset = children(top, "asset")[0],
+       *world = children(top, "worldbody")[0];
+  for (auto *material : children(asset, "material"))
+    if (prop(material, "name") == "groundplane")
+      attr(material, "texrepeat", "8 8");
+  for (auto *geom : children(world, "geom")) {
+    attr(geom, "contype", "0");
+    attr(geom, "conaffinity", "0");
+  }
+  for (const auto &[prefix, path] : entries) {
+    std::ifstream in(path);
+    if (!in)
+      throw Error("FileNotFoundError", path.string());
+    std::string text{std::istreambuf_iterator<char>(in), {}};
+    text = normalize_view_scene_xml(text, path, root, true, false);
+    std::unique_ptr<xmlDoc, decltype(&xmlFreeDoc)> sub(
+        xmlReadMemory(text.data(), text.size(), nullptr, nullptr,
+                      XML_PARSE_NONET),
+        xmlFreeDoc);
+    if (!sub)
+      throw Error("ParseError", "Cannot parse robot XML: " + path.string());
+    auto *subroot = xmlDocGetRootElement(sub.get());
+    auto worlds = children(subroot, "worldbody");
+    if (!worlds.empty()) {
+      for (auto *light : children(worlds[0], "light"))
+        remove(light);
+      for (auto *geom : children(worlds[0], "geom"))
+        if (prop(geom, "type") == "plane")
+          remove(geom);
+    }
+    for (const char *name :
+         {"actuator", "sensor", "contact", "equality", "tendon", "keyframe"}) {
+      auto v = children(subroot, name);
+      if (!v.empty())
+        remove(v[0]);
+    }
+    std::set<std::string> known;
+    std::function<void(xmlNode *, const std::function<void(xmlNode *)> &)>
+        walk = [&](xmlNode *node, const std::function<void(xmlNode *)> &fn) {
+          fn(node);
+          for (auto *c = node->children; c; c = c->next)
+            if (c->type == XML_ELEMENT_NODE)
+              walk(c, fn);
+        };
+    walk(subroot, [&](xmlNode *n) {
+      auto name = prop(n, "name");
+      if (!name.empty())
+        known.insert(name);
+      auto cls = prop(n, "class");
+      if (tag(n) == "default" && !cls.empty())
+        known.insert(cls);
+    });
+    walk(subroot, [&](xmlNode *n) {
+      auto name = prop(n, "name");
+      if (!name.empty())
+        attr(n, "name", prefix + "_" + name);
+      auto cls = prop(n, "class");
+      if (tag(n) == "default" && !cls.empty())
+        attr(n, "class", prefix + "_" + cls);
+      for (const char *key :
+           {"mesh", "material", "texture", "class", "childclass", "joint",
+            "joint1", "joint2", "body", "body1", "body2", "geom", "geom1",
+            "geom2", "site", "site1", "site2", "tendon", "actuator"}) {
+        auto value = prop(n, key);
+        if (!value.empty() && known.contains(value))
+          attr(n, key, prefix + "_" + value);
+      }
+    });
+    for (auto *subasset : children(subroot, "asset"))
+      for (auto *c = subasset->children; c; c = c->next)
+        if (c->type == XML_ELEMENT_NODE)
+          xmlAddChild(asset, xmlDocCopyNode(c, doc.get(), 1));
+    for (auto *defaults : children(subroot, "default"))
+      xmlAddPrevSibling(world, xmlDocCopyNode(defaults, doc.get(), 1));
+    if (worlds.empty())
+      throw Error("ValueError", "Robot XML has no worldbody: " + path.string());
+    for (auto *c = worlds[0]->children; c; c = c->next)
+      if (c->type == XML_ELEMENT_NODE)
+        xmlAddChild(world, xmlDocCopyNode(c, doc.get(), 1));
+  }
+  return dump_xml(doc.get(), top);
+}
 ViewObjectXml view_object_xml_fragments(const fs::path &path, int object_id,
                                         const std::string &role, double alpha,
                                         double mesh_scale) {

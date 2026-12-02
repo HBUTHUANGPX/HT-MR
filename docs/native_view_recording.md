@@ -43,3 +43,29 @@ Keep the evidence boundaries separate:
   No precision tolerance or renderer setting was changed to hide this issue.
 - Whole-workflow completion and final full-trajectory speed comparisons have
   not been established by this checkpoint.
+
+Native window backends are now available when their optional C++ dependencies
+are configured. `--viewer-backend glfw-ui` uses native GLFW controls, ghosts,
+PNG snapshots and async video. `--viewer-backend passive` uses the original
+MuJoCo Simulate C++ UI. In `--all` mode both choices use passive, matching the
+original branch. The Viser and result-directory browser paths remain pending.
+
+Additional CMake paths used in the reference Ubuntu build:
+
+```
+-DUMR_GLFW_INCLUDE_DIR=.../deps/gui-native/root/usr/include
+-DUMR_MUJOCO_SOURCE_DIR=.../deps/mujoco-native-3.3.7
+-DUMR_LODEPNG_SOURCE_DIR=.../deps/lodepng-native
+```
+
+The pinned MuJoCo source commit is
+`f1d45bd5422c74beddfb0d1deb590a02583d21de` (tag 3.3.7); its lodepng dependency
+is `b4ed2cd7ecf61d29076169b49199371456d4f90b`. Both retain their upstream licenses
+and are external build dependencies, not Python extensions. PNG development
+headers are required for the GLFW capture backend. `native/tests/check_isolated_view_window.sh`
+validates the executable in an ELF-only filesystem using a caller-provided
+isolated X display; it must not be pointed at an active user display for tests.
+
+The Xvfb first-frame, snapshot and MP4 comparisons are scoped evidence. They do
+not close the separate NVIDIA EGL RGB self-variance gate. PNG decoded pixels
+match; libpng and the original Pillow encoder produce different file bytes.
