@@ -173,7 +173,39 @@ void validate_array(const Array &a) {
       original.fortran != a.fortran)
     throw Error("ValueError", "Array metadata differs from NPY prefix");
 }
-void write_npy(const std::filesystem::path &path, const Array &a) {
+Array contiguous_array(const Array &a) {
+  if (a.strides.size() != a.shape.size())
+    throw Error("ValueError", "Invalid Array strides");
+  size_t stride = a.itemsize;
+  bool contiguous = true;
+  for (size_t i = 0; i < a.shape.size(); ++i) {
+    size_t axis = a.fortran ? i : a.shape.size() - 1 - i;
+    contiguous &= a.strides[axis] == static_cast<ptrdiff_t>(stride);
+    stride = product(stride, a.shape[axis]);
+  }
+  if (contiguous) {
+    validate_array(a);
+    return a;
+  }
+  if (a.dtype.find('O') != std::string::npos)
+    throw Error("ValueError", "Object pickle payload cannot be a strided view");
+  if (stride != a.nbytes || (stride && (!a.owner || !a.data)))
+    throw Error("ValueError", "Invalid Array ownership or byte count");
+  std::vector<std::byte> bytes(stride);
+  for (size_t i = 0; a.itemsize && i < stride / a.itemsize; ++i) {
+    size_t rem = i;
+    ptrdiff_t offset = 0;
+    for (size_t j = 0; j < a.shape.size(); ++j) {
+      size_t axis = a.fortran ? j : a.shape.size() - 1 - j;
+      offset += static_cast<ptrdiff_t>(rem % a.shape[axis]) * a.strides[axis];
+      rem /= a.shape[axis];
+    }
+    std::memcpy(bytes.data() + i * a.itemsize, a.data + offset, a.itemsize);
+  }
+  return make_array(a.dtype, a.shape, a.fortran, std::move(bytes));
+}
+void write_npy(const std::filesystem::path &path, const Array &input) {
+  auto a = contiguous_array(input);
   validate_array(a);
   std::ofstream out(path, std::ios::binary | std::ios::trunc);
   if (!out)

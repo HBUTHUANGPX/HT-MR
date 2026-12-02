@@ -197,10 +197,12 @@ Cache load_cache_fields(const fs::path &path,
                         const std::set<std::string> &fields) {
   return load_cache_selected(path, &fields);
 }
-static void save_cache_impl(const fs::path &path, const Cache &arrays,
+static void save_cache_impl(const fs::path &path, const Cache &input,
                             bool compressed, bool result) {
-  for (auto &[key, a] : arrays)
-    validate_array(a);
+  Cache arrays;
+  arrays.reserve(input.size());
+  for (auto &[key, a] : input)
+    arrays.emplace_back(key, contiguous_array(a));
   fs::path parent = path.parent_path();
   if (parent.empty())
     parent = ".";

@@ -44,7 +44,10 @@ with tempfile.TemporaryDirectory() as tmp:
     same({'x':np.arange(8,dtype=np.float64).reshape(4,2)},reference.load_cache(str(chunks)+'.changed.npycache'))
     generated = root / 'generated.npz'
     subprocess.run([str(binary.parent / 'umr-test-storage-generate'), str(generated)], check=True)
-    same({'generated': np.array([[0.,-0.,1.5],[2.,3.,4.]])}, reference.load_cache(generated))
+    generated_values = np.array([[0.,-0.,1.5],[2.,3.,4.]])
+    same({'generated': generated_values, 'reverse': generated_values[:, ::-1],
+          'broadcast': np.broadcast_to(generated_values[:1], generated_values.shape),
+          'transpose': np.ascontiguousarray(generated_values.T)}, reference.load_cache(generated))
     inputs = []
     for kind in ['npz', 'npycache']:
         p = root / ('input.' + kind)

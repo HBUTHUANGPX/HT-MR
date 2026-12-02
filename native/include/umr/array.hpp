@@ -21,6 +21,7 @@ struct Array {
 Array make_array(std::string dtype, std::vector<size_t> shape, bool fortran,
                  std::vector<std::byte> bytes);
 void validate_array(const Array &array);
+Array contiguous_array(const Array &array);
 Array read_npy(const std::filesystem::path &path, bool writable = false);
 Array allocate_npy(const std::filesystem::path &path, const std::string &dtype,
                    const std::vector<size_t> &shape);
