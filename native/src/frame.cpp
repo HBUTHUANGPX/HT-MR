@@ -76,7 +76,8 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
                         std::map<int, Vec3> &anchors,
                         const CollisionCache *self_cache,
                         const CollisionCache *ground_cache, bool trace,
-                        ObjectCollisionCache *object_cache) {
+                        ObjectCollisionCache *object_cache,
+                        SlotKinematics *kinematics_scratch) {
   ProfileStage profile("solve_frames");
   // Exclusive frame phases. qp_step_total and its children are reported by
   // solve_qp_step itself while this phase timer is suspended.
@@ -135,10 +136,18 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
     if (std::find(root_t.begin(), root_t.end(), i) == root_t.end() &&
         std::find(root_r.begin(), root_r.end(), i) == root_r.end())
       local.push_back(i);
+  std::optional<SlotKinematics> local_cache;
+  if (!kinematics_scratch) {
+    local_cache.emplace(m, d, t, o.legacy_geometry);
+    kinematics_scratch = &*local_cache;
+  }
+  if (!kinematics_scratch->matches(m, d, t, o.legacy_geometry))
+    throw std::invalid_argument("kinematics scratch context mismatch");
+  auto &cache = *kinematics_scratch;
   for (int iteration = 0; iteration < std::max(1, o.iterations); ++iteration) {
     next_phase("frame_fk_slot_setup");
     set_qpos(m, d, q);
-    SlotKinematics cache(m, d, t, o.legacy_geometry);
+    cache.reset();
     if (o.legacy_geometry)
       cache.ensure(in.selected);
     QpStepInput qp;
@@ -470,6 +479,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
   }
   next_phase("frame_final_fk");
   set_qpos(m, d, q);
+  cache.reset();
   return result;
 }
 } // namespace umr

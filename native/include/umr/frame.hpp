@@ -68,5 +68,6 @@ FrameResult solve_frame(mjModel *, mjData *, const SlotTemplate &,
                         const CollisionCache *self_cache = nullptr,
                         const CollisionCache *ground_cache = nullptr,
                         bool trace = false,
-                        ObjectCollisionCache *object_cache = nullptr);
+                        ObjectCollisionCache *object_cache = nullptr,
+                        SlotKinematics *kinematics_scratch = nullptr);
 } // namespace umr

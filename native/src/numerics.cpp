@@ -63,12 +63,17 @@ double row_norm3(const double *x) {
   return std::sqrt((a + b) + c);
 }
 std::vector<double> matmul(MatrixView a, MatrixView b) {
+  std::vector<double> out;
+  matmul_into(a, b, out);
+  return out;
+}
+void matmul_into(MatrixView a, MatrixView b, std::vector<double> &out) {
   if (a.cols != b.rows)
     throw Error("ValueError", "Matrix inner dimensions differ");
   size_t m = a.rows, n = a.cols, p = b.cols;
   if (p && m > std::numeric_limits<size_t>::max() / p)
     throw Error("ValueError", "Matrix output overflow");
-  std::vector<double> out(m * p, 0.);
+  out.assign(m * p, 0.);
   bool ac = blasable(a.row_stride, a.col_stride, n),
        af = blasable(a.col_stride, a.row_stride, m),
        bc = blasable(b.row_stride, b.col_stride, p),
@@ -89,7 +94,7 @@ std::vector<double> matmul(MatrixView a, MatrixView b) {
   };
   if (huge || m == 0 || n == 0 || p == 0) {
     scalar();
-    return out;
+    return;
   }
   if (m == 1 || n == 1 || p == 1) {
     if (m == 1 && p == 1)
@@ -102,11 +107,11 @@ std::vector<double> matmul(MatrixView a, MatrixView b) {
       gemv(a, b.data, b.row_stride, out.data());
     else
       scalar();
-    return out;
+    return;
   }
   if (!(ac || af) || !(bc || bf)) {
     scalar();
-    return out;
+    return;
   }
   int ta = ac ? NoTrans : Trans, tb = bc ? NoTrans : Trans;
   int64_t lda = ac ? a.row_stride : a.col_stride,
@@ -121,6 +126,6 @@ std::vector<double> matmul(MatrixView a, MatrixView b) {
   } else
     cblas_dgemm64_(Row, ta, tb, m, p, n, 1., a.data, lda, b.data, ldb, 0.,
                    out.data(), p);
-  return out;
+  return;
 }
 } // namespace umr

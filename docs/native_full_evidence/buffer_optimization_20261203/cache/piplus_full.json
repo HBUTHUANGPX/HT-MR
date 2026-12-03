@@ -1,0 +1,28 @@
+{
+  "parity": {
+    "exact": true,
+    "fields": 12,
+    "frames": 5771
+  },
+  "hashes": {
+    "binary": "7856be20fdedc19fb9285af0be10ec7e53323eedef8c37698474eaffbb723122",
+    "golden": "6a7393586adc9b6c10d143dcc0f8388e507baddc62ad9a7717461fdff93014b7",
+    "request": "3469915afcb1b17733cc0cdb27a63e4d649326488fd933f29b34408d116e8722"
+  },
+  "request": {
+    "id": "piplus_full_regression",
+    "argv": [
+      "--config",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/legacy_full_piplus_1/config.json",
+      "--out",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/buffer_optim_20261203/piplus_regression2/result.npz",
+      "--slots",
+      "/home/sunteng/HPXLoco_ht/HT_UMR_cpp_integration/output/piplus_validation/prepared/constrained_slots.npz"
+    ],
+    "extra": {
+      "local_region_prepared": "/home/sunteng/HPXLoco_ht/HT_UMR_cpp_integration/output/piplus_validation/prepared",
+      "local_region_audit_dir": "/home/sunteng/HPXLoco_ht/native_full_20261201/buffer_optim_20261203/piplus_regression2/audit"
+    }
+  },
+  "scope": "Numerical regression only; no performance comparison"
+}

@@ -98,6 +98,10 @@ std::vector<Vec3> legacy_template_world(const mjData *d, const SlotTemplate &t,
            reinterpret_cast<double *>(out.data()));
   return out;
 }
+void SlotKinematics::reset() {
+  points_.clear(); normals_.clear(); z_.clear();
+  jac_.clear(); normal_jac_.clear();
+}
 std::vector<Vec3> SlotKinematics::points(const std::vector<int> &ids) {
   DeepProfileStage profile("kin_points");
   if (legacy_ && points_.empty()) {
@@ -205,10 +209,10 @@ void SlotKinematics::ensure(const std::vector<int> &ids) {
     const auto &p = point(id);
     const auto &n = normal(id);
     auto &j = jac_[id];
-    j.first.resize(3 * model_->nv);
-    j.second.resize(3 * model_->nv);
+    j.first.assign(3 * model_->nv, 0.);
+    j.second.assign(3 * model_->nv, 0.);
     auto &jn = normal_jac_[id];
-    jn.resize(3 * model_->nv);
+    jn.assign(3 * model_->nv, 0.);
     int body = model_->geom_bodyid[template_.geom_ids.at(id)];
     batch_jac(reinterpret_cast<uintptr_t>(model_),
               reinterpret_cast<uintptr_t>(data_), 1, &body, p.data(), n.data(),
@@ -235,12 +239,12 @@ SlotKinematics::jacobians(int id) {
     auto &j = deep_profile_call(
         "kin_jacobian_cache_insert_size_init", [&]() -> auto & {
           auto &j = jac_[id];
-          j.first.resize(3 * model_->nv);
-          j.second.resize(3 * model_->nv);
+          j.first.assign(3 * model_->nv, 0.);
+          j.second.assign(3 * model_->nv, 0.);
           return j;
         });
-    // Logical payload requested by two freshly inserted vectors, not allocator
-    // calls/bytes (which would also include map nodes and allocator metadata).
+    // Logical payload initialized for two vectors, not allocator calls/bytes.
+    // Capacity may already exist from an earlier pose.
     deep_profile_count("kin_jacobian_buffer_size_requests", 2);
     deep_profile_count("kin_jacobian_buffer_payload_bytes",
                        6 * model_->nv * sizeof(double));
@@ -261,14 +265,14 @@ const std::vector<double> &SlotKinematics::normal_jacobian(int id) {
     double skew[9] = {0., -n[2], n[1], n[2], 0., -n[0], -n[1], n[0], 0.};
     for (auto &x : skew)
       x = -x;
-    // Includes matmul's result vector allocation/zero initialization and BLAS
-    // dispatch; it must not be reported as pure arithmetic or malloc time.
+    // Includes result sizing/zero initialization and BLAS dispatch; retained
+    // capacity avoids allocation. This is not pure arithmetic or malloc time.
     deep_profile_call("kin_normal_jacobian_matmul_store", [&] {
-      normal_jac_[id] =
-          deep_profile_call("kin_normal_jacobian_matmul_with_output", [&] {
-            return matmul({skew, 3, 3, 3, 1},
-                          {j.data(), 3, static_cast<size_t>(model_->nv), model_->nv, 1});
-          });
+      deep_profile_call("kin_normal_jacobian_matmul_with_output", [&] {
+        matmul_into({skew, 3, 3, 3, 1},
+                    {j.data(), 3, static_cast<size_t>(model_->nv), model_->nv, 1},
+                    normal_jac_[id]);
+      });
     });
     deep_profile_count("kin_normal_jacobian_output_size_requests", 1);
     deep_profile_count("kin_normal_jacobian_output_payload_bytes",

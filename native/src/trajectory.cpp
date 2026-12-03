@@ -75,6 +75,7 @@ TrajectoryResult solve_trajectory(mjModel *m, mjData *d, const SlotTemplate &t,
     out.raw_costs.resize(out.frames);
     std::optional<std::vector<double>> previous, previous2;
     std::map<int, Vec3> anchors;
+    SlotKinematics kinematics_scratch(m, d, t, options.legacy_geometry);
     for (size_t step = 0; step < settings.frames; ++step) {
       size_t frame = reverse ? settings.frames - step - 1 : step;
       auto input = profile_call("trajectory_frame_input", [&] { return reader(frame); });
@@ -90,7 +91,8 @@ TrajectoryResult solve_trajectory(mjModel *m, mjData *d, const SlotTemplate &t,
       if (settings.observer)
         settings.observer(frame, reverse, nullptr);
       auto solved = solve_frame(m, d, t, input, frame_options, anchors,
-                                self_cache, ground_cache, false, object_cache);
+                                self_cache, ground_cache, false, object_cache,
+                                &kinematics_scratch);
       if (settings.observer)
         settings.observer(frame, reverse, &solved);
       out.qp_calls += std::max(1, frame_options.iterations);

@@ -1,0 +1,36 @@
+Internal ctest changing into directory: /home/sunteng/HPXLoco_ht/native_full_20261201/build
+Test project /home/sunteng/HPXLoco_ht/native_full_20261201/build
+      Start  1: mujoco_native_fk
+ 1/15 Test  #1: mujoco_native_fk ......................   Passed    0.00 sec
+      Start  2: aten_native_cpu_cuda
+ 2/15 Test  #2: aten_native_cpu_cuda ..................   Passed    0.47 sec
+      Start  3: deployment_trace_filter
+ 3/15 Test  #3: deployment_trace_filter ...............   Passed    0.01 sec
+      Start  4: solver_abi
+ 4/15 Test  #4: solver_abi ............................   Passed    0.00 sec
+      Start  5: legacy_core_errors
+ 5/15 Test  #5: legacy_core_errors ....................   Passed    0.00 sec
+      Start  6: cache-reset-reuse
+ 6/15 Test  #6: cache-reset-reuse .....................   Passed    0.01 sec
+      Start  7: frame-cache-final-pose
+ 7/15 Test  #7: frame-cache-final-pose ................   Passed    0.01 sec
+      Start  8: sparse_input_validation
+ 8/15 Test  #8: sparse_input_validation ...............   Passed    0.00 sec
+      Start  9: prepared_source_contacts
+ 9/15 Test  #9: prepared_source_contacts ..............   Passed    0.00 sec
+      Start 10: local_region_calibration_boundaries
+10/15 Test #10: local_region_calibration_boundaries ...   Passed    0.22 sec
+      Start 11: native-process
+11/15 Test #11: native-process ........................   Passed    1.90 sec
+      Start 12: native-soma-invalid-shapes
+12/15 Test #12: native-soma-invalid-shapes ............   Passed    0.21 sec
+      Start 13: viser-buffer-invariants
+13/15 Test #13: viser-buffer-invariants ...............   Passed    0.00 sec
+      Start 14: viser-render-requests
+14/15 Test #14: viser-render-requests .................   Passed    0.00 sec
+      Start 15: viser-tasks
+15/15 Test #15: viser-tasks ...........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Total Test time (real) =   2.84 sec
