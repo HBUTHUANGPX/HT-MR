@@ -38,6 +38,7 @@
 #include "umr/adapt_prepare.hpp"
 #include "umr/adapt_viewer.hpp"
 #include "umr/batch.hpp"
+#include "umr/batch_executor.hpp"
 #include "umr/hiphi_batch.hpp"
 #include "umr/hsi_pipeline.hpp"
 #include "umr/object_asset_cli.hpp"
@@ -119,7 +120,11 @@ int main(int argc, char **argv) {
 #if defined(UMR_RETARGET_WORKFLOW) && defined(UMR_SOURCE_WORKFLOW)
     if (argc == 4 &&
         (std::string_view(argv[1]) == "cpu-worker" ||
-         std::string_view(argv[1]) == "source-worker") &&
+         std::string_view(argv[1]) == "source-worker"
+#ifdef UMR_PIPELINE
+         || std::string_view(argv[1]) == "pipeline-worker"
+#endif
+         ) &&
         std::string_view(argv[2]) == "--root") {
       umr::BodyRuntime runtime;
       std::string line;
@@ -129,7 +134,6 @@ int main(int argc, char **argv) {
         int code = 0;
         auto failure = umr::Value::object();
         try {
-          umr::ProfileRun profile;
           if (!arguments || arguments->kind != umr::Value::Kind::Array)
             throw umr::Error("TypeError", "Worker argv must be an array");
           std::vector<std::string> cli;
@@ -138,20 +142,34 @@ int main(int argc, char **argv) {
               throw umr::Error("TypeError", "Worker argv must contain strings");
             cli.push_back(v.text);
           }
-          auto args = umr::parse_retarget_workflow_arguments(cli, argv[3]);
-          if (std::string_view(argv[1]) == "cpu-worker") {
-            args.set("native_batch_source", umr::Value::logical(true));
-            umr::retarget_smpl_cached(std::move(args), argv[3]);
-          } else {
-            auto *destination = args.find("source_feature_cache");
-            if (!destination || destination->kind == umr::Value::Kind::Null)
-              throw umr::Error("ValueError",
-                               "Source worker requires --source-feature-cache");
-            auto setup = umr::prepare_smpl_source(args, argv[3]);
-            umr::build_smpl_source_features(
-                destination->text, runtime, args.find("smplx_model_dir")->text,
-                setup.motion, setup.frames, setup.reference, setup.faces,
-                setup.binding, setup.parts, setup.selected, setup.options);
+#ifdef UMR_PIPELINE
+          if (std::string_view(argv[1]) == "pipeline-worker") {
+            if (!identity || identity->kind != umr::Value::Kind::Integer)
+              throw umr::Error("TypeError", "Pipeline worker id must be an integer");
+            const auto completed = umr::run_thread_pipeline_job(
+                {std::stoull(identity->text), std::move(cli), {}}, argv[3], std::cout, false);
+            code = completed.exit_code;
+            if (completed.profile.kind != umr::Value::Kind::Null)
+              std::cout << "__UMR_STAGE_PROFILE__" << completed.profile.json() << std::endl;
+          } else
+#endif
+          {
+            umr::ProfileRun profile;
+            auto args = umr::parse_retarget_workflow_arguments(cli, argv[3]);
+            if (std::string_view(argv[1]) == "cpu-worker") {
+              args.set("native_batch_source", umr::Value::logical(true));
+              umr::retarget_smpl_cached(std::move(args), argv[3]);
+            } else {
+              auto *destination = args.find("source_feature_cache");
+              if (!destination || destination->kind == umr::Value::Kind::Null)
+                throw umr::Error("ValueError",
+                                 "Source worker requires --source-feature-cache");
+              auto setup = umr::prepare_smpl_source(args, argv[3]);
+              umr::build_smpl_source_features(
+                  destination->text, runtime, args.find("smplx_model_dir")->text,
+                  setup.motion, setup.frames, setup.reference, setup.faces,
+                  setup.binding, setup.parts, setup.selected, setup.options);
+            }
           }
         } catch (const umr::Error &error) {
           std::cerr << "[NativeWorker] " << error.what() << std::endl;

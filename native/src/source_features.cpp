@@ -474,11 +474,21 @@ Cache build_smpl_full_features(
   const size_t total = frames.size(), vertex_count = output.vertices.size(1),
                joint_count = output.joints.size(1),
                slots = binding.face_ids.size();
-  auto vertices =
-      source_to_retarget_frame(points(output.vertices), motion.model_type,
-                               motion.output_up, vertex_count);
-  auto joints = source_to_retarget_frame(
-      points(output.joints), motion.model_type, motion.output_up, joint_count);
+  // The body tensor is no longer needed once its unchanged host copy exists.
+  // Drop it before allocating the transformed vector: otherwise three complete
+  // trajectory meshes coexist during coordinate conversion.
+  auto vertices = [&] {
+    auto raw = points(output.vertices);
+    output.vertices = at::Tensor{};
+    return source_to_retarget_frame(raw, motion.model_type, motion.output_up,
+                                    vertex_count);
+  }();
+  auto joints = [&] {
+    auto raw = points(output.joints);
+    output.joints = at::Tensor{};
+    return source_to_retarget_frame(raw, motion.model_type, motion.output_up,
+                                    joint_count);
+  }();
   double ground = stream_ground.value_or(0.);
   if (options.ground_align && !stream_ground) {
     ground = std::numeric_limits<double>::infinity();
@@ -515,6 +525,9 @@ Cache build_smpl_full_features(
       all_targets.insert(all_targets.end(), targets.begin(), targets.end());
     }
   }
+  // All later work consumes bound slots/joints, never the full vertex mesh.
+  // Release capacity before composite/contact payload allocations.
+  std::vector<Float3>().swap(vertices);
   if (options.composite) {
     auto &input = *options.composite;
     auto labels = parts;

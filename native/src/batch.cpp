@@ -15,6 +15,7 @@
 #include "umr/pipeline.hpp"
 #include "umr/process.hpp"
 #include "umr/source_setup.hpp"
+#include <ATen/DeviceAccelerator.h>
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -925,9 +926,190 @@ int request_worker(ChildProcess &child, size_t id,
   throw Error("RuntimeError", "Native worker exited before task completion: " +
                                   std::to_string(child.wait()));
 }
+int run_independent_pipelines(
+    const std::vector<BatchTask> &tasks, const Value &plan, const fs::path &root,
+    const fs::path &result_root, const fs::path &config_root,
+    bool threaded, bool dry, int threads, const std::vector<std::string> &gpus,
+    double setup_seconds) {
+  const auto requested_count = integer(*plan.find("workers"));
+  if (requested_count < 1)
+    throw Error("ValueError", "independent pipelines require workers >= 1");
+  const auto count = size_t(requested_count);
+  const auto assignments = partition_pipeline_jobs(tasks.size(), count);
+  auto manifest = Value::object();
+  manifest.set("policy", Value::string("static_contiguous_equal_count"));
+  manifest.set("requested_workers", Value::integer(std::to_string(count)));
+  auto records = Value::array();
+  for (size_t w = 0; w < assignments.size(); ++w) {
+    auto record = Value::object(), ids = Value::array(), motions = Value::array();
+    record.set("worker_id", Value::integer(std::to_string(w)));
+    for (const auto i : assignments[w]) {
+      ids.items.push_back(Value::integer(std::to_string(tasks[i].job.id)));
+      motions.items.push_back(*tasks[i].entry.find("motion_file"));
+    }
+    record.set("task_ids", std::move(ids));
+    record.set("motions", std::move(motions));
+    records.items.push_back(std::move(record));
+  }
+  manifest.set("workers", records);
+  write_json(result_root / "pipeline_assignments.json", manifest, true);
+  // Ownership is immutable before any worker starts. No shared ready queue exists.
+  std::vector<Value> results(tasks.size());
+  std::vector<Value> worker_records(assignments.size());
+  std::vector<std::exception_ptr> worker_errors(assignments.size());
+  const auto execution_start = Clock::now();
+  std::vector<std::jthread> workers;
+  for (size_t w = 0; w < assignments.size(); ++w) {
+    workers.emplace_back([&, w] {
+      try {
+      const auto worker_start = Clock::now();
+      std::unique_ptr<ChildProcess> child;
+      std::ostringstream tid;
+      tid << std::this_thread::get_id();
+      for (size_t order = 0; order < assignments[w].size(); ++order) {
+        const auto i = assignments[w][order];
+        const auto &task = tasks[i];
+        auto result = Value::object();
+        result.set("task_id", Value::integer(std::to_string(task.job.id)));
+        result.set("worker_id", Value::integer(std::to_string(w)));
+        result.set("worker_task_order", Value::integer(std::to_string(order)));
+        result.set("motion", *task.entry.find("motion_file"));
+        result.set("out", *task.entry.find("out_path"));
+        result.set("supervisor_pid", Value::integer(std::to_string(getpid())));
+        result.set("supervisor_thread", Value::string(tid.str()));
+        if (interrupted) {
+          result.set("status", Value::string("not_started_cancelled"));
+          results[i] = std::move(result);
+          continue;
+        }
+        const auto start = Clock::now();
+        const auto logfile = config_root / ("pipeline_" + std::to_string(task.job.id) + ".log");
+        try {
+          int code = 0;
+          Value profile;
+          if (!dry) {
+            std::ofstream log(logfile);
+            if (!log) throw Error("OSError", "Cannot open independent pipeline task log");
+            if (threaded) {
+              auto completed = run_thread_pipeline_job(task.job, root, log, false, check_interrupted);
+              code = completed.exit_code;
+              profile = std::move(completed.profile);
+              result.set("execution_pid", Value::integer(std::to_string(getpid())));
+              result.set("execution_thread", Value::string(tid.str()));
+            } else {
+              if (!child || !child->running()) {
+                auto env = worker_environment(threads, gpus.empty() ? "" : gpus[w % gpus.size()]);
+                // An unspecified selector preserves the caller's visibility.
+                if (gpus.empty()) env.erase("CUDA_VISIBLE_DEVICES");
+                child = std::make_unique<ChildProcess>(
+                    std::vector<std::string>{native_executable(), "pipeline-worker", "--root", root.string()},
+                    env, root);
+              }
+              code = request_worker(*child, task.job.id, task.job.argv, log, profile);
+            }
+          }
+          result.set("status", Value::string(dry ? "dry_run" : code ? "failed" : "ok"));
+          result.set("code", Value::integer(std::to_string(code)));
+          result.set("profile", std::move(profile));
+        } catch (const std::exception &e) {
+          child.reset();
+          result.set("status", Value::string("failed"));
+          result.set("error", Value::string(e.what()));
+        }
+        result.set("wall_seconds", Value::floating(seconds(start)));
+        result.set("started_after_seconds", Value::floating(std::chrono::duration<double>(start - execution_start).count()));
+        auto audit = Value::array(), identity = Value::array();
+        if (!dry) {
+          std::ifstream log(logfile);
+          std::string line;
+          while (std::getline(log, line)) {
+            if (line.starts_with("[SurfaceRetarget][SMPLXBatch] "))
+              audit.items.push_back(Value::string(line));
+            else if (line.starts_with("[PipelineWorker] "))
+              identity.items.push_back(Value::string(line));
+          }
+          if (!log.eof()) result.set("audit_error", Value::string("Task log unavailable or unreadable"));
+        }
+        result.set("source_batch_audit", std::move(audit));
+        result.set("worker_identity", std::move(identity));
+        results[i] = std::move(result);
+      }
+      child.reset(); // Include worker shutdown in its elapsed wall time.
+      auto record = records.items[w];
+      record.set("wall_seconds", Value::floating(seconds(worker_start)));
+      worker_records[w] = std::move(record);
+      } catch (...) {
+        worker_errors[w] = std::current_exception();
+      }
+    });
+  }
+  for (auto &worker : workers) worker.join();
+  for (size_t w = 0; w < worker_errors.size(); ++w) {
+    if (!worker_errors[w]) continue;
+    std::string message = "Unknown independent worker failure";
+    try { std::rethrow_exception(worker_errors[w]); }
+    catch (const std::exception &e) { message = e.what(); }
+    catch (...) {}
+    for (const auto i : assignments[w]) {
+      if (results[i].kind != Value::Kind::Null) continue;
+      auto failed = Value::object();
+      failed.set("task_id", Value::integer(std::to_string(tasks[i].job.id)));
+      failed.set("worker_id", Value::integer(std::to_string(w)));
+      failed.set("motion", *tasks[i].entry.find("motion_file"));
+      failed.set("out", *tasks[i].entry.find("out_path"));
+      failed.set("status", Value::string("failed"));
+      failed.set("error", Value::string(message));
+      results[i] = std::move(failed);
+    }
+    worker_records[w] = records.items[w];
+    worker_records[w].set("error", Value::string(message));
+  }
+  auto summary = Value::object();
+  summary.set("execution_architecture", Value::string("independent"));
+  summary.set("cpu_executor", Value::string(threaded ? "thread" : "process"));
+  summary.set("assignment_policy", Value::string("static_contiguous_equal_count"));
+  summary.set("workers", Value::integer(std::to_string(assignments.size())));
+  summary.set("requested_workers", Value::integer(std::to_string(count)));
+  summary.set("pending_task_count", Value::integer(std::to_string(tasks.size())));
+  summary.set("planned_task_count", Value::integer(std::to_string(plan.find("entries")->items.size())));
+  summary.set("skipped_task_count", Value::integer(std::to_string(plan.find("entries")->items.size() - tasks.size())));
+  summary.set("source_feature_feeders", Value::integer("0"));
+  summary.set("decoupled_source_preprocess", Value::logical(false));
+  summary.set("reference_source_cache", Value::logical(false));
+  summary.set("setup_seconds", Value::floating(setup_seconds));
+  summary.set("execution_seconds", Value::floating(seconds(execution_start)));
+  summary.set("persistent_workers", Value::logical(!threaded));
+  summary.set("retarget_cpu_threads", *plan.find("retarget_cpu_threads"));
+  summary.set("retarget_gpus", *plan.find("retarget_gpus"));
+  auto all_results = Value::array(), all_workers = Value::array(), source_audits = Value::array();
+  size_t failed = 0;
+  for (auto &result : results) {
+    auto audit = Value::object(), lines = Value::array();
+    audit.set("motion", *result.find("motion"));
+    if (auto *raw = result.find("source_batch_audit"))
+      for (const auto &line : raw->items)
+        if (line.text.starts_with("[SurfaceRetarget][SMPLXBatch] "))
+          lines.items.push_back(line);
+    audit.set("lines", std::move(lines));
+    source_audits.items.push_back(std::move(audit));
+    if (text(result, "status") == "failed") ++failed;
+    all_results.items.push_back(std::move(result));
+  }
+  for (auto &worker : worker_records) all_workers.items.push_back(std::move(worker));
+  summary.set("source_batch_audit", std::move(source_audits));
+  summary.set("results", std::move(all_results));
+  summary.set("worker_results", std::move(all_workers));
+  write_json(result_root / "batch_summary.json", summary, true);
+  check_interrupted();
+  std::cout << "[IndependentPipelines] tasks=" << tasks.size()
+            << " workers=" << assignments.size() << " failed=" << failed << std::endl;
+  return failed ? 1 : 0;
+}
+
 } // namespace
 int run_batch(Value args, const fs::path &root) {
   InterruptScope interrupts;
+  const auto batch_start = Clock::now();
   TemporaryDirectory config_tmp, cache_tmp;
   auto plan = describe_batch(args, root);
   if (get(plan, "temp_config_root").kind == Value::Kind::Null) {
@@ -940,6 +1122,45 @@ int run_batch(Value args, const fs::path &root) {
        batch = config_section(batch_config, "batch"),
        retarget = config_section(batch_config, "retarget"),
        motion = *plan.find("motion_overrides");
+  const auto architecture = text(batch, "execution_architecture", "staged");
+  if (architecture != "staged" && architecture != "independent")
+    throw Error("ValueError", "batch.execution_architecture must be staged or independent");
+  const bool independent = architecture == "independent";
+  if (independent) {
+    // Legacy describe_batch treats CLI zero as unset. Independent mode must
+    // reject an explicitly invalid count before accepting that fallback.
+    const auto requested_workers = get(args, "workers");
+    if (requested_workers.kind != Value::Kind::Null && integer(requested_workers) < 1)
+      throw Error("ValueError", "independent pipelines require explicit workers >= 1");
+    if (integer(*plan.find("workers")) < 1)
+      throw Error("ValueError", "independent pipelines require workers >= 1");
+    if (get(args, "source_feature_cache_format").truth())
+      throw Error("ValueError", "independent pipelines do not use --source-feature-cache-format");
+    const auto merged_retarget = config_section(base, "retarget");
+    for (const char *key : {"decoupled_source_preprocess", "source_feature_cache",
+                            "reference_source_cache_output", "prepare_source_cache_only"})
+      if (get(merged_retarget, key).truth())
+        throw Error("ValueError", std::string("independent pipelines reject inherited retarget.") + key);
+    const auto source_device = lower(text(merged_retarget, "smplx_device", "cuda"));
+    if (source_device != "cpu" && source_device != "cuda" &&
+        source_device != "auto" && source_device != "cuda:0")
+      throw Error("ValueError", "independent pipelines support smplx_device cpu, auto, cuda or cuda:0 only");
+    if (get(retarget, "decoupled_source_preprocess").truth() ||
+        get(batch, "reference_source_cache").truth() ||
+        text(batch, "source_executor", "process") != "process" ||
+        text(batch, "normal_jacobian_backend", "cpu") != "cpu")
+      throw Error("ValueError", "independent pipelines reject decoupled source, reference cache, source threads and shared GPU normal batching");
+    for (const char *key : {"max_inflight_tasks", "cache_budget_bytes", "cache_reservation_bytes"})
+      if (batch.find(key))
+        throw Error("ValueError", std::string("independent pipelines do not use staged option batch.") + key);
+    for (const char *key : {"source_feature_workers_per_gpu", "source_feature_cache_root", "source_feature_cache_format"})
+      if (retarget.find(key))
+        throw Error("ValueError", std::string("independent pipelines do not use staged option retarget.") + key);
+    if (std::getenv("UMR_SOURCE_FEATURE_AUDIT"))
+      throw Error("ValueError", "independent pipelines require per-task audit paths; unset UMR_SOURCE_FEATURE_AUDIT");
+    if (text(batch, "cpu_executor").empty())
+      throw Error("ValueError", "independent pipelines require explicit cpu_executor=process or thread");
+  }
   bool decoupled = get(retarget, "decoupled_source_preprocess").truth();
   auto reference_setting = get(batch, "reference_source_cache", Value::logical(false));
   if (reference_setting.kind != Value::Kind::Bool)
@@ -1194,7 +1415,7 @@ int run_batch(Value args, const fs::path &root) {
                     : text(retarget, "source_feature_cache_format", "npz");
   if (format != "npz" && format != "npy")
     throw Error("ValueError", "source_feature_cache_format must be npz or npy");
-  if (format == "npy" && !decoupled)
+  if (format == "npy" && !decoupled && !independent)
     throw Error("ValueError",
                 "NPY source cache requires decoupled_source_preprocess=true");
   std::vector<std::string> gpus;
@@ -1222,7 +1443,7 @@ int run_batch(Value args, const fs::path &root) {
     }
   }
   int threads = integer(*plan.find("retarget_cpu_threads"));
-  if (!decoupled && !gpus.empty() && !executor_name.empty())
+  if (!independent && !decoupled && !gpus.empty() && !executor_name.empty())
     throw Error("ValueError", "batch.cpu_executor requires CPU retarget tasks");
   if ((threaded || source_threaded) && !dry) {
     if (threads != 1)
@@ -1250,6 +1471,23 @@ int run_batch(Value args, const fs::path &root) {
 #else
     throw Error("RuntimeError", "Source threads require a CUDA batching build");
 #endif
+  }
+  if (independent && threaded && !dry) {
+    const auto source_device = lower(text(config_section(base, "retarget"), "smplx_device", "cuda"));
+    if (source_device != "cpu") {
+      // Query LibTorch rather than requiring the optional GPU-normal backend.
+      const auto visible = at::hasCUDA() ? at::accelerator::deviceCount() : 0;
+      if (visible > 1 || (source_device != "auto" && visible != 1))
+        throw Error("ValueError", "independent thread CUDA pipelines require exactly one caller-visible GPU");
+      if (gpus.size() > 1)
+        throw Error("ValueError", "independent thread pipelines support one caller-visible GPU");
+      if (!gpus.empty()) {
+        const char *visibility = std::getenv("CUDA_VISIBLE_DEVICES");
+        const auto selector = visibility ? trim(visibility) : "0";
+        if (selector != gpus.front())
+          throw Error("ValueError", "independent thread GPU selector must match caller CUDA_VISIBLE_DEVICES");
+      }
+    }
   }
   std::vector<BatchJob> job_outputs;
   for (auto &entry : entries.items)
@@ -1315,6 +1553,9 @@ int run_batch(Value args, const fs::path &root) {
       task.device = gpus[(index - 1) % gpus.size()];
     tasks.push_back(std::move(task));
   }
+  if (independent)
+    return run_independent_pipelines(tasks, plan, root, result_root, config_root,
+                                     threaded, dry, threads, gpus, seconds(batch_start));
   size_t worker_count = std::max<int64_t>(
       1, std::min<int64_t>(integer(*plan.find("workers")),
                            std::max<size_t>(1, tasks.size())));
