@@ -1,0 +1,747 @@
+{
+  "protocol": {
+    "frames": 3945,
+    "direction_mode": "bidirectional",
+    "expected_frame_calls": 7890,
+    "expected_qp_calls": 7918,
+    "iterations": 1,
+    "first_frame_iterations_per_direction": 15,
+    "pairs": 3,
+    "threads": 1,
+    "active_workers": 1,
+    "warmup": "one complete request per persistent process, excluded from trials",
+    "pure_boundary": "same coarse timer for both: trajectory solve, selection, filter and finite check; excludes preparation/read/save/render",
+    "initialization": "process-to-ready plus first request through pure-end marker; includes preparation and full warmup, excludes save and offline compilation",
+    "sampling": "none; detailed has coarse phase timers, clean has only the pure timer",
+    "output_validation": "all 12 fields exact to supplied golden and own warmup; same result.npz export basename; no path normalization"
+  },
+  "paths": {
+    "root": "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+    "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/unified_protocol1/config.json",
+    "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+    "native": "/home/sunteng/HPXLoco_ht/native_full_20261201/build/umr-test-unified-retarget",
+    "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/frame_breakdown_20261203_1",
+    "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/unified_four_backends3/python_golden.npz"
+  },
+  "hashes": {
+    "native": "39c66e38fe93b2dcb926b4781834b40091543f2290c45f4b1d412e6d6a3bb4d0",
+    "config": "c77659d29c56efb7178e067dbfc663262d694588cd05a0f0b94373e70c69fccf",
+    "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+    "golden": "c14c6c78ba225e6092fae1e39e3779bc106889442951e64b3917802edb35ae48"
+  },
+  "harness_sha256": "9dffdc8bbbf411a7d8ae0e6c5d8e4e59b3a0283bce3d87685efadd4c5ef1b02f",
+  "initialization": {
+    "clean": {
+      "process_to_ready_seconds": 0.1478400609921664,
+      "first_request": {
+        "id": "warmup",
+        "code": 0,
+        "seconds": 33.630184921,
+        "request_wall_seconds": 33.63047387404367,
+        "pure_seconds": 16.377818629,
+        "prepare_and_pure_wall_seconds": 33.597156170988455,
+        "mean_output_frame_ms": 4.151538308998733,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "total_seconds": 33.74499623198062
+    },
+    "detailed": {
+      "process_to_ready_seconds": 0.1402796560432762,
+      "first_request": {
+        "id": "warmup",
+        "code": 0,
+        "seconds": 33.507326103,
+        "request_wall_seconds": 33.507625541999005,
+        "profile": {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.087369793,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 1.911662067,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 9.793496111,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.2513893899999999,
+              "calls": 7890
+            },
+            "frame_setup": {
+              "seconds": 0.13935280299999994,
+              "calls": 7890
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.30764054500000076,
+              "calls": 7918
+            },
+            "frame_surface_rows": {
+              "seconds": 3.6779902769999846,
+              "calls": 7918
+            },
+            "frame_self_contact_rows": {
+              "seconds": 1.1316624140000024,
+              "calls": 7918
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.11526482399999989,
+              "calls": 7918
+            },
+            "frame_object_contact_rows": {
+              "seconds": 0.0005820400000000032,
+              "calls": 7918
+            },
+            "frame_smooth_rows": {
+              "seconds": 0.025714142999999964,
+              "calls": 7918
+            },
+            "frame_self_collision_rows": {
+              "seconds": 0.0007871530000000005,
+              "calls": 7918
+            },
+            "frame_object_collision_rows": {
+              "seconds": 0.000654546000000004,
+              "calls": 7918
+            },
+            "frame_bounds_setup": {
+              "seconds": 0.004321303000000005,
+              "calls": 7918
+            },
+            "frame_ground_constraints": {
+              "seconds": 1.296986582999999,
+              "calls": 7918
+            },
+            "frame_self_constraints": {
+              "seconds": 0.0011974120000000047,
+              "calls": 7918
+            },
+            "frame_object_constraints": {
+              "seconds": 0.0008128759999999905,
+              "calls": 7918
+            },
+            "frame_constraint_finalize": {
+              "seconds": 0.0014798419999999992,
+              "calls": 7918
+            },
+            "qp_assembly": {
+              "seconds": 1.1544856269999988,
+              "calls": 7918
+            },
+            "qp_solver_initialize": {
+              "seconds": 1.3503619159999993,
+              "calls": 7918
+            },
+            "qp_solver_solve": {
+              "seconds": 5.8575505030000015,
+              "calls": 7918
+            },
+            "qp_step_total": {
+              "seconds": 8.385677910000013,
+              "calls": 7918
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.5402045849999998,
+              "calls": 7918
+            },
+            "frame_final_fk": {
+              "seconds": 0.3692424450000004,
+              "calls": 7890
+            },
+            "solve_frames": {
+              "seconds": 16.01091487799999,
+              "calls": 7890
+            },
+            "trajectory_direction_selection": {
+              "seconds": 0.001701021,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 16.443133959,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 0.005293828,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.015139128,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "call_seconds": 33.50670754
+        },
+        "pure_seconds": 16.448529537,
+        "prepare_and_pure_wall_seconds": 33.47664286592044,
+        "mean_output_frame_ms": 4.1694624935361215,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "total_seconds": 33.616922521963716
+    }
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "order": [
+        "clean",
+        "detailed"
+      ],
+      "clean": {
+        "id": "pair_1",
+        "code": 0,
+        "seconds": 33.672920281,
+        "request_wall_seconds": 33.673277835012414,
+        "pure_seconds": 17.353987086,
+        "prepare_and_pure_wall_seconds": 33.64520932198502,
+        "mean_output_frame_ms": 4.398982784790875,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "detailed": {
+        "id": "pair_1",
+        "code": 0,
+        "seconds": 33.66626246,
+        "request_wall_seconds": 33.666568942018785,
+        "profile": {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.084092328,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 1.701796895,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 9.797689735,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.42541523000000037,
+              "calls": 7890
+            },
+            "frame_setup": {
+              "seconds": 0.14188758100000073,
+              "calls": 7890
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.31063998300000073,
+              "calls": 7918
+            },
+            "frame_surface_rows": {
+              "seconds": 4.034175939999993,
+              "calls": 7918
+            },
+            "frame_self_contact_rows": {
+              "seconds": 1.1847276389999977,
+              "calls": 7918
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.11661380199999963,
+              "calls": 7918
+            },
+            "frame_object_contact_rows": {
+              "seconds": 0.0006025810000000051,
+              "calls": 7918
+            },
+            "frame_smooth_rows": {
+              "seconds": 0.026958077000000007,
+              "calls": 7918
+            },
+            "frame_self_collision_rows": {
+              "seconds": 0.0008211869999999963,
+              "calls": 7918
+            },
+            "frame_object_collision_rows": {
+              "seconds": 0.0006690000000000053,
+              "calls": 7918
+            },
+            "frame_bounds_setup": {
+              "seconds": 0.004308447999999982,
+              "calls": 7918
+            },
+            "frame_ground_constraints": {
+              "seconds": 1.3362585780000038,
+              "calls": 7918
+            },
+            "frame_self_constraints": {
+              "seconds": 0.001158073000000007,
+              "calls": 7918
+            },
+            "frame_object_constraints": {
+              "seconds": 0.0008388780000000001,
+              "calls": 7918
+            },
+            "frame_constraint_finalize": {
+              "seconds": 0.001553821999999988,
+              "calls": 7918
+            },
+            "qp_assembly": {
+              "seconds": 1.160032129000001,
+              "calls": 7918
+            },
+            "qp_solver_initialize": {
+              "seconds": 1.3628387280000016,
+              "calls": 7918
+            },
+            "qp_solver_solve": {
+              "seconds": 5.910366198999991,
+              "calls": 7918
+            },
+            "qp_step_total": {
+              "seconds": 8.457708509999998,
+              "calls": 7918
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.6324543189999989,
+              "calls": 7918
+            },
+            "frame_final_fk": {
+              "seconds": 0.36355721500000027,
+              "calls": 7890
+            },
+            "solve_frames": {
+              "seconds": 16.62714862100001,
+              "calls": 7890
+            },
+            "trajectory_direction_selection": {
+              "seconds": 0.001614198,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 17.372492744,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 0.005642872,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.014509577,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "call_seconds": 33.665667103
+        },
+        "pure_seconds": 17.378250374,
+        "prepare_and_pure_wall_seconds": 33.63836943602655,
+        "mean_output_frame_ms": 4.405133174651458,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "order": [
+        "detailed",
+        "clean"
+      ],
+      "detailed": {
+        "id": "pair_2",
+        "code": 0,
+        "seconds": 32.847997057,
+        "request_wall_seconds": 32.848200608976185,
+        "profile": {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.081986926,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 1.66965973,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 9.820603593,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.27697907199999977,
+              "calls": 7890
+            },
+            "frame_setup": {
+              "seconds": 0.13953867799999986,
+              "calls": 7890
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.30635271900000083,
+              "calls": 7918
+            },
+            "frame_surface_rows": {
+              "seconds": 3.7377204280000114,
+              "calls": 7918
+            },
+            "frame_self_contact_rows": {
+              "seconds": 1.149102716999997,
+              "calls": 7918
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.11658094300000023,
+              "calls": 7918
+            },
+            "frame_object_contact_rows": {
+              "seconds": 0.0006820900000000021,
+              "calls": 7918
+            },
+            "frame_smooth_rows": {
+              "seconds": 0.025656438999999927,
+              "calls": 7918
+            },
+            "frame_self_collision_rows": {
+              "seconds": 0.0007786979999999979,
+              "calls": 7918
+            },
+            "frame_object_collision_rows": {
+              "seconds": 0.0006703250000000046,
+              "calls": 7918
+            },
+            "frame_bounds_setup": {
+              "seconds": 0.004381366999999998,
+              "calls": 7918
+            },
+            "frame_ground_constraints": {
+              "seconds": 1.3018472429999983,
+              "calls": 7918
+            },
+            "frame_self_constraints": {
+              "seconds": 0.0011671000000000118,
+              "calls": 7918
+            },
+            "frame_object_constraints": {
+              "seconds": 0.0007396660000000026,
+              "calls": 7918
+            },
+            "frame_constraint_finalize": {
+              "seconds": 0.001495320999999996,
+              "calls": 7918
+            },
+            "qp_assembly": {
+              "seconds": 1.1556757800000073,
+              "calls": 7918
+            },
+            "qp_solver_initialize": {
+              "seconds": 1.3530531149999965,
+              "calls": 7918
+            },
+            "qp_solver_solve": {
+              "seconds": 5.891478712999988,
+              "calls": 7918
+            },
+            "qp_step_total": {
+              "seconds": 8.423529161999966,
+              "calls": 7918
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.5916531379999985,
+              "calls": 7918
+            },
+            "frame_final_fk": {
+              "seconds": 0.3698811709999998,
+              "calls": 7890
+            },
+            "solve_frames": {
+              "seconds": 16.183675526000005,
+              "calls": 7890
+            },
+            "trajectory_direction_selection": {
+              "seconds": 0.00163043,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 16.616580255,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 0.00530219,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.01446942,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "call_seconds": 32.847427193
+        },
+        "pure_seconds": 16.621998924,
+        "prepare_and_pure_wall_seconds": 32.820204272982664,
+        "mean_output_frame_ms": 4.213434454752852,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "clean": {
+        "id": "pair_2",
+        "code": 0,
+        "seconds": 33.128357096,
+        "request_wall_seconds": 33.12871743796859,
+        "pure_seconds": 16.585356944,
+        "prepare_and_pure_wall_seconds": 33.10084678803105,
+        "mean_output_frame_ms": 4.204146246894804,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "order": [
+        "clean",
+        "detailed"
+      ],
+      "clean": {
+        "id": "pair_3",
+        "code": 0,
+        "seconds": 33.63252238,
+        "request_wall_seconds": 33.63290370395407,
+        "pure_seconds": 17.385120856,
+        "prepare_and_pure_wall_seconds": 33.60509982495569,
+        "mean_output_frame_ms": 4.406874741698353,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "detailed": {
+        "id": "pair_3",
+        "code": 0,
+        "seconds": 33.565390456,
+        "request_wall_seconds": 33.56574391503818,
+        "profile": {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.083268871,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 1.628340802,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 9.826370182,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.4320698279999998,
+              "calls": 7890
+            },
+            "frame_setup": {
+              "seconds": 0.14178315399999988,
+              "calls": 7890
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.3105036689999986,
+              "calls": 7918
+            },
+            "frame_surface_rows": {
+              "seconds": 4.05793657600001,
+              "calls": 7918
+            },
+            "frame_self_contact_rows": {
+              "seconds": 1.1871616889999974,
+              "calls": 7918
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.11658411700000061,
+              "calls": 7918
+            },
+            "frame_object_contact_rows": {
+              "seconds": 0.0006506950000000051,
+              "calls": 7918
+            },
+            "frame_smooth_rows": {
+              "seconds": 0.02705630699999996,
+              "calls": 7918
+            },
+            "frame_self_collision_rows": {
+              "seconds": 0.0009045669999999969,
+              "calls": 7918
+            },
+            "frame_object_collision_rows": {
+              "seconds": 0.0006695790000000062,
+              "calls": 7918
+            },
+            "frame_bounds_setup": {
+              "seconds": 0.0046247710000000206,
+              "calls": 7918
+            },
+            "frame_ground_constraints": {
+              "seconds": 1.3515455019999998,
+              "calls": 7918
+            },
+            "frame_self_constraints": {
+              "seconds": 0.001227496000000011,
+              "calls": 7918
+            },
+            "frame_object_constraints": {
+              "seconds": 0.0008575239999999951,
+              "calls": 7918
+            },
+            "frame_constraint_finalize": {
+              "seconds": 0.0016976999999999856,
+              "calls": 7918
+            },
+            "qp_assembly": {
+              "seconds": 1.156704865999998,
+              "calls": 7918
+            },
+            "qp_solver_initialize": {
+              "seconds": 1.373434962999998,
+              "calls": 7918
+            },
+            "qp_solver_solve": {
+              "seconds": 5.9025572299999896,
+              "calls": 7918
+            },
+            "qp_step_total": {
+              "seconds": 8.45734449200001,
+              "calls": 7918
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.6412533159999986,
+              "calls": 7918
+            },
+            "frame_final_fk": {
+              "seconds": 0.3628960939999999,
+              "calls": 7890
+            },
+            "solve_frames": {
+              "seconds": 16.677112723999972,
+              "calls": 7890
+            },
+            "trajectory_direction_selection": {
+              "seconds": 0.001639142,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 17.432442941,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 0.005663981,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.014583738,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "call_seconds": 33.564765112
+        },
+        "pure_seconds": 17.438220975,
+        "prepare_and_pure_wall_seconds": 33.537489832961,
+        "mean_output_frame_ms": 4.420334847908745,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      }
+    }
+  ],
+  "summary": {
+    "clean": {
+      "samples_seconds": [
+        17.353987086,
+        16.585356944,
+        17.385120856
+      ],
+      "median_seconds": 17.353987086,
+      "min_seconds": 16.585356944,
+      "max_seconds": 17.385120856,
+      "median_output_frame_ms": 4.398982784790875
+    },
+    "detailed": {
+      "samples_seconds": [
+        17.378250374,
+        16.621998924,
+        17.438220975
+      ],
+      "median_seconds": 17.378250374,
+      "min_seconds": 16.621998924,
+      "max_seconds": 17.438220975,
+      "median_output_frame_ms": 4.405133174651458
+    },
+    "detailed_overhead_ratio_of_medians": 0.0013981391065787108,
+    "paired_overhead_ratios": [
+      0.0013981391065787108,
+      0.0022092970397755707,
+      0.0030543428164708786
+    ]
+  },
+  "complete": true,
+  "postrun_hashes": {
+    "native": "39c66e38fe93b2dcb926b4781834b40091543f2290c45f4b1d412e6d6a3bb4d0",
+    "config": "c77659d29c56efb7178e067dbfc663262d694588cd05a0f0b94373e70c69fccf",
+    "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+    "golden": "c14c6c78ba225e6092fae1e39e3779bc106889442951e64b3917802edb35ae48"
+  }
+}

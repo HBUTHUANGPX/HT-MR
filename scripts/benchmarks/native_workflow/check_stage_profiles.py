@@ -11,6 +11,7 @@ def run(command):
  for value in profile['stages'].values():assert value['seconds']>=0 and math.isfinite(value['seconds'])
  return p.returncode,profile
 EXTRA_STAGES={"trajectory_solve_and_selection","qp_step_total","qp_assembly","qp_solver_initialize","qp_solver_solve","qp_legacy_core","source_self_contacts","source_surface_binding_and_rotations"}
+EXTRA_STAGES.update({'frame_object_constraints', 'frame_surface_rows', 'frame_smooth_rows', 'trajectory_frame_input', 'frame_final_fk', 'frame_integrate_cost_cleanup', 'frame_self_contact_rows', 'frame_ground_contact_rows', 'frame_setup', 'frame_object_collision_rows', 'frame_object_contact_rows', 'frame_bounds_setup', 'frame_ground_constraints', 'frame_self_collision_rows', 'frame_self_constraints', 'frame_constraint_finalize', 'trajectory_direction_selection', 'frame_fk_slot_setup'})
 reports={}
 with tempfile.TemporaryDirectory() as tmp:
  w=Path(tmp);base[base.index('--out')+1]=str(w/'result.npz')

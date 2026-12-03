@@ -1,0 +1,303 @@
+sunteng-System-Product-Name
+Linux sunteng-System-Product-Name 6.8.0-138-generic #138~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 13:43:15 UTC  x86_64 x86_64 x86_64 GNU/Linux
+架构：                                   x86_64
+CPU 运行模式：                           32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+字节序：                                 Little Endian
+CPU:                                     24
+在线 CPU 列表：                          0-23
+厂商 ID：                                GenuineIntel
+型号名称：                               12th Gen Intel(R) Core(TM) i9-12900K
+CPU 系列：                               6
+型号：                                   151
+每个核的线程数：                         2
+每个座的核数：                           16
+座：                                     1
+步进：                                   2
+CPU 最大 MHz：                           5200.0000
+CPU 最小 MHz：                           800.0000
+BogoMIPS：                               6374.40
+标记：                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq tme rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities ibpb_exit_to_user
+虚拟化：                                 VT-x
+L1d 缓存：                               640 KiB (16 instances)
+L1i 缓存：                               768 KiB (16 instances)
+L2 缓存：                                14 MiB (10 instances)
+L3 缓存：                                30 MiB (1 instance)
+NUMA 节点：                              1
+NUMA 节点0 CPU：                         0-23
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Mitigation; Clear Register File
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+name, driver_version
+NVIDIA GeForce RTX 4060, 580.178.04
+403f0d486ca33c424780fbc9c31dc2a901ae771ee7a2cd6f47e77d90e9697b73  /home/sunteng/HPXLoco_ht/native_full_20261201/native/src/frame.cpp
+a34967a778f0a77b817b94fa87e980272f97c16957f92645db484ad05952ce14  /home/sunteng/HPXLoco_ht/native_full_20261201/native/src/trajectory.cpp
+51d0f5a59ac66e9d4ab7fc5abaa7ca546f83e6d1f5548e826e1ed4bda1b515d4  /home/sunteng/HPXLoco_ht/native_full_20261201/build/umr-native
+39c66e38fe93b2dcb926b4781834b40091543f2290c45f4b1d412e6d6a3bb4d0  /home/sunteng/HPXLoco_ht/native_full_20261201/build/umr-test-unified-retarget
+{
+  "correspondence": {
+    "dataset": {
+      "exterior_method": "first_hit",
+      "exterior_occlusion_distance": 0.12,
+      "exterior_ray_distance": 0.0,
+      "exterior_surface": true,
+      "num_points": 4096,
+      "seed": 0,
+      "smpl_center": "spine1",
+      "smpl_models": [
+        {
+          "dir": "smpl",
+          "genders": [
+            "neutral"
+          ],
+          "type": "smplx"
+        }
+      ],
+      "surface_curvature_power": 1.0,
+      "surface_curvature_weight": 0.0,
+      "surface_oversample_ratio": 8
+    },
+    "slots_field": "reconstructed_slots",
+    "smpl_name": "smplx_neutral_betas_c4eb7419e9",
+    "train": {
+      "batch_size": 2,
+      "chamfer_weight": 1.0,
+      "device": "cuda",
+      "edge_graph": "geodesic",
+      "edge_k": 32,
+      "edge_weight": 0.4,
+      "epochs": 500,
+      "log_every": 100,
+      "lr": 0.001,
+      "lr_scheduler": "cosine",
+      "min_lr": 1e-05,
+      "normalize": "per_sample_height",
+      "out_dir": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9",
+      "repulsion_k": 8,
+      "repulsion_radius": 0.035,
+      "repulsion_weight": 0.002,
+      "residual_weight": 0.0,
+      "save_every": 1000,
+      "template_name": "auto",
+      "template_sort": "y_z_x"
+    },
+    "reuse_across_smplx_betas": true,
+    "shared_smplx_template": {
+      "name": "smplx_neutral_betas_c4eb7419e9",
+      "gender": "neutral",
+      "betas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "surface_binding": "/home/sunteng/HPXLoco_ht/native_full_20261201/shared_full_config/binding.npz"
+    }
+  },
+  "motion": {
+    "data": "/home/sunteng/HPXLoco_ht/batch_pipeline_20261201/inputs/clip_a.npz",
+    "end": -1,
+    "max_frames": 0,
+    "seq_index": 0,
+    "seq_key": "clip_a",
+    "start": 0,
+    "stride": 1
+  },
+  "retarget": {
+    "human_height": 0.0,
+    "mat_height": 0.0,
+    "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/timing_full_g1_2/result.npz",
+    "smplx_batch_size": 120,
+    "smplx_batch_size_max": 120,
+    "smplx_batch_size_safety_factor": 0.8,
+    "smplx_device": "cuda",
+    "source_feature_workers_per_gpu": 1,
+    "source_ground_align": "none",
+    "stream_chunk_frames": 0,
+    "zero_source_finger_pose": true
+  },
+  "robot": {
+    "frame_transform": {
+      "smpl_to_robot_root_matrix": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    "joint_limits": {
+      "left_elbow_joint": [
+        "-inf",
+        1.57079632679
+      ],
+      "left_knee_joint": [
+        0.1,
+        "inf"
+      ],
+      "left_shoulder_pitch_joint": [
+        -3.0,
+        1.4
+      ],
+      "left_wrist_pitch_joint": [
+        -0.3,
+        0.8
+      ],
+      "right_elbow_joint": [
+        "-inf",
+        1.57079632679
+      ],
+      "right_knee_joint": [
+        0.1,
+        "inf"
+      ],
+      "right_shoulder_pitch_joint": [
+        -3.0,
+        1.4
+      ],
+      "right_wrist_pitch_joint": [
+        -0.3,
+        0.8
+      ]
+    },
+    "name": "unitree_g1",
+    "point_cloud_center": "body:waist_yaw_link",
+    "sample_pose": "tpose",
+    "to_smpl_frame": true,
+    "tpose_qpos": {
+      "left_elbow_joint": 1.57079632679,
+      "left_shoulder_roll_joint": 1.57079632679,
+      "right_elbow_joint": 1.57079632679,
+      "right_shoulder_roll_joint": -1.57079632679
+    },
+    "visual_geom_policy": "auto",
+    "xml": "/home/sunteng/HPXLoco_ht/GMR/assets/unitree_g1/g1_mocap_29dof.xml"
+  },
+  "smpl_template": {
+    "betas": null,
+    "name": "auto",
+    "soma_usd_path": "sample_data/soma/soma_base_skel_minimal.usd",
+    "source": "motion",
+    "type": "smplx",
+    "use_betas": true,
+    "use_gender": true
+  },
+  "smplx_model_dir": "/home/sunteng/HPXLoco_ht/UMR/smpl",
+  "solver": {
+    "batch_size": 32,
+    "bind_nearest_vertex_k": 24,
+    "body_segment": {
+      "schema": "smplx_55_to_19_upper_arm_v1",
+      "upper_arm_split": {
+        "ratio_end": 0.3,
+        "ratio_start": 0.0
+      }
+    },
+    "collision_threshold": 0.1,
+    "damping": 0.01,
+    "global_step_size": 0.4,
+    "ground_contact_anchor_cost": 5.0,
+    "ground_contact_map_cost": 10.0,
+    "ground_contact_map_max_points": 128,
+    "ground_contact_map_snap_threshold": 0.005,
+    "ground_contact_map_threshold": 0.1,
+    "ground_penetration_hard_constraint": true,
+    "ground_penetration_hard_constraint_mode": "surface_slots_all",
+    "ground_penetration_hard_slack": false,
+    "ground_penetration_hard_slack_cost": 1000.0,
+    "ground_penetration_margin": 0.0,
+    "ground_penetration_max_points": 128,
+    "ground_penetration_threshold": 0.05,
+    "iters": 1,
+    "max_dq": 0.15,
+    "pose_init_iters": 15,
+    "project_robot_slots": true,
+    "robot_self_penetration_cost": 0.0,
+    "robot_self_penetration_hard_constraint": false,
+    "robot_self_penetration_hard_slack": true,
+    "robot_self_penetration_hard_slack_cost": 1000.0,
+    "robot_self_penetration_margin": -0.001,
+    "root_global_rotation_step_size": 0.5,
+    "root_global_translation_step_size": 0.3,
+    "root_max_rotation_dq": 0.5,
+    "root_max_translation_dq": 0.3,
+    "root_step_limit_mode": "off",
+    "seed": 0,
+    "self_contact_map_body_topk": {
+      "default": 1
+    },
+    "self_contact_map_cost": 500.0,
+    "self_contact_map_max_pairs": 256,
+    "self_contact_map_mode": [
+      "threshold_global_topk",
+      "source_clearance_body_pair_topk"
+    ],
+    "self_contact_map_threshold": 0.1,
+    "smooth_cost": 1.0,
+    "step_limit_mode": "l2",
+    "surface_normal_cost_mode": "tpose_offset",
+    "temporal_smooth_cost": 0.5,
+    "trajectory_filter_acceleration_cost": 0.1,
+    "trajectory_filter_anchor_end_frames": 1,
+    "trajectory_filter_anchor_start_frames": 1,
+    "trajectory_filter_data_cost": 1.0,
+    "trajectory_filter_jerk_cost": 0.01,
+    "trajectory_filter_mode": "lqr",
+    "trajectory_filter_root_translation": true,
+    "trajectory_filter_velocity_cost": 0.0,
+    "trajectory_warm_start_bidirectional_continuity_cost": 0.1,
+    "trajectory_warm_start_bidirectional_switch_cost": 0.01,
+    "trajectory_warm_start_mode": "bidirectional"
+  },
+  "soma_usd_path": "sample_data/soma/soma_base_skel_minimal.usd",
+  "view": {
+    "enabled": false,
+    "extra_args": {
+      "ghost_interval": 1.0,
+      "ghost_trail": false,
+      "show_ground_contact_map": false,
+      "show_left_ui": false,
+      "show_right_ui": false,
+      "show_robot_slots": false,
+      "show_source_slots": false,
+      "source_slot_offset": [
+        -2.0,
+        0.0,
+        0.0
+      ],
+      "viewer_backend": "glfw-ui"
+    },
+    "play": true,
+    "rate_limit": true
+  }
+}

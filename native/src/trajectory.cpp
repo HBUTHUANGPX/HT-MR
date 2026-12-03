@@ -76,7 +76,7 @@ TrajectoryResult solve_trajectory(mjModel *m, mjData *d, const SlotTemplate &t,
     std::map<int, Vec3> anchors;
     for (size_t step = 0; step < settings.frames; ++step) {
       size_t frame = reverse ? settings.frames - step - 1 : step;
-      auto input = reader(frame);
+      auto input = profile_call("trajectory_frame_input", [&] { return reader(frame); });
       if (joints.empty())
         joints = input.joint_qpos;
       input.previous = previous;
@@ -108,9 +108,10 @@ TrajectoryResult solve_trajectory(mjModel *m, mjData *d, const SlotTemplate &t,
   result.selected = result.forward;
   if (settings.bidirectional) {
     result.backward = direction(true);
-    result.selection =
-        select_bidirectional(result.forward, result.backward, joints,
-                             settings.continuity_cost, settings.switch_cost);
+    result.selection = profile_call("trajectory_direction_selection", [&] {
+      return select_bidirectional(result.forward, result.backward, joints,
+                                  settings.continuity_cost, settings.switch_cost);
+    });
     for (size_t frame = 0; frame < settings.frames; ++frame)
       if (result.selection.backward[frame]) {
         std::copy_n(result.backward.qpos.begin() + frame * m->nq, m->nq,

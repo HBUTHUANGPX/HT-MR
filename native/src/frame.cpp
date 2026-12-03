@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numeric>
+#include <optional>
 #include <set>
 #include <stdexcept>
 namespace umr {
@@ -77,6 +78,14 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
                         const CollisionCache *ground_cache, bool trace,
                         ObjectCollisionCache *object_cache) {
   ProfileStage profile("solve_frames");
+  // Exclusive frame phases. qp_step_total and its children are reported by
+  // solve_qp_step itself while this phase timer is suspended.
+  std::optional<ProfileStage> phase;
+  auto next_phase = [&](const char *name) {
+    phase.reset();
+    phase.emplace(name);
+  };
+  next_phase("frame_setup");
   FrameResult result;
   result.qpos = in.qpos;
   auto &q = result.qpos;
@@ -127,6 +136,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
         std::find(root_r.begin(), root_r.end(), i) == root_r.end())
       local.push_back(i);
   for (int iteration = 0; iteration < std::max(1, o.iterations); ++iteration) {
+    next_phase("frame_fk_slot_setup");
     set_qpos(m, d, q);
     SlotKinematics cache(m, d, t, o.legacy_geometry);
     if (o.legacy_geometry)
@@ -145,6 +155,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
     auto vec_res = [](const Vec3 &a, const Vec3 &b) {
       return std::vector<double>{a[0] - b[0], a[1] - b[1], a[2] - b[2]};
     };
+    next_phase("frame_surface_rows");
     auto points = cache.points(in.selected);
     for (size_t i = 0; i < in.selected.size(); ++i) {
       int id = in.selected[i];
@@ -180,6 +191,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
                std::sqrt(cost));
       }
     }
+    next_phase("frame_self_contact_rows");
     if (o.self_contact_cost > 0 && in.self_contact) {
       auto &contact = *in.self_contact;
       if (contact.pairs.size() != contact.distances.size() ||
@@ -235,6 +247,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
         qp.residual.push_back(v.residual);
       }
     }
+    next_phase("frame_ground_contact_rows");
     auto gp = cache.points(ground_ids);
     for (size_t i = 0; i < ground_ids.size(); ++i) {
       int id = ground_ids[i];
@@ -250,6 +263,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
         append(cache.jacobians(id).first, vec_res(ap[i], anchors.at(id)),
                o.anchor_cost * strength(id));
     }
+    next_phase("frame_object_contact_rows");
     if (o.object_cost > 0 && o.object_threshold >= 0 && in.object_contact) {
       auto &contact = *in.object_contact;
       if (contact.distances.size() != t.geom_ids.size())
@@ -306,6 +320,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
         }
       }
     }
+    next_phase("frame_smooth_rows");
     auto smooth = [&](bool temporal) {
       double cost = temporal ? o.temporal_smooth : o.smooth;
       if (!in.previous || cost <= 0 || in.joint_dofs.empty() ||
@@ -324,6 +339,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
     };
     smooth(false);
     smooth(true);
+    next_phase("frame_self_collision_rows");
     CollisionRows self_rows;
     if (o.self_penetration_cost > 0 || o.self_hard)
       self_rows = self_collision_rows(
@@ -339,6 +355,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
         append(self_rows.jacobians[i], {phi - o.self_tolerance},
                std::sqrt(o.self_penetration_cost));
       }
+    next_phase("frame_object_collision_rows");
     CollisionRows object_rows;
     if ((o.object_penetration_cost > 0 || o.object_hard) && in.object_contact &&
         object_cache) {
@@ -354,6 +371,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
                  std::sqrt(o.object_penetration_cost));
         }
     }
+    next_phase("frame_bounds_setup");
     if (qp.residual.empty())
       throw std::invalid_argument("need at least one array to concatenate");
     qp.rows = qp.residual.size();
@@ -391,6 +409,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
       qp.inequality_bounds.push_back(bound);
       slack.push_back(cost);
     };
+    next_phase("frame_ground_constraints");
     if (o.ground_hard) {
       if (o.ground_collision) {
         auto collision =
@@ -424,17 +443,22 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
         }
       }
     }
+    next_phase("frame_self_constraints");
     if (o.self_hard)
       for (size_t i = 0; i < self_rows.distances.size(); ++i)
         constraint(self_rows.jacobians[i],
                    self_rows.distances[i] - o.self_margin, o.self_slack);
+    next_phase("frame_object_constraints");
     if (o.object_hard && in.object_contact && object_cache)
       for (size_t i = 0; i < object_rows.distances.size(); ++i)
         constraint(object_rows.jacobians[i],
                    object_rows.distances[i] - o.object_margin, o.object_slack);
+    next_phase("frame_constraint_finalize");
     if (!slack.empty())
       qp.soft_costs = slack;
+    phase.reset();
     auto solved = solve_qp_step(qp);
+    next_phase("frame_integrate_cost_cleanup");
     mj_integratePos(m, q.data(), solved.dq.data(), 1.);
     q = clamp_joint_ranges(m, q, o.limits);
     std::vector<double> squares;
@@ -444,6 +468,7 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
     if (trace)
       result.trace.push_back({q, qp.jacobian, qp.residual, std::move(solved)});
   }
+  next_phase("frame_final_fk");
   set_qpos(m, d, q);
   return result;
 }
