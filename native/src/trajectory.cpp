@@ -77,6 +77,8 @@ TrajectoryResult solve_trajectory(mjModel *m, mjData *d, const SlotTemplate &t,
     std::map<int, Vec3> anchors;
     SlotKinematics kinematics_scratch(m, d, t, options.legacy_geometry);
     for (size_t step = 0; step < settings.frames; ++step) {
+      if (options.check_cancelled)
+        (*options.check_cancelled)();
       size_t frame = reverse ? settings.frames - step - 1 : step;
       auto input = profile_call("trajectory_frame_input", [&] { return reader(frame); });
       if (joints.empty())

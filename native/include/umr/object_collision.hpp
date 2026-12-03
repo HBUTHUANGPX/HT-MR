@@ -1,4 +1,5 @@
 #pragma once
+#include <iosfwd>
 #include "umr/object_source.hpp"
 #include <memory>
 namespace umr {
@@ -11,5 +12,5 @@ struct OwnedObjectCollision {
 };
 std::unique_ptr<OwnedObjectCollision>
 build_object_collision(const std::filesystem::path &, const ObjectSource *,
-                       const mjModel *, Value &args);
+                       const mjModel *, Value &args, std::ostream *log = nullptr);
 } // namespace umr

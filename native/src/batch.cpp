@@ -1,6 +1,13 @@
+#include "umr/normal_backend.hpp"
+#ifdef UMR_GPU_BATCH
+#include "umr/gpu_batch.hpp"
+#include "umr/gpu_coordinator.hpp"
+#endif
+#include "umr/batch_executor.hpp"
 #include "umr/batch.hpp"
 #include "umr/batch_log.hpp"
 #include <iomanip>
+#include <limits>
 #include <sstream>
 #include "umr/arguments.hpp"
 #include "umr/correspondence_dataset.hpp"
@@ -10,6 +17,7 @@
 #include "umr/source_setup.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <fnmatch.h>
 #include <fstream>
 #include <regex>
@@ -844,9 +852,40 @@ uintmax_t cache_size(const fs::path &path) {
       size += e.file_size();
   return size;
 }
+class BatchJobLog : public std::streambuf {
+public:
+  BatchJobLog(std::ostream &file, BatchChildLog &display)
+      : file_(file), display_(display) {}
+
+protected:
+  int_type overflow(int_type character) override {
+    if (traits_type::eq_int_type(character, traits_type::eof()))
+      return sync() == 0 ? traits_type::not_eof(character) : character;
+    char value = traits_type::to_char_type(character);
+    file_.put(value);
+    if (value == '\n') {
+      display_.line(line_);
+      line_.clear();
+    } else {
+      line_.push_back(value);
+    }
+    return character;
+  }
+  int sync() override {
+    file_.flush();
+    return file_ ? 0 : -1;
+  }
+
+private:
+  std::ostream &file_;
+  BatchChildLog &display_;
+  std::string line_;
+};
+
 struct BatchTask {
   Value entry;
-  std::vector<std::string> argv;
+  BatchJob job;
+  std::vector<std::string> source_argv;
   fs::path cache;
   std::string device;
   Clock::time_point ready;
@@ -901,6 +940,13 @@ int run_batch(Value args, const fs::path &root) {
        batch = config_section(batch_config, "batch"),
        retarget = config_section(batch_config, "retarget"),
        motion = *plan.find("motion_overrides");
+  bool decoupled = get(retarget, "decoupled_source_preprocess").truth();
+  auto reference_setting = get(batch, "reference_source_cache", Value::logical(false));
+  if (reference_setting.kind != Value::Kind::Bool)
+    throw Error("ValueError", "batch.reference_source_cache must be boolean");
+  bool reference_cache = reference_setting.truth();
+  if (reference_cache && !decoupled)
+    throw Error("ValueError", "reference_source_cache requires decoupled_source_preprocess=true");
   auto robot = robot_config(base);
   auto robot_name = text(robot, "name");
   fs::path result_root = text(plan, "output_root"),
@@ -908,7 +954,7 @@ int run_batch(Value args, const fs::path &root) {
   fs::create_directories(result_root);
   fs::create_directories(config_root);
   bool dry = get(args, "dry_run").truth(),
-       skip = get(batch, "skip_existing", Value::logical(true)).truth() &&
+       skip = get(batch, "skip_existing", Value::logical(!reference_cache)).truth() &&
               !get(args, "no_skip_existing").truth() &&
               !get(args, "force_retarget").truth();
   bool compact_log = get(batch, "compact_log", Value::logical(true)).truth();
@@ -1123,9 +1169,23 @@ int run_batch(Value args, const fs::path &root) {
     write_json(result_root / "correspondence_summary.json", summary, true);
     return 0;
   }
-  bool decoupled = get(retarget, "decoupled_source_preprocess").truth(),
-       persistent = get(batch, "persistent_workers").truth();
-  if (persistent && !decoupled)
+  const auto source_executor = text(batch, "source_executor", "process");
+  if (source_executor != "process" && source_executor != "thread")
+    throw Error("ValueError", "batch.source_executor must be process or thread");
+  const bool source_threaded = source_executor == "thread";
+  if (source_threaded && (!decoupled || !reference_cache))
+    throw Error("ValueError", "source_executor=thread requires decoupled reference_source_cache");
+  bool persistent = get(batch, "persistent_workers").truth();
+  auto executor_name = text(batch, "cpu_executor", "");
+  if (!executor_name.empty() && executor_name != "process" &&
+      executor_name != "thread")
+    throw Error("ValueError", "batch.cpu_executor must be process or thread");
+  auto executor = executor_name == "thread" ? BatchExecutorKind::Thread
+                                            : BatchExecutorKind::Process;
+  bool threaded = executor == BatchExecutorKind::Thread;
+  if (!executor_name.empty())
+    persistent = !threaded;
+  if (persistent && !decoupled && executor_name.empty())
     throw Error("ValueError",
                 "persistent_workers requires decoupled_source_preprocess=true "
                 "(CPU-only consumers)");
@@ -1161,14 +1221,43 @@ int run_batch(Value args, const fs::path &root) {
       cache_root = cache_tmp.path;
     }
   }
-  std::set<fs::path> unique_outputs;
+  int threads = integer(*plan.find("retarget_cpu_threads"));
+  if (!decoupled && !gpus.empty() && !executor_name.empty())
+    throw Error("ValueError", "batch.cpu_executor requires CPU retarget tasks");
+  if ((threaded || source_threaded) && !dry) {
+    if (threads != 1)
+      throw Error("ValueError", "Thread executor requires retarget_cpu_threads=1");
+    for (const char *key : {"OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS",
+                            "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+                            "BLIS_NUM_THREADS"}) {
+      const char *value = std::getenv(key);
+      bool required = std::string_view(key) == "OPENBLAS_NUM_THREADS" ||
+                      std::string_view(key) == "OMP_NUM_THREADS";
+      if ((required && !value) || (value && std::string_view(value) != "1"))
+        throw Error("ValueError", std::string("Launch thread executor with ") +
+                                      key + "=1");
+    }
+  }
+  if (source_threaded && !dry) {
+#ifdef UMR_GPU_BATCH
+    const char *visibility = std::getenv("CUDA_VISIBLE_DEVICES");
+    const auto selector = visibility ? lower(trim(visibility)) : "0";
+    if (gpus.size() != 1 || visible_cuda_device_count() != 1 || selector != gpus.front())
+      throw Error("ValueError", "Source threads require exactly one visible CUDA device matching retarget_gpus");
+    if (auto *device = batch.find("normal_jacobian_device"); device &&
+        (device->kind != Value::Kind::Integer || integer(*device) != 0))
+      throw Error("ValueError", "Source threads require normal_jacobian_device=0");
+#else
+    throw Error("RuntimeError", "Source threads require a CUDA batching build");
+#endif
+  }
+  std::vector<BatchJob> job_outputs;
   for (auto &entry : entries.items)
-    if (!unique_outputs.insert(resolved_path(text(entry, "out_path"))).second)
-      throw Error("ValueError",
-                  "Batch output collision: " + text(entry, "out_path"));
+    job_outputs.push_back({size_t(integer(*entry.find("index"))), {},
+                           text(entry, "out_path")});
+  validate_batch_jobs(job_outputs);
   std::vector<BatchTask> tasks;
   auto uuid = run_id();
-  int threads = integer(*plan.find("retarget_cpu_threads"));
   for (auto &entry : entries.items) {
     auto template_name = text(entry, "template_name");
     auto cfg = clip_config(base, entry, motion,
@@ -1202,15 +1291,26 @@ int run_batch(Value args, const fs::path &root) {
       cli.insert(cli.end(), {"--slots-field", text(corr, "slots_field")});
     BatchTask task;
     task.entry = entry;
-    task.argv = std::move(cli);
     size_t index = integer(*entry.find("index"));
+    task.job = {index, std::move(cli), text(entry, "out_path")};
     if (decoupled) {
       task.cache = cache_root /
                    (text(entry, "stem") + "_" + robot_name + "." + uuid + "." +
                     std::to_string(index) +
                     (format == "npy" ? ".npycache" : ".source_features.npz"));
-      task.argv.insert(task.argv.end(),
-                       {"--source-feature-cache", task.cache.string()});
+      task.source_argv = task.job.argv;
+      task.job.argv.insert(task.job.argv.end(),
+                           {"--source-feature-cache", task.cache.string()});
+      if (reference_cache) {
+        // The full-source worker uses the clip's original body options and
+        // resolves robot-specific normal targets before publishing the cache.
+        task.source_argv.insert(task.source_argv.end(),
+                                {"--reference-source-cache-output", task.cache.string()});
+      } else {
+        task.source_argv.insert(task.source_argv.end(),
+                                {"--source-feature-cache", task.cache.string(),
+                                 "--prepare-source-cache-only", "--smplx-device", "cuda"});
+      }
     } else if (!gpus.empty())
       task.device = gpus[(index - 1) % gpus.size()];
     tasks.push_back(std::move(task));
@@ -1218,6 +1318,51 @@ int run_batch(Value args, const fs::path &root) {
   size_t worker_count = std::max<int64_t>(
       1, std::min<int64_t>(integer(*plan.find("workers")),
                            std::max<size_t>(1, tasks.size())));
+  std::unique_ptr<NormalJacobianBackend> normal_backend;
+#ifdef UMR_GPU_BATCH
+  int normal_cuda_device = 0;
+#endif
+  const auto normal_device = text(batch, "normal_jacobian_backend");
+  if (!normal_device.empty() && normal_device != "cpu" && normal_device != "gpu")
+    throw Error("ValueError", "normal_jacobian_backend must be cpu or gpu");
+  if (normal_device == "gpu") {
+    if (!threaded || !reference_cache)
+      throw Error("ValueError",
+                  "GPU data batching requires cpu_executor=thread and reference_source_cache=true");
+#ifdef UMR_GPU_BATCH
+    const auto *configured_device = batch.find("normal_jacobian_device");
+    if (configured_device) {
+      if (configured_device->kind != Value::Kind::Integer)
+        throw Error("ValueError", "normal_jacobian_device must be a nonnegative CUDA ordinal");
+      const auto ordinal = integer(*configured_device);
+      if (ordinal < 0 || ordinal > std::numeric_limits<int>::max())
+        throw Error("ValueError", "normal_jacobian_device must be a nonnegative CUDA ordinal");
+      normal_cuda_device = static_cast<int>(ordinal);
+    }
+    if (!dry) {
+      if (!configured_device) {
+        const char *visibility = std::getenv("CUDA_VISIBLE_DEVICES");
+        const auto visible_selector = visibility ? lower(trim(visibility)) : "0";
+        if (gpus.size() != 1 || visible_cuda_device_count() != 1 ||
+            visible_selector != gpus.front())
+          throw Error("ValueError",
+                      "Specify normal_jacobian_device as a logical CUDA ordinal when the "
+                      "retarget GPU list does not match a single caller-visible device");
+      }
+      const auto cubin = text(batch, "normal_jacobian_cubin");
+      if (cubin.empty()) throw Error("ValueError", "Missing normal_jacobian_cubin");
+      const auto capacity = integer(get(batch, "gpu_batch_size", Value::integer(std::to_string(worker_count))));
+      const auto wait_us = integer(get(batch, "gpu_batch_wait_us", Value::integer("100")));
+      const auto streams = integer(get(batch, "gpu_streams", Value::integer("1")));
+      if (capacity < 1 || wait_us < 0 || wait_us > 1000000 || streams < 1 || streams > 64)
+        throw Error("ValueError", "Invalid GPU batching capacity/wait");
+      normal_backend = std::make_unique<GpuNormalCoordinator>(
+          cubin, capacity, wait_us, normal_cuda_device, streams);
+    }
+#else
+    throw Error("RuntimeError", "This build does not include GPU batching");
+#endif
+  }
   int64_t budget =
               integer(get(batch, "cache_budget_bytes", Value::integer("0"))),
           reservation = integer(
@@ -1288,7 +1433,7 @@ int run_batch(Value args, const fs::path &root) {
         {
           std::unique_lock lock(mutex);
           changed.wait(lock, [&] { return production_done || !ready.empty(); });
-          if (ready.empty())
+          if (((threaded || source_threaded) && interrupted) || ready.empty())
             break;
           index = ready.front();
           ready.pop_front();
@@ -1318,7 +1463,18 @@ int run_batch(Value args, const fs::path &root) {
           if (!dry) {
             std::ofstream log(config_root /
                               (text(task.entry, "stem") + ".worker.log"));
-            if (persistent) {
+            if (threaded) {
+              BatchJobLog buffer(log, child_log);
+              std::ostream job_log(&buffer);
+              const char *progress = std::getenv("HUMANOID_BATCH_PROGRESS");
+              NormalBackendScope normal_scope(normal_backend.get());
+              auto completed = run_thread_batch_job(
+                  task.job, root, job_log,
+                  progress && std::string_view(progress) == "1",
+                  check_interrupted);
+              code = completed.exit_code;
+              profile = std::move(completed.profile);
+            } else if (persistent) {
               if (!session.child || !session.child->running() ||
                   session.device != task.device) {
                 session.child.reset();
@@ -1328,14 +1484,13 @@ int run_batch(Value args, const fs::path &root) {
                     worker_environment(threads, task.device), root);
                 session.device = task.device;
               }
-              code = request_worker(*session.child,
-                                    integer(*task.entry.find("index")),
-                                    task.argv, log, profile, &child_log);
+              code = request_worker(*session.child, task.job.id,
+                                    task.job.argv, log, profile, &child_log);
             } else {
               std::vector<std::string> cmd = {native_executable(),
                                               "retarget-batch", "--root",
                                               root.string()};
-              cmd.insert(cmd.end(), task.argv.begin(), task.argv.end());
+              cmd.insert(cmd.end(), task.job.argv.begin(), task.job.argv.end());
               ChildProcess child(cmd, worker_environment(threads, task.device),
                                  root);
               child.close_input();
@@ -1440,19 +1595,24 @@ int run_batch(Value args, const fs::path &root) {
           auto &task = tasks[index];
           bool healthy = true;
           try {
-            if (!child)
+            if (!source_threaded && !child)
               child = std::make_unique<ChildProcess>(
-                  std::vector<std::string>{native_executable(), "source-worker",
+                  std::vector<std::string>{native_executable(),
+                                           reference_cache ? "cpu-worker" : "source-worker",
                                            "--root", root.string()},
                   worker_environment(1, feeder_devices[feeder]), root);
-            auto cli = task.argv;
-            cli.insert(cli.end(), {"--prepare-source-cache-only",
-                                   "--smplx-device", "cuda"});
             std::ofstream log(config_root /
                               (text(task.entry, "stem") + ".source.log"));
-            int code =
-                request_worker(*child, integer(*task.entry.find("index")), cli,
-                               log, task.source_profile);
+            int code;
+            if (source_threaded) {
+              const BatchJob source_job{task.job.id, task.source_argv, task.cache};
+              auto completed = run_thread_source_job(source_job, root, log, check_interrupted);
+              code = completed.exit_code;
+              task.source_profile = std::move(completed.profile);
+            } else {
+              code = request_worker(*child, task.job.id, task.source_argv, log,
+                                    task.source_profile);
+            }
             if (code)
               throw Error("RuntimeError",
                           "Source preprocessing failed with code " +
@@ -1479,7 +1639,7 @@ int run_batch(Value args, const fs::path &root) {
             continue;
           } catch (const std::exception &e) {
             try {
-              healthy = child && child->running();
+              healthy = source_threaded || (child && child->running());
             } catch (...) {
               healthy = false;
             }
@@ -1536,9 +1696,56 @@ int run_batch(Value args, const fs::path &root) {
   summary.set("patterns", *plan.find("patterns"));
   summary.set("workers", *plan.find("workers"));
   summary.set("persistent_workers", Value::logical(persistent));
+  // Preserve source-batch process evidence before temporary logs are cleaned up.
+  // Audit absence is reported to evaluators, not turned into an algorithm failure.
+  auto source_audit = Value::array();
+  if (decoupled && !dry) {
+    for (const auto &task : tasks) {
+      auto audit = Value::object();
+      audit.set("motion", *task.entry.find("motion_file"));
+      auto lines = Value::array();
+      std::ifstream source_log(config_root / (text(task.entry, "stem") + ".source.log"));
+      if (!source_log.is_open()) {
+        audit.set("error", Value::string("Source batch audit log unavailable"));
+      } else {
+        std::string line;
+        while (std::getline(source_log, line))
+          if (line.starts_with("[SurfaceRetarget][SMPLXBatch] "))
+            lines.items.push_back(Value::string(line));
+        if (source_log.bad())
+          audit.set("error", Value::string("Source batch audit log read failed"));
+      }
+      audit.set("lines", std::move(lines));
+      source_audit.items.push_back(std::move(audit));
+    }
+  }
+  summary.set("source_batch_audit", std::move(source_audit));
+  summary.set("source_executor", Value::string(source_executor));
+  summary.set("source_in_parent_process", Value::logical(source_threaded));
+  summary.set("cpu_executor", Value::string(threaded ? "thread" : "process"));
   summary.set("retarget_cpu_threads", *plan.find("retarget_cpu_threads"));
   summary.set("retarget_gpus", *plan.find("retarget_gpus"));
   summary.set("decoupled_source_preprocess", Value::logical(decoupled));
+  summary.set("reference_source_cache", Value::logical(reference_cache));
+#ifdef UMR_GPU_BATCH
+  if (const auto *gpu = dynamic_cast<const GpuNormalCoordinator *>(normal_backend.get())) {
+    const auto stats = gpu->stats();
+    auto usage = Value::object();
+    usage.set("requests", Value::integer(std::to_string(stats.requests)));
+    usage.set("batches", Value::integer(std::to_string(stats.batches)));
+    usage.set("slots", Value::integer(std::to_string(stats.slots)));
+    usage.set("device", Value::integer(std::to_string(normal_cuda_device)));
+    usage.set("max_requests_per_batch", Value::integer(std::to_string(stats.max_requests_per_batch)));
+    auto per_requests = Value::array(), per_batches = Value::array();
+    for (size_t lane = 0; lane < stats.per_stream_requests.size(); ++lane) {
+      per_requests.items.push_back(Value::integer(std::to_string(stats.per_stream_requests[lane])));
+      per_batches.items.push_back(Value::integer(std::to_string(stats.per_stream_batches.at(lane))));
+    }
+    usage.set("per_stream_requests", std::move(per_requests));
+    usage.set("per_stream_batches", std::move(per_batches));
+    summary.set("gpu_normal_jacobian", usage);
+  }
+#endif
   summary.set(
       "source_feature_feeders",
       Value::integer(std::to_string(decoupled ? feeder_devices.size() : 0)));

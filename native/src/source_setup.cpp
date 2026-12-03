@@ -71,7 +71,8 @@ zero_model(SmplxModel &model, at::Tensor beta) {
 }
 } // namespace
 SmplSourceSetup prepare_smpl_source(Value &args,
-                                    const std::filesystem::path &root) {
+                                    const std::filesystem::path &root,
+                                    SourceAssetObserver *observed) {
   namespace fs = std::filesystem;
   SmplSourceSetup out;
   fs::path path = text(args, "data");
@@ -131,12 +132,20 @@ SmplSourceSetup prepare_smpl_source(Value &args,
           source == "motion" && boolean(template_cfg.find("use_betas"), true)
               ? sequence_name
               : "soma";
-    bool identity_template =
-        source == "motion" && template_name == sequence_name &&
-        out.motion.soma_sequence->metadata.find("soma_shape_params_path");
-    out.motion.soma_template = std::make_shared<SomaRaw>(
-        identity_template ? soma_mhr_template(*out.motion.soma_sequence, root)
-                          : load_soma_bind_template(resolve_soma_assets(root)));
+    const bool has_identity =
+        out.motion.soma_sequence->metadata.find("soma_shape_params_path") != nullptr;
+    if (has_identity && observed)
+      throw Error("ValueError",
+                  "Reference source cache does not support SOMA MHR identity sources");
+    if (source == "motion" && template_name == sequence_name && has_identity) {
+      out.motion.soma_template =
+          std::make_shared<SomaRaw>(soma_mhr_template(*out.motion.soma_sequence, root));
+    } else {
+      const auto assets = resolve_soma_assets(root);
+      if (observed)
+        observed->file(assets / "SOMA_neutral.npz");
+      out.motion.soma_template = std::make_shared<SomaRaw>(load_soma_bind_template(assets));
+    }
     auto &body = *out.motion.soma_template;
     std::map<std::string, Array> fields(body.arrays.begin(), body.arrays.end());
     vertices = values<Float3>(fields.at("points"));
@@ -189,6 +198,10 @@ SmplSourceSetup prepare_smpl_source(Value &args,
     if (!beta.defined())
       beta = at::zeros({10}, at::kFloat);
     fs::path model_path = text(args, "smplx_model_dir");
+    if (observed) {
+      observed->smplx_model(model_path, gender);
+      observed->smplx_model(model_path, out.motion.gender);
+    }
     SmplxModel model(model_path, at::kCPU, gender);
     auto zero = zero_model(model, beta);
     vertices = std::move(zero.first);
@@ -211,6 +224,7 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   auto slot_name = text(args, "smpl_name");
   if (slot_name == "auto")
     slot_name = out.template_name;
+  if (observed) observed->file(text(args, "slots"));
   auto slots =
       load_slots(text(args, "slots"), slot_name, text(args, "slots_field"));
   out.robot_slots = load_slots(text(args, "slots"), text(args, "robot_name"),
@@ -261,7 +275,7 @@ SmplSourceSetup prepare_smpl_source(Value &args,
   if (auto transferred = transfer_shared_slots(
           config, root, text(args, "slots"), text(args, "slots_field"), slots,
           out.reference, out.faces, out.model_type,
-          text(args, "smplx_model_dir"), number(args, "bind_nearest_vertex_k")))
+          text(args, "smplx_model_dir"), number(args, "bind_nearest_vertex_k"), observed))
     slots.points = std::move(*transferred);
   if (slots.points.size() != out.robot_slots.points.size())
     throw Error("ValueError", "Source and robot slot counts differ");
@@ -338,15 +352,27 @@ SmplSourceSetup prepare_smpl_source(Value &args,
       }
     if (segmentation.empty())
       throw Error("FileNotFoundError", "Could not find SMPL-X segmentation");
+    if (observed) {
+      observed->file(segmentation);
+      if (!mapping.empty())
+        observed->file(mapping);
+    }
     return load_smplx_face_parts(segmentation, mapping);
   };
   if (soma) {
     try {
       auto wrap_directory = soma_wrap_assets(root);
-      auto labels = soma_wrap_labels(wrap_directory, face_parts());
+      auto parts = face_parts();
+      if (observed) {
+        observed->file(wrap_directory / "base_body.obj");
+        observed->file(wrap_directory / "SOMA_wrap.obj");
+      }
+      auto labels = soma_wrap_labels(wrap_directory, parts);
       if (vertices.size() != labels.vertices.size()) {
-        auto neutral = load_cache_fields(
-            resolve_soma_assets(root) / "SOMA_neutral.npz", {"lod_mid_to_low"});
+        auto neutral_path = resolve_soma_assets(root) / "SOMA_neutral.npz";
+        if (observed)
+          observed->file(neutral_path);
+        auto neutral = load_cache_fields(neutral_path, {"lod_mid_to_low"});
         if (neutral.empty())
           throw Error("KeyError",
                       "SOMA_neutral.npz does not contain lod_mid_to_low");
@@ -445,6 +471,11 @@ SmplSourceSetup prepare_smpl_source(Value &args,
     input->source_tpose = path("source_tpose_npz");
     input->tpose = path("tpose_npz");
     input->trajectory = path("trajectory_npz");
+    if (observed) {
+      observed->file(input->source_tpose);
+      observed->file(input->tpose);
+      observed->file(input->trajectory);
+    }
     std::vector<Float3> empty, empty_normals;
     auto tpose_normals = out.binding.normals;
     input->state = std::make_shared<CompositeRacket>(bind_composite_racket(

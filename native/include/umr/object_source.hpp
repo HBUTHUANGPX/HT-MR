@@ -1,4 +1,5 @@
 #pragma once
+#include <iosfwd>
 #include "umr/array.hpp"
 #include "umr/frame.hpp"
 #include "umr/value.hpp"
@@ -18,5 +19,5 @@ std::optional<ObjectSource>
 load_object_source(Value &args, const std::filesystem::path &root,
                    const std::vector<int32_t> &frames,
                    const std::vector<std::array<float, 3>> &source,
-                   size_t slots, double scale);
+                   size_t slots, double scale, std::ostream *log = nullptr);
 } // namespace umr

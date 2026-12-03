@@ -3,6 +3,7 @@
 #include "umr/kinematics.hpp"
 #include "umr/qp_step.hpp"
 #include "umr/step_bounds.hpp"
+#include <functional>
 namespace umr {
 struct SelfContact {
   std::vector<std::array<int, 2>> pairs;
@@ -52,6 +53,7 @@ struct FrameOptions {
   bool object_hard = false;
   std::vector<JointLimit> limits;
   std::vector<DofBox> dof_boxes;
+  const std::function<void()> *check_cancelled = nullptr;
 };
 struct FrameTrace {
   std::vector<double> qpos, jacobian, residual;

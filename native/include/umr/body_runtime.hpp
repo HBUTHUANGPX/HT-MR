@@ -1,5 +1,6 @@
 #pragma once
 #include "umr/motion.hpp"
+#include <iosfwd>
 #include <list>
 #include <map>
 #include <tuple>
@@ -24,11 +25,13 @@ class BodyRuntime {
   std::map<Key, BatchProbe> probes_;
   std::map<RuntimeKey, int> limits_;
   size_t cache_max_;
+  std::ostream *log_;
   std::shared_ptr<SmplxModel> cached(const std::filesystem::path &,
                                      const std::string &, int, at::Device);
 
 public:
   BodyRuntime();
+  explicit BodyRuntime(std::ostream *log);
   BatchProbe probe(const std::filesystem::path &, const std::string &, int,
                    at::Device);
   BodyOutput motion(const std::filesystem::path &, const SmplMotion &,

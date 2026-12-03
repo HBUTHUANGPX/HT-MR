@@ -282,7 +282,10 @@ void save_cache(const fs::path &path, const Cache &arrays, bool compressed) {
   save_cache_impl(path, arrays, compressed, false);
 }
 void publish_result_npz(const fs::path &path, const Cache &arrays,
-                        bool compressed) {
+                        bool compressed,
+                        const std::function<void()> *check_cancelled) {
+  if (check_cancelled)
+    (*check_cancelled)();
   ProfileStage profile("result_write");
   auto parent = path.parent_path();
   if (parent.empty())
@@ -321,6 +324,8 @@ void publish_result_npz(const fs::path &path, const Cache &arrays,
         chmod(temporary.path.c_str(), info.st_mode & 07777))
       throw Error("OSError", std::strerror(errno));
   }
+  if (check_cancelled)
+    (*check_cancelled)();
   fs::rename(temporary.path, path);
   temporary.path.clear();
 }

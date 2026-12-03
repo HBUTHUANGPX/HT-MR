@@ -1,4 +1,5 @@
 #include "umr/retarget.hpp"
+#include "umr/body_asset.hpp"
 #include "umr/composite_racket.hpp"
 #include "umr/frame_options.hpp"
 #include "umr/local_regions.hpp"
@@ -10,14 +11,24 @@
 #include "umr/robot_xml.hpp"
 #include "umr/source_cache.hpp"
 #include "umr/trajectory.hpp"
+#include <openssl/evp.h>
+#include <algorithm>
+#include <array>
 #include <cmath>
+#include <unistd.h>
 #include <cstring>
 #include <fstream>
 #include <iostream>
 #include <map>
 #include <memory>
+#include <mutex>
+#include <sstream>
 namespace umr {
 namespace {
+// Keep MuJoCo legacy XML loader state out of concurrent model initialization.
+// No MuJoCo solve or trajectory operation holds this lock.
+std::mutex model_initialization;
+
 double number(const Value &v) {
   if (v.kind == Value::Kind::Float)
     return v.real;
@@ -44,43 +55,220 @@ template <class T>
 Array array(const std::vector<T> &v, const char *dtype,
             std::vector<size_t> shape) {
   std::vector<std::byte> b(v.size() * sizeof(T));
-  std::memcpy(b.data(), v.data(), b.size());
+  if (!b.empty())
+    std::memcpy(b.data(), v.data(), b.size());
   return make_array(dtype, shape, false, std::move(b));
+}
+std::string sha256_stream(std::istream &input) {
+  std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(), EVP_MD_CTX_free);
+  if (!ctx || EVP_DigestInit_ex(ctx.get(), EVP_sha256(), nullptr) != 1)
+    throw Error("RuntimeError", "Cannot initialize SHA-256");
+  std::array<char, 65536> buffer;
+  while (input) {
+    input.read(buffer.data(), buffer.size());
+    if (EVP_DigestUpdate(ctx.get(), buffer.data(), input.gcount()) != 1)
+      throw Error("RuntimeError", "Cannot update motion SHA-256");
+  }
+  if (input.bad() || !input.eof()) throw Error("OSError", "Cannot read motion while hashing");
+  unsigned char digest[EVP_MAX_MD_SIZE];
+  unsigned size = 0;
+  if (EVP_DigestFinal_ex(ctx.get(), digest, &size) != 1 || size != 32)
+    throw Error("RuntimeError", "Cannot finish motion SHA-256");
+  const char *hex = "0123456789abcdef";
+  std::string encoded;
+  encoded.reserve(size * 2);
+  for (unsigned i = 0; i < size; ++i) {
+    encoded.push_back(hex[digest[i] >> 4]);
+    encoded.push_back(hex[digest[i] & 15]);
+  }
+  return encoded;
+}
+std::string file_sha256(const std::filesystem::path &path) {
+  std::ifstream input(path, std::ios::binary);
+  if (!input) throw Error("OSError", "Cannot open source file for hashing: " + path.string());
+  return sha256_stream(input);
+}
+
+std::string asset_sha256(const std::filesystem::path &path) {
+  namespace fs = std::filesystem;
+  if (!fs::is_directory(path)) return file_sha256(path);
+  // load_cache also accepts directory caches with a manifest and NPY members.
+  std::vector<fs::path> members{path / "manifest.json"};
+  for (const auto &entry : fs::directory_iterator(path))
+    if (entry.path().extension() == ".npy" && entry.is_regular_file())
+      members.push_back(entry.path());
+  std::sort(members.begin(), members.end());
+  auto hashes = Value::object();
+  for (const auto &member : members)
+    hashes.set(member.filename().generic_string(), Value::string(file_sha256(member)));
+  std::istringstream manifest(hashes.json());
+  return sha256_stream(manifest);
+}
+
+class ReferenceAssetHashes final : public SourceAssetObserver {
+public:
+  void file(const std::filesystem::path &path, bool regenerated = false) override {
+    // Keep the reader's path to detect replacement of a symlink or its target.
+    auto absolute = std::filesystem::absolute(path);
+    if (regenerated || !files_.contains(absolute))
+      files_[absolute] = asset_sha256(absolute);
+  }
+  void smplx_model(const std::filesystem::path &path, const std::string &gender) override {
+    auto key = std::pair{path, gender};
+    if (models_.contains(key)) return;
+    auto resolved = resolve_body_asset(path, gender, false);
+    for (const auto &source : resolved.files) file(source);
+    models_.emplace(std::move(key), std::move(resolved.files));
+  }
+  void verify() const {
+    for (const auto &[key, files] : models_)
+      if (resolve_body_asset(key.first, key.second, false).files != files)
+        throw Error("ValueError", "SMPL-X model selection changed during reference cache access");
+    for (const auto &[path, digest] : files_)
+      if (asset_sha256(path) != digest)
+        throw Error("ValueError", "Source asset changed during reference cache access: " + path.string());
+  }
+  std::string manifest() const {
+    auto result = Value::object();
+    for (const auto &[path, digest] : files_) result.set(path.generic_string(), Value::string(digest));
+    return result.json();
+  }
+private:
+  std::map<std::filesystem::path, std::string> files_;
+  std::map<std::pair<std::filesystem::path, std::string>, std::vector<std::filesystem::path>> models_;
+};
+
+std::string source_data_sha256(const Value &args) {
+  namespace fs = std::filesystem;
+  fs::path path = text(args, "data");
+  if (!fs::is_directory(path)) return file_sha256(path);
+
+  // Reuse the motion reader's selection rules for sequence indexes, aliases,
+  // NR datasets and flat NPY inputs. Hash selected members under stable names.
+  auto motion = select_smpl_motion(path, text(args, "seq_key"), num(args, "seq_index")).second;
+  std::vector<fs::path> members;
+  if (motion.nr_sequence) {
+    members = {motion.nr_sequence->fbx_path, motion.nr_sequence->bvh_path};
+  } else if (motion.source_format == "smplx_npy_sequence") {
+    for (auto &entry : fs::directory_iterator(path))
+      if (entry.path().extension() == ".npy" && entry.is_regular_file())
+        members.push_back(entry.path());
+  } else {
+    members.push_back(motion.source_file);
+  }
+  std::sort(members.begin(), members.end());
+  auto hashes = Value::object();
+  for (const auto &member : members)
+    hashes.set(fs::relative(member, path).generic_string(), Value::string(file_sha256(member)));
+  std::istringstream manifest(hashes.json());
+  return sha256_stream(manifest);
+}
+// Publish immutable snapshots. Directory caches use the existing staged rename;
+// for an NPZ link the completed archive into place without replacing a winner.
+void save_reference_cache(const std::filesystem::path &path, const Cache &arrays) {
+  namespace fs = std::filesystem;
+  if (path.extension() == ".npycache") {
+    save_cache(path, arrays);
+    return;
+  }
+  auto parent = path.parent_path();
+  if (parent.empty()) parent = ".";
+  fs::create_directories(parent);
+  std::string temporary = (parent / ("." + path.filename().string() + ".XXXXXX")).string();
+  int fd = mkstemp(temporary.data());
+  if (fd < 0) throw Error("OSError", "Cannot stage reference cache");
+  close(fd);
+  struct Cleanup {
+    std::string path;
+    ~Cleanup() { std::error_code error; fs::remove(path, error); }
+  } cleanup{temporary};
+  save_result_npz(temporary, arrays, false);
+  fs::create_hard_link(temporary, path);
 }
 } // namespace
 void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
+  const char *progress = std::getenv("HUMANOID_BATCH_PROGRESS");
+  retarget_smpl_cached(std::move(args), root, std::cout,
+                       progress && std::string_view(progress) == "1");
+}
+void retarget_smpl_cached(Value args, const std::filesystem::path &root,
+                          std::ostream &log, bool report_progress,
+                          const RetargetHooks *hooks) {
+  auto *cancel = hooks && hooks->check_cancelled ? &hooks->check_cancelled : nullptr;
+  if (cancel)
+    (*cancel)();
   auto *cache_path = args.find("source_feature_cache");
   bool cached = cache_path && cache_path->kind != Value::Kind::Null;
   const std::string cache_filename = cached ? cache_path->text : "";
   bool batch_source = args.find("native_batch_source") &&
                       args.find("native_batch_source")->truth();
-  if (batch_source && text(args, "body_segment_module") ==
+  const auto *output = args.find("reference_source_cache_output");
+  std::filesystem::path snapshot_path;
+  if (output) {
+    if (output->kind != Value::Kind::String || output->text.empty())
+      throw Error("ValueError", "Expected a reference source cache output path");
+    snapshot_path = output->text;
+    if (snapshot_path.extension() != ".npz" && snapshot_path.extension() != ".npycache")
+      throw Error("ValueError", "Reference cache requires .npz or .npycache");
+    if (std::filesystem::exists(snapshot_path))
+      throw Error("FileExistsError", "Reference cache destination already exists");
+  }
+  bool prepare_only = batch_source && args.find("prepare_source_cache_only") &&
+                      args.find("prepare_source_cache_only")->truth();
+  if (output && (cached || prepare_only))
+    throw Error("ValueError", "Reference cache capture requires uncached full source");
+  Cache arrays;
+  std::optional<ProfileStage> cache_profile;
+  if (cached && !prepare_only) {
+    cache_profile.emplace("cache_load");
+    arrays = load_cache(cache_filename);
+    cache_profile.reset();
+  }
+  bool snapshot = std::any_of(arrays.begin(), arrays.end(), [](const auto &entry) {
+    return entry.first == "reference_cache_schema";
+  });
+  if (!snapshot && std::any_of(arrays.begin(), arrays.end(), [](const auto &entry) {
+        return entry.first.starts_with("reference_");
+      }))
+    throw Error("ValueError", "Incomplete reference cache: missing reference_cache_schema");
+  bool reference_full = output || snapshot || (args.find("reference_full_source") &&
+                                                args.find("reference_full_source")->truth());
+  if (reference_full && prepare_only)
+    throw Error("ValueError", "Conflicting source cache capture modes");
+  bool full_source = reference_full || (!cached && !batch_source);
+  if (batch_source && !full_source && text(args, "body_segment_module") ==
                           "retarget_body_segment_surface_adapt")
     throw Error(
         "ValueError",
         "Unsupported body-segment module "
         "'retarget_body_segment_surface_adapt'; expected one of: "
         "retarget_body_segment_surface, retarget_body_segment_surface_hoi_hsi");
-  args.set("native_full_source", Value::logical(!cached && !batch_source));
-  auto setup = prepare_smpl_source(args, root);
-  if (batch_source && args.find("prepare_source_cache_only") &&
-      args.find("prepare_source_cache_only")->truth()) {
+  args.set("native_full_source", Value::logical(full_source));
+  // Source setup selects NR's legacy sampling by native_batch_source. Keep
+  // output publication independent of that source-generation choice.
+  if (reference_full) args.set("native_batch_source", Value::logical(false));
+  std::string motion_digest;
+  if (!snapshot_path.empty() || snapshot)
+    motion_digest = source_data_sha256(args);
+  ReferenceAssetHashes source_assets;
+  auto setup = prepare_smpl_source(args, root,
+      !snapshot_path.empty() || snapshot ? &source_assets : nullptr);
+  if (cancel)
+    (*cancel)();
+  if (snapshot && source_data_sha256(args) != motion_digest)
+    throw Error("ValueError", "Source motion changed while validating reference cache");
+  if (snapshot) source_assets.verify();
+  if (prepare_only) {
     if (!cached)
       throw Error("ValueError",
                   "--prepare-source-cache-only requires --source-feature-cache");
-    BodyRuntime runtime;
+    BodyRuntime runtime(&log);
     build_smpl_source_features(
         cache_filename, runtime, text(args, "smplx_model_dir"), setup.motion,
         setup.frames, setup.reference, setup.faces, setup.binding, setup.parts,
         setup.selected, setup.options);
     return;
   }
-  Cache arrays;
-  std::optional<ProfileStage> cache_profile;
-  if (cached)
-    cache_profile.emplace("cache_load");
-  if (cached)
-    arrays = load_cache(cache_filename);
   auto field = [&](const char *key) -> const Array & {
     for (auto &[k, a] : arrays)
       if (k == key)
@@ -114,13 +302,17 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
       throw Error("ValueError",
                   "Incompatible source feature cache: smpl_scale");
   }
-  cache_profile.reset();
-  auto xml = prepare_robot_xml(args, root);
-  char error[4096];
-  std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
-      mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
-  if (!model)
-    throw Error("ValueError", error);
+  std::filesystem::path xml;
+  std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(nullptr,
+                                                           mj_deleteModel);
+  {
+    std::lock_guard lock(model_initialization);
+    xml = prepare_robot_xml(args, root);
+    char error[4096];
+    model.reset(mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)));
+    if (!model)
+      throw Error("ValueError", error);
+  }
   std::unique_ptr<mjData, decltype(&mj_deleteData)> data(
       mj_makeData(model.get()), mj_deleteData);
   auto *m = model.get();
@@ -128,6 +320,7 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   auto &config = *args.find("config_data");
   auto robot = robot_config(config);
   auto options = frame_options(args);
+  options.check_cancelled = cancel;
   FrameInput prototype;
   prototype.selected = setup.selected;
   prototype.point_costs = setup.point_costs;
@@ -245,20 +438,88 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
         throw Error("OSError", "Could not write mapping audit");
       output << report.json();
     }
-    std::cout << "LOCAL_REGION_BINDINGS_OK max_error_m " << audit.maximum_error
+    log << "LOCAL_REGION_BINDINGS_OK max_error_m " << audit.maximum_error
               << "\n";
   }
   bool normals = text(args, "surface_normal_cost_mode") == "tpose_offset";
   auto reference =
       normals ? robot_reference_normals(m, config, slots, setup.model_type)
               : std::vector<Float3>{};
-  BodyRuntime runtime;
-  bool streaming = !cached && batch_source;
+  BodyRuntime runtime(&log);
+  bool streaming = !cached && batch_source && !full_source;
   if (!cached && !streaming) {
     arrays = build_smpl_full_features(
         runtime, text(args, "smplx_model_dir"), setup.motion, setup.frames,
         setup.reference, setup.faces, setup.binding, setup.parts,
         setup.selected, reference, setup.options);
+  }
+  if (!snapshot_path.empty() || snapshot) {
+    auto vector3 = [](const std::vector<Float3> &v) {
+      return array(v, "<f4", {v.size(), 3});
+    };
+    // Config contains defaults; also retain effective source options that may
+    // have been overridden through workflow arguments.
+    Value source_options = Value::object();
+    for (const char *key : {"smplx_model_dir", "zero_source_finger_pose",
+                            "slots_field", "source_ground_align", "mat_height",
+                            "ground_contact_map_cost", "ground_contact_anchor_cost",
+                            "ground_contact_map_snap_threshold", "self_contact_map_cost",
+                            "self_contact_map_threshold", "self_contact_map_max_pairs",
+                            "self_contact_map_mode", "self_contact_map_body_topk",
+                            "surface_normal_cost_mode", "smplx_batch_size",
+                            "smplx_batch_size_max", "smplx_batch_size_safety_factor",
+                            "batch_size"})
+      if (auto *option = args.find(key)) source_options.set(key, *option);
+    Cache provenance{
+        {"reference_cache_schema", array(std::vector<int32_t>{2}, "<i4", {1})},
+        {"reference_source_sha256", unicode_scalar(motion_digest)},
+        {"reference_assets_sha256", unicode_scalar(source_assets.manifest())},
+        {"reference_robot_name", unicode_scalar(text(args, "robot_name"))},
+        {"reference_config", unicode_scalar(config.json())},
+        {"reference_source_options", unicode_scalar(source_options.json())},
+        {"reference_geom_ids", array(slots.geom_ids, "<i4", {slots.geom_ids.size()})},
+        {"reference_slot_positions", vector3(slots.positions)},
+        {"reference_slot_normals", vector3(slots.normals)},
+        {"reference_slot_root_points", vector3(slots.root_points)},
+        {"reference_world_normals", vector3(reference)},
+        {"reference_source_binding_faces", array(setup.binding.face_ids, "<i4", {setup.binding.face_ids.size()})},
+        {"reference_source_binding_bary", vector3(setup.binding.bary)},
+        {"reference_source_scale", array(std::vector<double>{setup.options.scale}, "<f8", {1})},
+        {"reference_point_costs", array(setup.point_costs, "<f8", {setup.point_costs.size()})},
+        {"reference_normal_costs", array(setup.normal_costs, "<f8", {setup.normal_costs.size()})}};
+    if (setup.options.composite) {
+      if (!setup.options.composite->state)
+        throw Error("ValueError", "Missing composite racket reference binding");
+      const auto &ids = setup.options.composite->state->slot_ids;
+      provenance.emplace_back("reference_composite_ids", array(ids, "<i4", {ids.size()}));
+    }
+    if (snapshot) {
+      for (auto &[key, expected] : provenance) {
+        const auto &stored = field(key.c_str());
+        if (stored.dtype != expected.dtype || stored.shape != expected.shape ||
+            stored.fortran || stored.nbytes != expected.nbytes ||
+            (stored.nbytes && std::memcmp(stored.data, expected.data, stored.nbytes)))
+          throw Error("ValueError", "Incompatible reference source cache: " + key);
+      }
+      if (normals) {
+        const auto &targets = field("normal_targets");
+        if (targets.dtype != "<f4" || targets.fortran ||
+            targets.shape != std::vector<size_t>{setup.frames.size(), slots.geom_ids.size(), 3})
+          throw Error("ValueError", "Invalid reference cache normal_targets");
+      }
+    } else {
+      // The full-source builder includes the version and source identity fields
+      // used by normal cache readers alongside the resolved normal targets.
+      // This records capture provenance. Consumers do not re-evaluate these
+      // arrays on their own requested body device.
+      arrays.emplace_back("reference_requested_body_device", unicode_scalar(setup.options.body.device));
+      arrays.insert(arrays.end(), provenance.begin(), provenance.end());
+      if (source_data_sha256(args) != motion_digest)
+        throw Error("ValueError", "Source motion changed while capturing reference cache");
+      source_assets.verify();
+      save_reference_cache(snapshot_path, arrays);
+      return;
+    }
   }
   if (const char *audit = std::getenv("UMR_SOURCE_FEATURE_AUDIT")) {
     auto captured = arrays;
@@ -310,6 +571,10 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
     ground_cache = all;
   std::optional<ObjectSource> object_source;
   std::unique_ptr<OwnedObjectCollision> object_collision;
+  auto initialize_object_collision = [&](const ObjectSource *source) {
+    std::lock_guard lock(model_initialization);
+    return build_object_collision(xml, source, m, args, &log);
+  };
   ObjectCollisionCache object_cache_view{};
   bool object_resolved = false;
   std::optional<ObjectSource> object_template;
@@ -318,7 +583,7 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   auto body_contact_config =
       config_section(config_section(config, "solver"), "body_segment");
   auto contact_target = body_contact_config.find("object_contact_target");
-  bool composite_contact = !batch_source && !cached && contact_target &&
+  bool composite_contact = full_source && contact_target &&
                            contact_target->text == "composite_racket_slots";
   if (composite_contact &&
       (!setup.options.composite || !setup.options.composite->state))
@@ -357,9 +622,9 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
           num(args, "object_contact_map_snap_threshold"));
     } else {
       object_source = load_object_source(args, root, setup.frames, source,
-                                         points.size(1), setup.options.scale);
-      object_collision = build_object_collision(
-          xml, object_source ? &*object_source : nullptr, m, args);
+                                         points.size(1), setup.options.scale, &log);
+      object_collision = initialize_object_collision(
+          object_source ? &*object_source : nullptr);
     }
     if (object_collision)
       object_cache_view = object_collision->cache;
@@ -433,11 +698,11 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
         if (!object_resolved) {
           object_source =
               load_object_source(args, root, frame_ids, source, points.size(1),
-                                 setup.options.scale);
+                                 setup.options.scale, &log);
           object_resolved = true;
           if (object_source) {
             object_collision =
-                build_object_collision(xml, &*object_source, m, args);
+                initialize_object_collision(&*object_source);
             if (object_collision)
               object_cache_view = object_collision->cache;
             object_template = ObjectSource{object_source->metadata, {}};
@@ -479,7 +744,7 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
       num(args, "trajectory_warm_start_bidirectional_continuity_cost");
   settings.switch_cost =
       num(args, "trajectory_warm_start_bidirectional_switch_cost");
-  std::cout << "[NativeRetarget] solving " << settings.frames << " frames\n"
+  log << "[NativeRetarget] solving " << settings.frames << " frames\n"
             << std::flush;
   std::vector<double> trace_qpos, trace_cost;
   std::vector<int> trace_frames;
@@ -487,11 +752,9 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   size_t current_frame = 0;
   bool current_reverse = false;
   auto *trace_path = args.find("trajectory_trace");
-  const char *progress_env = std::getenv("HUMANOID_BATCH_PROGRESS");
-  bool report_progress = progress_env && std::string_view(progress_env) == "1";
   size_t completed_frames = 0;
   if (report_progress)
-    std::cout << "__HUMANOID_BATCH_PROGRESS__ 0 "
+    log << "__HUMANOID_BATCH_PROGRESS__ 0 "
               << settings.frames * (settings.bidirectional ? 2 : 1)
               << std::endl;
   if (trace_path || report_progress)
@@ -500,7 +763,7 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
       current_reverse = reverse;
       if (solved && report_progress) {
         ++completed_frames;
-        std::cout << "__HUMANOID_BATCH_PROGRESS__ " << completed_frames << " "
+        log << "__HUMANOID_BATCH_PROGRESS__ " << completed_frames << " "
                   << settings.frames * (settings.bidirectional ? 2 : 1)
                   << std::endl;
       }
@@ -529,6 +792,10 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
     std::ofstream report(trace_path->text + ".json");
     report << status.json();
   };
+  if (cancel)
+    (*cancel)();
+  if (hooks && hooks->on_compute_begin)
+    hooks->on_compute_begin();
   TrajectoryResult result;
   try {
     result = solve_trajectory(m, d, slots, read_frame, options, settings,
@@ -560,6 +827,8 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   for (float value : qpos)
     if (!std::isfinite(value))
       throw Error("ValueError", "Refusing invalid trajectory output");
+  if (hooks && hooks->on_compute_end)
+    hooks->on_compute_end();
   float fps = setup.motion.fps / std::max(1, int(num(args, "stride")));
   Cache payload{
       {"qpos", array(qpos, "<f4", {settings.frames, size_t(m->nq)})},
@@ -588,9 +857,9 @@ void retarget_smpl_cached(Value args, const std::filesystem::path &root) {
   if (!destination.ends_with(".npz"))
     destination += ".npz";
   if (batch_source)
-    publish_result_npz(destination, payload, compression == "compressed");
+    publish_result_npz(destination, payload, compression == "compressed", cancel);
   else
     save_result_npz(destination, payload, compression == "compressed");
-  std::cout << "[NativeRetarget] saved " << destination << "\n";
+  log << "[NativeRetarget] saved " << destination << "\n";
 }
 } // namespace umr

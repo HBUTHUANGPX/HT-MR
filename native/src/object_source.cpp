@@ -88,7 +88,7 @@ std::optional<ObjectSource>
 load_object_source(Value &args, const std::filesystem::path &root,
                    const std::vector<int32_t> &frames,
                    const std::vector<std::array<float, 3>> &source,
-                   size_t slots, double scale) {
+                   size_t slots, double scale, std::ostream *log) {
   bool contact = number(args, "object_contact_map_cost") > 0,
        collision = boolean(args, "robot_object_hard_constraint", false) ||
                    number(args, "robot_object_penetration_soft_cost") > 0;
@@ -152,7 +152,7 @@ load_object_source(Value &args, const std::filesystem::path &root,
     if (dir.empty() && std::filesystem::is_directory(text(args, "data")))
       dir = text(args, "data");
     if (dir.empty()) {
-      std::cout
+      (log ? *log : std::cout)
           << "[HumanoidRetarget][ObjectSource][WARN] no source object "
              "directory; disabling object contact/robot-object constraints.\n";
       disable();
@@ -174,7 +174,7 @@ load_object_source(Value &args, const std::filesystem::path &root,
       }
     }
     if (candidates.empty()) {
-      std::cout << "[HumanoidRetarget][ObjectSource][WARN] no object XML/OBJ "
+      (log ? *log : std::cout) << "[HumanoidRetarget][ObjectSource][WARN] no object XML/OBJ "
                    "with prop_*.csv found in "
                 << dir << "; disabling.\n";
       disable();
@@ -182,7 +182,7 @@ load_object_source(Value &args, const std::filesystem::path &root,
     }
   }
   if (candidates.size() > 1)
-    std::cout << "[HumanoidRetarget][ObjectContactMap][WARN] multiple objects "
+    (log ? *log : std::cout) << "[HumanoidRetarget][ObjectContactMap][WARN] multiple objects "
                  "found; using first: "
               << candidates[0].name << '\n';
   auto chosen = candidates[0];

@@ -1,5 +1,6 @@
 #include "umr/frame.hpp"
 #include "umr/numerics.hpp"
+#include "umr/normal_backend.hpp"
 #include "umr/profile.hpp"
 #include "umr/sort.hpp"
 #include <algorithm>
@@ -145,6 +146,8 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
     throw std::invalid_argument("kinematics scratch context mismatch");
   auto &cache = *kinematics_scratch;
   for (int iteration = 0; iteration < std::max(1, o.iterations); ++iteration) {
+    if (o.check_cancelled)
+      (*o.check_cancelled)();
     next_phase("frame_fk_slot_setup");
     set_qpos(m, d, q);
     cache.reset();
@@ -182,6 +185,15 @@ FrameResult solve_frame(mjModel *m, mjData *d, const SlotTemplate &t,
         throw std::invalid_argument(
             "Surface normal target slot count mismatch");
       auto normals = cache.normals(in.selected);
+      if (normal_jacobian_backend()) {
+        std::vector<int> normal_ids;
+        for (int id : in.selected) {
+          const double cost = static_cast<size_t>(id) < in.normal_costs->size()
+                                  ? (*in.normal_costs)[id] : 0.;
+          if (o.legacy_geometry ? cost > 0 : !(cost <= 0)) normal_ids.push_back(id);
+        }
+        cache.prefetch_normal_jacobians(normal_ids);
+      }
       for (size_t i = 0; i < in.selected.size(); ++i) {
         int id = in.selected[i];
         double cost = static_cast<size_t>(id) < in.normal_costs->size()

@@ -77,5 +77,6 @@ public:
   const Vec3 &normal(int);
   const std::pair<std::vector<double>, std::vector<double>> &jacobians(int);
   const std::vector<double> &normal_jacobian(int);
+  void prefetch_normal_jacobians(const std::vector<int> &ids);
 };
 } // namespace umr

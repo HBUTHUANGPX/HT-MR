@@ -252,4 +252,50 @@ Value parse_training_arguments(const std::vector<std::string> &argv) {
       ;
   return parse_schema_arguments(argv, parse_json(schema));
 }
+Value parse_retarget_workflow_arguments(const std::vector<std::string> &cli,
+                              const std::filesystem::path &root) {
+  std::vector<std::string> rest;
+  Value extra = Value::object();
+  for (size_t i = 0; i < cli.size(); ++i) {
+    if (cli[i] == "--reference-full-source") {
+      extra.set("reference_full_source", Value::logical(true));
+      continue;
+    }
+    if (cli[i] == "--reference-source-cache-output") {
+      if (++i == cli.size()) throw Error("ArgumentError", "Missing reference cache output path");
+      extra.set("reference_source_cache_output", Value::string(std::filesystem::absolute(cli[i]).string()));
+      continue;
+    }
+    if (cli[i] == "--local-region-prepared" ||
+        cli[i] == "--local-region-audit-dir" ||
+        cli[i] == "--trajectory-trace") {
+      auto key = cli[i] == "--trajectory-trace" ? "trajectory_trace"
+                 : cli[i] == "--local-region-prepared"
+                     ? "local_region_prepared"
+                     : "local_region_audit_dir";
+      if (++i == cli.size())
+        throw Error("ArgumentError", "Missing local region path");
+      extra.set(key,
+                Value::string(std::filesystem::absolute(cli[i]).string()));
+    } else
+      rest.push_back(cli[i]);
+  }
+  if (auto *prepared = extra.find("local_region_prepared")) {
+    rest.push_back("--slots");
+    rest.push_back(
+        (std::filesystem::path(prepared->text) / "constrained_slots.npz")
+            .string());
+  }
+  auto args = parse_retarget_arguments(rest, root);
+  for (auto &[key, value] : extra.entries)
+    args.set(key, value);
+  if (auto *directory = extra.find("local_region_audit_dir")) {
+    if (!extra.find("local_region_prepared"))
+      throw Error("ArgumentError",
+                       "Local region audit requires prepared regions");
+    if (!std::filesystem::create_directories(directory->text))
+      throw Error("FileExistsError", "Audit directory already exists");
+  }
+  return args;
+}
 } // namespace umr

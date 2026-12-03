@@ -33,7 +33,7 @@ extern "C" void umr_diagnostic_cpp_new(uint64_t bytes) noexcept {
     current->cpp_new_total.bytes += bytes;
   }
 }
-ProfileRun::ProfileRun() {
+ProfileRun::ProfileRun(Value *report) : report_(report) {
   RecordingGuard guard;
   auto *enabled = getenv("UMR_BATCH_PROFILE");
   if (!enabled || std::string_view(enabled) != "1")
@@ -93,7 +93,10 @@ ProfileRun::~ProfileRun() {
                        Value::floating(std::chrono::duration<double>(
                                            Clock::now() - state_->start)
                                            .count()));
-    std::cout << "__UMR_STAGE_PROFILE__" << state_->report.json() << std::endl;
+    if (report_)
+      *report_ = std::move(state_->report);
+    else
+      std::cout << "__UMR_STAGE_PROFILE__" << state_->report.json() << std::endl;
   } catch (...) {
   }
   delete state_;

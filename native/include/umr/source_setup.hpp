@@ -3,6 +3,7 @@
 #include "umr/slots.hpp"
 #include "umr/source_features.hpp"
 #include "umr/unicode.hpp"
+#include "umr/body_asset.hpp"
 namespace umr {
 struct SmplSourceSetup {
   SmplMotion motion;
@@ -17,6 +18,6 @@ struct SmplSourceSetup {
   SlotData robot_slots;
   SourceFeatureOptions options;
 };
-SmplSourceSetup prepare_smpl_source(Value &args,
-                                    const std::filesystem::path &root);
+SmplSourceSetup prepare_smpl_source(Value &args, const std::filesystem::path &root,
+                                    SourceAssetObserver *assets = nullptr);
 } // namespace umr

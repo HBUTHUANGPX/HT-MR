@@ -1,5 +1,6 @@
 #include "umr/kinematics.hpp"
 #include "umr/numerics.hpp"
+#include "umr/normal_backend.hpp"
 #include "umr/profile.hpp"
 #include <algorithm>
 #include <cmath>
@@ -279,5 +280,27 @@ const std::vector<double> &SlotKinematics::normal_jacobian(int id) {
                        3 * model_->nv * sizeof(double));
   }
   return normal_jac_.at(id);
+}
+void SlotKinematics::prefetch_normal_jacobians(const std::vector<int> &ids) {
+  auto *backend = normal_jacobian_backend();
+  if (!backend || ids.empty()) return;
+  if (legacy_) throw std::invalid_argument("GPU normal backend does not support legacy geometry");
+  std::vector<int> missing;
+  std::vector<double> normals, rotations;
+  for (int id : ids) {
+    if (normal_jac_.contains(id) || std::find(missing.begin(), missing.end(), id) != missing.end()) continue;
+    const auto &n = normal(id);
+    const auto &j = jacobians(id).second;
+    missing.push_back(id);
+    normals.insert(normals.end(), n.begin(), n.end());
+    rotations.insert(rotations.end(), j.begin(), j.end());
+  }
+  if (missing.empty()) return;
+  auto values = backend->compute(normals, rotations, model_->nv);
+  const size_t stride = 3 * model_->nv;
+  if (values.size() != missing.size() * stride)
+    throw std::runtime_error("normal backend returned incorrect output size");
+  for (size_t i = 0; i < missing.size(); ++i)
+    normal_jac_[missing[i]].assign(values.begin() + i * stride, values.begin() + (i + 1) * stride);
 }
 } // namespace umr

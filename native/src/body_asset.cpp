@@ -30,7 +30,7 @@ std::filesystem::path resolve(const std::filesystem::path &base,
 }
 } // namespace
 BodyAsset resolve_body_asset(const std::filesystem::path &requested,
-                             std::string gender) {
+                             std::string gender, bool load_overlay) {
   std::transform(gender.begin(), gender.end(), gender.begin(),
                  [](unsigned char c) { return std::tolower(c); });
   auto root = std::filesystem::weakly_canonical(requested), base = root;
@@ -68,8 +68,13 @@ BodyAsset resolve_body_asset(const std::filesystem::path &requested,
                  [](unsigned char c) { return std::tolower(c); });
   if (ext != ".pkl" && ext != ".npz")
     throw Error("ValueError", "Unsupported SMPL-X model extension " + ext);
+  out.files.push_back(out.model);
   if (overlay) {
     auto path = resolve(root, text(manifest, "template_obj"));
+    auto parameters = resolve(root, text(manifest, "parameters_npz"));
+    out.files.insert(out.files.end(), {manifest_path, path, parameters});
+    if (!load_overlay)
+      return out;
     std::istringstream lines(read(path));
     std::string line;
     std::vector<float> vertices;
@@ -93,8 +98,7 @@ BodyAsset resolve_body_asset(const std::filesystem::path &requested,
     out.template_vertices =
         make_array("<f4", {vertices.size() / 3, 3}, false, std::move(bytes));
     auto key = text(manifest, "pose_scale_key", "scale");
-    auto arrays = load_cache_fields(
-        resolve(root, text(manifest, "parameters_npz")), {key});
+    auto arrays = load_cache_fields(parameters, {key});
     if (arrays.empty())
       throw Error("KeyError", key);
     auto &a = arrays[0].second;

@@ -1,4 +1,5 @@
 #include "umr/shared_slots.hpp"
+#include "umr/body_asset.hpp"
 #include "umr/config.hpp"
 #include "umr/smplx.hpp"
 #include "umr/source_surface.hpp"
@@ -44,7 +45,7 @@ std::optional<std::vector<Float3>> transfer_shared_slots(
     const std::filesystem::path &slots_path, const std::string &field,
     const SlotData &slots, const std::vector<Float3> &vertices,
     const std::vector<Face> &faces, const std::string &model_type,
-    const std::filesystem::path &model_dir, int nearest_k) {
+    const std::filesystem::path &model_dir, int nearest_k, SourceAssetObserver *assets) {
   auto corr = config_section(config, "correspondence");
   if (!enabled(corr.find("reuse_across_smplx_betas")))
     return std::nullopt;
@@ -66,7 +67,9 @@ std::optional<std::vector<Float3>> transfer_shared_slots(
   auto configured = shared.find("model_dir");
   if (configured && configured->kind != Value::Kind::Null)
     path = resolve_path(configured->text, config, root);
-  SmplxModel model(path, at::kCPU, text(shared, "gender", "neutral"));
+  auto gender = text(shared, "gender", "neutral");
+  if (assets) assets->smplx_model(path, gender);
+  SmplxModel model(path, at::kCPU, gender);
   std::vector<float> beta;
   flatten(*b, beta);
   beta.resize(10, 0);
@@ -87,6 +90,7 @@ std::optional<std::vector<Float3>> transfer_shared_slots(
   MeshBinding binding;
   bool loaded = false;
   if (!binding_path.empty() && std::filesystem::exists(binding_path)) {
+    if (assets) assets->file(binding_path);
     auto arrays = load_cache(binding_path);
     std::map<std::string, Array> data(arrays.begin(), arrays.end());
     auto saved = data.find("template_name");
@@ -119,9 +123,8 @@ std::optional<std::vector<Float3>> transfer_shared_slots(
       auto published_path = binding_path;
       if (!published_path.string().ends_with(".npz"))
         published_path += ".npz";
-      save_result_npz(
-          published_path,
-          {{"template_name", unicode_scalar(name)},
+      Cache payload{
+           {"template_name", unicode_scalar(name)},
            {"face_ids", tensor_array(at::from_blob(binding.face_ids.data(), {n},
                                                    at::kInt))},
            {"bary", tensor_array(at::from_blob(binding.bary.data(), {n, 3},
@@ -129,8 +132,14 @@ std::optional<std::vector<Float3>> transfer_shared_slots(
            {"binding_errors", tensor_array(at::from_blob(binding.errors.data(),
                                                          {n}, at::kFloat))},
            {"template_center", tensor_array(at::from_blob(
-                                   centered.center.data(), {3}, at::kFloat))}},
-          true);
+                                   centered.center.data(), {3}, at::kFloat))}};
+      if (assets)
+        publish_result_npz(published_path, payload, true);
+      else
+        save_result_npz(published_path, payload, true);
+      // A missing or incompatible input is replaced by the freshly computed
+      // binding. Record the generated contents that the next replay will read.
+      if (assets && published_path == binding_path) assets->file(binding_path, true);
     }
   }
   for (auto &id : binding.face_ids) {

@@ -42,13 +42,13 @@ double number(const Value &v, const char *k) {
 std::unique_ptr<OwnedObjectCollision>
 build_object_collision(const std::filesystem::path &robot,
                        const ObjectSource *source, const mjModel *main,
-                       Value &args) {
+                       Value &args, std::ostream *log) {
   auto hard = args.find("robot_object_hard_constraint");
   if (!(hard && hard->truth()) &&
       number(args, "robot_object_penetration_soft_cost") <= 0)
     return {};
   auto disable = [&](const std::string &message) {
-    std::cout << "[HumanoidRetarget][RobotObjectPenetration][WARN] " << message
+    (log ? *log : std::cout) << "[HumanoidRetarget][RobotObjectPenetration][WARN] " << message
               << '\n';
     args.set("robot_object_hard_constraint", Value::logical(false));
     args.set("robot_object_penetration_soft_cost", Value::floating(0));

@@ -8,10 +8,11 @@ struct ProfileState;
 class ProfileRun {
   ProfileState *state_ = nullptr;
   ProfileState *previous_ = nullptr;
+  Value *report_;
   int exceptions_ = 0;
 
 public:
-  ProfileRun();
+  explicit ProfileRun(Value *report = nullptr);
   ~ProfileRun();
   ProfileRun(const ProfileRun &) = delete;
 };

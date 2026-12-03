@@ -1,6 +1,7 @@
 #pragma once
 #include <cstddef>
 #include <filesystem>
+#include <functional>
 #include <memory>
 #include <set>
 #include <string>
@@ -33,7 +34,8 @@ Cache load_cache(const std::filesystem::path &path);
 Cache load_cache_fields(const std::filesystem::path &path,
                         const std::set<std::string> &fields);
 void publish_result_npz(const std::filesystem::path &, const Cache &,
-                        bool compressed);
+                        bool compressed,
+                        const std::function<void()> *check_cancelled = nullptr);
 void save_result_npz(const std::filesystem::path &, const Cache &,
                      bool compressed);
 void save_cache(const std::filesystem::path &path, const Cache &arrays,
