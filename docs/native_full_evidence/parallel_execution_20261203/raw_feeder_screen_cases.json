@@ -1,0 +1,4 @@
+[
+  {"name": "thread_8_source_2", "backend": "cpu", "executor": "thread", "workers": 8, "source_workers": 2},
+  {"name": "thread_8_source_4", "backend": "cpu", "executor": "thread", "workers": 8, "source_workers": 4}
+]

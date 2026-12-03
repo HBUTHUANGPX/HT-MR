@@ -1,0 +1,22 @@
+[
+  {
+    "test": "duplicate ID with different source content",
+    "error": "Job IDs collide",
+    "passed": true
+  },
+  {
+    "test": "independently named job with duplicated raw input",
+    "error": "Duplicate bvh content in dance1_subject2 and push1_subject2",
+    "passed": true
+  },
+  {
+    "test": "archive bytes differ but motion values duplicate",
+    "error": "Duplicate motion content in dance1_subject2 and push1_subject2",
+    "passed": true
+  },
+  {
+    "test": "manifest does not match motion file",
+    "error": "dance1_subject2: motion hash differs from manifest",
+    "passed": true
+  }
+]

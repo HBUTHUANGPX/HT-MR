@@ -1,0 +1,9 @@
+{
+  "consumer": "thread",
+  "exit_code": -2,
+  "active_children": [],
+  "cache_files": [],
+  "outputs": [],
+  "summaries": [],
+  "started_consumers": 1
+}

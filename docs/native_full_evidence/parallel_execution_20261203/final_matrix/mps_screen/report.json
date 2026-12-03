@@ -1,0 +1,209 @@
+{
+  "cycles": [
+    {
+      "round": 1,
+      "runs": {
+        "off": {
+          "directory": "round-1-off",
+          "private_directory": "/tmp/umr-mps-6ha2yl25",
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                519086,
+                519088
+              ],
+              "direct_cuda_pids": [
+                519086,
+                519088
+              ]
+            },
+            {
+              "round": 1,
+              "case": "normal_process_4",
+              "driver_pids": [
+                519171,
+                519173,
+                519175,
+                519177
+              ],
+              "direct_cuda_pids": [
+                519171,
+                519173,
+                519175,
+                519177
+              ]
+            },
+            {
+              "round": 1,
+              "case": "normal_process_8",
+              "driver_pids": [
+                519265,
+                519267,
+                519269,
+                519271,
+                519273,
+                519275,
+                519277,
+                519279
+              ],
+              "direct_cuda_pids": [
+                519265,
+                519267,
+                519269,
+                519271,
+                519273,
+                519275,
+                519277,
+                519279
+              ]
+            }
+          ],
+          "benchmark_code": 0
+        },
+        "on": {
+          "directory": "round-1-on",
+          "private_directory": "/tmp/umr-mps-hs3tbde4",
+          "daemon_pid": 519435,
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                519478,
+                519480
+              ],
+              "clients_by_server": {
+                "519488": [
+                  519480,
+                  519478
+                ]
+              }
+            },
+            {
+              "round": 1,
+              "case": "normal_process_4",
+              "driver_pids": [
+                519571,
+                519573,
+                519575,
+                519577
+              ],
+              "clients_by_server": {
+                "519488": [
+                  519571,
+                  519573,
+                  519577,
+                  519575
+                ]
+              }
+            },
+            {
+              "round": 1,
+              "case": "normal_process_8",
+              "driver_pids": [
+                519662,
+                519664,
+                519666,
+                519668,
+                519670,
+                519672,
+                519674,
+                519676
+              ],
+              "clients_by_server": {
+                "519488": [
+                  519666,
+                  519664,
+                  519662,
+                  519668,
+                  519672,
+                  519674,
+                  519670,
+                  519676
+                ]
+              }
+            }
+          ],
+          "benchmark_code": 0,
+          "server_pids": [
+            519488
+          ],
+          "clients_after": {
+            "519488": []
+          },
+          "cleaned_up": true
+        }
+      }
+    }
+  ],
+  "paired": {
+    "normal_process_2": {
+      "pairs": [
+        {
+          "round": 1,
+          "pure_off_over_on": 1.02178907363887,
+          "export_off_over_on": 1.020125105105881
+        }
+      ],
+      "median_pure_off_over_on": 1.02178907363887,
+      "median_export_off_over_on": 1.020125105105881
+    },
+    "normal_process_4": {
+      "pairs": [
+        {
+          "round": 1,
+          "pure_off_over_on": 1.020525335052109,
+          "export_off_over_on": 1.0192953143143402
+        }
+      ],
+      "median_pure_off_over_on": 1.020525335052109,
+      "median_export_off_over_on": 1.0192953143143402
+    },
+    "normal_process_8": {
+      "pairs": [
+        {
+          "round": 1,
+          "pure_off_over_on": 1.0041015529228818,
+          "export_off_over_on": 1.0043478657355152
+        }
+      ],
+      "median_pure_off_over_on": 1.0041015529228818,
+      "median_export_off_over_on": 1.0043478657355152
+    }
+  },
+  "cases": [
+    {
+      "name": "normal_process_2",
+      "backend": "gpu",
+      "workers": 2,
+      "executor": "process",
+      "batch_size": 1,
+      "wait_us": 0,
+      "cubin": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin"
+    },
+    {
+      "name": "normal_process_4",
+      "backend": "gpu",
+      "workers": 4,
+      "executor": "process",
+      "batch_size": 1,
+      "wait_us": 0,
+      "cubin": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin"
+    },
+    {
+      "name": "normal_process_8",
+      "backend": "gpu",
+      "workers": 8,
+      "executor": "process",
+      "batch_size": 1,
+      "wait_us": 0,
+      "cubin": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin"
+    }
+  ],
+  "gpu_uuid": "GPU-668d57c6-b078-d1aa-4457-7c747b4dbf13",
+  "manifest_sha256": "ef10675808c226f2882a3a05eb8158561bb11de21f3c5ad5e3ba4b58d5c4793f",
+  "binary_sha256": "506c009aef76e7b90348e460842e6141af6247d56484178d6fc7504cec51198b",
+  "cubin_sha256": "0ae01b1458fbc043e02460e2d248c8694a7893c08eef28012dcae1f5bf85b454"
+}

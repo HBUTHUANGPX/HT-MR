@@ -1,0 +1,48 @@
+[2026-12-03 16:06:45.317 Control 521038] Starting control daemon using socket /tmp/umr-mps-h694kpff/p/control
+[2026-12-03 16:06:45.317 Control 521038] To connect CUDA applications to this daemon, set env CUDA_MPS_PIPE_DIRECTORY=/tmp/umr-mps-h694kpff/p
+[2026-12-03 16:06:45.317 Control 521038] CUDA MPS Control binary version: 13000
+[2026-12-03 16:06:45.318 Control 521038] Accepting connection...
+[2026-12-03 16:06:45.318 Control 521038] NEW UI
+[2026-12-03 16:06:45.318 Control 521038] Cmd:get_server_list
+[2026-12-03 16:06:45.318 Control 521038] UI closed
+[2026-12-03 16:06:51.100 Control 521038] Accepting connection...
+[2026-12-03 16:06:51.100 Control 521038] User did not send valid credentials
+[2026-12-03 16:06:51.100 Control 521038] Accepting connection...
+[2026-12-03 16:06:51.100 Control 521038] NEW CLIENT 521061 from user 1000: Server is not ready, push client to pending list
+[2026-12-03 16:06:51.101 Control 521038] Accepting connection...
+[2026-12-03 16:06:51.101 Control 521038] User did not send valid credentials
+[2026-12-03 16:06:51.101 Control 521038] Accepting connection...
+[2026-12-03 16:06:51.101 Control 521038] NEW CLIENT 521063 from user 1000: Server is not ready, push client to pending list
+[2026-12-03 16:06:51.101 Control 521071] Starting new server 521071 for user 1000
+[2026-12-03 16:06:51.102 Control 521038] Accepting connection...
+[2026-12-03 16:06:51.212 Control 521038] NEW SERVER 521071: Ready
+[2026-12-03 16:06:51.238 Control 521038] Accepting connection...
+[2026-12-03 16:06:51.239 Control 521038] NEW CLIENT 521063 from user 1000: Server already exists
+[2026-12-03 16:06:51.244 Control 521038] Accepting connection...
+[2026-12-03 16:06:51.244 Control 521038] NEW CLIENT 521061 from user 1000: Server already exists
+[2026-12-03 16:07:08.999 Control 521038] Accepting connection...
+[2026-12-03 16:07:08.999 Control 521038] NEW UI
+[2026-12-03 16:07:08.999 Control 521038] Cmd:get_server_list
+[2026-12-03 16:07:08.999 Control 521038] 521071
+[2026-12-03 16:07:08.999 Control 521038] UI closed
+[2026-12-03 16:07:09.000 Control 521038] Accepting connection...
+[2026-12-03 16:07:09.000 Control 521038] NEW UI
+[2026-12-03 16:07:09.000 Control 521038] Cmd:get_client_list 521071
+[2026-12-03 16:07:09.000 Control 521038] 521063
+[2026-12-03 16:07:09.000 Control 521038] 521061
+[2026-12-03 16:07:09.000 Control 521038] UI closed
+[2026-12-03 16:08:45.590 Control 521038] Accepting connection...
+[2026-12-03 16:08:45.590 Control 521038] NEW UI
+[2026-12-03 16:08:45.590 Control 521038] Cmd:get_server_list
+[2026-12-03 16:08:45.590 Control 521038] 521071
+[2026-12-03 16:08:45.590 Control 521038] UI closed
+[2026-12-03 16:08:45.591 Control 521038] Accepting connection...
+[2026-12-03 16:08:45.591 Control 521038] NEW UI
+[2026-12-03 16:08:45.591 Control 521038] Cmd:get_client_list 521071
+[2026-12-03 16:08:45.591 Control 521038] UI closed
+[2026-12-03 16:08:45.592 Control 521038] Accepting connection...
+[2026-12-03 16:08:45.592 Control 521038] NEW UI
+[2026-12-03 16:08:45.592 Control 521038] Cmd:quit
+[2026-12-03 16:08:45.592 Control 521038] Try shutting down server 521071, backoff is disabled
+[2026-12-03 16:08:45.636 Control 521038] Server 521071 exited with status 0
+[2026-12-03 16:08:45.636 Control 521038] Exit with status 0

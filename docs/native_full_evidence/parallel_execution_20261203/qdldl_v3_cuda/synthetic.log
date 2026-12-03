@@ -1,0 +1,2 @@
+["/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v3_validation_20261203/artifacts/synthetic", "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v3_validation_20261203/artifacts/qdldl_solve.cubin"]
+Exact requests=170 batches=48 max_batch=4 factor_cache_hits=138

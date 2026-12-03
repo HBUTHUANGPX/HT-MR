@@ -1,0 +1,288 @@
+Start testing: Dec 03 14:17 CST
+----------------------------------------------------------
+1/18 Testing: mujoco_native_fk
+1/18 Test: mujoco_native_fk
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-probe-mujoco"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"mujoco_native_fk" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+MuJoCo=3.3.7 site=1,0,1
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"mujoco_native_fk" end time: Dec 03 14:17 CST
+"mujoco_native_fk" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/18 Testing: aten_native_cpu_cuda
+2/18 Test: aten_native_cpu_cuda
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-probe-aten"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"aten_native_cpu_cuda" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+ATen CPU/CUDA native matrix probe passed
+<end of output>
+Test time =   0.41 sec
+----------------------------------------------------------
+Test Passed.
+"aten_native_cpu_cuda" end time: Dec 03 14:17 CST
+"aten_native_cpu_cuda" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/18 Testing: deployment_trace_filter
+3/18 Test: deployment_trace_filter
+Command: "/usr/bin/bash" "/home/sunteng/HPXLoco_ht/native_full_20261201/native/tests/check_trace_filter.sh"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"deployment_trace_filter" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"deployment_trace_filter" end time: Dec 03 14:17 CST
+"deployment_trace_filter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/18 Testing: solver_abi
+4/18 Test: solver_abi
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-solver-abi"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"solver_abi" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"solver_abi" end time: Dec 03 14:17 CST
+"solver_abi" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/18 Testing: legacy_core_errors
+5/18 Test: legacy_core_errors
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-legacy-core"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"legacy_core_errors" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+
+thread '<unnamed>' (501574) panicked at src/lib.rs:15:117:
+called `Result::unwrap()` on an `Err` value: BadInputData("Constraint dimensions inconsistent with size of cones")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+{"infeasible_status":"CoreFailed","constructor_error":"Clarabel core constructor failed"}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"legacy_core_errors" end time: Dec 03 14:17 CST
+"legacy_core_errors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/18 Testing: cache-reset-reuse
+6/18 Test: cache-reset-reuse
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-cache-reuse"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"cache-reset-reuse" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+cache reset/reuse exact checks passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"cache-reset-reuse" end time: Dec 03 14:17 CST
+"cache-reset-reuse" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/18 Testing: frame-cache-final-pose
+7/18 Test: frame-cache-final-pose
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-frame-cache-reuse"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"frame-cache-final-pose" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+frame final-pose scratch checks passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"frame-cache-final-pose" end time: Dec 03 14:17 CST
+"frame-cache-final-pose" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/18 Testing: sparse_input_validation
+8/18 Test: sparse_input_validation
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-sparse-validation"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"sparse_input_validation" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"sparse_input_validation" end time: Dec 03 14:17 CST
+"sparse_input_validation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/18 Testing: prepared_source_contacts
+9/18 Test: prepared_source_contacts
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-prepared-source-contacts"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"prepared_source_contacts" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+{"exact":true,"cases":241}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"prepared_source_contacts" end time: Dec 03 14:17 CST
+"prepared_source_contacts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/18 Testing: local_region_calibration_boundaries
+10/18 Test: local_region_calibration_boundaries
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-local-regions"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"local_region_calibration_boundaries" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"local_region_calibration_boundaries" end time: Dec 03 14:17 CST
+"local_region_calibration_boundaries" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/18 Testing: native-process
+11/18 Test: native-process
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-process"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"native-process" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+native_process_cases=7 passed
+<end of output>
+Test time =   1.86 sec
+----------------------------------------------------------
+Test Passed.
+"native-process" end time: Dec 03 14:17 CST
+"native-process" time elapsed: 00:00:01
+----------------------------------------------------------
+
+12/18 Testing: native-soma-invalid-shapes
+12/18 Test: native-soma-invalid-shapes
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-soma-quaternion" "--invalid-shapes"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"native-soma-invalid-shapes" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"native-soma-invalid-shapes" end time: Dec 03 14:17 CST
+"native-soma-invalid-shapes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/18 Testing: viser-buffer-invariants
+13/18 Test: viser-buffer-invariants
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-viser-buffer"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"viser-buffer-invariants" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+nested atomic, replay marker, live props and binary lifetime passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"viser-buffer-invariants" end time: Dec 03 14:17 CST
+"viser-buffer-invariants" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/18 Testing: viser-render-requests
+14/18 Test: viser-render-requests
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-viser-render-requests"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"viser-render-requests" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+render correlation, duplicate responses, disconnect and shutdown passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"viser-render-requests" end time: Dec 03 14:17 CST
+"viser-render-requests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/18 Testing: viser-tasks
+15/18 Test: viser-tasks
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-viser-tasks"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"viser-tasks" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+bounded callback workers, queued completion, exceptions and shutdown passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"viser-tasks" end time: Dec 03 14:17 CST
+"viser-tasks" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/18 Testing: batch_executor
+16/18 Test: batch_executor
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-batch-executor"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"batch_executor" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"batch_executor" end time: Dec 03 14:17 CST
+"batch_executor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/18 Testing: gpu_coordinator_host
+17/18 Test: gpu_coordinator_host
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-gpu-coordinator-host"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"gpu_coordinator_host" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+Passed initialization recovery and 864 tagged host requests. Peak simulated submissions: 4
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"gpu_coordinator_host" end time: Dec 03 14:17 CST
+"gpu_coordinator_host" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/18 Testing: normal_backend_scope
+18/18 Test: normal_backend_scope
+Command: "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-normal-backend"
+Directory: /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build
+"normal_backend_scope" start time: Dec 03 14:17 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"normal_backend_scope" end time: Dec 03 14:17 CST
+"normal_backend_scope" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 03 14:17 CST

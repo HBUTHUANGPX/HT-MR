@@ -1,0 +1,6 @@
+{
+  "artifacts/qdldl_solve.cubin": "48c59dc76ca0f075591684204191325132252477d936f77d2fd63d26d588c720",
+  "artifacts/libumr_qdldl_probe.so": "b25cd254249a450f2abbf7a0cf855baa004e7f7c180effda54a4c0b199f24ad7",
+  "artifacts/libumr_clarabel_gpu_v5.so": "f5e0949e32795c84172dc416b17ad46561af94e97f5d22ff51f5106194b9235e",
+  "stage/target/release/umr-clarabel-runtime": "3b035ae32a4405862a628d5ea01c72948a5bcdf63aa2219f6538e9f953a7dece"
+}

@@ -1,0 +1,1804 @@
+{
+  "process": {
+    "source_batch_diagnostics": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/process/configs/unitree_g1/clip_1.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/process/configs/unitree_g1/clip_0.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ]
+    },
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "a927bd9d3f9e12ec3d4252d969eeddaa7a0c1d8f7a9f7172bc33cef76bb22b40"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "e4bf266d72afa91bd92cc0bafc8fb90f750a26367eca25ac3a4e5055a3448c33"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": true,
+      "source_batch_audit": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        }
+      ],
+      "source_executor": "process",
+      "source_in_parent_process": false,
+      "cpu_executor": "process",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 1,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npz",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 3,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/process/out/unitree_g1/batch_events.59e7ac305bd424d723d6dadca06144c6.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/process/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.355323128,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1214104,
+          "queue_seconds": 0.000113997
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/process/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.30747304,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1218392,
+          "queue_seconds": 0.000110808
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/process/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/process/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": null,
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/process/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/process/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "thread": {
+    "source_batch_diagnostics": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/thread/configs/unitree_g1/clip_1.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/thread/configs/unitree_g1/clip_0.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ]
+    },
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "a927bd9d3f9e12ec3d4252d969eeddaa7a0c1d8f7a9f7172bc33cef76bb22b40"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "e4bf266d72afa91bd92cc0bafc8fb90f750a26367eca25ac3a4e5055a3448c33"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "source_batch_audit": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        }
+      ],
+      "source_executor": "process",
+      "source_in_parent_process": false,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 1,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 3,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/thread/out/unitree_g1/batch_events.e905542f64c68194b1f9c33851680d95.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/thread/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.187206771,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1210026,
+          "queue_seconds": 0.000115977
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/thread/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.683666968,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1214314,
+          "queue_seconds": 8.76e-06
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/thread/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/thread/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": null,
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/thread/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/thread/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "source_thread_process": {
+    "source_batch_diagnostics": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_process/configs/unitree_g1/clip_1.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_process/configs/unitree_g1/clip_0.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ]
+    },
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "a927bd9d3f9e12ec3d4252d969eeddaa7a0c1d8f7a9f7172bc33cef76bb22b40"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "e4bf266d72afa91bd92cc0bafc8fb90f750a26367eca25ac3a4e5055a3448c33"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": true,
+      "source_batch_audit": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        }
+      ],
+      "source_executor": "thread",
+      "source_in_parent_process": true,
+      "cpu_executor": "process",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 2,
+      "source_feature_workers_per_gpu": 2,
+      "source_feature_cache_format": "npz",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 4,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_process/out/unitree_g1/batch_events.47c57accbddd2f96a3b7c065cfe36c97.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_process/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.379577404,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1214328,
+          "queue_seconds": 0.000138742
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_process/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.375724294,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1218616,
+          "queue_seconds": 9.1836e-05
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_process/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_process/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": null,
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_process/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_process/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "source_thread_thread": {
+    "source_batch_diagnostics": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_thread/configs/unitree_g1/clip_1.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_thread/configs/unitree_g1/clip_0.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ]
+    },
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "a927bd9d3f9e12ec3d4252d969eeddaa7a0c1d8f7a9f7172bc33cef76bb22b40"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "e4bf266d72afa91bd92cc0bafc8fb90f750a26367eca25ac3a4e5055a3448c33"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "source_batch_audit": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        }
+      ],
+      "source_executor": "thread",
+      "source_in_parent_process": true,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 2,
+      "source_feature_workers_per_gpu": 2,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 4,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_thread/out/unitree_g1/batch_events.10fc834517daab46dd91bc3c859b36dd.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_thread/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.853981834,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1210250,
+          "queue_seconds": 0.000100949
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_thread/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.734322997,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1214538,
+          "queue_seconds": 0.000110472
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_thread/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_thread/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": null,
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_thread/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_thread/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "gpu": {
+    "source_batch_diagnostics": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/gpu/configs/unitree_g1/clip_1.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/gpu/configs/unitree_g1/clip_0.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ]
+    },
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "a927bd9d3f9e12ec3d4252d969eeddaa7a0c1d8f7a9f7172bc33cef76bb22b40"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "e4bf266d72afa91bd92cc0bafc8fb90f750a26367eca25ac3a4e5055a3448c33"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "source_batch_audit": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        }
+      ],
+      "source_executor": "process",
+      "source_in_parent_process": false,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "gpu_normal_jacobian": {
+        "requests": 72,
+        "batches": 72,
+        "slots": 29952,
+        "device": 0,
+        "max_requests_per_batch": 1,
+        "per_stream_requests": [
+          72
+        ],
+        "per_stream_batches": [
+          72
+        ]
+      },
+      "source_feature_feeders": 1,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 3,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/gpu/out/unitree_g1/batch_events.5a4b5beccfb394908053978414e540dd.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/gpu/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.236729459,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1209978,
+          "queue_seconds": 0.000107346
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/gpu/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.730720867,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1214266,
+          "queue_seconds": 8.1723e-05
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/gpu/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/gpu/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": null,
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/gpu/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/gpu/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "source_thread_gpu": {
+    "source_batch_diagnostics": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_gpu/configs/unitree_g1/clip_1.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_gpu/configs/unitree_g1/clip_0.source.log": [
+        {
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "oom": [],
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      ]
+    },
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "a927bd9d3f9e12ec3d4252d969eeddaa7a0c1d8f7a9f7172bc33cef76bb22b40"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "e4bf266d72afa91bd92cc0bafc8fb90f750a26367eca25ac3a4e5055a3448c33"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "source_batch_audit": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "lines": [
+            "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+            "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0"
+          ]
+        }
+      ],
+      "source_executor": "thread",
+      "source_in_parent_process": true,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "gpu_normal_jacobian": {
+        "requests": 72,
+        "batches": 72,
+        "slots": 29952,
+        "device": 0,
+        "max_requests_per_batch": 1,
+        "per_stream_requests": [
+          72
+        ],
+        "per_stream_batches": [
+          72
+        ]
+      },
+      "source_feature_feeders": 2,
+      "source_feature_workers_per_gpu": 2,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 4,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_gpu/out/unitree_g1/batch_events.67f0ad631032ed424d403d9c3290b768.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_gpu/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.795977098,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1210202,
+          "queue_seconds": 0.000102498
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_gpu/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.752740856,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1214490,
+          "queue_seconds": 0.000111781
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_gpu/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_gpu/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": null,
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_gpu/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_batch_audit_short/source_thread_gpu/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  }
+}

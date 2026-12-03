@@ -1,0 +1,19 @@
+{
+  "pid": 520355,
+  "remote_output": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/gpu_tail_20261203",
+  "observed_status": "waiting_for_formal_matrix",
+  "cuda_started": false,
+  "local_validation": {
+    "unit_test_methods": 2,
+    "covered": [
+      "failed predecessor blocks all artifacts/children",
+      "successful predecessor freezes binary and exact report",
+      "duplicate evidence refused",
+      "timeout terminates process group and retains failure report"
+    ]
+  },
+  "source_sha256": {
+    "scripts/benchmarks/native_workflow/run_gpu_tail_validation.py": "e6754ec49ec311e477c2fc2740a75e900b5c6551be390111112a0ec068ffd721",
+    "scripts/benchmarks/native_workflow/check_gpu_tail_runner.py": "88e6c9df63e38161f8634855f7b7b59b908ffd9f70e9315c9480152197e5a9ec"
+  }
+}

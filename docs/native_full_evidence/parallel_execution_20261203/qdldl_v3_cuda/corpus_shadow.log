@@ -1,0 +1,44 @@
+["/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python", "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v34_source/scripts/check_solver.py", "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v3_validation_20261203/stage/target/release/umr-clarabel-runtime", "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v3_validation_20261203/corpus_shadow.json", "/home/sunteng/HPXLoco_ht/lafan-adapters/umr_engineering/phase3_research/qps.pkl"]
+qdldl_progress=100/3964
+qdldl_progress=200/3964
+qdldl_progress=300/3964
+qdldl_progress=400/3964
+qdldl_progress=500/3964
+qdldl_progress=600/3964
+qdldl_progress=700/3964
+qdldl_progress=800/3964
+qdldl_progress=900/3964
+qdldl_progress=1000/3964
+qdldl_progress=1100/3964
+qdldl_progress=1200/3964
+qdldl_progress=1300/3964
+qdldl_progress=1400/3964
+qdldl_progress=1500/3964
+qdldl_progress=1600/3964
+qdldl_progress=1700/3964
+qdldl_progress=1800/3964
+qdldl_progress=1900/3964
+qdldl_progress=2000/3964
+qdldl_progress=2100/3964
+qdldl_progress=2200/3964
+qdldl_progress=2300/3964
+qdldl_progress=2400/3964
+qdldl_progress=2500/3964
+qdldl_progress=2600/3964
+qdldl_progress=2700/3964
+qdldl_progress=2800/3964
+qdldl_progress=2900/3964
+qdldl_progress=3000/3964
+qdldl_progress=3100/3964
+qdldl_progress=3200/3964
+qdldl_progress=3300/3964
+qdldl_progress=3400/3964
+qdldl_progress=3500/3964
+qdldl_progress=3600/3964
+qdldl_progress=3700/3964
+qdldl_progress=3800/3964
+qdldl_progress=3900/3964
+qdldl_qps=3964 total_qps=3964
+qdldl_gpu mode=oracle batch_launches=10522 solve_calls=309916 solve_elements=75178343 solve_mismatches=0 refinement_residual_calls=309916 refinement_residual_elements=75178343 refinement_residual_mismatches=0 factor_calls=53535 factor_words=233041931 factor_mismatches=0
+qdldl_factor_cache hits=256381 misses=53535 bypass=0
+{"cases": 3964, "exact": true, "differences": [], "corpus_sha256": "325727b5379aea1c8f78107e4cfa93b90f99225683527d64096fa82c8508efd2", "scope": "independent QP replay; not native trajectory state-machine acceptance"}

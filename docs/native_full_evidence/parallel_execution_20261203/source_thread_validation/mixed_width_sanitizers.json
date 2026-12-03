@@ -1,0 +1,17 @@
+{
+  "asan": {
+    "exit_code": 0,
+    "stdout": "Passed initialization recovery, mixed-width rejection and 867 tagged host requests. Peak simulated submissions: 4\n",
+    "stderr": ""
+  },
+  "tsan": {
+    "exit_code": 0,
+    "stdout": "Passed initialization recovery, mixed-width rejection and 867 tagged host requests. Peak simulated submissions: 4\n",
+    "stderr": ""
+  },
+  "scope": "Host coordinator mock only; not CUDA device or third-party runtime race proof",
+  "sources": {
+    "native/tests/gpu_coordinator_host.cpp": "7682b3a45721d84263deea2a2a1e92b930875391ff4a997ffd04ca022785c0f5",
+    "native/src/gpu_coordinator.cpp": "5f931d89f00a67bab945d602eb778128224bd4f7c10cd49fe738c03f46599fe6"
+  }
+}

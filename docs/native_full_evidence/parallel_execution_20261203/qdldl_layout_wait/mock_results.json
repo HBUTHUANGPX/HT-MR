@@ -1,0 +1,47 @@
+{
+  "scope": "host CUDA mock, not device or performance acceptance",
+  "compiler_flags": [
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-ffp-contract=off"
+  ],
+  "cases": [
+    {
+      "version": "v4",
+      "scalar_blocks": true,
+      "blocking_event": false,
+      "exit": 0,
+      "requests": 16,
+      "batches": 3,
+      "max_batch": 8
+    },
+    {
+      "version": "v4",
+      "scalar_blocks": true,
+      "blocking_event": true,
+      "exit": 0,
+      "requests": 16,
+      "batches": 3,
+      "max_batch": 8
+    },
+    {
+      "version": "v5",
+      "blocking_event": true,
+      "exit": 0,
+      "requests": 16,
+      "batches": 4,
+      "max_batch": 5
+    }
+  ],
+  "result": "8 branch cases, all trace/state bits exact, concurrent requests passed",
+  "tsan": {
+    "version": "v5",
+    "blocking_event": true,
+    "exit": 0,
+    "requests": 16,
+    "batches": 2,
+    "max_batch": 8,
+    "log": "v5_event_tsan.log"
+  }
+}

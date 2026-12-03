@@ -1,0 +1,279 @@
+{
+  "binary_sha256": "dbfeb3f0aec1de36a1255ff460b36317bd29903114e7db4dc72c5682a335eb5a",
+  "outputs": {
+    "first_unitree_g1.npz": {
+      "exact": true,
+      "fields": {
+        "fps": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "frame_ids": {
+          "exact": true,
+          "dtype": "int32",
+          "shape": [
+            12
+          ]
+        },
+        "ground_z": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "qpos": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            12,
+            36
+          ]
+        },
+        "robot_joint_names": {
+          "exact": true,
+          "dtype": "object",
+          "shape": [
+            29
+          ]
+        },
+        "robot_name": {
+          "exact": true,
+          "dtype": "<U10",
+          "shape": []
+        },
+        "robot_xml": {
+          "exact": true,
+          "dtype": "<U81",
+          "shape": []
+        },
+        "smpl_scale": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "source_data": {
+          "exact": true,
+          "dtype": "<U96",
+          "shape": []
+        },
+        "source_format": {
+          "exact": true,
+          "dtype": "<U9",
+          "shape": []
+        },
+        "source_sequence_key": {
+          "exact": true,
+          "dtype": "<U5",
+          "shape": []
+        },
+        "zero_source_finger_pose": {
+          "exact": true,
+          "dtype": "bool",
+          "shape": [
+            1
+          ]
+        }
+      },
+      "output_sha256": "09f6dace1b51ecae9324a153367f7132aa7eec412d2fb389eddc680f3284de75"
+    },
+    "second_unitree_g1.npz": {
+      "exact": true,
+      "fields": {
+        "fps": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "frame_ids": {
+          "exact": true,
+          "dtype": "int32",
+          "shape": [
+            7
+          ]
+        },
+        "ground_z": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "qpos": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            7,
+            36
+          ]
+        },
+        "robot_joint_names": {
+          "exact": true,
+          "dtype": "object",
+          "shape": [
+            29
+          ]
+        },
+        "robot_name": {
+          "exact": true,
+          "dtype": "<U10",
+          "shape": []
+        },
+        "robot_xml": {
+          "exact": true,
+          "dtype": "<U82",
+          "shape": []
+        },
+        "smpl_scale": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "source_data": {
+          "exact": true,
+          "dtype": "<U97",
+          "shape": []
+        },
+        "source_format": {
+          "exact": true,
+          "dtype": "<U9",
+          "shape": []
+        },
+        "source_sequence_key": {
+          "exact": true,
+          "dtype": "<U6",
+          "shape": []
+        },
+        "zero_source_finger_pose": {
+          "exact": true,
+          "dtype": "bool",
+          "shape": [
+            1
+          ]
+        }
+      },
+      "output_sha256": "d053ab7ca6405a3c9aae10e8894190a8f929f00d76a1616669f8ff9d0d05df9f"
+    }
+  },
+  "process": {
+    "command": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-native",
+      "batch",
+      "--root",
+      "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+      "--config",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/batch_regression_20261202_direct1/config.json",
+      "--batch-config",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/production_cli_regression/process/batch.json"
+    ],
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/batch_regression_20261202_direct1/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 1,
+      "persistent_workers": true,
+      "cpu_executor": "process",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [],
+      "decoupled_source_preprocess": false,
+      "source_feature_feeders": 0,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npz",
+      "stream_chunk_frames": 5,
+      "max_inflight_tasks": null,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/production_cli_regression/process/out/unitree_g1/batch_events.9a5054a904b0f835782513322912a3bb.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/batch_regression_20261202_direct1/inputs/first.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/production_cli_regression/process/out/unitree_g1/first_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.81188363,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": null,
+          "queue_seconds": 0.0
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/batch_regression_20261202_direct1/inputs/second.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/production_cli_regression/process/out/unitree_g1/second_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.125121735,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": null,
+          "queue_seconds": 0.0
+        }
+      ]
+    }
+  },
+  "thread": {
+    "command": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-native",
+      "batch",
+      "--root",
+      "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+      "--config",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/batch_regression_20261202_direct1/config.json",
+      "--batch-config",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/production_cli_regression/thread/batch.json"
+    ],
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/batch_regression_20261202_direct1/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [],
+      "decoupled_source_preprocess": false,
+      "source_feature_feeders": 0,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npz",
+      "stream_chunk_frames": 5,
+      "max_inflight_tasks": null,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/production_cli_regression/thread/out/unitree_g1/batch_events.dbf08ae0366e4bc25dd17512a22c911c.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/batch_regression_20261202_direct1/inputs/first.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/production_cli_regression/thread/out/unitree_g1/first_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.784218018,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": null,
+          "queue_seconds": 0.0
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/batch_regression_20261202_direct1/inputs/second.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/production_cli_regression/thread/out/unitree_g1/second_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.635048886,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": null,
+          "queue_seconds": 0.0
+        }
+      ]
+    }
+  }
+}

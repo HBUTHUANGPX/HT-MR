@@ -1,0 +1,12 @@
+{
+  "idle": true,
+  "private_services_and_clients_exited": true,
+  "lock_acquired": true,
+  "checked_unix": 1796291901.863795,
+  "script_sha256": {
+    "run_mps_matrix.py": "e4f1020d1293f1ff2955350a913c5e78101230bb9a50012bf3bf6f6bc8d348e4",
+    "measure_parallel_backends.py": "33bdff05a061841fda6807dfb2592eeea2d3f92e87e00f00ea009fba1d8dff74",
+    "check_mps_cleanup.py": "6d826b5aa7bf7a4fb8e8c433112a3100d1c5d24f6c6bc3ef63a4af8a1cd1cc2c",
+    "test_mps_cleanup.py": "ce10b0ca6d53212aebf432dc13ef4b8d972bfd9dfc5ec8c7b9824ba34f1e3138"
+  }
+}

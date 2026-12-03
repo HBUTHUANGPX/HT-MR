@@ -1,0 +1,272 @@
+{
+  "implicit": {
+    "error": "fused v4 runtime requires explicit backend=fused-v4; CPU label would be misleading",
+    "request_wall_seconds": 0.0007317400304600596
+  },
+  "wrong_batch": {
+    "error": "fused-v4 request batch_size differs from fixed runtime capacity",
+    "request_wall_seconds": 8.783803787082434e-05
+  },
+  "wrong_wait": {
+    "error": "fused-v4 currently requires wait_us=10 and streams=1",
+    "request_wall_seconds": 4.716904368251562e-05
+  },
+  "wrong_cubin": {
+    "error": "fused-v4 request CUBIN must match explicit runtime CUBIN",
+    "request_wall_seconds": 3.990402910858393e-05
+  },
+  "warm": {
+    "report": {
+      "fused_batch_capacity": 1,
+      "fused_wait_us": 10,
+      "solver_backend": "fused-v4",
+      "backend_initialization_seconds": 0.126211058,
+      "jobs": [
+        {
+          "id": "warm",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 8.117240742,
+          "completion_seconds": 8.117446807,
+          "log": "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=2 device=cuda:0\n[NativeRetarget] solving 2 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_short/warm/fused_v4_regression.npz\n"
+        }
+      ],
+      "wall_seconds": 8.117715211,
+      "pure_batch_seconds": 5.280745998,
+      "scheduling": "prepared waves; pure sums wave wall times; no sum of worker times",
+      "fused_v4": {
+        "requests": 1447,
+        "batches": 1447,
+        "cache_hits": 954,
+        "shadow_requests": 0,
+        "replace_requests": 1447,
+        "failures": 0,
+        "lifetime_max_batch": 1
+      },
+      "request_wall_seconds": 8.244217688916251
+    },
+    "parity": {
+      "exact": true,
+      "fields": {
+        "fps": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "frame_ids": {
+          "exact": true,
+          "dtype": "int32",
+          "shape": [
+            2
+          ]
+        },
+        "ground_z": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "qpos": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            2,
+            36
+          ]
+        },
+        "robot_joint_names": {
+          "exact": true,
+          "dtype": "object",
+          "shape": [
+            29
+          ]
+        },
+        "robot_name": {
+          "exact": true,
+          "dtype": "<U10",
+          "shape": []
+        },
+        "robot_xml": {
+          "exact": true,
+          "dtype": "<U84",
+          "shape": []
+        },
+        "smpl_scale": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "source_data": {
+          "exact": true,
+          "dtype": "<U66",
+          "shape": []
+        },
+        "source_format": {
+          "exact": true,
+          "dtype": "<U9",
+          "shape": []
+        },
+        "source_sequence_key": {
+          "exact": true,
+          "dtype": "<U6",
+          "shape": []
+        },
+        "zero_source_finger_pose": {
+          "exact": true,
+          "dtype": "bool",
+          "shape": [
+            1
+          ]
+        }
+      },
+      "output_sha256": "eb329e5b8b46ebc46454f5d6cef6bed104fe247a87f79653b7520351c20d5fe0"
+    }
+  },
+  "second": {
+    "report": {
+      "fused_batch_capacity": 1,
+      "fused_wait_us": 10,
+      "solver_backend": "fused-v4",
+      "backend_initialization_seconds": 1.4812e-05,
+      "jobs": [
+        {
+          "id": "second",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 7.71504389,
+          "completion_seconds": 7.715189023,
+          "log": "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=2 device=cuda:0\n[NativeRetarget] solving 2 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_short/second/fused_v4_regression.npz\n"
+        }
+      ],
+      "wall_seconds": 7.715344014,
+      "pure_batch_seconds": 5.407794575,
+      "scheduling": "prepared waves; pure sums wave wall times; no sum of worker times",
+      "fused_v4": {
+        "requests": 1447,
+        "batches": 1447,
+        "cache_hits": 954,
+        "shadow_requests": 0,
+        "replace_requests": 1447,
+        "failures": 0,
+        "lifetime_max_batch": 1
+      },
+      "request_wall_seconds": 7.715651147998869
+    },
+    "parity": {
+      "exact": true,
+      "fields": {
+        "fps": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "frame_ids": {
+          "exact": true,
+          "dtype": "int32",
+          "shape": [
+            2
+          ]
+        },
+        "ground_z": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "qpos": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            2,
+            36
+          ]
+        },
+        "robot_joint_names": {
+          "exact": true,
+          "dtype": "object",
+          "shape": [
+            29
+          ]
+        },
+        "robot_name": {
+          "exact": true,
+          "dtype": "<U10",
+          "shape": []
+        },
+        "robot_xml": {
+          "exact": true,
+          "dtype": "<U84",
+          "shape": []
+        },
+        "smpl_scale": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "source_data": {
+          "exact": true,
+          "dtype": "<U66",
+          "shape": []
+        },
+        "source_format": {
+          "exact": true,
+          "dtype": "<U9",
+          "shape": []
+        },
+        "source_sequence_key": {
+          "exact": true,
+          "dtype": "<U6",
+          "shape": []
+        },
+        "zero_source_finger_pose": {
+          "exact": true,
+          "dtype": "bool",
+          "shape": [
+            1
+          ]
+        }
+      },
+      "output_sha256": "eb329e5b8b46ebc46454f5d6cef6bed104fe247a87f79653b7520351c20d5fe0"
+    }
+  },
+  "zero_actual_gpu_work": {
+    "fused_batch_capacity": 1,
+    "fused_wait_us": 10,
+    "solver_backend": "fused-v4",
+    "backend_initialization_seconds": 1.0212e-05,
+    "jobs": [
+      {
+        "id": "bad",
+        "code": 1,
+        "error": "unrecognized arguments: --invalid",
+        "wall_seconds": 0.000404104,
+        "completion_seconds": 0.000488682,
+        "log": ""
+      }
+    ],
+    "wall_seconds": 0.00054977,
+    "pure_batch_seconds": 2.64e-07,
+    "scheduling": "prepared waves; pure sums wave wall times; no sum of worker times",
+    "fused_v4": {
+      "requests": 0,
+      "batches": 0,
+      "cache_hits": 0,
+      "shadow_requests": 0,
+      "replace_requests": 0,
+      "failures": 0,
+      "lifetime_max_batch": 1
+    },
+    "error": "fused-v4 request did not exclusively execute successful GPU replacement work",
+    "request_wall_seconds": 0.0007876650197431445
+  }
+}

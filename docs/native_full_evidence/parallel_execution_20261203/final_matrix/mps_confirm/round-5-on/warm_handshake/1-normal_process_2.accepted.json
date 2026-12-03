@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "case": "normal_process_2",
+  "driver_pids": [
+    521061,
+    521063
+  ],
+  "clients_by_server": {
+    "521071": [
+      521063,
+      521061
+    ]
+  }
+}

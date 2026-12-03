@@ -1,0 +1,6 @@
+gpu_before {'requests': 32, 'batches': 32, 'slots': 13312, 'lifetime_max_requests_per_batch': 1, 'per_stream_requests': [32], 'per_stream_batches': [32]}
+gpu_after {'requests': 32, 'batches': 32, 'slots': 13312, 'lifetime_max_requests_per_batch': 1, 'per_stream_requests': [32], 'per_stream_batches': [32]}
+streams 1 {'requests': 128, 'batches': 88, 'slots': 53248, 'lifetime_max_requests_per_batch': 2, 'per_stream_requests': [128], 'per_stream_batches': [88]}
+streams 2 {'requests': 128, 'batches': 109, 'slots': 53248, 'lifetime_max_requests_per_batch': 2, 'per_stream_requests': [53, 75], 'per_stream_batches': [50, 59]}
+streams 4 {'requests': 128, 'batches': 121, 'slots': 53248, 'lifetime_max_requests_per_batch': 2, 'per_stream_requests': [29, 35, 35, 29], 'per_stream_batches': [28, 31, 33, 29]}
+Parallel driver failure and recovery checks passed.

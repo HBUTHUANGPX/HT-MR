@@ -1,0 +1,174 @@
+{
+  "archive_url": "https://media.githubusercontent.com/media/ubisoft/ubisoft-laforge-animation-dataset/master/lafan1/lafan1.zip",
+  "archive_sha256": "ea918082b500a5d158e9d3aa39039df04cd42e25f5c02fe8f7e88e8e9365a977",
+  "inputs": [
+    {
+      "file": "aiming1_subject1.bvh",
+      "zip_crc32": "926359ab",
+      "uncompressed_bytes": 5048314,
+      "take": "aiming1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "aiming2_subject3.bvh",
+      "zip_crc32": "ca9eb24f",
+      "uncompressed_bytes": 6452631,
+      "take": "aiming2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "dance1_subject3.bvh",
+      "zip_crc32": "4cbab3f9",
+      "uncompressed_bytes": 2767244,
+      "take": "dance1",
+      "same_take_as_another_subject": true
+    },
+    {
+      "file": "dance2_subject3.bvh",
+      "zip_crc32": "26b33594",
+      "uncompressed_bytes": 4754635,
+      "take": "dance2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "fallAndGetUp1_subject4.bvh",
+      "zip_crc32": "77dec5d2",
+      "uncompressed_bytes": 3569560,
+      "take": "fallAndGetUp1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "fallAndGetUp2_subject3.bvh",
+      "zip_crc32": "8821674a",
+      "uncompressed_bytes": 3460097,
+      "take": "fallAndGetUp2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "fight1_subject5.bvh",
+      "zip_crc32": "18fe8c87",
+      "uncompressed_bytes": 5158340,
+      "take": "fight1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "fightAndSports1_subject4.bvh",
+      "zip_crc32": "f1b63da2",
+      "uncompressed_bytes": 5182580,
+      "take": "fightAndSports1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "ground2_subject3.bvh",
+      "zip_crc32": "e0ab9bfb",
+      "uncompressed_bytes": 3916182,
+      "take": "ground2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "multipleActions1_subject1.bvh",
+      "zip_crc32": "5642addc",
+      "uncompressed_bytes": 3225996,
+      "take": "multipleActions1",
+      "same_take_as_another_subject": true
+    },
+    {
+      "file": "obstacles1_subject1.bvh",
+      "zip_crc32": "fa9c0520",
+      "uncompressed_bytes": 3769976,
+      "take": "obstacles1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "obstacles2_subject1.bvh",
+      "zip_crc32": "84e9c000",
+      "uncompressed_bytes": 5132334,
+      "take": "obstacles2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "obstacles3_subject3.bvh",
+      "zip_crc32": "f19a05a3",
+      "uncompressed_bytes": 2749910,
+      "take": "obstacles3",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "obstacles3_subject4.bvh",
+      "zip_crc32": "332c3d57",
+      "uncompressed_bytes": 2769983,
+      "take": "obstacles3",
+      "same_take_as_another_subject": true
+    },
+    {
+      "file": "obstacles4_subject2.bvh",
+      "zip_crc32": "8914fe2a",
+      "uncompressed_bytes": 5172837,
+      "take": "obstacles4",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "obstacles5_subject3.bvh",
+      "zip_crc32": "21b10da7",
+      "uncompressed_bytes": 5167127,
+      "take": "obstacles5",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "obstacles6_subject1.bvh",
+      "zip_crc32": "30db7723",
+      "uncompressed_bytes": 5332973,
+      "take": "obstacles6",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "pushAndFall1_subject4.bvh",
+      "zip_crc32": "8959404f",
+      "uncompressed_bytes": 3485299,
+      "take": "pushAndFall1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "pushAndStumble1_subject5.bvh",
+      "zip_crc32": "496905ce",
+      "uncompressed_bytes": 4751011,
+      "take": "pushAndStumble1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "run2_subject1.bvh",
+      "zip_crc32": "9bfb189f",
+      "uncompressed_bytes": 5162245,
+      "take": "run2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "sprint1_subject4.bvh",
+      "zip_crc32": "c6c68b17",
+      "uncompressed_bytes": 5757352,
+      "take": "sprint1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "walk1_subject1.bvh",
+      "zip_crc32": "e0f9d028",
+      "uncompressed_bytes": 5471540,
+      "take": "walk1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "walk2_subject4.bvh",
+      "zip_crc32": "49e2bbf9",
+      "uncompressed_bytes": 5008778,
+      "take": "walk2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "file": "walk3_subject3.bvh",
+      "zip_crc32": "4d822478",
+      "uncompressed_bytes": 5205602,
+      "take": "walk3",
+      "same_take_as_another_subject": false
+    }
+  ]
+}

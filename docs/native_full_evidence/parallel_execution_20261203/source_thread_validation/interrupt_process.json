@@ -1,0 +1,11 @@
+{
+  "consumer": "process",
+  "exit_code": -2,
+  "active_children": [],
+  "cache_files": [],
+  "outputs": [
+    "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_interrupt_process/output/unitree_g1/clip_0_unitree_g1.npz"
+  ],
+  "summaries": [],
+  "started_consumers": 1
+}

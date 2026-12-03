@@ -1,0 +1,28 @@
+{
+  "source": {
+    "exit_code": 0,
+    "output": [
+      "Exact reference source cache capture/replay checks passed."
+    ]
+  },
+  "composite": {
+    "exit_code": 0,
+    "output": [
+      "Composite cache asset hashes and stale trajectory rejection passed."
+    ]
+  },
+  "soma": {
+    "exit_code": 0,
+    "output": [
+      "SOMA reference cache provenance checks passed."
+    ]
+  },
+  "batch": {
+    "exit_code": 0,
+    "output": [
+      "process exact for both clips",
+      "thread exact for both clips",
+      "gpu exact for both clips"
+    ]
+  }
+}

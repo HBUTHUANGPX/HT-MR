@@ -1,0 +1,57 @@
+{
+  "machine_lock": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/formal_machine.lock",
+  "matrix_progress": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/progress.json",
+  "cpu_affinity": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "gpu_uuid": "GPU-668d57c6-b078-d1aa-4457-7c747b4dbf13",
+  "python": "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+  "native_binary": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/umr-test-fused-v4-retarget",
+  "harness": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_parallel_backends.py",
+  "manifest": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/manifest_full_source.json",
+  "root": "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+  "native_source": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v34_source/native",
+  "oracle_script": "/home/sunteng/HPXLoco_ht/native_full_20261201/scripts/benchmarks/native_workflow/check_solver.py",
+  "expected_frames": 38793,
+  "variants": [
+    {
+      "name": "v5_cooperative",
+      "version": "v5",
+      "runtime": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203/artifacts/libumr_clarabel_gpu_v5.so",
+      "cubin": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203/artifacts/qdldl_solve.cubin",
+      "probe": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203/artifacts/libumr_qdldl_probe.so",
+      "full_script": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/gpu_tail_20261203/control/check_v5.py",
+      "artifact_directory": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203",
+      "artifact_hashes": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203/artifact_hashes.json"
+    },
+    {
+      "name": "v4_scalar_blocks",
+      "version": "v4",
+      "runtime": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_scalar_blocks_20261203/artifacts/libumr_clarabel_gpu_v4.so",
+      "cubin": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_scalar_blocks_20261203/artifacts/qdldl_solve.cubin",
+      "probe": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_scalar_blocks_20261203/artifacts/libumr_qdldl_probe.so",
+      "full_script": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/gpu_tail_20261203/control/check_v4.py",
+      "artifact_directory": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_scalar_blocks_20261203",
+      "artifact_hashes": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_scalar_blocks_20261203/artifact_hashes.json",
+      "smoke_script": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/gpu_tail_20261203/control/validate_v4.py"
+    },
+    {
+      "name": "v5_blocking_event",
+      "version": "v5",
+      "runtime": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_blocking_20261203/artifacts/libumr_clarabel_gpu_v5.so",
+      "cubin": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_blocking_20261203/artifacts/qdldl_solve.cubin",
+      "probe": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_blocking_20261203/artifacts/libumr_qdldl_probe.so",
+      "full_script": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/gpu_tail_20261203/control/check_v5.py",
+      "artifact_directory": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_blocking_20261203",
+      "artifact_hashes": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_blocking_20261203/artifact_hashes.json",
+      "smoke_script": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/gpu_tail_20261203/control/validate_v5.py"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "screen_sha256": "bed3fd81c1fdce34f9f2c38859fbb3ee86e01b66bd97a9e9f0b709413ec1da7a",
+  "baseline": "process_1",
+  "selection_metric": "pure wall time primary; also retain differing export wall winner",
+  "qualification": "Exploratory selection only; repeat in confirmation.",
+  "groups": {
+    "cpu_process": {
+      "pure_winner": "process_8",
+      "export_winner": "process_8",
+      "screen": {
+        "process_8": {
+          "wall_seconds": 32.48316707694903,
+          "pure_batch_seconds": 30.707250535022467
+        },
+        "process_4": {
+          "wall_seconds": 45.07240594306495,
+          "pure_batch_seconds": 41.78192757500801
+        },
+        "process_2": {
+          "wall_seconds": 76.25984077702742,
+          "pure_batch_seconds": 70.06935024389531
+        },
+        "process_1": {
+          "wall_seconds": 140.72707039897796,
+          "pure_batch_seconds": 128.80103410594165
+        }
+      }
+    },
+    "cpu_thread": {
+      "pure_winner": "thread_8",
+      "export_winner": "thread_8",
+      "screen": {
+        "thread_8": {
+          "wall_seconds": 33.501979841,
+          "pure_batch_seconds": 30.993432342
+        },
+        "thread_4": {
+          "wall_seconds": 45.185366698,
+          "pure_batch_seconds": 41.518710456
+        },
+        "thread_2": {
+          "wall_seconds": 75.939078251,
+          "pure_batch_seconds": 69.60055351599999
+        },
+        "thread_1": {
+          "wall_seconds": 139.251651864,
+          "pure_batch_seconds": 127.53320846
+        }
+      }
+    },
+    "normal_gpu": {
+      "pure_winner": "normal_gpu_8",
+      "export_winner": "normal_gpu_8",
+      "screen": {
+        "normal_gpu_8": {
+          "wall_seconds": 44.11154457,
+          "pure_batch_seconds": 41.780817189
+        },
+        "normal_gpu_4": {
+          "wall_seconds": 57.725919103,
+          "pure_batch_seconds": 54.084777368000005
+        },
+        "normal_gpu_2": {
+          "wall_seconds": 94.237826357,
+          "pure_batch_seconds": 87.939349935
+        },
+        "normal_gpu_1": {
+          "wall_seconds": 164.690639158,
+          "pure_batch_seconds": 152.992995438
+        }
+      }
+    }
+  }
+}

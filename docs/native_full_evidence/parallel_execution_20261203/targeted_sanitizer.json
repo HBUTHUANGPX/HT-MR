@@ -1,0 +1,26 @@
+{
+  "normal_backend-address,undefined": {
+    "code": 0,
+    "stdout": ""
+  },
+  "batch_executor-address,undefined": {
+    "code": 0,
+    "stdout": ""
+  },
+  "normal_backend-thread": {
+    "code": 66,
+    "stdout": "FATAL: ThreadSanitizer: unexpected memory mapping 0x63c3eccb3000-0x63c3eccb6000\n"
+  },
+  "batch_executor-thread": {
+    "code": 66,
+    "stdout": "FATAL: ThreadSanitizer: unexpected memory mapping 0x5ad0d3374000-0x5ad0d3390000\n"
+  },
+  "normal_backend-thread-nopie": {
+    "code": -11,
+    "stdout": ""
+  },
+  "batch_executor-thread-nopie": {
+    "code": 66,
+    "stdout": "FATAL: ThreadSanitizer: unexpected memory mapping 0x700e952ae000-0x700e95700000\n"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "native/clarabel_runtime/experiments/v4/qdldl_probe.cpp": "2a85b44242051dbd31e879c7b6d047815e51c08338eb1dbc3e2a35b54cefb431",
+  "native/clarabel_runtime/experiments/v4/validate_remote.py": "6fca5d4bc4e7fc70a870b80f77991fbb92d3ad98e9de178985fc83c70902f53f",
+  "native/clarabel_runtime/experiments/v4/tests/cuda/cuda.h": "913bfa3452ead67e1ac3a74d589cfdda056da62f8a0735dc96050f2385213c39",
+  "native/clarabel_runtime/experiments/v4/tests/cuda_mock.cpp": "1bfe352563246693110389c6cebdbacbdf2d83835e8f745abd52631409a2d1a6",
+  "native/clarabel_runtime/experiments/v5/qdldl_probe.cpp": "f49943499b0f7ba3a149ea9311bcc74fdda0047fa786738b0d33da7130af5e50",
+  "native/clarabel_runtime/experiments/v5/validate_remote.py": "42877d8da2985ed119d038209010b443f1bb28a26cfbe659742aa41ad8b25084",
+  "native/clarabel_runtime/experiments/v5/tests/cuda/cuda.h": "913bfa3452ead67e1ac3a74d589cfdda056da62f8a0735dc96050f2385213c39",
+  "native/clarabel_runtime/experiments/v5/tests/cuda_mock.cpp": "ddccf7ec076de40a966ef792d9bb25c375802b86be5ff9ca9934f7e5bedd5825"
+}

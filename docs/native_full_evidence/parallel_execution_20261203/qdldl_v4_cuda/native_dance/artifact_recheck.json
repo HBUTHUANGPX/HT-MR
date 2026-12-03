@@ -1,0 +1,9 @@
+{
+  "reason": "Original assertion included ASLR-dependent ldd addresses; numeric result unchanged",
+  "content_hashes_unchanged": true,
+  "only_changed_keys": [
+    "ldd"
+  ],
+  "exact": true,
+  "gpu_execution_verified": true
+}

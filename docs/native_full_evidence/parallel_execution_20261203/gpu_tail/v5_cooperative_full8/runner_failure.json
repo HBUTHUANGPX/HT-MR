@@ -1,0 +1,40 @@
+{
+  "accepted": false,
+  "reason": "Full trajectory wrapper did not publish a report",
+  "stage": {
+    "name": "v5_cooperative_full8",
+    "argv": [
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/gpu_tail_20261203/control/check_v5.py",
+      "--harness",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_parallel_backends.py",
+      "--binary",
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/gpu_tail_20261203/frozen_fused_driver",
+      "--root",
+      "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+      "--manifest",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/manifest_full_source.json",
+      "--runtime",
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203/artifacts/libumr_clarabel_gpu_v5.so",
+      "--cubin",
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203/artifacts/qdldl_solve.cubin",
+      "--out",
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/gpu_tail_20261203/v5_cooperative_full8",
+      "--workers",
+      "8",
+      "--jobs",
+      "all",
+      "--case-name",
+      "v5_cooperative",
+      "--timeout",
+      "600"
+    ],
+    "timeout_seconds": 615,
+    "started_unix": 1796289746.3021204,
+    "pid": 529463,
+    "timed_out": true,
+    "exit_code": -15,
+    "finished_unix": 1796290361.3128178,
+    "accepted": false
+  }
+}

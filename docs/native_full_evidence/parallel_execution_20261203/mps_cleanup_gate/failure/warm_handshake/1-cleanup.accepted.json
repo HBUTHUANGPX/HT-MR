@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "case": "cleanup",
+  "driver_pids": [
+    530620,
+    530622
+  ],
+  "clients_by_server": {
+    "530629": [
+      530622,
+      530620
+    ]
+  }
+}

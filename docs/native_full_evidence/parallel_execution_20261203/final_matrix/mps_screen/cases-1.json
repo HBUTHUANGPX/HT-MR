@@ -1,0 +1,29 @@
+[
+  {
+    "name": "normal_process_2",
+    "backend": "gpu",
+    "workers": 2,
+    "executor": "process",
+    "batch_size": 1,
+    "wait_us": 0,
+    "cubin": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin"
+  },
+  {
+    "name": "normal_process_4",
+    "backend": "gpu",
+    "workers": 4,
+    "executor": "process",
+    "batch_size": 1,
+    "wait_us": 0,
+    "cubin": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin"
+  },
+  {
+    "name": "normal_process_8",
+    "backend": "gpu",
+    "workers": 8,
+    "executor": "process",
+    "batch_size": 1,
+    "wait_us": 0,
+    "cubin": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin"
+  }
+]

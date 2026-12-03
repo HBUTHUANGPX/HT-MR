@@ -1,0 +1,133 @@
+{
+  "capture": {
+    "cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/marked_full_regression/composite.npycache",
+    "binary": "97086e62063fa2bd30ec93ed0a8706c2b7166085626babac662a64a06078d54f",
+    "fields": [
+      "version",
+      "source_data",
+      "source_sequence_key",
+      "template_name",
+      "slots_path",
+      "frame_ids",
+      "smpl_scale",
+      "ground_z",
+      "source_slots",
+      "source_slot_normals",
+      "source_face_rotations",
+      "joints_scaled",
+      "source_slot_part_ids",
+      "selected_slot_ids",
+      "ground",
+      "raw_ground",
+      "ground_weights",
+      "self_contact_pair_ids",
+      "self_contact_distances",
+      "self_contact_weights",
+      "self_contact_counts",
+      "normal_targets",
+      "reference_requested_body_device",
+      "reference_cache_schema",
+      "reference_robot_name",
+      "reference_config",
+      "reference_source_options",
+      "reference_geom_ids",
+      "reference_slot_positions",
+      "reference_slot_normals",
+      "reference_slot_root_points",
+      "reference_world_normals",
+      "reference_source_binding_faces",
+      "reference_source_binding_bary",
+      "reference_source_scale",
+      "reference_point_costs",
+      "reference_normal_costs",
+      "reference_composite_ids"
+    ],
+    "frames": 13
+  },
+  "thread": {
+    "parity": {
+      "exact": true,
+      "fields": {
+        "fps": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "frame_ids": {
+          "exact": true,
+          "dtype": "int32",
+          "shape": [
+            13
+          ]
+        },
+        "ground_z": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "qpos": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            13,
+            36
+          ]
+        },
+        "robot_joint_names": {
+          "exact": true,
+          "dtype": "object",
+          "shape": [
+            29
+          ]
+        },
+        "robot_name": {
+          "exact": true,
+          "dtype": "<U10",
+          "shape": []
+        },
+        "robot_xml": {
+          "exact": true,
+          "dtype": "<U76",
+          "shape": []
+        },
+        "smpl_scale": {
+          "exact": true,
+          "dtype": "float32",
+          "shape": [
+            1
+          ]
+        },
+        "source_data": {
+          "exact": true,
+          "dtype": "<U82",
+          "shape": []
+        },
+        "source_format": {
+          "exact": true,
+          "dtype": "<U9",
+          "shape": []
+        },
+        "source_sequence_key": {
+          "exact": true,
+          "dtype": "<U6",
+          "shape": []
+        },
+        "zero_source_finger_pose": {
+          "exact": true,
+          "dtype": "bool",
+          "shape": [
+            1
+          ]
+        }
+      },
+      "output_sha256": "38ca7a7ac0cdc8e4b75d764fe165fa946bc6671c7a97b84a5186d51d50239920"
+    },
+    "frames": 13,
+    "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/adapt_retarget_corrected2/full_reference.npz",
+    "binary": "745e4426f63c211545f4dd26fcf7fe2d8d251973509e17d55d26d844fd33d415"
+  }
+}

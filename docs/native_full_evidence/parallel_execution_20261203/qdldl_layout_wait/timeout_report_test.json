@@ -1,0 +1,76 @@
+[
+  {
+    "version": "v4",
+    "exit": 1,
+    "report": {
+      "scope": "full-trajectory correctness; concurrent timing is NOT a performance comparison",
+      "case": {
+        "name": "fused-v4-correctness",
+        "backend": "fused-v4",
+        "workers": 1,
+        "batch_size": 1,
+        "wait_us": 10,
+        "cubin": "fake",
+        "environment": {
+          "LD_PRELOAD": "fake",
+          "LD_LIBRARY_PATH": ".",
+          "UMR_GPU_REFINE_MODE": "replace",
+          "UMR_GPU_REFINE_CUBIN": "fake",
+          "UMR_GPU_REFINE_BATCH": "1"
+        }
+      },
+      "frames": 3945,
+      "result": null,
+      "artifacts_before": {
+        "binary": {},
+        "libraries": {},
+        "preloads": {}
+      },
+      "artifacts_after": {
+        "binary": {},
+        "libraries": {},
+        "preloads": {}
+      },
+      "artifacts_unchanged": true,
+      "failure": "TimeoutError: deliberate gate deadline",
+      "timeout_seconds": 0.01
+    }
+  },
+  {
+    "version": "v5",
+    "exit": 1,
+    "report": {
+      "scope": "full-trajectory correctness; concurrent timing is NOT a performance comparison",
+      "case": {
+        "name": "v5_cooperative",
+        "backend": "fused-v4",
+        "workers": 1,
+        "batch_size": 1,
+        "wait_us": 10,
+        "cubin": "fake",
+        "environment": {
+          "LD_PRELOAD": "fake",
+          "LD_LIBRARY_PATH": ".",
+          "UMR_GPU_REFINE_MODE": "replace",
+          "UMR_GPU_REFINE_CUBIN": "fake",
+          "UMR_GPU_REFINE_BATCH": "1"
+        }
+      },
+      "frames": 3945,
+      "result": null,
+      "artifacts_before": {
+        "binary": {},
+        "libraries": {},
+        "preloads": {}
+      },
+      "artifacts_after": {
+        "binary": {},
+        "libraries": {},
+        "preloads": {}
+      },
+      "artifacts_unchanged": true,
+      "failure": "TimeoutError: deliberate gate deadline",
+      "timeout_seconds": 0.01
+    }
+  }
+]

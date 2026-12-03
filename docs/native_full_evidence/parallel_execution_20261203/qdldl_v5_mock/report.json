@@ -1,0 +1,32 @@
+{
+  "scope": "local CPU mock driver, not CUDA; original Rust control flow oracle",
+  "cases": 5,
+  "exact_all_qp_fields": true,
+  "fused": {
+    "shadow": {
+      "calls": 85,
+      "batches": 85,
+      "max_batch": 1
+    },
+    "replace": {
+      "calls": 85,
+      "batches": 85,
+      "max_batch": 1
+    }
+  },
+  "rejections": {
+    "final": {
+      "returncode": 101,
+      "gate": "refinement final state changed"
+    },
+    "trace": {
+      "returncode": 101,
+      "gate": "refinement per-round state changed"
+    }
+  },
+  "sha256": {
+    "/tmp/umr-v5-mock-libs/umr-clarabel-runtime": "12053b99bd668492601d52d2b9620ca4c2d1f25b8149df30a05946afb4dd02ff",
+    "/tmp/umr-v4-fixture.json": "b38832d1e0645179c5bc9523d49bcda3ec347c3920be739b127319f176a8dde1",
+    "/tmp/umr-v5-mock-libs/libumr_qdldl_probe.dylib": "5d016265fe3b5d88cce732fac2ff1dd5a6424a9c0d4c644e73b08efe20118bb4"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "phase": "interrupt",
+  "wrapper_pid": 530666,
+  "private_directory": "/tmp/umr-mps-9x4k921q",
+  "daemon_pid": 530672,
+  "warm_clients": [
+    {
+      "round": 1,
+      "case": "cleanup",
+      "driver_pids": [
+        530678,
+        530680
+      ],
+      "clients_by_server": {
+        "530687": [
+          530678,
+          530680
+        ]
+      }
+    }
+  ],
+  "server_pids": [
+    530687
+  ],
+  "clients_after": {
+    "530687": []
+  },
+  "cleaned_up": true
+}

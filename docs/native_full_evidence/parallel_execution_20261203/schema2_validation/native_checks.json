@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03",
+  "host": "RTX 4060 Ubuntu",
+  "purpose": "correctness only, concurrent workloads permitted; no performance claims",
+  "binary_sha256": {
+    "umr-native": "851b944c1771e8d251063a77a6ca3cc92fe3d2f15c594fa4a2bc14c739d94018",
+    "umr-test-parallel-retarget": "d6e53d723503d858c110a5c613ed268a339eaab764fa685deee07762fe71f9c8",
+    "umr-test-fused-v4-retarget": "cde56bf66a588bd4dc85fbf4ff50c7c9f6793f2beff26fea43d6565bc7738b4d"
+  },
+  "checks": {
+    "ctest": {"passed": 18, "failed": 0, "exit_code": 0, "log": "ctest18.log"},
+    "parallel_resource_monitor": {"passed": 4, "skipped": 0, "exit_code": 0, "script": "scripts/benchmarks/native_workflow/check_parallel_resources.py"},
+    "production_cleanup": {"passed": 3, "exit_code": 0, "script": "scripts/benchmarks/native_workflow/check_production_cleanup.py"},
+    "atomic_result_cancellation": {"exit_code": 0, "target": "umr-test-atomic-result"},
+    "gpu_driver_failure_recovery": {"exit_code": 0, "log": "gpu_driver_recovery.log", "streams": [1, 2, 4], "requests_per_stream_configuration": 128, "slots_per_stream_configuration": 53248},
+    "thread_batch_parent_only_sigint": {"exit_code": 0, "log": "thread_interrupt.json", "remaining_children": 0, "completed_outputs": 0}
+  }
+}

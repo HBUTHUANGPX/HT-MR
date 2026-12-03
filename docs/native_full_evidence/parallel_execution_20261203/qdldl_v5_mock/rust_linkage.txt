@@ -1,0 +1,4 @@
+/tmp/umr-v5-mock-libs/umr-clarabel-runtime:
+	/tmp/umr-v5-mock-libs/libumr_qdldl_probe.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)

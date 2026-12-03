@@ -1,0 +1,5719 @@
+{
+  "process": {
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "8948bf477a1029eb0f573f918b5bfc1c6e16ffd565e89652369c2de025467931"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "37e470bc31ac0686609bdfad7ce09e6a22c6ba3b9d1d8b4b93eacac7cc39e752"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": true,
+      "source_executor": "process",
+      "source_in_parent_process": false,
+      "cpu_executor": "process",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 1,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npz",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 3,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/process/out/unitree_g1/batch_events.906615cf998ee3f660024d0158a3f021.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/process/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.375112203,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1213688,
+          "queue_seconds": 7.2174e-05
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/process/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.375634968,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1217976,
+          "queue_seconds": 0.000105558
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/process/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/process/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": {
+      "scope": "production parent and observed descendants only",
+      "limitation": "GPU process membership proves contexts, not kernel execution",
+      "samples": [
+        {
+          "elapsed_seconds": 0.04304561496246606,
+          "tree_pids": [
+            513580
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.12811191799119115,
+          "tree_pids": [
+            513580
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.21590728301089257,
+          "tree_pids": [
+            513580
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.30113907204940915,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.3874238049611449,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.47040310595184565,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.5559995439834893,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.6462362830061466,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.7325537470169365,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.8226718290243298,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.9069634060142562,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.9937663610326126,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.0882686829427257,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.1748662459431216,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.2562703780131415,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.3370569399558008,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.4192598200170323,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.5040994749870151,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.5904349719639868,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.6709452799987048,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.7518768099835142,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.8314144370378926,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.9207126960391179,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.0024106019409373,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.085638746037148,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.172866284963675,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.2537585149984807,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.3340500720078126,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.4138581990264356,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.4966319609666243,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.577241415041499,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.6596389759797603,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.7461955959443003,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.827816109987907,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.91393814899493,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 3.0000862380256876,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 3.1022000790107995,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.195469112950377,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.276744454051368,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.3607974839396775,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.449758840026334,
+          "tree_pids": [
+            513580,
+            513591
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.5330507189501077,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.617487558047287,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.699813097016886,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.7861373990308493,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.8777746920241043,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 3.960069546010345,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.048769352026284,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.141922962968238,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.2245843899436295,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.314217675942928,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.3948964099399745,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.475888606044464,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.555283040041104,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.6361421960173175,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.71775551897008,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.798424607026391,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.882850129972212,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 4.9653304170351475,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.047438621986657,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.12886187795084,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.210872001945972,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.294976925011724,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.375895228004083,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.458303053979762,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.539161573979072,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.624531192937866,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.708589204004966,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.791625706944615,
+          "tree_pids": [
+            513580,
+            513591,
+            513734
+          ],
+          "cuda_pids": [
+            513591
+          ]
+        },
+        {
+          "elapsed_seconds": 5.902744218008593,
+          "tree_pids": [
+            513580,
+            513591,
+            513734,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 5.983673456008546,
+          "tree_pids": [
+            513580,
+            513591,
+            513734,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.064900511992164,
+          "tree_pids": [
+            513580,
+            513734,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.145845824969001,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.226730962051079,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.3082888789940625,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.3889321349561214,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.471707138000056,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.555077780038118,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.6426544849528,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.725042322999798,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.808095810003579,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.893835130031221,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.973999722045846,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.053859264939092,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.133415882941335,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.217875450965948,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.29888045496773,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.382066035992466,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.463204605970532,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.549335610005073,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.631083321990445,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.711236665025353,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.7923524980433285,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.871974534005858,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.951453138957731,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 8.033729698043317,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 8.116528286016546,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 8.197927547967993,
+          "tree_pids": [
+            513580,
+            513790
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 8.279839674942195,
+          "tree_pids": [
+            513580
+          ],
+          "cuda_pids": []
+        }
+      ],
+      "observed_descendants": [
+        513591,
+        513734,
+        513790
+      ],
+      "observed_cuda_pids": [
+        513591
+      ],
+      "parent_pid": 513580
+    },
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/process/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/process/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "thread": {
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "8948bf477a1029eb0f573f918b5bfc1c6e16ffd565e89652369c2de025467931"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "37e470bc31ac0686609bdfad7ce09e6a22c6ba3b9d1d8b4b93eacac7cc39e752"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "source_executor": "process",
+      "source_in_parent_process": false,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 1,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 3,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/thread/out/unitree_g1/batch_events.a15d18dec6b4d2e655c6a5c19a15493f.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/thread/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.309493485,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1209610,
+          "queue_seconds": 2.7583e-05
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/thread/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.782352235,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1213898,
+          "queue_seconds": 9.9201e-05
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/thread/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/thread/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": {
+      "scope": "production parent and observed descendants only",
+      "limitation": "GPU process membership proves contexts, not kernel execution",
+      "samples": [
+        {
+          "elapsed_seconds": 0.042153013055212796,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.12804853997658938,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.21257562201935798,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.2966571720317006,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.3811984920175746,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.4650063320295885,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.5497620269889012,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.644951808033511,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.7284778140019625,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.811797947040759,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.8988258009776473,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.9889827980659902,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.076798319001682,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.163806998054497,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.246566780959256,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.330298652057536,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.415025916066952,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.5019265720620751,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.5887200699653476,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.6711301490431651,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.7573775220662355,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.8412601980380714,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.9270642480114475,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.015461978968233,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.1107926029944792,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.1936864469898865,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.282970383996144,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.379634545999579,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.465860671014525,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.551287107053213,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.633884264039807,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.7170397490262985,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.7990805009612814,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.8815661859698594,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.964839351014234,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 3.049672888009809,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 3.1339654880575836,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 3.218114993069321,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 3.3065494160400704,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 3.3921263180673122,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 3.476237884024158,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 3.55944190104492,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 3.645979703986086,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 3.7311489559942856,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 3.82416118204128,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 3.9083986510522664,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 3.9947124070022255,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.078683785046451,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.163154356996529,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.2475491729564965,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.330178429954685,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.415677063982002,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.507597879972309,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.5900857030646876,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.673517883988097,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.756721229059622,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.842020250041969,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 4.9254050749586895,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.009223690954968,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.092794672003947,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.179518888005987,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.262342354981229,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.347325072973035,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.430243129027076,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.514155932003632,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.599647207069211,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.685150829027407,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.771636978024617,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.854456066968851,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 5.939246405963786,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": [
+            513892
+          ]
+        },
+        {
+          "elapsed_seconds": 6.043463267968036,
+          "tree_pids": [
+            513883,
+            513892
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.13901414105203,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.223205236019567,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.308740964042954,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.398535634041764,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.485778794041835,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.569861783995293,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.6541700509842485,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.743461951962672,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.827647048048675,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 6.91363362595439,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.009414133033715,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.091845716000535,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.175957557046786,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.2603223350597546,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.343774687964469,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.433578863972798,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.520812324015424,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.604126585065387,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.688351480988786,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 7.772582508041523,
+          "tree_pids": [
+            513883
+          ],
+          "cuda_pids": []
+        }
+      ],
+      "observed_descendants": [
+        513892
+      ],
+      "observed_cuda_pids": [
+        513892
+      ],
+      "parent_pid": 513883
+    },
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/thread/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/thread/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "source_thread_process": {
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "8948bf477a1029eb0f573f918b5bfc1c6e16ffd565e89652369c2de025467931"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "37e470bc31ac0686609bdfad7ce09e6a22c6ba3b9d1d8b4b93eacac7cc39e752"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": true,
+      "source_executor": "thread",
+      "source_in_parent_process": true,
+      "cpu_executor": "process",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 2,
+      "source_feature_workers_per_gpu": 2,
+      "source_feature_cache_format": "npz",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 4,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_process/out/unitree_g1/batch_events.8106c78ca07c6e2ed41524450688be61.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_process/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.510833755,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1213912,
+          "queue_seconds": 6.5483e-05
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_process/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.510539031,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1218200,
+          "queue_seconds": 0.000109951
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_process/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_process/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": {
+      "scope": "production parent and observed descendants only",
+      "limitation": "GPU process membership proves contexts, not kernel execution",
+      "samples": [
+        {
+          "elapsed_seconds": 0.03333880798891187,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.11655386397615075,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.20237735495902598,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.2875651209615171,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.3729970350395888,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.4686156549723819,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.5555667990120128,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.6421994019765407,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.7284806550014764,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.8143897879635915,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.9116958340164274,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.9963121679611504,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.078612767974846,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.163698802003637,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.2486594809452072,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.3393937409855425,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.422564752981998,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.5055875739781186,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.5925173240248114,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.6751422639936209,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.758962883031927,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.8419314930215478,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.927897842018865,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.010743407998234,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.0967429139418527,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.187210739008151,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.272751545999199,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.3644443519879133,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.4525469839572906,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.536044875974767,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.6195101679768413,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.7044131490401924,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.797137974994257,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.891475321026519,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.9756538820220158,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 3.068945950944908,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.161653785035014,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.2485889239469543,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.3405383960343897,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.4242196099366993,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.5070265129907057,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.590471819974482,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.674704215954989,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.7584964180132374,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.8464071219787,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 3.9351394360419363,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.020969285047613,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.105974728940055,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.192300340975635,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.2828092109411955,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.37785987299867,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.463198652025312,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.549130182014778,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.632594285998493,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.721275830990635,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.805828497046605,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.896653627976775,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 4.982768011977896,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.067641697009094,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.150691139977425,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.235838992986828,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.320014470024034,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.404319879016839,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.48806758003775,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.572144703939557,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.659444754943252,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.749295445973985,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.8350751149700955,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 5.921224104939029,
+          "tree_pids": [
+            514084,
+            514173,
+            514174
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 6.00555696093943,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        },
+        {
+          "elapsed_seconds": 6.091389655019157,
+          "tree_pids": [
+            514084
+          ],
+          "cuda_pids": [
+            514084
+          ]
+        }
+      ],
+      "observed_descendants": [
+        514173,
+        514174
+      ],
+      "observed_cuda_pids": [
+        514084
+      ],
+      "parent_pid": 514084
+    },
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_process/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_process/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "source_thread_thread": {
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "8948bf477a1029eb0f573f918b5bfc1c6e16ffd565e89652369c2de025467931"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "37e470bc31ac0686609bdfad7ce09e6a22c6ba3b9d1d8b4b93eacac7cc39e752"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "source_executor": "thread",
+      "source_in_parent_process": true,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 2,
+      "source_feature_workers_per_gpu": 2,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 4,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_thread/out/unitree_g1/batch_events.1165d07c0a326db0a6fe49d5dca7edb3.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_thread/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.868790115,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1209834,
+          "queue_seconds": 3.6017e-05
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_thread/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.760209795,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1214122,
+          "queue_seconds": 8.63e-05
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_thread/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_thread/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": {
+      "scope": "production parent and observed descendants only",
+      "limitation": "GPU process membership proves contexts, not kernel execution",
+      "samples": [
+        {
+          "elapsed_seconds": 0.033418182050809264,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.11781540303491056,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.20299836003687233,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.28595085605047643,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.3707565610529855,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.4537054410902783,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.5383572700666264,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.6311871170764789,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.7249282560078427,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.8099347300594673,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.8985194660490379,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.9818513920763507,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.0643832670757547,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.1475802190834656,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.2310026050545275,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.3140282760141417,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.3976242110366002,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.4802351309917867,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.5655000900151208,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.6504898850107566,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.7327576481038705,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.8155970060033724,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.8989463560283184,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 1.9825635920278728,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.0673962990986183,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.1529005070915446,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.2385422250954434,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.3229757780209184,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.409439205075614,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.495421732077375,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.578797779045999,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.672145631047897,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.756394056021236,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.8396700780140236,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.9189187090378255,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 2.999224108061753,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 3.078938174061477,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.163232348044403,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.246449072030373,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.33095802704338,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.4202354920562357,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.5052165830275044,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.5960416520247236,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.6772706290939823,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.75988888903521,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.841851083096117,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 3.924249942996539,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.009794214041904,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.096610804088414,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.179751473013312,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.261421937029809,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.354333727038465,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.436149824992754,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.537107182084583,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.625664602033794,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.710537530016154,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.792358819046058,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.87717699399218,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 4.958609763067216,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 5.043522602063604,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 5.133489024010487,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 5.215531907044351,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 5.306667587021366,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": [
+            514241
+          ]
+        },
+        {
+          "elapsed_seconds": 5.387698065023869,
+          "tree_pids": [
+            514241
+          ],
+          "cuda_pids": []
+        }
+      ],
+      "observed_descendants": [],
+      "observed_cuda_pids": [
+        514241
+      ],
+      "parent_pid": 514241
+    },
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_thread/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_thread/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "gpu": {
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "8948bf477a1029eb0f573f918b5bfc1c6e16ffd565e89652369c2de025467931"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "37e470bc31ac0686609bdfad7ce09e6a22c6ba3b9d1d8b4b93eacac7cc39e752"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "source_executor": "process",
+      "source_in_parent_process": false,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "gpu_normal_jacobian": {
+        "requests": 72,
+        "batches": 72,
+        "slots": 29952,
+        "device": 0,
+        "max_requests_per_batch": 1,
+        "per_stream_requests": [
+          72
+        ],
+        "per_stream_batches": [
+          72
+        ]
+      },
+      "source_feature_feeders": 1,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 3,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/gpu/out/unitree_g1/batch_events.c52dd978dfd22addd1a447455e118385.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/gpu/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.312032039,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1209562,
+          "queue_seconds": 2.4296e-05
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/gpu/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.790431723,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1213850,
+          "queue_seconds": 4.7562e-05
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/gpu/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/gpu/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": {
+      "scope": "production parent and observed descendants only",
+      "limitation": "GPU process membership proves contexts, not kernel execution",
+      "samples": [
+        {
+          "elapsed_seconds": 0.030893616029061377,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.11231381201650947,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.22351739602163434,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 0.30588669003918767,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 0.39352604397572577,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 0.47987404698506,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 0.5683972759870812,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 0.6497730909613892,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 0.7367005629930645,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 0.8168944290373474,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 0.8966654320247471,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 0.9805233579827473,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.0699185950215906,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.1519544159527868,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.2328536750283092,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.3141160749364644,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.398196231923066,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.4844035359565169,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.5665192930027843,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.6468923329375684,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.7350349540356547,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.8187402760377154,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.8989559339825064,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 1.982723481953144,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.070015282020904,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.1503257249714807,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.2310846199980006,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.3113375949906185,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.392122705001384,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.4760463850107044,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.5606474470114335,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.642758743953891,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.725079922005534,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.8114276209380478,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.8955656579928473,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 2.975229721982032,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 3.059663283987902,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 3.141227807966061,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 3.232699443004094,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 3.315931812976487,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 3.400095487944782,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 3.4852097739931196,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 3.565235659945756,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 3.6451407950371504,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 3.727136797970161,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 3.810627416940406,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 3.8972601370187476,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 3.9860905499663204,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.066791779943742,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.148868176038377,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.2338069239631295,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.3146080840379,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.397039270028472,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.494851066032425,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.577346071018837,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.666507362038828,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.754568969947286,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.8424918099772185,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 4.927990503958426,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.017755502951331,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.11093444598373,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.204405820928514,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.292124410974793,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.3809843310154974,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.468853536993265,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.557836688007228,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.647552129928954,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.737206824007444,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.828117477009073,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 5.920197687926702,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388,
+            514405
+          ]
+        },
+        {
+          "elapsed_seconds": 6.026569382986054,
+          "tree_pids": [
+            514388,
+            514405
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.109208815963939,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.198681882931851,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.292163813021034,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.380909839994274,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.463851146982051,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.553992273984477,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.645298386923969,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.737305529997684,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.820285719935782,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.907988047925755,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 6.991085820947774,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 7.077478197985329,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 7.15972677397076,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 7.2504850620171055,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 7.339450845029205,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 7.4240549500100315,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 7.5063702430343255,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 7.58872582600452,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 7.6696395019534975,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": [
+            514388
+          ]
+        },
+        {
+          "elapsed_seconds": 7.753092437982559,
+          "tree_pids": [
+            514388
+          ],
+          "cuda_pids": []
+        }
+      ],
+      "observed_descendants": [
+        514405
+      ],
+      "observed_cuda_pids": [
+        514388,
+        514405
+      ],
+      "parent_pid": 514388
+    },
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/gpu/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/gpu/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  },
+  "source_thread_gpu": {
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "8948bf477a1029eb0f573f918b5bfc1c6e16ffd565e89652369c2de025467931"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U116",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "37e470bc31ac0686609bdfad7ce09e6a22c6ba3b9d1d8b4b93eacac7cc39e752"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "source_executor": "thread",
+      "source_in_parent_process": true,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "gpu_normal_jacobian": {
+        "requests": 72,
+        "batches": 72,
+        "slots": 29952,
+        "device": 0,
+        "max_requests_per_batch": 1,
+        "per_stream_requests": [
+          72
+        ],
+        "per_stream_batches": [
+          72
+        ]
+      },
+      "source_feature_feeders": 2,
+      "source_feature_workers_per_gpu": 2,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 4,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_gpu/out/unitree_g1/batch_events.67ec212505bc9fc7052a4c875d1055e7.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_gpu/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.928810715,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1209786,
+          "queue_seconds": 5.774e-06
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_gpu/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.82125543,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1214074,
+          "queue_seconds": 2.2538e-05
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_gpu/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_gpu/configs/unitree_g1/clip_0.source.log"
+    ],
+    "cuda_process_evidence": {
+      "scope": "production parent and observed descendants only",
+      "limitation": "GPU process membership proves contexts, not kernel execution",
+      "samples": [
+        {
+          "elapsed_seconds": 0.0325854440452531,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.11527353501878679,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.20651861804071814,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": []
+        },
+        {
+          "elapsed_seconds": 0.29175860702525824,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 0.38271316001191735,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 0.47714193002320826,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 0.5588870620122179,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 0.64447158400435,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 0.7332166529959068,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 0.8126808810047805,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 0.8931790849892423,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 0.9763898520031944,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.0588446960318834,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.1401445160154253,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.2214334650197998,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.3019810600671917,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.3867372199892998,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.4834384300047532,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.5693736800458282,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.6649438890162855,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.7521463840967044,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.841034978046082,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 1.9277309870813042,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.0073258720804006,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.088631510036066,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.171769132022746,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.2556167480070144,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.339483824092895,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.4281164000276476,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.51415685901884,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.602009781054221,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.6931616170331836,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.788603782071732,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.8755177900893614,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 2.9608514620922506,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.0500350979855284,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.140605856082402,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.2321822399972007,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.3228284700307995,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.4177424390800297,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.510497492039576,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.5965625350363553,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.684553961036727,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.771637589088641,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.8643047750229016,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 3.960288503090851,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.050575964036398,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.139906023046933,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.231174068059772,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.3317528740735725,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.423738251090981,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.510472953086719,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.599144152016379,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.688446452026255,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.775684324093163,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.860062963096425,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 4.942846102989279,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 5.0274920869851485,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 5.108509158017114,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 5.188326711999252,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 5.268984185066074,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": [
+            514588
+          ]
+        },
+        {
+          "elapsed_seconds": 5.364688152098097,
+          "tree_pids": [
+            514588
+          ],
+          "cuda_pids": []
+        }
+      ],
+      "observed_descendants": [],
+      "observed_cuda_pids": [
+        514588
+      ],
+      "parent_pid": 514588
+    },
+    "source_batch_logs": {
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_gpu/configs/unitree_g1/clip_1.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ],
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_thread_validation/source_thread_gpu/configs/unitree_g1/clip_0.source.log": [
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0"
+      ]
+    }
+  }
+}

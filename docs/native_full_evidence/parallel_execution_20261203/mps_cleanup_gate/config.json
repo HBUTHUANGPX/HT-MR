@@ -1,0 +1,8 @@
+{
+  "manifest": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/manifest_full_source.json",
+  "binary": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/umr-test-parallel-retarget",
+  "cubin": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin",
+  "root": "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+  "gpu_uuid": "GPU-668d57c6-b078-d1aa-4457-7c747b4dbf13",
+  "config_path": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/mps_cleanup_gate/config.json"
+}

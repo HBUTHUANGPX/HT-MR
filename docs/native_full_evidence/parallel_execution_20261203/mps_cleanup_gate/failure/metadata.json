@@ -1,0 +1,30 @@
+{
+  "phase": "failure",
+  "wrapper_pid": 530608,
+  "private_directory": "/tmp/umr-mps-v2pwgr16",
+  "daemon_pid": 530614,
+  "warm_clients": [
+    {
+      "round": 1,
+      "case": "cleanup",
+      "driver_pids": [
+        530620,
+        530622
+      ],
+      "clients_by_server": {
+        "530629": [
+          530622,
+          530620
+        ]
+      }
+    }
+  ],
+  "benchmark_code": 17,
+  "server_pids": [
+    530629
+  ],
+  "clients_after": {
+    "530629": []
+  },
+  "cleaned_up": true
+}

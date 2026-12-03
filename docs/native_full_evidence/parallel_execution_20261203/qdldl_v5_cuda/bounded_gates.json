@@ -1,0 +1,52 @@
+{
+  "scope": "concurrent correctness only; not matched performance",
+  "stages": [
+    {
+      "phase": "smoke",
+      "timeout_seconds": 120,
+      "command": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v34_source/native/clarabel_runtime/experiments/v5/validate_remote.py",
+        "smoke",
+        "--version",
+        "v5",
+        "--native-source",
+        "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v34_source/native",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203",
+        "--python",
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "--oracle-script",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/scripts/benchmarks/native_workflow/check_solver.py"
+      ],
+      "started_unix": 1796282709.1699805,
+      "exit_code": 0,
+      "elapsed_seconds": 0.9659770060097799
+    },
+    {
+      "phase": "corpus",
+      "timeout_seconds": 600,
+      "command": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v34_source/native/clarabel_runtime/experiments/v5/validate_remote.py",
+        "corpus",
+        "--version",
+        "v5",
+        "--native-source",
+        "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v34_source/native",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203",
+        "--python",
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "--oracle-script",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/scripts/benchmarks/native_workflow/check_solver.py",
+        "--corpus",
+        "/home/sunteng/HPXLoco_ht/lafan-adapters/umr_engineering/phase3_research/qps.pkl"
+      ],
+      "started_unix": 1796282710.1389213,
+      "exit_code": 0,
+      "elapsed_seconds": 344.29372290999163
+    }
+  ],
+  "passed": true
+}

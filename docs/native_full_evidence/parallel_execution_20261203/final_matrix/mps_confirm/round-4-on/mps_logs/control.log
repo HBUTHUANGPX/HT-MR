@@ -1,0 +1,48 @@
+[2026-12-03 16:00:41.412 Control 520648] Starting control daemon using socket /tmp/umr-mps-_4f49gwc/p/control
+[2026-12-03 16:00:41.412 Control 520648] To connect CUDA applications to this daemon, set env CUDA_MPS_PIPE_DIRECTORY=/tmp/umr-mps-_4f49gwc/p
+[2026-12-03 16:00:41.412 Control 520648] CUDA MPS Control binary version: 13000
+[2026-12-03 16:00:41.412 Control 520648] Accepting connection...
+[2026-12-03 16:00:41.413 Control 520648] NEW UI
+[2026-12-03 16:00:41.413 Control 520648] Cmd:get_server_list
+[2026-12-03 16:00:41.413 Control 520648] UI closed
+[2026-12-03 16:00:47.103 Control 520648] Accepting connection...
+[2026-12-03 16:00:47.103 Control 520648] User did not send valid credentials
+[2026-12-03 16:00:47.103 Control 520648] Accepting connection...
+[2026-12-03 16:00:47.103 Control 520648] User did not send valid credentials
+[2026-12-03 16:00:47.103 Control 520648] Accepting connection...
+[2026-12-03 16:00:47.103 Control 520648] NEW CLIENT 520673 from user 1000: Server is not ready, push client to pending list
+[2026-12-03 16:00:47.103 Control 520648] Accepting connection...
+[2026-12-03 16:00:47.103 Control 520648] NEW CLIENT 520675 from user 1000: Server is not ready, push client to pending list
+[2026-12-03 16:00:47.103 Control 520683] Starting new server 520683 for user 1000
+[2026-12-03 16:00:47.104 Control 520648] Accepting connection...
+[2026-12-03 16:00:47.220 Control 520648] NEW SERVER 520683: Ready
+[2026-12-03 16:00:47.247 Control 520648] Accepting connection...
+[2026-12-03 16:00:47.248 Control 520648] NEW CLIENT 520675 from user 1000: Server already exists
+[2026-12-03 16:00:47.251 Control 520648] Accepting connection...
+[2026-12-03 16:00:47.251 Control 520648] NEW CLIENT 520673 from user 1000: Server already exists
+[2026-12-03 16:01:05.011 Control 520648] Accepting connection...
+[2026-12-03 16:01:05.011 Control 520648] NEW UI
+[2026-12-03 16:01:05.011 Control 520648] Cmd:get_server_list
+[2026-12-03 16:01:05.011 Control 520648] 520683
+[2026-12-03 16:01:05.011 Control 520648] UI closed
+[2026-12-03 16:01:05.011 Control 520648] Accepting connection...
+[2026-12-03 16:01:05.011 Control 520648] NEW UI
+[2026-12-03 16:01:05.011 Control 520648] Cmd:get_client_list 520683
+[2026-12-03 16:01:05.012 Control 520648] 520675
+[2026-12-03 16:01:05.012 Control 520648] 520673
+[2026-12-03 16:01:05.012 Control 520648] UI closed
+[2026-12-03 16:02:41.282 Control 520648] Accepting connection...
+[2026-12-03 16:02:41.282 Control 520648] NEW UI
+[2026-12-03 16:02:41.282 Control 520648] Cmd:get_server_list
+[2026-12-03 16:02:41.282 Control 520648] 520683
+[2026-12-03 16:02:41.282 Control 520648] UI closed
+[2026-12-03 16:02:41.282 Control 520648] Accepting connection...
+[2026-12-03 16:02:41.282 Control 520648] NEW UI
+[2026-12-03 16:02:41.282 Control 520648] Cmd:get_client_list 520683
+[2026-12-03 16:02:41.283 Control 520648] UI closed
+[2026-12-03 16:02:41.283 Control 520648] Accepting connection...
+[2026-12-03 16:02:41.283 Control 520648] NEW UI
+[2026-12-03 16:02:41.283 Control 520648] Cmd:quit
+[2026-12-03 16:02:41.283 Control 520648] Try shutting down server 520683, backoff is disabled
+[2026-12-03 16:02:41.329 Control 520648] Server 520683 exited with status 0
+[2026-12-03 16:02:41.329 Control 520648] Exit with status 0

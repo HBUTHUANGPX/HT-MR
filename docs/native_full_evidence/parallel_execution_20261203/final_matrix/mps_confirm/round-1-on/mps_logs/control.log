@@ -1,0 +1,48 @@
+[2026-12-03 15:50:37.306 Control 519974] Starting control daemon using socket /tmp/umr-mps-rx6600a3/p/control
+[2026-12-03 15:50:37.306 Control 519974] To connect CUDA applications to this daemon, set env CUDA_MPS_PIPE_DIRECTORY=/tmp/umr-mps-rx6600a3/p
+[2026-12-03 15:50:37.306 Control 519974] CUDA MPS Control binary version: 13000
+[2026-12-03 15:50:37.307 Control 519974] Accepting connection...
+[2026-12-03 15:50:37.307 Control 519974] NEW UI
+[2026-12-03 15:50:37.307 Control 519974] Cmd:get_server_list
+[2026-12-03 15:50:37.307 Control 519974] UI closed
+[2026-12-03 15:50:42.980 Control 519974] Accepting connection...
+[2026-12-03 15:50:42.980 Control 519974] User did not send valid credentials
+[2026-12-03 15:50:42.980 Control 519974] Accepting connection...
+[2026-12-03 15:50:42.980 Control 519974] User did not send valid credentials
+[2026-12-03 15:50:42.980 Control 519974] Accepting connection...
+[2026-12-03 15:50:42.980 Control 519974] NEW CLIENT 519999 from user 1000: Server is not ready, push client to pending list
+[2026-12-03 15:50:42.980 Control 519974] Accepting connection...
+[2026-12-03 15:50:42.980 Control 519974] NEW CLIENT 520001 from user 1000: Server is not ready, push client to pending list
+[2026-12-03 15:50:42.980 Control 520009] Starting new server 520009 for user 1000
+[2026-12-03 15:50:42.981 Control 519974] Accepting connection...
+[2026-12-03 15:50:43.095 Control 519974] NEW SERVER 520009: Ready
+[2026-12-03 15:50:43.122 Control 519974] Accepting connection...
+[2026-12-03 15:50:43.122 Control 519974] NEW CLIENT 520001 from user 1000: Server already exists
+[2026-12-03 15:50:43.130 Control 519974] Accepting connection...
+[2026-12-03 15:50:43.130 Control 519974] NEW CLIENT 519999 from user 1000: Server already exists
+[2026-12-03 15:51:00.965 Control 519974] Accepting connection...
+[2026-12-03 15:51:00.965 Control 519974] NEW UI
+[2026-12-03 15:51:00.965 Control 519974] Cmd:get_server_list
+[2026-12-03 15:51:00.965 Control 519974] 520009
+[2026-12-03 15:51:00.965 Control 519974] UI closed
+[2026-12-03 15:51:00.966 Control 519974] Accepting connection...
+[2026-12-03 15:51:00.966 Control 519974] NEW UI
+[2026-12-03 15:51:00.966 Control 519974] Cmd:get_client_list 520009
+[2026-12-03 15:51:00.966 Control 519974] 520001
+[2026-12-03 15:51:00.966 Control 519974] 519999
+[2026-12-03 15:51:00.966 Control 519974] UI closed
+[2026-12-03 15:52:37.261 Control 519974] Accepting connection...
+[2026-12-03 15:52:37.261 Control 519974] NEW UI
+[2026-12-03 15:52:37.261 Control 519974] Cmd:get_server_list
+[2026-12-03 15:52:37.261 Control 519974] 520009
+[2026-12-03 15:52:37.261 Control 519974] UI closed
+[2026-12-03 15:52:37.262 Control 519974] Accepting connection...
+[2026-12-03 15:52:37.262 Control 519974] NEW UI
+[2026-12-03 15:52:37.262 Control 519974] Cmd:get_client_list 520009
+[2026-12-03 15:52:37.262 Control 519974] UI closed
+[2026-12-03 15:52:37.262 Control 519974] Accepting connection...
+[2026-12-03 15:52:37.263 Control 519974] NEW UI
+[2026-12-03 15:52:37.263 Control 519974] Cmd:quit
+[2026-12-03 15:52:37.263 Control 519974] Try shutting down server 520009, backoff is disabled
+[2026-12-03 15:52:37.308 Control 519974] Server 520009 exited with status 0
+[2026-12-03 15:52:37.308 Control 519974] Exit with status 0

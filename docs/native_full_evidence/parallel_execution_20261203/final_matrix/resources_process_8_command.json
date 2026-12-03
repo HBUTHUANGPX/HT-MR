@@ -1,0 +1,22 @@
+[
+  "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+  "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_production_parallel.py",
+  "--work",
+  "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_source_thread_8",
+  "--native",
+  "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/umr-native",
+  "--root",
+  "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+  "--cases",
+  "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/resources_process_8_cases.json",
+  "--cubin",
+  "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin",
+  "--out",
+  "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/resources_process_8",
+  "--rounds",
+  "0",
+  "--timeout",
+  "1800",
+  "--baseline",
+  "process_8"
+]

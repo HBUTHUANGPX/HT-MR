@@ -1,0 +1,899 @@
+{
+  "scope": "full-trajectory correctness; concurrent timing is NOT a performance comparison",
+  "case": {
+    "name": "fused-v4-correctness",
+    "backend": "fused-v4",
+    "workers": 8,
+    "batch_size": 8,
+    "wait_us": 10,
+    "cubin": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/qdldl_solve.cubin",
+    "environment": {
+      "LD_PRELOAD": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_clarabel_gpu_v4.so",
+      "LD_LIBRARY_PATH": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts",
+      "UMR_GPU_REFINE_MODE": "replace",
+      "UMR_GPU_REFINE_CUBIN": "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/qdldl_solve.cubin",
+      "UMR_GPU_REFINE_BATCH": "8"
+    }
+  },
+  "frames": 38793,
+  "result": {
+    "raw": {
+      "fused_batch_capacity": 8,
+      "fused_wait_us": 10,
+      "solver_backend": "fused-v4",
+      "backend_initialization_seconds": 0.077758626,
+      "jobs": [
+        {
+          "id": "dance1_subject2",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 2771.3954544,
+          "completion_seconds": 2771.395728535,
+          "log": "[NativeRetarget] solving 3945 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_mixed8/outputs/dance1_subject2/result.npz\n"
+        },
+        {
+          "id": "push1_subject2",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 2771.329036592,
+          "completion_seconds": 2771.329333652,
+          "log": "[NativeRetarget] solving 3066 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_mixed8/outputs/push1_subject2/push1_subject2.npz\n"
+        },
+        {
+          "id": "fallAndGetUp3_subject1",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 2771.328377749,
+          "completion_seconds": 2771.328855403,
+          "log": "[NativeRetarget] solving 3066 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_mixed8/outputs/fallAndGetUp3_subject1/fallAndGetUp3_subject1.npz\n"
+        },
+        {
+          "id": "multipleActions1_subject4",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 2771.348609321,
+          "completion_seconds": 2771.349216509,
+          "log": "[NativeRetarget] solving 4587 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_mixed8/outputs/multipleActions1_subject4/multipleActions1_subject4.npz\n"
+        },
+        {
+          "id": "ground1_subject1",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 2771.348252077,
+          "completion_seconds": 2771.349074081,
+          "log": "[NativeRetarget] solving 4742 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_mixed8/outputs/ground1_subject1/ground1_subject1.npz\n"
+        },
+        {
+          "id": "walk4_subject1",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 2771.385586445,
+          "completion_seconds": 2771.386520188,
+          "log": "[NativeRetarget] solving 4918 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_mixed8/outputs/walk4_subject1/walk4_subject1.npz\n"
+        },
+        {
+          "id": "run1_subject2",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 2771.393016963,
+          "completion_seconds": 2771.394025461,
+          "log": "[NativeRetarget] solving 7135 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_mixed8/outputs/run1_subject2/run1_subject2.npz\n"
+        },
+        {
+          "id": "jumps1_subject2",
+          "profile": null,
+          "code": 0,
+          "wall_seconds": 2771.385358462,
+          "completion_seconds": 2771.386548859,
+          "log": "[NativeRetarget] solving 7334 frames\n[NativeRetarget] saved /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/native_mixed8/outputs/jumps1_subject2/jumps1_subject2.npz\n"
+        }
+      ],
+      "wall_seconds": 2771.398212837,
+      "pure_batch_seconds": 2768.166703106,
+      "scheduling": "prepared waves; pure sums wave wall times; no sum of worker times",
+      "fused_v4": {
+        "requests": 3536989,
+        "batches": 1037684,
+        "cache_hits": 2332056,
+        "shadow_requests": 0,
+        "replace_requests": 3536989,
+        "failures": 0,
+        "lifetime_max_batch": 8
+      },
+      "request_wall_seconds": 2771.493689570925
+    },
+    "parity": {
+      "dance1_subject2": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              3945
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              3945,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U71",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U66",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "6d40f4b7d0924ee280c9225aa3737f464cab0b9de53fa384e2734b7f693d1352"
+      },
+      "push1_subject2": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              3066
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              3066,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U79",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U100",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U14",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "bab880f865e4fbbb7c5c07e8cc689227fdd96032fc7d3a068ad6abdc79da1e39"
+      },
+      "fallAndGetUp3_subject1": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              3066
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              3066,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U87",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U108",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U22",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "1ca37da26083389b2716eb31f5139a81c9f37f05fadc3fdae0e7452ba1c1cf83"
+      },
+      "multipleActions1_subject4": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4587
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4587,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U90",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U111",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U25",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "e9a6281811e93f8d81d42f5b724863e8caf06001207ad3223bbff9792f559d84"
+      },
+      "ground1_subject1": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4742
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4742,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U81",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U102",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U16",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "41beaf7c10000205bc7f5a90304bac4d56327ceb61f36c3e5ef80cbab2ab1ad9"
+      },
+      "walk4_subject1": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4918
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4918,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U79",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U100",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U14",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "08898b4291a8d32cc244f03546d11527c9034324bf0036ec9367bfdb05050bf4"
+      },
+      "run1_subject2": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              7135
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              7135,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U78",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U99",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U13",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "2ee1134f00824d43d7256727b1793284a3d559aa20b8d97aa38ba41940eaa491"
+      },
+      "jumps1_subject2": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              7334
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              7334,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U80",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U101",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U15",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "bf1c6da58a72b32f4f3d784c96ba98bd8267c5ab18cc5a35f88f1567d429965a"
+      }
+    },
+    "output_set_exact": true,
+    "timing_valid": true,
+    "exact": true,
+    "gpu_execution_verified": true,
+    "export_frames_per_second": 13.997627558649803,
+    "export_trajectories_per_second": 0.0028866295586626044,
+    "pure_frames_per_second": 14.013968145947501,
+    "pure_trajectories_per_second": 0.002889999359873689,
+    "completion_latency_seconds": {
+      "p50": 2771.3678683485,
+      "p95": 2771.3951324591003
+    }
+  },
+  "artifacts_before": {
+    "binary": "cde56bf66a588bd4dc85fbf4ff50c7c9f6793f2beff26fea43d6565bc7738b4d",
+    "ldd": {
+      "code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x00007fffec9c5000)\n\t/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_clarabel_gpu_v4.so (0x00007187c6069000)\n\tlibspatialindex-e5350069.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/rtree.libs/libspatialindex-e5350069.so (0x00007187c5f36000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007187c5a00000)\n\tlibscipy_openblas-6cdc3b4a.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so (0x00007187c4200000)\n\tlibumr_clarabel_runtime.so => /home/sunteng/HPXLoco_ht/native_full_20261201/native/clarabel_runtime/target/release/libumr_clarabel_runtime.so (0x00007187c4069000)\n\tlibhpx_clarabel_core.so => /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/legacy_core/release/libhpx_clarabel_core.so (0x00007187c5e5a000)\n\tlibxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x00007187c3e87000)\n\tlibtorch_cpu.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so (0x00007187ae800000)\n\tlibtorch_cuda.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so (0x0000718793400000)\n\tlibc10.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libc10.so (0x00007187ae6af000)\n\tlibembree4-4aef3270.so.4 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/embreex.libs/libembree4-4aef3270.so.4 (0x0000718790a00000)\n\tlibyaml-0.so.2 => /lib/x86_64-linux-gnu/libyaml-0.so.2 (0x00007187c59df000)\n\tlibminizip.so.1 => /lib/x86_64-linux-gnu/libminizip.so.1 (0x0000718790600000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007187c59c3000)\n\tlibbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x00007187c5e47000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007187c5998000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x00007187c5978000)\n\tlibopenblas64_p-r0-0cf96a72.3.23.dev.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so (0x000071878e400000)\n\tlibmujoco.so.3.3.7 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/mujoco/libmujoco.so.3.3.7 (0x000071878de00000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000071878da00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000718793319000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007187c5958000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000071878d600000)\n\tlibumr_qdldl_probe.so => /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_qdldl_probe.so (0x00007187c5949000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007187c651c000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007187c5944000)\n\tlibgfortran-040039e1-0352e75f.so.5.0.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0 (0x000071878d000000)\n\tlibicuuc.so.70 => /lib/x86_64-linux-gnu/libicuuc.so.70 (0x000071878ce05000)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007187c593f000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007187c593a000)\n\tlibgomp.so.1 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1 (0x000071878c800000)\n\tlibcupti.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcupti.so.13 (0x000071878c000000)\n\tlibcudart.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcudart.so.13 (0x000071878bc00000)\n\tlibtorch_nvshmem.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_nvshmem.so (0x000071878b600000)\n\tlibc10_cuda.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libc10_cuda.so (0x00007187c3dd5000)\n\tlibcusparse.so.12 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcusparse.so.12 (0x0000718781400000)\n\tlibcufft.so.12 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcufft.so.12 (0x000071876f400000)\n\tlibcufile.so.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcufile.so.0 (0x000071876f000000)\n\tlibcusparseLt.so.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cusparselt/lib/libcusparseLt.so.0 (0x0000718760e00000)\n\tlibnccl.so.2 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nccl/lib/libnccl.so.2 (0x0000718754a00000)\n\tlibcublas.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcublas.so.13 (0x0000718751400000)\n\tlibcublasLt.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcublasLt.so.13 (0x000071872ce00000)\n\tlibcudnn.so.9 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cudnn/lib/libcudnn.so.9 (0x000071872ca00000)\n\tlibnvrtc.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libnvrtc.so.13 (0x0000718725800000)\n\tlibtbb-dcf63f8c.so.12 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/embreex.libs/libtbb-dcf63f8c.so.12 (0x0000718725200000)\n\tlibgfortran-040039e1.so.5.0.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libgfortran-040039e1.so.5.0.0 (0x0000718724c00000)\n\tlibcuda.so.1 => /lib/x86_64-linux-gnu/libcuda.so.1 (0x000071871ee00000)\n\tlibquadmath-96973f99-934c22de.so.0.0.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0 (0x000071871ea00000)\n\tlibicudata.so.70 => /lib/x86_64-linux-gnu/libicudata.so.70 (0x000071871cc00000)\n\tlibutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007187c592f000)\n\tlibnvshmem_host.so.3 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nvshmem/lib/libnvshmem_host.so.3 (0x000071871a000000)\n\tlibquadmath-96973f99.so.0.0.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libquadmath-96973f99.so.0.0.0 (0x0000718719c00000)\n",
+      "stderr": ""
+    },
+    "libraries": {
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/embreex.libs/libembree4-4aef3270.so.4": "aa4eb9d81e30237d032418832efd9caee19bead50f49939fb08347a053898c7a",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/embreex.libs/libtbb-dcf63f8c.so.12": "08d7ce01dcce5c49f874ee91ba8dad75ee3aa1838d5ce8a92f5b2ec98b9df2ed",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/mujoco/libmujoco.so.3.3.7": "23841520ecf60ad648405674a757f260949f7cf6b44deb284398b9851b3f061d",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libgfortran-040039e1.so.5.0.0": "14afb3129b1a8b50bc40a3b0820c7f1152ea9bc10121aab152943f7057472886",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so": "9254d0854dd7615e11de28d771ae408878ca8123a7ac204f21e4cc7a376cc2e5",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libquadmath-96973f99.so.0.0.0": "934c22ded0e7d169c4d4678876c96051adf3d94545da962f60b41659b075da3b",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/rtree.libs/libspatialindex-e5350069.so": "e4eec0695dee7d3864e5d6e6ec3b3ba80a5adf8e65e7586bf0d8ed4584b91449",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so": "8fb864c29cac4b25f6e2c139491ea96f2724dde42d51394f84e9c4a622e34790",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcublas.so.13": "d089edf0a70ba75f0f422927da121f59018247f491741a3bf0b20637ed7c7b61",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcublasLt.so.13": "8d702c94d90bd4bd0c032fd4207ae655b4a2d036bd31920c1fbf4ecaf3547c59",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcudart.so.13": "862020da24ec4db58470c8dfad08e8753b417c459c115326edf15e9f574c92e3",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcufft.so.12": "978b45f4704355216781beefa98e858af0eb6dcbc2f5688623c08968b32d6a55",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcufile.so.0": "41977110f93613f7005560a5796b9556506a8cdd9a8859d0ed05b9ac98293063",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcupti.so.13": "df23b4e21d11bfb2c86b3159def62cbd2e6e660c70a9bf75bd4612a17bd40043",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcusparse.so.12": "f365b1a71c245965800727484a138400b99a72ad54a368c5c4b057271b7cf4aa",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libnvrtc.so.13": "3d646504d4595919a17884c4beaa9949a8ff12085387d8b4de2baa504d7fc023",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cudnn/lib/libcudnn.so.9": "08308aa4767b3395766de5884e97d404012efc2bd573c2c799f46161d2aded8a",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cusparselt/lib/libcusparseLt.so.0": "e2bcea98434bdfc6399b5e0d1db14178079df62f9527c183c835a7ae196d5685",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nccl/lib/libnccl.so.2": "618968ee277041751512e619190132a9bdf351c3ce7129c73484f6ef441ad692",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nvshmem/lib/libnvshmem_host.so.3": "22b3ade2e3b5eb0ba98d9a7d7400b502bb1b79b027d17688117b5ccc2e831cbf",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libc10.so": "bb1fe5b9b16d125c2725891fd124ee50b6264691981f0e4aafb371549e2c6e59",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libc10_cuda.so": "b3bfc48277fb6c1e451c1be9101bb3a214445b14819be470da124dca54ab68c0",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1": "d6e0f1bdcc3d69a3747f7a431318beebdc23fb9b26c391cceb18b5caf0dc4fd3",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so": "741526fd877afac10868c174dd0fcbe7bed03966d07ea3e429c49999593fd562",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so": "0d3cd4831095b64c764889ac93d502e1307358a4d431e27b9db305332e466f3d",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_nvshmem.so": "065af45212af151cdcaba2bfa34ce622d73fb293b67ad5f2ad54b87d21cb3cd9",
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_clarabel_gpu_v4.so": "85d2d3626605c56c6f554217dbf12f7c90e1f869cc0d220e1586c49c4463566b",
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_qdldl_probe.so": "41acf8b48d16b92d0122d9534be8866a43a2c4ed4aab1f2504c024d4d6f62b79",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/native/clarabel_runtime/target/release/libumr_clarabel_runtime.so": "64a925ef4b454281ce4a44ef3d831ea63da2d9134d6f1219d370dc0aa68d208a",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/legacy_core/release/libhpx_clarabel_core.so": "c6422082a350a04b79b013fa60a64b2ffdd8160f58f8ffb29437ee00b25a33c3",
+      "/lib/x86_64-linux-gnu/libbz2.so.1.0": "54d16979912ab62282350dd2dc5dceb5b73b13e27bb02792087aff752d16f6e9",
+      "/lib/x86_64-linux-gnu/libc.so.6": "b2cf6c33b74d2f22543b7a469a75b538911e690f769d0b238843a49465b83793",
+      "/lib/x86_64-linux-gnu/libcrypto.so.3": "7cc817ff1841b59516d684f357bc0c3fc2cc52c3fa9b4ffb8ce8bdc215f02915",
+      "/lib/x86_64-linux-gnu/libcuda.so.1": "dcdf334aeb177c95b3385b797c9b871d03a287895713c6d107f79096b0985aa9",
+      "/lib/x86_64-linux-gnu/libdl.so.2": "3eaaa4aefd9c28f3867c96a427c3cbec9191cb61c4c9d0a2cb4a765d66064499",
+      "/lib/x86_64-linux-gnu/libgcc_s.so.1": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a",
+      "/lib/x86_64-linux-gnu/libicudata.so.70": "c1404396288e178c8db2f30203cb8150e4d2c14cacee9a2883e0092f45399cc8",
+      "/lib/x86_64-linux-gnu/libicuuc.so.70": "4683f3623dc47a92e862dc3c8770caff81c9f4c7e116bb672fc439737b06d88a",
+      "/lib/x86_64-linux-gnu/liblz4.so.1": "65f47a3dc2cec5f938379b7b625f0621657bf1254551895d22462c6a204cbad8",
+      "/lib/x86_64-linux-gnu/liblzma.so.5": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037",
+      "/lib/x86_64-linux-gnu/libm.so.6": "3dd5511ae94785c9f921429b0f2b2f7aabb461b6f0e6de6dfdbef15f24bdfee6",
+      "/lib/x86_64-linux-gnu/libminizip.so.1": "fbdca10d7786e86eb94b341096b448a777a05b557ebafcf1ed2096bca8aa0ba0",
+      "/lib/x86_64-linux-gnu/libpthread.so.0": "fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78",
+      "/lib/x86_64-linux-gnu/librt.so.1": "5f20d34fb3bb4d84b4edeb6ca11fa5b48c705207253741619acab7cc758185fb",
+      "/lib/x86_64-linux-gnu/libstdc++.so.6": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128",
+      "/lib/x86_64-linux-gnu/libutil.so.1": "ee98a316fe33727cf23cc81d3a7f9628350d6ef75e905c7b713e5f5e68e177dc",
+      "/lib/x86_64-linux-gnu/libxml2.so.2": "8c2a993fe42a16e94f9054f1b9cbeccea50b6ed377359e9d3da04cbb2470f225",
+      "/lib/x86_64-linux-gnu/libyaml-0.so.2": "b8a73ba01e86b12ca125d8bfa2c3efd9aae6d90f618b1bfa37b213e99c2e91d1",
+      "/lib/x86_64-linux-gnu/libz.so.1": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+      "/lib64/ld-linux-x86-64.so.2": "41daf7836f7fce21a40ca63a00c5caf21b05a35a76ccc075d86f1716212cdf01"
+    },
+    "preloads": {
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_clarabel_gpu_v4.so": "85d2d3626605c56c6f554217dbf12f7c90e1f869cc0d220e1586c49c4463566b"
+    }
+  },
+  "artifacts_after": {
+    "binary": "cde56bf66a588bd4dc85fbf4ff50c7c9f6793f2beff26fea43d6565bc7738b4d",
+    "ldd": {
+      "code": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x00007ffce0d41000)\n\t/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_clarabel_gpu_v4.so (0x00007b2df3c69000)\n\tlibspatialindex-e5350069.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/rtree.libs/libspatialindex-e5350069.so (0x00007b2df3b36000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007b2df3600000)\n\tlibscipy_openblas-6cdc3b4a.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so (0x00007b2df1e00000)\n\tlibumr_clarabel_runtime.so => /home/sunteng/HPXLoco_ht/native_full_20261201/native/clarabel_runtime/target/release/libumr_clarabel_runtime.so (0x00007b2df1c69000)\n\tlibhpx_clarabel_core.so => /home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/legacy_core/release/libhpx_clarabel_core.so (0x00007b2df3a92000)\n\tlibxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x00007b2df1a87000)\n\tlibtorch_cpu.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so (0x00007b2ddc400000)\n\tlibtorch_cuda.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so (0x00007b2dc1000000)\n\tlibc10.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libc10.so (0x00007b2ddc2af000)\n\tlibembree4-4aef3270.so.4 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/embreex.libs/libembree4-4aef3270.so.4 (0x00007b2dbe600000)\n\tlibyaml-0.so.2 => /lib/x86_64-linux-gnu/libyaml-0.so.2 (0x00007b2df4150000)\n\tlibminizip.so.1 => /lib/x86_64-linux-gnu/libminizip.so.1 (0x00007b2dbe200000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007b2df4134000)\n\tlibbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x00007b2df411f000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007b2df3a67000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x00007b2df3a47000)\n\tlibopenblas64_p-r0-0cf96a72.3.23.dev.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so (0x00007b2dbc000000)\n\tlibmujoco.so.3.3.7 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/mujoco/libmujoco.so.3.3.7 (0x00007b2dbba00000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b2dbb600000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007b2df3519000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b2df34f9000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007b2dbb200000)\n\tlibumr_qdldl_probe.so => /home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_qdldl_probe.so (0x00007b2df34ea000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007b2df41af000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007b2df4118000)\n\tlibgfortran-040039e1-0352e75f.so.5.0.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0 (0x00007b2dbac00000)\n\tlibicuuc.so.70 => /lib/x86_64-linux-gnu/libicuuc.so.70 (0x00007b2dc0e05000)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007b2df4111000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007b2df34e5000)\n\tlibgomp.so.1 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1 (0x00007b2dba600000)\n\tlibcupti.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcupti.so.13 (0x00007b2db9e00000)\n\tlibcudart.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcudart.so.13 (0x00007b2db9a00000)\n\tlibtorch_nvshmem.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_nvshmem.so (0x00007b2db9400000)\n\tlibc10_cuda.so => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libc10_cuda.so (0x00007b2df19d5000)\n\tlibcusparse.so.12 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcusparse.so.12 (0x00007b2daf200000)\n\tlibcufft.so.12 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcufft.so.12 (0x00007b2d9d200000)\n\tlibcufile.so.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcufile.so.0 (0x00007b2d9ce00000)\n\tlibcusparseLt.so.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cusparselt/lib/libcusparseLt.so.0 (0x00007b2d8ec00000)\n\tlibnccl.so.2 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nccl/lib/libnccl.so.2 (0x00007b2d82800000)\n\tlibcublas.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcublas.so.13 (0x00007b2d7f200000)\n\tlibcublasLt.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcublasLt.so.13 (0x00007b2d5ac00000)\n\tlibcudnn.so.9 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cudnn/lib/libcudnn.so.9 (0x00007b2d5a800000)\n\tlibnvrtc.so.13 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libnvrtc.so.13 (0x00007b2d53600000)\n\tlibtbb-dcf63f8c.so.12 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/embreex.libs/libtbb-dcf63f8c.so.12 (0x00007b2d53000000)\n\tlibgfortran-040039e1.so.5.0.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libgfortran-040039e1.so.5.0.0 (0x00007b2d52a00000)\n\tlibcuda.so.1 => /lib/x86_64-linux-gnu/libcuda.so.1 (0x00007b2d4cc00000)\n\tlibquadmath-96973f99-934c22de.so.0.0.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0 (0x00007b2d4c800000)\n\tlibicudata.so.70 => /lib/x86_64-linux-gnu/libicudata.so.70 (0x00007b2d4aa00000)\n\tlibutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007b2df19ce000)\n\tlibnvshmem_host.so.3 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nvshmem/lib/libnvshmem_host.so.3 (0x00007b2d47e00000)\n\tlibquadmath-96973f99.so.0.0.0 => /home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libquadmath-96973f99.so.0.0.0 (0x00007b2d47a00000)\n",
+      "stderr": ""
+    },
+    "libraries": {
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/embreex.libs/libembree4-4aef3270.so.4": "aa4eb9d81e30237d032418832efd9caee19bead50f49939fb08347a053898c7a",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/embreex.libs/libtbb-dcf63f8c.so.12": "08d7ce01dcce5c49f874ee91ba8dad75ee3aa1838d5ce8a92f5b2ec98b9df2ed",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/mujoco/libmujoco.so.3.3.7": "23841520ecf60ad648405674a757f260949f7cf6b44deb284398b9851b3f061d",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libgfortran-040039e1.so.5.0.0": "14afb3129b1a8b50bc40a3b0820c7f1152ea9bc10121aab152943f7057472886",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so": "9254d0854dd7615e11de28d771ae408878ca8123a7ac204f21e4cc7a376cc2e5",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/numpy.libs/libquadmath-96973f99.so.0.0.0": "934c22ded0e7d169c4d4678876c96051adf3d94545da962f60b41659b075da3b",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/rtree.libs/libspatialindex-e5350069.so": "e4eec0695dee7d3864e5d6e6ec3b3ba80a5adf8e65e7586bf0d8ed4584b91449",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so": "8fb864c29cac4b25f6e2c139491ea96f2724dde42d51394f84e9c4a622e34790",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcublas.so.13": "d089edf0a70ba75f0f422927da121f59018247f491741a3bf0b20637ed7c7b61",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcublasLt.so.13": "8d702c94d90bd4bd0c032fd4207ae655b4a2d036bd31920c1fbf4ecaf3547c59",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcudart.so.13": "862020da24ec4db58470c8dfad08e8753b417c459c115326edf15e9f574c92e3",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcufft.so.12": "978b45f4704355216781beefa98e858af0eb6dcbc2f5688623c08968b32d6a55",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcufile.so.0": "41977110f93613f7005560a5796b9556506a8cdd9a8859d0ed05b9ac98293063",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcupti.so.13": "df23b4e21d11bfb2c86b3159def62cbd2e6e660c70a9bf75bd4612a17bd40043",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcusparse.so.12": "f365b1a71c245965800727484a138400b99a72ad54a368c5c4b057271b7cf4aa",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libnvrtc.so.13": "3d646504d4595919a17884c4beaa9949a8ff12085387d8b4de2baa504d7fc023",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cudnn/lib/libcudnn.so.9": "08308aa4767b3395766de5884e97d404012efc2bd573c2c799f46161d2aded8a",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cusparselt/lib/libcusparseLt.so.0": "e2bcea98434bdfc6399b5e0d1db14178079df62f9527c183c835a7ae196d5685",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nccl/lib/libnccl.so.2": "618968ee277041751512e619190132a9bdf351c3ce7129c73484f6ef441ad692",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nvshmem/lib/libnvshmem_host.so.3": "22b3ade2e3b5eb0ba98d9a7d7400b502bb1b79b027d17688117b5ccc2e831cbf",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libc10.so": "bb1fe5b9b16d125c2725891fd124ee50b6264691981f0e4aafb371549e2c6e59",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libc10_cuda.so": "b3bfc48277fb6c1e451c1be9101bb3a214445b14819be470da124dca54ab68c0",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1": "d6e0f1bdcc3d69a3747f7a431318beebdc23fb9b26c391cceb18b5caf0dc4fd3",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so": "741526fd877afac10868c174dd0fcbe7bed03966d07ea3e429c49999593fd562",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so": "0d3cd4831095b64c764889ac93d502e1307358a4d431e27b9db305332e466f3d",
+      "/home/sunteng/HPXLoco_ht/UMR/.venv/lib/python3.12/site-packages/torch/lib/libtorch_nvshmem.so": "065af45212af151cdcaba2bfa34ce622d73fb293b67ad5f2ad54b87d21cb3cd9",
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_clarabel_gpu_v4.so": "85d2d3626605c56c6f554217dbf12f7c90e1f869cc0d220e1586c49c4463566b",
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_qdldl_probe.so": "41acf8b48d16b92d0122d9534be8866a43a2c4ed4aab1f2504c024d4d6f62b79",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/native/clarabel_runtime/target/release/libumr_clarabel_runtime.so": "64a925ef4b454281ce4a44ef3d831ea63da2d9134d6f1219d370dc0aa68d208a",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_build/legacy_core/release/libhpx_clarabel_core.so": "c6422082a350a04b79b013fa60a64b2ffdd8160f58f8ffb29437ee00b25a33c3",
+      "/lib/x86_64-linux-gnu/libbz2.so.1.0": "54d16979912ab62282350dd2dc5dceb5b73b13e27bb02792087aff752d16f6e9",
+      "/lib/x86_64-linux-gnu/libc.so.6": "b2cf6c33b74d2f22543b7a469a75b538911e690f769d0b238843a49465b83793",
+      "/lib/x86_64-linux-gnu/libcrypto.so.3": "7cc817ff1841b59516d684f357bc0c3fc2cc52c3fa9b4ffb8ce8bdc215f02915",
+      "/lib/x86_64-linux-gnu/libcuda.so.1": "dcdf334aeb177c95b3385b797c9b871d03a287895713c6d107f79096b0985aa9",
+      "/lib/x86_64-linux-gnu/libdl.so.2": "3eaaa4aefd9c28f3867c96a427c3cbec9191cb61c4c9d0a2cb4a765d66064499",
+      "/lib/x86_64-linux-gnu/libgcc_s.so.1": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a",
+      "/lib/x86_64-linux-gnu/libicudata.so.70": "c1404396288e178c8db2f30203cb8150e4d2c14cacee9a2883e0092f45399cc8",
+      "/lib/x86_64-linux-gnu/libicuuc.so.70": "4683f3623dc47a92e862dc3c8770caff81c9f4c7e116bb672fc439737b06d88a",
+      "/lib/x86_64-linux-gnu/liblz4.so.1": "65f47a3dc2cec5f938379b7b625f0621657bf1254551895d22462c6a204cbad8",
+      "/lib/x86_64-linux-gnu/liblzma.so.5": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037",
+      "/lib/x86_64-linux-gnu/libm.so.6": "3dd5511ae94785c9f921429b0f2b2f7aabb461b6f0e6de6dfdbef15f24bdfee6",
+      "/lib/x86_64-linux-gnu/libminizip.so.1": "fbdca10d7786e86eb94b341096b448a777a05b557ebafcf1ed2096bca8aa0ba0",
+      "/lib/x86_64-linux-gnu/libpthread.so.0": "fbed9505adacada2abb37c6b43be2df6de81e742712c6025694ba48de62c7e78",
+      "/lib/x86_64-linux-gnu/librt.so.1": "5f20d34fb3bb4d84b4edeb6ca11fa5b48c705207253741619acab7cc758185fb",
+      "/lib/x86_64-linux-gnu/libstdc++.so.6": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128",
+      "/lib/x86_64-linux-gnu/libutil.so.1": "ee98a316fe33727cf23cc81d3a7f9628350d6ef75e905c7b713e5f5e68e177dc",
+      "/lib/x86_64-linux-gnu/libxml2.so.2": "8c2a993fe42a16e94f9054f1b9cbeccea50b6ed377359e9d3da04cbb2470f225",
+      "/lib/x86_64-linux-gnu/libyaml-0.so.2": "b8a73ba01e86b12ca125d8bfa2c3efd9aae6d90f618b1bfa37b213e99c2e91d1",
+      "/lib/x86_64-linux-gnu/libz.so.1": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+      "/lib64/ld-linux-x86-64.so.2": "41daf7836f7fce21a40ca63a00c5caf21b05a35a76ccc075d86f1716212cdf01"
+    },
+    "preloads": {
+      "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/libumr_clarabel_gpu_v4.so": "85d2d3626605c56c6f554217dbf12f7c90e1f869cc0d220e1586c49c4463566b"
+    }
+  },
+  "artifacts_unchanged": true
+}

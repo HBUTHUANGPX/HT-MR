@@ -1,0 +1,292 @@
+{
+  "dataset": "https://github.com/ubisoft/ubisoft-laforge-animation-dataset",
+  "upstream_lfs_sha256": "ea918082b500a5d158e9d3aa39039df04cd42e25f5c02fe8f7e88e8e9365a977",
+  "oracle": {
+    "path": "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo/scripts/retarget_smpl_to_humanoid_surface_vector.py",
+    "sha256": "d767f5ca84866ed17efac811545a7e6603c9dd678a68e3a6e14f0e86a0753a6f",
+    "python": "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python"
+  },
+  "artifact_root": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203",
+  "parity_rule": "Identical field sets, dtypes, shapes, ordinary array bytes and object values. Match the golden output basename so robot_xml is identical.",
+  "assets": {
+    "converter": {
+      "path": "/home/sunteng/HPXLoco_ht/native_full_20261201/build/umr-native",
+      "sha256": "d9cb6cb25c18c184cd8b6844b5befbf2f88871f895cf534fd7f09232e12cd87d"
+    },
+    "baseline_config": {
+      "path": "/home/sunteng/HPXLoco_ht/native_full_20261201/unified_protocol1/config.json",
+      "sha256": "c77659d29c56efb7178e067dbfc663262d694588cd05a0f0b94373e70c69fccf"
+    },
+    "slots": {
+      "path": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "sha256": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e"
+    },
+    "robot_xml": {
+      "path": "/home/sunteng/HPXLoco_ht/GMR/assets/unitree_g1/g1_mocap_29dof.xml",
+      "sha256": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8"
+    },
+    "source_model": {
+      "path": "/home/sunteng/HPXLoco_ht/UMR/smpl/SMPLX_NEUTRAL.npz",
+      "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+    },
+    "conversion_model": {
+      "path": "/home/sunteng/HPXLoco_ht/native_full_20261201/deps/lafan-model-root/smplx/SMPLX_NEUTRAL.npz",
+      "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+    },
+    "shared_binding": {
+      "path": "/home/sunteng/HPXLoco_ht/native_full_20261201/shared_full_config/binding.npz",
+      "sha256": "89960de75eb351f90ca874af11fb342879e9b5dff6ff7c3323d1b87f15eda34e"
+    }
+  },
+  "jobs": [
+    {
+      "id": "dance1_subject2",
+      "robot": "unitree_g1",
+      "input_paths": {
+        "bvh": "/home/sunteng/HPXLoco_ht/datasets/lafan1/raw/dance1_subject2.bvh",
+        "motion": "/home/sunteng/HPXLoco_ht/batch_pipeline_20261201/inputs/clip_a.npz"
+      },
+      "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/unified_protocol1/config.json",
+      "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "frames": 3945,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/unified_four_backends3/python_golden.npz",
+      "sha256": {
+        "bvh": "4f15d0b1caac72f9e58745f5ab9183d7dc051dd6fcdc4e1bd90af128b8cfab4d",
+        "motion": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3",
+        "config": "c77659d29c56efb7178e067dbfc663262d694588cd05a0f0b94373e70c69fccf",
+        "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+        "golden": "c14c6c78ba225e6092fae1e39e3779bc106889442951e64b3917802edb35ae48",
+        "source_feature_cache": "fc1a464feff515c07d9279b4383866bd7f71865a00ce7a2d01fd26dfa88c802f"
+      },
+      "source_feature_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_caches/dance1_subject2.npycache",
+      "source_snapshot": {
+        "audit_path": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_audit/dance1_subject2.npz",
+        "audit_sha256": "d3fad591f2e637e243a9d02ab671015cd3391053ed2d1448c5a2e170a9cecb4b",
+        "frozen_result": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_results/dance1_subject2/result.npz",
+        "frozen_result_sha256": "6d40f4b7d0924ee280c9225aa3737f464cab0b9de53fa384e2734b7f693d1352",
+        "metadata_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_caches/dance1_subject2.npycache",
+        "metadata_cache_sha256": "3ca7d3ab64af6ed37c5f2fab1e16c519112f80649eca31be21291d5a6f287e8e",
+        "frozen_result_matches_original_python": true,
+        "legacy_cache_preparation_seconds": 15.77
+      }
+    },
+    {
+      "id": "push1_subject2",
+      "robot": "unitree_g1",
+      "input_paths": {
+        "bvh": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw/push1_subject2.bvh",
+        "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/motions/push1_subject2.npz"
+      },
+      "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/configs/push1_subject2.json",
+      "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "frames": 3066,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/golden/push1_subject2.npz",
+      "sha256": {
+        "bvh": "c41a108f028ba09ace1d7ba677d11ba57f0ad4bd567ecb023b1db913afeea19c",
+        "motion": "3b0c76b5d90f5df22151bb6c02ee85ad2f0b7a549f51c9e7a1b16be26f284893",
+        "config": "75c1e45e610b6af12df72bef29378ee4a68c1caabc124d442809e231b283d509",
+        "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+        "golden": "9d86efbbcbd224c85d5d4f1e426feadd076d9eee4fffd47fedda58414e2e7065",
+        "source_feature_cache": "b6f0386e80cd5c7dae21535b0d9e58fa9a8c2361f64b55a13d31b53365a6dee0"
+      },
+      "source_feature_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_caches/push1_subject2.npycache",
+      "source_snapshot": {
+        "audit_path": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_audit/push1_subject2.npz",
+        "audit_sha256": "32f469ac73012bfd1ab10fb5bdc84ef7485b0dfe5a2bc68183fb3ad827418838",
+        "frozen_result": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_results/push1_subject2/push1_subject2.npz",
+        "frozen_result_sha256": "bab880f865e4fbbb7c5c07e8cc689227fdd96032fc7d3a068ad6abdc79da1e39",
+        "metadata_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_caches/push1_subject2.npycache",
+        "metadata_cache_sha256": "32eaf6223ee17db42a88eec8105263a95ac0a05e0e028a0316a68bf4dbeef114",
+        "frozen_result_matches_original_python": true,
+        "legacy_cache_preparation_seconds": 12.69
+      }
+    },
+    {
+      "id": "fallAndGetUp3_subject1",
+      "robot": "unitree_g1",
+      "input_paths": {
+        "bvh": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw/fallAndGetUp3_subject1.bvh",
+        "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/motions/fallAndGetUp3_subject1.npz"
+      },
+      "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/configs/fallAndGetUp3_subject1.json",
+      "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "frames": 3066,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/golden/fallAndGetUp3_subject1.npz",
+      "sha256": {
+        "bvh": "4a67afdd0ae0aaa1034a59b327fe558a6c8381939a7ac4afca324f4913ba0128",
+        "motion": "7ff477c34b719c4fab6d3ecf8de52af10fab322d674ff754454a8901270fefaa",
+        "config": "38e58a299280c3c6a77fdeb71e83c2635b634a33fce3f55da12aac8dd4e69a73",
+        "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+        "golden": "95b695c205f83bac890423abf1db81b79e6ef6bb0fae6acf8857ff2e03f75029",
+        "source_feature_cache": "06c9c02592b12435f715a15dba3e83a54114cf04066dde62d75f0936adfb98fb"
+      },
+      "source_feature_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_caches/fallAndGetUp3_subject1.npycache",
+      "source_snapshot": {
+        "audit_path": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_audit/fallAndGetUp3_subject1.npz",
+        "audit_sha256": "6c9891abf675cce5ee6528bd44a1258c042b9baa53cd8fc22f8f427427fb3a67",
+        "frozen_result": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_results/fallAndGetUp3_subject1/fallAndGetUp3_subject1.npz",
+        "frozen_result_sha256": "1ca37da26083389b2716eb31f5139a81c9f37f05fadc3fdae0e7452ba1c1cf83",
+        "metadata_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_caches/fallAndGetUp3_subject1.npycache",
+        "metadata_cache_sha256": "c39668d097941bdac4d69f14e224133ea53b6e44aa8564a353249d90b1c11ccd",
+        "frozen_result_matches_original_python": true,
+        "legacy_cache_preparation_seconds": 13.02
+      }
+    },
+    {
+      "id": "multipleActions1_subject4",
+      "robot": "unitree_g1",
+      "input_paths": {
+        "bvh": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw/multipleActions1_subject4.bvh",
+        "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/motions/multipleActions1_subject4.npz"
+      },
+      "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/configs/multipleActions1_subject4.json",
+      "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "frames": 4587,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/golden/multipleActions1_subject4.npz",
+      "sha256": {
+        "bvh": "f73d503584c1ba1566d85d2ca91f854d9278e9c4865fe697e69d0def3db223cb",
+        "motion": "6d6b3a131ba98a555a61ff7f2055ba0ea6a0f29a9e1ee1da953adc7a92f328e0",
+        "config": "ac568841bee00db8a937b35317a0f2c65c9dc8342814cde217458eda359d452f",
+        "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+        "golden": "7e4a52e4fe5673a25f7137c9fd44841123a0ed541072a6dd0ddd569240e80f0d",
+        "source_feature_cache": "f957afd60b81e02f3f84956d1c4c0574a80c6eda272db252a858cade70539467"
+      },
+      "source_feature_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_caches/multipleActions1_subject4.npycache",
+      "source_snapshot": {
+        "audit_path": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_audit/multipleActions1_subject4.npz",
+        "audit_sha256": "abc222e92b51d2853a3742d0b7b200753ceb3e86dfb08c12ea59a0735f192c3b",
+        "frozen_result": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_results/multipleActions1_subject4/multipleActions1_subject4.npz",
+        "frozen_result_sha256": "e9a6281811e93f8d81d42f5b724863e8caf06001207ad3223bbff9792f559d84",
+        "metadata_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_caches/multipleActions1_subject4.npycache",
+        "metadata_cache_sha256": "6cbc891233042bea04dbfdfbddf8898f0c709bd07a925d27316da4bd5319be77",
+        "frozen_result_matches_original_python": true,
+        "legacy_cache_preparation_seconds": 17.63
+      }
+    },
+    {
+      "id": "ground1_subject1",
+      "robot": "unitree_g1",
+      "input_paths": {
+        "bvh": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw/ground1_subject1.bvh",
+        "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/motions/ground1_subject1.npz"
+      },
+      "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/configs/ground1_subject1.json",
+      "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "frames": 4742,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/golden/ground1_subject1.npz",
+      "sha256": {
+        "bvh": "74125060069440a0c038a1404ca685ace42735c77dfd31526b556f4a3c3ded4e",
+        "motion": "ad584b62df87fb93b98f2d710c5e5fff9238e34801f1f659148a23f99b10d232",
+        "config": "42a81fe73efca3cf964ffd84b9cc68cc8ad9256ab1aa6c49ffd718f139f62169",
+        "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+        "golden": "d9b2b3ca101903e5a661b958fe201658315af7ffc627cb6ca708cb480127d9f1",
+        "source_feature_cache": "759b63a6974805bcf23a24bcb03494e4505b2dc5ced60cd11927c1567f00dc7f"
+      },
+      "source_feature_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_caches/ground1_subject1.npycache",
+      "source_snapshot": {
+        "audit_path": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_audit/ground1_subject1.npz",
+        "audit_sha256": "ee523fdc3ce4710d28927316a17efbf61abf80053723f1aed721b8a596e7103f",
+        "frozen_result": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_results/ground1_subject1/ground1_subject1.npz",
+        "frozen_result_sha256": "41beaf7c10000205bc7f5a90304bac4d56327ceb61f36c3e5ef80cbab2ab1ad9",
+        "metadata_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_caches/ground1_subject1.npycache",
+        "metadata_cache_sha256": "6fdbc250c8bd15849e509e1f800c774a84eeda748196f999bd5bba316f25dd80",
+        "frozen_result_matches_original_python": true,
+        "legacy_cache_preparation_seconds": 18.27
+      }
+    },
+    {
+      "id": "walk4_subject1",
+      "robot": "unitree_g1",
+      "input_paths": {
+        "bvh": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw/walk4_subject1.bvh",
+        "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/motions/walk4_subject1.npz"
+      },
+      "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/configs/walk4_subject1.json",
+      "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "frames": 4918,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/golden/walk4_subject1.npz",
+      "sha256": {
+        "bvh": "900a3b7806b6436d99b7725cef095c82418ee8521c7f1893530d173e21ab9900",
+        "motion": "da77ba4d025138ef873fc7ee146c92a9e19945972a8f1ba2edbc76ec72ca0f7d",
+        "config": "506b2a91d5ec8db6a93bd8efb62f850bdba59ad5d8f0cb6fd46706896d9ce42c",
+        "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+        "golden": "e2a6b64407a4e94e80c11b455628032c84653189350a15e031a2a9d3bdd77354",
+        "source_feature_cache": "116d3cfb70478617716d7798eaab80b5ebabc602847a28979e4ee99762ef178d"
+      },
+      "source_feature_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_caches/walk4_subject1.npycache",
+      "source_snapshot": {
+        "audit_path": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_audit/walk4_subject1.npz",
+        "audit_sha256": "db87fea239ff806871ccf9845180cf4b8705841e2f89efa66a9eae096f9397fa",
+        "frozen_result": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_results/walk4_subject1/walk4_subject1.npz",
+        "frozen_result_sha256": "08898b4291a8d32cc244f03546d11527c9034324bf0036ec9367bfdb05050bf4",
+        "metadata_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_caches/walk4_subject1.npycache",
+        "metadata_cache_sha256": "22818e58a1571758ddee2b4fbffab05f2fff59a9db52f5a536877c7a0c8582b7",
+        "frozen_result_matches_original_python": true,
+        "legacy_cache_preparation_seconds": 19.03
+      }
+    },
+    {
+      "id": "run1_subject2",
+      "robot": "unitree_g1",
+      "input_paths": {
+        "bvh": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw/run1_subject2.bvh",
+        "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/motions/run1_subject2.npz"
+      },
+      "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/configs/run1_subject2.json",
+      "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "frames": 7135,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/golden/run1_subject2.npz",
+      "sha256": {
+        "bvh": "823dbe4f386a8c4a471999381a16cd0bc4d93a39907098442ccda886dcec9c95",
+        "motion": "a23ae43b75aa92cfcc16a4af470e720ca7d98de065bbbf53abd4b75c81ce079d",
+        "config": "ed1683e1598734c008abc3e1c439779bb81b82f69b51f23653ed1352354761aa",
+        "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+        "golden": "095652962c446329b09db4f4f3258d1ea911fae1b1a719f4d78c33edfebef208",
+        "source_feature_cache": "679d1977381845409b2fc113c71b815fef76da71b9df8df2ad4f9b11fd19ddf6"
+      },
+      "source_feature_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_caches/run1_subject2.npycache",
+      "source_snapshot": {
+        "audit_path": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_audit/run1_subject2.npz",
+        "audit_sha256": "43bfec48c03c1d6d6caf38810f577d93f7aa9fe9c4979b8cea4e7b87a0b0e29a",
+        "frozen_result": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_results/run1_subject2/run1_subject2.npz",
+        "frozen_result_sha256": "2ee1134f00824d43d7256727b1793284a3d559aa20b8d97aa38ba41940eaa491",
+        "metadata_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_caches/run1_subject2.npycache",
+        "metadata_cache_sha256": "262b8079f63dd5a11c6c46eab7ca01eafb0e084696b14064d97eaa4b0a7a8627",
+        "frozen_result_matches_original_python": true,
+        "legacy_cache_preparation_seconds": 25.76
+      }
+    },
+    {
+      "id": "jumps1_subject2",
+      "robot": "unitree_g1",
+      "input_paths": {
+        "bvh": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw/jumps1_subject2.bvh",
+        "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/motions/jumps1_subject2.npz"
+      },
+      "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/configs/jumps1_subject2.json",
+      "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "frames": 7334,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/golden/jumps1_subject2.npz",
+      "sha256": {
+        "bvh": "e059d1449b83de0897c7379237bb5f92d67ce4f74fa39dcd56929547b4d49ea0",
+        "motion": "13558516a73cdd76314b3751d6573707ccd5c534fbe390fa5cff657670120a73",
+        "config": "2d717f9b806c14f4053b6788ea0c0d7fd5df52ea0716d327020ccc785480999b",
+        "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+        "golden": "61abf2ea53ac29907390393b87cb793916bdd1e1f3e38037397fdbb00c7418fb",
+        "source_feature_cache": "172116158df08de40b1e3deaf2bf85881ba770f9d3354e87916e4d5f46009430"
+      },
+      "source_feature_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_caches/jumps1_subject2.npycache",
+      "source_snapshot": {
+        "audit_path": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_audit/jumps1_subject2.npz",
+        "audit_sha256": "502071515f403ba48e16e77caf8a967598d8a947ce4db9860c6137f39aeefc2e",
+        "frozen_result": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/full_source_results/jumps1_subject2/jumps1_subject2.npz",
+        "frozen_result_sha256": "bf1c6da58a72b32f4f3d784c96ba98bd8267c5ab18cc5a35f88f1567d429965a",
+        "metadata_cache": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/source_caches/jumps1_subject2.npycache",
+        "metadata_cache_sha256": "2bfa32807a3e76ca16728c24d07a133d484db8109d3d5be121be2dc0c24be679",
+        "frozen_result_matches_original_python": true,
+        "legacy_cache_preparation_seconds": 26.27
+      }
+    }
+  ],
+  "source_cache_protocol": "Resolved arrays captured before the solver in frozen native original full-source mode. Batch-prepared cache supplies missing nonnumeric metadata and version only. C begins with prepared snapshots. Frozen audit execution must match all original Python output fields."
+}

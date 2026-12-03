@@ -1,0 +1,821 @@
+{
+  "scope": "cleanup correctness only; two distinct two-frame jobs; no timing claim",
+  "phases": {
+    "failure": {
+      "accepted": true,
+      "exit_code": 17,
+      "metadata": {
+        "phase": "failure",
+        "wrapper_pid": 530608,
+        "private_directory": "/tmp/umr-mps-v2pwgr16",
+        "daemon_pid": 530614,
+        "warm_clients": [
+          {
+            "round": 1,
+            "case": "cleanup",
+            "driver_pids": [
+              530620,
+              530622
+            ],
+            "clients_by_server": {
+              "530629": [
+                530622,
+                530620
+              ]
+            }
+          }
+        ],
+        "benchmark_code": 17,
+        "server_pids": [
+          530629
+        ],
+        "clients_after": {
+          "530629": []
+        },
+        "cleaned_up": true
+      },
+      "client_evidence": {
+        "client_pid": 530618,
+        "jobs": [
+          {
+            "id": "dance1_subject2",
+            "frames": 2,
+            "parity": {
+              "exact": true,
+              "fields": {
+                "fps": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "frame_ids": {
+                  "exact": true,
+                  "dtype": "int32",
+                  "shape": [
+                    2
+                  ]
+                },
+                "ground_z": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "qpos": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    2,
+                    36
+                  ]
+                },
+                "robot_joint_names": {
+                  "exact": true,
+                  "dtype": "object",
+                  "shape": [
+                    29
+                  ]
+                },
+                "robot_name": {
+                  "exact": true,
+                  "dtype": "<U10",
+                  "shape": []
+                },
+                "robot_xml": {
+                  "exact": true,
+                  "dtype": "<U111",
+                  "shape": []
+                },
+                "smpl_scale": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "source_data": {
+                  "exact": true,
+                  "dtype": "<U66",
+                  "shape": []
+                },
+                "source_format": {
+                  "exact": true,
+                  "dtype": "<U9",
+                  "shape": []
+                },
+                "source_sequence_key": {
+                  "exact": true,
+                  "dtype": "<U6",
+                  "shape": []
+                },
+                "zero_source_finger_pose": {
+                  "exact": true,
+                  "dtype": "bool",
+                  "shape": [
+                    1
+                  ]
+                }
+              },
+              "output_sha256": "7f813abfea41e5d4d0b1860de12b9bb71e7326332fac099538797569c1a0770d"
+            },
+            "gpu": {
+              "requests": 32,
+              "batches": 32,
+              "slots": 13312,
+              "lifetime_max_requests_per_batch": 1,
+              "per_stream_requests": [
+                32
+              ],
+              "per_stream_batches": [
+                32
+              ]
+            },
+            "injected_mismatch": {
+              "exact": false,
+              "fields": {
+                "fps": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "frame_ids": {
+                  "exact": true,
+                  "dtype": "int32",
+                  "shape": [
+                    2
+                  ]
+                },
+                "ground_z": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "qpos": {
+                  "exact": false,
+                  "dtype": "float32",
+                  "shape": [
+                    2,
+                    36
+                  ],
+                  "different_elements": 1,
+                  "max_abs": 1.0000001192092896
+                },
+                "robot_joint_names": {
+                  "exact": true,
+                  "dtype": "object",
+                  "shape": [
+                    29
+                  ]
+                },
+                "robot_name": {
+                  "exact": true,
+                  "dtype": "<U10",
+                  "shape": []
+                },
+                "robot_xml": {
+                  "exact": true,
+                  "dtype": "<U111",
+                  "shape": []
+                },
+                "smpl_scale": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "source_data": {
+                  "exact": true,
+                  "dtype": "<U66",
+                  "shape": []
+                },
+                "source_format": {
+                  "exact": true,
+                  "dtype": "<U9",
+                  "shape": []
+                },
+                "source_sequence_key": {
+                  "exact": true,
+                  "dtype": "<U6",
+                  "shape": []
+                },
+                "zero_source_finger_pose": {
+                  "exact": true,
+                  "dtype": "bool",
+                  "shape": [
+                    1
+                  ]
+                }
+              },
+              "output_sha256": "7f813abfea41e5d4d0b1860de12b9bb71e7326332fac099538797569c1a0770d"
+            }
+          },
+          {
+            "id": "push1_subject2",
+            "frames": 2,
+            "parity": {
+              "exact": true,
+              "fields": {
+                "fps": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "frame_ids": {
+                  "exact": true,
+                  "dtype": "int32",
+                  "shape": [
+                    2
+                  ]
+                },
+                "ground_z": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "qpos": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    2,
+                    36
+                  ]
+                },
+                "robot_joint_names": {
+                  "exact": true,
+                  "dtype": "object",
+                  "shape": [
+                    29
+                  ]
+                },
+                "robot_name": {
+                  "exact": true,
+                  "dtype": "<U10",
+                  "shape": []
+                },
+                "robot_xml": {
+                  "exact": true,
+                  "dtype": "<U111",
+                  "shape": []
+                },
+                "smpl_scale": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "source_data": {
+                  "exact": true,
+                  "dtype": "<U100",
+                  "shape": []
+                },
+                "source_format": {
+                  "exact": true,
+                  "dtype": "<U9",
+                  "shape": []
+                },
+                "source_sequence_key": {
+                  "exact": true,
+                  "dtype": "<U14",
+                  "shape": []
+                },
+                "zero_source_finger_pose": {
+                  "exact": true,
+                  "dtype": "bool",
+                  "shape": [
+                    1
+                  ]
+                }
+              },
+              "output_sha256": "31a95346e5dfd72d4b3c96b3cc6c58e3a37d45f3d32230b07a41ea3e5769e601"
+            },
+            "gpu": {
+              "requests": 32,
+              "batches": 32,
+              "slots": 13312,
+              "lifetime_max_requests_per_batch": 1,
+              "per_stream_requests": [
+                32
+              ],
+              "per_stream_batches": [
+                32
+              ]
+            },
+            "injected_mismatch": {
+              "exact": false,
+              "fields": {
+                "fps": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "frame_ids": {
+                  "exact": true,
+                  "dtype": "int32",
+                  "shape": [
+                    2
+                  ]
+                },
+                "ground_z": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "qpos": {
+                  "exact": false,
+                  "dtype": "float32",
+                  "shape": [
+                    2,
+                    36
+                  ],
+                  "different_elements": 1,
+                  "max_abs": 0.9999999701976776
+                },
+                "robot_joint_names": {
+                  "exact": true,
+                  "dtype": "object",
+                  "shape": [
+                    29
+                  ]
+                },
+                "robot_name": {
+                  "exact": true,
+                  "dtype": "<U10",
+                  "shape": []
+                },
+                "robot_xml": {
+                  "exact": true,
+                  "dtype": "<U111",
+                  "shape": []
+                },
+                "smpl_scale": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "source_data": {
+                  "exact": true,
+                  "dtype": "<U100",
+                  "shape": []
+                },
+                "source_format": {
+                  "exact": true,
+                  "dtype": "<U9",
+                  "shape": []
+                },
+                "source_sequence_key": {
+                  "exact": true,
+                  "dtype": "<U14",
+                  "shape": []
+                },
+                "zero_source_finger_pose": {
+                  "exact": true,
+                  "dtype": "bool",
+                  "shape": [
+                    1
+                  ]
+                }
+              },
+              "output_sha256": "31a95346e5dfd72d4b3c96b3cc6c58e3a37d45f3d32230b07a41ea3e5769e601"
+            }
+          }
+        ],
+        "input_hashes": {
+          "dance1_subject2": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3",
+          "push1_subject2": "3b0c76b5d90f5df22151bb6c02ee85ad2f0b7a549f51c9e7a1b16be26f284893"
+        },
+        "driver_pids": [
+          530620,
+          530622
+        ]
+      },
+      "surviving_owned_pids": []
+    },
+    "interrupt": {
+      "accepted": true,
+      "exit_code": 143,
+      "metadata": {
+        "phase": "interrupt",
+        "wrapper_pid": 530666,
+        "private_directory": "/tmp/umr-mps-9x4k921q",
+        "daemon_pid": 530672,
+        "warm_clients": [
+          {
+            "round": 1,
+            "case": "cleanup",
+            "driver_pids": [
+              530678,
+              530680
+            ],
+            "clients_by_server": {
+              "530687": [
+                530678,
+                530680
+              ]
+            }
+          }
+        ],
+        "server_pids": [
+          530687
+        ],
+        "clients_after": {
+          "530687": []
+        },
+        "cleaned_up": true
+      },
+      "client_evidence": {
+        "client_pid": 530676,
+        "jobs": [
+          {
+            "id": "dance1_subject2",
+            "frames": 2,
+            "parity": {
+              "exact": true,
+              "fields": {
+                "fps": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "frame_ids": {
+                  "exact": true,
+                  "dtype": "int32",
+                  "shape": [
+                    2
+                  ]
+                },
+                "ground_z": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "qpos": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    2,
+                    36
+                  ]
+                },
+                "robot_joint_names": {
+                  "exact": true,
+                  "dtype": "object",
+                  "shape": [
+                    29
+                  ]
+                },
+                "robot_name": {
+                  "exact": true,
+                  "dtype": "<U10",
+                  "shape": []
+                },
+                "robot_xml": {
+                  "exact": true,
+                  "dtype": "<U111",
+                  "shape": []
+                },
+                "smpl_scale": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "source_data": {
+                  "exact": true,
+                  "dtype": "<U66",
+                  "shape": []
+                },
+                "source_format": {
+                  "exact": true,
+                  "dtype": "<U9",
+                  "shape": []
+                },
+                "source_sequence_key": {
+                  "exact": true,
+                  "dtype": "<U6",
+                  "shape": []
+                },
+                "zero_source_finger_pose": {
+                  "exact": true,
+                  "dtype": "bool",
+                  "shape": [
+                    1
+                  ]
+                }
+              },
+              "output_sha256": "e79a659bff78e83a01f14569114a9d2feaf7f18d1bf545e66ca11c07453e1ce9"
+            },
+            "gpu": {
+              "requests": 32,
+              "batches": 32,
+              "slots": 13312,
+              "lifetime_max_requests_per_batch": 1,
+              "per_stream_requests": [
+                32
+              ],
+              "per_stream_batches": [
+                32
+              ]
+            },
+            "injected_mismatch": {
+              "exact": false,
+              "fields": {
+                "fps": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "frame_ids": {
+                  "exact": true,
+                  "dtype": "int32",
+                  "shape": [
+                    2
+                  ]
+                },
+                "ground_z": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "qpos": {
+                  "exact": false,
+                  "dtype": "float32",
+                  "shape": [
+                    2,
+                    36
+                  ],
+                  "different_elements": 1,
+                  "max_abs": 1.0000001192092896
+                },
+                "robot_joint_names": {
+                  "exact": true,
+                  "dtype": "object",
+                  "shape": [
+                    29
+                  ]
+                },
+                "robot_name": {
+                  "exact": true,
+                  "dtype": "<U10",
+                  "shape": []
+                },
+                "robot_xml": {
+                  "exact": true,
+                  "dtype": "<U111",
+                  "shape": []
+                },
+                "smpl_scale": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "source_data": {
+                  "exact": true,
+                  "dtype": "<U66",
+                  "shape": []
+                },
+                "source_format": {
+                  "exact": true,
+                  "dtype": "<U9",
+                  "shape": []
+                },
+                "source_sequence_key": {
+                  "exact": true,
+                  "dtype": "<U6",
+                  "shape": []
+                },
+                "zero_source_finger_pose": {
+                  "exact": true,
+                  "dtype": "bool",
+                  "shape": [
+                    1
+                  ]
+                }
+              },
+              "output_sha256": "e79a659bff78e83a01f14569114a9d2feaf7f18d1bf545e66ca11c07453e1ce9"
+            }
+          },
+          {
+            "id": "push1_subject2",
+            "frames": 2,
+            "parity": {
+              "exact": true,
+              "fields": {
+                "fps": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "frame_ids": {
+                  "exact": true,
+                  "dtype": "int32",
+                  "shape": [
+                    2
+                  ]
+                },
+                "ground_z": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "qpos": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    2,
+                    36
+                  ]
+                },
+                "robot_joint_names": {
+                  "exact": true,
+                  "dtype": "object",
+                  "shape": [
+                    29
+                  ]
+                },
+                "robot_name": {
+                  "exact": true,
+                  "dtype": "<U10",
+                  "shape": []
+                },
+                "robot_xml": {
+                  "exact": true,
+                  "dtype": "<U111",
+                  "shape": []
+                },
+                "smpl_scale": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "source_data": {
+                  "exact": true,
+                  "dtype": "<U100",
+                  "shape": []
+                },
+                "source_format": {
+                  "exact": true,
+                  "dtype": "<U9",
+                  "shape": []
+                },
+                "source_sequence_key": {
+                  "exact": true,
+                  "dtype": "<U14",
+                  "shape": []
+                },
+                "zero_source_finger_pose": {
+                  "exact": true,
+                  "dtype": "bool",
+                  "shape": [
+                    1
+                  ]
+                }
+              },
+              "output_sha256": "446963d3b9e9d3a27125b8527ce796729c873e5d04580351dc08a90c68b29ae9"
+            },
+            "gpu": {
+              "requests": 32,
+              "batches": 32,
+              "slots": 13312,
+              "lifetime_max_requests_per_batch": 1,
+              "per_stream_requests": [
+                32
+              ],
+              "per_stream_batches": [
+                32
+              ]
+            },
+            "injected_mismatch": {
+              "exact": false,
+              "fields": {
+                "fps": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "frame_ids": {
+                  "exact": true,
+                  "dtype": "int32",
+                  "shape": [
+                    2
+                  ]
+                },
+                "ground_z": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "qpos": {
+                  "exact": false,
+                  "dtype": "float32",
+                  "shape": [
+                    2,
+                    36
+                  ],
+                  "different_elements": 1,
+                  "max_abs": 0.9999999701976776
+                },
+                "robot_joint_names": {
+                  "exact": true,
+                  "dtype": "object",
+                  "shape": [
+                    29
+                  ]
+                },
+                "robot_name": {
+                  "exact": true,
+                  "dtype": "<U10",
+                  "shape": []
+                },
+                "robot_xml": {
+                  "exact": true,
+                  "dtype": "<U111",
+                  "shape": []
+                },
+                "smpl_scale": {
+                  "exact": true,
+                  "dtype": "float32",
+                  "shape": [
+                    1
+                  ]
+                },
+                "source_data": {
+                  "exact": true,
+                  "dtype": "<U100",
+                  "shape": []
+                },
+                "source_format": {
+                  "exact": true,
+                  "dtype": "<U9",
+                  "shape": []
+                },
+                "source_sequence_key": {
+                  "exact": true,
+                  "dtype": "<U14",
+                  "shape": []
+                },
+                "zero_source_finger_pose": {
+                  "exact": true,
+                  "dtype": "bool",
+                  "shape": [
+                    1
+                  ]
+                }
+              },
+              "output_sha256": "446963d3b9e9d3a27125b8527ce796729c873e5d04580351dc08a90c68b29ae9"
+            }
+          }
+        ],
+        "input_hashes": {
+          "dance1_subject2": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3",
+          "push1_subject2": "3b0c76b5d90f5df22151bb6c02ee85ad2f0b7a549f51c9e7a1b16be26f284893"
+        },
+        "driver_pids": [
+          530678,
+          530680
+        ]
+      },
+      "surviving_owned_pids": []
+    }
+  },
+  "accepted": true
+}

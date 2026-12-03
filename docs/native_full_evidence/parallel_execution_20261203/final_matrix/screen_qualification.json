@@ -1,0 +1,6 @@
+{
+  "stage": "multistream_screen",
+  "qualification": "potential CPU perturbation",
+  "detail": "A tiny offline CPU unit test overlapped this exploratory screen. No CUDA observer or nvidia-smi sampling overlapped. Treat single-screen times only as candidate selection, not clean formal performance evidence. Subsequent five-round confirmations run without concurrent tests.",
+  "source": "parent handoff and progress ledger"
+}

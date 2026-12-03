@@ -1,0 +1,9 @@
+[
+  {
+    "name": "thread_8",
+    "backend": "cpu",
+    "executor": "thread",
+    "workers": 8,
+    "source_workers": 4
+  }
+]

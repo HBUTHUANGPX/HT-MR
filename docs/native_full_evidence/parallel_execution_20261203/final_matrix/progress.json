@@ -1,0 +1,287 @@
+{
+  "pid": 518660,
+  "started": 1796283181.6315029,
+  "stages": {
+    "multistream_screen": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_parallel_backends.py",
+        "--manifest",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/manifest_full_source.json",
+        "--binary",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/umr-test-parallel-retarget",
+        "--cubin",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin",
+        "--root",
+        "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+        "--cases",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/multistream_screen_cases.json",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/multistream_screen",
+        "--rounds",
+        "1",
+        "--timeout",
+        "900",
+        "--baseline",
+        "cpu_thread_8",
+        "--stop-on-failure"
+      ],
+      "started": 1796283181.6462665,
+      "code": 0,
+      "ended": 1796283538.842759
+    },
+    "mps_screen": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/run_mps_matrix.py",
+        "--manifest",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/manifest_full_source.json",
+        "--binary",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/umr-test-parallel-retarget",
+        "--cubin",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin",
+        "--root",
+        "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+        "--gpu-uuid",
+        "GPU-668d57c6-b078-d1aa-4457-7c747b4dbf13",
+        "--timeout",
+        "900",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/mps_screen",
+        "--clients",
+        "2",
+        "4",
+        "8",
+        "--rounds",
+        "1"
+      ],
+      "started": 1796283538.8441648,
+      "code": 0,
+      "ended": 1796284115.759608
+    },
+    "mps_confirm": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/run_mps_matrix.py",
+        "--manifest",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/manifest_full_source.json",
+        "--binary",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/umr-test-parallel-retarget",
+        "--cubin",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin",
+        "--root",
+        "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+        "--gpu-uuid",
+        "GPU-668d57c6-b078-d1aa-4457-7c747b4dbf13",
+        "--timeout",
+        "900",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/mps_confirm",
+        "--clients",
+        "2",
+        "--rounds",
+        "5"
+      ],
+      "started": 1796284115.7599556,
+      "code": 0,
+      "ended": 1796285325.7983809
+    },
+    "raw_feeder_2": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_production_parallel.py",
+        "--work",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_source_thread_8",
+        "--native",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/umr-native",
+        "--root",
+        "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+        "--cases",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/raw_feeder_2_cases.json",
+        "--cubin",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/raw_feeder_2",
+        "--rounds",
+        "1",
+        "--timeout",
+        "1800",
+        "--baseline",
+        "thread_8_source_2"
+      ],
+      "started": 1796285325.7988198,
+      "code": 0,
+      "ended": 1796285577.496362
+    },
+    "raw_feeder_4": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_production_parallel.py",
+        "--work",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_source_thread_8",
+        "--native",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/umr-native",
+        "--root",
+        "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+        "--cases",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/raw_feeder_4_cases.json",
+        "--cubin",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/raw_feeder_4",
+        "--rounds",
+        "1",
+        "--timeout",
+        "1800",
+        "--baseline",
+        "thread_8_source_4"
+      ],
+      "started": 1796285577.4970987,
+      "code": 0,
+      "ended": 1796285814.3483467
+    },
+    "raw_confirm": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_production_parallel.py",
+        "--work",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_source_thread_8",
+        "--native",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/umr-native",
+        "--root",
+        "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+        "--cases",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/raw_confirm_cases.json",
+        "--cubin",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/raw_confirm",
+        "--rounds",
+        "5",
+        "--timeout",
+        "1800",
+        "--baseline",
+        "process_1"
+      ],
+      "started": 1796285814.3492634,
+      "code": 0,
+      "ended": 1796288884.586873
+    },
+    "full32_screen": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_parallel_backends.py",
+        "--manifest",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/full32_manifest.json",
+        "--binary",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/umr-test-parallel-retarget",
+        "--cubin",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin",
+        "--root",
+        "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+        "--cases",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/full32_screen_cases.json",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/full32_screen",
+        "--rounds",
+        "1",
+        "--timeout",
+        "900",
+        "--baseline",
+        "cpu_thread_8",
+        "--stop-on-failure"
+      ],
+      "started": 1796288884.5872848,
+      "code": 0,
+      "ended": 1796289383.1450279
+    },
+    "resources_process_8": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_parallel_resources.py",
+        "--command-json",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/resources_process_8_command.json",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/resources_process_8.json",
+        "--interval",
+        "0.2"
+      ],
+      "started": 1796289383.1664903,
+      "code": 0,
+      "ended": 1796289503.713478
+    },
+    "resources_thread_8": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_parallel_resources.py",
+        "--command-json",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/resources_thread_8_command.json",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/resources_thread_8.json",
+        "--interval",
+        "0.2"
+      ],
+      "started": 1796289503.714369,
+      "code": 0,
+      "ended": 1796289630.498359
+    },
+    "resources_gpu_8": {
+      "argv": [
+        "/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/runner/measure_parallel_resources.py",
+        "--command-json",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/resources_gpu_8_command.json",
+        "--out",
+        "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_matrix/resources_gpu_8.json",
+        "--interval",
+        "0.2"
+      ],
+      "started": 1796289630.4993567,
+      "code": 0,
+      "ended": 1796289746.1574795
+    }
+  },
+  "status": "complete",
+  "protocol": "exclusive; 8 P core hardware threads; no resource observer during timing",
+  "stream_selection": {
+    "screen_best": {
+      "name": "gpu_stream_2",
+      "backend": "gpu",
+      "executor": "thread",
+      "workers": 8,
+      "batch_size": 8,
+      "wait_us": 100,
+      "streams": 2
+    },
+    "best_over_one": 0.9751129140902682,
+    "confirmation_threshold": 0.95,
+    "selected": {
+      "name": "gpu_stream_1",
+      "backend": "gpu",
+      "executor": "thread",
+      "workers": 8,
+      "batch_size": 8,
+      "wait_us": 100,
+      "streams": 1
+    }
+  },
+  "mps_selection": {
+    "clients": 2,
+    "criterion": "largest screened paired off/on B ratio"
+  },
+  "source_selection": {
+    "workers": 4,
+    "eligible": [
+      [
+        122.2280669939937,
+        2
+      ],
+      [
+        117.49885978794191,
+        4
+      ]
+    ],
+    "criterion": "lowest accepted single-screen C_raw; same count for all final cases"
+  },
+  "finished": 1796289746.1590183
+}

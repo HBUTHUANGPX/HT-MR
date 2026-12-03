@@ -1,0 +1,48 @@
+[2026-12-03 17:56:49.646 Control 530614] Starting control daemon using socket /tmp/umr-mps-v2pwgr16/p/control
+[2026-12-03 17:56:49.646 Control 530614] To connect CUDA applications to this daemon, set env CUDA_MPS_PIPE_DIRECTORY=/tmp/umr-mps-v2pwgr16/p
+[2026-12-03 17:56:49.646 Control 530614] CUDA MPS Control binary version: 13000
+[2026-12-03 17:56:49.647 Control 530614] Accepting connection...
+[2026-12-03 17:56:49.648 Control 530614] NEW UI
+[2026-12-03 17:56:49.648 Control 530614] Cmd:get_server_list
+[2026-12-03 17:56:49.648 Control 530614] UI closed
+[2026-12-03 17:56:52.080 Control 530614] Accepting connection...
+[2026-12-03 17:56:52.080 Control 530614] User did not send valid credentials
+[2026-12-03 17:56:52.080 Control 530614] Accepting connection...
+[2026-12-03 17:56:52.080 Control 530614] NEW CLIENT 530620 from user 1000: Server is not ready, push client to pending list
+[2026-12-03 17:56:52.080 Control 530629] Starting new server 530629 for user 1000
+[2026-12-03 17:56:52.083 Control 530614] Accepting connection...
+[2026-12-03 17:56:52.214 Control 530614] NEW SERVER 530629: Ready
+[2026-12-03 17:56:52.215 Control 530614] Accepting connection...
+[2026-12-03 17:56:52.215 Control 530614] User did not send valid credentials
+[2026-12-03 17:56:52.215 Control 530614] Accepting connection...
+[2026-12-03 17:56:52.215 Control 530614] NEW CLIENT 530622 from user 1000: Server already exists
+[2026-12-03 17:56:52.834 Control 530614] Accepting connection...
+[2026-12-03 17:56:52.834 Control 530614] NEW CLIENT 530622 from user 1000: Server already exists
+[2026-12-03 17:56:52.835 Control 530614] Accepting connection...
+[2026-12-03 17:56:52.835 Control 530614] NEW CLIENT 530620 from user 1000: Server already exists
+[2026-12-03 17:56:55.503 Control 530614] Accepting connection...
+[2026-12-03 17:56:55.503 Control 530614] NEW UI
+[2026-12-03 17:56:55.503 Control 530614] Cmd:get_server_list
+[2026-12-03 17:56:55.503 Control 530614] 530629
+[2026-12-03 17:56:55.503 Control 530614] UI closed
+[2026-12-03 17:56:55.504 Control 530614] Accepting connection...
+[2026-12-03 17:56:55.504 Control 530614] NEW UI
+[2026-12-03 17:56:55.504 Control 530614] Cmd:get_client_list 530629
+[2026-12-03 17:56:55.505 Control 530614] 530622
+[2026-12-03 17:56:55.505 Control 530614] 530620
+[2026-12-03 17:56:55.505 Control 530614] UI closed
+[2026-12-03 17:56:55.896 Control 530614] Accepting connection...
+[2026-12-03 17:56:55.896 Control 530614] NEW UI
+[2026-12-03 17:56:55.896 Control 530614] Cmd:get_server_list
+[2026-12-03 17:56:55.896 Control 530614] 530629
+[2026-12-03 17:56:55.896 Control 530614] UI closed
+[2026-12-03 17:56:55.897 Control 530614] Accepting connection...
+[2026-12-03 17:56:55.897 Control 530614] NEW UI
+[2026-12-03 17:56:55.897 Control 530614] Cmd:get_client_list 530629
+[2026-12-03 17:56:55.897 Control 530614] UI closed
+[2026-12-03 17:56:55.899 Control 530614] Accepting connection...
+[2026-12-03 17:56:55.899 Control 530614] NEW UI
+[2026-12-03 17:56:55.899 Control 530614] Cmd:quit
+[2026-12-03 17:56:55.899 Control 530614] Try shutting down server 530629, backoff is disabled
+[2026-12-03 17:56:55.936 Control 530614] Server 530629 exited with status 0
+[2026-12-03 17:56:55.936 Control 530614] Exit with status 0

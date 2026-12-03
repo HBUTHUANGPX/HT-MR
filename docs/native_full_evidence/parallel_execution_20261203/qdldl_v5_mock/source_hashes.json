@@ -1,0 +1,17 @@
+{
+  "native/clarabel_runtime/experiments/v5/refine_api.h": "300a21a7635175ce7ab3a2a4e361f6425bb742268d8ba2c24bf2fe5aaa85333a",
+  "native/clarabel_runtime/experiments/v5/qdldl_callback.h": "20c11b0085cc95433e6f8b2ddcad50a3bbcc7fb9eea7d267bfe2151b8ae479dd",
+  "native/clarabel_runtime/experiments/v5/qdldl_probe.cpp": "46eaa65c909086af5b0a1fc9491e17b21e209c65669ee3023405b450c5d3d734",
+  "native/clarabel_runtime/experiments/v5/qdldl_solve.cu": "f964f9b71f5bb41b7fd0949ef51488f4325cb9dce9c3667e43b55eb2006a007b",
+  "native/clarabel_runtime/experiments/v5/prepare_fused_refine.py": "c26372dc9e94d1da4dfc78ff13fbdb2ce4cf705867527fdaaba87c6851fd1da6",
+  "native/clarabel_runtime/experiments/v5/README.md": "8698b61e51372cf517d276c0306a69c5ac65a254658ec75d0f087e672228eb8d",
+  "native/clarabel_runtime/experiments/v5/check_full_trajectory.py": "a98ee50927cc4cc46e961fab105ef8a242e101c51d0d8e9589eebaabe795bcda",
+  "native/clarabel_runtime/experiments/v5/refine_helper.rs": "7d01ae8021ee88396eef068f2c210687a72e069051b405aa90a97f3912b62747",
+  "native/clarabel_runtime/experiments/v5/validate_remote.py": "34ca562b556c54bc5c605caabab7a372f2daa9f7fece558f54c36fba38930985",
+  "native/clarabel_runtime/experiments/v5/tests/cuda_mock.cpp": "1a5b4eb0bdaa1e159b1a7212a172af2b8f71cb3a61cc805c8995ab230a462260",
+  "native/clarabel_runtime/experiments/v5/tests/refine_mock_test.cpp": "cd9428b49aa781adb147484653b4e2e31cc886a0319e8f1b0efa2b04373288c4",
+  "native/clarabel_runtime/experiments/v5/tests/check_mock_replay.py": "c2fc8d55fac824e6345677e423041319c6ecaaaf915175d604f087e69381847c",
+  "native/clarabel_runtime/experiments/v5/tests/make_fixture.rs": "f1708f8a818e7ad184ab254517d1bd0fa94c78a6963894305c88c9c4cdbdf0da",
+  "native/clarabel_runtime/experiments/v5/tests/cuda_syntax.cpp": "0a97dee4e9dcce64138548ffccf445566d680cb669bcaa1606ecd7a201d1926d",
+  "native/clarabel_runtime/experiments/v5/tests/cuda/cuda.h": "c9a95cf3d0f2713a8f0e2166e2edd2cb0d50df510766aa97b95d7a4263ed84f8"
+}

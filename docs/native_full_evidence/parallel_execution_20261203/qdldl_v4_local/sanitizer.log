@@ -1,0 +1,2 @@
+fused_coordinator_shutdown_calls=16 batches=3 max_batch=8
+8 fused refinement cases, trace/state bits exact over two batches

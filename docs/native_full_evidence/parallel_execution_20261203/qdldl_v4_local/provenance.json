@@ -1,0 +1,10 @@
+{
+  "clarabel/src/umr_fused_refine.rs": "7d01ae8021ee88396eef068f2c210687a72e069051b405aa90a97f3912b62747",
+  "clarabel/src/solver/core/kktsolvers/direct/quasidef/mod.rs": "664c8318e44b563d3eab11e5f80410f296837fa6b411665d0f524582dd2c57b1",
+  "clarabel/src/solver/core/kktsolvers/direct/quasidef/ldlsolvers/qdldl.rs": "71167bf74c54022e20c941fcc59e18b78349a33847dbf5ff1a7a0872fc78eec2",
+  "clarabel/src/qdldl/qdldl.rs": "cd598997f2b931821d88b104ea6e2d6db026e518aa68aae3f6fa3c7fe3bf439f",
+  "clarabel/src/solver/core/kktsolvers/direct/quasidef/directldlkktsolver.rs": "7969714077b2cb136d25f99b80e000e0e729863371b15ce5ff550b3b2ebba408",
+  "clarabel/src/umr_gpu_probe.rs": "df75fb3609ae42102fb14a8422ea4a4245617c5c90aed4e54cb89b465e0ac9a1",
+  "replay/src/lib.rs": "027b8441338c526c5fd24ab0a757bdfd325c12466da4f3b037be67626a66bacf",
+  "replay/src/main.rs": "45e4ceae004ba2e1dbe62fb45491cb39047f037432b742f235b3335ec667ca9d"
+}

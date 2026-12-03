@@ -1,0 +1,157 @@
+{
+  "checked_at": "2026-12-03T06:11:46.483050+00:00",
+  "assets_match_manifest": {
+    "converter": {
+      "path": "/home/sunteng/HPXLoco_ht/native_full_20261201/build/umr-native",
+      "sha256": "d9cb6cb25c18c184cd8b6844b5befbf2f88871f895cf534fd7f09232e12cd87d"
+    },
+    "baseline_config": {
+      "path": "/home/sunteng/HPXLoco_ht/native_full_20261201/unified_protocol1/config.json",
+      "sha256": "c77659d29c56efb7178e067dbfc663262d694588cd05a0f0b94373e70c69fccf"
+    },
+    "slots": {
+      "path": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+      "sha256": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e"
+    },
+    "robot_xml": {
+      "path": "/home/sunteng/HPXLoco_ht/GMR/assets/unitree_g1/g1_mocap_29dof.xml",
+      "sha256": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8"
+    },
+    "source_model": {
+      "path": "/home/sunteng/HPXLoco_ht/UMR/smpl/SMPLX_NEUTRAL.npz",
+      "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+    },
+    "conversion_model": {
+      "path": "/home/sunteng/HPXLoco_ht/native_full_20261201/deps/lafan-model-root/smplx/SMPLX_NEUTRAL.npz",
+      "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+    },
+    "shared_binding": {
+      "path": "/home/sunteng/HPXLoco_ht/native_full_20261201/shared_full_config/binding.npz",
+      "sha256": "89960de75eb351f90ca874af11fb342879e9b5dff6ff7c3323d1b87f15eda34e"
+    }
+  },
+  "manifest_sha256": "ef10675808c226f2882a3a05eb8158561bb11de21f3c5ad5e3ba4b58d5c4793f",
+  "reports": {
+    "formal_screen_1/report.json": {
+      "sha256": "bed3fd81c1fdce34f9f2c38859fbb3ee86e01b66bd97a9e9f0b709413ec1da7a",
+      "trials": 12,
+      "gpu": [
+        {
+          "case": "normal_gpu_1",
+          "round": 1,
+          "requests": 77810,
+          "batches": 77810,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 1
+        },
+        {
+          "case": "normal_gpu_2",
+          "round": 1,
+          "requests": 77810,
+          "batches": 70312,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 2
+        },
+        {
+          "case": "normal_gpu_4",
+          "round": 1,
+          "requests": 77810,
+          "batches": 63604,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 4
+        },
+        {
+          "case": "normal_gpu_8",
+          "round": 1,
+          "requests": 77810,
+          "batches": 47435,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 8
+        }
+      ]
+    },
+    "formal_confirm_5/report.json": {
+      "sha256": "db4fde6f97d4a5e9baee889db89f3122fc957fae26bba62ebdd87dae14c1d344",
+      "trials": 20,
+      "gpu": [
+        {
+          "case": "normal_gpu_8",
+          "round": 1,
+          "requests": 77810,
+          "batches": 46508,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 8
+        },
+        {
+          "case": "normal_gpu_8",
+          "round": 2,
+          "requests": 77810,
+          "batches": 49131,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 8
+        },
+        {
+          "case": "normal_gpu_8",
+          "round": 3,
+          "requests": 77810,
+          "batches": 46541,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 8
+        },
+        {
+          "case": "normal_gpu_8",
+          "round": 4,
+          "requests": 77810,
+          "batches": 46672,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 8
+        },
+        {
+          "case": "normal_gpu_8",
+          "round": 5,
+          "requests": 77810,
+          "batches": 45985,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 8
+        }
+      ]
+    },
+    "formal_gpu8_round5_replacement/report.json": {
+      "sha256": "1c9d13fc6eaa9ee6a089b6a0dcc96b5ee9ba5ee2d9cc5a07c082cbb4e3b08d3e",
+      "trials": 1,
+      "gpu": [
+        {
+          "case": "normal_gpu_8",
+          "round": 1,
+          "requests": 77810,
+          "batches": 46627,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 8
+        }
+      ]
+    },
+    "formal_gpu_wait_screen_1/report.json": {
+      "sha256": "0ed38af3da969070677a06d94eb852cb9e8e0854ae688d8240664ada90238dd1",
+      "trials": 2,
+      "gpu": [
+        {
+          "case": "normal_gpu_8_wait_0",
+          "round": 1,
+          "requests": 77810,
+          "batches": 58907,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 8
+        },
+        {
+          "case": "normal_gpu_8_wait_10",
+          "round": 1,
+          "requests": 77810,
+          "batches": 52983,
+          "slots": 32368960,
+          "lifetime_max_requests_per_batch": 8
+        }
+      ]
+    }
+  },
+  "expected_normal_requests_per_complete_batch": 77810
+}

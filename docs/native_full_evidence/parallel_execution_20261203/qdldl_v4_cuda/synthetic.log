@@ -1,0 +1,3 @@
+["/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/synthetic", "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v4_validation_20261203/artifacts/qdldl_solve.cubin"]
+fused_coordinator_shutdown_calls=16 batches=4 max_batch=5
+8 fused refinement cases, trace/state bits exact over two batches

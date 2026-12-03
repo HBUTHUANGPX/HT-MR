@@ -1,0 +1,29 @@
+[
+  {
+    "name": "process_1",
+    "backend": "cpu",
+    "executor": "process",
+    "workers": 1
+  },
+  {
+    "name": "process_8",
+    "backend": "cpu",
+    "executor": "process",
+    "workers": 8
+  },
+  {
+    "name": "thread_8",
+    "backend": "cpu",
+    "executor": "thread",
+    "workers": 8
+  },
+  {
+    "name": "normal_gpu_8",
+    "backend": "gpu",
+    "executor": "thread",
+    "workers": 8,
+    "batch_size": 8,
+    "wait_us": 100,
+    "cubin": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/formal_artifacts.5rieHw/normal_jacobian.cubin"
+  }
+]

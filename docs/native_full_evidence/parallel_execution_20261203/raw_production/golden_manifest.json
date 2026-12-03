@@ -1,0 +1,62 @@
+{
+  "jobs": [
+    {
+      "id": "dance1_subject2",
+      "frames": 3945,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_golden_8/golden/clip_a_unitree_g1.npz",
+      "sha256": "227edb577fddc3dcb8191c70e89c88fe3e694efed606eafd22c996520744c04c",
+      "production_output": "unitree_g1/clip_a_unitree_g1.npz"
+    },
+    {
+      "id": "push1_subject2",
+      "frames": 3066,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_golden_8/golden/push1_subject2_unitree_g1.npz",
+      "sha256": "0fb50395c07044f9d9c8d1cef58db8c25b8db54209601d811e54c32b155d709b",
+      "production_output": "unitree_g1/push1_subject2_unitree_g1.npz"
+    },
+    {
+      "id": "fallAndGetUp3_subject1",
+      "frames": 3066,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_golden_8/golden/fallAndGetUp3_subject1_unitree_g1.npz",
+      "sha256": "25e8edc164dde590ce9294c1d8ea2becc2b532d7b8a8c1909830f6f933c35e24",
+      "production_output": "unitree_g1/fallAndGetUp3_subject1_unitree_g1.npz"
+    },
+    {
+      "id": "multipleActions1_subject4",
+      "frames": 4587,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_golden_8/golden/multipleActions1_subject4_unitree_g1.npz",
+      "sha256": "1cf1724c55d972488503a4fc1b8cb398b5502f4d5bd8afd5d1458d3ecf845589",
+      "production_output": "unitree_g1/multipleActions1_subject4_unitree_g1.npz"
+    },
+    {
+      "id": "ground1_subject1",
+      "frames": 4742,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_golden_8/golden/ground1_subject1_unitree_g1.npz",
+      "sha256": "7063daa68345754d5d83f542005b514379bf4e27dfda2ebadc6c653e0437e21f",
+      "production_output": "unitree_g1/ground1_subject1_unitree_g1.npz"
+    },
+    {
+      "id": "walk4_subject1",
+      "frames": 4918,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_golden_8/golden/walk4_subject1_unitree_g1.npz",
+      "sha256": "826d9e500b6ce2d2b0d1f01159cfa826e809e8bc5c84272508d8a70187a92eea",
+      "production_output": "unitree_g1/walk4_subject1_unitree_g1.npz"
+    },
+    {
+      "id": "run1_subject2",
+      "frames": 7135,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_golden_8/golden/run1_subject2_unitree_g1.npz",
+      "sha256": "56797c4f83e57d9ac89efeb0ff36aff6a98d8dabb2a5e1e851b317c49ffc62f5",
+      "production_output": "unitree_g1/run1_subject2_unitree_g1.npz"
+    },
+    {
+      "id": "jumps1_subject2",
+      "frames": 7334,
+      "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/raw_production_golden_8/golden/jumps1_subject2_unitree_g1.npz",
+      "sha256": "5d1eff30bcefb3f1ef2c0069363d8ff837157379b98b6ce46825f9cb94b40d31",
+      "production_output": "unitree_g1/jumps1_subject2_unitree_g1.npz"
+    }
+  ],
+  "source_manifest": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/formal_artifacts.5rieHw/manifest_full_source.json",
+  "source_manifest_sha256": "ef10675808c226f2882a3a05eb8158561bb11de21f3c5ad5e3ba4b58d5c4793f"
+}

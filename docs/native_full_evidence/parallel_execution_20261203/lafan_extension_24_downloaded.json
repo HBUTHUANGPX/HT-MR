@@ -1,0 +1,245 @@
+{
+  "archive_sha256": "ea918082b500a5d158e9d3aa39039df04cd42e25f5c02fe8f7e88e8e9365a977",
+  "clips": [
+    {
+      "id": "aiming1_subject1",
+      "frames": 7184,
+      "bvh_sha256": "53c90d858221d02a623776b6bca9d4cfed17ea832fc7bd641b35549055af912c",
+      "file": "aiming1_subject1.bvh",
+      "zip_crc32": "926359ab",
+      "uncompressed_bytes": 5048314,
+      "take": "aiming1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "aiming2_subject3",
+      "frames": 9172,
+      "bvh_sha256": "8f0bf3935998e1118dda8b01ded62d70bd3c679bdc5b5780a602924236a51cc9",
+      "file": "aiming2_subject3.bvh",
+      "zip_crc32": "ca9eb24f",
+      "uncompressed_bytes": 6452631,
+      "take": "aiming2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "dance1_subject3",
+      "frames": 3945,
+      "bvh_sha256": "886e68a0cba98d6a7a719e164b2601b473d54716a4f1b00364416cfe084d88a2",
+      "file": "dance1_subject3.bvh",
+      "zip_crc32": "4cbab3f9",
+      "uncompressed_bytes": 2767244,
+      "take": "dance1",
+      "same_take_as_another_subject": true
+    },
+    {
+      "id": "dance2_subject3",
+      "frames": 6771,
+      "bvh_sha256": "5030908e46c4042381d1e8c1297bbda88cf94477906f9eaa07e571854c51b952",
+      "file": "dance2_subject3.bvh",
+      "zip_crc32": "26b33594",
+      "uncompressed_bytes": 4754635,
+      "take": "dance2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "fallAndGetUp1_subject4",
+      "frames": 5047,
+      "bvh_sha256": "d0cbd401a8abc5c0e5ac5892ffcc77eff6f19bc2725d4a51c8cb880f423fc53b",
+      "file": "fallAndGetUp1_subject4.bvh",
+      "zip_crc32": "77dec5d2",
+      "uncompressed_bytes": 3569560,
+      "take": "fallAndGetUp1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "fallAndGetUp2_subject3",
+      "frames": 4918,
+      "bvh_sha256": "e66fd460eeff103885dbf2ed54482d43761ba1fd8916a41baa6804e5da58725e",
+      "file": "fallAndGetUp2_subject3.bvh",
+      "zip_crc32": "8821674a",
+      "uncompressed_bytes": 3460097,
+      "take": "fallAndGetUp2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "fight1_subject5",
+      "frames": 7347,
+      "bvh_sha256": "e8af9a4f8d9a5ade73a7f1e1f9a219e32c23519215178f9cc30a40c5ee946887",
+      "file": "fight1_subject5.bvh",
+      "zip_crc32": "18fe8c87",
+      "uncompressed_bytes": 5158340,
+      "take": "fight1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "fightAndSports1_subject4",
+      "frames": 7355,
+      "bvh_sha256": "205396f5a212419b721c2d3b1f9072d625718567354ee623f89beacc84d5b98c",
+      "file": "fightAndSports1_subject4.bvh",
+      "zip_crc32": "f1b63da2",
+      "uncompressed_bytes": 5182580,
+      "take": "fightAndSports1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "ground2_subject3",
+      "frames": 5550,
+      "bvh_sha256": "33be36ec52d7818d1c0bbec85f1e98dbb97a30ebb241b717fb3f4df1e8715e26",
+      "file": "ground2_subject3.bvh",
+      "zip_crc32": "e0ab9bfb",
+      "uncompressed_bytes": 3916182,
+      "take": "ground2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "multipleActions1_subject1",
+      "frames": 4587,
+      "bvh_sha256": "aa6afeaf98babe3e9a2c9bd3fcdc9228c9871eb8b8e3386dddea92b77ad1bdb4",
+      "file": "multipleActions1_subject1.bvh",
+      "zip_crc32": "5642addc",
+      "uncompressed_bytes": 3225996,
+      "take": "multipleActions1",
+      "same_take_as_another_subject": true
+    },
+    {
+      "id": "obstacles1_subject1",
+      "frames": 5391,
+      "bvh_sha256": "deb0e6c5090b98ea204d8ca6b3ac2938ba76956f389d5ec519fd13519d0ca86a",
+      "file": "obstacles1_subject1.bvh",
+      "zip_crc32": "fa9c0520",
+      "uncompressed_bytes": 3769976,
+      "take": "obstacles1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "obstacles2_subject1",
+      "frames": 7323,
+      "bvh_sha256": "098a5c8300eb667a06a190536e96332b3206909e3c90c036376ba72fd10c3e77",
+      "file": "obstacles2_subject1.bvh",
+      "zip_crc32": "84e9c000",
+      "uncompressed_bytes": 5132334,
+      "take": "obstacles2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "obstacles3_subject3",
+      "frames": 3933,
+      "bvh_sha256": "beacc0566a776d3dfad91ba9b1e30093d330be50ac9ab6c04a8c0c99fa0a43e5",
+      "file": "obstacles3_subject3.bvh",
+      "zip_crc32": "f19a05a3",
+      "uncompressed_bytes": 2749910,
+      "take": "obstacles3",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "obstacles3_subject4",
+      "frames": 3933,
+      "bvh_sha256": "52084d594a7105fea643dcfb49dcaceee5ff7d25fb9c3a6711e888a174efe263",
+      "file": "obstacles3_subject4.bvh",
+      "zip_crc32": "332c3d57",
+      "uncompressed_bytes": 2769983,
+      "take": "obstacles3",
+      "same_take_as_another_subject": true
+    },
+    {
+      "id": "obstacles4_subject2",
+      "frames": 7401,
+      "bvh_sha256": "b95b8b18980fc2df4f59787cbd2aadbc6c08e6a71e1dee4f6f11d5ecfd78dead",
+      "file": "obstacles4_subject2.bvh",
+      "zip_crc32": "8914fe2a",
+      "uncompressed_bytes": 5172837,
+      "take": "obstacles4",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "obstacles5_subject3",
+      "frames": 7386,
+      "bvh_sha256": "26806bb17bbd6e22389f762586ffee2ca7d63aa34875ab61cab383852723aaa4",
+      "file": "obstacles5_subject3.bvh",
+      "zip_crc32": "21b10da7",
+      "uncompressed_bytes": 5167127,
+      "take": "obstacles5",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "obstacles6_subject1",
+      "frames": 7551,
+      "bvh_sha256": "0f5beed1a0abc5f1a78fa15c5ea6d99f9feec853f4c31f8fae744110da1cd657",
+      "file": "obstacles6_subject1.bvh",
+      "zip_crc32": "30db7723",
+      "uncompressed_bytes": 5332973,
+      "take": "obstacles6",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "pushAndFall1_subject4",
+      "frames": 4959,
+      "bvh_sha256": "5f3370e561a6d5493d58d287c24cbecc8fe18781611e7f85be1ea8f0320d08bb",
+      "file": "pushAndFall1_subject4.bvh",
+      "zip_crc32": "8959404f",
+      "uncompressed_bytes": 3485299,
+      "take": "pushAndFall1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "pushAndStumble1_subject5",
+      "frames": 6801,
+      "bvh_sha256": "960eda292e8921d3c8ffcf9fbeee7d3083e36a6f9c187ab2e0460374ce66d646",
+      "file": "pushAndStumble1_subject5.bvh",
+      "zip_crc32": "496905ce",
+      "uncompressed_bytes": 4751011,
+      "take": "pushAndStumble1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "run2_subject1",
+      "frames": 7345,
+      "bvh_sha256": "6a88975cfcc3b5cf24af703222389593a9a74ad752583ee999f79e52f0755dc8",
+      "file": "run2_subject1.bvh",
+      "zip_crc32": "9bfb189f",
+      "uncompressed_bytes": 5162245,
+      "take": "run2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "sprint1_subject4",
+      "frames": 8194,
+      "bvh_sha256": "b89283da1039622161e9526d937aa4b0f5235a66a3e944ac809e49d5aef1916f",
+      "file": "sprint1_subject4.bvh",
+      "zip_crc32": "c6c68b17",
+      "uncompressed_bytes": 5757352,
+      "take": "sprint1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "walk1_subject1",
+      "frames": 7840,
+      "bvh_sha256": "4c9d591f323ffa660d9de6ef20c5d7077e66b2102a009feedf01afa22a6fbc73",
+      "file": "walk1_subject1.bvh",
+      "zip_crc32": "e0f9d028",
+      "uncompressed_bytes": 5471540,
+      "take": "walk1",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "walk2_subject4",
+      "frames": 7146,
+      "bvh_sha256": "c5422fad8431ee55d11e71e06c7debc80bdb2746a4c13fd337c283717617a8ea",
+      "file": "walk2_subject4.bvh",
+      "zip_crc32": "49e2bbf9",
+      "uncompressed_bytes": 5008778,
+      "take": "walk2",
+      "same_take_as_another_subject": false
+    },
+    {
+      "id": "walk3_subject3",
+      "frames": 7399,
+      "bvh_sha256": "2bd2ca6c17a313dadb41ef8fad4a2dbee3b9288d5949334faac49ba3aa030d3f",
+      "file": "walk3_subject3.bvh",
+      "zip_crc32": "4d822478",
+      "uncompressed_bytes": 5205602,
+      "take": "walk3",
+      "same_take_as_another_subject": false
+    }
+  ]
+}

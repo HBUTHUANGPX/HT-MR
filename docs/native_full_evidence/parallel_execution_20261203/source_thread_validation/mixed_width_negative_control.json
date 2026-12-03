@@ -1,0 +1,7 @@
+{
+  "mutation": "temporary copy only: nv < 2 changed to nv < 1",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "invalid width poisoned a concurrent valid request\n",
+  "production_modified": false
+}

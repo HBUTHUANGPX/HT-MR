@@ -1,0 +1,666 @@
+{
+  "process": {
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U135",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "38441e7802991d1e0a670255b8de35662aba7dd3145f594b3682853d0aaad703"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U135",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "06a6b89632ad7b2f8af512e06fb356217f3e0d73cb6eae55a961a756f25a111f"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": true,
+      "cpu_executor": "process",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 1,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npz",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 3,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/process/out/unitree_g1/batch_events.e3f26885ddc08d3275d1001e72beab0e.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/process/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.438841889,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1217024,
+          "queue_seconds": 0.000108802
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/process/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.389617376,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1220160,
+          "queue_seconds": 0.000107881
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/process/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/process/configs/unitree_g1/clip_0.source.log"
+    ]
+  },
+  "thread": {
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U135",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "38441e7802991d1e0a670255b8de35662aba7dd3145f594b3682853d0aaad703"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U135",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "06a6b89632ad7b2f8af512e06fb356217f3e0d73cb6eae55a961a756f25a111f"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "source_feature_feeders": 1,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 3,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/thread/out/unitree_g1/batch_events.2d346f41bd1a8f7058ef06d91d352f89.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/thread/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.634194788,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1212946,
+          "queue_seconds": 0.000107614
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/thread/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.749505757,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1216082,
+          "queue_seconds": 9.4297e-05
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/thread/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/thread/configs/unitree_g1/clip_0.source.log"
+    ]
+  },
+  "gpu": {
+    "parity": {
+      "clip_0_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U135",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "38441e7802991d1e0a670255b8de35662aba7dd3145f594b3682853d0aaad703"
+      },
+      "clip_1_unitree_g1.npz": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              4
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              4,
+              36
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              29
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U10",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U82",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U135",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U6",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "06a6b89632ad7b2f8af512e06fb356217f3e0d73cb6eae55a961a756f25a111f"
+      }
+    },
+    "summary": {
+      "robot": "unitree_g1",
+      "motion_folder": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/inputs",
+      "patterns": [
+        "*.npz",
+        "*.bvh"
+      ],
+      "workers": 2,
+      "persistent_workers": false,
+      "cpu_executor": "thread",
+      "retarget_cpu_threads": 1,
+      "retarget_gpus": [
+        "0"
+      ],
+      "decoupled_source_preprocess": true,
+      "reference_source_cache": true,
+      "gpu_normal_jacobian": {
+        "requests": 72,
+        "batches": 72,
+        "slots": 29952,
+        "device": 0,
+        "max_requests_per_batch": 1,
+        "per_stream_requests": [
+          72
+        ],
+        "per_stream_batches": [
+          72
+        ]
+      },
+      "source_feature_feeders": 1,
+      "source_feature_workers_per_gpu": 1,
+      "source_feature_cache_format": "npy",
+      "stream_chunk_frames": 0,
+      "max_inflight_tasks": 3,
+      "cache_budget_bytes": 0,
+      "cache_reservation_bytes": 0,
+      "event_log": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/gpu/out/unitree_g1/batch_events.d1714319da923841dcbdf77531bfef92.jsonl",
+      "results": [
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/inputs/clip_0.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/gpu/out/unitree_g1/clip_0_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 2.401535005,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1212898,
+          "queue_seconds": 7.6904e-05
+        },
+        {
+          "motion": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/inputs/clip_1.npz",
+          "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/gpu/out/unitree_g1/clip_1_unitree_g1.npz",
+          "status": "ok",
+          "wall_seconds": 1.870981779,
+          "profile": null,
+          "source_profile": null,
+          "cache_bytes": 1216034,
+          "queue_seconds": 0.000108551
+        }
+      ]
+    },
+    "source_logs": [
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/gpu/configs/unitree_g1/clip_1.source.log",
+      "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/schema2_validation/reference_batch_verified/gpu/configs/unitree_g1/clip_0.source.log"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+[2026-12-03 15:50:42.981 Other 520009] Startup
+[2026-12-03 15:50:42.981 Other 520009] Connecting to control daemon on socket: /tmp/umr-mps-rx6600a3/p/control
+[2026-12-03 15:50:42.981 Other 520009] Initializing server process
+[2026-12-03 15:50:43.044 Server 520009] Creating server context on device 0 (NVIDIA GeForce RTX 4060)
+[2026-12-03 15:50:43.095 Server 520009] Created anonymous shared memory region mps.shm.1000.520009
+[2026-12-03 15:50:43.095 Server 520009] CUDA MPS Server for Linux/Unix. Binary version: 13000
+[2026-12-03 15:50:43.095 Server 520009] Display Driver version: 580
+[2026-12-03 15:50:43.095 Server 520009] Active Threads Percentage set to 100.0
+[2026-12-03 15:50:43.095 Server 520009] Server Priority set to 0
+[2026-12-03 15:50:43.095 Server 520009] Server has started
+[2026-12-03 15:50:43.095 Server 520009] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-03 15:50:43.095 Server 520009] Client {PID: 520001, Context ID: 0} connected
+[2026-12-03 15:50:43.095 Server 520009] Creating worker thread for client {PID: 520001, Context ID: 0}
+[2026-12-03 15:50:43.095 Server 520009] Received new client request for {PID: 520001, Context ID: 0}
+[2026-12-03 15:50:43.096 Server 520009] Client {PID: 519999, Context ID: 0} connected
+[2026-12-03 15:50:43.096 Server 520009] Creating worker thread for client {PID: 519999, Context ID: 0}
+[2026-12-03 15:50:43.123 Server 520009] Received new client request for {PID: 519999, Context ID: 0}
+[2026-12-03 15:50:43.123 Server 520009] Client {PID: 520001, Context ID: 1} connected
+[2026-12-03 15:50:43.123 Server 520009] Creating worker thread for client {PID: 520001, Context ID: 1}
+[2026-12-03 15:50:43.123 Server 520009] Device NVIDIA GeForce RTX 4060 (uuid GPU-668d57c6-b078-d1aa-4457-7c747b4dbf13) is associated
+[2026-12-03 15:50:43.123 Server 520009] Status of client {PID: 520001, Context ID: 1} is ACTIVE
+[2026-12-03 15:50:43.130 Server 520009] Received new client request for {PID: 520001, Context ID: 1}
+[2026-12-03 15:50:43.130 Server 520009] Client {PID: 519999, Context ID: 1} connected
+[2026-12-03 15:50:43.131 Server 520009] Creating worker thread for client {PID: 519999, Context ID: 1}
+[2026-12-03 15:50:43.131 Server 520009] Device NVIDIA GeForce RTX 4060 (uuid GPU-668d57c6-b078-d1aa-4457-7c747b4dbf13) is associated
+[2026-12-03 15:50:43.131 Server 520009] Status of client {PID: 519999, Context ID: 1} is ACTIVE
+[2026-12-03 15:52:31.875 Server 520009] Server failed to recevie command with status 806, assuming client {PID: 519999, Context ID: 1} exit
+[2026-12-03 15:52:31.875 Server 520009] Client {PID: 519999, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-03 15:52:31.951 Server 520009] Server failed to recevie command with status 806, assuming client {PID: 519999, Context ID: 0} exit
+[2026-12-03 15:52:31.951 Server 520009] Client process 519999 disconnected
+[2026-12-03 15:52:31.989 Server 520009] Server failed to recevie command with status 806, assuming client {PID: 520001, Context ID: 1} exit
+[2026-12-03 15:52:31.989 Server 520009] Client {PID: 520001, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-03 15:52:32.065 Server 520009] Server failed to recevie command with status 806, assuming client {PID: 520001, Context ID: 0} exit
+[2026-12-03 15:52:32.065 Server 520009] Client process 520001 disconnected
+[2026-12-03 15:52:37.263 Server 520009] Server has been notified to shutdown
+[2026-12-03 15:52:37.263 Server 520009] Waiting for current clients to finish
+[2026-12-03 15:52:37.263 Server 520009] Exiting

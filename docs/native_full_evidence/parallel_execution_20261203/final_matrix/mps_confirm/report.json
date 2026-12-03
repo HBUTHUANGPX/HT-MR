@@ -1,0 +1,317 @@
+{
+  "cycles": [
+    {
+      "round": 1,
+      "runs": {
+        "off": {
+          "directory": "round-1-off",
+          "private_directory": "/tmp/umr-mps-gt1h2b_b",
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                519867,
+                519869
+              ],
+              "direct_cuda_pids": [
+                519867,
+                519869
+              ]
+            }
+          ],
+          "benchmark_code": 0
+        },
+        "on": {
+          "directory": "round-1-on",
+          "private_directory": "/tmp/umr-mps-rx6600a3",
+          "daemon_pid": 519974,
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                519999,
+                520001
+              ],
+              "clients_by_server": {
+                "520009": [
+                  520001,
+                  519999
+                ]
+              }
+            }
+          ],
+          "benchmark_code": 0,
+          "server_pids": [
+            520009
+          ],
+          "clients_after": {
+            "520009": []
+          },
+          "cleaned_up": true
+        }
+      }
+    },
+    {
+      "round": 2,
+      "runs": {
+        "on": {
+          "directory": "round-2-on",
+          "private_directory": "/tmp/umr-mps-bt49rrfg",
+          "daemon_pid": 520120,
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                520143,
+                520145
+              ],
+              "clients_by_server": {
+                "520153": [
+                  520145,
+                  520143
+                ]
+              }
+            }
+          ],
+          "benchmark_code": 0,
+          "server_pids": [
+            520153
+          ],
+          "clients_after": {
+            "520153": []
+          },
+          "cleaned_up": true
+        },
+        "off": {
+          "directory": "round-2-off",
+          "private_directory": "/tmp/umr-mps-qdeaz3ns",
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                520277,
+                520279
+              ],
+              "direct_cuda_pids": [
+                520277,
+                520279
+              ]
+            }
+          ],
+          "benchmark_code": 0
+        }
+      }
+    },
+    {
+      "round": 3,
+      "runs": {
+        "off": {
+          "directory": "round-3-off",
+          "private_directory": "/tmp/umr-mps-5xwnimpr",
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                520406,
+                520408
+              ],
+              "direct_cuda_pids": [
+                520406,
+                520408
+              ]
+            }
+          ],
+          "benchmark_code": 0
+        },
+        "on": {
+          "directory": "round-3-on",
+          "private_directory": "/tmp/umr-mps-9b50qg6_",
+          "daemon_pid": 520508,
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                520533,
+                520535
+              ],
+              "clients_by_server": {
+                "520543": [
+                  520535,
+                  520533
+                ]
+              }
+            }
+          ],
+          "benchmark_code": 0,
+          "server_pids": [
+            520543
+          ],
+          "clients_after": {
+            "520543": []
+          },
+          "cleaned_up": true
+        }
+      }
+    },
+    {
+      "round": 4,
+      "runs": {
+        "on": {
+          "directory": "round-4-on",
+          "private_directory": "/tmp/umr-mps-_4f49gwc",
+          "daemon_pid": 520648,
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                520673,
+                520675
+              ],
+              "clients_by_server": {
+                "520683": [
+                  520675,
+                  520673
+                ]
+              }
+            }
+          ],
+          "benchmark_code": 0,
+          "server_pids": [
+            520683
+          ],
+          "clients_after": {
+            "520683": []
+          },
+          "cleaned_up": true
+        },
+        "off": {
+          "directory": "round-4-off",
+          "private_directory": "/tmp/umr-mps-5x6qqyvb",
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                520812,
+                520814
+              ],
+              "direct_cuda_pids": [
+                520812,
+                520814
+              ]
+            }
+          ],
+          "benchmark_code": 0
+        }
+      }
+    },
+    {
+      "round": 5,
+      "runs": {
+        "off": {
+          "directory": "round-5-off",
+          "private_directory": "/tmp/umr-mps-uf8fi99f",
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                520933,
+                520935
+              ],
+              "direct_cuda_pids": [
+                520933,
+                520935
+              ]
+            }
+          ],
+          "benchmark_code": 0
+        },
+        "on": {
+          "directory": "round-5-on",
+          "private_directory": "/tmp/umr-mps-h694kpff",
+          "daemon_pid": 521038,
+          "warm_clients": [
+            {
+              "round": 1,
+              "case": "normal_process_2",
+              "driver_pids": [
+                521061,
+                521063
+              ],
+              "clients_by_server": {
+                "521071": [
+                  521063,
+                  521061
+                ]
+              }
+            }
+          ],
+          "benchmark_code": 0,
+          "server_pids": [
+            521071
+          ],
+          "clients_after": {
+            "521071": []
+          },
+          "cleaned_up": true
+        }
+      }
+    }
+  ],
+  "paired": {
+    "normal_process_2": {
+      "pairs": [
+        {
+          "round": 1,
+          "pure_off_over_on": 1.0147074703770194,
+          "export_off_over_on": 1.0138777535317485
+        },
+        {
+          "round": 2,
+          "pure_off_over_on": 1.0164697421822657,
+          "export_off_over_on": 1.0157477350771402
+        },
+        {
+          "round": 3,
+          "pure_off_over_on": 1.0144071879205685,
+          "export_off_over_on": 1.0136076136182717
+        },
+        {
+          "round": 4,
+          "pure_off_over_on": 1.0178495340723317,
+          "export_off_over_on": 1.0164727429739364
+        },
+        {
+          "round": 5,
+          "pure_off_over_on": 1.0155167935885396,
+          "export_off_over_on": 1.0142387542469722
+        }
+      ],
+      "median_pure_off_over_on": 1.0155167935885396,
+      "median_export_off_over_on": 1.0142387542469722
+    }
+  },
+  "cases": [
+    {
+      "name": "normal_process_2",
+      "backend": "gpu",
+      "workers": 2,
+      "executor": "process",
+      "batch_size": 1,
+      "wait_us": 0,
+      "cubin": "/home/sunteng/HPXLoco_ht/native_full_20261201/parallel_execution_20261203/final_artifacts_audit.y7dnepn0/normal_jacobian.cubin"
+    }
+  ],
+  "gpu_uuid": "GPU-668d57c6-b078-d1aa-4457-7c747b4dbf13",
+  "manifest_sha256": "ef10675808c226f2882a3a05eb8158561bb11de21f3c5ad5e3ba4b58d5c4793f",
+  "binary_sha256": "506c009aef76e7b90348e460842e6141af6247d56484178d6fc7504cec51198b",
+  "cubin_sha256": "0ae01b1458fbc043e02460e2d248c8694a7893c08eef28012dcae1f5bf85b454"
+}

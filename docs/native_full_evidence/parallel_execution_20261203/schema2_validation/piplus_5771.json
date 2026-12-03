@@ -1,0 +1,188 @@
+{
+  "schema": 2,
+  "frames": 5771,
+  "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/legacy_full_piplus_1/native_reference.npz",
+  "golden_sha256": "6a7393586adc9b6c10d143dcc0f8388e507baddc62ad9a7717461fdff93014b7",
+  "runs": {
+    "cpu": {
+      "parity": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              5771
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              5771,
+              29
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              22
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U12",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U95",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U144",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U12",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "cbe239df4f47db7526be44547c9f25b35ec9903a65333a498e8f2d9072083002"
+      }
+    },
+    "gpu": {
+      "parity": {
+        "exact": true,
+        "fields": {
+          "fps": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "frame_ids": {
+            "exact": true,
+            "dtype": "int32",
+            "shape": [
+              5771
+            ]
+          },
+          "ground_z": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "qpos": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              5771,
+              29
+            ]
+          },
+          "robot_joint_names": {
+            "exact": true,
+            "dtype": "object",
+            "shape": [
+              22
+            ]
+          },
+          "robot_name": {
+            "exact": true,
+            "dtype": "<U12",
+            "shape": []
+          },
+          "robot_xml": {
+            "exact": true,
+            "dtype": "<U95",
+            "shape": []
+          },
+          "smpl_scale": {
+            "exact": true,
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "source_data": {
+            "exact": true,
+            "dtype": "<U144",
+            "shape": []
+          },
+          "source_format": {
+            "exact": true,
+            "dtype": "<U9",
+            "shape": []
+          },
+          "source_sequence_key": {
+            "exact": true,
+            "dtype": "<U12",
+            "shape": []
+          },
+          "zero_source_finger_pose": {
+            "exact": true,
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          }
+        },
+        "output_sha256": "cbe239df4f47db7526be44547c9f25b35ec9903a65333a498e8f2d9072083002"
+      },
+      "gpu": {
+        "requests": 17370,
+        "batches": 17370,
+        "slots": 7225920,
+        "lifetime_max_requests_per_batch": 1,
+        "per_stream_requests": [
+          8685,
+          8685
+        ],
+        "per_stream_batches": [
+          8685,
+          8685
+        ]
+      }
+    }
+  }
+}

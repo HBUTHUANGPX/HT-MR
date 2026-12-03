@@ -1,0 +1,15 @@
+Thu Dec  3 06:50:35 AM UTC 2026
+    PID     TID     ELAPSED     TIME %CPU S WCHAN
+ 503989  503989       11:44 00:00:00  0.0 S futex_wait_queue
+ 503989  503991       11:43 00:00:00  0.0 S do_poll.constprop.0
+ 503989  503992       11:43 00:00:00  0.0 S futex_wait_queue
+ 503989  503993       11:43 00:00:01  0.2 S do_poll.constprop.0
+ 503989  503994       11:43 00:11:31 98.3 R -
+ 503989  503995       11:43 00:00:15  2.1 S futex_wait_queue
+ 503989  503996       11:43 00:00:15  2.1 S futex_wait_queue
+ 503989  503997       11:43 00:00:14  2.1 S futex_wait_queue
+ 503989  503998       11:43 00:00:14  2.1 S futex_wait_queue
+ 503989  503999       11:43 00:00:15  2.2 S futex_wait_queue
+ 503989  504000       11:43 00:00:15  2.2 S futex_wait_queue
+ 503989  504001       11:43 00:00:14  2.1 S futex_wait_queue
+ 503989  504002       11:43 00:00:14  2.1 S futex_wait_queue

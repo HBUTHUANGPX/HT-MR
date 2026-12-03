@@ -1,0 +1,5 @@
+["/home/sunteng/HPXLoco_ht/UMR/.venv/bin/python", "/home/sunteng/HPXLoco_ht/native_full_20261201/scripts/benchmarks/native_workflow/check_solver.py", "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203/stage/target/release/umr-clarabel-runtime", "/home/sunteng/HPXLoco_ht/gpu_parallel_20261203/v5_validation_20261203/smoke_shadow.json"]
+qdldl_qps=5 total_qps=5
+fused_refinement_calls=85 batches=85 max_batch=1
+fused_coordinator_shutdown_calls=85 batches=85 max_batch=1
+{"cases": 5, "exact": true, "differences": [], "corpus_sha256": null, "scope": "independent QP replay; not native trajectory state-machine acceptance"}
