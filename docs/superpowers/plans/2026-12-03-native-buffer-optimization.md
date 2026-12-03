@@ -38,24 +38,27 @@
 
 - [x] Inspect pinned implementation for avoidable work and buffers, including measured residual/correction costs.
 - [x] Prepare isolated patch/replay only if a concrete semantics-preserving candidate exists; no registry mutation.
-- [ ] Compare captured QP outputs/status/iterations and full trajectory before accepting; measure with Task 1 accepted result as control.
-- [ ] Record negative results or already-reused storage explicitly; do not manufacture an optimization.
+- [x] Compare captured QP outputs/status/iterations and full trajectory before accepting; measure with Task 1 accepted result as control.
+- [x] Record negative results or already-reused storage explicitly; do not manufacture an optimization.
 
 ## Task 3: Warp FP64 isolated experiment
 
-- [ ] Implement an offline representative normal-Jacobian kernel, with FP64 and explicit FMA/fast-math settings.
-- [ ] Validate against pinned native BLAS data; include cold compilation separately and warmed kernel plus transfer/synchronization costs.
-- [ ] Test one-iteration-sized and independent-batch workloads. Never batch dependent trajectory frames as independent solves.
-- [ ] Do not integrate into default runtime if exact equality or end-to-end benefit is unproven.
+- [x] Implement an offline representative normal-Jacobian kernel, with FP64 and explicit FMA/fast-math settings.
+- [x] Validate against pinned native BLAS data; include cold compilation separately and warmed kernel plus transfer/synchronization costs.
+- [x] Test one-iteration-sized and independent-batch workloads. Never batch dependent trajectory frames as independent solves.
+- [x] Do not integrate into default runtime if exact equality or end-to-end benefit is unproven.
 
 ## Delivery
 
-- [ ] Run applicable CTest and original parity checks, then independent review.
-- [ ] Document accepted changes, rejected candidates, exact boundaries, full-motion speed and remaining risks.
-- [ ] Commit and push isolated branch under existing authorization; no PR/main merge.
+- [x] Run applicable CTest and original parity checks, then independent review.
+- [x] Document accepted changes, rejected candidates, exact boundaries, full-motion speed and remaining risks.
+- [x] Commit and push isolated branch under existing authorization; no PR/main merge.
 
 ## Decisions / Ledger
 
 - 2026-12-03: Fresh branch in the clean existing checkout; no extra linked checkout needed. Agents own disjoint files and root controls all remote builds/timed runs.
 - 2026-12-03: Use original production Rust runtime for allocation comparisons, with deep diagnostics compiled OFF for both versions.
 - 2026-12-03: Cache candidate accepted: G1 full trajectory 17.316317 s -> 12.862575 s median, all fields exact; PiPlus 5771 frames exact. Reviewer-found final-pose invalidation fixed with remote red/green test. 60 kinematics, 64 frame cases, 15 CTests, five workflow modes pass.
+- 2026-12-03: QDLDL copy elision exact in 3964 QPs and full five-pair benchmark; all pairs slightly faster, median reduction 0.20%. Keep isolated due small benefit and upstream-patch maintenance; default solver unchanged.
+- 2026-12-03: Warp FP64 operator failed bit-exact gate (max absolute difference 1.11e-16) and both transfer-inclusive workloads slower than CPU. No default integration.
+- 2026-12-03: Independent final review found no blockers; checked arithmetic, source fingerprints, default original runtime and all evidence boundaries.

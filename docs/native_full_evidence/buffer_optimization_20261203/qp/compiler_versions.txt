@@ -1,0 +1,12 @@
+
+String dump of section '.comment':
+  [     1]  rustc version 1.100.1 (20ddd0171 2026-11-25)
+  [    2e]  Linker: LLD 23.1.5 (/checkout/src/llvm-project/llvm 0a5579eb649d3634a9c30ac873300cc2944fa070)
+  [    8c]  GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+
+
+String dump of section '.comment':
+  [     1]  rustc version 1.100.1 (20ddd0171 2026-11-25)
+  [    2e]  Linker: LLD 23.1.5 (/checkout/src/llvm-project/llvm 0a5579eb649d3634a9c30ac873300cc2944fa070)
+  [    8c]  GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+

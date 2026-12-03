@@ -1,0 +1,3 @@
+     Locking 1 package to highest compatible version
+      Adding clarabel v0.11.1 (/home/sunteng/HPXLoco_ht/native_full_20261201/qdldl_copy_20261203/clarabel)
+error: package `clarabel` cannot be tested because it requires dev-dependencies and is not a member of the workspace

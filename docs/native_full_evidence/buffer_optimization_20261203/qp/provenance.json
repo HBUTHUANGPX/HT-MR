@@ -1,0 +1,10 @@
+{
+  "upstream_package_checksum": "d950c870fad4feed732bc3f7da489d223ba3911eac0522e6512eed7e659cfafe",
+  "upstream_file_checksums_verified": 222,
+  "patch_script_sha256": "11537f7cc154a04c4fd36883e401c6b3c012cfb7b6c96dea8090eba3d8f41f10",
+  "test_sha256": "9459f2183b988048e422ae28073c071fa47d57946c32bda14ce4da7e6ce798b7",
+  "changed_source_sha256": {
+    "src/qdldl/qdldl.rs": "31aa02a8279e6c992cd79a8a5a35d7a3eaec834503013ac7860b67a4d1177fda",
+    "src/solver/core/kktsolvers/direct/quasidef/ldlsolvers/qdldl.rs": "1137abf05e3e8e9e32f49e9d014c509419d24797cf57aa27bd61b6a7d8d4e1c3"
+  }
+}

@@ -30,13 +30,45 @@
 
 源审查发现精化已复用 `x/b/work1/work2`，QDLDL 也已有排列 scratch，不能把现成复用再算作本轮改进。具体候选是移除 adapter 的 `x.copy_from(b)`：它后面立即把 x 排列到已有 scratch。新增 out-of-place 输入接口，保持原排列、三角求解和逆排列的顺序与算术。
 
-该候选只修改经过 SHA 校验的隔离 Clarabel 源副本，不改 registry 或原始动态库。底层 9 组排列／重复 RHS／signed-zero／极值检查逐位一致；另有 **3964 个 QP** 的解、slack、dual、目标、残差、状态及迭代次数与原 Python 严格一致。整轨迹速度和是否采纳见后续实测记录。
+该候选只修改经过 SHA 校验的隔离 Clarabel 源副本，不改 registry 或原始动态库。底层 9 组排列／重复 RHS／signed-zero／极值检查逐位一致；另有 **3964 个 QP** 的解、slack、dual、目标、残差、状态及迭代次数与原 Python 严格一致。
+
+### 完整轨迹五组对照
+
+以已经接受的缓存优化加原始 Clarabel 为对照，只替换隔离运行库。沿用相同 full G1 协议、各一遍预热与交替顺序；2 次预热和 10 次正式输出均严格匹配原 Python golden。
+
+| 版本 | 五次纯耗时（秒） | 中位数（秒） |
+|---|---|---:|
+| 缓存优化 + 原始库 | 12.835196 / 12.811859 / 12.931310 / 12.731517 / 12.899272 | 12.835196 |
+| 缓存优化 + 拷贝消除库 | 12.809549 / 12.691458 / 12.836152 / 12.667245 / 12.858245 | 12.809549 |
+
+五组都小幅更快，配对耗时下降约 0.20%～0.94%；中位数下降 **0.20%（25.647 ms/整轨迹）**。这是小的正向观察结果，不能与缓存优化的 25.72% 混算。两库的 rustc 1.100.1 / LLD 23.1.5 一致，库文件与实际动态链接路径均记录。候选使用当前 runtime wrapper 重编，新增的诊断导出在普通构建为空操作；本实验没有进一步剥离编译布局等扰动，不把微小差值全归因于那一次拷贝。
+
+**决策：保留可复现实验，不改变默认 Clarabel 依赖。** 候选满足本轮数值检查，收益很小，而默认化还需维护上游源码补丁及其构建流程。本轮交付的默认加速是缓存优化；要复现实验，使用 `native/clarabel_runtime/experiments/README.md` 中的隔离构建和显式 `UMR_SOLVER_LIBRARY` 选择。
 
 ## Warp：独立 FP64 算子实验范围
 
 使用真实 G1 第 1000 帧及已绑定几何，均匀选取 416 个代表性 slot。它们不是实时捕获的活动约束集合。比较 `-[n]×Jrot` 与冻结 native BLAS 输出，禁用 FMA/fast_math；1／32 组表示独立算子输入的复制批次，不是把未来依赖帧并行求解。
 
 CPU/GPU 都预分配缓冲区，分别记录初始化、冷编译、CPU BLAS、GPU kernel、驻留 launch/sync、完整往返传输/sync。CPU helper 必须先逐位匹配 native fixture；GPU 任何逐位差异都会阻止进入默认路径。该实验不能直接推出完整重映射加速倍数。
+
+### RTX 4060 实测
+
+Warp 1.19.0，FP64，`fuse_fp=False`、`fast_math=False`；每项 100 次，取中位数。初始化约 0.259 秒，使用新的空 cache 时模块编译／加载约 0.268 秒，均不计入下表。
+
+| 独立复制批次 | slot 数 | CPU BLAS | GPU kernel events | GPU launch/sync（驻留） | GPU 完整往返/sync |
+|---|---:|---:|---:|---:|---:|
+| 1 | 416 | 103.592 µs | 12.224 µs | 16.135 µs | 111.856 µs |
+| 32 | 13312 | 1618.431 µs | 79.264 µs | 81.066 µs | 2462.453 µs |
+
+GPU 内核很快，但保留 CPU QP 的混合链路需要数据往返；两种规模的完整往返都慢于 CPU 算子。这里输入／输出每次都传输，是当前孤立替换的测量，不代表数据全程驻留 GPU 的另一种完整架构。CPU/GPU 测量按连续块执行，不能用微小差值支持采纳；32 批次也是重复算子数据，不是 32 条不同轨迹的端到端测速。
+
+CPU helper 与冻结 native fixture 逐位相同。GPU 则不相同：单批 11034 个元素逐位不同，其中 8784 个仅 signed zero 不同；另有非零差异，最大绝对误差 **1.1102230246251565e-16**。32 批次按复制相应增加为 353088 个差异。往返输出也执行了同样检查。
+
+**决策：不接入默认路径。** 本轮实现既未通过严格逐位一致性，也没有完整往返收益。没有放宽容差、没有将内核速度冒充完整流程速度。Newton IK 未替换现有求解器。
+
+## 最终交付范围
+
+默认 native 仅接受缓存／缓冲区优化；原 Clarabel、约束、精度、warm start、积分和滤波保留。新增 Python 文件只用于离线评测、测试数据导出与 Warp 原型，不进入默认 C++/Rust 工作流。未提交 main 合并请求。
 
 ## 证据
 
@@ -45,4 +77,6 @@ CPU/GPU 都预分配缓冲区，分别记录初始化、冷编译、CPU BLAS、G
 - [64 个完整帧对照](native_full_evidence/buffer_optimization_20261203/cache/frame_parity.txt)、[PiPlus 完整轨迹](native_full_evidence/buffer_optimization_20261203/cache/piplus_full.json)、[15 项 CTest](native_full_evidence/buffer_optimization_20261203/cache/ctest.txt)
 - [帧末缓存测试 red](native_full_evidence/buffer_optimization_20261203/cache/frame_cache_red.txt) / [green](native_full_evidence/buffer_optimization_20261203/cache/frame_cache_green.txt)
 - [3964 个 QP 对照](native_full_evidence/buffer_optimization_20261203/qp/captured_parity.json)
+- [QP 五组完整轨迹](native_full_evidence/buffer_optimization_20261203/qp/report.json)
+- [Warp 算子原始结果](native_full_evidence/buffer_optimization_20261203/warp/report.json)
 - [实施计划](superpowers/plans/2026-12-03-native-buffer-optimization.md)
