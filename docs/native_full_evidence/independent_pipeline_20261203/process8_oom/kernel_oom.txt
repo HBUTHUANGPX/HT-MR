@@ -1,0 +1,2 @@
+Dec 03 18:47:38 sunteng-System-Product-Name kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=user.slice,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-330.scope,task=umr-native,pid=544544,uid=1000
+Dec 03 18:47:38 sunteng-System-Product-Name kernel: Out of memory: Killed process 544544 (umr-native) total-vm:12865608kB, anon-rss:4759724kB, file-rss:65856kB, shmem-rss:9984kB, UID:1000 pgtables:11584kB oom_score_adj:0

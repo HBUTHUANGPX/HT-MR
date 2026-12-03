@@ -1,0 +1,497 @@
+{
+  "accepted": true,
+  "scope": "four-frame failure -> A -> A recovery; not full trajectory",
+  "frames": 4,
+  "source": "/home/sunteng/HPXLoco_ht/batch_pipeline_20261201/inputs/clip_a.npz",
+  "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+  "requests": [
+    {
+      "id": 1,
+      "reply": {
+        "id": 1,
+        "code": 2
+      },
+      "lines": [
+        "[PipelineWorker] pid=544484 thread=127578828427264 task=1 start",
+        "[NativeWorker] unrecognized arguments: --invalid-pipeline-recovery-flag"
+      ],
+      "profiles": [
+        {
+          "status": "failed",
+          "stages": {},
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "call_seconds": 0.000707596
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "reply": {
+        "id": 2,
+        "code": 0
+      },
+      "lines": [
+        "[PipelineWorker] pid=544484 thread=127578828427264 task=2 start",
+        "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0",
+        "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0",
+        "[NativeRetarget] solving 4 frames",
+        "[NativeRetarget] saved /home/sunteng/HPXLoco_ht/native_full_20261201/independent_pipeline_20261203/recovery/first/clip_a_unitree_g1.npz"
+      ],
+      "profiles": [
+        {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.093128715,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 0.88909876,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 0.012231312,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.00028737799999999997,
+              "calls": 8
+            },
+            "frame_setup": {
+              "seconds": 0.000409861,
+              "calls": 8
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.0018596460000000002,
+              "calls": 36
+            },
+            "frame_surface_rows": {
+              "seconds": 0.009432720000000002,
+              "calls": 36
+            },
+            "frame_self_contact_rows": {
+              "seconds": 0.001969391,
+              "calls": 36
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.0003104379999999999,
+              "calls": 36
+            },
+            "frame_object_contact_rows": {
+              "seconds": 2.856e-06,
+              "calls": 36
+            },
+            "frame_smooth_rows": {
+              "seconds": 1.6839999999999998e-05,
+              "calls": 36
+            },
+            "frame_self_collision_rows": {
+              "seconds": 3.1210000000000003e-06,
+              "calls": 36
+            },
+            "frame_object_collision_rows": {
+              "seconds": 2.429e-06,
+              "calls": 36
+            },
+            "frame_bounds_setup": {
+              "seconds": 2.0691999999999994e-05,
+              "calls": 36
+            },
+            "frame_ground_constraints": {
+              "seconds": 0.004098445999999999,
+              "calls": 36
+            },
+            "frame_self_constraints": {
+              "seconds": 4.925e-06,
+              "calls": 36
+            },
+            "frame_object_constraints": {
+              "seconds": 2.985e-06,
+              "calls": 36
+            },
+            "frame_constraint_finalize": {
+              "seconds": 6.9860000000000005e-06,
+              "calls": 36
+            },
+            "qp_assembly": {
+              "seconds": 0.005646667,
+              "calls": 36
+            },
+            "qp_solver_initialize": {
+              "seconds": 0.006407128,
+              "calls": 36
+            },
+            "qp_solver_solve": {
+              "seconds": 0.02929583800000001,
+              "calls": 36
+            },
+            "qp_step_total": {
+              "seconds": 0.041457529,
+              "calls": 36
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.00019650700000000003,
+              "calls": 36
+            },
+            "frame_final_fk": {
+              "seconds": 0.000383314,
+              "calls": 8
+            },
+            "solve_frames": {
+              "seconds": 0.060219027999999994,
+              "calls": 8
+            },
+            "trajectory_direction_selection": {
+              "seconds": 4.094e-06,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 0.060635241,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 6.6368e-05,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.014811453,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "call_seconds": 3.008274138
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "reply": {
+        "id": 3,
+        "code": 0
+      },
+      "lines": [
+        "[PipelineWorker] pid=544484 thread=127578828427264 task=3 start",
+        "[SurfaceRetarget][SMPLXBatch] begin device=cuda:0 frames=4 requested=120 max=120 base=32 effective_initial=4 cached_limit=0 probe_used=0 probe_maximum=0 probe_tested_limit=0 probe_limit_oom=0",
+        "[SurfaceRetarget][SMPLXCache] build gender=neutral batch_size=4 device=cuda:0",
+        "[SurfaceRetarget][SMPLXBatch] end batch_count=1 min=4 max=4 final=4 oom_count=0",
+        "[NativeRetarget] solving 4 frames",
+        "[NativeRetarget] saved /home/sunteng/HPXLoco_ht/native_full_20261201/independent_pipeline_20261203/recovery/repeat/clip_a_unitree_g1.npz"
+      ],
+      "profiles": [
+        {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.092977926,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 0.62969736,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 0.011867115,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.00031671799999999996,
+              "calls": 8
+            },
+            "frame_setup": {
+              "seconds": 0.00042388300000000006,
+              "calls": 8
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.0018551090000000004,
+              "calls": 36
+            },
+            "frame_surface_rows": {
+              "seconds": 0.010000584999999998,
+              "calls": 36
+            },
+            "frame_self_contact_rows": {
+              "seconds": 0.002019485,
+              "calls": 36
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.0003037559999999999,
+              "calls": 36
+            },
+            "frame_object_contact_rows": {
+              "seconds": 3.995999999999999e-06,
+              "calls": 36
+            },
+            "frame_smooth_rows": {
+              "seconds": 2.0262e-05,
+              "calls": 36
+            },
+            "frame_self_collision_rows": {
+              "seconds": 3.355000000000001e-06,
+              "calls": 36
+            },
+            "frame_object_collision_rows": {
+              "seconds": 4.586000000000001e-06,
+              "calls": 36
+            },
+            "frame_bounds_setup": {
+              "seconds": 2.0558000000000002e-05,
+              "calls": 36
+            },
+            "frame_ground_constraints": {
+              "seconds": 0.004167234999999999,
+              "calls": 36
+            },
+            "frame_self_constraints": {
+              "seconds": 6.2640000000000005e-06,
+              "calls": 36
+            },
+            "frame_object_constraints": {
+              "seconds": 3.142000000000001e-06,
+              "calls": 36
+            },
+            "frame_constraint_finalize": {
+              "seconds": 8.093e-06,
+              "calls": 36
+            },
+            "qp_assembly": {
+              "seconds": 0.005595124,
+              "calls": 36
+            },
+            "qp_solver_initialize": {
+              "seconds": 0.0064970819999999995,
+              "calls": 36
+            },
+            "qp_solver_solve": {
+              "seconds": 0.029346549000000003,
+              "calls": 36
+            },
+            "qp_step_total": {
+              "seconds": 0.04155083799999999,
+              "calls": 36
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.00022835600000000003,
+              "calls": 36
+            },
+            "frame_final_fk": {
+              "seconds": 0.00038953299999999996,
+              "calls": 8
+            },
+            "solve_frames": {
+              "seconds": 0.061051828,
+              "calls": 8
+            },
+            "trajectory_direction_selection": {
+              "seconds": 3.864e-06,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 0.061549519,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 4.7731e-05,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.010691745,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "call_seconds": 2.258223464
+        }
+      ]
+    }
+  ],
+  "pid": 544484,
+  "shutdown_code": 0,
+  "codes_exact": true,
+  "profiles_fresh": true,
+  "persistent_pid_exact": true,
+  "source_batch_audits": [
+    {
+      "exact": true,
+      "errors": [],
+      "motions": {
+        "/home/sunteng/HPXLoco_ht/batch_pipeline_20261201/inputs/clip_a.npz": {
+          "exact": true,
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          },
+          "expected_begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "expected_end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      }
+    },
+    {
+      "exact": true,
+      "errors": [],
+      "motions": {
+        "/home/sunteng/HPXLoco_ht/batch_pipeline_20261201/inputs/clip_a.npz": {
+          "exact": true,
+          "begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          },
+          "expected_begin": {
+            "device": "cuda:0",
+            "frames": 4,
+            "requested": 120,
+            "max": 120,
+            "base": 32,
+            "effective_initial": 4,
+            "cached_limit": 0,
+            "probe_used": 0,
+            "probe_maximum": 0,
+            "probe_tested_limit": 0,
+            "probe_limit_oom": 0
+          },
+          "expected_end": {
+            "batch_count": 1,
+            "min": 4,
+            "max": 4,
+            "final": 4,
+            "oom_count": 0
+          }
+        }
+      }
+    }
+  ],
+  "parity": {
+    "exact": true,
+    "fields": {
+      "fps": {
+        "exact": true,
+        "dtype": "float32",
+        "shape": [
+          1
+        ]
+      },
+      "frame_ids": {
+        "exact": true,
+        "dtype": "int32",
+        "shape": [
+          4
+        ]
+      },
+      "ground_z": {
+        "exact": true,
+        "dtype": "float32",
+        "shape": [
+          1
+        ]
+      },
+      "qpos": {
+        "exact": true,
+        "dtype": "float32",
+        "shape": [
+          4,
+          36
+        ]
+      },
+      "robot_joint_names": {
+        "exact": true,
+        "dtype": "object",
+        "shape": [
+          29
+        ]
+      },
+      "robot_name": {
+        "exact": true,
+        "dtype": "<U10",
+        "shape": []
+      },
+      "robot_xml": {
+        "exact": true,
+        "dtype": "<U82",
+        "shape": []
+      },
+      "smpl_scale": {
+        "exact": true,
+        "dtype": "float32",
+        "shape": [
+          1
+        ]
+      },
+      "source_data": {
+        "exact": true,
+        "dtype": "<U66",
+        "shape": []
+      },
+      "source_format": {
+        "exact": true,
+        "dtype": "<U9",
+        "shape": []
+      },
+      "source_sequence_key": {
+        "exact": true,
+        "dtype": "<U6",
+        "shape": []
+      },
+      "zero_source_finger_pose": {
+        "exact": true,
+        "dtype": "bool",
+        "shape": [
+          1
+        ]
+      }
+    },
+    "output_sha256": "b229f9c707f64a8135943fb71ac9de2c31f6042b359632a90fa086ee176cde3e"
+  },
+  "output_files_exact": true,
+  "four_frames_exact": true,
+  "final_process_code": 0
+}

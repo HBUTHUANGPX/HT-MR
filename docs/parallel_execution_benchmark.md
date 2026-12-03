@@ -1,5 +1,7 @@
 # CPU/GPU 批量执行评测
 
+本文记录原先的共享阶段流水线。用户后续指定的“静态分配、每个 worker 独立完整 pipeline”已单独实现，见 [独立 pipeline 实现与验证](independent_pipeline_execution.md)；两种架构的结果不可混为同一组对照。
+
 状态：缓存输入、完整生产导出和MPS五轮对照均已完成；32动作规模测试和独立资源诊断也已完成；GPU求解器候选的最后整轨迹门控已按预算结束，三候选超时未验收；最终清理与回归检查已通过。不同阶段结果分别列出，未完成项不计作交付。
 
 实现提交：[11f246a](https://github.com/HighTorque-Locomotion/HT_UMR/commit/11f246a)。实现与评测证据分开提交，便于审查代码；未创建main合并请求。
