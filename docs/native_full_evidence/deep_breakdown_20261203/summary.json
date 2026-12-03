@@ -1,0 +1,844 @@
+{
+  "scope": "Deep scopes cover solve_trajectory only, excluding preparation and LQR. Clarabel timings are EXCLUSIVE; kinematics timings/allocations are INCLUSIVE. Do not add nested kinematics. Allocation observer counts successful intercepted C++ new on this thread only; no direct malloc/Rust/worker-thread/peak-memory coverage.",
+  "coarse": {
+    "scope": "Means over three full detailed trials; additive partition of instrumented pure time. Clean median is separate. Do not subtract observed timing difference as exact instrumentation cost.",
+    "protocol": {
+      "frames": 3945,
+      "direction_mode": "bidirectional",
+      "expected_frame_calls": 7890,
+      "expected_qp_calls": 7918,
+      "iterations": 1,
+      "first_frame_iterations_per_direction": 15,
+      "pairs": 3,
+      "threads": 1,
+      "active_workers": 1,
+      "deep_profile": true,
+      "warmup": "one complete request per persistent process, excluded from trials",
+      "pure_boundary": "same coarse timer for both: trajectory solve, selection, filter and finite check; excludes preparation/read/save/render",
+      "initialization": "process-to-ready plus first request through pure-end marker; includes preparation and full warmup, excludes save and offline compilation",
+      "sampling": "none; detailed has coarse phase timers, clean has only the pure timer",
+      "output_validation": "all 12 fields exact to supplied golden and own warmup; same result.npz export basename; no path normalization"
+    },
+    "clean_and_detailed_summary": {
+      "clean": {
+        "samples_seconds": [
+          17.176027604,
+          16.647944038,
+          17.466047383
+        ],
+        "median_seconds": 17.176027604,
+        "min_seconds": 16.647944038,
+        "max_seconds": 17.466047383,
+        "median_output_frame_ms": 4.353872649936629
+      },
+      "detailed": {
+        "samples_seconds": [
+          20.191334091,
+          19.396606779,
+          20.289660953
+        ],
+        "median_seconds": 20.191334091,
+        "min_seconds": 19.396606779,
+        "max_seconds": 20.289660953,
+        "median_output_frame_ms": 5.118208895057035
+      },
+      "detailed_overhead_ratio_of_medians": 0.17555319288714855,
+      "paired_overhead_ratios": [
+        0.17555319288714855,
+        0.16510523670226185,
+        0.16166299724734912
+      ]
+    },
+    "profiled_mean_pure_seconds": 19.959200607666666,
+    "profiled_mean_ms_per_output_frame": 5.059366440473172,
+    "profiled_mean_ms_per_frame_solve_call": 2.4485287831009757,
+    "profiled_mean_ms_per_qp_call": 1.0848406091184668,
+    "grouped": {
+      "frame_input_and_setup": {
+        "mean_seconds_per_complete_trajectory": 0.5114262383333336,
+        "mean_ms_per_output_frame": 0.12963909716941283,
+        "percent_of_profiled_pure": 2.562358324796265,
+        "members": [
+          "trajectory_frame_input",
+          "frame_setup"
+        ]
+      },
+      "fk_slot_setup_and_final_cleanup": {
+        "mean_seconds_per_complete_trajectory": 0.6726863860000014,
+        "mean_ms_per_output_frame": 0.1705161941698356,
+        "percent_of_profiled_pure": 3.37030725439781,
+        "members": [
+          "frame_fk_slot_setup",
+          "frame_final_fk"
+        ]
+      },
+      "surface_residual_jacobian_rows": {
+        "mean_seconds_per_complete_trajectory": 5.799855373,
+        "mean_ms_per_output_frame": 1.470178801774398,
+        "percent_of_profiled_pure": 29.058555435192012,
+        "members": [
+          "frame_surface_rows"
+        ]
+      },
+      "self_contact_rows": {
+        "mean_seconds_per_complete_trajectory": 1.2955771470000015,
+        "mean_ms_per_output_frame": 0.3284099231939167,
+        "percent_of_profiled_pure": 6.49112743775093,
+        "members": [
+          "frame_self_contact_rows"
+        ]
+      },
+      "ground_contact_anchor_rows": {
+        "mean_seconds_per_complete_trajectory": 0.15511125233333373,
+        "mean_ms_per_output_frame": 0.039318441656104874,
+        "percent_of_profiled_pure": 0.7771416069326588,
+        "members": [
+          "frame_ground_contact_rows"
+        ]
+      },
+      "object_contact_and_collision": {
+        "mean_seconds_per_complete_trajectory": 0.001990219666666672,
+        "mean_ms_per_output_frame": 0.0005044916772285607,
+        "percent_of_profiled_pure": 0.009971439767493468,
+        "members": [
+          "frame_object_contact_rows",
+          "frame_object_collision_rows",
+          "frame_object_constraints"
+        ]
+      },
+      "self_collision": {
+        "mean_seconds_per_complete_trajectory": 0.0018371550000000005,
+        "mean_ms_per_output_frame": 0.0004656920152091256,
+        "percent_of_profiled_pure": 0.009204552006428144,
+        "members": [
+          "frame_self_collision_rows",
+          "frame_self_constraints"
+        ]
+      },
+      "temporal_smoothing_rows": {
+        "mean_seconds_per_complete_trajectory": 0.025952934333333302,
+        "mean_ms_per_output_frame": 0.0065786905787917115,
+        "percent_of_profiled_pure": 0.1300299287706159,
+        "members": [
+          "frame_smooth_rows"
+        ]
+      },
+      "bounds_and_ground_constraints": {
+        "mean_seconds_per_complete_trajectory": 2.0227842993333374,
+        "mean_ms_per_output_frame": 0.5127463369666254,
+        "percent_of_profiled_pure": 10.134595764102656,
+        "members": [
+          "frame_bounds_setup",
+          "frame_ground_constraints",
+          "frame_constraint_finalize"
+        ]
+      },
+      "qp_assembly": {
+        "mean_seconds_per_complete_trajectory": 1.1454477686666653,
+        "mean_ms_per_output_frame": 0.2903543139839456,
+        "percent_of_profiled_pure": 5.738946119047871,
+        "members": [
+          "qp_assembly"
+        ]
+      },
+      "qp_initialize": {
+        "mean_seconds_per_complete_trajectory": 1.377914837666662,
+        "mean_ms_per_output_frame": 0.34928132767215764,
+        "percent_of_profiled_pure": 6.903657439754284,
+        "members": [
+          "qp_solver_initialize"
+        ]
+      },
+      "qp_solve": {
+        "mean_seconds_per_complete_trajectory": 6.042517753666669,
+        "mean_ms_per_output_frame": 1.5316901783692443,
+        "percent_of_profiled_pure": 30.274347517433313,
+        "members": [
+          "qp_solver_solve"
+        ]
+      },
+      "integration_cost_iteration_cleanup": {
+        "mean_seconds_per_complete_trajectory": 0.5984258353333334,
+        "mean_ms_per_output_frame": 0.15169222695395015,
+        "percent_of_profiled_pure": 2.9982455064030367,
+        "members": [
+          "frame_integrate_cost_cleanup"
+        ]
+      },
+      "direction_selection_and_filter": {
+        "mean_seconds_per_complete_trajectory": 0.007199815666666666,
+        "mean_ms_per_output_frame": 0.0018250483312209546,
+        "percent_of_profiled_pure": 0.036072665474894294,
+        "members": [
+          "trajectory_direction_selection",
+          "trajectory_filter"
+        ]
+      },
+      "unattributed_and_qp_cleanup": {
+        "mean_seconds_per_complete_trajectory": 0.3004735916666636,
+        "mean_ms_per_output_frame": 0.07616567596113145,
+        "percent_of_profiled_pure": 1.505439008169729,
+        "members": [
+          "qp_other",
+          "frame_unattributed",
+          "trajectory_unattributed",
+          "pure_unattributed"
+        ]
+      }
+    },
+    "exclusive_rows": {
+      "frame_bounds_setup": {
+        "mean_seconds_per_complete_trajectory": 0.0039442849999999875,
+        "mean_ms_per_output_frame": 0.0009998187579214164,
+        "percent_of_profiled_pure": 0.019761738345797884,
+        "calls": 7918
+      },
+      "frame_constraint_finalize": {
+        "mean_seconds_per_complete_trajectory": 0.0014591106666666665,
+        "mean_ms_per_output_frame": 0.00036986328686100544,
+        "percent_of_profiled_pure": 0.007310466462801107,
+        "calls": 7918
+      },
+      "frame_final_fk": {
+        "mean_seconds_per_complete_trajectory": 0.36460733766666736,
+        "mean_ms_per_output_frame": 0.09242264579636689,
+        "percent_of_profiled_pure": 1.8267632298190113,
+        "calls": 7890
+      },
+      "frame_fk_slot_setup": {
+        "mean_seconds_per_complete_trajectory": 0.308079048333334,
+        "mean_ms_per_output_frame": 0.07809354837346869,
+        "percent_of_profiled_pure": 1.5435440245787981,
+        "calls": 7918
+      },
+      "frame_ground_constraints": {
+        "mean_seconds_per_complete_trajectory": 2.017380903666671,
+        "mean_ms_per_output_frame": 0.5113766549218431,
+        "percent_of_profiled_pure": 10.107523559294057,
+        "calls": 7918
+      },
+      "frame_ground_contact_rows": {
+        "mean_seconds_per_complete_trajectory": 0.15511125233333373,
+        "mean_ms_per_output_frame": 0.039318441656104874,
+        "percent_of_profiled_pure": 0.7771416069326588,
+        "calls": 7918
+      },
+      "frame_integrate_cost_cleanup": {
+        "mean_seconds_per_complete_trajectory": 0.5984258353333334,
+        "mean_ms_per_output_frame": 0.15169222695395015,
+        "percent_of_profiled_pure": 2.9982455064030367,
+        "calls": 7918
+      },
+      "frame_object_collision_rows": {
+        "mean_seconds_per_complete_trajectory": 0.000634590666666673,
+        "mean_ms_per_output_frame": 0.00016085948457963828,
+        "percent_of_profiled_pure": 0.0031794392928888946,
+        "calls": 7918
+      },
+      "frame_object_constraints": {
+        "mean_seconds_per_complete_trajectory": 0.0007477556666666632,
+        "mean_ms_per_output_frame": 0.00018954516265314654,
+        "percent_of_profiled_pure": 0.0037464209181776427,
+        "calls": 7918
+      },
+      "frame_object_contact_rows": {
+        "mean_seconds_per_complete_trajectory": 0.0006078733333333355,
+        "mean_ms_per_output_frame": 0.0001540870299957758,
+        "percent_of_profiled_pure": 0.00304557955642693,
+        "calls": 7918
+      },
+      "frame_self_collision_rows": {
+        "mean_seconds_per_complete_trajectory": 0.0007271313333333313,
+        "mean_ms_per_output_frame": 0.0001843171947613007,
+        "percent_of_profiled_pure": 0.0036430884564286,
+        "calls": 7918
+      },
+      "frame_self_constraints": {
+        "mean_seconds_per_complete_trajectory": 0.0011100236666666693,
+        "mean_ms_per_output_frame": 0.0002813748204478249,
+        "percent_of_profiled_pure": 0.005561463549999545,
+        "calls": 7918
+      },
+      "frame_self_contact_rows": {
+        "mean_seconds_per_complete_trajectory": 1.2955771470000015,
+        "mean_ms_per_output_frame": 0.3284099231939167,
+        "percent_of_profiled_pure": 6.49112743775093,
+        "calls": 7918
+      },
+      "frame_setup": {
+        "mean_seconds_per_complete_trajectory": 0.1432818910000001,
+        "mean_ms_per_output_frame": 0.03631987097591891,
+        "percent_of_profiled_pure": 0.7178738959363088,
+        "calls": 7890
+      },
+      "frame_smooth_rows": {
+        "mean_seconds_per_complete_trajectory": 0.025952934333333302,
+        "mean_ms_per_output_frame": 0.0065786905787917115,
+        "percent_of_profiled_pure": 0.1300299287706159,
+        "calls": 7918
+      },
+      "frame_surface_rows": {
+        "mean_seconds_per_complete_trajectory": 5.799855373,
+        "mean_ms_per_output_frame": 1.470178801774398,
+        "percent_of_profiled_pure": 29.058555435192012,
+        "calls": 7918
+      },
+      "trajectory_frame_input": {
+        "mean_seconds_per_complete_trajectory": 0.36814434733333345,
+        "mean_ms_per_output_frame": 0.09331922619349389,
+        "percent_of_profiled_pure": 1.8444844288599562,
+        "calls": 7890
+      },
+      "trajectory_direction_selection": {
+        "mean_seconds_per_complete_trajectory": 0.0016181716666666666,
+        "mean_ms_per_output_frame": 0.00041018293198141103,
+        "percent_of_profiled_pure": 0.008107397177245162,
+        "calls": 1
+      },
+      "trajectory_filter": {
+        "mean_seconds_per_complete_trajectory": 0.005581644,
+        "mean_ms_per_output_frame": 0.0014148653992395437,
+        "percent_of_profiled_pure": 0.027965268297649136,
+        "calls": 1
+      },
+      "qp_assembly": {
+        "mean_seconds_per_complete_trajectory": 1.1454477686666653,
+        "mean_ms_per_output_frame": 0.2903543139839456,
+        "percent_of_profiled_pure": 5.738946119047871,
+        "calls": 7918
+      },
+      "qp_solver_initialize": {
+        "mean_seconds_per_complete_trajectory": 1.377914837666662,
+        "mean_ms_per_output_frame": 0.34928132767215764,
+        "percent_of_profiled_pure": 6.903657439754284,
+        "calls": 7918
+      },
+      "qp_solver_solve": {
+        "mean_seconds_per_complete_trajectory": 6.042517753666669,
+        "mean_ms_per_output_frame": 1.5316901783692443,
+        "percent_of_profiled_pure": 30.274347517433313,
+        "calls": 7918
+      },
+      "qp_other": {
+        "mean_seconds_per_complete_trajectory": 0.023887583000023582,
+        "mean_ms_per_output_frame": 0.006055154119144127,
+        "percent_of_profiled_pure": 0.11968206277183245,
+        "calls": null
+      },
+      "frame_unattributed": {
+        "mean_seconds_per_complete_trajectory": 0.01162166266667164,
+        "mean_ms_per_output_frame": 0.0029459220954807705,
+        "percent_of_profiled_pure": 0.05822709483769386,
+        "calls": null
+      },
+      "trajectory_unattributed": {
+        "mean_seconds_per_complete_trajectory": 0.26485458833330167,
+        "mean_ms_per_output_frame": 0.06713677777776975,
+        "percent_of_profiled_pure": 1.3269799404269054,
+        "calls": null
+      },
+      "pure_unattributed": {
+        "mean_seconds_per_complete_trajectory": 0.00010975766666670647,
+        "mean_ms_per_output_frame": 2.7821968736807725e-05,
+        "percent_of_profiled_pure": 0.000549910133297356,
+        "calls": null
+      }
+    },
+    "all_stages_including_nested": {
+      "frame_bounds_setup": {
+        "mean_seconds": 0.0039442849999999875,
+        "calls": 7918,
+        "mean_ms_per_call": 0.0004981415761555933
+      },
+      "frame_constraint_finalize": {
+        "mean_seconds": 0.0014591106666666665,
+        "calls": 7918,
+        "mean_ms_per_call": 0.00018427767954870759
+      },
+      "frame_final_fk": {
+        "mean_seconds": 0.36460733766666736,
+        "calls": 7890,
+        "mean_ms_per_call": 0.04621132289818344
+      },
+      "frame_fk_slot_setup": {
+        "mean_seconds": 0.308079048333334,
+        "calls": 7918,
+        "mean_ms_per_call": 0.03890869516712983
+      },
+      "frame_ground_constraints": {
+        "mean_seconds": 2.017380903666671,
+        "calls": 7918,
+        "mean_ms_per_call": 0.2547841505009688
+      },
+      "frame_ground_contact_rows": {
+        "mean_seconds": 0.15511125233333373,
+        "calls": 7918,
+        "mean_ms_per_call": 0.01958970097667766
+      },
+      "frame_integrate_cost_cleanup": {
+        "mean_seconds": 0.5984258353333334,
+        "calls": 7918,
+        "mean_ms_per_call": 0.0755779029216132
+      },
+      "frame_object_collision_rows": {
+        "mean_seconds": 0.000634590666666673,
+        "calls": 7918,
+        "mean_ms_per_call": 8.014532289298725e-05
+      },
+      "frame_object_constraints": {
+        "mean_seconds": 0.0007477556666666632,
+        "calls": 7918,
+        "mean_ms_per_call": 9.443744211501176e-05
+      },
+      "frame_object_contact_rows": {
+        "mean_seconds": 0.0006078733333333355,
+        "calls": 7918,
+        "mean_ms_per_call": 7.67710701355564e-05
+      },
+      "frame_self_collision_rows": {
+        "mean_seconds": 0.0007271313333333313,
+        "calls": 7918,
+        "mean_ms_per_call": 9.183270186073899e-05
+      },
+      "frame_self_constraints": {
+        "mean_seconds": 0.0011100236666666693,
+        "calls": 7918,
+        "mean_ms_per_call": 0.0001401899048581295
+      },
+      "frame_self_contact_rows": {
+        "mean_seconds": 1.2955771470000015,
+        "calls": 7918,
+        "mean_ms_per_call": 0.16362429237181125
+      },
+      "frame_setup": {
+        "mean_seconds": 0.1432818910000001,
+        "calls": 7890,
+        "mean_ms_per_call": 0.018159935487959456
+      },
+      "frame_smooth_rows": {
+        "mean_seconds": 0.025952934333333302,
+        "calls": 7918,
+        "mean_ms_per_call": 0.0032777133535404524
+      },
+      "frame_surface_rows": {
+        "mean_seconds": 5.799855373,
+        "calls": 7918,
+        "mean_ms_per_call": 0.73248994354635
+      },
+      "qp_assembly": {
+        "mean_seconds": 1.1454477686666653,
+        "calls": 7918,
+        "mean_ms_per_call": 0.1446637747747746
+      },
+      "qp_solver_initialize": {
+        "mean_seconds": 1.377914837666662,
+        "calls": 7918,
+        "mean_ms_per_call": 0.17402309139513283
+      },
+      "qp_solver_solve": {
+        "mean_seconds": 6.042517753666669,
+        "calls": 7918,
+        "mean_ms_per_call": 0.7631368721478491
+      },
+      "qp_step_total": {
+        "mean_seconds": 8.58976794300002,
+        "calls": 7918,
+        "mean_ms_per_call": 1.0848406091184668
+      },
+      "result_write": {
+        "mean_seconds": 0.014500770666666666,
+        "calls": 1,
+        "mean_ms_per_call": 14.500770666666666
+      },
+      "robot_binding": {
+        "mean_seconds": 0.08390224,
+        "calls": 1,
+        "mean_ms_per_call": 83.90224
+      },
+      "solve_frames": {
+        "mean_seconds": 19.318892098666698,
+        "calls": 7890,
+        "mean_ms_per_call": 2.4485287831009757
+      },
+      "source_motion_with_D2H": {
+        "mean_seconds": 1.6662694953333332,
+        "calls": 1,
+        "mean_ms_per_call": 1666.2694953333332
+      },
+      "source_self_contacts": {
+        "mean_seconds": 9.856867630666667,
+        "calls": 1,
+        "mean_ms_per_call": 9856.867630666668
+      },
+      "trajectory_direction_selection": {
+        "mean_seconds": 0.0016181716666666666,
+        "calls": 1,
+        "mean_ms_per_call": 1.6181716666666666
+      },
+      "trajectory_filter": {
+        "mean_seconds": 0.005581644,
+        "calls": 1,
+        "mean_ms_per_call": 5.581644
+      },
+      "trajectory_frame_input": {
+        "mean_seconds": 0.36814434733333345,
+        "calls": 7890,
+        "mean_ms_per_call": 0.046659613096746946
+      },
+      "trajectory_solve_and_selection": {
+        "mean_seconds": 19.953509206,
+        "calls": 1,
+        "mean_ms_per_call": 19953.509206
+      }
+    },
+    "warnings": [
+      "Some disabled features retain tiny conditional/timer costs; nonzero duration does not prove collision queries ran.",
+      "Lazy kinematics misses belong to the consuming surface/contact phase.",
+      "frame_final_fk also includes frame-exit cleanup.",
+      "Detailed phases do not partition clean timings; profiling changes wall time."
+    ]
+  },
+  "clarabel_exclusive_total_seconds": 7.358496115000003,
+  "clarabel_exclusive": {
+    "clarabel_default_start": {
+      "mean_seconds": 0.01606606733333335,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.004072513899450786,
+      "mean_us_per_call": 2.029056243159049,
+      "percent_of_exclusive_clarabel": 0.2183335709124492
+    },
+    "clarabel_direct_kkt_solve": {
+      "mean_seconds": 0.03153584466666666,
+      "calls": 359345,
+      "mean_ms_per_output_frame": 0.007993876975073932,
+      "mean_us_per_call": 0.08775924158306546,
+      "percent_of_exclusive_clarabel": 0.4285637197304771
+    },
+    "clarabel_equilibration": {
+      "mean_seconds": 0.29970091066666693,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.07596981258977616,
+      "mean_us_per_call": 37.85058230192813,
+      "percent_of_exclusive_clarabel": 4.072855458274123
+    },
+    "clarabel_initial_backsolve": {
+      "mean_seconds": 0.6486364480000012,
+      "calls": 359345,
+      "mean_ms_per_output_frame": 0.1644198854245884,
+      "mean_us_per_call": 1.8050521031320907,
+      "percent_of_exclusive_clarabel": 8.814796364134533
+    },
+    "clarabel_ip_iteration": {
+      "mean_seconds": 0.7017312323333335,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.17787863937473597,
+      "mean_us_per_call": 88.62480832701863,
+      "percent_of_exclusive_clarabel": 9.536340325068354
+    },
+    "clarabel_iterative_refinement": {
+      "mean_seconds": 1.4181341026666663,
+      "calls": 359345,
+      "mean_ms_per_output_frame": 0.35947632513730454,
+      "mean_us_per_call": 3.946441727773216,
+      "percent_of_exclusive_clarabel": 19.272064298245073
+    },
+    "clarabel_kkt_solve": {
+      "mean_seconds": 0.6279976613333345,
+      "calls": 229006,
+      "mean_ms_per_output_frame": 0.15918825382340543,
+      "mean_us_per_call": 2.7422760160578084,
+      "percent_of_exclusive_clarabel": 8.534320756834893
+    },
+    "clarabel_kkt_update": {
+      "mean_seconds": 0.07568184933333318,
+      "calls": 114503,
+      "mean_ms_per_output_frame": 0.01918424571187153,
+      "mean_us_per_call": 0.6609595323557739,
+      "percent_of_exclusive_clarabel": 1.0284961512592052
+    },
+    "clarabel_kktinit": {
+      "mean_seconds": 0.990858221666669,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.25116811702577163,
+      "mean_us_per_call": 125.13996232213552,
+      "percent_of_exclusive_clarabel": 13.465499012044646
+    },
+    "clarabel_numeric_factorization": {
+      "mean_seconds": 1.6373087116666647,
+      "calls": 122421,
+      "mean_ms_per_output_frame": 0.41503389395859686,
+      "mean_us_per_call": 13.374410531417523,
+      "percent_of_exclusive_clarabel": 22.250588789862586
+    },
+    "clarabel_post-process": {
+      "mean_seconds": 0.0034074316666666644,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.0008637342627798895,
+      "mean_us_per_call": 0.4303399427464845,
+      "percent_of_exclusive_clarabel": 0.04630608773062678
+    },
+    "clarabel_presolve": {
+      "mean_seconds": 0.02391483166666666,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.006062061258977607,
+      "mean_us_per_call": 3.020312157952344,
+      "percent_of_exclusive_clarabel": 0.3249961852655901
+    },
+    "clarabel_refinement_backsolve": {
+      "mean_seconds": 0.6738137740000001,
+      "calls": 375098,
+      "mean_ms_per_output_frame": 0.17080197059569077,
+      "mean_us_per_call": 1.796367280017489,
+      "percent_of_exclusive_clarabel": 9.156949510735725
+    },
+    "clarabel_regularize_and_refactor": {
+      "mean_seconds": 0.11278177099999981,
+      "calls": 122421,
+      "mean_ms_per_output_frame": 0.028588535107731256,
+      "mean_us_per_call": 0.9212616381176417,
+      "percent_of_exclusive_clarabel": 1.5326741937132866
+    },
+    "clarabel_scale_cones": {
+      "mean_seconds": 0.0741262513333332,
+      "calls": 114503,
+      "mean_ms_per_output_frame": 0.018789924292353155,
+      "mean_us_per_call": 0.6473738795781177,
+      "percent_of_exclusive_clarabel": 1.007355989252067
+    },
+    "clarabel_setup": {
+      "mean_seconds": 0.021214132666666625,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.005377473426277978,
+      "mean_us_per_call": 2.679228677275401,
+      "percent_of_exclusive_clarabel": 0.288294406018948
+    },
+    "clarabel_solve": {
+      "mean_seconds": 0.001586873000000005,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.0004022491761723713,
+      "mean_us_per_call": 0.20041336196009157,
+      "percent_of_exclusive_clarabel": 0.021565180917405488
+    }
+  },
+  "kinematics_inclusive": {
+    "kin_cache_missing_collect": {
+      "mean_seconds": 0.13626688366701023,
+      "calls": 860167,
+      "mean_ms_per_output_frame": 0.03454166886362744,
+      "mean_us_per_call": 0.15841910194998207
+    },
+    "kin_cache_output_copy": {
+      "mean_seconds": 0.36704493733321103,
+      "calls": 860167,
+      "mean_ms_per_output_frame": 0.09304054178281648,
+      "mean_us_per_call": 0.4267135769370495
+    },
+    "kin_cache_values_insert": {
+      "mean_seconds": 0.5708757366665913,
+      "calls": 860167,
+      "mean_ms_per_output_frame": 0.14470867849596739,
+      "mean_us_per_call": 0.6636801187055436
+    },
+    "kin_group_slots": {
+      "mean_seconds": 0.5984884813322577,
+      "calls": 870670,
+      "mean_ms_per_output_frame": 0.15170810680158625,
+      "mean_us_per_call": 0.6873884265361822
+    },
+    "kin_jacobian_cache_insert_size_init": {
+      "mean_seconds": 0.7279304189991648,
+      "calls": 4431185,
+      "mean_ms_per_output_frame": 0.18451975133058676,
+      "mean_us_per_call": 0.1642744365218705
+    },
+    "kin_jacobians": {
+      "mean_seconds": 3.1942202769992027,
+      "calls": 9295426,
+      "mean_ms_per_output_frame": 0.8096882831430172,
+      "mean_us_per_call": 0.3436335545029569
+    },
+    "kin_mj_jac": {
+      "mean_seconds": 0.16765550833912385,
+      "calls": 4431185,
+      "mean_ms_per_output_frame": 0.042498227715874234,
+      "mean_us_per_call": 0.0378353664627236
+    },
+    "kin_normal_jacobian": {
+      "mean_seconds": 2.4333880899999194,
+      "calls": 3293888,
+      "mean_ms_per_output_frame": 0.6168284131812217,
+      "mean_us_per_call": 0.738758600778144
+    },
+    "kin_normal_jacobian_matmul_store": {
+      "mean_seconds": 0.9476233053328362,
+      "calls": 3293888,
+      "mean_ms_per_output_frame": 0.24020869590185964,
+      "mean_us_per_call": 0.28769141674909293
+    },
+    "kin_normal_jacobian_matmul_with_output": {
+      "mean_seconds": 0.6044905040020262,
+      "calls": 3293888,
+      "mean_ms_per_output_frame": 0.15322953206641982,
+      "mean_us_per_call": 0.18351883974258573
+    },
+    "kin_normals": {
+      "mean_seconds": 0.5051758346666658,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.12805471094212062,
+      "mean_us_per_call": 63.80093895764913
+    },
+    "kin_points": {
+      "mean_seconds": 1.5711850096667588,
+      "calls": 852249,
+      "mean_ms_per_output_frame": 0.39827249928181463,
+      "mean_us_per_call": 1.843575069805607
+    },
+    "kin_template_world": {
+      "mean_seconds": 0.8130045366661156,
+      "calls": 862752,
+      "mean_ms_per_output_frame": 0.2060848001688506,
+      "mean_us_per_call": 0.942338628790331
+    },
+    "kin_template_world_z": {
+      "mean_seconds": 0.5930994293333333,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.1503420606675116,
+      "mean_us_per_call": 74.90520703881451
+    },
+    "kin_world_local_pack_and_transform": {
+      "mean_seconds": 0.5524656173314442,
+      "calls": 1615683,
+      "mean_ms_per_output_frame": 0.14004198157958025,
+      "mean_us_per_call": 0.3419393639293377
+    },
+    "kin_world_local_reserve_pack": {
+      "mean_seconds": 0.13583866766671157,
+      "calls": 1615683,
+      "mean_ms_per_output_frame": 0.03443312234897632,
+      "mean_us_per_call": 0.08407507392645189
+    },
+    "kin_world_matmul_with_output": {
+      "mean_seconds": 0.16477147133548897,
+      "calls": 1615683,
+      "mean_ms_per_output_frame": 0.04176716637148009,
+      "mean_us_per_call": 0.10198254938344277
+    },
+    "kin_world_normalize": {
+      "mean_seconds": 0.010147180999999988,
+      "calls": 7918,
+      "mean_ms_per_output_frame": 0.002572162484157158,
+      "mean_us_per_call": 1.2815333417529664
+    },
+    "kin_world_output_size_init": {
+      "mean_seconds": 0.025004850666621448,
+      "calls": 870670,
+      "mean_ms_per_output_frame": 0.006338365187990228,
+      "mean_us_per_call": 0.02871909066192868
+    },
+    "kin_world_scatter": {
+      "mean_seconds": 0.03984871033294058,
+      "calls": 1615683,
+      "mean_ms_per_output_frame": 0.0101010672580331,
+      "mean_us_per_call": 0.024663693517194017
+    }
+  },
+  "logical_counters": {
+    "clarabel_backend_faer_creates": 0,
+    "clarabel_backend_other_creates": 0,
+    "clarabel_backend_qdldl_creates": 7918,
+    "kin_jacobian_buffer_payload_bytes": 7444390800,
+    "kin_jacobian_buffer_size_requests": 8862370,
+    "kin_jacobian_cache_misses": 4431185,
+    "kin_jacobian_requests": 9295426,
+    "kin_normal_jacobian_cache_misses": 3293888,
+    "kin_normal_jacobian_output_payload_bytes": 2766865920,
+    "kin_normal_jacobian_output_size_requests": 3293888,
+    "kin_normal_jacobian_requests": 3293888
+  },
+  "cpp_new_inclusive_by_stage": {
+    "kin_cache_missing_collect": {
+      "calls": 978937,
+      "requested_bytes": 68083220
+    },
+    "kin_cache_output_copy": {
+      "calls": 1135937,
+      "requested_bytes": 535721688
+    },
+    "kin_cache_values_insert": {
+      "calls": 12472978,
+      "requested_bytes": 727371632
+    },
+    "kin_group_slots": {
+      "calls": 6869886,
+      "requested_bytes": 1053483432
+    },
+    "kin_jacobian_cache_insert_size_init": {
+      "calls": 13293555,
+      "requested_bytes": 7834335080
+    },
+    "kin_jacobians": {
+      "calls": 21499325,
+      "requested_bytes": 8070661256
+    },
+    "kin_mj_jac": {
+      "calls": 0,
+      "requested_bytes": 0
+    },
+    "kin_normal_jacobian": {
+      "calls": 9438256,
+      "requested_bytes": 4657557632
+    },
+    "kin_normal_jacobian_matmul_store": {
+      "calls": 6587776,
+      "requested_bytes": 2977674752
+    },
+    "kin_normal_jacobian_matmul_with_output": {
+      "calls": 3293888,
+      "requested_bytes": 2766865920
+    },
+    "kin_normals": {
+      "calls": 5740550,
+      "requested_bytes": 811024904
+    },
+    "kin_points": {
+      "calls": 16893351,
+      "requested_bytes": 1344600324
+    },
+    "kin_template_world": {
+      "calls": 8066016,
+      "requested_bytes": 825646512
+    },
+    "kin_template_world_z": {
+      "calls": 2882152,
+      "requested_bytes": 2104921120
+    },
+    "kin_world_local_pack_and_transform": {
+      "calls": 3231366,
+      "requested_bytes": 1424360816
+    },
+    "kin_world_local_reserve_pack": {
+      "calls": 1615683,
+      "requested_bytes": 971637432
+    },
+    "kin_world_matmul_with_output": {
+      "calls": 1615683,
+      "requested_bytes": 452723384
+    },
+    "kin_world_normalize": {
+      "calls": 0,
+      "requested_bytes": 0
+    },
+    "kin_world_output_size_init": {
+      "calls": 846916,
+      "requested_bytes": 452723384
+    },
+    "kin_world_scatter": {
+      "calls": 0,
+      "requested_bytes": 0
+    }
+  },
+  "cpp_new_total": {
+    "calls": 58347935,
+    "requested_bytes": 38910982060
+  }
+}

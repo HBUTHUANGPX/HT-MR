@@ -1,0 +1,11 @@
+{
+  "base_commit": "32f9272",
+  "library": "/home/sunteng/HPXLoco_ht/native_full_20261201/clarabel_deep_profile_20261203/target/release/libumr_clarabel_runtime.so",
+  "sha256": "7a5bdf4e01f6c4b8734f3f8db6a3edf2999c654d4c1789b19dd60f87c794cc33",
+  "ldd_confirmed": true,
+  "cmake_options": {
+    "UMR_DEEP_DIAGNOSTICS": "ON",
+    "UMR_DIAGNOSTIC_ALLOCATIONS": "ON"
+  },
+  "scope": "Observed after build and during initial warmup, before measured trials"
+}

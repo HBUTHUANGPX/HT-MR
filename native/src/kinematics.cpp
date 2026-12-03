@@ -1,5 +1,6 @@
 #include "umr/kinematics.hpp"
 #include "umr/numerics.hpp"
+#include "umr/profile.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -13,6 +14,7 @@ namespace umr {
 namespace {
 std::map<int, std::vector<size_t>> groups(const SlotTemplate &t,
                                           const std::vector<int> &ids) {
+  DeepProfileStage profile("kin_group_slots");
   std::map<int, std::vector<size_t>> g;
   for (size_t i = 0; i < ids.size(); ++i)
     g[t.geom_ids.at(ids[i])].push_back(i);
@@ -21,41 +23,61 @@ std::map<int, std::vector<size_t>> groups(const SlotTemplate &t,
 } // namespace
 std::vector<Vec3> template_world(const mjData *d, const SlotTemplate &t,
                                  const std::vector<int> &ids, bool normal) {
-  std::vector<Vec3> out(ids.size());
+  DeepProfileStage profile("kin_template_world");
+  auto out = deep_profile_call("kin_world_output_size_init", [&] {
+    return std::vector<Vec3>(ids.size());
+  });
   for (const auto &[geom, indices] : groups(t, ids)) {
     std::vector<double> local;
-    local.reserve(indices.size() * 3);
-    for (auto i : indices)
-      for (float x : (normal ? t.normals : t.positions).at(ids[i]))
-        local.push_back(x);
-    auto product = matmul({local.data(), indices.size(), 3, 3, 1},
-                          {d->geom_xmat + geom * 9, 3, 3, 1, 3});
+    DeepProfileStage packing("kin_world_local_pack_and_transform");
+    deep_profile_call("kin_world_local_reserve_pack", [&] {
+      local.reserve(indices.size() * 3);
+      for (auto i : indices)
+        for (float x : (normal ? t.normals : t.positions).at(ids[i]))
+          local.push_back(x);
+    });
+    auto product = deep_profile_call("kin_world_matmul_with_output", [&] {
+      return matmul({local.data(), indices.size(), 3, 3, 1},
+                    {d->geom_xmat + geom * 9, 3, 3, 1, 3});
+    });
+    DeepProfileStage scatter("kin_world_scatter");
     for (size_t j = 0; j < indices.size(); ++j)
       for (size_t k = 0; k < 3; ++k)
         out[indices[j]][k] =
             normal ? product[j * 3 + k]
                    : product[j * 3 + k] + d->geom_xpos[geom * 3 + k];
   }
-  if (normal)
+  if (normal) {
+    DeepProfileStage normalize("kin_world_normalize");
     for (auto &v : out) {
       double n = row_norm3(v.data());
       double divisor = std::isnan(n) ? n : std::max(n, 1e-12);
       for (auto &x : v)
         x /= divisor;
     }
+  }
   return out;
 }
 std::vector<double> template_world_z(const mjData *d, const SlotTemplate &t,
                                      const std::vector<int> &ids) {
-  std::vector<double> out(ids.size());
+  DeepProfileStage profile("kin_template_world_z");
+  auto out = deep_profile_call("kin_world_output_size_init", [&] {
+    return std::vector<double>(ids.size());
+  });
   for (const auto &[geom, indices] : groups(t, ids)) {
     std::vector<double> local;
-    local.reserve(indices.size() * 3);
-    for (auto i : indices)
-      for (float x : t.positions.at(ids[i]))
-        local.push_back(x);
-    auto product = matmul({local.data(), indices.size(), 3, 3, 1},
-                          {d->geom_xmat + geom * 9 + 6, 3, 1, 1, 1});
+    DeepProfileStage packing("kin_world_local_pack_and_transform");
+    deep_profile_call("kin_world_local_reserve_pack", [&] {
+      local.reserve(indices.size() * 3);
+      for (auto i : indices)
+        for (float x : t.positions.at(ids[i]))
+          local.push_back(x);
+    });
+    auto product = deep_profile_call("kin_world_matmul_with_output", [&] {
+      return matmul({local.data(), indices.size(), 3, 3, 1},
+                    {d->geom_xmat + geom * 9 + 6, 3, 1, 1, 1});
+    });
+    DeepProfileStage scatter("kin_world_scatter");
     for (size_t j = 0; j < indices.size(); ++j)
       out[indices[j]] = product[j] + d->geom_xpos[geom * 3 + 2];
   }
@@ -77,6 +99,7 @@ std::vector<Vec3> legacy_template_world(const mjData *d, const SlotTemplate &t,
   return out;
 }
 std::vector<Vec3> SlotKinematics::points(const std::vector<int> &ids) {
+  DeepProfileStage profile("kin_points");
   if (legacy_ && points_.empty()) {
     std::vector<int> all(template_.geom_ids.size());
     std::iota(all.begin(), all.end(), 0);
@@ -87,20 +110,27 @@ std::vector<Vec3> SlotKinematics::points(const std::vector<int> &ids) {
     }
   }
   std::vector<int> missing;
-  for (int id : ids)
-    if (!points_.contains(id))
-      missing.push_back(id);
+  deep_profile_call("kin_cache_missing_collect", [&] {
+    for (int id : ids)
+      if (!points_.contains(id))
+        missing.push_back(id);
+  });
   auto values = template_world(data_, template_, missing);
-  for (size_t i = 0; i < missing.size(); ++i) {
-    points_[missing[i]] = values[i];
-    z_[missing[i]] = values[i][2];
-  }
+  deep_profile_call("kin_cache_values_insert", [&] {
+    for (size_t i = 0; i < missing.size(); ++i) {
+      points_[missing[i]] = values[i];
+      z_[missing[i]] = values[i][2];
+    }
+  });
   std::vector<Vec3> out;
-  for (int id : ids)
-    out.push_back(points_.at(id));
+  deep_profile_call("kin_cache_output_copy", [&] {
+    for (int id : ids)
+      out.push_back(points_.at(id));
+  });
   return out;
 }
 std::vector<Vec3> SlotKinematics::normals(const std::vector<int> &ids) {
+  DeepProfileStage profile("kin_normals");
   if (legacy_ && normals_.empty()) {
     std::vector<int> all(template_.geom_ids.size());
     std::iota(all.begin(), all.end(), 0);
@@ -113,18 +143,25 @@ std::vector<Vec3> SlotKinematics::normals(const std::vector<int> &ids) {
     }
   }
   std::vector<int> missing;
-  for (int id : ids)
-    if (!normals_.contains(id))
-      missing.push_back(id);
+  deep_profile_call("kin_cache_missing_collect", [&] {
+    for (int id : ids)
+      if (!normals_.contains(id))
+        missing.push_back(id);
+  });
   auto values = template_world(data_, template_, missing, true);
-  for (size_t i = 0; i < missing.size(); ++i)
-    normals_[missing[i]] = values[i];
+  deep_profile_call("kin_cache_values_insert", [&] {
+    for (size_t i = 0; i < missing.size(); ++i)
+      normals_[missing[i]] = values[i];
+  });
   std::vector<Vec3> out;
-  for (int id : ids)
-    out.push_back(normals_.at(id));
+  deep_profile_call("kin_cache_output_copy", [&] {
+    for (int id : ids)
+      out.push_back(normals_.at(id));
+  });
   return out;
 }
 std::vector<double> SlotKinematics::points_z(const std::vector<int> &ids) {
+  DeepProfileStage profile("kin_points_z");
   if (legacy_) {
     auto p = points(ids);
     std::vector<double> z;
@@ -133,21 +170,31 @@ std::vector<double> SlotKinematics::points_z(const std::vector<int> &ids) {
     return z;
   }
   std::vector<int> missing;
-  for (int id : ids)
-    if (!z_.contains(id) && !points_.contains(id))
-      missing.push_back(id);
+  deep_profile_call("kin_cache_missing_collect", [&] {
+    for (int id : ids)
+      if (!z_.contains(id) && !points_.contains(id))
+        missing.push_back(id);
+  });
   auto values = template_world_z(data_, template_, missing);
-  for (size_t i = 0; i < missing.size(); ++i)
-    z_[missing[i]] = values[i];
+  deep_profile_call("kin_cache_values_insert", [&] {
+    for (size_t i = 0; i < missing.size(); ++i)
+      z_[missing[i]] = values[i];
+  });
   std::vector<double> out;
-  for (int id : ids)
-    out.push_back(points_.contains(id) ? points_.at(id)[2] : z_.at(id));
+  deep_profile_call("kin_cache_output_copy", [&] {
+    for (int id : ids)
+      out.push_back(points_.contains(id) ? points_.at(id)[2] : z_.at(id));
+  });
   return out;
 }
 void SlotKinematics::ensure(const std::vector<int> &ids) {
-  auto ordered = ids;
-  std::sort(ordered.begin(), ordered.end());
-  ordered.erase(std::unique(ordered.begin(), ordered.end()), ordered.end());
+  DeepProfileStage profile("kin_ensure");
+  auto ordered = deep_profile_call("kin_ensure_copy_sort_unique", [&] {
+    auto ordered = ids;
+    std::sort(ordered.begin(), ordered.end());
+    ordered.erase(std::unique(ordered.begin(), ordered.end()), ordered.end());
+    return ordered;
+  });
   for (int id : ordered) {
     if (!legacy_) {
       jacobians(id);
@@ -180,26 +227,52 @@ const Vec3 &SlotKinematics::normal(int id) {
 }
 const std::pair<std::vector<double>, std::vector<double>> &
 SlotKinematics::jacobians(int id) {
+  DeepProfileStage profile("kin_jacobians");
+  deep_profile_count("kin_jacobian_requests", 1);
   if (!jac_.contains(id)) {
+    deep_profile_count("kin_jacobian_cache_misses", 1);
     const auto &p = point(id);
-    auto &j = jac_[id];
-    j.first.resize(3 * model_->nv);
-    j.second.resize(3 * model_->nv);
+    auto &j = deep_profile_call(
+        "kin_jacobian_cache_insert_size_init", [&]() -> auto & {
+          auto &j = jac_[id];
+          j.first.resize(3 * model_->nv);
+          j.second.resize(3 * model_->nv);
+          return j;
+        });
+    // Logical payload requested by two freshly inserted vectors, not allocator
+    // calls/bytes (which would also include map nodes and allocator metadata).
+    deep_profile_count("kin_jacobian_buffer_size_requests", 2);
+    deep_profile_count("kin_jacobian_buffer_payload_bytes",
+                       6 * model_->nv * sizeof(double));
     int body = model_->geom_bodyid[template_.geom_ids.at(id)];
-    mj_jac(model_, data_, j.first.data(), j.second.data(), p.data(), body);
+    deep_profile_call("kin_mj_jac", [&] {
+      mj_jac(model_, data_, j.first.data(), j.second.data(), p.data(), body);
+    });
   }
   return jac_.at(id);
 }
 const std::vector<double> &SlotKinematics::normal_jacobian(int id) {
+  DeepProfileStage profile("kin_normal_jacobian");
+  deep_profile_count("kin_normal_jacobian_requests", 1);
   if (!normal_jac_.contains(id)) {
+    deep_profile_count("kin_normal_jacobian_cache_misses", 1);
     auto n = normal(id);
     const auto &j = jacobians(id).second;
     double skew[9] = {0., -n[2], n[1], n[2], 0., -n[0], -n[1], n[0], 0.};
     for (auto &x : skew)
       x = -x;
-    normal_jac_[id] =
-        matmul({skew, 3, 3, 3, 1},
-               {j.data(), 3, static_cast<size_t>(model_->nv), model_->nv, 1});
+    // Includes matmul's result vector allocation/zero initialization and BLAS
+    // dispatch; it must not be reported as pure arithmetic or malloc time.
+    deep_profile_call("kin_normal_jacobian_matmul_store", [&] {
+      normal_jac_[id] =
+          deep_profile_call("kin_normal_jacobian_matmul_with_output", [&] {
+            return matmul({skew, 3, 3, 3, 1},
+                          {j.data(), 3, static_cast<size_t>(model_->nv), model_->nv, 1});
+          });
+    });
+    deep_profile_count("kin_normal_jacobian_output_size_requests", 1);
+    deep_profile_count("kin_normal_jacobian_output_payload_bytes",
+                       3 * model_->nv * sizeof(double));
   }
   return normal_jac_.at(id);
 }

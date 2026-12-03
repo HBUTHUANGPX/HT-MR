@@ -1,4 +1,5 @@
 #include "umr/solver.hpp"
+#include "umr/profile.hpp"
 #include <algorithm>
 extern "C" {
 struct CscView {
@@ -27,9 +28,34 @@ int umr_solver_create(const CscView *, const double *, const CscView *,
                       size_t, void **, char *, size_t);
 int umr_solver_solve(void *, SolutionView *, char *, size_t);
 void umr_solver_destroy(void *);
+#ifdef UMR_DEEP_DIAGNOSTICS
+void umr_solver_deep_profile_reset(uint32_t);
+const char *umr_solver_deep_profile_read(uint32_t, double *, double *, uint64_t *);
+#endif
 }
 namespace umr {
 namespace {
+#ifdef UMR_DEEP_DIAGNOSTICS
+// Collect each ABI call separately, so overlapping solver lifetimes cannot mix totals.
+struct SolverProfile {
+  bool enabled = deep_profile_enabled();
+  SolverProfile() { umr_solver_deep_profile_reset(enabled ? 1 : 0); }
+  ~SolverProfile() {
+    if (!enabled) return;
+    for (uint32_t i=0;;++i) {
+      double inclusive=0, exclusive=0; uint64_t calls=0;
+      const char *name=umr_solver_deep_profile_read(i,&inclusive,&exclusive,&calls);
+      if (!name) break;
+      // Names returned by the Rust ABI have static lifetime. Exclusive timers
+      // partition all instrumented setup/solve scopes without double counting.
+      if (i >= 17) deep_profile_count(name,calls);
+      else deep_profile_accumulate(name,exclusive,calls);
+    }
+  }
+};
+#else
+struct SolverProfile {};
+#endif
 CscView view(const CscMatrix &a) {
   if (a.colptr.size() != a.cols + 1 || a.rowval.size() != a.values.size() ||
       a.colptr.empty() || a.colptr.front() != 0 ||
@@ -56,6 +82,7 @@ Solver::Solver(const CscMatrix &p, const std::vector<double> &q,
     cv.push_back({c.kind, c.dimension, c.parameter});
   auto json = settings.json();
   char error[2048]{};
+  SolverProfile profile;
   if (umr_solver_create(&pv, q.data(), &av, b.data(), cv.data(), cv.size(),
                         reinterpret_cast<const uint8_t *>(json.data()),
                         json.size(), &handle_, error, sizeof(error)))
@@ -65,6 +92,7 @@ Solver::~Solver() { umr_solver_destroy(handle_); }
 SolverResult Solver::solve() {
   SolutionView v{};
   char error[2048]{};
+  SolverProfile profile;
   if (umr_solver_solve(handle_, &v, error, sizeof(error)))
     throw Error("RuntimeError", error);
   return {{v.x, v.x + v.n}, {v.s, v.s + v.m},  {v.z, v.z + v.m},

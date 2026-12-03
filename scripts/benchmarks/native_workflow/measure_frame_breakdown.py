@@ -40,6 +40,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('root', 'config', 'slots', 'native', 'out', 'golden'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--deep', action='store_true', help='Enable nested diagnostics in detailed worker only')
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     solver = config['solver']
@@ -63,12 +64,14 @@ def main():
         base_env[key] = '1'
     base_env.pop('HUMANOID_BATCH_PROGRESS', None)
     base_env.pop('UMR_BATCH_PROFILE', None)
+    base_env.pop('UMR_DEEP_PROFILE', None)
     report = {
         'protocol': {
             'frames': frames, 'direction_mode': mode, 'expected_frame_calls': frame_calls,
             'expected_qp_calls': qp_calls, 'iterations': iterations,
             'first_frame_iterations_per_direction': first_iterations,
             'pairs': 3, 'threads': 1, 'active_workers': 1,
+            'deep_profile': args.deep,
             'warmup': 'one complete request per persistent process, excluded from trials',
             'pure_boundary': 'same coarse timer for both: trajectory solve, selection, filter and finite check; excludes preparation/read/save/render',
             'initialization': 'process-to-ready plus first request through pure-end marker; includes preparation and full warmup, excludes save and offline compilation',
@@ -106,6 +109,8 @@ def main():
             env = dict(base_env)
             if name == 'detailed':
                 env['UMR_BATCH_PROFILE'] = '1'
+                if args.deep:
+                    env['UMR_DEEP_PROFILE'] = '1'
             started = time.perf_counter()
             self.proc = subprocess.Popen(
                 [str(args.native), str(args.root)], cwd=args.root, env=env,

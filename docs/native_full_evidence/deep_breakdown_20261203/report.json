@@ -1,0 +1,1749 @@
+{
+  "protocol": {
+    "frames": 3945,
+    "direction_mode": "bidirectional",
+    "expected_frame_calls": 7890,
+    "expected_qp_calls": 7918,
+    "iterations": 1,
+    "first_frame_iterations_per_direction": 15,
+    "pairs": 3,
+    "threads": 1,
+    "active_workers": 1,
+    "deep_profile": true,
+    "warmup": "one complete request per persistent process, excluded from trials",
+    "pure_boundary": "same coarse timer for both: trajectory solve, selection, filter and finite check; excludes preparation/read/save/render",
+    "initialization": "process-to-ready plus first request through pure-end marker; includes preparation and full warmup, excludes save and offline compilation",
+    "sampling": "none; detailed has coarse phase timers, clean has only the pure timer",
+    "output_validation": "all 12 fields exact to supplied golden and own warmup; same result.npz export basename; no path normalization"
+  },
+  "paths": {
+    "root": "/home/sunteng/HPXLoco_ht/native_exact_20261201/repo",
+    "config": "/home/sunteng/HPXLoco_ht/native_full_20261201/unified_protocol1/config.json",
+    "slots": "/home/sunteng/HPXLoco_ht/UMR/output/correspondence_unitree_g1_smplx_neutral_betas_c4eb7419e9/correspondence_slots_final.npz",
+    "native": "/home/sunteng/HPXLoco_ht/native_full_20261201/build/umr-test-unified-retarget",
+    "out": "/home/sunteng/HPXLoco_ht/native_full_20261201/deep_breakdown_20261203_1",
+    "golden": "/home/sunteng/HPXLoco_ht/native_full_20261201/unified_four_backends3/python_golden.npz",
+    "deep": "True"
+  },
+  "hashes": {
+    "native": "a07a9ed77c7be36f77932f9b0add51e71edaabade3f125e687767735961853ba",
+    "config": "c77659d29c56efb7178e067dbfc663262d694588cd05a0f0b94373e70c69fccf",
+    "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+    "golden": "c14c6c78ba225e6092fae1e39e3779bc106889442951e64b3917802edb35ae48"
+  },
+  "harness_sha256": "7749f856ceee6d4eded3224fda1cf2dec587a196ac81b8a1a26f7161d83b3fea",
+  "initialization": {
+    "clean": {
+      "process_to_ready_seconds": 0.14703248697333038,
+      "first_request": {
+        "id": "warmup",
+        "code": 0,
+        "seconds": 33.642132303,
+        "request_wall_seconds": 33.64252019103151,
+        "pure_seconds": 16.509211517,
+        "prepare_and_pure_wall_seconds": 33.61175096500665,
+        "mean_output_frame_ms": 4.184844491001267,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "total_seconds": 33.75878345197998
+    },
+    "detailed": {
+      "process_to_ready_seconds": 0.1427101109875366,
+      "first_request": {
+        "id": "warmup",
+        "code": 0,
+        "seconds": 36.47727238,
+        "request_wall_seconds": 36.47763834800571,
+        "profile": {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.08691715,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 1.905203023,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 9.920582949,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.25118646600000005,
+              "calls": 7890
+            },
+            "frame_setup": {
+              "seconds": 0.1409732990000003,
+              "calls": 7890
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.3065022239999997,
+              "calls": 7918
+            },
+            "frame_surface_rows": {
+              "seconds": 5.504855173000025,
+              "calls": 7918
+            },
+            "frame_self_contact_rows": {
+              "seconds": 1.2544377439999965,
+              "calls": 7918
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.15258376300000015,
+              "calls": 7918
+            },
+            "frame_object_contact_rows": {
+              "seconds": 0.0005951200000000051,
+              "calls": 7918
+            },
+            "frame_smooth_rows": {
+              "seconds": 0.025162960999999942,
+              "calls": 7918
+            },
+            "frame_self_collision_rows": {
+              "seconds": 0.0006283560000000038,
+              "calls": 7918
+            },
+            "frame_object_collision_rows": {
+              "seconds": 0.0005492780000000047,
+              "calls": 7918
+            },
+            "frame_bounds_setup": {
+              "seconds": 0.003846671999999999,
+              "calls": 7918
+            },
+            "frame_ground_constraints": {
+              "seconds": 1.9631944070000045,
+              "calls": 7918
+            },
+            "frame_self_constraints": {
+              "seconds": 0.0009535159999999996,
+              "calls": 7918
+            },
+            "frame_object_constraints": {
+              "seconds": 0.0007097120000000035,
+              "calls": 7918
+            },
+            "frame_constraint_finalize": {
+              "seconds": 0.0014129190000000003,
+              "calls": 7918
+            },
+            "qp_assembly": {
+              "seconds": 1.1398553579999988,
+              "calls": 7918
+            },
+            "qp_solver_initialize": {
+              "seconds": 1.369423459000006,
+              "calls": 7918
+            },
+            "qp_solver_solve": {
+              "seconds": 6.0546713139999975,
+              "calls": 7918
+            },
+            "qp_step_total": {
+              "seconds": 8.587052788000015,
+              "calls": 7918
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.5281983200000006,
+              "calls": 7918
+            },
+            "frame_final_fk": {
+              "seconds": 0.36900781099999824,
+              "calls": 7890
+            },
+            "solve_frames": {
+              "seconds": 18.851802301999932,
+              "calls": 7890
+            },
+            "trajectory_direction_selection": {
+              "seconds": 0.001593791,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 19.265171115,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 0.005365136,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.014434658,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "deep_stages": {
+            "clarabel_default_start": {
+              "seconds": 0.01613145,
+              "calls": 7918
+            },
+            "clarabel_direct_kkt_solve": {
+              "seconds": 0.03138353600000001,
+              "calls": 359345
+            },
+            "clarabel_equilibration": {
+              "seconds": 0.2996803800000007,
+              "calls": 7918
+            },
+            "clarabel_initial_backsolve": {
+              "seconds": 0.6428349260000003,
+              "calls": 359345
+            },
+            "clarabel_ip_iteration": {
+              "seconds": 0.6999392670000011,
+              "calls": 7918
+            },
+            "clarabel_iterative_refinement": {
+              "seconds": 1.4343622550000004,
+              "calls": 359345
+            },
+            "clarabel_kkt_solve": {
+              "seconds": 0.6263160339999987,
+              "calls": 229006
+            },
+            "clarabel_kkt_update": {
+              "seconds": 0.07737791499999992,
+              "calls": 114503
+            },
+            "clarabel_kktinit": {
+              "seconds": 0.9827096329999979,
+              "calls": 7918
+            },
+            "clarabel_numeric_factorization": {
+              "seconds": 1.6401262069999958,
+              "calls": 122421
+            },
+            "clarabel_post-process": {
+              "seconds": 0.0034058430000000017,
+              "calls": 7918
+            },
+            "clarabel_presolve": {
+              "seconds": 0.024859944000000047,
+              "calls": 7918
+            },
+            "clarabel_refinement_backsolve": {
+              "seconds": 0.6681449269999988,
+              "calls": 375098
+            },
+            "clarabel_regularize_and_refactor": {
+              "seconds": 0.11932173599999976,
+              "calls": 122421
+            },
+            "clarabel_scale_cones": {
+              "seconds": 0.07393185700000007,
+              "calls": 114503
+            },
+            "clarabel_setup": {
+              "seconds": 0.021359533000000024,
+              "calls": 7918
+            },
+            "clarabel_solve": {
+              "seconds": 0.0015622780000000055,
+              "calls": 7918
+            },
+            "kin_cache_missing_collect": {
+              "seconds": 0.12486352000031588,
+              "calls": 860167
+            },
+            "kin_cache_output_copy": {
+              "seconds": 0.34854118999978534,
+              "calls": 860167
+            },
+            "kin_cache_values_insert": {
+              "seconds": 0.5358677539998893,
+              "calls": 860167
+            },
+            "kin_group_slots": {
+              "seconds": 0.5993725699992362,
+              "calls": 870670
+            },
+            "kin_jacobian_cache_insert_size_init": {
+              "seconds": 0.6047963229986263,
+              "calls": 4431185
+            },
+            "kin_jacobians": {
+              "seconds": 2.989562144000291,
+              "calls": 9295426
+            },
+            "kin_mj_jac": {
+              "seconds": 0.16634371600559975,
+              "calls": 4431185
+            },
+            "kin_normal_jacobian": {
+              "seconds": 2.3034029260001705,
+              "calls": 3293888
+            },
+            "kin_normal_jacobian_matmul_store": {
+              "seconds": 0.8990014489980603,
+              "calls": 3293888
+            },
+            "kin_normal_jacobian_matmul_with_output": {
+              "seconds": 0.5619253869993412,
+              "calls": 3293888
+            },
+            "kin_normals": {
+              "seconds": 0.48645999900000014,
+              "calls": 7918
+            },
+            "kin_points": {
+              "seconds": 1.5134885020001598,
+              "calls": 852249
+            },
+            "kin_template_world": {
+              "seconds": 0.8061393340002995,
+              "calls": 862752
+            },
+            "kin_template_world_z": {
+              "seconds": 0.5831709069999983,
+              "calls": 7918
+            },
+            "kin_world_local_pack_and_transform": {
+              "seconds": 0.5388595889984572,
+              "calls": 1615683
+            },
+            "kin_world_local_reserve_pack": {
+              "seconds": 0.12679703900052328,
+              "calls": 1615683
+            },
+            "kin_world_matmul_with_output": {
+              "seconds": 0.16372241800200638,
+              "calls": 1615683
+            },
+            "kin_world_normalize": {
+              "seconds": 0.010132939999999964,
+              "calls": 7918
+            },
+            "kin_world_output_size_init": {
+              "seconds": 0.02349489099990313,
+              "calls": 870670
+            },
+            "kin_world_scatter": {
+              "seconds": 0.03906128299965347,
+              "calls": 1615683
+            }
+          },
+          "deep_counters": {
+            "clarabel_backend_faer_creates": 0,
+            "clarabel_backend_other_creates": 0,
+            "clarabel_backend_qdldl_creates": 7918,
+            "kin_jacobian_buffer_payload_bytes": 7444390800,
+            "kin_jacobian_buffer_size_requests": 8862370,
+            "kin_jacobian_cache_misses": 4431185,
+            "kin_jacobian_requests": 9295426,
+            "kin_normal_jacobian_cache_misses": 3293888,
+            "kin_normal_jacobian_output_payload_bytes": 2766865920,
+            "kin_normal_jacobian_output_size_requests": 3293888,
+            "kin_normal_jacobian_requests": 3293888
+          },
+          "deep_cpp_new_by_stage": {
+            "kin_cache_missing_collect": {
+              "calls": 978937,
+              "requested_bytes": 68083220
+            },
+            "kin_cache_output_copy": {
+              "calls": 1135937,
+              "requested_bytes": 535721688
+            },
+            "kin_cache_values_insert": {
+              "calls": 12472978,
+              "requested_bytes": 727371632
+            },
+            "kin_group_slots": {
+              "calls": 6869886,
+              "requested_bytes": 1053483432
+            },
+            "kin_jacobian_cache_insert_size_init": {
+              "calls": 13293555,
+              "requested_bytes": 7834335080
+            },
+            "kin_jacobians": {
+              "calls": 21499325,
+              "requested_bytes": 8070661256
+            },
+            "kin_mj_jac": {
+              "calls": 0,
+              "requested_bytes": 0
+            },
+            "kin_normal_jacobian": {
+              "calls": 9438256,
+              "requested_bytes": 4657557632
+            },
+            "kin_normal_jacobian_matmul_store": {
+              "calls": 6587776,
+              "requested_bytes": 2977674752
+            },
+            "kin_normal_jacobian_matmul_with_output": {
+              "calls": 3293888,
+              "requested_bytes": 2766865920
+            },
+            "kin_normals": {
+              "calls": 5740550,
+              "requested_bytes": 811024904
+            },
+            "kin_points": {
+              "calls": 16893351,
+              "requested_bytes": 1344600324
+            },
+            "kin_template_world": {
+              "calls": 8066016,
+              "requested_bytes": 825646512
+            },
+            "kin_template_world_z": {
+              "calls": 2882152,
+              "requested_bytes": 2104921120
+            },
+            "kin_world_local_pack_and_transform": {
+              "calls": 3231366,
+              "requested_bytes": 1424360816
+            },
+            "kin_world_local_reserve_pack": {
+              "calls": 1615683,
+              "requested_bytes": 971637432
+            },
+            "kin_world_matmul_with_output": {
+              "calls": 1615683,
+              "requested_bytes": 452723384
+            },
+            "kin_world_normalize": {
+              "calls": 0,
+              "requested_bytes": 0
+            },
+            "kin_world_output_size_init": {
+              "calls": 846916,
+              "requested_bytes": 452723384
+            },
+            "kin_world_scatter": {
+              "calls": 0,
+              "requested_bytes": 0
+            }
+          },
+          "deep_cpp_new_total": {
+            "calls": 58347935,
+            "requested_bytes": 38910982060
+          },
+          "deep_cpp_new_observer_enabled": true,
+          "call_seconds": 36.476666442
+        },
+        "pure_seconds": 19.270635716,
+        "prepare_and_pure_wall_seconds": 36.44753881706856,
+        "mean_output_frame_ms": 4.884825276552598,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "total_seconds": 36.5902489280561
+    }
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "order": [
+        "clean",
+        "detailed"
+      ],
+      "clean": {
+        "id": "pair_1",
+        "code": 0,
+        "seconds": 33.392906002,
+        "request_wall_seconds": 33.393311413004994,
+        "pure_seconds": 17.176027604,
+        "prepare_and_pure_wall_seconds": 33.36267228401266,
+        "mean_output_frame_ms": 4.353872649936629,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "detailed": {
+        "id": "pair_1",
+        "code": 0,
+        "seconds": 36.41410818,
+        "request_wall_seconds": 36.41450791701209,
+        "profile": {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.08465889,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 1.693710162,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 9.805580678,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.41181813400000056,
+              "calls": 7890
+            },
+            "frame_setup": {
+              "seconds": 0.14378451299999973,
+              "calls": 7890
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.3097539660000005,
+              "calls": 7918
+            },
+            "frame_surface_rows": {
+              "seconds": 5.897768170000007,
+              "calls": 7918
+            },
+            "frame_self_contact_rows": {
+              "seconds": 1.3031612139999966,
+              "calls": 7918
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.1548412390000008,
+              "calls": 7918
+            },
+            "frame_object_contact_rows": {
+              "seconds": 0.0005651190000000005,
+              "calls": 7918
+            },
+            "frame_smooth_rows": {
+              "seconds": 0.026496780999999876,
+              "calls": 7918
+            },
+            "frame_self_collision_rows": {
+              "seconds": 0.000704445999999999,
+              "calls": 7918
+            },
+            "frame_object_collision_rows": {
+              "seconds": 0.0006737930000000084,
+              "calls": 7918
+            },
+            "frame_bounds_setup": {
+              "seconds": 0.003935076999999986,
+              "calls": 7918
+            },
+            "frame_ground_constraints": {
+              "seconds": 2.0259132860000038,
+              "calls": 7918
+            },
+            "frame_self_constraints": {
+              "seconds": 0.0010641220000000007,
+              "calls": 7918
+            },
+            "frame_object_constraints": {
+              "seconds": 0.0007287529999999983,
+              "calls": 7918
+            },
+            "frame_constraint_finalize": {
+              "seconds": 0.0014070039999999986,
+              "calls": 7918
+            },
+            "qp_assembly": {
+              "seconds": 1.144121386999993,
+              "calls": 7918
+            },
+            "qp_solver_initialize": {
+              "seconds": 1.3838101979999933,
+              "calls": 7918
+            },
+            "qp_solver_solve": {
+              "seconds": 6.047761708,
+              "calls": 7918
+            },
+            "qp_step_total": {
+              "seconds": 8.600040694000025,
+              "calls": 7918
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.6103695559999992,
+              "calls": 7918
+            },
+            "frame_final_fk": {
+              "seconds": 0.363200849000002,
+              "calls": 7890
+            },
+            "solve_frames": {
+              "seconds": 19.455779962000026,
+              "calls": 7890
+            },
+            "trajectory_direction_selection": {
+              "seconds": 0.001608904,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 20.185452114,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 0.005767865,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.014524315,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "deep_stages": {
+            "clarabel_default_start": {
+              "seconds": 0.016085091000000037,
+              "calls": 7918
+            },
+            "clarabel_direct_kkt_solve": {
+              "seconds": 0.03204587099999997,
+              "calls": 359345
+            },
+            "clarabel_equilibration": {
+              "seconds": 0.2994130780000009,
+              "calls": 7918
+            },
+            "clarabel_initial_backsolve": {
+              "seconds": 0.6505672960000006,
+              "calls": 359345
+            },
+            "clarabel_ip_iteration": {
+              "seconds": 0.7022602360000031,
+              "calls": 7918
+            },
+            "clarabel_iterative_refinement": {
+              "seconds": 1.4189268430000037,
+              "calls": 359345
+            },
+            "clarabel_kkt_solve": {
+              "seconds": 0.6288160409999998,
+              "calls": 229006
+            },
+            "clarabel_kkt_update": {
+              "seconds": 0.07618768200000003,
+              "calls": 114503
+            },
+            "clarabel_kktinit": {
+              "seconds": 0.9961801530000032,
+              "calls": 7918
+            },
+            "clarabel_numeric_factorization": {
+              "seconds": 1.6349564420000025,
+              "calls": 122421
+            },
+            "clarabel_post-process": {
+              "seconds": 0.0034409469999999906,
+              "calls": 7918
+            },
+            "clarabel_presolve": {
+              "seconds": 0.023474137000000034,
+              "calls": 7918
+            },
+            "clarabel_refinement_backsolve": {
+              "seconds": 0.6756293019999989,
+              "calls": 375098
+            },
+            "clarabel_regularize_and_refactor": {
+              "seconds": 0.11291300299999966,
+              "calls": 122421
+            },
+            "clarabel_scale_cones": {
+              "seconds": 0.07459478999999967,
+              "calls": 114503
+            },
+            "clarabel_setup": {
+              "seconds": 0.021287271999999958,
+              "calls": 7918
+            },
+            "clarabel_solve": {
+              "seconds": 0.0015861290000000073,
+              "calls": 7918
+            },
+            "kin_cache_missing_collect": {
+              "seconds": 0.13924542100036727,
+              "calls": 860167
+            },
+            "kin_cache_output_copy": {
+              "seconds": 0.37171036099989385,
+              "calls": 860167
+            },
+            "kin_cache_values_insert": {
+              "seconds": 0.5778378289999233,
+              "calls": 860167
+            },
+            "kin_group_slots": {
+              "seconds": 0.5954297829989789,
+              "calls": 870670
+            },
+            "kin_jacobian_cache_insert_size_init": {
+              "seconds": 0.7703314589993985,
+              "calls": 4431185
+            },
+            "kin_jacobians": {
+              "seconds": 3.259710245998849,
+              "calls": 9295426
+            },
+            "kin_mj_jac": {
+              "seconds": 0.16851908100590837,
+              "calls": 4431185
+            },
+            "kin_normal_jacobian": {
+              "seconds": 2.4839123949995687,
+              "calls": 3293888
+            },
+            "kin_normal_jacobian_matmul_store": {
+              "seconds": 0.9675225860013535,
+              "calls": 3293888
+            },
+            "kin_normal_jacobian_matmul_with_output": {
+              "seconds": 0.6227764860034424,
+              "calls": 3293888
+            },
+            "kin_normals": {
+              "seconds": 0.5097812759999988,
+              "calls": 7918
+            },
+            "kin_points": {
+              "seconds": 1.5786453770001185,
+              "calls": 852249
+            },
+            "kin_template_world": {
+              "seconds": 0.8104274069995238,
+              "calls": 862752
+            },
+            "kin_template_world_z": {
+              "seconds": 0.5950039030000006,
+              "calls": 7918
+            },
+            "kin_world_local_pack_and_transform": {
+              "seconds": 0.5545510249981297,
+              "calls": 1615683
+            },
+            "kin_world_local_reserve_pack": {
+              "seconds": 0.13729536499996922,
+              "calls": 1615683
+            },
+            "kin_world_matmul_with_output": {
+              "seconds": 0.1652064330021333,
+              "calls": 1615683
+            },
+            "kin_world_normalize": {
+              "seconds": 0.010138060000000015,
+              "calls": 7918
+            },
+            "kin_world_output_size_init": {
+              "seconds": 0.025346125999929612,
+              "calls": 870670
+            },
+            "kin_world_scatter": {
+              "seconds": 0.04010056099959555,
+              "calls": 1615683
+            }
+          },
+          "deep_counters": {
+            "clarabel_backend_faer_creates": 0,
+            "clarabel_backend_other_creates": 0,
+            "clarabel_backend_qdldl_creates": 7918,
+            "kin_jacobian_buffer_payload_bytes": 7444390800,
+            "kin_jacobian_buffer_size_requests": 8862370,
+            "kin_jacobian_cache_misses": 4431185,
+            "kin_jacobian_requests": 9295426,
+            "kin_normal_jacobian_cache_misses": 3293888,
+            "kin_normal_jacobian_output_payload_bytes": 2766865920,
+            "kin_normal_jacobian_output_size_requests": 3293888,
+            "kin_normal_jacobian_requests": 3293888
+          },
+          "deep_cpp_new_by_stage": {
+            "kin_cache_missing_collect": {
+              "calls": 978937,
+              "requested_bytes": 68083220
+            },
+            "kin_cache_output_copy": {
+              "calls": 1135937,
+              "requested_bytes": 535721688
+            },
+            "kin_cache_values_insert": {
+              "calls": 12472978,
+              "requested_bytes": 727371632
+            },
+            "kin_group_slots": {
+              "calls": 6869886,
+              "requested_bytes": 1053483432
+            },
+            "kin_jacobian_cache_insert_size_init": {
+              "calls": 13293555,
+              "requested_bytes": 7834335080
+            },
+            "kin_jacobians": {
+              "calls": 21499325,
+              "requested_bytes": 8070661256
+            },
+            "kin_mj_jac": {
+              "calls": 0,
+              "requested_bytes": 0
+            },
+            "kin_normal_jacobian": {
+              "calls": 9438256,
+              "requested_bytes": 4657557632
+            },
+            "kin_normal_jacobian_matmul_store": {
+              "calls": 6587776,
+              "requested_bytes": 2977674752
+            },
+            "kin_normal_jacobian_matmul_with_output": {
+              "calls": 3293888,
+              "requested_bytes": 2766865920
+            },
+            "kin_normals": {
+              "calls": 5740550,
+              "requested_bytes": 811024904
+            },
+            "kin_points": {
+              "calls": 16893351,
+              "requested_bytes": 1344600324
+            },
+            "kin_template_world": {
+              "calls": 8066016,
+              "requested_bytes": 825646512
+            },
+            "kin_template_world_z": {
+              "calls": 2882152,
+              "requested_bytes": 2104921120
+            },
+            "kin_world_local_pack_and_transform": {
+              "calls": 3231366,
+              "requested_bytes": 1424360816
+            },
+            "kin_world_local_reserve_pack": {
+              "calls": 1615683,
+              "requested_bytes": 971637432
+            },
+            "kin_world_matmul_with_output": {
+              "calls": 1615683,
+              "requested_bytes": 452723384
+            },
+            "kin_world_normalize": {
+              "calls": 0,
+              "requested_bytes": 0
+            },
+            "kin_world_output_size_init": {
+              "calls": 846916,
+              "requested_bytes": 452723384
+            },
+            "kin_world_scatter": {
+              "calls": 0,
+              "requested_bytes": 0
+            }
+          },
+          "deep_cpp_new_total": {
+            "calls": 58347935,
+            "requested_bytes": 38910982060
+          },
+          "deep_cpp_new_observer_enabled": true,
+          "call_seconds": 36.413545526
+        },
+        "pure_seconds": 20.191334091,
+        "prepare_and_pure_wall_seconds": 36.386743505019695,
+        "mean_output_frame_ms": 5.118208895057035,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "order": [
+        "detailed",
+        "clean"
+      ],
+      "detailed": {
+        "id": "pair_2",
+        "code": 0,
+        "seconds": 35.595271922,
+        "request_wall_seconds": 35.595557669061236,
+        "profile": {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.082954443,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 1.661949896,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 9.833269188,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.27280130999999913,
+              "calls": 7890
+            },
+            "frame_setup": {
+              "seconds": 0.1421486200000002,
+              "calls": 7890
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.3048256260000004,
+              "calls": 7918
+            },
+            "frame_surface_rows": {
+              "seconds": 5.573396290000003,
+              "calls": 7918
+            },
+            "frame_self_contact_rows": {
+              "seconds": 1.2709742880000015,
+              "calls": 7918
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.15443691,
+              "calls": 7918
+            },
+            "frame_object_contact_rows": {
+              "seconds": 0.0005874700000000005,
+              "calls": 7918
+            },
+            "frame_smooth_rows": {
+              "seconds": 0.024817603000000025,
+              "calls": 7918
+            },
+            "frame_self_collision_rows": {
+              "seconds": 0.0006822989999999999,
+              "calls": 7918
+            },
+            "frame_object_collision_rows": {
+              "seconds": 0.0005844490000000067,
+              "calls": 7918
+            },
+            "frame_bounds_setup": {
+              "seconds": 0.0038973689999999912,
+              "calls": 7918
+            },
+            "frame_ground_constraints": {
+              "seconds": 1.973341096000006,
+              "calls": 7918
+            },
+            "frame_self_constraints": {
+              "seconds": 0.0010809280000000014,
+              "calls": 7918
+            },
+            "frame_object_constraints": {
+              "seconds": 0.0007230190000000001,
+              "calls": 7918
+            },
+            "frame_constraint_finalize": {
+              "seconds": 0.0014049990000000057,
+              "calls": 7918
+            },
+            "qp_assembly": {
+              "seconds": 1.1421840080000014,
+              "calls": 7918
+            },
+            "qp_solver_initialize": {
+              "seconds": 1.3693374309999937,
+              "calls": 7918
+            },
+            "qp_solver_solve": {
+              "seconds": 6.019275137999992,
+              "calls": 7918
+            },
+            "qp_step_total": {
+              "seconds": 8.554062260000018,
+              "calls": 7918
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.5693721829999985,
+              "calls": 7918
+            },
+            "frame_final_fk": {
+              "seconds": 0.3681398619999997,
+              "calls": 7890
+            },
+            "solve_frames": {
+              "seconds": 18.956079389999978,
+              "calls": 7890
+            },
+            "trajectory_direction_selection": {
+              "seconds": 0.001598235,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 19.391232778,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 0.005273717,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.014487302,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "deep_stages": {
+            "clarabel_default_start": {
+              "seconds": 0.016014471000000027,
+              "calls": 7918
+            },
+            "clarabel_direct_kkt_solve": {
+              "seconds": 0.03095134700000003,
+              "calls": 359345
+            },
+            "clarabel_equilibration": {
+              "seconds": 0.30002143499999984,
+              "calls": 7918
+            },
+            "clarabel_initial_backsolve": {
+              "seconds": 0.6464991850000034,
+              "calls": 359345
+            },
+            "clarabel_ip_iteration": {
+              "seconds": 0.699932646,
+              "calls": 7918
+            },
+            "clarabel_iterative_refinement": {
+              "seconds": 1.4109983189999975,
+              "calls": 359345
+            },
+            "clarabel_kkt_solve": {
+              "seconds": 0.6259751930000006,
+              "calls": 229006
+            },
+            "clarabel_kkt_update": {
+              "seconds": 0.07406033299999971,
+              "calls": 114503
+            },
+            "clarabel_kktinit": {
+              "seconds": 0.9829075389999995,
+              "calls": 7918
+            },
+            "clarabel_numeric_factorization": {
+              "seconds": 1.6351245689999994,
+              "calls": 122421
+            },
+            "clarabel_post-process": {
+              "seconds": 0.0033789510000000007,
+              "calls": 7918
+            },
+            "clarabel_presolve": {
+              "seconds": 0.02477426799999995,
+              "calls": 7918
+            },
+            "clarabel_refinement_backsolve": {
+              "seconds": 0.6713269020000013,
+              "calls": 375098
+            },
+            "clarabel_regularize_and_refactor": {
+              "seconds": 0.11009754699999995,
+              "calls": 122421
+            },
+            "clarabel_scale_cones": {
+              "seconds": 0.07368413499999982,
+              "calls": 114503
+            },
+            "clarabel_setup": {
+              "seconds": 0.02135055499999998,
+              "calls": 7918
+            },
+            "clarabel_solve": {
+              "seconds": 0.001575367000000009,
+              "calls": 7918
+            },
+            "kin_cache_missing_collect": {
+              "seconds": 0.12984210400034257,
+              "calls": 860167
+            },
+            "kin_cache_output_copy": {
+              "seconds": 0.35481503999980785,
+              "calls": 860167
+            },
+            "kin_cache_values_insert": {
+              "seconds": 0.5558154969999374,
+              "calls": 860167
+            },
+            "kin_group_slots": {
+              "seconds": 0.6011312139991768,
+              "calls": 870670
+            },
+            "kin_jacobian_cache_insert_size_init": {
+              "seconds": 0.6324493949986386,
+              "calls": 4431185
+            },
+            "kin_jacobians": {
+              "seconds": 3.033520309000411,
+              "calls": 9295426
+            },
+            "kin_mj_jac": {
+              "seconds": 0.1650446910054411,
+              "calls": 4431185
+            },
+            "kin_normal_jacobian": {
+              "seconds": 2.315895731000481,
+              "calls": 3293888
+            },
+            "kin_normal_jacobian_matmul_store": {
+              "seconds": 0.8974564619974055,
+              "calls": 3293888
+            },
+            "kin_normal_jacobian_matmul_with_output": {
+              "seconds": 0.5605552689989437,
+              "calls": 3293888
+            },
+            "kin_normals": {
+              "seconds": 0.4936907699999993,
+              "calls": 7918
+            },
+            "kin_points": {
+              "seconds": 1.5434801100001416,
+              "calls": 852249
+            },
+            "kin_template_world": {
+              "seconds": 0.8097538060001455,
+              "calls": 862752
+            },
+            "kin_template_world_z": {
+              "seconds": 0.5833561460000007,
+              "calls": 7918
+            },
+            "kin_world_local_pack_and_transform": {
+              "seconds": 0.5415045349984547,
+              "calls": 1615683
+            },
+            "kin_world_local_reserve_pack": {
+              "seconds": 0.12899843800046618,
+              "calls": 1615683
+            },
+            "kin_world_matmul_with_output": {
+              "seconds": 0.1642488940021661,
+              "calls": 1615683
+            },
+            "kin_world_normalize": {
+              "seconds": 0.01013897599999993,
+              "calls": 7918
+            },
+            "kin_world_output_size_init": {
+              "seconds": 0.023702547999917348,
+              "calls": 870670
+            },
+            "kin_world_scatter": {
+              "seconds": 0.039140420999625086,
+              "calls": 1615683
+            }
+          },
+          "deep_counters": {
+            "clarabel_backend_faer_creates": 0,
+            "clarabel_backend_other_creates": 0,
+            "clarabel_backend_qdldl_creates": 7918,
+            "kin_jacobian_buffer_payload_bytes": 7444390800,
+            "kin_jacobian_buffer_size_requests": 8862370,
+            "kin_jacobian_cache_misses": 4431185,
+            "kin_jacobian_requests": 9295426,
+            "kin_normal_jacobian_cache_misses": 3293888,
+            "kin_normal_jacobian_output_payload_bytes": 2766865920,
+            "kin_normal_jacobian_output_size_requests": 3293888,
+            "kin_normal_jacobian_requests": 3293888
+          },
+          "deep_cpp_new_by_stage": {
+            "kin_cache_missing_collect": {
+              "calls": 978937,
+              "requested_bytes": 68083220
+            },
+            "kin_cache_output_copy": {
+              "calls": 1135937,
+              "requested_bytes": 535721688
+            },
+            "kin_cache_values_insert": {
+              "calls": 12472978,
+              "requested_bytes": 727371632
+            },
+            "kin_group_slots": {
+              "calls": 6869886,
+              "requested_bytes": 1053483432
+            },
+            "kin_jacobian_cache_insert_size_init": {
+              "calls": 13293555,
+              "requested_bytes": 7834335080
+            },
+            "kin_jacobians": {
+              "calls": 21499325,
+              "requested_bytes": 8070661256
+            },
+            "kin_mj_jac": {
+              "calls": 0,
+              "requested_bytes": 0
+            },
+            "kin_normal_jacobian": {
+              "calls": 9438256,
+              "requested_bytes": 4657557632
+            },
+            "kin_normal_jacobian_matmul_store": {
+              "calls": 6587776,
+              "requested_bytes": 2977674752
+            },
+            "kin_normal_jacobian_matmul_with_output": {
+              "calls": 3293888,
+              "requested_bytes": 2766865920
+            },
+            "kin_normals": {
+              "calls": 5740550,
+              "requested_bytes": 811024904
+            },
+            "kin_points": {
+              "calls": 16893351,
+              "requested_bytes": 1344600324
+            },
+            "kin_template_world": {
+              "calls": 8066016,
+              "requested_bytes": 825646512
+            },
+            "kin_template_world_z": {
+              "calls": 2882152,
+              "requested_bytes": 2104921120
+            },
+            "kin_world_local_pack_and_transform": {
+              "calls": 3231366,
+              "requested_bytes": 1424360816
+            },
+            "kin_world_local_reserve_pack": {
+              "calls": 1615683,
+              "requested_bytes": 971637432
+            },
+            "kin_world_matmul_with_output": {
+              "calls": 1615683,
+              "requested_bytes": 452723384
+            },
+            "kin_world_normalize": {
+              "calls": 0,
+              "requested_bytes": 0
+            },
+            "kin_world_output_size_init": {
+              "calls": 846916,
+              "requested_bytes": 452723384
+            },
+            "kin_world_scatter": {
+              "calls": 0,
+              "requested_bytes": 0
+            }
+          },
+          "deep_cpp_new_total": {
+            "calls": 58347935,
+            "requested_bytes": 38910982060
+          },
+          "deep_cpp_new_observer_enabled": true,
+          "call_seconds": 35.592673308
+        },
+        "pure_seconds": 19.396606779,
+        "prepare_and_pure_wall_seconds": 35.56560165307019,
+        "mean_output_frame_ms": 4.916757104942966,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "clean": {
+        "id": "pair_2",
+        "code": 0,
+        "seconds": 32.834849194,
+        "request_wall_seconds": 32.835180880036205,
+        "pure_seconds": 16.647944038,
+        "prepare_and_pure_wall_seconds": 32.80753698502667,
+        "mean_output_frame_ms": 4.220011162991128,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "order": [
+        "clean",
+        "detailed"
+      ],
+      "clean": {
+        "id": "pair_3",
+        "code": 0,
+        "seconds": 33.638277709,
+        "request_wall_seconds": 33.63862601201981,
+        "pure_seconds": 17.466047383,
+        "prepare_and_pure_wall_seconds": 33.6105599940056,
+        "mean_output_frame_ms": 4.427388436755386,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      },
+      "detailed": {
+        "id": "pair_3",
+        "code": 0,
+        "seconds": 36.580397313,
+        "request_wall_seconds": 36.58082355093211,
+        "profile": {
+          "status": "ok",
+          "stages": {
+            "robot_binding": {
+              "seconds": 0.084093387,
+              "calls": 1
+            },
+            "source_motion_with_D2H": {
+              "seconds": 1.643148428,
+              "calls": 1
+            },
+            "source_self_contacts": {
+              "seconds": 9.931753026,
+              "calls": 1
+            },
+            "trajectory_frame_input": {
+              "seconds": 0.41981359800000073,
+              "calls": 7890
+            },
+            "frame_setup": {
+              "seconds": 0.14391254000000042,
+              "calls": 7890
+            },
+            "frame_fk_slot_setup": {
+              "seconds": 0.3096575530000011,
+              "calls": 7918
+            },
+            "frame_surface_rows": {
+              "seconds": 5.928401658999988,
+              "calls": 7918
+            },
+            "frame_self_contact_rows": {
+              "seconds": 1.3125959390000062,
+              "calls": 7918
+            },
+            "frame_ground_contact_rows": {
+              "seconds": 0.15605560800000035,
+              "calls": 7918
+            },
+            "frame_object_contact_rows": {
+              "seconds": 0.0006710310000000055,
+              "calls": 7918
+            },
+            "frame_smooth_rows": {
+              "seconds": 0.02654441900000001,
+              "calls": 7918
+            },
+            "frame_self_collision_rows": {
+              "seconds": 0.0007946489999999949,
+              "calls": 7918
+            },
+            "frame_object_collision_rows": {
+              "seconds": 0.0006455300000000041,
+              "calls": 7918
+            },
+            "frame_bounds_setup": {
+              "seconds": 0.004000408999999986,
+              "calls": 7918
+            },
+            "frame_ground_constraints": {
+              "seconds": 2.0528883290000035,
+              "calls": 7918
+            },
+            "frame_self_constraints": {
+              "seconds": 0.0011850210000000057,
+              "calls": 7918
+            },
+            "frame_object_constraints": {
+              "seconds": 0.0007914949999999912,
+              "calls": 7918
+            },
+            "frame_constraint_finalize": {
+              "seconds": 0.001565328999999995,
+              "calls": 7918
+            },
+            "qp_assembly": {
+              "seconds": 1.1500379110000012,
+              "calls": 7918
+            },
+            "qp_solver_initialize": {
+              "seconds": 1.3805968839999987,
+              "calls": 7918
+            },
+            "qp_solver_solve": {
+              "seconds": 6.060516415000014,
+              "calls": 7918
+            },
+            "qp_step_total": {
+              "seconds": 8.615200875000017,
+              "calls": 7918
+            },
+            "frame_integrate_cost_cleanup": {
+              "seconds": 0.6155357670000023,
+              "calls": 7918
+            },
+            "frame_final_fk": {
+              "seconds": 0.36248130200000045,
+              "calls": 7890
+            },
+            "solve_frames": {
+              "seconds": 19.544816944000086,
+              "calls": 7890
+            },
+            "trajectory_direction_selection": {
+              "seconds": 0.001647376,
+              "calls": 1
+            },
+            "trajectory_solve_and_selection": {
+              "seconds": 20.283842726,
+              "calls": 1
+            },
+            "trajectory_filter": {
+              "seconds": 0.00570335,
+              "calls": 1
+            },
+            "result_write": {
+              "seconds": 0.014490695,
+              "calls": 1
+            }
+          },
+          "note": "Nested stages overlap; do not sum them as wall time.",
+          "deep_stages": {
+            "clarabel_default_start": {
+              "seconds": 0.01609863999999999,
+              "calls": 7918
+            },
+            "clarabel_direct_kkt_solve": {
+              "seconds": 0.03161031599999997,
+              "calls": 359345
+            },
+            "clarabel_equilibration": {
+              "seconds": 0.299668219,
+              "calls": 7918
+            },
+            "clarabel_initial_backsolve": {
+              "seconds": 0.6488428629999995,
+              "calls": 359345
+            },
+            "clarabel_ip_iteration": {
+              "seconds": 0.7030008149999972,
+              "calls": 7918
+            },
+            "clarabel_iterative_refinement": {
+              "seconds": 1.4244771459999974,
+              "calls": 359345
+            },
+            "clarabel_kkt_solve": {
+              "seconds": 0.6292017500000029,
+              "calls": 229006
+            },
+            "clarabel_kkt_update": {
+              "seconds": 0.07679753299999979,
+              "calls": 114503
+            },
+            "clarabel_kktinit": {
+              "seconds": 0.9934869730000044,
+              "calls": 7918
+            },
+            "clarabel_numeric_factorization": {
+              "seconds": 1.6418451239999925,
+              "calls": 122421
+            },
+            "clarabel_post-process": {
+              "seconds": 0.0034023970000000014,
+              "calls": 7918
+            },
+            "clarabel_presolve": {
+              "seconds": 0.02349609,
+              "calls": 7918
+            },
+            "clarabel_refinement_backsolve": {
+              "seconds": 0.6744851180000001,
+              "calls": 375098
+            },
+            "clarabel_regularize_and_refactor": {
+              "seconds": 0.11533476299999983,
+              "calls": 122421
+            },
+            "clarabel_scale_cones": {
+              "seconds": 0.07409982900000009,
+              "calls": 114503
+            },
+            "clarabel_setup": {
+              "seconds": 0.021004570999999934,
+              "calls": 7918
+            },
+            "clarabel_solve": {
+              "seconds": 0.0015991229999999985,
+              "calls": 7918
+            },
+            "kin_cache_missing_collect": {
+              "seconds": 0.13971312600032082,
+              "calls": 860167
+            },
+            "kin_cache_output_copy": {
+              "seconds": 0.3746094109999314,
+              "calls": 860167
+            },
+            "kin_cache_values_insert": {
+              "seconds": 0.5789738839999132,
+              "calls": 860167
+            },
+            "kin_group_slots": {
+              "seconds": 0.5989044469986177,
+              "calls": 870670
+            },
+            "kin_jacobian_cache_insert_size_init": {
+              "seconds": 0.7810104029994572,
+              "calls": 4431185
+            },
+            "kin_jacobians": {
+              "seconds": 3.289430275998349,
+              "calls": 9295426
+            },
+            "kin_mj_jac": {
+              "seconds": 0.16940275300602203,
+              "calls": 4431185
+            },
+            "kin_normal_jacobian": {
+              "seconds": 2.500356143999709,
+              "calls": 3293888
+            },
+            "kin_normal_jacobian_matmul_store": {
+              "seconds": 0.9778908679997496,
+              "calls": 3293888
+            },
+            "kin_normal_jacobian_matmul_with_output": {
+              "seconds": 0.6301397570036924,
+              "calls": 3293888
+            },
+            "kin_normals": {
+              "seconds": 0.5120554579999994,
+              "calls": 7918
+            },
+            "kin_points": {
+              "seconds": 1.5914295420000164,
+              "calls": 852249
+            },
+            "kin_template_world": {
+              "seconds": 0.8188323969986776,
+              "calls": 862752
+            },
+            "kin_template_world_z": {
+              "seconds": 0.6009382389999985,
+              "calls": 7918
+            },
+            "kin_world_local_pack_and_transform": {
+              "seconds": 0.5613412919977482,
+              "calls": 1615683
+            },
+            "kin_world_local_reserve_pack": {
+              "seconds": 0.1412221999996993,
+              "calls": 1615683
+            },
+            "kin_world_matmul_with_output": {
+              "seconds": 0.16485908700216748,
+              "calls": 1615683
+            },
+            "kin_world_normalize": {
+              "seconds": 0.010164507000000017,
+              "calls": 7918
+            },
+            "kin_world_output_size_init": {
+              "seconds": 0.025965878000017383,
+              "calls": 870670
+            },
+            "kin_world_scatter": {
+              "seconds": 0.040305148999601095,
+              "calls": 1615683
+            }
+          },
+          "deep_counters": {
+            "clarabel_backend_faer_creates": 0,
+            "clarabel_backend_other_creates": 0,
+            "clarabel_backend_qdldl_creates": 7918,
+            "kin_jacobian_buffer_payload_bytes": 7444390800,
+            "kin_jacobian_buffer_size_requests": 8862370,
+            "kin_jacobian_cache_misses": 4431185,
+            "kin_jacobian_requests": 9295426,
+            "kin_normal_jacobian_cache_misses": 3293888,
+            "kin_normal_jacobian_output_payload_bytes": 2766865920,
+            "kin_normal_jacobian_output_size_requests": 3293888,
+            "kin_normal_jacobian_requests": 3293888
+          },
+          "deep_cpp_new_by_stage": {
+            "kin_cache_missing_collect": {
+              "calls": 978937,
+              "requested_bytes": 68083220
+            },
+            "kin_cache_output_copy": {
+              "calls": 1135937,
+              "requested_bytes": 535721688
+            },
+            "kin_cache_values_insert": {
+              "calls": 12472978,
+              "requested_bytes": 727371632
+            },
+            "kin_group_slots": {
+              "calls": 6869886,
+              "requested_bytes": 1053483432
+            },
+            "kin_jacobian_cache_insert_size_init": {
+              "calls": 13293555,
+              "requested_bytes": 7834335080
+            },
+            "kin_jacobians": {
+              "calls": 21499325,
+              "requested_bytes": 8070661256
+            },
+            "kin_mj_jac": {
+              "calls": 0,
+              "requested_bytes": 0
+            },
+            "kin_normal_jacobian": {
+              "calls": 9438256,
+              "requested_bytes": 4657557632
+            },
+            "kin_normal_jacobian_matmul_store": {
+              "calls": 6587776,
+              "requested_bytes": 2977674752
+            },
+            "kin_normal_jacobian_matmul_with_output": {
+              "calls": 3293888,
+              "requested_bytes": 2766865920
+            },
+            "kin_normals": {
+              "calls": 5740550,
+              "requested_bytes": 811024904
+            },
+            "kin_points": {
+              "calls": 16893351,
+              "requested_bytes": 1344600324
+            },
+            "kin_template_world": {
+              "calls": 8066016,
+              "requested_bytes": 825646512
+            },
+            "kin_template_world_z": {
+              "calls": 2882152,
+              "requested_bytes": 2104921120
+            },
+            "kin_world_local_pack_and_transform": {
+              "calls": 3231366,
+              "requested_bytes": 1424360816
+            },
+            "kin_world_local_reserve_pack": {
+              "calls": 1615683,
+              "requested_bytes": 971637432
+            },
+            "kin_world_matmul_with_output": {
+              "calls": 1615683,
+              "requested_bytes": 452723384
+            },
+            "kin_world_normalize": {
+              "calls": 0,
+              "requested_bytes": 0
+            },
+            "kin_world_output_size_init": {
+              "calls": 846916,
+              "requested_bytes": 452723384
+            },
+            "kin_world_scatter": {
+              "calls": 0,
+              "requested_bytes": 0
+            }
+          },
+          "deep_cpp_new_total": {
+            "calls": 58347935,
+            "requested_bytes": 38910982060
+          },
+          "deep_cpp_new_observer_enabled": true,
+          "call_seconds": 36.579746012
+        },
+        "pure_seconds": 20.289660953,
+        "prepare_and_pure_wall_seconds": 36.54824151995126,
+        "mean_output_frame_ms": 5.143133321419518,
+        "golden_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        },
+        "repeat_parity": {
+          "exact": true,
+          "fields": 12,
+          "frames": 3945
+        }
+      }
+    }
+  ],
+  "summary": {
+    "clean": {
+      "samples_seconds": [
+        17.176027604,
+        16.647944038,
+        17.466047383
+      ],
+      "median_seconds": 17.176027604,
+      "min_seconds": 16.647944038,
+      "max_seconds": 17.466047383,
+      "median_output_frame_ms": 4.353872649936629
+    },
+    "detailed": {
+      "samples_seconds": [
+        20.191334091,
+        19.396606779,
+        20.289660953
+      ],
+      "median_seconds": 20.191334091,
+      "min_seconds": 19.396606779,
+      "max_seconds": 20.289660953,
+      "median_output_frame_ms": 5.118208895057035
+    },
+    "detailed_overhead_ratio_of_medians": 0.17555319288714855,
+    "paired_overhead_ratios": [
+      0.17555319288714855,
+      0.16510523670226185,
+      0.16166299724734912
+    ]
+  },
+  "complete": true,
+  "postrun_hashes": {
+    "native": "a07a9ed77c7be36f77932f9b0add51e71edaabade3f125e687767735961853ba",
+    "config": "c77659d29c56efb7178e067dbfc663262d694588cd05a0f0b94373e70c69fccf",
+    "slots": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+    "golden": "c14c6c78ba225e6092fae1e39e3779bc106889442951e64b3917802edb35ae48"
+  }
+}

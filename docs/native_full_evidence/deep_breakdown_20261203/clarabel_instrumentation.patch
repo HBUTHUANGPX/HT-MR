@@ -1,0 +1,75 @@
+--- clarabel-0.11.1/src/lib.rs
++++ profiled/src/lib.rs
+@@ -64,6 +64,7 @@
+ pub mod qdldl;
+ pub mod solver;
+ pub mod timers;
++pub mod deep_profile;
+ 
+ pub(crate) mod utils;
+ pub use crate::utils::infbounds::*;
+--- clarabel-0.11.1/src/timers/timers.rs
++++ profiled/src/timers/timers.rs
+@@ -194,11 +194,13 @@
+ macro_rules! timeit {
+     ($timer:ident => $key:literal; $($tt:tt)+) => {
+ 
++        let umr_deep_guard = $crate::deep_profile::Guard::new($key);
+         $timer.start_as_current($key);
+         $(
+             $tt
+         )+
+         $timer.stop_current();
++        drop(umr_deep_guard);
+     }
+ }
+ pub(crate) use timeit;
+--- clarabel-0.11.1/src/solver/core/kktsolvers/direct/quasidef/directldlkktsolver.rs
++++ profiled/src/solver/core/kktsolvers/direct/quasidef/directldlkktsolver.rs
+@@ -171,7 +171,9 @@
+         lhsz: Option<&mut [T]>,
+         settings: &CoreSettings<T>,
+     ) -> bool {
+-        self.ldlsolver.solve(&self.KKT, &mut self.x, &mut self.b);
++        let _umr_direct = crate::deep_profile::Guard::new("direct kkt solve");
++        { let _umr_back = crate::deep_profile::Guard::new("initial backsolve");
++        self.ldlsolver.solve(&self.KKT, &mut self.x, &mut self.b); }
+ 
+         let is_success = {
+             if settings.iterative_refinement_enable {
+@@ -215,6 +217,7 @@
+     }
+ 
+     fn regularize_and_refactor(&mut self, settings: &CoreSettings<T>) -> bool {
++        let _umr_regularize = crate::deep_profile::Guard::new("regularize and refactor");
+         let map = &self.map;
+         let KKT = &mut self.KKT;
+         let dsigns = &self.dsigns;
+@@ -250,7 +253,8 @@
+         }
+ 
+         //refactor with new data
+-        let is_success = self.ldlsolver.refactor(KKT);
++        let is_success = { let _umr_factor = crate::deep_profile::Guard::new("numeric factorization");
++            self.ldlsolver.refactor(KKT) };
+ 
+         if settings.static_regularization_enable {
+             // put our internal copy of the KKT matrix back the way
+@@ -264,6 +268,7 @@
+     }
+ 
+     fn iterative_refinement(&mut self, settings: &CoreSettings<T>) -> bool {
++        let _umr_refine = crate::deep_profile::Guard::new("iterative refinement");
+         let (x, b) = (&mut self.x, &self.b);
+         let (e, dx) = (&mut self.work1, &mut self.work2);
+ 
+@@ -294,7 +299,8 @@
+             let lastnorme = norme;
+ 
+             //make a refinement
+-            self.ldlsolver.solve(KKT, dx, e);
++            { let _umr_refine_back = crate::deep_profile::Guard::new("refinement backsolve");
++            self.ldlsolver.solve(KKT, dx, e); }
+ 
+             //prospective solution is x + dx.  Use dx space to
+             // hold it for a check before applying to x

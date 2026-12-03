@@ -21,6 +21,9 @@ pub struct SolutionView {
     pub objective: f64, pub dual_objective: f64, pub primal_residual: f64, pub dual_residual: f64,
 }
 struct Handle { solver: DefaultSolver<f64>, status: CString }
+#[cfg(feature = "deep-profile")]
+thread_local! { static BACKEND_COUNTS: std::cell::Cell<[u64; 3]> = const { std::cell::Cell::new([0; 3]) }; }
+
 unsafe fn input<'a,T>(p:*const T,n:usize)->Result<&'a [T],String>{
     if n==0{return Ok(&[])}
     if p.is_null()||(p as usize)%mem::align_of::<T>()!=0||n>isize::MAX as usize/mem::size_of::<T>() {
@@ -77,6 +80,12 @@ pub unsafe extern "C" fn umr_solver_create(
         };
         if settings.time_limit==f64::MAX{settings.time_limit=f64::INFINITY}
         let solver=DefaultSolver::new(&p,q,&a,b,&parsed,settings).map_err(|e|e.to_string())?;
+        #[cfg(feature = "deep-profile")]
+        BACKEND_COUNTS.with(|counts| {
+            let mut value=counts.get();
+            let index=match solver.info.linsolver.name.as_str() { "qdldl"=>0, "faer"=>1, _=>2 };
+            value[index]+=1; counts.set(value);
+        });
         *output=Box::into_raw(Box::new(Handle{solver,status:CString::new("Unsolved").unwrap()})).cast();Ok(())
     })
 }
@@ -91,3 +100,34 @@ pub unsafe extern "C" fn umr_solver_solve(handle:*mut c_void,output:*mut Solutio
 }
 #[no_mangle]
 pub unsafe extern "C" fn umr_solver_destroy(handle:*mut c_void){if !handle.is_null(){drop(Box::from_raw(handle.cast::<Handle>()))}}
+
+
+// Thread-local request aggregation; available as no-ops in ordinary builds.
+#[no_mangle]
+pub extern "C" fn umr_solver_deep_profile_reset(enabled: u32) {
+    #[cfg(feature = "deep-profile")]
+    { clarabel::deep_profile::reset(enabled != 0); BACKEND_COUNTS.with(|c| c.set([0; 3])); }
+    #[cfg(not(feature = "deep-profile"))]
+    let _ = enabled;
+}
+#[no_mangle]
+pub unsafe extern "C" fn umr_solver_deep_profile_read(index: u32, inclusive: *mut f64, exclusive: *mut f64, calls: *mut u64) -> *const c_char {
+    #[cfg(feature = "deep-profile")]
+    {
+        const NAMES: [&[u8]; 17] = [b"clarabel_setup\0", b"clarabel_presolve\0", b"clarabel_equilibration\0", b"clarabel_kktinit\0", b"clarabel_solve\0", b"clarabel_default_start\0", b"clarabel_ip_iteration\0", b"clarabel_scale_cones\0", b"clarabel_kkt_update\0", b"clarabel_kkt_solve\0", b"clarabel_post-process\0", b"clarabel_numeric_factorization\0", b"clarabel_initial_backsolve\0", b"clarabel_iterative_refinement\0", b"clarabel_refinement_backsolve\0", b"clarabel_regularize_and_refactor\0", b"clarabel_direct_kkt_solve\0"];
+        if (17..20).contains(&index) {
+            if inclusive.is_null() || exclusive.is_null() || calls.is_null() { return ptr::null(); }
+            const BACKENDS: [&[u8]; 3] = [b"clarabel_backend_qdldl_creates\0", b"clarabel_backend_faer_creates\0", b"clarabel_backend_other_creates\0"];
+            *inclusive=0.0; *exclusive=0.0;
+            *calls=BACKEND_COUNTS.with(|c| c.get()[(index-17) as usize]);
+            return BACKENDS[(index-17) as usize].as_ptr().cast();
+        }
+        if let Some(entry) = clarabel::deep_profile::read(index as usize) {
+            if inclusive.is_null() || exclusive.is_null() || calls.is_null() { return ptr::null(); }
+            *inclusive=entry.inclusive; *exclusive=entry.exclusive; *calls=entry.calls;
+            return NAMES[index as usize].as_ptr().cast();
+        }
+    }
+    let _ = (index, inclusive, exclusive, calls);
+    ptr::null()
+}

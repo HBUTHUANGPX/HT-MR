@@ -12,3 +12,7 @@ serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
 [lib]
 name = "umr_clarabel_runtime"
 crate-type = ["cdylib", "rlib"]
+
+[features]
+# Requires the isolated pinned dependency prepared by profiling/prepare.py.
+deep-profile = []
