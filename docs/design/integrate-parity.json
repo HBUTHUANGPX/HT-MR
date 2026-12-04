@@ -1,0 +1,9 @@
+{
+  "cases": 100,
+  "exact": false,
+  "different": 290,
+  "max_abs": 2.220446049250313e-16,
+  "translation_different": 9,
+  "quaternion_different": 158,
+  "joints_different": 123
+}

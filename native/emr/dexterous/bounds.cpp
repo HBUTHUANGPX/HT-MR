@@ -1,0 +1,7 @@
+#include "bounds.hpp"
+#include <algorithm>
+#include <stdexcept>
+namespace htmr::emr {
+std::pair<Eigen::VectorXd,Eigen::VectorXd> feasible_box(const Eigen::VectorXd&lower,const Eigen::VectorXd&upper,const Eigen::VectorXd&previous,bool has_previous,double translation_cap,double joint_cap,double steps,std::optional<double> cap_override){if(lower.size()!=upper.size()||previous.size()!=lower.size()+6)throw std::invalid_argument("feasible box dimensions");Eigen::VectorXd lo(previous.size()),hi(previous.size()),cap(previous.size());lo.head(6).setConstant(-1e3);hi.head(6).setConstant(1e3);lo.tail(lower.size())=lower;hi.tail(upper.size())=upper;cap.head(3).setConstant(cap_override.value_or(translation_cap));cap.segment(3,3).setConstant(1e3);cap.tail(lower.size()).setConstant(joint_cap);cap*=steps;if(has_previous){lo=lo.cwiseMax(previous-cap);hi=hi.cwiseMin(previous+cap).cwiseMax(lo);}return {lo,hi};}
+std::pair<double,double> dexterous_segment_params(const Eigen::Vector3d&p0,const Eigen::Vector3d&p1,const Eigen::Vector3d&q0,const Eigen::Vector3d&q1,double eps){Eigen::Vector3d d1=p1-p0,d2=q1-q0,r=p0-q0;double a=d1.dot(d1),e=d2.dot(d2),b=d1.dot(d2),c=d1.dot(r),f=d2.dot(r),as=std::max(a,eps),es=std::max(e,eps),denom=a*e-b*b;bool point=e<=eps,parallel=denom<=eps*as*es;double s=std::clamp(parallel?0.:(b*f-c*e)/denom,0.,1.);double t=(b*s+f)/es;if(t<0)s=std::clamp(-c/as,0.,1.);else if(t>1)s=std::clamp((b-c)/as,0.,1.);t=std::clamp(t,0.,1.);if(point){s=std::clamp(-c/as,0.,1.);t=0.;}return {s,t};}
+}

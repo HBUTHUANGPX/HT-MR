@@ -292,6 +292,10 @@ void publish_result_npz(const fs::path &path, const Cache &arrays,
     parent = ".";
   fs::create_directories(parent);
   unsigned char random[16];
+#ifdef __APPLE__
+  if (getentropy(random, sizeof(random)) != 0)
+    throw Error("OSError", std::strerror(errno));
+#else
   size_t done = 0;
   while (done < sizeof(random)) {
     auto n = getrandom(random + done, sizeof(random) - done, 0);
@@ -302,6 +306,7 @@ void publish_result_npz(const fs::path &path, const Cache &arrays,
     }
     done += n;
   }
+#endif
   static const char *hex = "0123456789abcdef";
   std::string token;
   for (auto b : random) {

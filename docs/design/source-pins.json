@@ -1,0 +1,9 @@
+{
+  "umr_baseline": "449a344689f32e5339ecd7dee1b9f6b9d73db4ca",
+  "emr": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "frax": "f5e87ab59a0b82ba43095e882c1b88c9b0dacf07",
+  "elastiqp": "0.2.1",
+  "elastiqp_sdist_sha256": "47505601579184916568957b79aaced30835cb89aaeafb57f5d5776bd14114db",
+  "local_oracle": {"python": "3.12.13", "jax": "0.9.1", "jaxlib": "0.9.1", "numpy": "2.5.5", "scipy": "1.18.1", "platform": "macOS arm64"},
+  "acceptance": "incomplete"
+}

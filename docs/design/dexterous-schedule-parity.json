@@ -1,0 +1,26 @@
+[
+  {
+    "frames": 1,
+    "pads": 1,
+    "exact": true,
+    "different": 0
+  },
+  {
+    "frames": 31,
+    "pads": 5,
+    "exact": true,
+    "different": 0
+  },
+  {
+    "frames": 255,
+    "pads": 8,
+    "exact": true,
+    "different": 0
+  },
+  {
+    "frames": 1000,
+    "pads": 3,
+    "exact": true,
+    "different": 0
+  }
+]

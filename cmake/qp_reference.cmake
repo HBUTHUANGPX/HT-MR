@@ -1,0 +1,8 @@
+execute_process(COMMAND "${REPLAY}" "${INPUT}" "${OUTPUT}" RESULT_VARIABLE result)
+if(NOT result EQUAL 0)
+ message(FATAL_ERROR "QP replay failed")
+endif()
+execute_process(COMMAND "${CMAKE_COMMAND}" -E compare_files "${EXPECTED}" "${OUTPUT}" RESULT_VARIABLE differs)
+if(NOT differs EQUAL 0)
+ message(FATAL_ERROR "QP output differs from external JAX fixture")
+endif()

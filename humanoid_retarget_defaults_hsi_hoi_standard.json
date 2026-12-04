@@ -93,7 +93,6 @@
     "object": {
       "grail_mjcf_dir": "sample_data/grail/slope/object_mjcf",
       "grail_auto_prepare_mjcf": true,
-      "grail_mjcf_python": "python",
       "grail_coacd_threshold": 0.03,
       "grail_coacd_max_convex_hull": 32,
       "grail_coacd_mcts_iterations": 200,

@@ -1,0 +1,8 @@
+add_library(htmr-emr-result result.cpp)
+target_include_directories(htmr-emr-result PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(htmr-emr-result PUBLIC umr-storage Eigen3::Eigen)
+add_executable(htmr-test-emr-result test_result.cpp)
+target_link_libraries(htmr-test-emr-result PRIVATE htmr-emr-result)
+add_test(NAME emr.result COMMAND htmr-test-emr-result)
+add_executable(htmr-emr-result-replay result_replay.cpp)
+target_link_libraries(htmr-emr-result-replay PRIVATE htmr-emr-result)

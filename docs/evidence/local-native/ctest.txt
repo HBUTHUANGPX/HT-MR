@@ -1,0 +1,354 @@
+Test project /Users/huangpeixin/HPXLoco_ht/HT-MR/build
+      Start 14: elastiqp.ruiz
+      Start  9: elastiqp.das_alloc
+      Start 27: emr.geometry_rows
+      Start 10: elastiqp.pdal
+ 1/32 Test  #9: elastiqp.das_alloc ...............   Passed    0.02 sec
+      Start 30: emr.pose_smoothing
+ 2/32 Test #10: elastiqp.pdal ....................   Passed    0.09 sec
+      Start 25: emr.full_dt_substeps
+ 3/32 Test #14: elastiqp.ruiz ....................   Passed    0.22 sec
+      Start 26: emr.task_rows
+ 4/32 Test #27: emr.geometry_rows ................   Passed    0.26 sec
+      Start  8: elastiqp.das
+ 5/32 Test  #8: elastiqp.das .....................   Passed    0.07 sec
+      Start 24: emr.joint_limits
+ 6/32 Test #30: emr.pose_smoothing ...............   Passed    0.58 sec
+      Start  3: viser-buffer-invariants
+ 7/32 Test  #3: viser-buffer-invariants ..........   Passed    0.00 sec
+      Start 28: emr.synthetic_5000_frames
+ 8/32 Test #25: emr.full_dt_substeps .............   Passed    0.77 sec
+      Start 13: elastiqp.gap_creep
+ 9/32 Test #13: elastiqp.gap_creep ...............   Passed    0.00 sec
+      Start 16: elastiqp.c_parity
+10/32 Test #16: elastiqp.c_parity ................   Passed    0.00 sec
+      Start 11: elastiqp.ipm
+11/32 Test #11: elastiqp.ipm .....................   Passed    0.00 sec
+      Start 29: emr.contact_targets
+12/32 Test #26: emr.task_rows ....................   Passed    0.90 sec
+      Start 15: elastiqp.lp
+13/32 Test #15: elastiqp.lp ......................   Passed    0.01 sec
+      Start  4: viser-render-requests
+14/32 Test  #4: viser-render-requests ............   Passed    0.00 sec
+      Start 19: emr.preprocess
+15/32 Test #19: emr.preprocess ...................   Passed    0.00 sec
+      Start 22: emr.diffik_state_machine
+16/32 Test #22: emr.diffik_state_machine .........   Passed    0.00 sec
+      Start 17: emr.primitives
+17/32 Test #17: emr.primitives ...................   Passed    0.00 sec
+      Start  6: gpu_coordinator_host
+18/32 Test  #6: gpu_coordinator_host .............   Passed    0.10 sec
+      Start 23: emr.qp_assembly
+19/32 Test #23: emr.qp_assembly ..................   Passed    0.00 sec
+      Start 20: emr.qp_ffi_semantics
+20/32 Test #20: emr.qp_ffi_semantics .............   Passed    0.00 sec
+      Start  5: viser-tasks
+21/32 Test  #5: viser-tasks ......................   Passed    0.00 sec
+      Start 31: emr.arm_rest
+22/32 Test #31: emr.arm_rest .....................   Passed    0.00 sec
+      Start 32: emr.kinematics
+23/32 Test #24: emr.joint_limits .................   Passed    1.10 sec
+      Start  1: repository.no_python
+24/32 Test  #1: repository.no_python .............   Passed    0.08 sec
+      Start  2: deployment_trace_filter
+25/32 Test  #2: deployment_trace_filter ..........   Passed    0.01 sec
+      Start 21: emr.qp_jax_reference
+26/32 Test #21: emr.qp_jax_reference .............   Passed    0.01 sec
+      Start  7: elastiqp.solvers
+27/32 Test #28: emr.synthetic_5000_frames ........   Passed    1.09 sec
+      Start 12: elastiqp.bcl_creep
+28/32 Test #12: elastiqp.bcl_creep ...............***Failed    0.04 sec
+BCL creep regression: warm chain, qh drift
+  feas uniform 1e4: all ticks converge   fails= 0.00e+00 OK
+  feas uniform 1e4: no cold reset fires  ticks= 0.00e+00 OK
+  feas uniform 1e4: total iters bounded  iters= 1.66e+03 OK
+  feas uniform 1e4: worst tick bounded   iters= 4.80e+01 OK
+  degen uniform 1e4: all ticks converge  fails= 0.00e+00 OK
+  degen uniform 1e4: no cold reset fires ticks= 0.00e+00 OK
+  degen uniform 1e4: total iters bounded iters= 2.55e+03 OK
+  degen uniform 1e4: worst tick bounded  iters= 1.38e+02 FAIL
+  infeas spike 10/1e4: all ticks converge fails= 0.00e+00 OK
+  infeas spike 10/1e4: no cold reset fires ticks= 0.00e+00 OK
+  infeas spike 10/1e4: total iters bounded iters= 1.92e+03 OK
+  infeas spike 10/1e4: worst tick bounded iters= 5.40e+01 OK
+
+      Start 18: emr.primitives_exact_reference
+29/32 Test #18: emr.primitives_exact_reference ...***Failed    0.00 sec
+rotations: values=2112, differing_bytes_values=183, max_abs=4.4408920985006262e-16
+segments: values=256, differing_bytes_values=0, max_abs=0
+
+30/32 Test #29: emr.contact_targets ..............   Passed    1.05 sec
+31/32 Test #32: emr.kinematics ...................   Passed    1.00 sec
+32/32 Test  #7: elastiqp.solvers .................***Failed    1.68 sec
+[das] feasible => matches strict QP, t ~ 0
+  das: n=10 p=12                               |dx|= 1.60e-08 OK
+  das: n=14 p=100                              |dx|= 8.24e-14 OK
+  das: n=58 p=500                              |dx|= 4.79e-13 OK
+[das] KKT residual of the elastic problem
+  das: n=14 p=60 infeasible                    kkt= 2.61e-12 OK
+  das: n=30 p=200 infeasible                   kkt= 3.09e-11 OK
+[das] infeasible => matches the IPM reference
+  das: n=8 p=10                                |dx|= 4.13e-10 OK
+  das: n=14 p=100                              |dx|= 6.02e-10 OK
+  das: n=58 p=300                              |dx|= 1.23e-07 OK
+[das] per-constraint penalty weights
+  das: n=10 p=40 mixed penalty                 |dx|= 1.43e-09 OK
+[das] PSD-only Q (rank deficient)
+  das: n=20 (rank 10) p=60                     |dx|= 1.81e-09 OK
+[das] hard equalities, feasible ineqs => strict reference
+  das: n=14 m=4 p=60                           |dx|,eq= 1.11e-10 OK
+  das: n=30 m=8 p=200                          |dx|,eq= 4.22e-10 OK
+  das: n=58 m=15 p=500                         |dx|,eq= 1.38e-11 OK
+[das] equalities hold when inequalities are infeasible
+  das: n=14 m=4 p=100 eq=4.8e-14               |dx|= 2.62e-10 OK
+  das: n=30 m=8 p=200 eq=9.9e-13               |dx|= 1.04e-10 OK
+  das: n=58 m=15 p=400 eq=3.0e-12              |dx|= 5.05e-09 OK
+[das] equality-only edge case (p=0)
+  das: n=20 m=8 p=0                            |dx|= 8.74e-15 OK
+  das: inconsistent A x = b not solved         status= 4.00e+00 OK
+  das: singular unconstrained not solved       status= 2.00e+00 OK
+[das] equality-only range-space solve (p=0)
+  das: dependent consistent rows: same x       |dx|= 0.00e+00 OK
+  das: singular Q pinned by equalities         kkt= 1.72e-09 OK
+  n=1500 m=750 p=0: 134.1 ms, iters=1
+  das: n=1500 m=750 p=0 matches LU             |dx|/|x|= 5.36e-13 OK
+[das] inconsistent equalities with p>0 do not converge
+  das: inconsistent eq (p>0) not kSolved       status= 4.00e+00 OK
+[das] certified equality-infeasibility gate
+  das: inconsistent b fails fast (0 iters)     eq_infeas= 1.00e+00 OK
+  das: consistent b, rank-deficient A solves   eq_res= 1.00e-14 OK
+  das: set_b to inconsistent fails fast        eq_infeas= 1.00e+00 OK
+  das: warm start survives transient bad tick  iters= 1.20e+01 OK
+  das: gate fires with ruiz on                 eq_infeas= 1.00e+00 OK
+  das: p=0 inconsistent eq gated               eq_infeas= 1.00e+00 OK
+  das: check_eq_consistency=false not gated    eq_res= 1.00e+00 OK
+[das] warm start with equalities (drift q, h, b)
+  cold iters=7185 warm iters=552 worst_eq= 1.50e-12 kkt= 2.92e-11
+  das: n=30 m=8 p=200 20 ticks                 |dx|= 8.43e-12 OK
+[das] warm start across perturbed problems
+  cold iters=7271 warm iters=479 worst_kkt= 6.87e-10
+  das: n=30 p=200 20 ticks                     |dx|= 2.03e-11 OK
+[das] warm chain along a drifting trajectory (drift_traj)
+  das: feas qhG drift: cold=1637 warm=480      |dx|= 1.31e-11 OK
+  das: infeas qhG drift: cold=3623 warm=216    |dx|= 2.96e-11 OK
+  das: degen qhG drift: cold=2974 warm=870     |dx|= 8.40e-13 OK
+[das] heavy saturation (every row violated)
+  das: n=12 p=40 all-conflict                  |dx|= 1.07e-07 OK
+[das] Ruiz equilibration on badly row-scaled data
+  ruiz off: converged=1 iters=450 | ruiz on: iters=450
+  das: n=20 m=5 p=80 rows 10^[-4,4]            |dx|= 1.89e-10 OK
+[das] Ruiz + warm start (drift q, h, b through setters)
+  cold iters=29840 warm iters=2062 worst_kkt= 5.57e-12
+  das: n=30 m=8 p=200 ruiz 20 ticks            |dx|= 6.64e-13 OK
+[das] exact-penalty threshold (recovery vs saturation)
+  das: penalty > ||z*||: hard recovery, t ~ 0  |dx|= 3.49e-09 OK
+  das: penalty < ||z*||: saturates, matches ref |dx|= 5.09e-08 OK
+  das: penalty = 1e8: still exact recovery     |dx|= 3.49e-09 OK
+[das] penalty exactly at the hard dual (degenerate tie)
+  das: tie row still converges to hard x*      |dx|= 2.27e-09 OK
+[das] warm start under penalty drift (weight scheduling)
+  das: n=20 m=5 p=80 12 penalty ticks          |dx|= 1.33e-12 OK
+[das] warm start under matrix drift (Q, A, G)
+  das: n=20 m=5 p=80 10 matrix ticks           |dx|= 9.70e-14 OK
+[das] status reporting and Solution invariants
+  das: iteration cap reports kMaxIter          dual_res= 3.11e+01 OK
+  das: z_t+z==w, t==[r]+, box, obj             inv= 1.78e-15 OK
+  das: n_active / n_saturated reported         n_active= 1.10e+01 OK
+[das] w_i = 0 rows == removed rows
+  das: 5 free rows                             |dx|= 1.95e-08 OK
+[das] duplicated rows (rank-deficient active set)
+  das: split-penalty duplicates match original |dx|= 5.86e-09 OK
+[das] Ruiz leaves near-zero noise rows alone (limit_scaling)
+  iters=85
+  das: 6 noise rows at 1e-13                   |dx|= 3.90e-09 OK
+[das] fuzz vs the IPM oracle over random instances
+  das: 20 random instances agree               |dx|= 4.30e-05 OK
+[das] p=0, m=0 edge case
+  das: n=15 p=0                                res= 4.62e-14 OK
+[pdal] feasible => matches strict QP, t ~ 0
+  pdal: n=10 p=12                              |dx|= 2.49e-08 OK
+  pdal: n=14 p=100                             |dx|= 2.12e-10 OK
+  pdal: n=58 p=500                             |dx|= 8.89e-10 OK
+[pdal] KKT residual of the elastic problem
+  pdal: n=14 p=60 infeasible                   kkt= 2.42e-08 OK
+  pdal: n=30 p=200 infeasible                  kkt= 2.30e-09 OK
+[pdal] infeasible => matches the IPM reference
+  pdal: n=8 p=10                               |dx|= 3.05e-10 OK
+  pdal: n=14 p=100                             |dx|= 3.77e-09 OK
+  pdal: n=58 p=300                             |dx|= 1.35e-07 OK
+[pdal] per-constraint penalty weights
+  pdal: n=10 p=40 mixed penalty                |dx|= 1.14e-09 OK
+[pdal] PSD-only Q (rank deficient)
+  pdal: n=20 (rank 10) p=60                    |dx|= 2.55e-09 OK
+[pdal] hard equalities, feasible ineqs => strict reference
+  pdal: n=14 m=4 p=60                          |dx|,eq= 5.35e-10 OK
+  pdal: n=30 m=8 p=200                         |dx|,eq= 1.89e-09 OK
+  pdal: n=58 m=15 p=500                        |dx|,eq= 1.14e-09 OK
+[pdal] equalities hold when inequalities are infeasible
+  pdal: n=14 m=4 p=100 eq=1.4e-12              |dx|= 5.82e-11 OK
+  pdal: n=30 m=8 p=200 eq=3.8e-12              |dx|= 9.75e-10 OK
+  pdal: n=58 m=15 p=400 eq=1.0e-11             |dx|= 5.98e-09 OK
+[pdal] equality-only edge case (p=0)
+  pdal: n=20 m=8 p=0                           |dx|= 2.32e-15 OK
+  pdal: inconsistent A x = b not solved        status= 3.00e+00 OK
+  pdal: singular unconstrained not solved      status= 3.00e+00 OK
+[pdal] equality-only range-space solve (p=0)
+  pdal: dependent consistent rows: same x      |dx|= 1.08e-13 OK
+  pdal: singular Q pinned by equalities        kkt= 2.49e-14 OK
+  n=1500 m=750 p=0: 176.7 ms, iters=0
+  pdal: n=1500 m=750 p=0 matches LU            |dx|/|x|= 1.18e-14 OK
+[pdal] inconsistent equalities with p>0 do not converge
+  pdal: inconsistent eq (p>0) not kSolved      status= 2.00e+00 OK
+[pdal] certified equality-infeasibility gate
+  pdal: inconsistent b fails fast (0 iters)    eq_infeas= 5.00e-01 OK
+  pdal: consistent b, rank-deficient A solves  eq_res= 2.06e-12 OK
+  pdal: set_b to inconsistent fails fast       eq_infeas= 5.00e-01 OK
+  pdal: warm start survives transient bad tick iters= 0.00e+00 OK
+  pdal: gate fires with ruiz on                eq_infeas= 5.00e-01 OK
+  pdal: p=0 inconsistent eq gated              eq_infeas= 5.00e-01 OK
+  pdal: check_eq_consistency=false not gated   eq_res= 5.00e-01 OK
+[pdal] warm start with equalities (drift q, h, b)
+  cold iters=910 warm iters=402 worst_eq= 1.80e-10 kkt= 1.61e-07
+  pdal: n=30 m=8 p=200 20 ticks                |dx|= 5.92e-08 OK
+[pdal] warm start across perturbed problems
+  cold iters=1115 warm iters=322 worst_kkt= 1.32e-07
+  pdal: n=30 p=200 20 ticks                    |dx|= 3.53e-08 OK
+[pdal] warm chain along a drifting trajectory (drift_traj)
+  pdal: feas qhG drift: cold=1060 warm=650     |dx|= 3.13e-08 OK
+  pdal: infeas qhG drift: cold=1064 warm=354   |dx|= 1.27e-07 OK
+  pdal: degen qhG drift: cold=1152 warm=828    |dx|= 4.06e-08 OK
+[pdal] heavy saturation (every row violated)
+  pdal: n=12 p=40 all-conflict                 |dx|= 1.07e-07 OK
+[pdal] Ruiz equilibration on badly row-scaled data
+  ruiz off: converged=1 iters=972 | ruiz on: iters=59
+  pdal: n=20 m=5 p=80 rows 10^[-4,4]           |dx|= 2.61e-09 OK
+[pdal] Ruiz + warm start (drift q, h, b through setters)
+  cold iters=1471 warm iters=1242 worst_kkt= 3.87e-06
+  pdal: n=30 m=8 p=200 ruiz 20 ticks           |dx|= 6.46e-07 OK
+[pdal] exact-penalty threshold (recovery vs saturation)
+  pdal: penalty > ||z*||: hard recovery, t ~ 0 |dx|= 3.40e-09 OK
+  pdal: penalty < ||z*||: saturates, matches ref |dx|= 5.12e-08 OK
+  pdal: penalty = 1e8: still exact recovery    |dx|= 3.49e-09 OK
+[pdal] penalty exactly at the hard dual (degenerate tie)
+  pdal: tie row still converges to hard x*     |dx|= 2.31e-09 OK
+[pdal] warm start under penalty drift (weight scheduling)
+  pdal: n=20 m=5 p=80 12 penalty ticks         |dx|= 1.12e-08 OK
+[pdal] warm start under matrix drift (Q, A, G)
+  pdal: n=20 m=5 p=80 10 matrix ticks          |dx|= 3.23e-08 OK
+[pdal] status reporting and Solution invariants
+  pdal: iteration cap reports kMaxIter         dual_res= 1.82e+00 OK
+  pdal: z_t+z==w, t==[r]+, box, obj            inv= 8.53e-09 OK
+  pdal: n_active / n_saturated reported        n_active= 1.10e+01 OK
+[pdal] w_i = 0 rows == removed rows
+  pdal: 5 free rows                            |dx|= 1.96e-08 OK
+[pdal] duplicated rows (rank-deficient active set)
+  pdal: split-penalty duplicates match original |dx|= 6.12e-09 OK
+[pdal] Ruiz leaves near-zero noise rows alone (limit_scaling)
+  iters=32
+  pdal: 6 noise rows at 1e-13                  |dx|= 3.70e-09 OK
+[pdal] fuzz vs the IPM oracle over random instances
+  pdal: 20 random instances agree              |dx|= 4.30e-05 OK
+[pdal] p=0, m=0 edge case
+  pdal: n=15 p=0                               res= 3.55e-14 OK
+[ipm] feasible => matches strict QP, t ~ 0
+  ipm: n=10 p=12                               |dx|= 4.35e-09 OK
+  ipm: n=14 p=100                              |dx|= 8.46e-13 OK
+  ipm: n=58 p=500                              |dx|= 7.44e-13 OK
+[ipm] KKT residual of the elastic problem
+  ipm: n=14 p=60 infeasible                    kkt= 1.82e-07 OK
+  ipm: n=30 p=200 infeasible                   kkt= 2.48e-08 OK
+[ipm] infeasible => matches the IPM reference
+  ipm: n=8 p=10                                |dx|= 0.00e+00 OK
+  ipm: n=14 p=100                              |dx|= 0.00e+00 OK
+  ipm: n=58 p=300                              |dx|= 0.00e+00 OK
+[ipm] per-constraint penalty weights
+  ipm: n=10 p=40 mixed penalty                 |dx|= 0.00e+00 OK
+[ipm] PSD-only Q (rank deficient)
+  ipm: n=20 (rank 10) p=60                     |dx|= 0.00e+00 OK
+[ipm] hard equalities, feasible ineqs => strict reference
+  ipm: n=14 m=4 p=60                           |dx|,eq= 1.10e-10 OK
+  ipm: n=30 m=8 p=200                          |dx|,eq= 4.26e-10 OK
+  ipm: n=58 m=15 p=500                         |dx|,eq= 1.68e-11 OK
+[ipm] equalities hold when inequalities are infeasible
+  ipm: n=14 m=4 p=100 eq=1.8e-15               |dx|= 0.00e+00 OK
+  ipm: n=30 m=8 p=200 eq=5.8e-15               |dx|= 0.00e+00 OK
+  ipm: n=58 m=15 p=400 eq=5.3e-15              |dx|= 0.00e+00 OK
+[ipm] equality-only edge case (p=0)
+  ipm: n=20 m=8 p=0                            |dx|= 2.32e-15 OK
+  ipm: inconsistent A x = b not solved         status= 3.00e+00 OK
+  ipm: singular unconstrained not solved       status= 3.00e+00 OK
+[ipm] equality-only range-space solve (p=0)
+  ipm: dependent consistent rows: same x       |dx|= 1.08e-13 OK
+  ipm: singular Q pinned by equalities         kkt= 2.49e-14 OK
+  n=1500 m=750 p=0: 174.2 ms, iters=0
+  ipm: n=1500 m=750 p=0 matches LU             |dx|/|x|= 1.18e-14 OK
+[ipm] inconsistent equalities with p>0 do not converge
+  ipm: inconsistent eq (p>0) not kSolved       status= 2.00e+00 OK
+[ipm] certified equality-infeasibility gate
+  ipm: inconsistent b fails fast (0 iters)     eq_infeas= 5.00e-01 OK
+  ipm: consistent b, rank-deficient A solves   eq_res= 2.49e-14 OK
+  ipm: set_b to inconsistent fails fast        eq_infeas= 5.00e-01 OK
+  ipm: warm start survives transient bad tick  iters= 7.00e+00 OK
+  ipm: gate fires with ruiz on                 eq_infeas= 5.00e-01 OK
+  ipm: p=0 inconsistent eq gated               eq_infeas= 5.00e-01 OK
+  ipm: check_eq_consistency=false not gated    eq_res= 5.00e-01 OK
+[ipm] warm start with equalities (drift q, h, b)
+  cold iters=237 warm iters=237 worst_eq= 2.22e-14 kkt= 1.15e-07
+  ipm: n=30 m=8 p=200 20 ticks                 |dx|= 4.28e-12 OK
+[ipm] warm start across perturbed problems
+  cold iters=227 warm iters=227 worst_kkt= 6.33e-08
+  ipm: n=30 p=200 20 ticks                     |dx|= 3.34e-12 OK
+[ipm] warm chain along a drifting trajectory (drift_traj)
+  ipm: feas qhG drift: cold=339 warm=339       |dx|= 2.81e-12 OK
+  ipm: infeas qhG drift: cold=323 warm=323     |dx|= 2.06e-12 OK
+  ipm: degen qhG drift: cold=339 warm=339      |dx|= 3.78e-12 OK
+[ipm] heavy saturation (every row violated)
+  ipm: n=12 p=40 all-conflict                  |dx|= 0.00e+00 OK
+[ipm] Ruiz equilibration on badly row-scaled data
+  ruiz off: converged=1 iters=90 | ruiz on: iters=11
+  ipm: n=20 m=5 p=80 rows 10^[-4,4]            |dx|= 3.11e-08 OK
+[ipm] Ruiz + warm start (drift q, h, b through setters)
+  cold iters=244 warm iters=242 worst_kkt= 1.04e-06
+  ipm: n=30 m=8 p=200 ruiz 20 ticks            |dx|= 1.55e-07 OK
+[ipm] exact-penalty threshold (recovery vs saturation)
+  ipm: penalty > ||z*||: hard recovery, t ~ 0  |dx|= 1.31e-09 OK
+  ipm: penalty < ||z*||: saturates, matches ref |dx|= 0.00e+00 OK
+  ipm: penalty = 1e8: still exact recovery     |dx|= 1.70e-09 OK
+[ipm] penalty exactly at the hard dual (degenerate tie)
+  ipm: tie row still converges to hard x*      |dx|= 2.25e-09 OK
+[ipm] warm start under penalty drift (weight scheduling)
+  ipm: n=20 m=5 p=80 12 penalty ticks          |dx|= 2.04e-11 OK
+[ipm] warm start under matrix drift (Q, A, G)
+  ipm: n=20 m=5 p=80 10 matrix ticks           |dx|= 2.39e-11 OK
+[ipm] status reporting and Solution invariants
+  ipm: iteration cap reports kMaxIter          dual_res= 3.41e+00 OK
+  ipm: z_t+z==w, t==[r]+, box, obj             inv= 6.74e-09 OK
+  ipm: n_active / n_saturated reported         n_active= 1.20e+01 FAIL
+[ipm] w_i = 0 rows == removed rows
+  ipm: 5 free rows                             |dx|= 3.81e-09 OK
+[ipm] duplicated rows (rank-deficient active set)
+  ipm: split-penalty duplicates match original |dx|= 1.59e-09 OK
+[ipm] Ruiz leaves near-zero noise rows alone (limit_scaling)
+  iters=9
+  ipm: 6 noise rows at 1e-13                   |dx|= 7.43e-11 OK
+[ipm] fuzz vs the IPM oracle over random instances
+  ipm: 20 random instances agree               |dx|= 0.00e+00 OK
+[ipm] p=0, m=0 edge case
+  ipm: n=15 p=0                                res= 3.55e-14 OK
+[cross] as vs pdal vs ipm on the same instances
+  24 instances: |dx|=3.8e-05 |dobj|=2.7e-08 |dz|=5.3e-04 |dy|=1.6e-05
+  cross: all converge, x and objective agree   |dx|= 3.80e-05 FAIL
+  cross: duals agree (unique cases)            |dz|,|dy|= 5.28e-04 OK
+
+FAILURES
+
+
+91% tests passed, 3 tests failed out of 32
+
+Total Test time (real) =   3.22 sec
+
+The following tests FAILED:
+	  7 - elastiqp.solvers (Failed)
+	 12 - elastiqp.bcl_creep (Failed)
+	 18 - emr.primitives_exact_reference (Failed)
+Errors while running CTest

@@ -1,0 +1,46 @@
+{
+  "q": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "byte_equal": true
+  },
+  "fps": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "byte_equal": true
+  },
+  "joint_names": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "byte_equal": true
+  },
+  "root_link": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "byte_equal": true
+  },
+  "root_pos": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "byte_equal": true
+  },
+  "root_quat_wxyz": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "byte_equal": true
+  },
+  "dof_pos": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "byte_equal": true
+  },
+  "meta_json": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "byte_equal": true,
+    "json_equal": true,
+    "original": "{\"nested\": {\"a\": [1, null, \"x\"], \"z\": true}, \"robot\": \"unitree_g1\", \"root_link\": \"pelvis\", \"source\": \"clips/\\u8d70\\u8def.npz\", \"timing\": {\"solve_s\": 1.23}}",
+    "native": "{\"nested\": {\"a\": [1, null, \"x\"], \"z\": true}, \"robot\": \"unitree_g1\", \"root_link\": \"pelvis\", \"source\": \"clips/\\u8d70\\u8def.npz\", \"timing\": {\"solve_s\": 1.23}}"
+  },
+  "upstream_reload": true
+}

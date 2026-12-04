@@ -1,0 +1,17 @@
+[
+  {
+    "n": 1,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "n": 31,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "n": 255,
+    "byte_equal": true,
+    "max_abs": 0.0
+  }
+]

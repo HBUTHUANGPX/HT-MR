@@ -122,7 +122,7 @@ scan_viser_result_files(const std::filesystem::path &root) {
     const auto &p = it->path();
     auto relative = p.lexically_relative(root);
     bool hidden = false;
-    for (auto &part : relative)
+    for (const auto &part : relative)
       if (part.string().starts_with('.')) {
         hidden = true;
         break;

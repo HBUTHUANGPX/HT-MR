@@ -1,0 +1,2 @@
+[1/2] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-contacts.dir/test_contacts.cpp.o
+[2/2] Linking CXX executable native/emr/locomotion/htmr-test-emr-contacts

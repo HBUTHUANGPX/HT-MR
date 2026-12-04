@@ -5,7 +5,7 @@ constructs and trains correspondence, runs sequential retargeting, exports batch
 and serves the existing viewer frontend. Rust Clarabel is called through a C ABI.
 Worker subprocesses are the same native executable. There is no embedded Python,
 Python callback, Python subprocess or prerequisite Python data conversion in the
-native runtime. The original Python code remains an offline reference.
+native runtime. The original Python code remains in the external HT_UMR baseline checkout.
 
 The complete migration is still under acceptance. A successful default path does
 not establish equivalence for every configuration, malformed input or legacy
@@ -127,6 +127,5 @@ default resources resolve relative to the executable and cache under
 - Complete cold/warm batch end-to-end performance matrix, mixed full motions,
   final current-binary regression, independent whole-branch review and release.
 
-All original runtime Python files remain in the repository as reference. Their
-presence is distinct from runtime dependence; the native dependency closure is
+Original runtime Python files have been removed from HT-MR. The native dependency closure is
 checked by linked-library inspection and exec/file traces in isolated filesystems.

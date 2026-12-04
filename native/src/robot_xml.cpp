@@ -105,7 +105,7 @@ fs::path asset_path(std::string value, const fs::path &source,
   fs::path path(value);
   if (path.is_absolute()) {
     std::vector<fs::path> parts;
-    for (auto &part : path)
+    for (const auto &part : path)
       parts.push_back(part);
     for (size_t i = parts.size(); i-- > 0;)
       if (parts[i] == "assets") {

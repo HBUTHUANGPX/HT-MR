@@ -1,0 +1,5 @@
+#include "config.hpp"
+#include <stdexcept>
+using namespace htmr::emr;
+void check(bool v){if(!v)throw std::runtime_error("config semantics");}
+int main(int argc,char**argv){if(argc!=2)return 2;auto g=load_locomotion_config("locomotion/soma_to_unitree_g1.json",argv[1]);check(g.find("human_model")->text=="soma");check(g.find("frames")->items[0].find("human")->text=="Hips");check(g.find("frames")->items[0].find("match_pose")==nullptr);check(g.find("rest_calibration")->find("enabled")->truth()==false);auto raw=umr::parse_json(R"({"frames":[{"human":"a","human_rot":"b"}],"rest_calibration":{"bones":{"a":["b",[1,0,0]]}}})");auto m=umr::parse_json(R"({"a":"A","b":"B","left_hip":"L"})");auto r=apply_joint_map(raw,m);check(r.find("frames")->items[0].find("human_rot")->text=="B");check(r.find("scaling")->find("hip_center")->items[0].text=="L");check(r.find("rest_calibration")->find("bones")->find("A")->items[0].text=="B");auto unchanged=resolve_config_dict(umr::parse_json(R"({"joint_map":{"a":"A"},"frames":[{"human":"a"}]})"),argv[1]);check(unchanged.find("frames")->items[0].find("human")->text=="a");}

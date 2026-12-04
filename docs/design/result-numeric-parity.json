@@ -1,0 +1,27 @@
+[
+  {
+    "dtype": "<f4",
+    "q_equal": true,
+    "fps_equal": true
+  },
+  {
+    "dtype": "<i8",
+    "q_equal": true,
+    "fps_equal": true
+  },
+  {
+    "dtype": ">f8",
+    "q_equal": true,
+    "fps_equal": true
+  },
+  {
+    "dtype": ">i4",
+    "q_equal": true,
+    "fps_equal": true
+  },
+  {
+    "dtype": "<u2",
+    "q_equal": true,
+    "fps_equal": true
+  }
+]

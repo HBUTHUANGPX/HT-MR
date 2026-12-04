@@ -13,6 +13,10 @@
 #include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#include <mutex>
+#endif
 extern char **environ;
 namespace umr {
 std::filesystem::path native_ffmpeg() {
@@ -26,6 +30,18 @@ std::filesystem::path native_ffmpeg() {
   return "ffmpeg";
 }
 namespace {
+#ifdef __APPLE__
+std::mutex spawn_mutex;
+int cloexec_pipe(int fds[2]) {
+ if (pipe(fds)) return -1;
+ for (int i=0;i<2;++i) if (fcntl(fds[i],F_SETFD,FD_CLOEXEC)<0) {
+  int saved=errno;close(fds[0]);close(fds[1]);fds[0]=fds[1]=-1;errno=saved;return -1;
+ }
+ return 0;
+}
+#else
+int cloexec_pipe(int fds[2]) { return pipe2(fds,O_CLOEXEC); }
+#endif
 void close_fd(int &fd) {
   if (fd >= 0) {
     ::close(fd);
@@ -51,7 +67,10 @@ ChildProcess::ChildProcess(const std::vector<std::string> &command,
   posix_spawn_file_actions_t actions;
   check(posix_spawn_file_actions_init(&actions), "spawn actions");
   try {
-    if (pipe2(in, O_CLOEXEC) || pipe2(out, O_CLOEXEC))
+#ifdef __APPLE__
+    std::lock_guard<std::mutex> spawn_lock(spawn_mutex);
+#endif
+    if (cloexec_pipe(in) || cloexec_pipe(out))
       throw Error("OSError", std::strerror(errno));
     for (int *fd : {&in[0], &in[1], &out[0], &out[1]})
       if (*fd <= STDERR_FILENO) {
@@ -146,8 +165,13 @@ void ChildProcess::write_bytes(std::span<const std::byte> data) {
     offset += n;
   }
   if (failure == EPIPE && !had) {
+#ifdef __APPLE__
+    sigset_t now;sigpending(&now);
+    if(sigismember(&now,SIGPIPE)){int signal_number=0;sigwait(&set,&signal_number);}
+#else
     timespec zero{};
     sigtimedwait(&set, nullptr, &zero);
+#endif
   }
   pthread_sigmask(SIG_SETMASK, &old, nullptr);
   if (failure)
@@ -214,6 +238,12 @@ void ChildProcess::terminate() {
     throw Error("OSError", std::strerror(errno));
 }
 std::string native_executable() {
+#ifdef __APPLE__
+  uint32_t size=0;_NSGetExecutablePath(nullptr,&size);
+  std::vector<char> path(size);
+  if(_NSGetExecutablePath(path.data(),&size)!=0) throw Error("OSError","Executable path unavailable");
+  return std::filesystem::canonical(path.data()).string();
+#else
   std::vector<char> buf(1024);
   for (;;) {
     auto n = readlink("/proc/self/exe", buf.data(), buf.size());
@@ -223,5 +253,6 @@ std::string native_executable() {
       return std::string(buf.data(), n);
     buf.resize(buf.size() * 2);
   }
+#endif
 }
 } // namespace umr

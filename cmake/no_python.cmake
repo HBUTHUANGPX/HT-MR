@@ -1,0 +1,5 @@
+file(GLOB_RECURSE files LIST_DIRECTORIES false "${ROOT}/*.py" "${ROOT}/*.pyi" "${ROOT}/*.pyc" "${ROOT}/*.ipynb")
+if(files)
+ message(FATAL_ERROR "Python artifacts in native repository: ${files}")
+endif()
+message(STATUS "No Python artifacts in HT-MR")

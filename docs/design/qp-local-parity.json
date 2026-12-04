@@ -1,0 +1,98 @@
+[
+  {
+    "case": 0,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 20,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 1,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 21,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 2,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 22,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 3,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 20,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 4,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 21,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 5,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 22,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 6,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 20,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 7,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 21,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 8,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 22,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 9,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 20,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 10,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 21,
+    "byte_equal": true,
+    "max_abs": 0.0
+  },
+  {
+    "case": 11,
+    "iters_match": true,
+    "converged_match": true,
+    "values": 22,
+    "byte_equal": true,
+    "max_abs": 0.0
+  }
+]

@@ -4,7 +4,11 @@
 #include <iostream>
 #include <map>
 #include <string_view>
+#ifdef __APPLE__
+extern "C" __attribute__((weak)) int umr_diagnostic_cpp_new_observer_present() { return 0; }
+#else
 extern "C" int umr_diagnostic_cpp_new_observer_present() __attribute__((weak));
+#endif
 namespace umr {
 using Clock = std::chrono::steady_clock;
 struct ProfileState {

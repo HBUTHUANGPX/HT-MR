@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "zero",
+    "byte_equal": true,
+    "max_abs": 0.0,
+    "different": 0
+  },
+  {
+    "mode": "random",
+    "byte_equal": true,
+    "max_abs": 0.0,
+    "different": 0
+  }
+]

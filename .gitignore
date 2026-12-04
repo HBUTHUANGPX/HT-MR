@@ -64,3 +64,8 @@ scripts/native_exact/*.so
 scripts/native_exact/*.dylib
 scripts/native_exact/*.new
 scripts/native_exact/build.json
+
+# Native local builds
+build/
+build-*/
+**/target/

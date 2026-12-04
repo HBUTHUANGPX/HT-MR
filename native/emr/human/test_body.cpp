@@ -1,0 +1,3 @@
+#include "body.hpp"
+#include <stdexcept>
+int main(){using namespace htmr::emr;HumanMotion m;m.joint_names={"root","toe"};m.parents={-1,0};m.rest_positions={{0,1,0},{0,0,0}};m.fps=120.;for(int i=0;i<10;++i){m.positions.push_back({double(i),0,0});m.rotations.push_back(Eigen::Matrix3d::Identity());}m.validate();auto s=m.resample(60.);if(s.num_frames()!=3||s.positions[2].x()!=4||s.fps!=60.)throw std::runtime_error("resample");auto rev=m.slice(-1,{},-1);if(rev.num_frames()!=5||rev.positions[0].x()!=8||rev.fps!=-120.)throw std::runtime_error("negative slice");if(m.rest_height("root")!=1.||m.rest_point({"root","toe"}).y()!=.5)throw std::runtime_error("rest");}

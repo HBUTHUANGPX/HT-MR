@@ -17,7 +17,7 @@ namespace fs = std::filesystem;
 const std::regex legacy("/media/[^/]+/Elements(?:/[^\\s\"'<>]+)?");
 std::vector<std::string> parts(const fs::path &p) {
   std::vector<std::string> out;
-  for (auto &v : p)
+  for (const auto &v : p)
     if (v != ".")
       out.push_back(v.string());
   return out;

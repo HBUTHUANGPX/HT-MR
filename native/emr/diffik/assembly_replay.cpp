@@ -1,0 +1,4 @@
+#include "assembly.hpp"
+#include <iostream>
+#include <iomanip>
+int main(){try{int n,m,k;std::cin>>n>>m>>k;htmr::emr::TaskRows t{Eigen::MatrixXd(m,n),Eigen::VectorXd(m),Eigen::VectorXd(m)};for(int i=0;i<m;++i)for(int j=0;j<n;++j)std::cin>>t.J(i,j);for(auto&v:t.desired)std::cin>>v;for(auto&v:t.weight)std::cin>>v;Eigen::VectorXd reg(n);for(auto&v:reg)std::cin>>v;Eigen::MatrixXd G(k,n);for(int i=0;i<k;++i)for(int j=0;j<n;++j)std::cin>>G(i,j);Eigen::VectorXd h(k),p(k);for(auto&v:h)std::cin>>v;for(auto&v:p)std::cin>>v;if(!std::cin)throw std::runtime_error("incomplete input");auto a=htmr::emr::assemble(t,reg,0.,G,h,p,Eigen::MatrixXd(0,n),Eigen::VectorXd(0));std::cout<<std::setprecision(17);for(int i=0;i<n;++i)for(int j=0;j<n;++j)std::cout<<a.qp.P(i,j)<<' ';for(auto v:a.qp.c)std::cout<<v<<' ';std::cout<<a.cost<<'\n';}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}
