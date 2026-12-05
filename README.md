@@ -24,3 +24,24 @@ explicit pinned native dependencies; a minimal build is not the complete pipelin
 Python references live outside this repository. No Python runtime is permitted in
 the delivered workflow. C++ implementations of pickle/string semantics remain
 necessary for compatibility with existing data formats.
+
+## EMR native entry point
+
+The unified `emr-native` executable is built with the native EMR targets. The
+current verified commands are:
+
+```text
+emr-native retarget locomotion ...
+emr-native retarget dexterous ...
+emr-native retarget hoi ...
+emr-native eval locomotion REFERENCE.npz NATIVE.npz --max-frames 30
+emr-native eval compare-dexterous REFERENCE.npz NATIVE.npz --max-frames 30
+emr-native eval hoi REFERENCE.npz NATIVE.npz --max-frames 30
+emr-native visualize locomotion --root ROOT ...
+emr-native setup fetch-assets --root ROOT --check
+emr-native data lafan1-to-smplx --bvh-file INPUT.bvh --model-path MODEL --out OUTPUT.npz
+```
+
+The eval adapters report shape, dtype/finite status, mean and maximum absolute
+error, and bit-exact ratio. Full reference flag and output-schema parity for
+the remaining EMR scripts is tracked in `docs/design/emr-full-parity-map.md`.

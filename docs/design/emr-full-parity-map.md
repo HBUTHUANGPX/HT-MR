@@ -23,29 +23,29 @@
 | `scripts/data/locomotion/bones_seed_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/bones_seed_to_soma.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/bvh_io.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/lafan1_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
+| `scripts/data/locomotion/lafan1_to_smplx.py` | `emr-native data lafan1-to-smplx` → `umr-native convert-lafan` | native adapter implemented; short CLI smoke verified |
 | `scripts/data/locomotion/lafan1_to_soma.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/noisy_inputs.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/roots.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/eval/compare_dexterous_runs.py` | `native/emr/eval/ (to be added)` | missing |
-| `scripts/eval/hoi.py` | `native/emr/eval/ (to be added)` | missing |
-| `scripts/eval/locomotion.py` | `native/emr/eval/ (to be added)` | missing |
+| `scripts/eval/compare_dexterous_runs.py` | `emr-native eval compare-dexterous` → `htmr-emr-eval` | native q comparison implemented; short fixture verified; full schema parity pending |
+| `scripts/eval/hoi.py` | `emr-native eval hoi` → `htmr-emr-eval` | native q comparison entry implemented; object/multi-stage metric parity pending |
+| `scripts/eval/locomotion.py` | `emr-native eval locomotion` → `htmr-emr-eval` | native q comparison implemented; short fixture verified |
 | `scripts/retarget/dexterous.py` | `native/emr/dexterous/hand_production_cli.cpp` | partial: CLI/output parity audit required |
 | `scripts/retarget/hoi.py` | `native/emr/hoi/retarget_cli.cpp` | partial: CLI/output parity audit required |
 | `scripts/retarget/locomotion.py` | `native/emr/locomotion/retarget_cli.cpp` | partial: CLI/output parity audit required |
 | `scripts/setup/build_hoi_robot.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/derive_dex5.py` | `native/emr/setup/ (to be added)` | missing |
-| `scripts/setup/fetch_assets.py` | `native/emr/setup/ (to be added)` | missing |
+| `scripts/setup/fetch_assets.py` | `emr-native setup fetch-assets --check` | bounded native config/asset check implemented; download parity pending |
 | `scripts/setup/fit_collision_capsules.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fit_collision_spheres.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fit_floor_points.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fit_thumb_map.py` | `native/emr/setup/ (to be added)` | missing |
-| `scripts/tools/check_certified_geometry.py` | `native/emr/tools/ (to be added)` | missing |
-| `scripts/visualize/dexterous.py` | `native/emr/vis/ (to be added)` | missing |
-| `scripts/visualize/dexterous_bimanual.py` | `native/emr/vis/ (to be added)` | missing |
-| `scripts/visualize/hoi.py` | `native/emr/vis/ (to be added)` | missing |
-| `scripts/visualize/hoi_compare.py` | `native/emr/vis/ (to be added)` | missing |
-| `scripts/visualize/locomotion.py` | `native/emr/vis/ (to be added)` | missing |
+| `scripts/tools/check_certified_geometry.py` | `emr-native tools check-certified-geometry` | native file-level audit implemented; certified geometry schema parity pending |
+| `scripts/visualize/dexterous.py` | `emr-native visualize dexterous` → `umr-native view` | native view/ffmpeg adapter implemented; EMR schema parity pending |
+| `scripts/visualize/dexterous_bimanual.py` | `emr-native visualize dexterous-bimanual` → `umr-native view` | native adapter implemented; EMR schema parity pending |
+| `scripts/visualize/hoi.py` | `emr-native visualize hoi` → `umr-native view` | native adapter implemented; EMR schema parity pending |
+| `scripts/visualize/hoi_compare.py` | `emr-native visualize hoi-compare` → `umr-native view` | native adapter implemented; EMR schema parity pending |
+| `scripts/visualize/locomotion.py` | `emr-native visualize locomotion` → `umr-native view` | native adapter implemented; EMR schema parity pending |
 
 ## Reference package inventory
 
