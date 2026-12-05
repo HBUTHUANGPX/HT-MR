@@ -15,6 +15,9 @@
 #include "../hoi/retarget_entry.hpp"
 #endif
 
+#ifdef HTMR_ENABLE_EMR_VIS
+#include "../vis/cli.hpp"
+#endif
 #ifdef HTMR_ENABLE_EMR_EVAL
 #include "../eval/locomotion.hpp"
 #include "../eval/hoi_cli.hpp"
@@ -130,9 +133,13 @@ int main(int argc, char** argv) {
   if (group == "eval" && command == "locomotion") return htmr::emr::locomotion_eval_main(argc-2, argv+2);
   if (group == "eval" && (command == "compare-dexterous" || command == "compare_dexterous_runs")) return htmr::emr::compare_dexterous_main(argc-2, argv+2);
 #endif
+#ifdef HTMR_ENABLE_EMR_VIS
+  if (group == "visualize" && command == "locomotion") return htmr::emr::locomotion_visualize_main(argc-2, argv+2);
+  if (group == "visualize" && command == "hoi") return htmr::emr::hoi_visualize_main(argc-2, argv+2);
+#endif
   if (group == "setup" && command == "fetch-assets") return fetch_assets_check(argc, argv);
   if (group == "visualize") {
-    const std::array<std::string, 5> commands = {"locomotion", "dexterous", "dexterous-bimanual", "hoi", "hoi-compare"};
+    const std::array<std::string, 3> commands = {"dexterous", "dexterous-bimanual", "hoi-compare"};
     if (std::find(commands.begin(), commands.end(), command) == commands.end()) {
       std::cerr << "emr-native: unknown visualize command: " << command << '\n'; return 2;
     }

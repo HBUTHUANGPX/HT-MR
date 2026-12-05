@@ -1,0 +1,505 @@
+{
+  "schema": 1,
+  "status": "final_cli_core_and_regression_tests_passed",
+  "workspace": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity",
+  "scope": "Four six-frame CLI modes; exact video fps/shape/count and frozen same-argument inputs; pixel errors measured with explicit empirical regression budgets (raw per-frame MAE <=0.025 RGB levels, decoded <=0.25, raw title strips exact). No whole-image byte/pixel equivalence or universal parity claim.",
+  "pixel_units": "Absolute differences in uint8 RGB channels (0..255)",
+  "cases": {
+    "loco-default": {
+      "status": "execution_video_contract_and_regression_guards_passed",
+      "regression_guards": {
+        "raw_per_frame_mae_budget": 0.025,
+        "decoded_per_frame_mae_budget": 0.25,
+        "raw_frame_mae_max": 0.0,
+        "decoded_frame_mae_max": 0.0,
+        "title_rows": 32,
+        "title_rgb_exact": true,
+        "shape_exact": true,
+        "budget_kind": "Explicit empirical regression guard; distinct from measured error or a universal visual acceptance criterion.",
+        "failures": [],
+        "status": "pass"
+      },
+      "frames": 6,
+      "height": 360,
+      "width": 480,
+      "fps": 30.0,
+      "commands": {
+        "python": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/python/loco-default/command.json",
+          "sha256": "3223947e1854675b5340555051f2c8923faa403812c9b34b20ebba9e7c1dc94f"
+        },
+        "python-raw": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/python-raw/loco-default/command.json",
+          "sha256": "80ab9d0d27623caa7be7cf8a4eccc43626f5f2cb4e9142c4aa3e7811cd1304f2"
+        },
+        "native": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/native/loco-default/command.json",
+          "sha256": "b51b4d3864749ad9dfa37bfe70f03c5007a7afa92c4073af076df303cecca580"
+        },
+        "native-raw": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/native-raw/loco-default/command.json",
+          "sha256": "81a77b5cfdda2033775fff478df6918e0db807fbd49c9608b482c2286495eaaf"
+        }
+      },
+      "raw_rgb": {
+        "scalar_count": 3110400,
+        "mae": 0.0,
+        "max_abs_error": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "decoded_rgb": {
+        "scalar_count": 3110400,
+        "mae": 0.0,
+        "max_abs_error": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "loco-human-collision": {
+      "status": "execution_video_contract_and_regression_guards_passed",
+      "regression_guards": {
+        "raw_per_frame_mae_budget": 0.025,
+        "decoded_per_frame_mae_budget": 0.25,
+        "raw_frame_mae_max": 1.9290123456790124e-06,
+        "decoded_frame_mae_max": 0.0,
+        "title_rows": 32,
+        "title_rgb_exact": true,
+        "shape_exact": true,
+        "budget_kind": "Explicit empirical regression guard; distinct from measured error or a universal visual acceptance criterion.",
+        "failures": [],
+        "status": "pass"
+      },
+      "frames": 6,
+      "height": 360,
+      "width": 480,
+      "fps": 30.0,
+      "commands": {
+        "python": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/python/loco-human-collision/command.json",
+          "sha256": "1079a0e5953dccf57e2769d13b6834b54104551d74c1b521c55e3ca44c5fce88"
+        },
+        "python-raw": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/python-raw/loco-human-collision/command.json",
+          "sha256": "d9bcf27db59daf6db369411be6afc9201eedc3a4d7485cd667f7c687f612c44d"
+        },
+        "native": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/native/loco-human-collision/command.json",
+          "sha256": "f9b0a746c14c0dcaccafdd4181a2478d688ed675d6e4e451d3b4c432c12b1053"
+        },
+        "native-raw": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/native-raw/loco-human-collision/command.json",
+          "sha256": "30d97a755aa86df161152d5c6da230538be0f3c74eab189622117a4d73c4c2b7"
+        }
+      },
+      "raw_rgb": {
+        "scalar_count": 3110400,
+        "mae": 3.2150205761316875e-07,
+        "max_abs_error": 1,
+        "exact_scalar_ratio": 0.9999996784979424,
+        "per_frame_mae": [
+          0.0,
+          0.0,
+          1.9290123456790124e-06,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "decoded_rgb": {
+        "scalar_count": 3110400,
+        "mae": 0.0,
+        "max_abs_error": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hoi-default": {
+      "status": "execution_video_contract_and_regression_guards_passed",
+      "regression_guards": {
+        "raw_per_frame_mae_budget": 0.025,
+        "decoded_per_frame_mae_budget": 0.25,
+        "raw_frame_mae_max": 0.0,
+        "decoded_frame_mae_max": 0.0,
+        "title_rows": 28,
+        "title_rgb_exact": true,
+        "shape_exact": true,
+        "budget_kind": "Explicit empirical regression guard; distinct from measured error or a universal visual acceptance criterion.",
+        "failures": [],
+        "status": "pass"
+      },
+      "frames": 6,
+      "height": 432,
+      "width": 972,
+      "fps": 30.0,
+      "commands": {
+        "python": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/python/hoi-default/command.json",
+          "sha256": "1a5282cc72fb3c2a9828205dcfb41809015594dfc2d20fdb6bcca30d7f13b28b"
+        },
+        "python-raw": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/python-raw/hoi-default/command.json",
+          "sha256": "6d370f3d26eeea3b2c15a87ec517735940f7e7707d9ca02a6f076268ccf4b8cb"
+        },
+        "native": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/native/hoi-default/command.json",
+          "sha256": "a72f952801286e29c302aee9789912c124601e4c0942673a26e2c20092662b1e"
+        },
+        "native-raw": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/native-raw/hoi-default/command.json",
+          "sha256": "1f590f8030d87b24938f46ebb98beb3a5a4d0aab7b63d20b6289ab1bfa34fb7a"
+        }
+      },
+      "raw_rgb": {
+        "scalar_count": 7558272,
+        "mae": 0.0,
+        "max_abs_error": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "decoded_rgb": {
+        "scalar_count": 7558272,
+        "mae": 0.0,
+        "max_abs_error": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hoi-collision-still": {
+      "status": "execution_video_contract_and_regression_guards_passed",
+      "regression_guards": {
+        "raw_per_frame_mae_budget": 0.025,
+        "decoded_per_frame_mae_budget": 0.25,
+        "raw_frame_mae_max": 0.0,
+        "decoded_frame_mae_max": 0.0,
+        "title_rows": 28,
+        "title_rgb_exact": true,
+        "shape_exact": true,
+        "budget_kind": "Explicit empirical regression guard; distinct from measured error or a universal visual acceptance criterion.",
+        "failures": [],
+        "status": "pass"
+      },
+      "frames": 6,
+      "height": 432,
+      "width": 972,
+      "fps": 30.0,
+      "commands": {
+        "python": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/python/hoi-collision-still/command.json",
+          "sha256": "3500daac0e491684910d44e2b2c2eee0b38e5abd508ca3c6c3e9f9921a9822d8"
+        },
+        "python-raw": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/python-raw/hoi-collision-still/command.json",
+          "sha256": "b058ed80c19b8ffdf7f7156c30bcdbf2ce558ebdef5bb41c7e709b7c891d2c11"
+        },
+        "native": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/native/hoi-collision-still/command.json",
+          "sha256": "9bba653731f02f39b01de9fc50b7fb3b2e2fb0b9894fe866efbe114b853add7d"
+        },
+        "native-raw": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/native-raw/hoi-collision-still/command.json",
+          "sha256": "ffa08a6ac34791dc0a6206079dcfd4ec285953555c94e8147fef63506e4ae028"
+        }
+      },
+      "raw_rgb": {
+        "scalar_count": 7558272,
+        "mae": 0.0,
+        "max_abs_error": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "decoded_rgb": {
+        "scalar_count": 7558272,
+        "mae": 0.0,
+        "max_abs_error": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "still_rgb": {
+        "scalar_count": 1259712,
+        "mae": 0.0,
+        "max_abs_error": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0
+        ]
+      }
+    }
+  },
+  "artifacts": {
+    "comparison": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/comparison.json",
+      "sha256": "2808e0202617fd524e87919451d0aed3ea4043732352ad76010a6226250995d4"
+    },
+    "outputs": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/final-artifact-manifest.json",
+      "sha256": "f2a1a361ea642a7d24c1208d5d1291b5f37afb0c47ba219945a8a5dc8862b307"
+    },
+    "frozen_python": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/frozen-python-manifest.json",
+      "sha256": "5c92e1fa4aa382c72b0339527af78e3222d0f3def9e3e9841d6eb5ed9e6b64ec"
+    },
+    "fixtures": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/fixture-provenance.json",
+      "sha256": "581534398f03d3b23bda109bc7bf0c690ea0bd1d157e7b7de367c52c9a085571"
+    },
+    "environment": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/environment.json",
+      "sha256": "4653816e7a71eb7563dab5ef421da3d1249679bee178e4ecaa58c72f9f2140e2"
+    },
+    "packages": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/package-versions.json",
+      "sha256": "043ebb8d203c7f6f9c3891a38c4a3384f4889dba515fe443f8dff849d6d93005"
+    },
+    "dependencies": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/dependency-provenance.json",
+      "sha256": "73a0aef6185fb9b71e24ec7d7e1d21be0ad642d38a1b256dac9a1e2be6eea3e8"
+    },
+    "reference_sources": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/reference-source-hashes.json",
+      "sha256": "d1ce370db5aaba63b363eda8ddc30d93a35ac0505e48301618f7be7474e660de"
+    },
+    "case_arguments": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/cases.json",
+      "sha256": "740099ce79e85e213377baad7e8ea3f5ad63ce0f3e2db89c509b09e9e6918538"
+    },
+    "helper_current": {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/vis/test_batch3a_parity.py",
+      "sha256": "b111295c77d723424f02f54b7f0b0492d1f475d19d4d172cf142eb2d44eeec29"
+    },
+    "final_sources": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/final-source-manifest.json",
+      "sha256": "3f8b88ea051fc93042c7cc0cca6bb890fdf8b450cb9ce6168e7b19a7fa7a7b1d"
+    }
+  },
+  "step0_stability": {
+    "status": "passed",
+    "runs": [
+      {
+        "run": 1,
+        "tests": 94,
+        "passed": 94,
+        "failures": 0,
+        "xml": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/stability/run1.xml",
+          "sha256": "5381e3a8c2c4ce08ae05516f7899989e82bec90e118b7377d190c457912eb55c"
+        },
+        "log": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/stability/run1.log",
+          "sha256": "c6b93fd3466ddd143157a3de63ad0f0b5f0118c75e057f6c2019086bc7984320"
+        },
+        "xml_duration_s": 147.0
+      },
+      {
+        "run": 2,
+        "tests": 94,
+        "passed": 94,
+        "failures": 0,
+        "xml": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/stability/run2.xml",
+          "sha256": "85c1b3db50a95852ce0c879b00ba7a0c37d09687be8bd989b3b2b554585c46b9"
+        },
+        "log": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/stability/run2.log",
+          "sha256": "df9180165e49e87bb8990d58d3c1adc719f66f73b06972b1039e4fe30c0029a0"
+        },
+        "xml_duration_s": 147.0
+      }
+    ],
+    "same_94_test_names": true,
+    "parallel_jobs": 4,
+    "retries": 0,
+    "execution_options_source": "Main confirmed both full suites used -j4 without retries",
+    "original_failure": "Python top-eight self_pairs cutoff chose different tied keys across processes; not a native cache race.",
+    "hardening": "Later Step2B helper added exclusive nonblocking workspace flock, frozen fixture hash verification, and per-case original self_pairs stability guard. These protect validation execution; they do not fix or explain the original top-eight nondeterminism.",
+    "cache_note": "Main reports native cache uses mkstemp plus rename; no cache-race attribution.",
+    "fixture_note": "Stable constructed evaluator fixture unchanged; no solver-equivalence claim.",
+    "original_failed_test": "emr.eval_hoi_cli_parity"
+  },
+  "core_render_tests": {
+    "status": "passed",
+    "uint8_scene_count": 12,
+    "uint8_scenes_exact": true,
+    "text_cases_exact": 5,
+    "panel_cases_exact": 2,
+    "float_max_abs_error": 1.78814e-07,
+    "robot_available_cases": 13,
+    "robot_images_exact": 78,
+    "robot_ctest_enforces_pixels": true,
+    "oracle_manifest": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/core-diagnostic-manifest.json",
+      "sha256": "44639fc4f3c60410dc0a299df94730e131a1d00ed8d9ad94fb1014411cfb8ff5"
+    },
+    "ctest_source": {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/vis/CMakeLists.txt",
+      "sha256": "5a909bb9a3ae274ecc5c33df8c3678ac3bd726f9b2923db0e3bfc7b1f1fa8120"
+    },
+    "scope": "Pinned available oracle cases only; not universal whole-image equivalence."
+  },
+  "visual_review": {
+    "source": "Main reported reviewing PNG pairs",
+    "finding": "Same synthetic appearance; qualitative observation, not numeric acceptance criterion."
+  },
+  "limitations": [
+    "HOI body/hand/object/MANO inputs are synthetic. Four original solved frames are extended to six by holding the last frame; no new solve or solver-equivalence claim.",
+    "Locomotion renders six frames from an existing 16-frame SMPLX dance result.",
+    "Raw Python oracle uses a test-only video-writer replacement; canonical Python CLI remains unmodified. Native raw uses a separate observer test binary; canonical native uses emr-native.",
+    "Configured environment and execution binary hashes are recorded where available; historical Python helper hashes are preserved in original command records.",
+    "Final decoded RGB and still PNG are exact for all four fixture cases. Three raw sequences are exact; loco-human-collision differs by one channel at +1 among 3,110,400 channels (MAE 3.215020576131687e-7). No universal byte-identical rendering or MP4-container identity claim.",
+    "Camera arithmetic targets the pinned Torch 2.15/MKL 2024.2 CPU profile. Embedded Pillow default glyphs match sizes 8\u201332, 48 and 64; other positive font sizes use bitmap scaling rather than exact arbitrary-size FreeType output."
+  ],
+  "verify_native": {
+    "supported": true,
+    "command": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/vis/test_batch3a_parity.py verify-native --base /home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity --binary <build>/native/emr/emr-native --capture-binary <build>/native/emr/vis/htmr-test-emr-vis-capture --timeout 300 --total-timeout 1800",
+    "lock": "Per-workspace .batch3a-vis-parity.lock, exclusive nonblocking; spans four canonical plus four raw runs and comparison.",
+    "frozen_reference_check": "Before and after execution",
+    "ctest_wiring": "emr.vis_cli_parity wired to both binaries and frozen Python workspace; passed final affected suite."
+  },
+  "test_execution": {
+    "full_pre_encoder_change": {
+      "tests": 105,
+      "passed": 105,
+      "failed": 0,
+      "failed_names": [],
+      "xml": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/final-tests.xml",
+        "sha256": "b49bafc3b8edaeef4d1c217bc744bd8b61b86d7f07ef2e41ca542ec701b2b438"
+      },
+      "log": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/final-test-logs/htmr-batch3a-final-tests.log",
+        "sha256": "2c406d57859ba07fce69fd9bd69c8c2cc87dc81397ff7656eb3df7ed4559877c"
+      },
+      "xml_duration_s": 159.0
+    },
+    "affected_post_encoder_change": {
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "failed_names": [],
+      "xml": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/final-vis-tests.xml",
+        "sha256": "cf269e4933f92a99ca42906d96ed3d17d315d5f7f8fb216ff360784dbd1b6cdb"
+      },
+      "log": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/final-test-logs/htmr-batch3a-final-vis-tests.log",
+        "sha256": "9c7bd220ca41a837ae20fcf1463763540d90b82726c3532a6f6e4c8b442a7a65"
+      },
+      "xml_duration_s": 28.0
+    },
+    "interpretation": "Full 105/105 before final MP4 auto-thread change, then all 11 affected tests passed after that change; not a second full 105 run.",
+    "intermediate": {
+      "xml": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/vis-tests.xml",
+        "sha256": "07621f7209ac6b4aa172806d2a507d8630d8e4142eda599b2b5d470ffb206e4c"
+      },
+      "passed": 10,
+      "tests": 11,
+      "failure": "emr.vis_indices invoked system Python without Torch; deterministic configuration error, resolved by HTMR_EMR_VIS_ORACLE_PYTHON pointing to oracle environment.",
+      "not_flaky": true
+    },
+    "builds": [
+      {
+        "log": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/final-test-logs/htmr-batch3a-final-build.log",
+          "sha256": "ca9a400b969601731079b475737d1230b1fc34fadfaf2935617647a4edd135cd"
+        },
+        "exit_code": 0,
+        "exit_code_source": "Main reported completed build exit 0"
+      },
+      {
+        "log": {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/final-test-logs/htmr-batch3a-encoder-build.log",
+          "sha256": "5cac3602d33f9f20b9494bc87547a777efb9a71b67871e036e97909da46d828b"
+        },
+        "exit_code": 0,
+        "exit_code_source": "Main reported completed build exit 0"
+      }
+    ]
+  },
+  "diagnosed_differences": {
+    "camera": {
+      "cause": "Pinned Torch/MKL FP32 camera FMA evaluation order",
+      "probe": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/render-oracle/camera_profile_probe.json",
+        "sha256": "d74194691d752c0c9ddd44748de7bbc9ab67b3f6ee16612af44806b5cc83f999"
+      },
+      "result": "Camera boundary scenes and all 78 robot oracle images exact after fix."
+    },
+    "encoder": {
+      "cause": "Native forced x264 threads=1 versus original auto threading",
+      "single_thread_diagnostic": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/diagnostics/encoder-threads/threads-1.json",
+        "sha256": "819e7c15574a1ad30618dc7c9cad7e06d5ecccf4f9cb0fe92eee570938dc95db"
+      },
+      "auto_thread_diagnostic": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3a-vis-parity/diagnostics/encoder-threads/threads-0.json",
+        "sha256": "2179d834b67f0f5241079d8fa98ba01c88fd12e1bccf807fac137174bad9b009"
+      },
+      "threads1_mae": 0.0852881452268455,
+      "threads1_max": 38,
+      "threads0_decoded_exact": true,
+      "resolution": "Removed forced MP4 thread count; final affected-test rerun passed."
+    }
+  },
+  "final_binaries": {
+    "native": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+      "sha256": "31190d4f023cb185acb68452b859a051651d360cfeb102e89b30990d7a44f4f8",
+      "execution_hash_matches_current": true
+    },
+    "native-raw": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/vis/htmr-test-emr-vis-capture",
+      "sha256": "4cb73c965d8c195887b3921108788799d7d5c83315d1cecf9577d28791d45086",
+      "execution_hash_matches_current": true
+    }
+  }
+}

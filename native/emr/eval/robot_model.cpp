@@ -506,6 +506,13 @@ const std::vector<int> &RobotModel::visual_geoms() const { return impl_->evaluat
 const std::set<int> &RobotModel::floor_geoms() const { return impl_->floor; }
 const std::set<std::pair<int,int>> &RobotModel::excluded_body_pairs() const { return impl_->excluded; }
 std::array<int,2> RobotModel::foot_bodies() const { return impl_->feet; }
+std::set<int> RobotModel::foot_geoms() const {
+  std::set<int> result;
+  for (const auto &sole : impl_->soles)
+    for (const auto &point : sole)
+      result.insert(point.geom);
+  return result;
+}
 int RobotModel::root_body() const { return impl_->root; }
 std::string RobotModel::head_mesh_name() const {
   auto ev = impl_->config.find("evaluation");

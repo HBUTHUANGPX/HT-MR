@@ -7,7 +7,8 @@ compare: strict schemas/gates/nonfinite masks, numeric atol=1e-4, Markdown token
 verify-native: all native cases followed by comparison with a whole-action deadline.
 """
 from pathlib import Path
-import argparse,hashlib,importlib.util,json,math,os,shutil,signal,subprocess,time
+import argparse,hashlib,importlib.util,json,math,os,shutil,signal,subprocess,time,fcntl
+from contextlib import contextmanager
 import numpy as np
 ROOT=Path('/home/ubuntu/HPX_LOCO_2')
 BASE=ROOT/'htmr-full-closure/batch2b-eval-parity'
@@ -76,6 +77,31 @@ def prepare():
     write(BASE/'cases.json',{k:{'script':s,'native_prefix':n,'argv':a} for k,(s,n,a) in cases().items()})
     write(BASE/'fixture-hashes.json',hashes(BASE/'fixtures'))
     print('Prepared',BASE,flush=True)
+
+
+@contextmanager
+def workspace_lock(root):
+    """Serialize independent invocations before either deletes shared run/cache data."""
+    root.mkdir(parents=True, exist_ok=True)
+    with (root/'.parity.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+def check_reference_stability(root):
+    """Do not silently bless regenerated or hash-dependent top-eight oracles."""
+    expected=json.loads((root/'fixture-hashes.json').read_text())
+    assert hashes(root/'fixtures')==expected, 'Frozen fixture changed; explicitly regenerate and review reference evidence'
+    base=root/'python/hoi-overwrite/rows'
+    for source in base.glob('*/*.json'):
+        expected_pairs=json.loads(source.read_text())['self_pairs']
+        for case in ['hoi-cache','hoi-no-f1','hoi-workers']:
+            target=root/'python'/case/'rows'/source.relative_to(base)
+            assert json.loads(target.read_text())['self_pairs']==expected_pairs, (
+                'Nondeterministic reference self_pairs top-eight cutoff: '+str(target))
 
 
 def run(side,selected,binary,timeout):
@@ -202,6 +228,16 @@ def compare(selected):
 
 def self_test():
     P.self_test()
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        with workspace_lock(Path(td)):
+            try:
+                with workspace_lock(Path(td)):
+                    raise AssertionError('Concurrent workspace owner admitted')
+            except BlockingIOError:
+                pass
+        with workspace_lock(Path(td)):
+            pass
     check_exact_gates({'gates':{'x':False},'pass':0.},{'gates':{'x':False},'pass':0.})
     try:check_exact_gates({'pass':0.},{'pass':1e-8})
     except AssertionError:pass
@@ -235,14 +271,17 @@ def main():
     elif a.action=='compare':compare(selected)
     elif a.action=='run':
         if not a.side or (a.side=='native' and not a.binary):p.error('side and native --binary required')
-        run(a.side,selected,a.binary.resolve() if a.binary else None,a.timeout)
+        with workspace_lock(BASE):
+            run(a.side,selected,a.binary.resolve() if a.binary else None,a.timeout)
     else:
         if not a.binary or a.case:p.error('verify-native needs --binary and runs all cases')
         def expired(*args):raise P.VerificationDeadline('Step2B total timeout')
         signal.signal(signal.SIGALRM,expired);signal.alarm(a.total_timeout)
         try:
-            try:run('native',selected,a.binary.resolve(),a.timeout)
-            except AssertionError:pass
-            compare(selected)
+            with workspace_lock(BASE):
+                check_reference_stability(BASE)
+                try:run('native',selected,a.binary.resolve(),a.timeout)
+                except AssertionError:pass
+                compare(selected)
         finally:signal.alarm(0)
 if __name__=='__main__':main()

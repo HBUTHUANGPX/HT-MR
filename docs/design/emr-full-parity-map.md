@@ -43,9 +43,9 @@
 | `scripts/tools/check_certified_geometry.py` | `native/emr/eval/certified_geometry.cpp` | uncached exact/certified extraction and scoring, conservative bounds with exact fallback, directory/cache/run comparison; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
 | `scripts/visualize/dexterous.py` | `emr-native visualize dexterous` → `umr-native view` | native view/ffmpeg adapter implemented; EMR schema parity pending |
 | `scripts/visualize/dexterous_bimanual.py` | `emr-native visualize dexterous-bimanual` → `umr-native view` | native adapter implemented; EMR schema parity pending |
-| `scripts/visualize/hoi.py` | `emr-native visualize hoi` → `umr-native view` | native adapter implemented; EMR schema parity pending |
+| `scripts/visualize/hoi.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | in-process CPU human/robot/object/table rendering, original flags/defaults, MP4 and PNG still; Step 3A short image/video comparison below |
 | `scripts/visualize/hoi_compare.py` | `emr-native visualize hoi-compare` → `umr-native view` | native adapter implemented; EMR schema parity pending |
-| `scripts/visualize/locomotion.py` | `emr-native visualize locomotion` → `umr-native view` | native adapter implemented; EMR schema parity pending |
+| `scripts/visualize/locomotion.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | in-process CPU visual/collision geometry and aligned source skeleton, streaming MP4; Step 3A short image/video comparison below |
 
 ## Reference package inventory
 
@@ -60,7 +60,7 @@ The reference package contains 102 Python modules outside its cache. The native 
 | `tasks/dexterous/*` | `native/emr/dexterous/` | native solver, preparation and batch output layer; Batch 1B short two-robot/multi-method/bimanual acceptance; licensed long-capture coverage remains open |
 | `tasks/hoi/*` | `native/emr/hoi/` | hand_first and decoupled plus standard/legacy CLI implemented; Batch 1A short acceptance |
 | `eval/*` | `native/emr/eval/` | locomotion and dexterous comparison migrated in Step 2A; HOI evaluation migrated in Step 2B; acceptance is scoped to the recorded differential fixtures |
-| `vis/*` | `native/emr/vis/` | missing CPU rasterizer/video parity |
+| `vis/*` | `native/emr/vis/` | CPU render/robot/video implemented; locomotion and HOI CLIs migrated in Step 3A; dexterous/bimanual/HOI-comparison CLI migration remains open |
 | `datasets/*` | `native/emr/data/` | partial dataset adapters; complete conversion command parity incomplete |
 | `geometry/*`, `robots/*`, `human/*` | existing native EMR geometry/kinematics/human libraries | partial; require API/output matrix |
 | `prep.py`, `setup/*` | `native/emr/setup/` | missing unified native setup commands |
@@ -271,6 +271,53 @@ For strict rigid-H2 report comparison, the four-frame H2 posture is explicitly
 constructed using the unchanged ARCTIC solved trajectory while retaining the
 rigid object and human inputs. This is evaluator validation, not a claim that
 the substituted posture is the rigid clip solver output.
+
+### Step 3A: native CPU visualization and regression stability
+
+`visualize locomotion` and `visualize hoi` call a shared native library directly.
+The renderer uses float32 depth bits plus face order, perspective-correct
+interpolation, two-sided lighting, one transparent layer, supersampling, native
+bitmap text and panel composition. MuJoCo supplies visual meshes or evaluation
+hulls with the reference colors. Source reconstruction draws the aligned human
+skeleton and HOI hands, multipart objects and tables. MP4 encoding streams one
+frame at a time into a shell-free ffmpeg pipe; PNG, GIF and odd-dimension edge
+padding have decode/error-handling tests. Neither command forwards to
+`umr-native view`, uses Python at runtime, nor requires OpenGL/EGL.
+
+The Step 2B first failure was `emr.eval_hoi_cli_parity`: tied collision pairs at
+the eighth-place cutoff were selected in Python hash/set iteration order.
+It was not a native SDF cache race; that cache already uses unique temporary
+files and atomic rename. The fixed acceptance fixture has no ambiguous cutoff.
+The test now verifies its frozen hashes and cross-process reference pair keys
+before execution, and takes an exclusive workspace lock before deleting shared
+outputs/caches. The lock is additional protection, not a purported fix for the
+reference's ranking behavior. Two consecutive complete 94-test runs with `-j4`
+passed without retries (147.78 s and 147.36 s). Reference/native tie-breaking
+remains explicitly different on the previously rejected ambiguous pose.
+
+The acceptance record is
+[`batch3a-vis-loco-hoi-parity.json`](../evidence/batch3a-vis-loco-hoi-parity.json).
+Four same-argument six-frame cases cover default locomotion, locomotion with
+`--human --collision`, default HOI, and HOI with `--collision --still 0`.
+Twelve raster scenes, five text cases and two panel cases match uint8 pixels
+exactly; 78 robot renders also match exactly. The camera product explicitly
+reproduces the pinned Torch 2.15/MKL 2024.2 FP32 accumulation profile, covered
+by 10/11-vertex boundary tests and a 600-matrix diagnostic. This arithmetic
+profile is not a claim about arbitrary BLAS or GPU backends.
+Frame count, FPS and even dimensions match; all MP4s decode. Direct RGB is
+captured independently of canonical video encoding through a test-only driver.
+Three raw CLI cases match exactly; the locomotion human/collision case differs
+in one channel by one level out of 3,110,400 channels (mean absolute RGB error
+`3.2150205761316875e-7`). All four final decoded MP4s and the HOI PNG still
+match exactly. Encoder auto-thread selection follows the original; the initial
+forced-single-thread HOI codec difference is retained as a diagnosed experiment.
+The combined regression passed 105/105 with `-j4` in 159.08 s; after this final
+encoder-only adjustment, all 11 affected visualization/registry tests passed
+again in 28.99 s. Neither run used retries. The fixtures include synthetic MANO
+and a constructed HOI trajectory, not licensed production capture acceptance.
+Default 14/16-pixel text matches the pinned Pillow font exactly. Embedded glyphs
+cover sizes 8–32, 48 and 64; other positive sizes use bitmap scaling, which is not
+claimed identical to arbitrary-size FreeType rasterization.
 
 1. Registry, paths, cache, and all reference configs.
 2. Unified `emr-native retarget` with locomotion, dexterous, HOI including `decoupled`.

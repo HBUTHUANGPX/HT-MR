@@ -62,6 +62,7 @@ public:
   const std::set<int> &floor_geoms() const;
   const std::set<std::pair<int,int>> &excluded_body_pairs() const;
   std::array<int,2> foot_bodies() const;
+  std::set<int> foot_geoms() const;
   int root_body() const;
   std::string head_mesh_name() const;
   std::vector<SolePoint> geometry_points(int geom) const;

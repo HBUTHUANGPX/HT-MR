@@ -27,9 +27,9 @@ std::filesystem::path resolve_emr_config(const EmrRoots& r, std::string_view rel
 }
 std::filesystem::path resolve_emr_data(const EmrRoots& r, std::string_view relative) {
   auto direct = r.data / std::filesystem::path(relative);
-  if (std::filesystem::exists(direct)) return direct;
-  for (auto task : {"locomotion", "dexterous", "hoi"}) {
-    for (auto top : {"datasets", "raw_datasets"}) {
+  if (std::filesystem::path(relative).is_absolute() || std::filesystem::exists(direct)) return direct;
+  for (auto top : {"datasets", "raw_datasets"}) {
+    for (auto task : {"locomotion", "dexterous", "hoi"}) {
       auto candidate = r.data / top / task / std::filesystem::path(relative);
       if (std::filesystem::exists(candidate)) return candidate;
     }
