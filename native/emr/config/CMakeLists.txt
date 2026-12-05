@@ -1,4 +1,4 @@
-add_library(htmr-emr-config config.cpp hand_config.cpp)
+add_library(htmr-emr-config config.cpp hand_config.cpp registry.cpp)
 target_include_directories(htmr-emr-config PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ../../include)
 target_link_libraries(htmr-emr-config PUBLIC umr-config)
 add_executable(htmr-emr-config-replay replay.cpp)
@@ -9,3 +9,7 @@ add_test(NAME emr.config COMMAND htmr-test-emr-config ${PROJECT_SOURCE_DIR}/conf
 add_executable(htmr-test-emr-hand-config test_hand.cpp)
 target_link_libraries(htmr-test-emr-hand-config PRIVATE htmr-emr-config)
 add_test(NAME emr.hand_config COMMAND htmr-test-emr-hand-config ${PROJECT_SOURCE_DIR}/configs/emr)
+
+add_executable(htmr-test-emr-registry test_registry.cpp)
+target_link_libraries(htmr-test-emr-registry PRIVATE htmr-emr-config)
+add_test(NAME emr.registry COMMAND htmr-test-emr-registry ${PROJECT_SOURCE_DIR})
