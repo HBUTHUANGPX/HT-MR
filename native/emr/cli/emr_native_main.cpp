@@ -1,4 +1,5 @@
 #include <filesystem>
+#include <array>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -27,8 +28,13 @@ std::filesystem::path sibling_runner(const char* argv0, const std::string& name)
   std::error_code ec;
   auto p = std::filesystem::absolute(argv0, ec);
   if (!ec) {
-    auto candidate = p.parent_path() / name;
-    if (std::filesystem::exists(candidate, ec)) return candidate;
+    const std::array<std::filesystem::path, 4> candidates = {
+      p.parent_path() / name,
+      p.parent_path() / "locomotion" / name,
+      p.parent_path() / "dexterous" / name,
+      p.parent_path() / "hoi" / name};
+    for (const auto& candidate : candidates)
+      if (std::filesystem::exists(candidate, ec)) return candidate;
   }
   return name;
 }
