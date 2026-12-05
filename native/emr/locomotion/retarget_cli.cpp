@@ -1,4 +1,5 @@
 #include "cli_options.hpp"
+#include "retarget_entry.hpp"
 #include "batch.hpp"
 #include "sanity.hpp"
 #include "motion.hpp"
@@ -27,7 +28,7 @@ void help(){std::cout<<"Native SMPL-X / SOMA / GRAB to humanoid locomotion\n"
  "Roots: EMR_ASSETS_DIR, EMR_DATA_DIR, EMR_OUTPUTS_DIR,\n"
  "       EMR_BODY_MODELS_DIR, EMR_GRAB_DIR; HTMR_EMR_ROOT overrides repository root.\n";}
 }
-int main(int argc,char**argv){try{
+int run_locomotion_retarget(int argc,char**argv){try{
  namespace fs=std::filesystem;using namespace htmr::emr;std::vector<std::string> args(argv+1,argv+argc);auto options=parse_cli_options(args);if(options.help){help();return 0;}
  if(options.motion.empty()&&options.grab.empty()){std::cerr<<"nothing to do: pass --motion and/or --grab\n";return 2;}
  std::error_code path_error;
@@ -67,3 +68,7 @@ int main(int argc,char**argv){try{
  std::ofstream f(out/"summary.json");if(!f)throw std::runtime_error("cannot write summary.json");f<<result_json(summary,1);if(!f)throw std::runtime_error("failed writing summary.json");
  std::cout<<total_frames<<" frames: solve "<<solve_s<<" s; wrote "<<out.string()<<'\n';return 0;
 }catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}
+
+#ifndef HTMR_EMR_CLI_LIBRARY
+int main(int argc, char** argv) { return run_locomotion_retarget(argc, argv); }
+#endif

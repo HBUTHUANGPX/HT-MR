@@ -417,8 +417,12 @@ endif()
 
 if(TARGET htmr-emr-hoi-pipeline)
  include(${CMAKE_CURRENT_SOURCE_DIR}/head_evaluator.cmake)
- add_executable(htmr-emr-hoi-retarget retarget_cli.cpp)
- target_link_libraries(htmr-emr-hoi-retarget PRIVATE htmr-emr-hoi-pipeline htmr-emr-hoi-head-evaluator htmr-emr-hoi-result)
+ add_library(htmr-emr-hoi-cli STATIC retarget_cli.cpp)
+ target_link_libraries(htmr-emr-hoi-cli PUBLIC htmr-emr-hoi-pipeline htmr-emr-hoi-head-evaluator htmr-emr-hoi-result)
+ target_compile_definitions(htmr-emr-hoi-cli PRIVATE HTMR_EMR_CLI_LIBRARY=1)
+ target_include_directories(htmr-emr-hoi-cli PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+ add_executable(htmr-emr-hoi-retarget retarget_main.cpp)
+ target_link_libraries(htmr-emr-hoi-retarget PRIVATE htmr-emr-hoi-cli)
  install(TARGETS htmr-emr-hoi-retarget RUNTIME DESTINATION bin)
 endif()
 
@@ -519,3 +523,6 @@ include(${CMAKE_CURRENT_LIST_DIR}/humoto_acceptance.cmake)
 
 # Full numerical original-oracle GRAB raw source-window acceptance.
 include(${CMAKE_CURRENT_LIST_DIR}/grab_window_acceptance.cmake)
+if(TARGET htmr-emr-hoi-cli AND TARGET htmr-emr-hoi-dataset-inputs)
+ target_link_libraries(htmr-emr-hoi-cli PUBLIC htmr-emr-hoi-dataset-inputs)
+endif()

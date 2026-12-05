@@ -1,4 +1,5 @@
 #include "pipeline.hpp"
+#include "retarget_entry.hpp"
 #include "pipeline_config.hpp"
 #include "head_evaluator.hpp"
 #include "hoi_result.hpp"
@@ -14,7 +15,7 @@ umr::Array array(const std::vector<double>&v,std::vector<size_t>shape){std::vect
 umr::Array array(const Matrix&m){std::vector<double>v;for(int i=0;i<m.rows();++i)for(int j=0;j<m.cols();++j)v.push_back(m(i,j));return array(v,{size_t(m.rows()),size_t(m.cols())});}
 const V& field(const V&v,const char*k){auto*p=v.find(k);if(!p)throw std::invalid_argument(std::string("missing config field: ")+k);return *p;}
 }
-int main(int argc,char**argv){try{
+int run_hoi_retarget(int argc,char**argv){try{
  std::map<std::string,std::string>args;for(int i=1;i<argc;++i){std::string k=argv[i];if(k=="--help"){std::cout<<"htmr-emr-hoi-retarget --grab FILE --grab-root DIR --models DIR --mano DIR --assets DIR --config-root DIR --robot NAME --output DIR [--eval-model FILE] [--settings FILE] [--thumb FILE]\nOr --arctic SEQUENCE --arctic-root DIR, or --humoto SEQUENCE --humoto-root DIR instead of --grab/--grab-root. Optional raw window: --window-start START --window-stop STOP (half-open source-frame indices).\n";return 0;}if(k.rfind("--",0)||i+1==argc)throw std::invalid_argument("expected --option value");if(!args.emplace(k,argv[++i]).second)throw std::invalid_argument("duplicate option: "+k);}
  const std::vector<std::string>known{"--grab","--grab-root","--models","--mano","--assets","--config-root","--robot","--eval-model","--output","--settings","--thumb","--arctic","--arctic-root","--humoto","--humoto-root","--trace","--window-start","--window-stop"};for(auto&[k,v]:args)if(std::find(known.begin(),known.end(),k)==known.end())throw std::invalid_argument("unknown option: "+k);
  auto need=[&](const char*k)->std::string{auto it=args.find(k);if(it==args.end()||it->second.empty())throw std::invalid_argument(std::string("required option ")+k);return it->second;};
@@ -70,3 +71,7 @@ int main(int argc,char**argv){try{
  result.extra.emplace_back("object_offset",array(delta,{input.source_frames.size(),3}));result.extra.emplace_back("palm_target",array(palms,{input.source_frames.size(),2,4,4}));result.extra.emplace_back("palm_blend",array(blend,{input.source_frames.size(),2}));
  auto output=save_hoi_result(destination,result);std::cout<<"native HOI frames="<<result.q.rows()<<" output="<<output.string()<<'\n';return 0;
  }catch(const std::exception&e){std::cerr<<"htmr-emr-hoi-retarget: "<<e.what()<<'\n';return 1;}}
+
+#ifndef HTMR_EMR_CLI_LIBRARY
+int main(int argc, char** argv) { return run_hoi_retarget(argc, argv); }
+#endif

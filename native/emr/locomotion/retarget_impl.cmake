@@ -1,0 +1,5 @@
+add_library(htmr-emr-locomotion-cli STATIC retarget_cli.cpp)
+target_link_libraries(htmr-emr-locomotion-cli PUBLIC htmr-emr-runner htmr-emr-motion)
+target_include_directories(htmr-emr-locomotion-cli PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+add_executable(htmr-emr-retarget retarget_main.cpp)
+target_link_libraries(htmr-emr-retarget PRIVATE htmr-emr-locomotion-cli)
