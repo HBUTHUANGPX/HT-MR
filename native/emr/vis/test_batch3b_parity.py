@@ -358,12 +358,16 @@ def behavior_validation(b,side,binary,timeout):
     print(side,'jobs2 and skip-existing checks passed',flush=True)
 
 def main():
+    global EVIDENCE
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('action',choices=['prepare','run','freeze-python','compare','verify-native','status','behavior'])
     ap.add_argument('side',nargs='?',choices=['python','native']);ap.add_argument('--base',type=Path,default=BASE)
     ap.add_argument('--binary',type=Path);ap.add_argument('--capture-binary',type=Path);ap.add_argument('--case',action='append')
     ap.add_argument('--raw',action='store_true');ap.add_argument('--timeout',type=int,default=300);ap.add_argument('--total-timeout',type=int,default=1800)
     a=ap.parse_args();b=a.base.resolve();selected=a.case or list(cases(b))
+    # CTest verification records belong to its external workspace, not the
+    # committed acceptance report (oracle_status would erase its regression).
+    if a.action=='verify-native':EVIDENCE=b/'regression-evidence.json'
     if set(selected)-cases(b).keys():ap.error('unknown case')
     if min(a.timeout,a.total_timeout)<=0:ap.error('positive timeout required')
     with lock(b):

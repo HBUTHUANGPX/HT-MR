@@ -156,8 +156,11 @@ if(TARGET htmr-emr-hoi-head-evaluator AND TARGET htmr-emr-dexterous-cli)
   target_compile_definitions(htmr-emr-native PRIVATE HTMR_ENABLE_EMR_EVAL=1)
 endif()
 
-# Pure CPU rendering, linked into the public dispatcher.
+# MuJoCo setup and pure CPU rendering, linked into the public dispatcher.
 if(TARGET htmr-emr-evaluation)
+  add_subdirectory(setup)
+  target_link_libraries(htmr-emr-native PRIVATE htmr-emr-setup)
+  target_compile_definitions(htmr-emr-native PRIVATE HTMR_ENABLE_EMR_SETUP=1)
   add_subdirectory(vis)
   target_link_libraries(htmr-emr-native PRIVATE htmr-emr-vis)
   target_compile_definitions(htmr-emr-native PRIVATE HTMR_ENABLE_EMR_VIS=1)

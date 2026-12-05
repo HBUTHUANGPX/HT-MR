@@ -38,7 +38,8 @@ class RobotModel {
 public:
   RobotModel(const std::filesystem::path &config_root,
              const std::filesystem::path &assets_root,
-             const std::string &robot);
+             const std::string &robot,
+             const std::string &geometry_override = "");
   ~RobotModel();
   RobotModel(RobotModel &&) noexcept;
   RobotModel &operator=(RobotModel &&) noexcept;

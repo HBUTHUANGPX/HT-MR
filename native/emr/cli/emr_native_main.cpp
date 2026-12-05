@@ -28,6 +28,9 @@
 #endif
 #include <cerrno>
 #include <cstring>
+#ifdef HTMR_ENABLE_EMR_SETUP
+#include "../setup/common.hpp"
+#endif
 namespace {
 void usage(std::ostream& out) {
   out << "emr-native 2.0\n"
@@ -113,6 +116,14 @@ int main(int argc, char** argv) {
   if (std::string(argv[1]) == "--version") { std::cout << "2.0\n"; return 0; }
   if (argc < 3) { usage(std::cerr); return 2; }
   const std::string group = argv[1], command = argv[2];
+#ifdef HTMR_ENABLE_EMR_SETUP
+  if (group == "setup" &&
+      (command == "fit-collision-spheres" || command == "fit_collision_spheres" ||
+       command == "fit-floor-points" || command == "fit_floor_points" ||
+       command == "fit-collision-capsules" || command == "fit_collision_capsules" ||
+       command == "build-hoi-robot" || command == "build_hoi_robot"))
+    return htmr::emr::setup::collision_setup_main(argc - 2, argv + 2);
+#endif
 #ifdef HTMR_ENABLE_EMR_EVAL
   if (group == "tools" && command == "check-certified-geometry") return htmr::emr::certified_geometry_main(argc-2, argv+2);
   if (group == "eval" && command == "hoi") return htmr::emr::hoi_eval_main(argc-2, argv+2);

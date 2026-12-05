@@ -1,0 +1,633 @@
+{
+  "schema": "emr_setup_collision_parity_v1",
+  "status": "passed",
+  "baseline_commit": "375aa351718bd8699abeef3387a5920194b9d122",
+  "scope": {
+    "configured_controls": [
+      "G1 default sphere fit; named config write and set-default",
+      "G1 default floor support fit",
+      "G1 capsules: pair-samples=8, split-axes=0",
+      "G1 SHARPA default hand/palm fit with config write"
+    ],
+    "not_exercised_controls": [
+      "H2",
+      "other CLI overrides",
+      "default capsule 2000-pose / three-axis search",
+      "build without write-config"
+    ]
+  },
+  "comparison_policy": {
+    "yaml": "safe_load then recursive keys, order-sensitive lists, scalar types and values",
+    "json": "recursive structure and values; whitespace not compared",
+    "absolute_tolerance": 1e-06,
+    "production": "C++ in-process setup; Python used only as test oracle",
+    "reference_config_isolation": "Python paths.CONFIG_DIR and REPO_ROOT rebound to independent copies before invoking unmodified script",
+    "regression_retries": 0
+  },
+  "cases": {
+    "spheres": {
+      "passed": true,
+      "flags": [
+        "--robot",
+        "unitree_g1",
+        "--name",
+        "batch4a",
+        "--write-config",
+        "--set-default",
+        "--out",
+        "configs/robots/collision/unitree_g1.yml"
+      ],
+      "script_sha256": "da20478693ccdb7378bb30838c91a1339109a6a3a5b4f280dded63bdca8c8a1a",
+      "runs": {
+        "python": {
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/setup/test_batch4a_parity.py",
+            "_oracle",
+            "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/setup/fit_collision_spheres.py",
+            "--robot",
+            "unitree_g1",
+            "--name",
+            "batch4a",
+            "--write-config",
+            "--set-default",
+            "--out",
+            "configs/robots/collision/unitree_g1.yml"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity/python/spheres",
+          "status": "completed",
+          "returncode": 0,
+          "elapsed_seconds": 18.90432333946228,
+          "changed_config_paths": [
+            "robots/collision/unitree_g1.yml",
+            "robots/unitree_g1.json"
+          ]
+        },
+        "native": {
+          "executable_sha256": "b845f0821952ea51afbee03c2987107a7b881846b76d9cbcef84219b0bb4fd70",
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "setup",
+            "fit-collision-spheres",
+            "--robot",
+            "unitree_g1",
+            "--name",
+            "batch4a",
+            "--write-config",
+            "--set-default",
+            "--out",
+            "configs/robots/collision/unitree_g1.yml"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity-accepted/native/spheres",
+          "status": "completed",
+          "returncode": 0,
+          "elapsed_seconds": 5.848391532897949,
+          "output_sha256": "7a491ede72fd473f273f03ff571fcf9ae0fec43e760bfcefe8d956a290078dbc",
+          "changed_config_paths": [
+            "robots/collision/unitree_g1.yml",
+            "robots/unitree_g1.json"
+          ]
+        }
+      },
+      "output_file": "unitree_g1.yml",
+      "top_level_keys": [
+        "meta",
+        "collision_spheres",
+        "floor_points"
+      ],
+      "scalar_type_mismatches": [],
+      "parsed_outputs_exact": true,
+      "numeric_errors": {
+        "other": {
+          "compared": 1699,
+          "max_absolute_error": 0.0,
+          "worst_path": null
+        },
+        "inflation": {
+          "compared": 30,
+          "max_absolute_error": 0.0,
+          "worst_path": null
+        },
+        "coverage": {
+          "compared": 240,
+          "max_absolute_error": 0.0,
+          "worst_path": null
+        }
+      },
+      "pair_lists": [
+        {
+          "path": "/output/meta/self_collision/dropped_overlap_at_zero_pose",
+          "python_count": 2,
+          "native_count": 2,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/collision_spheres/fitted/self_collision/pairs",
+          "python_count": 374,
+          "native_count": 374,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/collision_spheres/fitted_collision_geoms/self_collision/pairs",
+          "python_count": 326,
+          "native_count": 326,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/collision_spheres/batch4a/self_collision/pairs",
+          "python_count": 374,
+          "native_count": 374,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/self_collision/pairs",
+          "python_count": 80,
+          "native_count": 80,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        }
+      ],
+      "counts": {
+        "num_spheres": 247
+      },
+      "backend_controls": {
+        "python": {
+          "changed_paths": [
+            "robots/collision/unitree_g1.yml",
+            "robots/unitree_g1.json"
+          ],
+          "only_expected_writes": true,
+          "recorded_hashes_match_actual": true,
+          "default_set_written": true,
+          "sphere_source_written": true,
+          "pair_list_written": true
+        },
+        "native": {
+          "changed_paths": [
+            "robots/collision/unitree_g1.yml",
+            "robots/unitree_g1.json"
+          ],
+          "only_expected_writes": true,
+          "recorded_hashes_match_actual": true,
+          "default_set_written": true,
+          "sphere_source_written": true,
+          "pair_list_written": true
+        }
+      },
+      "mismatches": []
+    },
+    "floor": {
+      "passed": true,
+      "flags": [
+        "--robot",
+        "unitree_g1",
+        "--out",
+        "configs/robots/collision/unitree_g1_floor_points.yml"
+      ],
+      "script_sha256": "105d8c5ea2a29ba6f94214ae024bd4c3d38eeaf89abc26172d45cc24c822e8f4",
+      "runs": {
+        "python": {
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/setup/test_batch4a_parity.py",
+            "_oracle",
+            "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/setup/fit_floor_points.py",
+            "--robot",
+            "unitree_g1",
+            "--out",
+            "configs/robots/collision/unitree_g1_floor_points.yml"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity/python/floor",
+          "status": "completed",
+          "returncode": 0,
+          "elapsed_seconds": 137.77140712738037,
+          "changed_config_paths": [
+            "robots/collision/unitree_g1_floor_points.yml"
+          ]
+        },
+        "native": {
+          "executable_sha256": "b845f0821952ea51afbee03c2987107a7b881846b76d9cbcef84219b0bb4fd70",
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "setup",
+            "fit-floor-points",
+            "--robot",
+            "unitree_g1",
+            "--out",
+            "configs/robots/collision/unitree_g1_floor_points.yml"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity-accepted/native/floor",
+          "status": "completed",
+          "returncode": 0,
+          "elapsed_seconds": 23.83422613143921,
+          "output_sha256": "04aa4820cf7ac7f6ac8ed6239d128c48e5bde75f5767b4cfebedfdd8f54b4b84",
+          "changed_config_paths": [
+            "robots/collision/unitree_g1_floor_points.yml"
+          ]
+        }
+      },
+      "output_file": "unitree_g1_floor_points.yml",
+      "top_level_keys": [
+        "meta",
+        "floor_points"
+      ],
+      "scalar_type_mismatches": [],
+      "parsed_outputs_exact": true,
+      "numeric_errors": {
+        "other": {
+          "compared": 7062,
+          "max_absolute_error": 0.0,
+          "worst_path": null
+        }
+      },
+      "pair_lists": [
+        {
+          "path": "/config/collision_spheres/fitted/self_collision/pairs",
+          "python_count": 374,
+          "native_count": 374,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/collision_spheres/fitted_collision_geoms/self_collision/pairs",
+          "python_count": 326,
+          "native_count": 326,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/self_collision/pairs",
+          "python_count": 80,
+          "native_count": 80,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        }
+      ],
+      "counts": {
+        "num_points": 2273
+      },
+      "backend_controls": {
+        "python": {
+          "changed_paths": [
+            "robots/collision/unitree_g1_floor_points.yml"
+          ],
+          "only_expected_writes": true,
+          "recorded_hashes_match_actual": true
+        },
+        "native": {
+          "changed_paths": [
+            "robots/collision/unitree_g1_floor_points.yml"
+          ],
+          "only_expected_writes": true,
+          "recorded_hashes_match_actual": true
+        }
+      },
+      "mismatches": []
+    },
+    "capsules": {
+      "passed": true,
+      "flags": [
+        "--robot",
+        "unitree_g1",
+        "--pair-samples",
+        "8",
+        "--split-axes",
+        "0",
+        "--out",
+        "configs/robots/collision/unitree_g1_capsules.yml"
+      ],
+      "script_sha256": "852bed7a2efbec9c451a2452aebaa56764e740ac2831736794efcc718f64fdb8",
+      "runs": {
+        "python": {
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/setup/test_batch4a_parity.py",
+            "_oracle",
+            "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/setup/fit_collision_capsules.py",
+            "--robot",
+            "unitree_g1",
+            "--pair-samples",
+            "8",
+            "--split-axes",
+            "0",
+            "--out",
+            "configs/robots/collision/unitree_g1_capsules.yml"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity/python/capsules",
+          "status": "completed",
+          "returncode": 0,
+          "elapsed_seconds": 23.514164924621582,
+          "changed_config_paths": [
+            "robots/collision/unitree_g1_capsules.yml"
+          ]
+        },
+        "native": {
+          "executable_sha256": "b845f0821952ea51afbee03c2987107a7b881846b76d9cbcef84219b0bb4fd70",
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "setup",
+            "fit-collision-capsules",
+            "--robot",
+            "unitree_g1",
+            "--pair-samples",
+            "8",
+            "--split-axes",
+            "0",
+            "--out",
+            "configs/robots/collision/unitree_g1_capsules.yml"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity-accepted/native/capsules",
+          "status": "completed",
+          "returncode": 0,
+          "elapsed_seconds": 3.7849202156066895,
+          "output_sha256": "769771b5109cbc5eeda2321b7dad2a67aa60d8a1195c92addd77615e86fd1bec",
+          "changed_config_paths": [
+            "robots/collision/unitree_g1_capsules.yml"
+          ]
+        }
+      },
+      "output_file": "unitree_g1_capsules.yml",
+      "top_level_keys": [
+        "meta",
+        "exclude_pairs",
+        "capsules"
+      ],
+      "scalar_type_mismatches": [],
+      "parsed_outputs_exact": true,
+      "numeric_errors": {
+        "other": {
+          "compared": 696,
+          "max_absolute_error": 0.0,
+          "worst_path": null
+        }
+      },
+      "pair_lists": [
+        {
+          "path": "/output/exclude_pairs",
+          "python_count": 1,
+          "native_count": 1,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/collision_spheres/fitted/self_collision/pairs",
+          "python_count": 374,
+          "native_count": 374,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/collision_spheres/fitted_collision_geoms/self_collision/pairs",
+          "python_count": 326,
+          "native_count": 326,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/self_collision/pairs",
+          "python_count": 80,
+          "native_count": 80,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        }
+      ],
+      "counts": {
+        "num_capsules": 36
+      },
+      "backend_controls": {
+        "python": {
+          "changed_paths": [
+            "robots/collision/unitree_g1_capsules.yml"
+          ],
+          "only_expected_writes": true,
+          "recorded_hashes_match_actual": true
+        },
+        "native": {
+          "changed_paths": [
+            "robots/collision/unitree_g1_capsules.yml"
+          ],
+          "only_expected_writes": true,
+          "recorded_hashes_match_actual": true
+        }
+      },
+      "mismatches": []
+    },
+    "build": {
+      "passed": true,
+      "flags": [
+        "--robot",
+        "unitree_g1_sharpa_wave",
+        "--write-config"
+      ],
+      "script_sha256": "d6feb3e28d7d6b653fb58618e9dc9d26cdcffca37cbc57cc020a5fecd8357ca1",
+      "runs": {
+        "python": {
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/setup/test_batch4a_parity.py",
+            "_oracle",
+            "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/setup/build_hoi_robot.py",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--write-config"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity/python/build",
+          "status": "completed",
+          "returncode": 0,
+          "elapsed_seconds": 8.68209171295166,
+          "changed_config_paths": [
+            "robots/collision/unitree_g1_sharpa_wave.yml",
+            "robots/unitree_g1_sharpa_wave.json"
+          ]
+        },
+        "native": {
+          "executable_sha256": "b845f0821952ea51afbee03c2987107a7b881846b76d9cbcef84219b0bb4fd70",
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "setup",
+            "build-hoi-robot",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--write-config"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity-accepted/native/build",
+          "status": "completed",
+          "returncode": 0,
+          "elapsed_seconds": 5.489856243133545,
+          "output_sha256": "d1b3b276b977441a1ba0bba9617549610a62af70bbc599457cfd4f738e12f8c8",
+          "changed_config_paths": [
+            "robots/collision/unitree_g1_sharpa_wave.yml",
+            "robots/unitree_g1_sharpa_wave.json"
+          ]
+        }
+      },
+      "output_file": "unitree_g1_sharpa_wave.yml",
+      "top_level_keys": [
+        "meta",
+        "collision_spheres",
+        "floor_points"
+      ],
+      "scalar_type_mismatches": [],
+      "parsed_outputs_exact": true,
+      "numeric_errors": {
+        "other": {
+          "compared": 4012,
+          "max_absolute_error": 0.0,
+          "worst_path": null
+        },
+        "inflation": {
+          "compared": 46,
+          "max_absolute_error": 0.0,
+          "worst_path": null
+        },
+        "coverage": {
+          "compared": 368,
+          "max_absolute_error": 0.0,
+          "worst_path": null
+        }
+      },
+      "pair_lists": [
+        {
+          "path": "/output/meta/self_collision/dropped_overlap_at_zero_pose",
+          "python_count": 2,
+          "native_count": 2,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        },
+        {
+          "path": "/config/collision_spheres/fitted/self_collision/pairs",
+          "python_count": 2166,
+          "native_count": 2166,
+          "exact": true,
+          "python_only": [],
+          "native_only": []
+        }
+      ],
+      "counts": {
+        "num_spheres": 819,
+        "num_hand_spheres": 571
+      },
+      "backend_controls": {
+        "python": {
+          "changed_paths": [
+            "robots/collision/unitree_g1_sharpa_wave.yml",
+            "robots/unitree_g1_sharpa_wave.json"
+          ],
+          "only_expected_writes": true,
+          "recorded_hashes_match_actual": true,
+          "default_set_written": true,
+          "sphere_source_written": true,
+          "pair_list_written": true
+        },
+        "native": {
+          "changed_paths": [
+            "robots/collision/unitree_g1_sharpa_wave.yml",
+            "robots/unitree_g1_sharpa_wave.json"
+          ],
+          "only_expected_writes": true,
+          "recorded_hashes_match_actual": true,
+          "default_set_written": true,
+          "sphere_source_written": true,
+          "pair_list_written": true
+        }
+      },
+      "mismatches": []
+    }
+  },
+  "comparison_details": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity-accepted/comparison.json",
+    "sha256": "af0e3a61cf2cef6a9374a5a5687a4ee1fc20a7bb207737a38825edd1e121dddd"
+  },
+  "source_configs_unchanged": true,
+  "known_scope_limits": [
+    "No H2 whole-model CLI comparison in Step4A.",
+    "Capsule full-model comparison uses --pair-samples 8 --split-axes 0; default 2000-pose/three-axis CLI is not claimed tested.",
+    "Legacy frax: sphere sources require Python package asset resolution and are not supported; all four standard HOI robot defaults use config: body sphere sources.",
+    "NumPy 2.5.5 / SciPy 1.18.1 pinned numeric profile; other runtime profiles are not claimed byte-identical."
+  ],
+  "numeric_scalars_compared": 14153,
+  "max_absolute_error": 0.0,
+  "fixes_verified": [
+    "Qhull facet ordering matches SciPy; frozen box/shoulder samples.",
+    "Pinned BLAS link transforms preserve symmetric hull triangulation.",
+    "NumPy/SciPy simplex tie ordering and BLAS objective projection.",
+    "Python decimal ties-to-even and YAML 1.1 exponent scalar typing.",
+    "Missing option values reject following flags; null default sphere set falls back to global pairs.",
+    "Greedy cover keeps NumPy float32 stopping semantics at target-fraction boundaries.",
+    "Null evaluation.model falls back to mjcf or urdf before metadata output."
+  ],
+  "mean_absolute_error": 0.0,
+  "exact_numeric_value_ratio": 1.0,
+  "nonfinite_mismatches": 0,
+  "regression": {
+    "status": "passed_after_fixture_repair",
+    "initial": {
+      "tests": 130,
+      "passed": 129,
+      "failed": 1,
+      "failed_test": "emr.vis_render_reference",
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/final-tests.log",
+      "junit": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/final-tests.xml",
+      "wall_seconds": 243.5
+    },
+    "root_cause": "External rasterizer oracle was stale: projection_small stored 2 meshes / 6 vertices while the current generator and native test use 3 / 10. Current generator uses separate empty 4- and 1-vertex meshes for projection_fma (4 / 11), while native test combined them (3 / 11).",
+    "repair": "Regenerated the Python oracle into a new isolated directory, preserving the original. Matched native test mesh boundaries to the current generator; production rendering unchanged. CTest verify-native now writes its own external report instead of rewriting committed Batch3B evidence.",
+    "fresh_render_oracle": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/render-oracle/oracle.json",
+      "sha256": "e97349c260327d59bcdf991df53310dd81c9b66a4b9776cdec3c34943e970521",
+      "generator": "native/emr/vis/generate_render_oracle.py",
+      "cases": 12,
+      "text_cases": 5,
+      "camera_probe_matrices": 600,
+      "camera_probe_different_components": 0
+    },
+    "focused_after_repairs": {
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "wall_seconds": 14.03,
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/focused-tests.log",
+      "junit": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/focused-tests.xml"
+    },
+    "final": {
+      "command": "ctest --test-dir <build> --output-on-failure -R 'emr\\.(eval|certified|dexterous|locomotion|hoi_head_evaluator|hoi_head_compose|vis|registry|setup)' -j4",
+      "tests": 130,
+      "passed": 130,
+      "failed": 0,
+      "retries_within_final_run": 0,
+      "wall_seconds": 246.66,
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/accepted-tests.log",
+      "junit": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/accepted-tests.xml"
+    }
+  },
+  "build": {
+    "initial_log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/build.log",
+    "final_setup_log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/edge-build.log",
+    "render_test_log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-validation/render-build.log",
+    "jobs": 4,
+    "native_binary_sha256": "b845f0821952ea51afbee03c2987107a7b881846b76d9cbcef84219b0bb4fd70"
+  },
+  "repository_integrity": {
+    "branch": "release/htmr-native-v1.0",
+    "tracked_configs_unchanged": true,
+    "historical_batch3b_evidence_unchanged": true,
+    "push_performed": false
+  }
+}

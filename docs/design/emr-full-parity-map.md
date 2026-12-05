@@ -33,12 +33,12 @@
 | `scripts/retarget/dexterous.py` | `native/emr/dexterous/retarget_cli.cpp` + shared static CLI library | in-process standard/legacy CLI, manifests, multi-method/bimanual outputs, resume and worker claims implemented; short synthetic CLI comparisons in `docs/evidence/batch1b-dexterous-parity.json`; all tested NPZ keys/shapes/dtypes match; runtime/source fingerprint differences are recorded separately |
 | `scripts/retarget/hoi.py` | `native/emr/hoi/retarget_cli.cpp` | in-process hand_first/decoupled, clip expansion, environment paths and finite worker batching implemented; short same-argument comparisons in `docs/evidence/batch1a-locomotion-hoi-parity.json` |
 | `scripts/retarget/locomotion.py` | `native/emr/locomotion/retarget_cli.cpp` | in-process CLI; short same-argument numeric/schema comparison in `docs/evidence/batch1a-locomotion-hoi-parity.json`; runtime JSON string width differs |
-| `scripts/setup/build_hoi_robot.py` | `native/emr/setup/ (to be added)` | missing |
+| `scripts/setup/build_hoi_robot.py` | `native/emr/setup/build_hoi.cpp` | in-process body-sphere reuse, stock-hand refit, palm slab grouping and composed collision pairs; Step 4A evidence below |
 | `scripts/setup/derive_dex5.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fetch_assets.py` | `emr-native setup fetch-assets --check` | bounded native config/asset check implemented; download parity pending |
-| `scripts/setup/fit_collision_capsules.py` | `native/emr/setup/ (to be added)` | missing |
-| `scripts/setup/fit_collision_spheres.py` | `native/emr/setup/ (to be added)` | missing |
-| `scripts/setup/fit_floor_points.py` | `native/emr/setup/ (to be added)` | missing |
+| `scripts/setup/fit_collision_capsules.py` | `native/emr/setup/capsules.cpp` | in-process PCA/Nelder–Mead capsule fitting, two-means splits and sampled MuJoCo pair checks; Step 4A evidence below |
+| `scripts/setup/fit_collision_spheres.py` | `native/emr/setup/spheres.cpp` | in-process greedy sphere coverage, evaluation/collision geometry, sole supports and named config writes; Step 4A evidence below |
+| `scripts/setup/fit_floor_points.py` | `native/emr/setup/floor.cpp` | in-process render-geometry directional support selection; Step 4A evidence below |
 | `scripts/setup/fit_thumb_map.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/tools/check_certified_geometry.py` | `native/emr/eval/certified_geometry.cpp` | uncached exact/certified extraction and scoring, conservative bounds with exact fallback, directory/cache/run comparison; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
 | `scripts/visualize/dexterous.py` | `native/emr/vis/dexterous_cli.cpp` | in-process episode/anchors/multi-method panels, metadata, skip, bounded jobs and concat; Step 3B short differential evidence below |
@@ -63,7 +63,7 @@ The reference package contains 102 Python modules outside its cache. The native 
 | `vis/*` | `native/emr/vis/` | CPU render/robot/video implemented; locomotion and HOI CLIs migrated in Step 3A; all five visualization CLIs migrated in Steps 3A/3B; differential acceptance is limited to the recorded synthetic fixtures |
 | `datasets/*` | `native/emr/data/` | partial dataset adapters; complete conversion command parity incomplete |
 | `geometry/*`, `robots/*`, `human/*` | existing native EMR geometry/kinematics/human libraries | partial; require API/output matrix |
-| `prep.py`, `setup/*` | `native/emr/setup/` | missing unified native setup commands |
+| `prep.py`, `setup/*` | `native/emr/setup/` | four MuJoCo collision/build setup commands migrated in Step 4A; prep, derive-dex5, thumb-map and asset downloading remain separate work |
 
 ## Package module inventory
 
@@ -371,3 +371,43 @@ reproduced the failure; final focused validation is recorded in the evidence.
 6. Release packaging and per-command Python/native same-input/output matrix.
 
 Each milestone requires a build, focused tests, same-input/output comparison evidence, and a local commit before the next milestone.
+
+
+## Step 4A — collision geometry setup
+
+All four public setup commands link `htmr-emr-setup` in-process, with hyphen and
+underscore aliases. `geometry/sphere_fit` provides primitive/hull sampling,
+50,000-direction support selection with 400,000-direction validation, greedy
+sphere fitting and overlap checks. The setup library reuses the evaluation
+MuJoCo model and exports collision or render geometry in link coordinates.
+Capsules use pinned LAPACK PCA, the SciPy Nelder–Mead algorithm, two-means splits,
+coverage correction, shrink controls and real MuJoCo pair-distance sampling.
+
+Differential evidence: `docs/evidence/batch4a-setup-collision-parity.json`.
+The isolated G1/G1-SHARPA comparisons produce 247 body spheres, 2,273 non-foot
+support points, 36 capsules and 819 combined-robot spheres (571 hand spheres).
+All parsed YAML scalar types, values, JSON structures and ordered pair lists
+match the unmodified Python reference; 14,153 numeric values have maximum
+absolute error zero. YAML serialization uses JSON syntax with YAML 1.1-compatible
+exponential floats; file whitespace is not required to match Python's emitter.
+
+Coverage limits: the whole-model capsule comparison uses eight joint samples
+and split axis 0; focused kernel tests freeze the shoulder optimization and split.
+H2 and the default 2,000-sample/three-axis whole-model capsule run are not claimed
+validated here. Standard body sphere sources use `config:`; legacy `frax:` source
+resolution remains unsupported. Exact numeric evidence applies to the pinned
+NumPy 2.5.5 / SciPy 1.18.1 profile. Config tests use copies, including outside-root,
+`..`, symlink, named-set/default and null-default fallback controls.
+
+
+Regression follow-up: a fresh rebuild exposed a stale external render oracle
+(`projection_small` mesh/vertex counts) plus a test-only `projection_fma` mesh
+boundary mismatch. The original oracle remains preserved, a new Python oracle
+was generated in the isolated Step 4A workspace, and the native test fixture now
+matches its generator. Production rendering was unchanged. Batch 3B CTest
+verification now writes external regression evidence instead of modifying the
+committed historical report. Initial failures and post-fix tests are recorded
+explicitly in the Step 4A evidence.
+
+Final Step 4A parallel regression: **130/130 passed**, no test retries within
+the final run (246.66 seconds); focused post-repair setup/render suite: 20/20.

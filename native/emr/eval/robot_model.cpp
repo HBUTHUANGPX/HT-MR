@@ -274,7 +274,8 @@ struct RobotModel::Impl {
 
 RobotModel::RobotModel(const std::filesystem::path &configs,
                        const std::filesystem::path &assets,
-                       const std::string &robot) {
+                       const std::string &robot,
+                       const std::string &geometry_override) {
   std::filesystem::path path(robot);
   if (!std::filesystem::exists(path)) {
     if (path.extension().empty())
@@ -284,6 +285,11 @@ RobotModel::RobotModel(const std::filesystem::path &configs,
     path = resolve_emr_config(roots, path.generic_string());
   }
   V cfg = read_config(path);
+  if (!geometry_override.empty()) {
+    auto evaluation = cfg.find("evaluation") ? *cfg.find("evaluation") : V::object();
+    evaluation.set("geometry", V::string(geometry_override));
+    cfg.set("evaluation", evaluation);
+  }
   std::string composed_urdf;
   auto build = [&]() -> hoi::NativeHeadEvaluator {
     auto ev = cfg.find("evaluation");
@@ -296,6 +302,11 @@ RobotModel::RobotModel(const std::filesystem::path &configs,
       if (!std::filesystem::exists(source))
         source = configs / source;
       auto combined = hoi::compose_hoi_robot(source, configs, assets);
+      if (!geometry_override.empty()) {
+        auto evaluation = combined.humanoid.find("evaluation") ? *combined.humanoid.find("evaluation") : V::object();
+        evaluation.set("geometry", V::string(geometry_override));
+        combined.humanoid.set("evaluation", evaluation);
+      }
       composed_urdf = combined.urdf;
       // A cached composed config can override evaluation geometry/keypoints.
       if (ev && option(cfg, "kind", "") != "humanoid_with_hands") {

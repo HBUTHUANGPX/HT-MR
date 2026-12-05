@@ -126,7 +126,10 @@ Scene scene(const std::string &name) {
         .13424137234687805, -.4129434823989868, .08892372250556946;
     s.add_mesh(v.topRows(3), f, Color(1, 0, 0), {}, false);
     s.add_mesh(v.bottomRows(3), f, Color(0, 1, 0), {}, false);
-    s.add_mesh(Matrix::Zero(name == "projection_fma" ? 5 : 4, 3), Faces(0, 3));
+    // Match the oracle generator's mesh boundaries as well as vertex count.
+    s.add_mesh(Matrix::Zero(4, 3), Faces(0, 3));
+    if (name == "projection_fma")
+      s.add_mesh(Matrix::Zero(1, 3), Faces(0, 3));
   } else
     throw std::runtime_error("unknown oracle scene " + name);
   return s;
