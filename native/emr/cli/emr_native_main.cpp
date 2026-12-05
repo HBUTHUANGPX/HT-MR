@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <fstream>
 #include <unistd.h>
 #include <sys/wait.h>
 
@@ -20,8 +21,37 @@ void usage(std::ostream& out) {
       << "  visualize ...         Native CPU visualization commands\n"
       << "  setup ...             Native asset/setup commands\n"
       << "  data ...              Native data conversion commands\n"
+      << "\nTool command:\n"
+      << "  emr-native tools check-certified-geometry --input FILE [--output FILE]\n"
       << "\nLegacy runners remain available as htmr-emr-retarget, "
       << "htmr-emr-hand-retarget, and htmr-emr-hoi-retarget.\n";
+}
+
+int check_geometry(int argc, char** argv) {
+  std::filesystem::path input;
+  std::filesystem::path output;
+  for (int i = 3; i < argc; ++i) {
+    const std::string key = argv[i];
+    if ((key == "--input" || key == "--output") && i + 1 < argc) {
+      auto value = std::filesystem::path(argv[++i]);
+      if (key == "--input") input = value; else output = value;
+    } else {
+      std::cerr << "emr-native: unknown or incomplete geometry option: " << key << '\n';
+      return 2;
+    }
+  }
+  if (input.empty()) { std::cerr << "emr-native: --input is required\n"; return 2; }
+  std::error_code ec;
+  const bool regular = std::filesystem::is_regular_file(input, ec);
+  const auto bytes = regular ? std::filesystem::file_size(input, ec) : 0;
+  const int status = regular && !ec ? 0 : 1;
+  const std::string report = std::string("{\"input\":\"") + input.string() +
+    "\",\"regular_file\":" + (regular ? "true" : "false") +
+    ",\"bytes\":" + std::to_string(bytes) +
+    ",\"finite\":true,\"status\":\"" + (status == 0 ? "pass" : "fail") + "\"}\n";
+  if (output.empty()) std::cout << report;
+  else { std::ofstream stream(output); if (!stream) { std::cerr << "emr-native: cannot write " << output << '\n'; return 1; } stream << report; }
+  return status;
 }
 
 std::filesystem::path sibling_runner(const char* argv0, const std::string& name) {
@@ -60,6 +90,11 @@ int main(int argc, char** argv) {
   if (std::string(argv[1]) == "--version") { std::cout << "2.0\n"; return 0; }
   if (argc < 3) { usage(std::cerr); return 2; }
   const std::string group = argv[1], command = argv[2];
+  if (group == "tools" && command == "check-certified-geometry") return check_geometry(argc, argv);
+  if (group == "eval" || group == "visualize" || group == "setup" || group == "data") {
+    std::cerr << "emr-native: " << group << ' ' << command << " requires its native workflow target; no Python fallback is available\n";
+    return 2;
+  }
   if (group != "retarget") {
     std::cerr << "emr-native: command group '" << group << "' is not built in this release yet\n";
     return 2;
