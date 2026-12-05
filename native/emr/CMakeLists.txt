@@ -147,3 +147,11 @@ endif()
 if(TARGET htmr-emr-native AND TARGET htmr-emr-hoi-cli)
   target_compile_definitions(htmr-emr-native PRIVATE HTMR_ENABLE_EMR_HOI=1)
 endif()
+
+# Real in-process evaluation commands. The standalone htmr-emr-eval remains
+# an internal trajectory-difference regression utility for legacy CTests.
+if(TARGET htmr-emr-hoi-head-evaluator AND TARGET htmr-emr-dexterous-cli)
+  add_subdirectory(eval)
+  target_link_libraries(htmr-emr-native PRIVATE htmr-emr-evaluation)
+  target_compile_definitions(htmr-emr-native PRIVATE HTMR_ENABLE_EMR_EVAL=1)
+endif()

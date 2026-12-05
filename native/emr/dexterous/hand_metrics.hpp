@@ -4,11 +4,15 @@
 namespace htmr::emr {
 // Evaluation uses original Torch CPU FK arithmetic, independently of the
 // optimization solver's JAX/Frax arithmetic. q = [t(3), axis-angle(3), theta].
+enum class HandMetricsPrecision { Float64, CheckerFloat32 };
 struct HandMetricsModel {
   HandProductionGeometry geometry;
   RobotKinematics robot;
   std::vector<std::vector<HandMesh>> pad_components;
   std::vector<std::string> pad_finger;
+  // check_certified_geometry.py constructs a float32 RobotHand. Other callers
+  // retain the established float64 evaluation profile.
+  HandMetricsPrecision precision = HandMetricsPrecision::Float64;
 };
 struct HandMetricsOptions {
   double delta_c=.002, cone_deg=45;
@@ -39,8 +43,10 @@ struct HandClipMetrics {
   umr::Value to_value() const;
   HandClipMetrics with_delta_c(double,const std::vector<std::string>& pad_finger) const;
 };
-HandMetricsModel prepare_hand_metrics_model(const HandRobotSpec&);
-HandMetricsModel prepare_hand_metrics_model(const HandProductionGeometry&);
+HandMetricsModel prepare_hand_metrics_model(const HandRobotSpec&,
+    HandMetricsPrecision = HandMetricsPrecision::Float64);
+HandMetricsModel prepare_hand_metrics_model(const HandProductionGeometry&,
+    HandMetricsPrecision = HandMetricsPrecision::Float64);
 HandClipMetrics evaluate_hand_clip(const HandMetricsModel&,const Eigen::MatrixXd& q,
     const HandAnchors&,const std::vector<HandObjectBody>& bodies={},
     const std::vector<std::optional<HandCavitySolid>>& solids={},

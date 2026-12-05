@@ -27,9 +27,9 @@
 | `scripts/data/locomotion/lafan1_to_soma.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/noisy_inputs.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/roots.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/eval/compare_dexterous_runs.py` | `emr-native eval compare-dexterous` → `htmr-emr-eval` | native q comparison implemented; short fixture verified; full schema parity pending |
+| `scripts/eval/compare_dexterous_runs.py` | `native/emr/eval/compare_dexterous.cpp` | in-process aggregation, subsets, target consistency, feasible-box checks and independent Eq. 1/solver objective replay; Step 2A evidence below |
 | `scripts/eval/hoi.py` | `emr-native eval hoi` → `htmr-emr-eval` | native q comparison entry implemented; object/multi-stage metric parity pending |
-| `scripts/eval/locomotion.py` | `emr-native eval locomotion` → `htmr-emr-eval` | native q comparison implemented; short fixture verified |
+| `scripts/eval/locomotion.py` | `native/emr/eval/{robot_model,locomotion,locomotion_cli}.cpp` | in-process MuJoCo evaluation and collision-only geometry, SMPL-X/SOMA source reconstruction, shared result format, all summary/literature metrics and reports; Step 2A evidence below |
 | `scripts/retarget/dexterous.py` | `native/emr/dexterous/retarget_cli.cpp` + shared static CLI library | in-process standard/legacy CLI, manifests, multi-method/bimanual outputs, resume and worker claims implemented; short synthetic CLI comparisons in `docs/evidence/batch1b-dexterous-parity.json`; all tested NPZ keys/shapes/dtypes match; runtime/source fingerprint differences are recorded separately |
 | `scripts/retarget/hoi.py` | `native/emr/hoi/retarget_cli.cpp` | in-process hand_first/decoupled, clip expansion, environment paths and finite worker batching implemented; short same-argument comparisons in `docs/evidence/batch1a-locomotion-hoi-parity.json` |
 | `scripts/retarget/locomotion.py` | `native/emr/locomotion/retarget_cli.cpp` | in-process CLI; short same-argument numeric/schema comparison in `docs/evidence/batch1a-locomotion-hoi-parity.json`; runtime JSON string width differs |
@@ -40,7 +40,7 @@
 | `scripts/setup/fit_collision_spheres.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fit_floor_points.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fit_thumb_map.py` | `native/emr/setup/ (to be added)` | missing |
-| `scripts/tools/check_certified_geometry.py` | `emr-native tools check-certified-geometry` | native file-level audit implemented; certified geometry schema parity pending |
+| `scripts/tools/check_certified_geometry.py` | `native/emr/eval/certified_geometry.cpp` | uncached exact/certified extraction and scoring, conservative bounds with exact fallback, directory/cache/run comparison; Step 2A evidence below |
 | `scripts/visualize/dexterous.py` | `emr-native visualize dexterous` → `umr-native view` | native view/ffmpeg adapter implemented; EMR schema parity pending |
 | `scripts/visualize/dexterous_bimanual.py` | `emr-native visualize dexterous-bimanual` → `umr-native view` | native adapter implemented; EMR schema parity pending |
 | `scripts/visualize/hoi.py` | `emr-native visualize hoi` → `umr-native view` | native adapter implemented; EMR schema parity pending |
@@ -59,7 +59,7 @@ The reference package contains 102 Python modules outside its cache. The native 
 | `tasks/locomotion/*` | `native/emr/locomotion/` | native solver and CLI; Batch 1A short trajectory/schema acceptance |
 | `tasks/dexterous/*` | `native/emr/dexterous/` | native solver, preparation and batch output layer; Batch 1B short two-robot/multi-method/bimanual acceptance; licensed long-capture coverage remains open |
 | `tasks/hoi/*` | `native/emr/hoi/` | hand_first and decoupled plus standard/legacy CLI implemented; Batch 1A short acceptance |
-| `eval/*` | `native/emr/eval/` | missing unified native commands |
+| `eval/*` | `native/emr/eval/` | locomotion and dexterous comparison migrated in Step 2A; HOI evaluation remains pending |
 | `vis/*` | `native/emr/vis/` | missing CPU rasterizer/video parity |
 | `datasets/*` | `native/emr/data/` | partial dataset adapters; complete conversion command parity incomplete |
 | `geometry/*`, `robots/*`, `human/*` | existing native EMR geometry/kinematics/human libraries | partial; require API/output matrix |
@@ -185,6 +185,41 @@ records its variable-width timing JSON string exception. Native paired resume
 also corrects the
 reference's left-template mismatch: both sides must match their own saved
 template and the same settings key before the pair is skipped.
+
+### Step 2A: native evaluation and geometry diagnostics
+
+`eval locomotion`, `eval compare-dexterous` (including
+`compare_dexterous_runs`) and `tools check-certified-geometry` now call the
+shared C++ evaluation library in process. The old standalone
+`htmr-emr-eval` array-difference utility is retained for internal compatibility;
+it no longer implements these public commands.
+
+The acceptance record is
+[`batch2a-eval-tools-parity.json`](../evidence/batch2a-eval-tools-parity.json).
+It records identical CLI arguments, source/input hashes, per-case schema and
+numeric comparisons, and focused regression results. Coverage includes source
+override, shared locomotion results, multiple runs, subsets, independent
+objective replay, uncached exact/certified extraction and scoring, and
+directory/cache/stored-run comparisons. Fresh wall-clock durations are excluded
+from numeric equality; stored solver timings remain checked. Objective report
+residuals are compared numerically, not replaced to force byte-identical text.
+The recorded run passed 84/84 CTests and eight CLI oracle cases; its maximum
+numeric error was `2.1848842179927885e-13`, below the `1e-4` acceptance threshold.
+The independent robot-model comparison checked 684,396 scalars with maximum
+error `2.2204460492503131e-16` and exact collision-pair counts/order.
+
+The end-to-end fixtures comprise a 16-frame SMPL-X trajectory and a four-frame
+GRAB hand clip with no active anchors. Separate analytical tests exercise active
+contacts, objective state and geometry boundaries. MuJoCo geometry is also
+compared against eight original-model oracles, including G1 and synthetic
+MJCF/URDF geometry. H2 geometry and licensed production captures are not covered;
+the available H2 assets lack `left_hand_link.stl`.
+
+Certified acceleration uses native-namespaced conservative caches and exact
+fallbacks; internal geometry-cache bytes and timings are not claimed identical
+to Python. An upper-grid query outside its covered box is rejected rather than
+reproducing the reference's nonconservative extra-cell acceptance. These scope
+limits remain part of the acceptance record, not a claim of universal parity.
 
 1. Registry, paths, cache, and all reference configs.
 2. Unified `emr-native retarget` with locomotion, dexterous, HOI including `decoupled`.

@@ -1,4 +1,5 @@
 #include "bench_input.hpp"
+#include "geometry_accelerators.hpp"
 #include "bench_penetration.hpp"
 #include "hand_mirror.hpp"
 #include "object_parts.hpp"
@@ -225,14 +226,17 @@ HandAnchors episode_anchors(const HandPairInput &scene,
     const HandContactPipeline &pipeline, Json &metadata) {
   const auto &input = scene.human;
   auto human = prepare_human_hand(input.motion,input.surface,input.mapping,"right");
-  auto proximity = hand_proximity_contact(human.surface.vertices,
-      scene.contact.bodies,scene.contact.threshold);
-  Eigen::MatrixXd regions = Eigen::MatrixXd::Zero(proximity.weights.cols(),18);
+  auto hooks = certified::active_accelerators;
+  auto weights = hooks && hooks->weights
+      ? hooks->weights(human.surface.vertices, scene.contact.bodies, scene.contact.threshold)
+      : hand_proximity_contact(human.surface.vertices, scene.contact.bodies,
+                               scene.contact.threshold).weights;
+  Eigen::MatrixXd regions = Eigen::MatrixXd::Zero(weights.cols(),18);
   for (int v = 0; v < regions.rows(); ++v) regions(v,human.surface.regions[v]) = 1.;
-  HandActivity measured = hand_numpy::matmul(proximity.weights,regions).array() > pipeline.min_weight;
+  HandActivity measured = hand_numpy::matmul(weights,regions).array() > pipeline.min_weight;
   const auto clean = pipeline.cleanup.value_or(HandContactCleanup{});
   auto active = postprocess_hand_activity(measured,human.fps,clean);
-  auto raw = extract_hand_anchors(human,proximity.weights,
+  auto raw = extract_hand_anchors(human,weights,
       pipeline.smooth_window,pipeline.min_weight,active);
   reconstruct(raw);
   auto balanced = balance_hand_forces(raw,pipeline.balance);
@@ -287,7 +291,12 @@ umr::Cache anchor_arrays(const HandAnchors &anchors, double fps, double seconds,
     force.push_back(a.force); active.push_back(a.active);
   }
   const size_t n = anchors.size();
-  return {{"anchors_c", array(c, {n,18,3}, "<f8")},
+  std::vector<std::string> names;
+  for(auto finger:{"thumb","index","middle","ring","pinky"})
+    for(auto segment:{"proximal","middle","distal"})names.emplace_back(std::string(finger)+"_"+segment);
+  for(auto palm:{"palm","upper_palm","pinky_base"})names.emplace_back(palm);
+  return {{"anchors_region_names", umr::unicode_strings(names)},
+          {"anchors_c", array(c, {n,18,3}, "<f8")},
           {"anchors_d", array(d, {n,18,3}, "<f8")},
           {"anchors_F", array(force, {n,18}, "<f8")},
           {"anchors_active", array(active, {n,18}, "|u1")},

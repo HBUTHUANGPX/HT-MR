@@ -15,6 +15,11 @@
 #include "../hoi/retarget_entry.hpp"
 #endif
 
+#ifdef HTMR_ENABLE_EMR_EVAL
+#include "../eval/locomotion.hpp"
+#include "../eval/compare_dexterous.hpp"
+#include "../eval/certified_geometry.hpp"
+#endif
 #include <cerrno>
 #include <cstring>
 namespace {
@@ -30,36 +35,9 @@ void usage(std::ostream& out) {
       << "  setup ...             Native asset/setup commands\n"
       << "  data ...              Native data conversion commands\n"
       << "\nTool command:\n"
-      << "  emr-native tools check-certified-geometry --input FILE [--output FILE]\n"
+      << "  emr-native tools check-certified-geometry --mode {exact,certified} --out DIR\n"
       << "\nLegacy runners remain available as htmr-emr-retarget, "
       << "htmr-emr-hand-retarget, and htmr-emr-hoi-retarget.\n";
-}
-
-int check_geometry(int argc, char** argv) {
-  std::filesystem::path input;
-  std::filesystem::path output;
-  for (int i = 3; i < argc; ++i) {
-    const std::string key = argv[i];
-    if ((key == "--input" || key == "--output") && i + 1 < argc) {
-      auto value = std::filesystem::path(argv[++i]);
-      if (key == "--input") input = value; else output = value;
-    } else {
-      std::cerr << "emr-native: unknown or incomplete geometry option: " << key << '\n';
-      return 2;
-    }
-  }
-  if (input.empty()) { std::cerr << "emr-native: --input is required\n"; return 2; }
-  std::error_code ec;
-  const bool regular = std::filesystem::is_regular_file(input, ec);
-  const auto bytes = regular ? std::filesystem::file_size(input, ec) : 0;
-  const int status = regular && !ec ? 0 : 1;
-  const std::string report = std::string("{\"input\":\"") + input.string() +
-    "\",\"regular_file\":" + (regular ? "true" : "false") +
-    ",\"bytes\":" + std::to_string(bytes) +
-    ",\"finite\":true,\"status\":\"" + (status == 0 ? "pass" : "fail") + "\"}\n";
-  if (output.empty()) std::cout << report;
-  else { std::ofstream stream(output); if (!stream) { std::cerr << "emr-native: cannot write " << output << '\n'; return 1; } stream << report; }
-  return status;
 }
 
 int fetch_assets_check(int argc, char** argv) {
@@ -145,7 +123,11 @@ int main(int argc, char** argv) {
   if (std::string(argv[1]) == "--version") { std::cout << "2.0\n"; return 0; }
   if (argc < 3) { usage(std::cerr); return 2; }
   const std::string group = argv[1], command = argv[2];
-  if (group == "tools" && command == "check-certified-geometry") return check_geometry(argc, argv);
+#ifdef HTMR_ENABLE_EMR_EVAL
+  if (group == "tools" && command == "check-certified-geometry") return htmr::emr::certified_geometry_main(argc-2, argv+2);
+  if (group == "eval" && command == "locomotion") return htmr::emr::locomotion_eval_main(argc-2, argv+2);
+  if (group == "eval" && (command == "compare-dexterous" || command == "compare_dexterous_runs")) return htmr::emr::compare_dexterous_main(argc-2, argv+2);
+#endif
   if (group == "setup" && command == "fetch-assets") return fetch_assets_check(argc, argv);
   if (group == "visualize") {
     const std::array<std::string, 5> commands = {"locomotion", "dexterous", "dexterous-bimanual", "hoi", "hoi-compare"};
@@ -173,10 +155,6 @@ int main(int argc, char** argv) {
     for (int i=3;i<argc;++i) translated.emplace_back(argv[i]);
     return run_umr_args(translated, argv[0]);
   }
-  if (group == "eval" && command == "locomotion")
-    return run_runner(sibling_runner(argv[0], "htmr-emr-eval"), argc, argv, 2);
-  if (group == "eval" && command == "compare-dexterous")
-    return run_runner(sibling_runner(argv[0], "htmr-emr-eval"), argc, argv, 2);
   if (group == "eval" && command == "hoi")
     return run_runner(sibling_runner(argv[0], "htmr-emr-eval"), argc, argv, 2);
   if (group == "eval" || group == "visualize" || group == "setup" || group == "data") {

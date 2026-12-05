@@ -1,10 +1,13 @@
 #include "production_geometry.hpp"
+#include "geometry_accelerators.hpp"
 #include <ATen/ATen.h>
 #include <ATen/TensorIndexing.h>
 #include <numbers>
 namespace htmr::emr {
 std::vector<bool> hand_contact_winding(const HandPoints &points,
                                        const HandMesh &m) {
+  if (auto hooks = certified::active_accelerators; hooks && hooks->inside)
+    return hooks->inside(points, m);
   auto opt = at::TensorOptions().dtype(at::kDouble).device(at::kCPU);
   auto p = at::empty({int64_t(points.size()), 3}, opt),
        tri = at::empty({int64_t(m.faces.size()), 3, 3}, opt);

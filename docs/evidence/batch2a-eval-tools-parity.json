@@ -1,0 +1,4995 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "branch": "release/htmr-native-v1.0",
+  "base_commit": "9e4aa58066fef4f7546bb64b7679155a5d579080",
+  "scope": {
+    "commands": [
+      "eval locomotion",
+      "eval compare-dexterous",
+      "eval compare_dexterous_runs",
+      "tools check-certified-geometry"
+    ],
+    "production": "In-process C++ static evaluation library; no Python runtime invocation. Standalone legacy difference binary retained.",
+    "real_capture_or_long_clip_acceptance": false
+  },
+  "reference": {
+    "root": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+    "files_sha256": {
+      "scripts/eval/locomotion.py": "d48adbb6597a756c54d17fdb1293e897d681408aaef91457ba2aad4edc7ad6d1",
+      "scripts/eval/compare_dexterous_runs.py": "68c5a2c10eb4e517b8cf144aa30f174ebca0ca94d95f04ea9cf81dada0461c97",
+      "scripts/tools/check_certified_geometry.py": "0ab172016ccd786403ea7ce81459618d5990b911897789ea83e4b130d5163a32",
+      "extreme_motion_retargeting/eval/robot_model.py": "1b86f0e15fb78a15bce906fb02dfef816fabf65de3ab94ec5f18244d87b838c3",
+      "extreme_motion_retargeting/eval/formats.py": "b5cf0981e9c3c8a07d18800fe055fd932f31e0a04e48466e4954102c57ede73c",
+      "extreme_motion_retargeting/eval/locomotion.py": "eda08199c7eadef3cde57b6d9541fa89277887e2eec51c52b98fab8e0a84fb3e",
+      "extreme_motion_retargeting/eval/metrics.py": "196eb1010bf5d65750d84c3bcae365e7d01f5de97f81b315912cbdc9011e5f46",
+      "extreme_motion_retargeting/geometry/certified.py": "c7485877d2773ffbe800832f02aa27bfea3ec8171d0bf3e80d262850c002a940"
+    },
+    "scripts_modified": false
+  },
+  "environment": {
+    "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "JAX_PLATFORMS": "cpu",
+    "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+    "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/assets",
+    "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+    "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+    "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+    "EMR_DATA_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/data",
+    "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work",
+    "EMR_CACHE_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/cache"
+  },
+  "input_provenance": {
+    "files": [
+      {
+        "source": "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+        "sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3",
+        "operation": "First 16 frames of existing LAFAN1 SMPL-X dance source; static parameters unchanged."
+      },
+      {
+        "source": "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+        "sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3",
+        "operation": "Reference override fixture uses frames 16:32 under reference-alt/dance16.npz; deliberately distinct motion to detect ignored --reference-dir."
+      },
+      {
+        "source": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli/dance1_subject2.npz",
+        "sha256": "e45692b0981e57ec30864140838933568ae6e122230cb8ecb886fe50cd054202",
+        "operation": "Shared fixture is official LocomotionResult.to_retarget_result().save conversion of the 16-frame legacy fixture."
+      },
+      {
+        "source": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli/dance1_subject2.npz",
+        "sha256": "e45692b0981e57ec30864140838933568ae6e122230cb8ecb886fe50cd054202",
+        "operation": "First 16 output poses, source metadata redirected to matching short source; no pose/metric edits."
+      },
+      {
+        "source": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1b-cli-parity/python/grab_to_robot_hand/grab_runs_sharpa/s1_fixture.npz",
+        "sha256": "a549094ae6d9fd01f7ff391b59d3c7afb7f0372bf7db5fea80a3966c1e4968d7",
+        "operation": "Unmodified right-hand Sharpa run; left-hand output intentionally not mixed into right-hand objective."
+      },
+      {
+        "source": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1b-cli-parity/python/grab_to_robot_hand/grab_runs_sharpa/s1_fixture.json",
+        "sha256": "5842bdc97fce20be419722d4269e7111112a6c2c82c53fd37ca9dc38cf8230ed",
+        "operation": "Unmodified right-hand Sharpa run; left-hand output intentionally not mixed into right-hand objective."
+      }
+    ],
+    "limitations": [
+      "GRAB fixture has four subsampled frames and zero active contact anchors; no real-contact coverage claimed.",
+      "Existing batch1a GRAB locomotion metadata is unsupported by original eval; replaced by genuine SMPL-X source/result.",
+      "Original compare objective and feasible-box checks hardcode Sharpa; Dex5 runs are not compatible.",
+      "Subset contains the sole clip; its complement is empty and is checked as such."
+    ]
+  },
+  "build": {
+    "target_file": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/build-targets.json",
+    "targets": [
+      "htmr-emr-native",
+      "htmr-emr-eval",
+      "htmr-emr-hand-map",
+      "htmr-test-emr-bench-input",
+      "htmr-test-emr-bench-output",
+      "htmr-test-emr-bench-thumb",
+      "htmr-test-emr-bounds",
+      "htmr-test-emr-cavity-object-integration",
+      "htmr-test-emr-cavity-object-parts",
+      "htmr-test-emr-certified-geometry",
+      "htmr-test-emr-clusters",
+      "htmr-test-emr-dexterous-cli-options",
+      "htmr-test-emr-dexterous-converge",
+      "htmr-test-emr-dexterous-cost-geometry",
+      "htmr-test-emr-dexterous-cost-reference",
+      "htmr-test-emr-dexterous-cost-rows",
+      "htmr-test-emr-dexterous-hand-model",
+      "htmr-test-emr-dexterous-hand-reference",
+      "htmr-test-emr-dexterous-hand-sequence",
+      "htmr-test-emr-dexterous-prepared-reference",
+      "htmr-test-emr-dexterous-prepared-solver",
+      "htmr-test-emr-dexterous-schedule",
+      "htmr-test-emr-eval-compare",
+      "htmr-test-emr-eval-locomotion",
+      "htmr-test-emr-eval-robot-model",
+      "htmr-test-emr-filter-helpers",
+      "htmr-test-emr-filter-review",
+      "htmr-test-emr-hand-contact",
+      "htmr-test-emr-hand-contact-pipeline",
+      "htmr-test-emr-hand-contact-sources",
+      "htmr-test-emr-hand-geometry-reference",
+      "htmr-test-emr-hand-human-preparation",
+      "htmr-test-emr-hand-human-reference",
+      "htmr-test-emr-hand-human-surface",
+      "htmr-test-emr-hand-initializer-reference",
+      "htmr-test-emr-hand-labels",
+      "htmr-test-emr-hand-mirror",
+      "htmr-test-emr-hand-pair",
+      "htmr-test-emr-hand-pair-geometry",
+      "htmr-test-emr-hand-pipeline",
+      "htmr-test-emr-hand-polish",
+      "htmr-test-emr-hand-postprocess",
+      "htmr-test-emr-hand-production-geometry",
+      "htmr-test-emr-hand-production-reference",
+      "htmr-test-emr-hand-production-robot",
+      "htmr-test-emr-hand-window",
+      "htmr-test-emr-information-umr-coexist",
+      "htmr-test-emr-object-parts",
+      "htmr-test-emr-pseudo-object",
+      "htmr-test-emr-surface-information",
+      "htmr-test-emr-trajectory-filter",
+      "htmr-test-hoi-head-evaluator"
+    ],
+    "jobs": 4,
+    "exit_code": 0,
+    "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/final-build.log",
+    "sha256": "1f3c22cfbf297d16ac2a52736e5d2952357907827e02e7d8854136bd310afb36"
+  },
+  "ctest": {
+    "command": "ctest --test-dir /home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build --output-on-failure -R 'emr\\.(eval|certified|dexterous|locomotion|hoi_head_evaluator|hoi_head_compose)' -j4 --output-junit /home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/final-ctest.xml",
+    "count": 84,
+    "failures": 0,
+    "tests": [
+      {
+        "name": "emr.dexterous_cli_options",
+        "seconds": 0.339819
+      },
+      {
+        "name": "emr.dexterous_inprocess_help",
+        "seconds": 0.297361
+      },
+      {
+        "name": "emr.dexterous_bench_thumb_io",
+        "seconds": 0.284005
+      },
+      {
+        "name": "emr.dexterous_bench_output",
+        "seconds": 0.362852
+      },
+      {
+        "name": "emr.dexterous_bench_input",
+        "seconds": 1.03635
+      },
+      {
+        "name": "emr.dexterous_batch_cli",
+        "seconds": 32.9398
+      },
+      {
+        "name": "emr.dexterous_clusters",
+        "seconds": 0.00369294
+      },
+      {
+        "name": "emr.dexterous_bounds",
+        "seconds": 0.00382375
+      },
+      {
+        "name": "emr.dexterous_bimanual_geometry_byte_exact_reference",
+        "seconds": 0.00882588
+      },
+      {
+        "name": "emr.dexterous_converge_control",
+        "seconds": 0.00371453
+      },
+      {
+        "name": "emr.dexterous_schedule",
+        "seconds": 0.00473102
+      },
+      {
+        "name": "emr.dexterous_cost_rows_formula",
+        "seconds": 0.0039389
+      },
+      {
+        "name": "emr.dexterous_cost_rows_geometry",
+        "seconds": 0.00389884
+      },
+      {
+        "name": "emr.dexterous_cost_rows_reference",
+        "seconds": 0.0134199
+      },
+      {
+        "name": "emr.dexterous_cost_rows_byte_exact_reference",
+        "seconds": 0.00875062
+      },
+      {
+        "name": "emr.dexterous_cost_rows_eager_byte_exact_reference",
+        "seconds": 0.00826026
+      },
+      {
+        "name": "emr.dexterous_prepared_solver",
+        "seconds": 0.00484785
+      },
+      {
+        "name": "emr.dexterous_prepared_reference",
+        "seconds": 0.0133263
+      },
+      {
+        "name": "emr.dexterous_hand_model",
+        "seconds": 0.00382071
+      },
+      {
+        "name": "emr.dexterous_hand_chart_conversion",
+        "seconds": 0.00414958
+      },
+      {
+        "name": "emr.dexterous_sharpa_raw_control_flow",
+        "seconds": 0.16088
+      },
+      {
+        "name": "emr.dexterous_sharpa_raw_byte_exact_reference",
+        "seconds": 0.17227
+      },
+      {
+        "name": "emr.dexterous_production_geometry",
+        "seconds": 0.0128292
+      },
+      {
+        "name": "emr.dexterous_geometry_kernel_reference",
+        "seconds": 0.0191458
+      },
+      {
+        "name": "emr.dexterous_geometry_kernel_byte_exact_reference",
+        "seconds": 0.0230646
+      },
+      {
+        "name": "emr.dexterous_human_preparation",
+        "seconds": 0.271556
+      },
+      {
+        "name": "emr.dexterous_sharpa_production_geometry",
+        "seconds": 1.03555
+      },
+      {
+        "name": "emr.dexterous_sharpa_geometry_reference",
+        "seconds": 1.16892
+      },
+      {
+        "name": "emr.dexterous_sharpa_geometry_byte_exact_reference",
+        "seconds": 1.22734
+      },
+      {
+        "name": "emr.dexterous_human_preparation_reference",
+        "seconds": 1.28481
+      },
+      {
+        "name": "emr.dexterous_human_preparation_byte_exact_reference",
+        "seconds": 1.25586
+      },
+      {
+        "name": "emr.dexterous_human_initializer_byte_exact_reference",
+        "seconds": 1.27078
+      },
+      {
+        "name": "emr.dexterous_human_motion_raw_mapping",
+        "seconds": 2.41124
+      },
+      {
+        "name": "emr.dexterous_soma_raw_cli",
+        "seconds": 1.28246
+      },
+      {
+        "name": "emr.dexterous_smplx_surface_reference",
+        "seconds": 8.24816
+      },
+      {
+        "name": "emr.dexterous_smplx_surface_byte_exact_reference",
+        "seconds": 7.97563
+      },
+      {
+        "name": "emr.dexterous_flat_hand_labels_exact_reference",
+        "seconds": 0.312928
+      },
+      {
+        "name": "emr.dexterous_smplx_surface_flat_byte_exact_reference",
+        "seconds": 7.95849
+      },
+      {
+        "name": "emr.dexterous_smplx_surface_template_byte_exact_reference",
+        "seconds": 8.10733
+      },
+      {
+        "name": "emr.dexterous_contact_preparation_reference",
+        "seconds": 0.399502
+      },
+      {
+        "name": "emr.dexterous_contact_preparation_byte_exact_reference",
+        "seconds": 0.355863
+      },
+      {
+        "name": "emr.dexterous_contact_pipeline_reference",
+        "seconds": 0.438993
+      },
+      {
+        "name": "emr.dexterous_contact_pipeline_byte_exact_reference",
+        "seconds": 0.375069
+      },
+      {
+        "name": "emr.dexterous_contact_source_raw_mapping",
+        "seconds": 1.62408
+      },
+      {
+        "name": "emr.dexterous_contact_sources_reference",
+        "seconds": 0.359051
+      },
+      {
+        "name": "emr.dexterous_contact_sources_byte_exact_reference",
+        "seconds": 0.369339
+      },
+      {
+        "name": "emr.dexterous_pseudo_object_v1_byte_exact_reference",
+        "seconds": 0.173974
+      },
+      {
+        "name": "emr.dexterous_pseudo_object_v2_byte_exact_reference",
+        "seconds": 0.42177
+      },
+      {
+        "name": "emr.dexterous_filter_review_byte_exact_reference",
+        "seconds": 0.144924
+      },
+      {
+        "name": "emr.dexterous_object_parts_byte_exact_reference",
+        "seconds": 1.52318
+      },
+      {
+        "name": "emr.dexterous_object_parts_convex_byte_exact_reference",
+        "seconds": 0.0422481
+      },
+      {
+        "name": "emr.dexterous_cavity_parts_byte_exact_reference",
+        "seconds": 0.13846
+      },
+      {
+        "name": "emr.dexterous_cavity_surface_byte_exact_reference",
+        "seconds": 0.0750506
+      },
+      {
+        "name": "emr.dexterous_cavity_object_integration_byte_exact_reference",
+        "seconds": 0.0755456
+      },
+      {
+        "name": "emr.dexterous_cavity_raw_cube_byte_exact_reference",
+        "seconds": 0.282561
+      },
+      {
+        "name": "emr.dexterous_left_robot_byte_exact_reference",
+        "seconds": 0.290355
+      },
+      {
+        "name": "emr.dexterous_bimanual_synthetic_integration",
+        "seconds": 23.1379
+      },
+      {
+        "name": "emr.dexterous_hand_window_replay",
+        "seconds": 0.59829
+      },
+      {
+        "name": "emr.dexterous_hand_pipeline_synthetic_integration",
+        "seconds": 8.55373
+      },
+      {
+        "name": "emr.dexterous_hand_polish_byte_exact_reference",
+        "seconds": 0.211615
+      },
+      {
+        "name": "emr.dexterous_output_filter_byte_exact_reference",
+        "seconds": 0.0558731
+      },
+      {
+        "name": "emr.dexterous_filter_helpers_byte_exact_reference",
+        "seconds": 0.793507
+      },
+      {
+        "name": "emr.dexterous_trajectory_filter_byte_exact_reference",
+        "seconds": 0.074225
+      },
+      {
+        "name": "emr.dexterous_surface_information_exact",
+        "seconds": 0.0502425
+      },
+      {
+        "name": "emr.dexterous_surface_information_extended_exact",
+        "seconds": 0.0558256
+      },
+      {
+        "name": "emr.dexterous_surface_information_umr_env_independent",
+        "seconds": 0.0470173
+      },
+      {
+        "name": "emr.dexterous_information_umr_coexist_umr-first",
+        "seconds": 0.0822387
+      },
+      {
+        "name": "emr.dexterous_information_umr_coexist_emr-first",
+        "seconds": 0.248591
+      },
+      {
+        "name": "emr.hoi_head_evaluator_exact",
+        "seconds": 0.329581
+      },
+      {
+        "name": "emr.hoi_head_evaluator_visual_exact",
+        "seconds": 0.340984
+      },
+      {
+        "name": "emr.hoi_head_compose_exact",
+        "seconds": 3.11192
+      },
+      {
+        "name": "emr.hoi_head_compose_slabs_exact",
+        "seconds": 1.45213
+      },
+      {
+        "name": "emr.hoi_head_compose_urdf_exact",
+        "seconds": 0.274649
+      },
+      {
+        "name": "emr.eval_locomotion_help",
+        "seconds": 0.31183
+      },
+      {
+        "name": "emr.eval_compare-dexterous_help",
+        "seconds": 0.307058
+      },
+      {
+        "name": "emr.eval_compare_dexterous_runs_help",
+        "seconds": 0.257313
+      },
+      {
+        "name": "emr.certified_geometry_help",
+        "seconds": 0.327952
+      },
+      {
+        "name": "emr.eval_locomotion_metrics",
+        "seconds": 0.245687
+      },
+      {
+        "name": "emr.eval_compare_dexterous_kernels",
+        "seconds": 0.291201
+      },
+      {
+        "name": "emr.certified_geometry_kernels",
+        "seconds": 0.352796
+      },
+      {
+        "name": "emr.eval_parity_comparator",
+        "seconds": 0.146543
+      },
+      {
+        "name": "emr.eval_robot_model_reference",
+        "seconds": 1.71095
+      },
+      {
+        "name": "emr.eval_cli_parity",
+        "seconds": 24.3136
+      },
+      {
+        "name": "emr.certified_geometry_uncached_cli",
+        "seconds": 3.46184
+      }
+    ],
+    "xml": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/final-ctest.xml",
+    "sha256": "72c1b5ea4a20a099d4432334b057ada5bfb22317bda925516355ba226f80df95"
+  },
+  "comparison": {
+    "absolute_tolerance": 0.0001,
+    "relative_tolerance": 0,
+    "policy": "Exact key/shape/dtype/non-finite masks. No metric normalization or timing-input exclusions. Markdown nonnumeric text and numeric-token structure exact, numeric tokens atol=1e-4; certified stdout skips only wall-duration table rows.",
+    "statistics": {
+      "numeric_count": 2975,
+      "finite_pair_count": 2717,
+      "exact_count": 2736,
+      "exact_ratio": 0.9196638655462185,
+      "sum_abs_error": 4.903606298542072e-12,
+      "max_abs_error": 2.1848842179927885e-13,
+      "mean_abs_error": 1.8047870071925182e-15,
+      "above_tolerance_count": 0,
+      "python_nonfinite_count": 258,
+      "native_nonfinite_count": 258,
+      "nonfinite_mask_mismatch_fields": 0,
+      "shape_mismatch_fields": 0
+    },
+    "excluded_durations": [
+      {
+        "path": "/eval_s",
+        "python": 1.921250760089606,
+        "native": 1.853079268,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/eval_s",
+        "python": 1.8582872649421915,
+        "native": 1.862987104,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/eval_s",
+        "python": 2.0670534430537373,
+        "native": 1.837982262,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/s1_fixture/load_s",
+        "python": 0.040143226040527225,
+        "native": 0.04906104,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/s1_fixture/extract_s",
+        "python": 0.002054666983895004,
+        "native": 0.000430922,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/s1_fixture/score_s/contact_frax",
+        "python": 0.6294558549998328,
+        "native": 0.002293265,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/s1_fixture/score_s/contact_surface",
+        "python": 0.0066100460244342685,
+        "native": 0.001988583,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/s1_fixture/load_s",
+        "python": 0.0349511259701103,
+        "native": 0.049607,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/s1_fixture/extract_s",
+        "python": 0.00202827004250139,
+        "native": 2.736138537,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/s1_fixture/score_s/contact_frax",
+        "python": 0.6272589809959754,
+        "native": 0.002583826,
+        "reason": "fresh wall-clock measurement"
+      },
+      {
+        "path": "/s1_fixture/score_s/contact_surface",
+        "python": 0.00706367299426347,
+        "native": 0.002343909,
+        "reason": "fresh wall-clock measurement"
+      }
+    ],
+    "aggregation_scope": "JSON numeric leaves, NPZ numeric elements, and Markdown numeric tokens; separately serialized representations are counted separately; booleans and text are checked exactly but excluded from numeric aggregates.",
+    "exact_ratio_definition": "Equal numeric values including matching NaNs and same-sign infinities; not bit exact. Empty counts have null ratios. Error statistics use finite pairs only.",
+    "cases": {
+      "locomotion": {
+        "status": "pass",
+        "statistics": {
+          "numeric_count": 316,
+          "finite_pair_count": 316,
+          "exact_count": 257,
+          "exact_ratio": 0.8132911392405063,
+          "sum_abs_error": 1.4312721743469509e-12,
+          "max_abs_error": 2.1848842179927885e-13,
+          "mean_abs_error": 4.529342323882756e-15,
+          "above_tolerance_count": 0,
+          "python_nonfinite_count": 0,
+          "native_nonfinite_count": 0,
+          "nonfinite_mask_mismatch_fields": 0,
+          "shape_mismatch_fields": 0
+        },
+        "same_argv": [
+          "--run",
+          "dance=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/locomotion",
+          "--clips",
+          "dance16",
+          "--out",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/locomotion"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "python_exit": 0,
+        "native_exit": 0,
+        "artifacts": {
+          "locomotion/eval.json": {
+            "excluded_durations": [
+              {
+                "path": "/eval_s",
+                "python": 1.921250760089606,
+                "native": 1.853079268,
+                "reason": "fresh wall-clock measurement"
+              }
+            ],
+            "statistics": {
+              "numeric_count": 241,
+              "finite_pair_count": 241,
+              "exact_count": 182,
+              "exact_ratio": 0.7551867219917012,
+              "sum_abs_error": 1.4312721743469509e-12,
+              "max_abs_error": 2.1848842179927885e-13,
+              "mean_abs_error": 5.93888869023631e-15,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "schema_check_count": 39,
+            "schema_mismatches": {},
+            "numeric_field_count": 241,
+            "nonzero_numeric_errors": {
+              "/extra/dance/dance16/limb_err_deg/l_shank": {
+                "max_abs_error": 4.440892098500626e-14,
+                "mean_abs_error": 4.440892098500626e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/l_thigh": {
+                "max_abs_error": 1.5987211554602254e-14,
+                "mean_abs_error": 1.5987211554602254e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/l_upper_arm": {
+                "max_abs_error": 3.552713678800501e-15,
+                "mean_abs_error": 3.552713678800501e-15,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/r_forearm": {
+                "max_abs_error": 3.5083047578154947e-14,
+                "mean_abs_error": 3.5083047578154947e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/r_thigh": {
+                "max_abs_error": 1.0658141036401503e-14,
+                "mean_abs_error": 1.0658141036401503e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/r_upper_arm": {
+                "max_abs_error": 2.1316282072803006e-14,
+                "mean_abs_error": 2.1316282072803006e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/spine": {
+                "max_abs_error": 1.990074771640593e-13,
+                "mean_abs_error": 1.990074771640593e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_skate_human_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_skate_joint_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_skate_robot_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/ee_err_m": {
+                "max_abs_error": 3.469446951953614e-18,
+                "mean_abs_error": 3.469446951953614e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/ee_err_p99_m": {
+                "max_abs_error": 2.7755575615628914e-17,
+                "mean_abs_error": 2.7755575615628914e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/heading_err_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/heading_offset_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_fast_deg": {
+                "max_abs_error": 3.6415315207705135e-14,
+                "mean_abs_error": 3.6415315207705135e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_forearm_deg": {
+                "max_abs_error": 1.687538997430238e-14,
+                "mean_abs_error": 1.687538997430238e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_mean_deg": {
+                "max_abs_error": 3.375077994860476e-14,
+                "mean_abs_error": 3.375077994860476e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_p99_deg": {
+                "max_abs_error": 8.881784197001252e-15,
+                "mean_abs_error": 8.881784197001252e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_shank_deg": {
+                "max_abs_error": 2.220446049250313e-14,
+                "mean_abs_error": 2.220446049250313e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_spine_deg": {
+                "max_abs_error": 1.990074771640593e-13,
+                "mean_abs_error": 1.990074771640593e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_thigh_deg": {
+                "max_abs_error": 3.552713678800501e-15,
+                "mean_abs_error": 3.552713678800501e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_upper_arm_deg": {
+                "max_abs_error": 1.2434497875801753e-14,
+                "mean_abs_error": 1.2434497875801753e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/lit_g_mpjpe_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_ang_jerk_rms": {
+                "max_abs_error": 1.509903313490213e-14,
+                "mean_abs_error": 1.509903313490213e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_rot_err_deg": {
+                "max_abs_error": 2.1848842179927885e-13,
+                "mean_abs_error": 2.1848842179927885e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_xy_shape_err_mean_m": {
+                "max_abs_error": 2.710505431213761e-20,
+                "mean_abs_error": 2.710505431213761e-20,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/skate_robot_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/ee_err_m": {
+                "max_abs_error": 3.469446951953614e-18,
+                "mean_abs_error": 3.469446951953614e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/heading_err_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/limb_err_mean_deg": {
+                "max_abs_error": 3.375077994860476e-14,
+                "mean_abs_error": 3.375077994860476e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/limb_err_p99_deg": {
+                "max_abs_error": 8.881784197001252e-15,
+                "mean_abs_error": 8.881784197001252e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/lit_g_mpjpe_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/root_rot_err_deg": {
+                "max_abs_error": 2.1848842179927885e-13,
+                "mean_abs_error": 2.1848842179927885e-13,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/root_xy_shape_err_mean_m": {
+                "max_abs_error": 2.710505431213761e-20,
+                "mean_abs_error": 2.710505431213761e-20,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/ee_err_m": {
+                "max_abs_error": 3.469446951953614e-18,
+                "mean_abs_error": 3.469446951953614e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/heading_err_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/limb_err_mean_deg": {
+                "max_abs_error": 3.375077994860476e-14,
+                "mean_abs_error": 3.375077994860476e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/limb_err_p99_deg": {
+                "max_abs_error": 8.881784197001252e-15,
+                "mean_abs_error": 8.881784197001252e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/lit_g_mpjpe_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/root_rot_err_deg": {
+                "max_abs_error": 2.1848842179927885e-13,
+                "mean_abs_error": 2.1848842179927885e-13,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/root_xy_shape_err_mean_m": {
+                "max_abs_error": 2.710505431213761e-20,
+                "mean_abs_error": 2.710505431213761e-20,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              }
+            }
+          },
+          "locomotion/eval.md": {
+            "kind": "markdown",
+            "byte_exact": true,
+            "python_bytes": 2644,
+            "native_bytes": 2644,
+            "nonnumeric_text_equal": true,
+            "number_count_equal": true,
+            "number_structure_equal": true,
+            "python_number_count": 75,
+            "native_number_count": 75,
+            "statistics": {
+              "numeric_count": 75,
+              "finite_pair_count": 75,
+              "exact_count": 75,
+              "exact_ratio": 1.0,
+              "sum_abs_error": 0.0,
+              "max_abs_error": 0.0,
+              "mean_abs_error": 0.0,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "within_tolerance": true,
+            "numeric_field_count": 75,
+            "nonzero_numeric_errors": {}
+          }
+        }
+      },
+      "locomotion-reference": {
+        "status": "pass",
+        "statistics": {
+          "numeric_count": 316,
+          "finite_pair_count": 316,
+          "exact_count": 260,
+          "exact_ratio": 0.8227848101265823,
+          "sum_abs_error": 6.081336606164611e-13,
+          "max_abs_error": 1.2212453270876722e-13,
+          "mean_abs_error": 1.924473609545763e-15,
+          "above_tolerance_count": 0,
+          "python_nonfinite_count": 0,
+          "native_nonfinite_count": 0,
+          "nonfinite_mask_mismatch_fields": 0,
+          "shape_mismatch_fields": 0
+        },
+        "same_argv": [
+          "--run",
+          "dance=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/locomotion",
+          "--reference-dir",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/data/reference-alt",
+          "--body-models",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "--title",
+          "Alternate reference evaluation",
+          "--out",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/locomotion-reference"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "python_exit": 0,
+        "native_exit": 0,
+        "artifacts": {
+          "locomotion-reference/eval.json": {
+            "excluded_durations": [
+              {
+                "path": "/eval_s",
+                "python": 1.8582872649421915,
+                "native": 1.862987104,
+                "reason": "fresh wall-clock measurement"
+              }
+            ],
+            "statistics": {
+              "numeric_count": 241,
+              "finite_pair_count": 241,
+              "exact_count": 185,
+              "exact_ratio": 0.7676348547717843,
+              "sum_abs_error": 6.081336606164611e-13,
+              "max_abs_error": 1.2212453270876722e-13,
+              "mean_abs_error": 2.523376185130544e-15,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "schema_check_count": 39,
+            "schema_mismatches": {},
+            "numeric_field_count": 241,
+            "nonzero_numeric_errors": {
+              "/extra/dance/dance16/limb_err_deg/l_forearm": {
+                "max_abs_error": 1.0658141036401503e-14,
+                "mean_abs_error": 1.0658141036401503e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/l_shank": {
+                "max_abs_error": 1.021405182655144e-14,
+                "mean_abs_error": 1.021405182655144e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/l_thigh": {
+                "max_abs_error": 1.2434497875801753e-14,
+                "mean_abs_error": 1.2434497875801753e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/l_upper_arm": {
+                "max_abs_error": 1.2434497875801753e-14,
+                "mean_abs_error": 1.2434497875801753e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/r_forearm": {
+                "max_abs_error": 1.3766765505351941e-14,
+                "mean_abs_error": 1.3766765505351941e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/r_shank": {
+                "max_abs_error": 2.6645352591003757e-15,
+                "mean_abs_error": 2.6645352591003757e-15,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/r_thigh": {
+                "max_abs_error": 3.552713678800501e-15,
+                "mean_abs_error": 3.552713678800501e-15,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/r_upper_arm": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/extra/dance/dance16/limb_err_deg/spine": {
+                "max_abs_error": 1.2212453270876722e-13,
+                "mean_abs_error": 1.2212453270876722e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_skate_human_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_skate_joint_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_skate_robot_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/heading_err_deg": {
+                "max_abs_error": 8.881784197001252e-16,
+                "mean_abs_error": 8.881784197001252e-16,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/heading_offset_deg": {
+                "max_abs_error": 8.881784197001252e-16,
+                "mean_abs_error": 8.881784197001252e-16,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_fast_deg": {
+                "max_abs_error": 3.9968028886505635e-14,
+                "mean_abs_error": 3.9968028886505635e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_forearm_deg": {
+                "max_abs_error": 1.1546319456101628e-14,
+                "mean_abs_error": 1.1546319456101628e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_mean_deg": {
+                "max_abs_error": 1.1546319456101628e-14,
+                "mean_abs_error": 1.1546319456101628e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_p99_deg": {
+                "max_abs_error": 2.3092638912203256e-14,
+                "mean_abs_error": 2.3092638912203256e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_shank_deg": {
+                "max_abs_error": 3.9968028886505635e-15,
+                "mean_abs_error": 3.9968028886505635e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_spine_deg": {
+                "max_abs_error": 1.2212453270876722e-13,
+                "mean_abs_error": 1.2212453270876722e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_thigh_deg": {
+                "max_abs_error": 5.329070518200751e-15,
+                "mean_abs_error": 5.329070518200751e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_upper_arm_deg": {
+                "max_abs_error": 7.105427357601002e-15,
+                "mean_abs_error": 7.105427357601002e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/lit_g_mpjpe_m": {
+                "max_abs_error": 1.3877787807814457e-17,
+                "mean_abs_error": 1.3877787807814457e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_ang_jerk_rms": {
+                "max_abs_error": 1.509903313490213e-14,
+                "mean_abs_error": 1.509903313490213e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_rot_err_deg": {
+                "max_abs_error": 3.3306690738754696e-14,
+                "mean_abs_error": 3.3306690738754696e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_travel_scale": {
+                "max_abs_error": 1.3877787807814457e-17,
+                "mean_abs_error": 1.3877787807814457e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_xy_err_mean_m": {
+                "max_abs_error": 1.734723475976807e-18,
+                "mean_abs_error": 1.734723475976807e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/skate_robot_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/heading_err_deg": {
+                "max_abs_error": 8.881784197001252e-16,
+                "mean_abs_error": 8.881784197001252e-16,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/limb_err_mean_deg": {
+                "max_abs_error": 1.1546319456101628e-14,
+                "mean_abs_error": 1.1546319456101628e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/limb_err_p99_deg": {
+                "max_abs_error": 2.3092638912203256e-14,
+                "mean_abs_error": 2.3092638912203256e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/lit_g_mpjpe_m": {
+                "max_abs_error": 1.3877787807814457e-17,
+                "mean_abs_error": 1.3877787807814457e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/root_rot_err_deg": {
+                "max_abs_error": 3.3306690738754696e-14,
+                "mean_abs_error": 3.3306690738754696e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/heading_err_deg": {
+                "max_abs_error": 8.881784197001252e-16,
+                "mean_abs_error": 8.881784197001252e-16,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/limb_err_mean_deg": {
+                "max_abs_error": 1.1546319456101628e-14,
+                "mean_abs_error": 1.1546319456101628e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/limb_err_p99_deg": {
+                "max_abs_error": 2.3092638912203256e-14,
+                "mean_abs_error": 2.3092638912203256e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/lit_g_mpjpe_m": {
+                "max_abs_error": 1.3877787807814457e-17,
+                "mean_abs_error": 1.3877787807814457e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/root_rot_err_deg": {
+                "max_abs_error": 3.3306690738754696e-14,
+                "mean_abs_error": 3.3306690738754696e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/dance/summary_frame_weighted/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              }
+            }
+          },
+          "locomotion-reference/eval.md": {
+            "kind": "markdown",
+            "byte_exact": true,
+            "python_bytes": 2641,
+            "native_bytes": 2641,
+            "nonnumeric_text_equal": true,
+            "number_count_equal": true,
+            "number_structure_equal": true,
+            "python_number_count": 75,
+            "native_number_count": 75,
+            "statistics": {
+              "numeric_count": 75,
+              "finite_pair_count": 75,
+              "exact_count": 75,
+              "exact_ratio": 1.0,
+              "sum_abs_error": 0.0,
+              "max_abs_error": 0.0,
+              "mean_abs_error": 0.0,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "within_tolerance": true,
+            "numeric_field_count": 75,
+            "nonzero_numeric_errors": {}
+          }
+        }
+      },
+      "locomotion-multi-shared": {
+        "status": "pass",
+        "statistics": {
+          "numeric_count": 628,
+          "finite_pair_count": 628,
+          "exact_count": 510,
+          "exact_ratio": 0.8121019108280255,
+          "sum_abs_error": 2.8625443486939017e-12,
+          "max_abs_error": 2.1848842179927885e-13,
+          "mean_abs_error": 4.558191638047614e-15,
+          "above_tolerance_count": 0,
+          "python_nonfinite_count": 0,
+          "native_nonfinite_count": 0,
+          "nonfinite_mask_mismatch_fields": 0,
+          "shape_mismatch_fields": 0
+        },
+        "same_argv": [
+          "--run",
+          "legacy=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/locomotion",
+          "--run",
+          "shared=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/locomotion-shared",
+          "--clips",
+          "dance16",
+          "--out",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/locomotion-multi-shared"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "python_exit": 0,
+        "native_exit": 0,
+        "artifacts": {
+          "locomotion-multi-shared/eval.json": {
+            "excluded_durations": [
+              {
+                "path": "/eval_s",
+                "python": 2.0670534430537373,
+                "native": 1.837982262,
+                "reason": "fresh wall-clock measurement"
+              }
+            ],
+            "statistics": {
+              "numeric_count": 482,
+              "finite_pair_count": 482,
+              "exact_count": 364,
+              "exact_ratio": 0.7551867219917012,
+              "sum_abs_error": 2.8625443486939017e-12,
+              "max_abs_error": 2.1848842179927885e-13,
+              "mean_abs_error": 5.93888869023631e-15,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "schema_check_count": 74,
+            "schema_mismatches": {},
+            "numeric_field_count": 482,
+            "nonzero_numeric_errors": {
+              "/extra/legacy/dance16/limb_err_deg/l_shank": {
+                "max_abs_error": 4.440892098500626e-14,
+                "mean_abs_error": 4.440892098500626e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/legacy/dance16/limb_err_deg/l_thigh": {
+                "max_abs_error": 1.5987211554602254e-14,
+                "mean_abs_error": 1.5987211554602254e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/legacy/dance16/limb_err_deg/l_upper_arm": {
+                "max_abs_error": 3.552713678800501e-15,
+                "mean_abs_error": 3.552713678800501e-15,
+                "above_tolerance_count": 0
+              },
+              "/extra/legacy/dance16/limb_err_deg/r_forearm": {
+                "max_abs_error": 3.5083047578154947e-14,
+                "mean_abs_error": 3.5083047578154947e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/legacy/dance16/limb_err_deg/r_thigh": {
+                "max_abs_error": 1.0658141036401503e-14,
+                "mean_abs_error": 1.0658141036401503e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/legacy/dance16/limb_err_deg/r_upper_arm": {
+                "max_abs_error": 2.1316282072803006e-14,
+                "mean_abs_error": 2.1316282072803006e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/legacy/dance16/limb_err_deg/spine": {
+                "max_abs_error": 1.990074771640593e-13,
+                "mean_abs_error": 1.990074771640593e-13,
+                "above_tolerance_count": 0
+              },
+              "/extra/shared/dance16/limb_err_deg/l_shank": {
+                "max_abs_error": 4.440892098500626e-14,
+                "mean_abs_error": 4.440892098500626e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/shared/dance16/limb_err_deg/l_thigh": {
+                "max_abs_error": 1.5987211554602254e-14,
+                "mean_abs_error": 1.5987211554602254e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/shared/dance16/limb_err_deg/l_upper_arm": {
+                "max_abs_error": 3.552713678800501e-15,
+                "mean_abs_error": 3.552713678800501e-15,
+                "above_tolerance_count": 0
+              },
+              "/extra/shared/dance16/limb_err_deg/r_forearm": {
+                "max_abs_error": 3.5083047578154947e-14,
+                "mean_abs_error": 3.5083047578154947e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/shared/dance16/limb_err_deg/r_thigh": {
+                "max_abs_error": 1.0658141036401503e-14,
+                "mean_abs_error": 1.0658141036401503e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/shared/dance16/limb_err_deg/r_upper_arm": {
+                "max_abs_error": 2.1316282072803006e-14,
+                "mean_abs_error": 2.1316282072803006e-14,
+                "above_tolerance_count": 0
+              },
+              "/extra/shared/dance16/limb_err_deg/spine": {
+                "max_abs_error": 1.990074771640593e-13,
+                "mean_abs_error": 1.990074771640593e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_skate_human_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_skate_joint_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/bench_skate_robot_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/ee_err_m": {
+                "max_abs_error": 3.469446951953614e-18,
+                "mean_abs_error": 3.469446951953614e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/ee_err_p99_m": {
+                "max_abs_error": 2.7755575615628914e-17,
+                "mean_abs_error": 2.7755575615628914e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/heading_err_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/heading_offset_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_fast_deg": {
+                "max_abs_error": 3.6415315207705135e-14,
+                "mean_abs_error": 3.6415315207705135e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_forearm_deg": {
+                "max_abs_error": 1.687538997430238e-14,
+                "mean_abs_error": 1.687538997430238e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_mean_deg": {
+                "max_abs_error": 3.375077994860476e-14,
+                "mean_abs_error": 3.375077994860476e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_p99_deg": {
+                "max_abs_error": 8.881784197001252e-15,
+                "mean_abs_error": 8.881784197001252e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_shank_deg": {
+                "max_abs_error": 2.220446049250313e-14,
+                "mean_abs_error": 2.220446049250313e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_spine_deg": {
+                "max_abs_error": 1.990074771640593e-13,
+                "mean_abs_error": 1.990074771640593e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_thigh_deg": {
+                "max_abs_error": 3.552713678800501e-15,
+                "mean_abs_error": 3.552713678800501e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/limb_err_upper_arm_deg": {
+                "max_abs_error": 1.2434497875801753e-14,
+                "mean_abs_error": 1.2434497875801753e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/lit_g_mpjpe_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_ang_jerk_rms": {
+                "max_abs_error": 1.509903313490213e-14,
+                "mean_abs_error": 1.509903313490213e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_rot_err_deg": {
+                "max_abs_error": 2.1848842179927885e-13,
+                "mean_abs_error": 2.1848842179927885e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/root_xy_shape_err_mean_m": {
+                "max_abs_error": 2.710505431213761e-20,
+                "mean_abs_error": 2.710505431213761e-20,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/0/skate_robot_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/bench_skate_human_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/bench_skate_joint_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/bench_skate_robot_mps": {
+                "max_abs_error": 6.505213034913027e-19,
+                "mean_abs_error": 6.505213034913027e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/ee_err_m": {
+                "max_abs_error": 3.469446951953614e-18,
+                "mean_abs_error": 3.469446951953614e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/ee_err_p99_m": {
+                "max_abs_error": 2.7755575615628914e-17,
+                "mean_abs_error": 2.7755575615628914e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/heading_err_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/heading_offset_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/limb_err_fast_deg": {
+                "max_abs_error": 3.6415315207705135e-14,
+                "mean_abs_error": 3.6415315207705135e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/limb_err_forearm_deg": {
+                "max_abs_error": 1.687538997430238e-14,
+                "mean_abs_error": 1.687538997430238e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/limb_err_mean_deg": {
+                "max_abs_error": 3.375077994860476e-14,
+                "mean_abs_error": 3.375077994860476e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/limb_err_p99_deg": {
+                "max_abs_error": 8.881784197001252e-15,
+                "mean_abs_error": 8.881784197001252e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/limb_err_shank_deg": {
+                "max_abs_error": 2.220446049250313e-14,
+                "mean_abs_error": 2.220446049250313e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/limb_err_spine_deg": {
+                "max_abs_error": 1.990074771640593e-13,
+                "mean_abs_error": 1.990074771640593e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/limb_err_thigh_deg": {
+                "max_abs_error": 3.552713678800501e-15,
+                "mean_abs_error": 3.552713678800501e-15,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/limb_err_upper_arm_deg": {
+                "max_abs_error": 1.2434497875801753e-14,
+                "mean_abs_error": 1.2434497875801753e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/lit_g_mpjpe_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/root_ang_jerk_rms": {
+                "max_abs_error": 1.509903313490213e-14,
+                "mean_abs_error": 1.509903313490213e-14,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/root_rot_err_deg": {
+                "max_abs_error": 2.1848842179927885e-13,
+                "mean_abs_error": 2.1848842179927885e-13,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/root_xy_shape_err_mean_m": {
+                "max_abs_error": 2.710505431213761e-20,
+                "mean_abs_error": 2.710505431213761e-20,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/rows/1/skate_robot_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/ee_err_m": {
+                "max_abs_error": 3.469446951953614e-18,
+                "mean_abs_error": 3.469446951953614e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/heading_err_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/limb_err_mean_deg": {
+                "max_abs_error": 3.375077994860476e-14,
+                "mean_abs_error": 3.375077994860476e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/limb_err_p99_deg": {
+                "max_abs_error": 8.881784197001252e-15,
+                "mean_abs_error": 8.881784197001252e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/lit_g_mpjpe_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/root_rot_err_deg": {
+                "max_abs_error": 2.1848842179927885e-13,
+                "mean_abs_error": 2.1848842179927885e-13,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/root_xy_shape_err_mean_m": {
+                "max_abs_error": 2.710505431213761e-20,
+                "mean_abs_error": 2.710505431213761e-20,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/ee_err_m": {
+                "max_abs_error": 3.469446951953614e-18,
+                "mean_abs_error": 3.469446951953614e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/heading_err_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/limb_err_mean_deg": {
+                "max_abs_error": 3.375077994860476e-14,
+                "mean_abs_error": 3.375077994860476e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/limb_err_p99_deg": {
+                "max_abs_error": 8.881784197001252e-15,
+                "mean_abs_error": 8.881784197001252e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/lit_g_mpjpe_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/root_rot_err_deg": {
+                "max_abs_error": 2.1848842179927885e-13,
+                "mean_abs_error": 2.1848842179927885e-13,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/root_xy_shape_err_mean_m": {
+                "max_abs_error": 2.710505431213761e-20,
+                "mean_abs_error": 2.710505431213761e-20,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/legacy/summary_frame_weighted/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/ee_err_m": {
+                "max_abs_error": 3.469446951953614e-18,
+                "mean_abs_error": 3.469446951953614e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/heading_err_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/limb_err_mean_deg": {
+                "max_abs_error": 3.375077994860476e-14,
+                "mean_abs_error": 3.375077994860476e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/limb_err_p99_deg": {
+                "max_abs_error": 8.881784197001252e-15,
+                "mean_abs_error": 8.881784197001252e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/lit_g_mpjpe_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/root_rot_err_deg": {
+                "max_abs_error": 2.1848842179927885e-13,
+                "mean_abs_error": 2.1848842179927885e-13,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/root_xy_shape_err_mean_m": {
+                "max_abs_error": 2.710505431213761e-20,
+                "mean_abs_error": 2.710505431213761e-20,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/bench_float_mean_m": {
+                "max_abs_error": 5.421010862427522e-19,
+                "mean_abs_error": 5.421010862427522e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/ee_err_m": {
+                "max_abs_error": 3.469446951953614e-18,
+                "mean_abs_error": 3.469446951953614e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/ee_foot_err_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/float_mean_m": {
+                "max_abs_error": 2.168404344971009e-19,
+                "mean_abs_error": 2.168404344971009e-19,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/heading_err_deg": {
+                "max_abs_error": 1.5890067039947553e-15,
+                "mean_abs_error": 1.5890067039947553e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/jjerk_rms": {
+                "max_abs_error": 1.7763568394002505e-15,
+                "mean_abs_error": 1.7763568394002505e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/limb_err_mean_deg": {
+                "max_abs_error": 3.375077994860476e-14,
+                "mean_abs_error": 3.375077994860476e-14,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/limb_err_p99_deg": {
+                "max_abs_error": 8.881784197001252e-15,
+                "mean_abs_error": 8.881784197001252e-15,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/lit_g_mpjpe_m": {
+                "max_abs_error": 6.938893903907228e-18,
+                "mean_abs_error": 6.938893903907228e-18,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/root_rot_err_deg": {
+                "max_abs_error": 2.1848842179927885e-13,
+                "mean_abs_error": 2.1848842179927885e-13,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/root_xy_shape_err_mean_m": {
+                "max_abs_error": 2.710505431213761e-20,
+                "mean_abs_error": 2.710505431213761e-20,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/skate_human_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              },
+              "/runs/shared/summary_frame_weighted/skate_joint_mps": {
+                "max_abs_error": 7.676151381197371e-17,
+                "mean_abs_error": 7.676151381197371e-17,
+                "above_tolerance_count": 0
+              }
+            }
+          },
+          "locomotion-multi-shared/eval.md": {
+            "kind": "markdown",
+            "byte_exact": true,
+            "python_bytes": 3250,
+            "native_bytes": 3250,
+            "nonnumeric_text_equal": true,
+            "number_count_equal": true,
+            "number_structure_equal": true,
+            "python_number_count": 146,
+            "native_number_count": 146,
+            "statistics": {
+              "numeric_count": 146,
+              "finite_pair_count": 146,
+              "exact_count": 146,
+              "exact_ratio": 1.0,
+              "sum_abs_error": 0.0,
+              "max_abs_error": 0.0,
+              "mean_abs_error": 0.0,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "within_tolerance": true,
+            "numeric_field_count": 146,
+            "nonzero_numeric_errors": {}
+          }
+        }
+      },
+      "compare": {
+        "status": "pass",
+        "statistics": {
+          "numeric_count": 304,
+          "finite_pair_count": 175,
+          "exact_count": 304,
+          "exact_ratio": 1.0,
+          "sum_abs_error": 0.0,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "above_tolerance_count": 0,
+          "python_nonfinite_count": 129,
+          "native_nonfinite_count": 129,
+          "nonfinite_mask_mismatch_fields": 0,
+          "shape_mismatch_fields": 0
+        },
+        "same_argv": [
+          "--run",
+          "frax=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/hand:contact_frax",
+          "--run",
+          "surface=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/hand:contact_surface",
+          "--run",
+          "mesh=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/hand:interaction_mesh",
+          "--subset",
+          "fixture=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/subset.json",
+          "--out",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/compare"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "python_exit": 0,
+        "native_exit": 0,
+        "artifacts": {
+          "compare.json": {
+            "excluded_durations": [],
+            "statistics": {
+              "numeric_count": 257,
+              "finite_pair_count": 128,
+              "exact_count": 257,
+              "exact_ratio": 1.0,
+              "sum_abs_error": 0.0,
+              "max_abs_error": 0.0,
+              "mean_abs_error": 0.0,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 129,
+              "native_nonfinite_count": 129,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "schema_check_count": 57,
+            "schema_mismatches": {},
+            "numeric_field_count": 257,
+            "nonzero_numeric_errors": {}
+          },
+          "compare.md": {
+            "kind": "markdown",
+            "byte_exact": true,
+            "python_bytes": 2212,
+            "native_bytes": 2212,
+            "nonnumeric_text_equal": true,
+            "number_count_equal": true,
+            "number_structure_equal": true,
+            "python_number_count": 47,
+            "native_number_count": 47,
+            "statistics": {
+              "numeric_count": 47,
+              "finite_pair_count": 47,
+              "exact_count": 47,
+              "exact_ratio": 1.0,
+              "sum_abs_error": 0.0,
+              "max_abs_error": 0.0,
+              "mean_abs_error": 0.0,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "within_tolerance": true,
+            "numeric_field_count": 47,
+            "nonzero_numeric_errors": {}
+          }
+        }
+      },
+      "objective": {
+        "status": "pass",
+        "statistics": {
+          "numeric_count": 351,
+          "finite_pair_count": 222,
+          "exact_count": 345,
+          "exact_ratio": 0.9829059829059829,
+          "sum_abs_error": 1.6561148847583383e-15,
+          "max_abs_error": 3.743131679551155e-16,
+          "mean_abs_error": 7.459976958370893e-18,
+          "above_tolerance_count": 0,
+          "python_nonfinite_count": 129,
+          "native_nonfinite_count": 129,
+          "nonfinite_mask_mismatch_fields": 0,
+          "shape_mismatch_fields": 0
+        },
+        "same_argv": [
+          "--run",
+          "frax=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/hand:contact_frax",
+          "--run",
+          "surface=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/hand:contact_surface",
+          "--run",
+          "mesh=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/hand:interaction_mesh",
+          "--subset",
+          "fixture=/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/subset.json",
+          "--objective",
+          "0",
+          "--out",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/objective"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "python_exit": 0,
+        "native_exit": 0,
+        "artifacts": {
+          "objective.json": {
+            "excluded_durations": [],
+            "statistics": {
+              "numeric_count": 278,
+              "finite_pair_count": 149,
+              "exact_count": 275,
+              "exact_ratio": 0.9892086330935251,
+              "sum_abs_error": 8.661148847583381e-16,
+              "max_abs_error": 3.743131679551155e-16,
+              "mean_abs_error": 5.812851575559316e-18,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 129,
+              "native_nonfinite_count": 129,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "schema_check_count": 62,
+            "schema_mismatches": {},
+            "numeric_field_count": 278,
+            "nonzero_numeric_errors": {
+              "/objective/s1_fixture/frax/parity_total_maxrel": {
+                "max_abs_error": 3.7069268211728573e-16,
+                "mean_abs_error": 3.7069268211728573e-16,
+                "above_tolerance_count": 0
+              },
+              "/objective/s1_fixture/mesh/parity_total_maxrel": {
+                "max_abs_error": 1.2110903468593686e-16,
+                "mean_abs_error": 1.2110903468593686e-16,
+                "above_tolerance_count": 0
+              },
+              "/objective/s1_fixture/surface/parity_total_maxrel": {
+                "max_abs_error": 3.743131679551155e-16,
+                "mean_abs_error": 3.743131679551155e-16,
+                "above_tolerance_count": 0
+              }
+            }
+          },
+          "objective.md": {
+            "kind": "markdown",
+            "byte_exact": false,
+            "python_bytes": 3196,
+            "native_bytes": 3196,
+            "nonnumeric_text_equal": true,
+            "number_count_equal": true,
+            "number_structure_equal": true,
+            "python_number_count": 73,
+            "native_number_count": 73,
+            "statistics": {
+              "numeric_count": 73,
+              "finite_pair_count": 73,
+              "exact_count": 70,
+              "exact_ratio": 0.958904109589041,
+              "sum_abs_error": 7.900000000000001e-16,
+              "max_abs_error": 3.7e-16,
+              "mean_abs_error": 1.082191780821918e-17,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "within_tolerance": true,
+            "numeric_field_count": 73,
+            "nonzero_numeric_errors": {
+              "64": {
+                "max_abs_error": 3.0000000000000014e-16,
+                "mean_abs_error": 3.0000000000000014e-16,
+                "above_tolerance_count": 0
+              },
+              "67": {
+                "max_abs_error": 3.7e-16,
+                "mean_abs_error": 3.7e-16,
+                "above_tolerance_count": 0
+              },
+              "70": {
+                "max_abs_error": 1.2e-16,
+                "mean_abs_error": 1.2e-16,
+                "above_tolerance_count": 0
+              }
+            }
+          }
+        }
+      },
+      "certified-exact": {
+        "status": "pass",
+        "statistics": {
+          "numeric_count": 530,
+          "finite_pair_count": 530,
+          "exact_count": 530,
+          "exact_ratio": 1.0,
+          "sum_abs_error": 0.0,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "above_tolerance_count": 0,
+          "python_nonfinite_count": 0,
+          "native_nonfinite_count": 0,
+          "nonfinite_mask_mismatch_fields": 0,
+          "shape_mismatch_fields": 0
+        },
+        "same_argv": [
+          "--mode",
+          "exact",
+          "--clips",
+          "s1/fixture",
+          "--hand-template",
+          "subject",
+          "--run-dir",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/hand",
+          "--methods",
+          "contact_frax",
+          "contact_surface",
+          "--pen-fill",
+          "cavity",
+          "--out",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/certified-exact"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "python_exit": 0,
+        "native_exit": 0,
+        "artifacts": {
+          "certified-exact/timings.json": {
+            "excluded_durations": [
+              {
+                "path": "/s1_fixture/extract_s",
+                "python": 0.002054666983895004,
+                "native": 0.000430922,
+                "reason": "fresh wall-clock measurement"
+              },
+              {
+                "path": "/s1_fixture/load_s",
+                "python": 0.040143226040527225,
+                "native": 0.04906104,
+                "reason": "fresh wall-clock measurement"
+              },
+              {
+                "path": "/s1_fixture/score_s/contact_frax",
+                "python": 0.6294558549998328,
+                "native": 0.002293265,
+                "reason": "fresh wall-clock measurement"
+              },
+              {
+                "path": "/s1_fixture/score_s/contact_surface",
+                "python": 0.0066100460244342685,
+                "native": 0.001988583,
+                "reason": "fresh wall-clock measurement"
+              }
+            ],
+            "statistics": {
+              "numeric_count": 1,
+              "finite_pair_count": 1,
+              "exact_count": 1,
+              "exact_ratio": 1.0,
+              "sum_abs_error": 0.0,
+              "max_abs_error": 0.0,
+              "mean_abs_error": 0.0,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "schema_check_count": 3,
+            "schema_mismatches": {},
+            "numeric_field_count": 1,
+            "nonzero_numeric_errors": {}
+          },
+          "certified-exact/s1_fixture.npz": {
+            "keys_equal": true,
+            "python_only": [],
+            "native_only": [],
+            "arrays": {
+              "anchors_F": {
+                "python_shape": [
+                  4,
+                  18
+                ],
+                "native_shape": [
+                  4,
+                  18
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 72,
+                "native_count": 72,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 72,
+                "finite_pair_count": 72,
+                "exact_count": 72,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 72,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "anchors_active": {
+                "python_shape": [
+                  4,
+                  18
+                ],
+                "native_shape": [
+                  4,
+                  18
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 72,
+                "equal": true,
+                "exact_count": 72,
+                "exact_ratio": 1.0
+              },
+              "anchors_c": {
+                "python_shape": [
+                  4,
+                  18,
+                  3
+                ],
+                "native_shape": [
+                  4,
+                  18,
+                  3
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 216,
+                "native_count": 216,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 216,
+                "finite_pair_count": 216,
+                "exact_count": 216,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 216,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "anchors_d": {
+                "python_shape": [
+                  4,
+                  18,
+                  3
+                ],
+                "native_shape": [
+                  4,
+                  18,
+                  3
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 216,
+                "native_count": 216,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 216,
+                "finite_pair_count": 216,
+                "exact_count": 216,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 216,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "anchors_fps": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 1,
+                "native_count": 1,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 1,
+                "finite_pair_count": 1,
+                "exact_count": 1,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 1,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "anchors_meta": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U179",
+                "native_dtype": "<U179",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "anchors_region_names": {
+                "python_shape": [
+                  18
+                ],
+                "native_shape": [
+                  18
+                ],
+                "shape_equal": true,
+                "python_dtype": "<U15",
+                "native_dtype": "<U15",
+                "dtype_equal": true,
+                "element_count": 18,
+                "equal": true,
+                "exact_count": 18,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_frax_frame_has_anchor": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 4,
+                "equal": true,
+                "exact_count": 4,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_frax_info": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U146",
+                "native_dtype": "<U146",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_frax_penetration_cavity_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_penetration_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_penetration_shell_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_correct_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_correct_region": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_cos_normal": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_established": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_established_grouped": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_established_sentence": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_force": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_frame": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_gap_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_in_cone": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_inside": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_lists": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U45",
+                "native_dtype": "<U45",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_frax_records_nearest_palmar_dist_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_nearest_palmar_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_nearest_sample": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_nearest_sample_dist_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_nearest_sample_palmar": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_within_delta": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_frame_has_anchor": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 4,
+                "equal": true,
+                "exact_count": 4,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_surface_info": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U146",
+                "native_dtype": "<U146",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_surface_penetration_cavity_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_penetration_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_penetration_shell_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_correct_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_correct_region": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_cos_normal": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_established": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_established_grouped": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_established_sentence": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_force": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_frame": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_gap_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_in_cone": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_inside": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_lists": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U45",
+                "native_dtype": "<U45",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_surface_records_nearest_palmar_dist_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_nearest_palmar_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_nearest_sample": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_nearest_sample_dist_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_nearest_sample_palmar": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_within_delta": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              }
+            },
+            "statistics": {
+              "numeric_count": 529,
+              "finite_pair_count": 529,
+              "exact_count": 529,
+              "exact_ratio": 1.0,
+              "sum_abs_error": 0.0,
+              "max_abs_error": 0.0,
+              "mean_abs_error": 0.0,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            }
+          }
+        }
+      },
+      "certified-certified": {
+        "status": "pass",
+        "statistics": {
+          "numeric_count": 530,
+          "finite_pair_count": 530,
+          "exact_count": 530,
+          "exact_ratio": 1.0,
+          "sum_abs_error": 0.0,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "above_tolerance_count": 0,
+          "python_nonfinite_count": 0,
+          "native_nonfinite_count": 0,
+          "nonfinite_mask_mismatch_fields": 0,
+          "shape_mismatch_fields": 0
+        },
+        "same_argv": [
+          "--mode",
+          "certified",
+          "--clips",
+          "s1/fixture",
+          "--hand-template",
+          "subject",
+          "--run-dir",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/hand",
+          "--methods",
+          "contact_frax",
+          "contact_surface",
+          "--pen-fill",
+          "cavity",
+          "--out",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/certified-certified"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "python_exit": 0,
+        "native_exit": 0,
+        "artifacts": {
+          "certified-certified/timings.json": {
+            "excluded_durations": [
+              {
+                "path": "/s1_fixture/extract_s",
+                "python": 0.00202827004250139,
+                "native": 2.736138537,
+                "reason": "fresh wall-clock measurement"
+              },
+              {
+                "path": "/s1_fixture/load_s",
+                "python": 0.0349511259701103,
+                "native": 0.049607,
+                "reason": "fresh wall-clock measurement"
+              },
+              {
+                "path": "/s1_fixture/score_s/contact_frax",
+                "python": 0.6272589809959754,
+                "native": 0.002583826,
+                "reason": "fresh wall-clock measurement"
+              },
+              {
+                "path": "/s1_fixture/score_s/contact_surface",
+                "python": 0.00706367299426347,
+                "native": 0.002343909,
+                "reason": "fresh wall-clock measurement"
+              }
+            ],
+            "statistics": {
+              "numeric_count": 1,
+              "finite_pair_count": 1,
+              "exact_count": 1,
+              "exact_ratio": 1.0,
+              "sum_abs_error": 0.0,
+              "max_abs_error": 0.0,
+              "mean_abs_error": 0.0,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            },
+            "schema_check_count": 3,
+            "schema_mismatches": {},
+            "numeric_field_count": 1,
+            "nonzero_numeric_errors": {}
+          },
+          "certified-certified/s1_fixture.npz": {
+            "keys_equal": true,
+            "python_only": [],
+            "native_only": [],
+            "arrays": {
+              "anchors_F": {
+                "python_shape": [
+                  4,
+                  18
+                ],
+                "native_shape": [
+                  4,
+                  18
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 72,
+                "native_count": 72,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 72,
+                "finite_pair_count": 72,
+                "exact_count": 72,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 72,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "anchors_active": {
+                "python_shape": [
+                  4,
+                  18
+                ],
+                "native_shape": [
+                  4,
+                  18
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 72,
+                "equal": true,
+                "exact_count": 72,
+                "exact_ratio": 1.0
+              },
+              "anchors_c": {
+                "python_shape": [
+                  4,
+                  18,
+                  3
+                ],
+                "native_shape": [
+                  4,
+                  18,
+                  3
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 216,
+                "native_count": 216,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 216,
+                "finite_pair_count": 216,
+                "exact_count": 216,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 216,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "anchors_d": {
+                "python_shape": [
+                  4,
+                  18,
+                  3
+                ],
+                "native_shape": [
+                  4,
+                  18,
+                  3
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 216,
+                "native_count": 216,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 216,
+                "finite_pair_count": 216,
+                "exact_count": 216,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 216,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "anchors_fps": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 1,
+                "native_count": 1,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 1,
+                "finite_pair_count": 1,
+                "exact_count": 1,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 1,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "anchors_meta": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U179",
+                "native_dtype": "<U179",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "anchors_region_names": {
+                "python_shape": [
+                  18
+                ],
+                "native_shape": [
+                  18
+                ],
+                "shape_equal": true,
+                "python_dtype": "<U15",
+                "native_dtype": "<U15",
+                "dtype_equal": true,
+                "element_count": 18,
+                "equal": true,
+                "exact_count": 18,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_frax_frame_has_anchor": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 4,
+                "equal": true,
+                "exact_count": 4,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_frax_info": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U146",
+                "native_dtype": "<U146",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_frax_penetration_cavity_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_penetration_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_penetration_shell_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_correct_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_correct_region": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_cos_normal": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_established": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_established_grouped": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_established_sentence": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_force": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_frame": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_gap_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_in_cone": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_inside": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_lists": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U45",
+                "native_dtype": "<U45",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_frax_records_nearest_palmar_dist_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_nearest_palmar_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_nearest_sample": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_nearest_sample_dist_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_nearest_sample_palmar": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_frax_records_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_frax_records_within_delta": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_frame_has_anchor": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 4,
+                "equal": true,
+                "exact_count": 4,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_surface_info": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U146",
+                "native_dtype": "<U146",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_surface_penetration_cavity_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_penetration_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_penetration_shell_mm": {
+                "python_shape": [
+                  4
+                ],
+                "native_shape": [
+                  4
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 4,
+                "native_count": 4,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 4,
+                "finite_pair_count": 4,
+                "exact_count": 4,
+                "exact_ratio": 1.0,
+                "finite_exact_count": 4,
+                "finite_exact_ratio": 1.0,
+                "sum_abs_error": 0.0,
+                "max_abs_error": 0.0,
+                "mean_abs_error": 0.0,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_correct_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_correct_region": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_cos_normal": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_established": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_established_grouped": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_established_sentence": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_force": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_frame": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_gap_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_in_cone": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_inside": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_lists": {
+                "python_shape": [],
+                "native_shape": [],
+                "shape_equal": true,
+                "python_dtype": "<U45",
+                "native_dtype": "<U45",
+                "dtype_equal": true,
+                "element_count": 1,
+                "equal": true,
+                "exact_count": 1,
+                "exact_ratio": 1.0
+              },
+              "metrics_contact_surface_records_nearest_palmar_dist_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_nearest_palmar_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_nearest_sample": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_nearest_sample_dist_mm": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "float64",
+                "native_dtype": "float64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_nearest_sample_palmar": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              },
+              "metrics_contact_surface_records_pad": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "int64",
+                "native_dtype": "int64",
+                "dtype_equal": true,
+                "python_count": 0,
+                "native_count": 0,
+                "python_nonfinite_count": 0,
+                "native_nonfinite_count": 0,
+                "numeric_count": 0,
+                "finite_pair_count": 0,
+                "exact_count": 0,
+                "exact_ratio": null,
+                "finite_exact_count": 0,
+                "finite_exact_ratio": null,
+                "sum_abs_error": 0.0,
+                "max_abs_error": null,
+                "mean_abs_error": null,
+                "above_tolerance_count": 0,
+                "nan_mask_equal": true,
+                "posinf_mask_equal": true,
+                "neginf_mask_equal": true
+              },
+              "metrics_contact_surface_records_within_delta": {
+                "python_shape": [
+                  0
+                ],
+                "native_shape": [
+                  0
+                ],
+                "shape_equal": true,
+                "python_dtype": "bool",
+                "native_dtype": "bool",
+                "dtype_equal": true,
+                "element_count": 0,
+                "equal": true,
+                "exact_count": 0,
+                "exact_ratio": null
+              }
+            },
+            "statistics": {
+              "numeric_count": 529,
+              "finite_pair_count": 529,
+              "exact_count": 529,
+              "exact_ratio": 1.0,
+              "sum_abs_error": 0.0,
+              "max_abs_error": 0.0,
+              "mean_abs_error": 0.0,
+              "above_tolerance_count": 0,
+              "python_nonfinite_count": 0,
+              "native_nonfinite_count": 0,
+              "nonfinite_mask_mismatch_fields": 0,
+              "shape_mismatch_fields": 0
+            }
+          }
+        }
+      },
+      "certified-compare": {
+        "status": "pass",
+        "statistics": {
+          "numeric_count": 0,
+          "finite_pair_count": 0,
+          "exact_count": 0,
+          "exact_ratio": null,
+          "sum_abs_error": 0,
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "above_tolerance_count": 0,
+          "python_nonfinite_count": 0,
+          "native_nonfinite_count": 0,
+          "nonfinite_mask_mismatch_fields": 0,
+          "shape_mismatch_fields": 0
+        },
+        "same_argv": [
+          "--compare",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/certified-exact",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/work/certified-certified",
+          "--run-dir",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/fixtures/hand"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "python_exit": 0,
+        "native_exit": 0,
+        "artifacts": {}
+      }
+    },
+    "full_detail_artifact": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2a-eval-parity/comparison.json",
+    "full_detail_sha256": "b9ac5592db68e7b2990e19a7a35e66cd463fff2f98fadc8dc2db231c113488c5"
+  },
+  "robot_model": {
+    "manifest": {
+      "provenance": {
+        "reference_sha256": "1b86f0e15fb78a15bce906fb02dfef816fabf65de3ab94ec5f18244d87b838c3",
+        "reference_source": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/eval/robot_model.py",
+        "seed": 410,
+        "versions": {
+          "numpy": "1.26.4",
+          "scipy": "1.17.1",
+          "mujoco": "3.3.7"
+        }
+      },
+      "oracles": [
+        {
+          "path": "mixed.oracle.json",
+          "sha256": "c92633c507de68db131eed6b935b1a0a2731fb42552bcc94c284bf03d9465ba0"
+        },
+        {
+          "path": "visual.oracle.json",
+          "sha256": "e09a641a2562f783afc66288fbfad196c744b82e96732b672661883e555e5de9"
+        },
+        {
+          "path": "auto.oracle.json",
+          "sha256": "becc49cf6dafbdcca3795c8f82a0fd35ee9337cb606c0944918765893313cad1"
+        },
+        {
+          "path": "collision.oracle.json",
+          "sha256": "4bca3d5aef208f74a9cf01a146aaad85b83e62552a0a64687458f51ccae2540c"
+        },
+        {
+          "path": "tree_zero.oracle.json",
+          "sha256": "7f0db620f9e92e9c6752f4ecd84e8445102ebc9a9d26869490719161929e18c4"
+        },
+        {
+          "path": "zero_contacts.oracle.json",
+          "sha256": "c7b99be635db26c99b6482c30bc93fbe68ccf362c3a339b088ad296628eaae67"
+        },
+        {
+          "path": "urdf.oracle.json",
+          "sha256": "dce5618d5442f43c0b67289179a5062850da610232a6c85f076b708f46a6fd79"
+        },
+        {
+          "path": "unitree_g1.oracle.json",
+          "sha256": "b263dd2ea000c9985af07b3bfdaf9050f609ff4bca2d07771251ea8e09ad1cc0"
+        }
+      ],
+      "fixtures": {
+        "synthetic/auto.json": "0e86b7ab4f36abde935c0b72aede44c57ab04c8498f7401700732f6d1ab8ca20",
+        "synthetic/auto.xml": "b17d2f54a1acc794c5980c23eabca322c1958eb6ac9febc3f5e742234e1bc1b2",
+        "synthetic/collision.json": "4265497a14b7d4aa4d0864724453773994a8a5e51f4a0848c2ce4530f8c8adf5",
+        "synthetic/collision.xml": "1182ce1cb82c8601389dc581bb92e718425d7952e4612b143e9ec6e497ac8ec8",
+        "synthetic/fixture.urdf": "962bbb46272079991bdbda97cc2c69d609104b9e42991942a0cf45090299a883",
+        "synthetic/limits.urdf": "65a270253bf4397302a6def34251d42074ffb7d009b204a056521335051502a9",
+        "synthetic/mixed.json": "6231c67140ffda72cd2a96667ba50137764df47ee7695fd02c23560969252e3f",
+        "synthetic/mixed.xml": "d2b7572f1910c421285b7bfa92f2129b1090e885a189c1a4cd90d268adb0e992",
+        "synthetic/tree_zero.json": "13e1f23714752a85290ef88cfa276247b060a5c45450fb424b2179ed377b8da5",
+        "synthetic/tree_zero.xml": "d2b7572f1910c421285b7bfa92f2129b1090e885a189c1a4cd90d268adb0e992",
+        "synthetic/urdf.json": "2d4a2e49fd7fabe7b36ddecfa95dac8defcc095afda13fcfeb379737d56eb7dc",
+        "synthetic/visual.json": "9674be1271566e957d541cee2810984fc42ea6f56af09ad8cccedac47711b93f",
+        "synthetic/visual.xml": "d2b7572f1910c421285b7bfa92f2129b1090e885a189c1a4cd90d268adb0e992",
+        "synthetic/zero_contacts.json": "d63dbf4944a163cf281d5a3c42b2e18bcbe4688fc9caee603123de8d2abaab93",
+        "synthetic/zero_contacts.xml": "8e00c9190f7e4891cd3bacebbc5abbe34a7aff5e05494146cd3267fa5d8a25e3"
+      }
+    },
+    "test_stdout": "PASS auto.oracle.json frames=30 joints=4\nPASS collision.oracle.json frames=30 joints=4\nPASS mixed.oracle.json frames=30 joints=4\nPASS tree_zero.oracle.json frames=30 joints=4\nPASS unitree_g1.oracle.json frames=30 joints=29\nPASS urdf.oracle.json frames=30 joints=4\nPASS visual.oracle.json frames=30 joints=4\nPASS zero_contacts.oracle.json frames=30 joints=4\nPASS 8 cases; 684396 scalar comparisons; max_abs_error=2.2204460492503131e-16; exact pair counts/order and lowest indices\n"
+  },
+  "limitations": [
+    "End-to-end locomotion uses 16 genuine SMPL-X dance frames; SOMA loading is implemented but not part of these eight CLI oracle cases.",
+    "End-to-end GRAB hand fixture has four sampled frames and zero active anchors. Separate kernel tests exercise active contacts, raw rotation winding, float32 FK contact-threshold decisions, sample/normal rounding and Eq.18 depth; full real SHARPA active-contact oracle parity remains unverified.",
+    "Subset complement is empty in the CLI fixture; nonempty subset aggregation is tested analytically.",
+    "MuJoCo oracles cover G1 and synthetic MJCF/URDF geometry. H2 validation is unavailable because left_hand_link.stl is absent.",
+    "Fresh wall-clock durations are excluded; stored solver timings remain compared. Objective Markdown residuals can differ at roundoff scale, so numeric-token tolerance is checked separately from byte equality.",
+    "Native certified geometry caches are namespaced conservative bounds with exact fallback; internal cache bytes and speed are not claimed identical to Python.",
+    "UpperGrid intentionally rejects points outside its physical covered box rather than reproducing the reference extra-cell underbound."
+  ]
+}
