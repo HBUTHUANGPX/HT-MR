@@ -55,7 +55,7 @@ while IFS=$'\t' read -r rel hash src; do
    while IFS= read -r -d '' f; do candidates+=("$f"); done < <(find "$folder" -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' -o -name copyright \) -print0)
   done < "$HTMR_LICENSE_MAP"
  fi
- if ((${#candidates[@]}==0)) && [[ $src == "$source_root"/* || $(basename "$src") == htmr* || $(basename "$src") == umr* || $(basename "$src") == libhtmr* ]]; then
+ if ((${#candidates[@]}==0)) && [[ $src == "$source_root"/* || $(basename "$src") == htmr* || $(basename "$src") == emr-* || $(basename "$src") == umr* || $(basename "$src") == libhtmr* ]]; then
   while IFS= read -r -d '' f; do candidates+=("$f"); done < <(find "$source_root" -maxdepth 1 -type f -iname 'license*' -print0)
  fi
  ((${#candidates[@]})) || { echo "Missing license provenance for $rel ($src); supply native distribution license files" >&2; exit 1; }
