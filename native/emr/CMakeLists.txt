@@ -71,3 +71,15 @@ if(TARGET htmr-emr-hoi-grab-body)
   target_link_libraries(htmr-emr-retarget PRIVATE htmr-emr-hoi-grab-body)
   target_compile_definitions(htmr-emr-retarget PRIVATE HTMR_EMR_GRAB_AVAILABLE=1)
 endif()
+
+# Keep the three production runners in the same relocatable bin directory as
+# the dispatcher.  The dispatcher resolves these names relative to argv[0].
+if(TARGET htmr-emr-retarget)
+  install(TARGETS htmr-emr-retarget RUNTIME DESTINATION bin)
+endif()
+if(TARGET htmr-emr-hand-retarget)
+  install(TARGETS htmr-emr-hand-retarget RUNTIME DESTINATION bin)
+endif()
+if(TARGET htmr-emr-hoi-retarget)
+  install(TARGETS htmr-emr-hoi-retarget RUNTIME DESTINATION bin)
+endif()
