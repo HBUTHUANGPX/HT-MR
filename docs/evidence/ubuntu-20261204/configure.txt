@@ -1,0 +1,82 @@
+-- Found BZip2: /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libbz2.a (found version "1.0.8") 
+-- Looking for BZ2_bzCompressInit
+-- Looking for BZ2_bzCompressInit - found
+-- Looking for lzma_auto_decoder in /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a
+-- Looking for lzma_auto_decoder in /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a - found
+-- Looking for lzma_easy_encoder in /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a
+-- Looking for lzma_easy_encoder in /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a - found
+-- Looking for lzma_lzma_preset in /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a
+-- Looking for lzma_lzma_preset in /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a - found
+-- Found LibLZMA: /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a (found version "5.4.5") 
+-- Checking for module 'libxml-2.0'
+--   Found libxml-2.0, version 2.9.14
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of long double
+-- Check size of long double - done
+-- Performing Test COMPILER_SUPPORTS_LONG_DOUBLE
+-- Performing Test COMPILER_SUPPORTS_LONG_DOUBLE - Success
+-- Performing Test COMPILER_SUPPORTS_FLOAT128
+-- Performing Test COMPILER_SUPPORTS_FLOAT128 - Success
+-- Performing Test COMPILER_SUPPORTS_QUADMATH
+-- Performing Test COMPILER_SUPPORTS_QUADMATH - Success
+-- Performing Test COMPILER_SUPPORTS_SSE2
+-- Performing Test COMPILER_SUPPORTS_SSE2 - Success
+-- Performing Test COMPILER_SUPPORTS_SSE4
+-- Performing Test COMPILER_SUPPORTS_SSE4 - Success
+-- Performing Test COMPILER_SUPPORTS_AVX
+-- Performing Test COMPILER_SUPPORTS_AVX - Success
+-- Performing Test COMPILER_SUPPORTS_FMA4
+-- Performing Test COMPILER_SUPPORTS_FMA4 - Success
+-- Performing Test COMPILER_SUPPORTS_AVX2
+-- Performing Test COMPILER_SUPPORTS_AVX2 - Success
+-- Performing Test COMPILER_SUPPORTS_AVX512F
+-- Performing Test COMPILER_SUPPORTS_AVX512F - Success
+-- Found OpenMP_C: -fopenmp (found version "4.5") 
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5")  
+-- Performing Test COMPILER_SUPPORTS_OPENMP
+-- Performing Test COMPILER_SUPPORTS_OPENMP - Success
+-- Performing Test COMPILER_SUPPORTS_OMP_SIMD
+-- Performing Test COMPILER_SUPPORTS_OMP_SIMD - Success
+-- Performing Test COMPILER_SUPPORTS_WEAK_ALIASES
+-- Performing Test COMPILER_SUPPORTS_WEAK_ALIASES - Success
+-- Performing Test COMPILER_SUPPORTS_BUILTIN_MATH
+-- Performing Test COMPILER_SUPPORTS_BUILTIN_MATH - Success
+-- Performing Test COMPILER_SUPPORTS_SYS_GETRANDOM
+-- Performing Test COMPILER_SUPPORTS_SYS_GETRANDOM - Success
+-- Configuring build for SLEEF-v3.8.0
+   Target system: Linux-6.8.0-151-generic
+   Target processor: x86_64
+   Host system: Linux-6.8.0-151-generic
+   Host processor: x86_64
+   Detected C compiler: GNU @ /usr/bin/cc
+   CMake: 3.28.3
+   Make program: /usr/bin/gmake
+-- Using option `-Wall -Wno-unused-function -Wno-attributes -Wno-unused-result -Wno-psabi -ffp-contract=off -fno-math-errno -fno-trapping-math` to compile libsleef
+-- Building shared libs : OFF
+-- Building static test bins: OFF
+-- MPFR : LIB_MPFR-NOTFOUND
+-- GMP : LIBGMP-NOTFOUND
+-- RT : /usr/lib/x86_64-linux-gnu/librt.a
+-- FFTW3 : LIBFFTW3-NOTFOUND
+-- OPENSSL : 3.0.13
+-- SDE : SDE_COMMAND-NOTFOUND
+-- COMPILER_SUPPORTS_OPENMP : 1
+-- Configuring done (4.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-baseline

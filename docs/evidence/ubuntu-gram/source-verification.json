@@ -1,0 +1,15 @@
+{
+  "source_root": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/source",
+  "build_root": "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-gram",
+  "snapshot_files_checked": 1390,
+  "snapshot_changes_from_red_to_green": [
+    "native/emr/diffik/xla_gram.hpp",
+    "native/emr/diffik/xla_gram.cpp"
+  ],
+  "shared_owned_files_equal_snapshot": true,
+  "source_after_sha256": {
+    "native/emr/diffik/xla_gram.hpp": "ffea36f5aeff37ef8591b4ebce5005a88ffa60b9a76bde08f9d84fcb99985812",
+    "native/emr/diffik/xla_gram.cpp": "50d849888c89325c54829780aeac03b18cca84f15c6b17c4c60a63d1f98466b4"
+  },
+  "note": "Frozen source holds the baseline assembly.cpp captured before subsequent main-agent changes; those changes are intentionally excluded from this independent check."
+}

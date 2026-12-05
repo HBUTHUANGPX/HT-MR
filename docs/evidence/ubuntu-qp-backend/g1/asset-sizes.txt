@@ -1,0 +1,3 @@
+18732440 /home/ubuntu/HPX_LOCO_2/htmr-oracle/qp-backend/g1/g1-ffi.bin
+18732440 /home/ubuntu/HPX_LOCO_2/htmr-oracle/qp-backend/g1/g1-primal.bin
+5170560 /home/ubuntu/HPX_LOCO_2/htmr-oracle/convergence-trace.bin

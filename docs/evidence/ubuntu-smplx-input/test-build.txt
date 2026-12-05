@@ -1,0 +1,6 @@
+[ 25%] Built target umr-config
+[ 75%] Built target umr-storage
+[100%] Built target htmr-emr-human
+[100%] Building CXX object native/emr/human/CMakeFiles/htmr-test-emr-smplx-params.dir/test_smplx_params.cpp.o
+[100%] Linking CXX executable htmr-test-emr-smplx-params
+[100%] Built target htmr-test-emr-smplx-params

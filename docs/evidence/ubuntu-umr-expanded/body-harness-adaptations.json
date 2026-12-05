@@ -1,0 +1,16 @@
+[
+  {
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_smplx.py",
+    "source_sha256": "6eebcc1874b47835f8feaabf10b3040020c7932e91120ed278265c00dce62b91",
+    "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_smplx_cpu.py",
+    "adapted_sha256": "ee0cea915ddcf3c3f61eff00e9b043b1cb9ecab5074dde0fa9a68419186e92bc",
+    "change": "CPU device loop only; original numerical code unchanged"
+  },
+  {
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_motion.py",
+    "source_sha256": "465a346629a99c574ee3c686759b3ae6cbc47f3be0c7f2ba523c67e557665f9b",
+    "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_motion_cpu.py",
+    "adapted_sha256": "6d3e1a68ffcf1f9e925413096ccf078b6e6e3c91f697b9e45a9e5f4f09b641bd",
+    "change": "CPU device loop only; original numerical code unchanged"
+  }
+]

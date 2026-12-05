@@ -21,6 +21,7 @@ Value parse_view_arguments(const std::vector<std::string> &args,
 #ifdef UMR_VIEW_RENDER
 #include "umr/smplx.hpp"
 #include "umr/unicode.hpp"
+#include "umr/pickle.hpp"
 #include "umr/video_writer.hpp"
 #include "umr/view_clip.hpp"
 #include "umr/view_objects.hpp"
@@ -37,9 +38,11 @@ Value parse_view_arguments(const std::vector<std::string> &args,
 #include "umr/viser_result_scan.hpp"
 #endif
 #include <ATen/TensorIndexing.h>
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <set>
 #include <mujoco/mujoco.h>
 #include <unistd.h>
 namespace umr {
@@ -47,6 +50,63 @@ namespace {
 double view_number(const Value &v, const char *key) {
   auto &x = *v.find(key);
   return x.kind == Value::Kind::Float ? x.real : std::stod(x.text);
+}
+// Saved names describe only hinge/slide coordinates (the retarget writer's
+// contract). Unnamed free/ball blocks retain the selected robot XML layout.
+at::Tensor map_view_qpos(const at::Tensor &q, const Array *names,
+                        const mjModel &robot) {
+  if (q.size(1) != robot.nq)
+    throw Error("ValueError", "qpos width must equal robot model.nq=" +
+                                 std::to_string(robot.nq));
+  if (!names)
+    return q;
+  if (names->shape.size() != 1 || names->dtype.size() < 2)
+    throw Error("ValueError", "robot_joint_names must be a 1D string array");
+  std::vector<std::string> labels;
+  if (names->dtype[1] == 'O') {
+    auto decoded = decode_pickle({names->data, names->data + names->nbytes});
+    for (auto &v : decoded->items) {
+      if (v->kind != PickleValue::Kind::String)
+        throw Error("ValueError", "robot_joint_names entries must be strings");
+      labels.push_back(v->text);
+    }
+  } else if (names->dtype[1] == 'U' || names->dtype[1] == 'S') {
+    auto contiguous = contiguous_array(*names);
+    for (size_t i = 0; i < contiguous.shape[0]; ++i) {
+      auto scalar = contiguous;
+      scalar.shape.clear();
+      scalar.strides.clear();
+      scalar.data += i * scalar.itemsize;
+      scalar.nbytes = scalar.itemsize;
+      labels.push_back(unicode_scalar_text(scalar));
+    }
+  } else
+    throw Error("ValueError", "robot_joint_names entries must be strings");
+  std::vector<int> slots;
+  std::map<std::string, int> addresses;
+  for (int j = 0; j < robot.njnt; ++j)
+    if (robot.jnt_type[j] == mjJNT_HINGE || robot.jnt_type[j] == mjJNT_SLIDE) {
+      auto name = mj_id2name(&robot, mjOBJ_JOINT, j);
+      // Same fallback as the result writer for unnamed scalar joints.
+      auto label = name ? std::string(name) : "joint_" + std::to_string(j);
+      if (!addresses.emplace(label, robot.jnt_qposadr[j]).second)
+        throw Error("ValueError", "ambiguous robot joint name: " + label);
+      slots.push_back(robot.jnt_qposadr[j]);
+    }
+  std::sort(slots.begin(), slots.end());
+  if (labels.size() != names->shape[0] || labels.size() != slots.size())
+    throw Error("ValueError", "robot_joint_names must name every scalar joint");
+  auto mapped = q.clone();
+  std::set<std::string> seen;
+  for (size_t i = 0; i < labels.size(); ++i) {
+    if (!seen.insert(labels[i]).second)
+      throw Error("ValueError", "duplicate robot_joint_names entry: " + labels[i]);
+    auto target = addresses.find(labels[i]);
+    if (target == addresses.end())
+      throw Error("ValueError", "unknown or non-scalar robot_joint_names entry: " + labels[i]);
+    mapped.select(1, target->second).copy_(q.select(1, slots[i]));
+  }
+  return mapped;
 }
 struct ViewObjectTemp {
   std::filesystem::path path;
@@ -151,6 +211,12 @@ PreparedViewClip prepare_view_clip(const Value &options,
       throw Error("OSError", "Cannot write viewer XML temporary file");
   }
   char error[2048]{};
+  std::unique_ptr<mjModel, decltype(&mj_deleteModel)> saved_model(
+      mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
+  if (!saved_model)
+    throw Error("ValueError", error);
+  q = map_view_qpos(q, field("robot_joint_names"), *saved_model);
+
   std::unique_ptr<mjModel, decltype(&mj_deleteModel)> model(
       mj_loadXML(loadxml.c_str(), nullptr, error, sizeof(error)),
       mj_deleteModel);
@@ -168,8 +234,7 @@ PreparedViewClip prepare_view_clip(const Value &options,
         .copy_(q);
     q = expanded;
   } else if (q.size(1) > model->nq)
-    q = q.index({at::indexing::Slice(), at::indexing::Slice(0, model->nq)})
-            .contiguous();
+    throw Error("ValueError", "normalized model has fewer qpos coordinates than robot");
   for (auto &object : objects) {
     int joint =
         mj_name2id(model.get(), mjOBJ_JOINT, object.xml.freejoint_name.c_str());
@@ -191,8 +256,6 @@ PreparedViewClip prepare_view_clip(const Value &options,
   }
   // Normalization can insert/remove world geoms and shift IDs. Match the
   // original viewer's name-based remap from the unpatched selected XML.
-  std::unique_ptr<mjModel, decltype(&mj_deleteModel)> saved_model(
-      mj_loadXML(xml.c_str(), nullptr, error, sizeof(error)), mj_deleteModel);
   if (saved_model) {
     std::map<std::string, int> by_name;
     for (int i = 0; i < model->ngeom; ++i)

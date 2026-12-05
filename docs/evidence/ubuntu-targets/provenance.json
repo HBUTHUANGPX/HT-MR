@@ -1,0 +1,77 @@
+{
+  "emr": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "frax": "f5e87ab59a0b82ba43095e882c1b88c9b0dacf07",
+  "jax": "0.9.1",
+  "numpy": "2.5.5",
+  "scope": "actual OfflineRetargeter compiled init/scan object replay; full retarget was compiled, never executed",
+  "quaternion_init_scan_graphs_identical": true,
+  "frames": 3945,
+  "padded_frames": 3968,
+  "inputs": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+      "bytes": 2652396,
+      "sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/smplx/SMPLX_NEUTRAL.npz",
+      "bytes": 108752058,
+      "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-3968.hlo",
+      "bytes": 3359711,
+      "sha256": "db4980c1ea87e70fd5fa96ce1ede32f910f5b132c2b03c0988c1aa60e5b4f272"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-initial.npz",
+      "bytes": 5460898,
+      "sha256": "41ef89af3c2eae1281801d32ca4ed1baa333f3ace22d7766ae73ec3a607956fc"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-scan.npz",
+      "bytes": 5460898,
+      "sha256": "41ef89af3c2eae1281801d32ca4ed1baa333f3ace22d7766ae73ec3a607956fc"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/frames.npz",
+      "bytes": 3346362,
+      "sha256": "039387d4073b29980ad2bea22efb6912c65059c278097339d569aba4904432e4"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/stages.npz",
+      "bytes": 12380650,
+      "sha256": "e67bb71ded03047f9b84bb720189b74b5d88590376c6d3e4e552c01df189bb21"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded_targets_prepare.py",
+      "bytes": 1753,
+      "sha256": "3d0f6849a24d910a109ae221f398c81964d947e0d4e4be5bf027a96f718b3ada"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded_targets_objects.py",
+      "bytes": 4463,
+      "sha256": "5513647766e5329ba6dbba59b887384e6d3be7fd4470bea47d03499890be5225"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded_targets_native_probe.py",
+      "bytes": 1880,
+      "sha256": "9d15ac5205debad22232041a48063c5f57e8eac3d923c95f9c89fb98d2c62ca6"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded_targets_freeze.py",
+      "bytes": 3008,
+      "sha256": "81a3d36e13c82212e571dd875a5b87f7cda77ac4483edd8dd4faa8157bd325cf"
+    }
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "XLA_FLAGS": "--xla_cpu_scheduler_type=CPU_SCHEDULER_TYPE_MEMORY_OPTIMIZED --xla_cpu_multi_thread_eigen=false",
+    "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-assets",
+    "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr"
+  },
+  "svml_revision": "bd9d46e0c627ab16f3d2641f7cdb1bc15d303ba4",
+  "production_runtime": "native C++ plus standalone assembly; no Python/NumPy linkage",
+  "cmake_link_integration": "native/emr/locomotion/CMakeLists.txt Linux x86-64 enable_language(ASM), target_sources numpy_power.S; independent body link passed"
+}

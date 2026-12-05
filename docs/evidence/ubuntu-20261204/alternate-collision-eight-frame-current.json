@@ -1,0 +1,32 @@
+[
+  {
+    "mode": "spheres",
+    "native": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-cli/sphere8-current/input-8.npz",
+    "reference": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory/spheres/original-q.npy",
+    "shape": [
+      8,
+      36
+    ],
+    "different_bits_values": 179,
+    "max_abs": 1.5737411374061594e-14,
+    "native_sha256": "38e87b6968c28606f7920a3bbf65e4c3606db06eb74e269dcb832a65b54421b4",
+    "reference_sha256": "05e13a07a41d2cc36613b8809985380e324086a801f52e01ec628781b5b4ef1e",
+    "acceptance_valid": false,
+    "limitation": "The explicit SOMA config inherited its base through the bundled config_root, so these runs did not activate the external sphere/link override. Retained as a failed harness setup, not an alternate collision result."
+  },
+  {
+    "mode": "links",
+    "native": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-cli/links8-current/input-8.npz",
+    "reference": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory/links/original-q.npy",
+    "shape": [
+      8,
+      36
+    ],
+    "different_bits_values": 179,
+    "max_abs": 1.5737411374061594e-14,
+    "native_sha256": "daea13346040bb749c7a91fc292d42e4648e0dc76720aa415d0b1cb969c1ab1e",
+    "reference_sha256": "05e13a07a41d2cc36613b8809985380e324086a801f52e01ec628781b5b4ef1e",
+    "acceptance_valid": false,
+    "limitation": "The explicit SOMA config inherited its base through the bundled config_root, so these runs did not activate the external sphere/link override. Retained as a failed harness setup, not an alternate collision result."
+  }
+]

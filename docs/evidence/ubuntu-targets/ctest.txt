@@ -1,0 +1,34 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact
+UpdateCTestConfiguration  from :/home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/DartConfiguration.tcl
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 2
+    Start 2: sidecar.stance_exact
+
+2: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/htmr-test-emr-stance-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/targets/stance-reference.bin"
+2: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact
+2: Test timeout computed to be: 10000000
+2: 36 cases, 20676 values, 0 different, max_abs=0
+1/2 Test #2: sidecar.stance_exact ...............   Passed    0.00 sec
+test 3
+    Start 3: sidecar.prepared_dance3945_exact
+
+3: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/htmr-test-emr-prepared-targets-reference "/home/ubuntu/HPX_LOCO_2/HT-MR" "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz" "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets" "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/targets/dance3945-compiled.bin"
+3: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact
+3: Test timeout computed to be: 10000000
+3: 3945 frames, 682491 values, 0 different, max_abs=0
+2/2 Test #3: sidecar.prepared_dance3945_exact ...   Passed    1.16 sec
+
+The following tests passed:
+	sidecar.stance_exact
+	sidecar.prepared_dance3945_exact
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.17 sec

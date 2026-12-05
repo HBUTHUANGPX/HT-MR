@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+    "-B",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_unicode_scalars.py",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-unicode-scalars",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/unicode-scalars"
+  ],
+  "scope": "CPU portable NumPy; offline original oracle",
+  "environment": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+    "OMP_NUM_THREADS": "1",
+    "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+    "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+    "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+  },
+  "script_sha256": "7a54fa58a5d6a6195cc71e676a04662f5c931c95b647c5e57aaf2a5bc2aee0c5"
+}

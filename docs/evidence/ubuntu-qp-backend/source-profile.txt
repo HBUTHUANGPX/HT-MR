@@ -1,0 +1,16 @@
+47505601579184916568957b79aaced30835cb89aaeafb57f5d5776bd14114db 209092 /home/ubuntu/HPX_LOCO_2/htmr-oracle/qp-backend/elastiqp.tar.gz
+6c8523182f1029a69b0f21dc8119bbf68e5d73237ad06ca340bdf88401b8bead 1033044 /home/ubuntu/HPX_LOCO_2/htmr-oracle/qp-backend/eigen334.rpm
+a4845e7fbcda16fdae903045ecae88992ad29622f5a0c595b2e4f1b72bdd7a83 450152 /home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/elastiqp/libelastiqp_jax_ffi.so
+6b269f28485a62606d213df3ff42c76b87ee479f3a4be7f725e6aeff3788726f 122498 /tmp/htmr-hand-first-original.npz
+34720556afd4c96004d6f7ba6530230858c155672e1a5887c12e35b9a0baf324 1681 /home/ubuntu/HPX_LOCO_2/htmr-oracle/qp-backend/export.py
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+String dump of section '.comment':
+  [     0]  GCC: (GNU) 12.2.1 20221121 (Red Hat 12.2.1-7)
+
+/usr/bin/c++ -DHTMR_EMR_QP_EIGEN334_PROFILE=1 -I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver -I/home/ubuntu/HPX_LOCO_2/HT-MR/native/vendor/elastiqp/include -isystem /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3 -O3 -DNDEBUG -std=gnu++20 -ffp-contract=off -fno-fast-math -o CMakeFiles/htmr-emr-qp.dir/qp.cpp.o -c /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver/qp.cpp
+/usr/bin/c++  -I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver/../../vendor/elastiqp/include -isystem /home/ubuntu/HPX_LOCO_2/htmr-oracle/qp-backend/alma/usr/include/eigen3 -O3 -DNDEBUG -std=gnu++17 -fPIC -ffp-contract=off -fno-fast-math -march=x86-64 -mtune=generic -o CMakeFiles/htmr-emr-qp-eigen334.dir/profile_eigen334.cpp.o -c /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver/profile_eigen334.cpp

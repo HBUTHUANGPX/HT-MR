@@ -1,0 +1,367 @@
+[
+  {
+    "n": 1,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 2,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 3,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 4,
+    "vector": true,
+    "loop": false
+  },
+  {
+    "n": 5,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 6,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 7,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 8,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 9,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 10,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 11,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 12,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 13,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 14,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 15,
+    "vector": false,
+    "loop": false
+  },
+  {
+    "n": 16,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 17,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 18,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 19,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 20,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 21,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 22,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 23,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 24,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 25,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 26,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 27,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 28,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 29,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 30,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 31,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 32,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 33,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 34,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 35,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 36,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 37,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 38,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 39,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 40,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 41,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 42,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 43,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 44,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 45,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 46,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 47,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 48,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 49,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 50,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 51,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 52,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 53,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 54,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 55,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 56,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 57,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 58,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 59,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 60,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 61,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 62,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 63,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 64,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 95,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 96,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 97,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 127,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 128,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 129,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 255,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 256,
+    "vector": true,
+    "loop": true
+  },
+  {
+    "n": 257,
+    "vector": true,
+    "loop": true
+  }
+]

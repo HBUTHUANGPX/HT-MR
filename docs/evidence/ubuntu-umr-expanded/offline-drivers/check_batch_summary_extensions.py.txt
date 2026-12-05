@@ -1,0 +1,26 @@
+from pathlib import Path
+import json,os,subprocess,hashlib,numpy as np
+base=Path('/home/ubuntu/HPX_LOCO_2');w=base/'htmr-regression/cpu-expanded-20261204';d=base/'htmr-deps'
+env=dict(os.environ,**json.loads((base/'htmr-regression/cpu-full-20261204/g1/reference.provenance.json').read_text())['environment'])
+reports=[]
+for name in ['batch-dry-2','batch-direct-2','batch-direct-4']:
+ p=w/name;r=p/'reference/unitree_g1';o=p/'output/unitree_g1';a=json.loads((r/'batch_summary.json').read_text());b=json.loads((o/'batch_summary.json').read_text())
+ extra={k:v for k,v in b.items() if k not in a};missing=sorted(a.keys()-b.keys());assert not missing
+ def stable(x):
+  x=dict(x);x.pop('event_log',None)
+  for item in x['results']:
+   for k in ['wall_seconds','queue_seconds','cache_bytes']:item.pop(k,None)
+  return x
+ shared=stable(a)==stable({k:b[k] for k in a});assert shared
+ outputs=[]
+ for f in r.glob('*.npz'):
+  with np.load(f,allow_pickle=True) as x,np.load(o/f.name,allow_pickle=True) as y:
+   assert x.files==y.files
+   for k in x.files:assert x[k].dtype==y[k].dtype and x[k].shape==y[k].shape and (x[k].tolist()==y[k].tolist() if x[k].dtype.hasobject else x[k].tobytes()==y[k].tobytes()),(name,k)
+   outputs.append({'name':f.name,'frames':len(x['qpos']),'fields':len(x.files),'exact':True})
+ def stamps():return {f.name:[hashlib.sha256(f.read_bytes()).hexdigest(),f.stat().st_mtime_ns] for f in o.glob('*.npz')}
+ before=stamps();cmd=[str(d/'build-umr-cpu/native/umr-native'),'batch','--root',str(d/'umr-reference-449a344'),'--config',str(p/'config.json'),'--batch-config',str(p/'batch.json')]+(['--dry-run'] if 'dry' in name else [])
+ with (p/'native-reuse-extension-check.log').open('w') as log:res=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT)
+ assert res.returncode==0 and before==stamps()
+ reports.append({'case':name,'full_summary_exact':False,'original_summary_fields_exact_after_timing_exclusion':shared,'native_extra_summary_fields':extra,'missing_summary_fields':missing,'outputs':outputs,'warm_native_reuse_files_unchanged':True,'reuse_command':cmd,'scope':'Diagnostic-key extension retained as strict schema incompatibility; not a blanket batch pass'})
+(w/'batch-extension-analysis.json').write_text(json.dumps(reports,indent=2)+'\n');print(json.dumps(reports,indent=2))

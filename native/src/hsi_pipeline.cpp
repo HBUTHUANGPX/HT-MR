@@ -4,6 +4,7 @@
 #endif
 #include "umr/arguments.hpp"
 #include "umr/collision_assets.hpp"
+#include "umr/correspondence_dataset.hpp"
 #include "umr/hsi_config.hpp"
 #include "umr/hsi_result.hpp"
 #include "umr/hsi_source.hpp"
@@ -200,12 +201,24 @@ void execute_hsi_pipeline(const Value &options, const fs::path &root) {
       if (fs::weakly_canonical(text(d, "slots")) != fs::weakly_canonical(slots))
         throw Error("ValueError",
                     "Shared correspondence config targets different slots");
-      run(training, "build", options);
-      auto training_options = options;
-      training_options.set("force_train",
-                           Value::logical(get(options, "force_train").truth() ||
-                                          (fs::exists(slots) && !compatible)));
-      run(training, "train", training_options);
+      // The original shared helper builds/trains correspondence directly.
+      // Dispatching a generic pipeline also resolves a retarget motion, which
+      // is unnecessary here and rejects raw GRAIL directories before HSI prep.
+      fs::path dataset = text(d, "dataset");
+      if (!get(options, "force_build").truth() &&
+          pipeline_cache_compatible(dataset, training, root, false))
+        std::cout << "[HumanoidPipeline] reuse correspondence dataset: "
+                  << dataset << "\n";
+      else if (dry)
+        std::cout << "[HumanoidPipeline] would build correspondence dataset: "
+                  << dataset << "\n";
+      else
+        build_correspondence_dataset(training, root, dataset);
+      train_pipeline_correspondence(
+          training, dataset, root,
+          get(options, "force_train").truth() ||
+              (fs::exists(slots) && !compatible),
+          dry);
       if (!dry && !pipeline_cache_compatible(slots, config, root, true))
         throw Error(
             "RuntimeError",

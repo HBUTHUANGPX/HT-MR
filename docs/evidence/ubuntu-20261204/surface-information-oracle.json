@@ -1,0 +1,8 @@
+{
+  "source": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/tasks/dexterous/surface_polish.py",
+  "source_sha256": "c7480018cfb6e7d47e58dd815e737b51598f6177780d3fea918b5aa9b156eed5",
+  "fixture_sha256": "b13180f8ce184993c3738c4ba81aadd1f705c18cbea8463af53a4af1b12f3ed9",
+  "cases": 9,
+  "values": 474,
+  "method": "unmodified original function AST; numpy + scipy solveh_banded"
+}

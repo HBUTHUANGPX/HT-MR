@@ -1,0 +1,7 @@
+{
+  "trace": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-full-fk/native-smplx.trace",
+  "sha256": "2af7210f548afa1b069f14cd81178433f9c0c9908aaae9abe849b43317bf3d41",
+  "python_runtime_events": 0,
+  "events": [],
+  "output_bytes_match_original": true
+}

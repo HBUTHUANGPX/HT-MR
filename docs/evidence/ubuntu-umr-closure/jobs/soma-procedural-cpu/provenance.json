@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+    "-B",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_soma_procedural_cpu.py",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-soma-procedural",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42"
+  ],
+  "scope": "CPU portable NumPy; offline original oracle",
+  "environment": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+    "OMP_NUM_THREADS": "1",
+    "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+    "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+    "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+  },
+  "script_sha256": "1af5481373cef97bb2794100519c4470286e03dc6b8b5f41fc277454b239e711"
+}

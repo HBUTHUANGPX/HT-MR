@@ -33,7 +33,7 @@ fi
 args+=(--ro-bind "$source_root/robot_configs" "$source_root/robot_configs")
 args+=(--ro-bind "$source_root/assets/smplx_parts_segm.pkl" "$source_root/assets/smplx_parts_segm.pkl")
 for file in "$config" "$motion" "$slots" "$model_dir/SMPLX_NEUTRAL.npz"; do args+=(--ro-bind "$file" "$file"); done
-args+=(--ro-bind "$cache" "$cache" --bind "$output/robot_assets" "$robot_assets" --bind "$output" /output --chdir /output --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 --setenv HOME /output)
+args+=(--ro-bind "$cache" "$cache" --bind "$output/robot_assets" "$robot_assets" --bind "$output" /output --chdir /output --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv HOME /output)
 if [[ "$with_source" == true ]]; then
   bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o /output/source.trace /bin/umr-native prepare-source-cache --root "$source_root" --config "$config" --data "$motion" --seq-key clip_a --seq-index 0 --start 0 --end -1 --stride 1 --max-frames 0 --smplx-model-dir "$model_dir" --slots "$slots" --out /output/result.npz --stream-chunk-frames 300 --source-feature-cache /output/features.npycache > "$output/source.log" 2>&1
   cache=/output/features.npycache

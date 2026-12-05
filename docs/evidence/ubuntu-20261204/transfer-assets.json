@@ -1,0 +1,105 @@
+{
+  "commit": "3641b66c8753c193cbc96255aa1a748b55d3ceb9",
+  "destination": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+  "files": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/smplx/SMPLX_NEUTRAL.npz",
+      "relative_path": "smplx/SMPLX_NEUTRAL.npz",
+      "bytes": 108752058,
+      "expected": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992",
+      "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992",
+      "match": true,
+      "self_entry": false
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/g1/correspondence_slots_final.npz",
+      "relative_path": "g1/correspondence_slots_final.npz",
+      "bytes": 916061,
+      "expected": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+      "sha256": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+      "match": true,
+      "self_entry": false
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/history/prefix_validation.json",
+      "relative_path": "history/prefix_validation.json",
+      "bytes": 26493,
+      "expected": "42b9f6130220906053a6f2178dffd45840ced8257645462e9f20392546c90157",
+      "sha256": "42b9f6130220906053a6f2178dffd45840ced8257645462e9f20392546c90157",
+      "match": true,
+      "self_entry": false
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/history/config.json",
+      "relative_path": "history/config.json",
+      "bytes": 3602,
+      "expected": "2fa1241620b40186acc542efab6a4a07f415d81a84bf739fb46de2848166f5e0",
+      "sha256": "2fa1241620b40186acc542efab6a4a07f415d81a84bf739fb46de2848166f5e0",
+      "match": true,
+      "self_entry": false
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/history/piplus_mapping.json",
+      "relative_path": "history/piplus_mapping.json",
+      "bytes": 4600,
+      "expected": "0d659df958d69c82b88f53ec7d9c9ea5b6901dad0e66376fe62a158433de9663",
+      "sha256": "0d659df958d69c82b88f53ec7d9c9ea5b6901dad0e66376fe62a158433de9663",
+      "match": true,
+      "self_entry": false
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/history/feasibility.json",
+      "relative_path": "history/feasibility.json",
+      "bytes": 519,
+      "expected": "78af477d3b1f8654faff5f9fca6277c6711936fe864f4e8b3297eef6d6417a1a",
+      "sha256": "78af477d3b1f8654faff5f9fca6277c6711936fe864f4e8b3297eef6d6417a1a",
+      "match": true,
+      "self_entry": false
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/history/piplus_mapping.npz",
+      "relative_path": "history/piplus_mapping.npz",
+      "bytes": 439224,
+      "expected": "4e3d9cd2280d5dd68736872a87053d58561aeb90aaaf5e452bd158a4ca8c2efe",
+      "sha256": "4e3d9cd2280d5dd68736872a87053d58561aeb90aaaf5e452bd158a4ca8c2efe",
+      "match": true,
+      "self_entry": false
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/SHA256SUMS",
+      "relative_path": "SHA256SUMS",
+      "bytes": 1455,
+      "expected": "352b07f43782b3d3cfe0aa562e7d3b53e7eafe87f056a3c75e9309adcb8e478f",
+      "sha256": "9bbbb173c51b6a47314261e815ae177472c7cac99e476b30bb4e3bd7893a1fe9",
+      "match": false,
+      "self_entry": true
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/piplus_prepared/region_audit.json",
+      "relative_path": "piplus_prepared/region_audit.json",
+      "bytes": 6979,
+      "expected": "f082ea80ebf37f41e8fae3bda2f29dcd24e0eee48af790bb16001ab398a501b4",
+      "sha256": "f082ea80ebf37f41e8fae3bda2f29dcd24e0eee48af790bb16001ab398a501b4",
+      "match": true,
+      "self_entry": false
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/piplus_prepared/constrained_slots.npz",
+      "relative_path": "piplus_prepared/constrained_slots.npz",
+      "bytes": 184355,
+      "expected": "e30096aac39c31b14f87c3a77cb23d4ad1b10e327d2b90131433afb01766e7d8",
+      "sha256": "e30096aac39c31b14f87c3a77cb23d4ad1b10e327d2b90131433afb01766e7d8",
+      "match": true,
+      "self_entry": false
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-transfer/umr_assets/piplus_prepared/regions.npz",
+      "relative_path": "piplus_prepared/regions.npz",
+      "bytes": 224834,
+      "expected": "53cc86095954b91231e8ad761d39dab812ae11cf0af6ffafc1c2a6772d4fc809",
+      "sha256": "53cc86095954b91231e8ad761d39dab812ae11cf0af6ffafc1c2a6772d4fc809",
+      "match": true,
+      "self_entry": false
+    }
+  ]
+}

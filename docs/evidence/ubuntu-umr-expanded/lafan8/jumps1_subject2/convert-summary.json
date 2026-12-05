@@ -1,0 +1,10 @@
+{
+  "id": "jumps1_subject2",
+  "frames": 7334,
+  "stage": "convert",
+  "exact": true,
+  "fields": 5,
+  "raw_sha256": "e059d1449b83de0897c7379237bb5f92d67ce4f74fa39dcd56929547b4d49ea0",
+  "native_motion_file_sha256": "2f16c1210b98e65714bd58c2b088fd1a6e168157d2756ac829e6e8fbaffe508d",
+  "historical_motion_file_sha256": "13558516a73cdd76314b3751d6573707ccd5c534fbe390fa5cff657670120a73"
+}

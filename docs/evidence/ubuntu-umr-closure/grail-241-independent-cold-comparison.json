@@ -1,0 +1,305 @@
+{
+  "scope": "real GRAIL 241 frames, CPU, 256 points/3 epochs; no CUDA/historical golden claim",
+  "assets": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241/model/umr_smplx_overlay.json",
+      "size": 287,
+      "sha256": "01e09fcf23820a2e100faf543698f2540d9853c6eccd0def28b6ed82c457e030"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241/model/g1_smplx_tpose.obj",
+      "size": 668731,
+      "sha256": "e410329e7841b2c82099728a96d52de30c25fd40e0a36bba1c127adb903815af"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241/model/g1_smplx_param.npz",
+      "size": 550,
+      "sha256": "b02c93ad681cb54bcf3b8ba26e64e6661de28059baf04bbdd78f9d46d6df46eb"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/smplx/SMPLX_NEUTRAL.npz",
+      "size": 108752058,
+      "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/source/recon/terrain_slopes__slope_003__000.pkl",
+      "size": 413216,
+      "sha256": "a2218a8bf5582be3ddebfc26583634f86f8b17c9831258a76924199637fde141"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/source/object_usd/terrain_slopes__slope_003__000.usd",
+      "size": 9688,
+      "sha256": "ccaf2fe7b0573bf3ce869916a044a1163d24e08acfd46e51f4880fabdbbfae6a"
+    }
+  ],
+  "binary": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-native",
+    "size": 7003560,
+    "sha256": "6209d28eefed3c13982a916200ff2b5a4dd5a1e8b3e31fe1052287263f23411b"
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_CORETYPE": "Haswell",
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+    "OMP_NUM_THREADS": "1",
+    "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+    "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+    "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+  },
+  "runs": [
+    {
+      "label": "reference",
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+        "-B",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/humanoid_retarget_pipeline_hsi_hoi.py",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/config.json",
+        "--defaults",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/defaults.json",
+        "--stage",
+        "all",
+        "--skip-view",
+        "--work-dir",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/output/work"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "native",
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-native",
+        "hsi-pipeline",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/config.json",
+        "--defaults",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/defaults.json",
+        "--stage",
+        "all",
+        "--skip-view",
+        "--work-dir",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/output/work"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "comparison": {
+    "inventory_exact": true,
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+      "-B",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_artifact_tree.py",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/numeric-comparison/reference",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/numeric-comparison/native"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"exact\": true, \"files\": [\"dataset.npz\", \"result.npz\", \"train/checkpoint-final.pt\", \"train/correspondence_slots_final.npz\", \"work/motion/terrain_slopes__slope_003__000.npz\"]}\n",
+    "stderr": "",
+    "non_numeric": [
+      {
+        "file": "work/configs/terrain_slopes__slope_003__000_runtime_config.json",
+        "bytes_exact": false,
+        "json_semantic_exact": true
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/reference/dataset.npz",
+      "size": 3644748,
+      "sha256": "c048f453e271640d1f7d5dee36d8fe4303c912b94478c8410240cf9d3cebc908"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/output/dataset.npz",
+      "size": 3644711,
+      "sha256": "bcc5da6f685d1b14e05f75161e42aeef73a9a422494266d14e030829af6bfd7c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/reference/result.npz",
+      "size": 36337,
+      "sha256": "4763e6bb215dfd3943c4e019f78df73f40a62b150f0b140d96c724061d6db905"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/output/result.npz",
+      "size": 36255,
+      "sha256": "8c35ce421fd1fd63bd09e2f0a762a8e77b55e0180a75dea316ba35cf164d238d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/reference/train/checkpoint-final.pt",
+      "size": 21571957,
+      "sha256": "7fef6f2b5f358d2bda162ecca2e2fb558bd51f43e68c90288a6a0d1afe24d4dc"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/output/train/checkpoint-final.pt",
+      "size": 21563334,
+      "sha256": "0f479611f021e91bd9dc0dad36228bdb2d95bd01f5a79708d15bf0da75ab95fb"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/reference/train/correspondence_slots_final.npz",
+      "size": 67459,
+      "sha256": "92dcc0723c9b170d134ec6d668e29d6eae0a97e7b2f1ef580eefc467decc3b5e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/output/train/correspondence_slots_final.npz",
+      "size": 67459,
+      "sha256": "f3886741089388069225ad8557157c730b710aac6f48c2b9899fc018ee359ee5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/reference/work/configs/terrain_slopes__slope_003__000_runtime_config.json",
+      "size": 9515,
+      "sha256": "cc5c5deca04d3c47abfdc1467883e08d77c02b58132a392653d86ca1d3a1ed8a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/output/work/configs/terrain_slopes__slope_003__000_runtime_config.json",
+      "size": 7381,
+      "sha256": "fe17675c14ec1805ebe0c4dd998cf9ece31826b647f3029826014db25c642f2f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/reference/work/motion/terrain_slopes__slope_003__000.npz",
+      "size": 131167,
+      "sha256": "5416339f5fb6f28cd983204f4df46f2a388be8d9abd02230256352204f593883"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/output/work/motion/terrain_slopes__slope_003__000.npz",
+      "size": 131167,
+      "sha256": "6cb4919197f382ab1b913bf360d4a297de0d24ffa1e4b647090abc7692519efb"
+    }
+  ],
+  "qpos_shape": [
+    241,
+    36
+  ],
+  "strict_tree": {
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+      "-B",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_artifact_tree.py",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/reference",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/output"
+    ],
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_artifact_tree.py\", line 26, in <module>\n    else:assert a.read_bytes()==b.read_bytes(),p\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: work/configs/terrain_slopes__slope_003__000_runtime_config.json\n"
+  },
+  "object_assets": [
+    {
+      "file": ".terrain_slopes__slope_003__000.sequence.lock",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "_collision_cache/.0e2580b5f3b70ac97c10.lock",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "_collision_cache/0e2580b5f3b70ac97c10/collision_0.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "_collision_cache/0e2580b5f3b70ac97c10/collision_1.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "_collision_cache/0e2580b5f3b70ac97c10/collision_2.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "_collision_cache/0e2580b5f3b70ac97c10/collision_3.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "_collision_cache/0e2580b5f3b70ac97c10/collision_4.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "_collision_cache/0e2580b5f3b70ac97c10/method.txt",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "manifest.json",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": false,
+      "json_semantic_exact": true
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/grail_object.mtl",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/grail_object.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/grail_object.xml",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": false
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/grail_object_collision_0.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/grail_object_collision_1.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/grail_object_collision_2.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/grail_object_collision_3.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/grail_object_collision_4.obj",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/metadata.json",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": false,
+      "json_semantic_exact": true
+    },
+    {
+      "file": "terrain_slopes__slope_003__000/prop_grail_object.csv",
+      "reference_exists": true,
+      "native_exists": true,
+      "bytes_exact": true
+    }
+  ]
+}

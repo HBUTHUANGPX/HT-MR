@@ -1,0 +1,13 @@
+from pathlib import Path
+import json,os,subprocess,re,hashlib,time
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';w=base/'htmr-regression/cpu-expanded-20261204';ref=d/'umr-reference-449a344';b=d/'build-umr-cpu/native/umr-native';py=d/'oracle-umr/bin/python'
+env=dict(os.environ,**json.loads((base/'htmr-regression/cpu-full-20261204/g1/reference.provenance.json').read_text())['environment']);reports=[]
+for name,command in [('nr-cold-cpu-valid-template','pipeline'),('adapt-cold-cpu','adapt-pipeline')]:
+ p=w/name;trace=p/'native-cold.strace';args=[str(b),command,'--root',str(ref),'--config',str(p/'config.json'),'--stage','all','--skip-view','--force-build','--force-train','--force-retarget']
+ if command=='adapt-pipeline':args.append('--force-prepare')
+ with (p/'native-cold-trace.log').open('w') as f:run=subprocess.run(['strace','-f','-e','trace=execve,openat','-o',str(trace),*args],env=env,stdout=f,stderr=subprocess.STDOUT)
+ text=trace.read_text();execs=[line for line in text.splitlines() if 'execve(' in line];bad=[line for line in text.splitlines() if re.search(r'execve\("[^\"]*(?:python|node)(?:[0-9.]*)?"|openat\([^\n]*"[^\"]*(?:\.py|\.pyc|libpython[^\"/]*)"',line)]
+ with (p/'trace-artifact-comparison.log').open('w') as f:compare=subprocess.run([str(py),'-B',str(ref/'scripts/benchmarks/native_workflow/check_artifact_tree.py'),str(p/'reference'),str(p/'output')],env=env,stdout=f,stderr=subprocess.STDOUT)
+ report={'case':name,'command':args,'trace_path':str(trace),'trace_sha256':hashlib.sha256(trace.read_bytes()).hexdigest(),'exit_code':run.returncode,'artifact_comparison_exit_code':compare.returncode,'execve_lines':execs,'python_or_node_runtime_access':bad,'exact_artifacts':compare.returncode==0,'native_closure_pass':run.returncode==0 and not bad};reports.append(report)
+ (w/'expanded-native-traces.json').write_text(json.dumps(reports,indent=2)+'\n');print(json.dumps(report),flush=True)
+ assert report['native_closure_pass'] and report['exact_artifacts']

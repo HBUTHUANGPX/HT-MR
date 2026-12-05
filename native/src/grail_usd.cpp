@@ -1,3 +1,5 @@
+#include "umr/runtime_library.hpp"
+#include <pxr/base/plug/registry.h>
 #include "umr/grail_usd.hpp"
 #include "umr/mesh_winding.hpp"
 #include "umr/numerics.hpp"
@@ -17,6 +19,14 @@ namespace fs = std::filesystem;
 void export_grail_usd_obj(const fs::path &usd, const fs::path &obj,
                           const fs::path &texture,
                           const std::array<double, 3> &scale) {
+  static const bool checked=[] {
+    htmr::runtime::verify_loaded("openusd");
+    htmr::runtime::verify_prefix("openusd-resource/");
+    const auto plugin=htmr::runtime::library("openusd-resource/plugInfo.json","UMR_USD_PLUGIN_INFO");
+    PlugRegistry::GetInstance().RegisterPlugins(plugin.string());
+    return true;
+  }();
+  (void)checked;
   auto stage = UsdStage::Open(usd.string());
   if (!stage)
     throw Error("ValueError", "Could not open GRAIL USD: " + usd.string());

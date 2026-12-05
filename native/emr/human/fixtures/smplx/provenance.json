@@ -1,0 +1,45 @@
+{
+  "emr": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "seed": 58192,
+  "files": {
+    "full55": {
+      "full55.npz": "6cc9ea8158ed9ee6d19c86ce628d08a0b6377e8b3e2976c31b2db372131ad8bf",
+      "full55-expected.npz": "79ce8474739427fc6ef7e21438661d095f6e57409c8c3108c40a7cbaf6cf7345",
+      "full55-meta.json": "d570bb8f34ceafbe3cfe71103ffcc34a9ab3bd785fa9e638833840ede020d585",
+      "full55-fk.bin": "2b5e5f6a2ac2c334c5679fd229a5dc7ce05d5f07452bc6f4ddef3987692845cb"
+    },
+    "flat55": {
+      "flat55.npz": "b5af7a662b928c19878b75fca4b26a32ec0b20793050710f0d2b5c853de68993",
+      "flat55-expected.npz": "26c2f6b37bc981d74c278aa2da3715f2b1b11f60eae78a25aaa2c81e1e0c08cf",
+      "flat55-meta.json": "950edbe147aca1e0585924555370384ef5b449e6e8c6490fdd45e12e21ddc7fd",
+      "flat55-fk.bin": "118284487375d000cce2131882bdee3842ba81da015632c5f8d78ef20986a57e"
+    },
+    "smplh52": {
+      "smplh52.npz": "99024ce2aae40f6ccf2e49a83d555776a60f505dec89ac72d1fc906add8d530a",
+      "smplh52-expected.npz": "83020f433d580184fcdb574da8ced086ef87378ef4b3a66e56f86ed8991cf397",
+      "smplh52-meta.json": "6b7a00f190d4f24317c497582687c94ad2f98aa59040d4a7cfa1a98f145e09ce",
+      "smplh52-fk.bin": "b676d8555e551eaca9425beeadf00b4f2e1e1e816063ecba93e61bac914dc10f"
+    },
+    "split": {
+      "split.npz": "6d078b3a9f6ef28b29d66a902b1561b1aa671acbcf1201216d81ba41cadc0614",
+      "split-expected.npz": "35a0d08c0aab0c4a44ee42c3a8ef6425c5dd4c47402365003c56ace77f3cdc1d",
+      "split-meta.json": "2ef51f459f186e3eafa08334f5e5e1ef32193c9135ce1a1125cf74353f099c1b",
+      "split-fk.bin": "dd072ef0079cca9f3695e06763745801c61748bedef40b5a265aad07085101d4"
+    },
+    "split_no_hand": {
+      "split_no_hand.npz": "42fa36cd8000ec042ddc0604d25748f7a846c4dccf1324aa78b1267abb74a133",
+      "split_no_hand-expected.npz": "7e5348464525b884de5612b74a8bbaede0c7aa971488d0ba23be9b15d72c5e0b",
+      "split_no_hand-meta.json": "ed70e6ffd703a19787efa3c1ba21c2943c998a2b7b2c199faf193e2165f021aa",
+      "split_no_hand-fk.bin": "3430b373030c61cb5bb6ba298de3845029bf27232984724af697aff8318ca0c7"
+    },
+    "template-expression": {
+      "template-expression-fk.bin": "4229856988f5cdb6b68fe31e636648d78fe70f85f4f027c075616b5bb589fc45"
+    },
+    "empty-betas": {
+      "empty-betas-fk.bin": "1fa8252f26af983c21a5c72949275c719083a7e36f389c0a81e0047218469f39"
+    }
+  },
+  "model_sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992",
+  "torch": "2.15.0+cpu",
+  "smplx": "0.1.28"
+}

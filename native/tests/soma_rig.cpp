@@ -1,11 +1,11 @@
 #include "umr/soma_rig.hpp"
 #include "umr/value.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 #include <fstream>
 int main(int argc, char **argv) {
   if (argc != 6)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   auto raw = umr::read_soma_template_rig(argv[1], argv[2]);
   std::ifstream f(argv[3]);
   std::string s{std::istreambuf_iterator<char>(f), {}};

@@ -1,0 +1,7 @@
+20a38c62afb1b84241d48ffebaa06a6bf896c01cd9d54a28b4e754b5653e5165  native/emr/diffik/fixtures/small-kernels/full-weighted-vector.bin
+6cde4667191d6a249cf4936e37fc4b7f0d11788165a2da1b0575e4175a452125  native/emr/diffik/fixtures/small-kernels/original-qp-broad.bin
+d23cf776798f500836b6e5bf8ce980d46eba24825c6f145b382143e19f55d1a2  native/emr/diffik/fixtures/small-kernels/original-qp-edge.bin
+b6aedce5a7947b19cdf3a40eb3adb8c7b7b55c8a14a68dc66b1a8e42d4815126  native/emr/diffik/fixtures/small-kernels/original-qp-fresh.bin
+b88505c0afd94cddba61b94c1994032b448ad6e29f767e0896c7ef35cf14bbf2  native/emr/diffik/fixtures/small-kernels/original-qp-narrow.bin
+168fd67c385ec555b8176649cd374b0b805634a93325754e5e266f9bd91750d3  native/emr/diffik/fixtures/small-kernels/original-qp.bin
+759740b59381c948669eb327ac5915ec6a1e302ed116e78cd406d135bf148e85  native/emr/diffik/fixtures/small-kernels/w-weighted-vector.bin

@@ -1,0 +1,10 @@
+{
+  "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz",
+  "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz?download=true",
+  "expected_bytes": 26608121,
+  "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+  "verified": true,
+  "bytes": 26608121,
+  "sha256": "5829af4a5333abdba5ad449360b868faacee99d395971e62f35c0e7169432b63",
+  "git_blob_sha1": "8992f88fe50e353398d8244ff517f227e27d3c23"
+}

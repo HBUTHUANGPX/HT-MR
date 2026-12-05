@@ -1,0 +1,62 @@
+# Include after dexterous targets; kept separate for parent integration.
+if(NOT TARGET htmr-emr-interaction-mesh)
+ if(TARGET htmr-emr-hoi-numeric)
+  set(_interaction_numeric htmr-emr-hoi-numeric)
+ else()
+  add_library(htmr-interaction-elementary "${CMAKE_CURRENT_LIST_DIR}/../hoi/numpy_math.cpp")
+  target_compile_features(htmr-interaction-elementary PUBLIC cxx_std_20)
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+   enable_language(ASM)
+   target_sources(htmr-interaction-elementary PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../hoi/numpy_exp.S" "${CMAKE_CURRENT_LIST_DIR}/../hoi/numpy_acos.S")
+   target_compile_definitions(htmr-interaction-elementary PRIVATE HTMR_HOI_SVML=1)
+  endif()
+  set(_interaction_numeric htmr-interaction-elementary)
+ endif()
+ add_library(htmr-emr-interaction-mesh "${CMAKE_CURRENT_LIST_DIR}/interaction_mesh.cpp")
+ target_include_directories(htmr-emr-interaction-mesh PUBLIC "${CMAKE_CURRENT_LIST_DIR}" PRIVATE "${HTMR_DEXTEROUS_QHULL_INCLUDE}")
+ target_link_libraries(htmr-emr-interaction-mesh PUBLIC htmr-emr-dexterous-production htmr-emr-dexterous-filter umr-config PRIVATE ${HTMR_DEXTEROUS_QHULL_LIBRARY} ${_interaction_numeric})
+ if(HTMR_DEXTEROUS_NUMPY_LIBRARY)
+  target_compile_definitions(htmr-emr-interaction-mesh PRIVATE HTMR_INTERACTION_NUMPY_LAPACK=1)
+  target_link_libraries(htmr-emr-interaction-mesh PRIVATE "${HTMR_DEXTEROUS_NUMPY_LIBRARY}")
+ endif()
+ target_compile_options(htmr-emr-interaction-mesh PRIVATE -ffp-contract=off)
+ add_executable(htmr-test-interaction-mesh "${CMAKE_CURRENT_LIST_DIR}/test_interaction_mesh.cpp")
+ target_link_libraries(htmr-test-interaction-mesh PRIVATE htmr-emr-interaction-mesh)
+ if(HTMR_INTERACTION_REFERENCE)
+  add_test(NAME emr.interaction-mesh.reference COMMAND htmr-test-interaction-mesh "${HTMR_INTERACTION_REFERENCE}")
+ endif()
+endif()
+if(NOT TARGET htmr-test-interaction-solve)
+ add_executable(htmr-test-interaction-solve "${CMAKE_CURRENT_LIST_DIR}/test_interaction_mesh_solver.cpp")
+ target_link_libraries(htmr-test-interaction-solve PRIVATE htmr-emr-interaction-mesh)
+ if(HTMR_INTERACTION_REFERENCE_DIR)
+  if(EXISTS "${HTMR_INTERACTION_REFERENCE_DIR}/geometry-curved.txt")
+   add_test(NAME emr.interaction-mesh.curved-reference COMMAND htmr-test-interaction-mesh
+    "${HTMR_INTERACTION_REFERENCE_DIR}/geometry-curved.txt")
+  endif()
+  foreach(case IN ITEMS far near articulated no-cluster recorded)
+   if(EXISTS "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-input.txt" AND EXISTS "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-result.txt")
+    add_test(NAME emr.interaction-mesh.${case}.strict COMMAND htmr-test-interaction-solve
+     "${CMAKE_CURRENT_LIST_DIR}/fixtures/sharpa"
+     "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-input.txt"
+     "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-result.txt"
+     "${CMAKE_CURRENT_BINARY_DIR}/interaction-${case}-actual.txt")
+   endif()
+   if(EXISTS "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-prep-planes-reference.txt")
+    add_test(NAME emr.interaction-mesh.${case}.preprocess.strict COMMAND htmr-test-interaction-solve
+     "${CMAKE_CURRENT_LIST_DIR}/fixtures/sharpa"
+     "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-input.txt"
+     "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-prep-planes-reference.txt"
+     "${CMAKE_CURRENT_BINARY_DIR}/interaction-${case}-prep-actual.txt" --prepare-only)
+   endif()
+  endforeach()
+ endif()
+endif()
+
+if(NOT TARGET htmr-test-interaction-feasibility)
+ add_executable(htmr-test-interaction-feasibility "${CMAKE_CURRENT_LIST_DIR}/test_interaction_feasibility.cpp")
+ target_link_libraries(htmr-test-interaction-feasibility PRIVATE htmr-emr-interaction-mesh)
+ if(HTMR_INTERACTION_FEASIBILITY_REFERENCE)
+  add_test(NAME emr.interaction-mesh.feasibility.reference COMMAND htmr-test-interaction-feasibility "${HTMR_INTERACTION_FEASIBILITY_REFERENCE}")
+ endif()
+endif()

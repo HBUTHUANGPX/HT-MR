@@ -1,0 +1,3 @@
+htmr-deps/build-umr-default-cuda-check/native/CTestTestfile.cmake:add_test([=[aten_native_cpu_cuda]=] "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-default-cuda-check/native/umr-probe-aten")
+htmr-deps/build-umr-default-cuda-check/native/CTestTestfile.cmake:set_tests_properties([=[aten_native_cpu_cuda]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/ubuntu/HPX_LOCO_2/HT-MR/native/CMakeLists.txt;34;add_test;/home/ubuntu/HPX_LOCO_2/HT-MR/native/CMakeLists.txt;0;")
+htmr-deps/build-umr-default-cuda-check/CMakeCache.txt:UMR_ATEN_CUDA:BOOL=ON

@@ -1,0 +1,43 @@
+{
+  "cache_budget_bytes": 0,
+  "cache_reservation_bytes": 0,
+  "decoupled_source_preprocess": false,
+  "event_log": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-thread-direct-1/output/unitree_g1/batch_events.4b69872e770d4a84b1a268e66534dc4d.jsonl",
+  "max_inflight_tasks": null,
+  "motion_folder": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-thread-direct-1/inputs",
+  "patterns": [
+    "*.npz",
+    "*.bvh"
+  ],
+  "persistent_workers": false,
+  "results": [
+    {
+      "cache_bytes": null,
+      "motion": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-thread-direct-1/inputs/first.npz",
+      "out": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-thread-direct-1/output/unitree_g1/first_unitree_g1.npz",
+      "profile": null,
+      "queue_seconds": 0.0,
+      "source_profile": null,
+      "status": "ok",
+      "wall_seconds": 10.798028916935436
+    },
+    {
+      "cache_bytes": null,
+      "motion": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-thread-direct-1/inputs/second.npz",
+      "out": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-thread-direct-1/output/unitree_g1/second_unitree_g1.npz",
+      "profile": null,
+      "queue_seconds": 0.0,
+      "source_profile": null,
+      "status": "ok",
+      "wall_seconds": 9.802250048029236
+    }
+  ],
+  "retarget_cpu_threads": 1,
+  "retarget_gpus": [],
+  "robot": "unitree_g1",
+  "source_feature_cache_format": "npz",
+  "source_feature_feeders": 0,
+  "source_feature_workers_per_gpu": 1,
+  "stream_chunk_frames": 5,
+  "workers": 1
+}

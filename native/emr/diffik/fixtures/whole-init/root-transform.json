@@ -1,0 +1,6 @@
+{
+  "schema": "3 uint64 little endian: cases,rows,cols; then row-major doubles for original whole-init root transforms",
+  "cases": 1043,
+  "sha256": "7cf50f0e3720936c9547aa997c284157653dbc7a67bfe5506c7c7716a3d0f161",
+  "expected_source": "Unchanged original whole-init root-transform object kernels on the same 1043 cases as integration.bin"
+}

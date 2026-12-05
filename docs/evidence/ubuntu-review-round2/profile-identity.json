@@ -1,0 +1,27 @@
+{
+  "normalized": {
+    "smplx": "d3ccd51b24fefb47bfcc60496b9423343df23e0a9a4317dda4be25a292a2ff4d",
+    "soma": "2388d2779e8e703ddba8ddd0409b57334eae4e7078d69e3a9e4e4689dd9c8f55",
+    "robot": "f4886b7ccf5b1eaedd3b623455a27bf7e030ed86becef9aa85b786fb4068dc3b"
+  },
+  "assets": {
+    "robots/collision/unitree_g1_floor_points.yml": "aa0dabb4f7e4d84ab73cf31dd49406ba92d4f2ed60ebb3c1e56c7dd85f8be1d4",
+    "robots/collision/unitree_g1_capsules.yml": "fc6a02924c77b3d6c9c374595f3b9e86dd81a3dd7390054ece981d60d70003b9",
+    "robots/collision/unitree_g1.yml": "31f82b44e641e9721e7d16003da935acb4eed9df386341fcb5fc3e0be89e00e6",
+    "robots/collision/unitree_g1_collision_geoms.yml": "48ebf9ede795a5f6bb8fc0584539ce52c78c3afc898be1b32ed4125107857d16"
+  },
+  "urdf": "4da84b77066e49e925bdfa9e616a2abd64696778d40f46ad65309b24213265fd",
+  "method": "Load config with native load_locomotion_config, set only path to null, SHA256 Value::json UTF-8 bytes without newline; robot parse_json then Value::json; assets/URDF raw byte SHA256. Ordered mappings are intentionally retained.",
+  "source_snapshot": "HT-MR-audit-20261204; HEAD ad734f91e98f36428c760d7479ac41b8ca62d7ba plus included worktree",
+  "evidence_scope": "SMPL-X G1 full dance3945 and synthetic prepared SOMA3/SOMA100 only; fixed 30Hz/32 capsule rows/372 QP rows guards remain. Four geometry files are one conservative identity bundle, including alternate collision geoms.",
+  "original_snapshot_inputs": {
+    "configs/emr/locomotion/smplx_to_unitree_g1.json": "6df441abdeae3e516a7502947162dd8156d350e14f2ff02cf805026eb9f480f9",
+    "configs/emr/locomotion/soma_to_unitree_g1.json": "ae7a422522fed58c1019496050801645eab0b6e03001bae86edb2ba9a657446a",
+    "configs/emr/robots/unitree_g1.json": "ff95e6120e47ce95fd84514337d36db5c02b3ab4f388b9038ddb6c6a7130578f",
+    "configs/emr/robots/collision/unitree_g1_floor_points.yml": "aa0dabb4f7e4d84ab73cf31dd49406ba92d4f2ed60ebb3c1e56c7dd85f8be1d4",
+    "configs/emr/robots/collision/unitree_g1_capsules.yml": "fc6a02924c77b3d6c9c374595f3b9e86dd81a3dd7390054ece981d60d70003b9",
+    "configs/emr/robots/collision/unitree_g1.yml": "31f82b44e641e9721e7d16003da935acb4eed9df386341fcb5fc3e0be89e00e6",
+    "configs/emr/robots/collision/unitree_g1_collision_geoms.yml": "48ebf9ede795a5f6bb8fc0584539ce52c78c3afc898be1b32ed4125107857d16",
+    "native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf": "4da84b77066e49e925bdfa9e616a2abd64696778d40f46ad65309b24213265fd"
+  }
+}

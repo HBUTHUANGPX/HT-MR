@@ -1,0 +1,11 @@
+{
+  "exact": true,
+  "kind": "dry",
+  "workers": 2,
+  "outputs": {},
+  "reuse_unchanged": true,
+  "cache_clean": true,
+  "scope": "mixed short integration fixtures, not full trajectory speed",
+  "cpu_executor": "thread",
+  "additive_summary_contract": true
+}

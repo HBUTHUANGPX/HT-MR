@@ -1,0 +1,19 @@
+{
+  "scope": "Complete synthetic prepared SOMA100, not recorded motion",
+  "input": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/fixtures/soma-random.npz",
+  "native": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-cli/soma100-whole-current/soma-random.npz",
+  "reference": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/soma-whole-context/original100-cold-q.npy",
+  "shape": [
+    100,
+    36
+  ],
+  "different_values": 0,
+  "different_frames": 0,
+  "max_abs": 0.0,
+  "nonfinite": 0,
+  "reference_sha256": "9b5d87102ab349525f808d2bec90c10ee3ec7e32be86a8e47ff9454f77d3162a",
+  "native_sha256": "ed381ce1d5fad0f629aa9b1d69a52ab2e0c9470be0759234f55870378dacc13c",
+  "oracle_script_sha256": "b9a58c71af80cff2c07193b633a1f7523a55468df43cd8bc9fabf7a0f9c8a345",
+  "oracle_cache": "EMR_JAX_CACHE=0",
+  "source_commit": "67ad41c3997b810b0a6b779155f7d9dd57928074"
+}

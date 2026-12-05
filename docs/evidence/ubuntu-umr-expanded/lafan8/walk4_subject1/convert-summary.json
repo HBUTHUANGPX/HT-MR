@@ -1,0 +1,10 @@
+{
+  "id": "walk4_subject1",
+  "frames": 4918,
+  "stage": "convert",
+  "exact": true,
+  "fields": 5,
+  "raw_sha256": "900a3b7806b6436d99b7725cef095c82418ee8521c7f1893530d173e21ab9900",
+  "native_motion_file_sha256": "ab3336639eb986e4fcd8e51ea0e0691ea0962bbff7433ad655191636048c6ddb",
+  "historical_motion_file_sha256": "da77ba4d025138ef873fc7ee146c92a9e19945972a8f1ba2edbc76ec72ca0f7d"
+}

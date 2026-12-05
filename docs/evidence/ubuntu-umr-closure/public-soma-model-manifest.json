@@ -1,0 +1,228 @@
+{
+  "id": "nvidia/SOMA-X",
+  "sha": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+  "gated": false,
+  "private": false,
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "bf6b812cba6f522c281de641dfdf28f7cfc7d13b",
+      "size": 1984
+    },
+    {
+      "rfilename": "Anny/SOMA_wrap.obj",
+      "blobId": "642a4ecfdf3023c53fc104b5f378607ab5d228e9",
+      "size": 2613343
+    },
+    {
+      "rfilename": "Anny/base_body.obj",
+      "blobId": "12637a9a3ffe6bc1b674e20a63be15049fd8444c",
+      "size": 1182571
+    },
+    {
+      "rfilename": "GarmentMeasurements/SOMA_wrap.obj",
+      "blobId": "26efe75b89da1e78c4e5b797e658fb734b2d0e54",
+      "size": 2192530
+    },
+    {
+      "rfilename": "GarmentMeasurements/mean.obj",
+      "blobId": "3dee42df10d71b291ed402264cb52bb203cdee41",
+      "size": 3552167
+    },
+    {
+      "rfilename": "LICENSE",
+      "blobId": "e048a61796b130714fac0dffe9a3c2a1faf9521d",
+      "size": 11387
+    },
+    {
+      "rfilename": "MANO/SOMA_wrap_left.obj",
+      "blobId": "8ea1e9ca216582d9108afd0930c00e46bb021d91",
+      "size": 194628
+    },
+    {
+      "rfilename": "MANO/SOMA_wrap_right.obj",
+      "blobId": "2ce2cc13ec583b15137d4892dea917c254c44084",
+      "size": 194585
+    },
+    {
+      "rfilename": "MANO/base_hand_left.obj",
+      "blobId": "cb14fc503c4f631975cd9fbb2da3c55aad258d23",
+      "size": 49391
+    },
+    {
+      "rfilename": "MANO/base_hand_right.obj",
+      "blobId": "6daca1254d87344d012796957586c56239cfeb8a",
+      "size": 49408
+    },
+    {
+      "rfilename": "MHR/SOMA_wrap_lod1.obj",
+      "blobId": "1a6d0ddabfec15b7a525b3e87dc8a21b7d7896d8",
+      "size": 1816801
+    },
+    {
+      "rfilename": "MHR/base_body_lod1.obj",
+      "blobId": "7c0cc19ef4497f5cdba12c80ac1fd41902dbad04",
+      "size": 2277452
+    },
+    {
+      "rfilename": "MHR/base_body_lod6.obj",
+      "blobId": "5819b395bfa855950f7b58f42d51efe6a4882705",
+      "size": 39006
+    },
+    {
+      "rfilename": "MHR/mhr_model_lod1.pt",
+      "blobId": "6e67294a1b91c304465a0e3392ea8ab9c4d81af9",
+      "size": 696110248,
+      "lfs": {
+        "sha256": "352e271a6c42729c68554ceaea0c955e866970160c31e35506d782dc0f7377bc",
+        "size": 696110248,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "MHR/mhr_model_lod6.pt",
+      "blobId": "64834968436f8b45fb51fcde1acdc7be22976632",
+      "size": 2080751,
+      "lfs": {
+        "sha256": "28839b7ee0eb38eb3943cf26cff61a306de78f86227a0f17bb044252c7bc06ac",
+        "size": 2080751,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "b035e8db06baa178416944cfbc34ec733fa07c0b",
+      "size": 11019
+    },
+    {
+      "rfilename": "SMPL/SOMA_wrap.obj",
+      "blobId": "7852d50e9eb44cd0c988dbfe803973716e864aa3",
+      "size": 2731479
+    },
+    {
+      "rfilename": "SMPL/base_body.obj",
+      "blobId": "8c6623ac3d0249dac4b16af607d66bf4cbe3e075",
+      "size": 457369
+    },
+    {
+      "rfilename": "SMPL/smpl_anim.npy",
+      "blobId": "a598dc4452047e785b361b67a96a9b384d1a7946",
+      "size": 1009136,
+      "lfs": {
+        "sha256": "1126c0b377f00b2678a91a2e0dd0eb712d27ed700eea6edc76ed46e779769a84",
+        "size": 1009136,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "SMPLX/SOMA_wrap.obj",
+      "blobId": "4d50204c9178541a3019fbccd9196a576909b69c",
+      "size": 2630564
+    },
+    {
+      "rfilename": "SMPLX/base_body.obj",
+      "blobId": "3e43b12aee4e1b820f2c7d8bcb24a46216ace5e3",
+      "size": 700964
+    },
+    {
+      "rfilename": "SOMA-X-HF-MANIFEST.json",
+      "blobId": "4466aea3a826700025f05858ff7dd0a3572b4421",
+      "size": 6472
+    },
+    {
+      "rfilename": "SOMAHand.npz",
+      "blobId": "e617fdeb43c4c189173f710de411938d87cbe136",
+      "size": 993833,
+      "lfs": {
+        "sha256": "233e9225c1da05c6a3dd98107b9f027f2366e3b972bbe67e0d164e5d28619fff",
+        "size": 993833,
+        "pointerSize": 131
+      }
+    },
+    {
+      "rfilename": "SOMA_neutral.npz",
+      "blobId": "e3686aaa217bbdb1448f32f3586f547642d16047",
+      "size": 26608121,
+      "lfs": {
+        "sha256": "5829af4a5333abdba5ad449360b868faacee99d395971e62f35c0e7169432b63",
+        "size": 26608121,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "SOMA_procedural_transforms.json",
+      "blobId": "ab4d75f7e22d51c333cf1d108b50e46239f208f2",
+      "size": 20045
+    },
+    {
+      "rfilename": "SOMA_template_rig.usda",
+      "blobId": "410d470ed493708ff3256f7e4ea5413f244425d4",
+      "size": 28306038,
+      "lfs": {
+        "sha256": "a952cb7bdf4ccd801e355d53122d395b985b69d0d9181439edad5081bb171856",
+        "size": 28306038,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "correctives_model.pt",
+      "blobId": "f2b198e0e2e95a869ae053803bd63af833c3c416",
+      "size": 63090117,
+      "lfs": {
+        "sha256": "95d61f4b35cfc287b2288c67349aa2128b710680e8fea333b04c42c95b98af31",
+        "size": 63090117,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "example_animation.usd",
+      "blobId": "5a2bacbd62040bfa7be34b113b8b754c58ef57d9",
+      "size": 6437887
+    },
+    {
+      "rfilename": "images/banner.png",
+      "blobId": "8fb096ee2ff62b79e5ba4db211b4602067372fc2",
+      "size": 48523
+    },
+    {
+      "rfilename": "images/mhr2soma.gif",
+      "blobId": "7b9895b867ba3de32c616ad2f629147e8b4dfadd",
+      "size": 543006,
+      "lfs": {
+        "sha256": "d3ea90a5e41d6fd4d64bd28916a2e51d2da5ac38bed1f2b00e58a4be392109cf",
+        "size": 543006,
+        "pointerSize": 131
+      }
+    },
+    {
+      "rfilename": "images/smpl2soma.gif",
+      "blobId": "671b4fb10d762b025a1d2ef541b5e4e2b0945459",
+      "size": 1407968,
+      "lfs": {
+        "sha256": "8ec04d057a47fe9ad0bb5e8723aa7c7ce821ffacc0d79e1868efba122d5c18dd",
+        "size": 1407968,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "images/soma-in-action.gif",
+      "blobId": "8fe8ab26d5ae59074b95dd4c517aa5626d03c7ff",
+      "size": 10605392,
+      "lfs": {
+        "sha256": "1c0203a5615fbef68dfea5145c803c749ac61e514c56ec04245ca2eedda3a706",
+        "size": 10605392,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "images/soma_correctives.gif",
+      "blobId": "291ade545db80d87f709b0c6ef39d78e0522a91c",
+      "size": 4819293,
+      "lfs": {
+        "sha256": "d071c2042768b15de8e1b5877f1f767e0e50abf791d370dec28100535d7c335a",
+        "size": 4819293,
+        "pointerSize": 132
+      }
+    }
+  ]
+}

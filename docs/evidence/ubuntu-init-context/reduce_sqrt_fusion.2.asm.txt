@@ -1,0 +1,25 @@
+
+/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.reduce_sqrt_fusion.2_kernel_module.o:     file format elf64-x86-64
+
+
+Disassembly of section .ltext:
+
+0000000000000000 <reduce_sqrt_fusion.2>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 8b 47 18          	mov    0x18(%rdi),%rax
+   8:	48 8b 08             	mov    (%rax),%rcx
+   b:	48 8b 40 10          	mov    0x10(%rax),%rax
+   f:	c5 fb 10 01          	vmovsd (%rcx),%xmm0
+  13:	c5 fb 10 49 08       	vmovsd 0x8(%rcx),%xmm1
+  18:	c5 f3 59 c9          	vmulsd %xmm1,%xmm1,%xmm1
+  1c:	c4 e2 f9 b9 c8       	vfmadd231sd %xmm0,%xmm0,%xmm1
+  21:	c5 fb 10 41 10       	vmovsd 0x10(%rcx),%xmm0
+  26:	c4 e2 f9 a9 c1       	vfmadd213sd %xmm1,%xmm0,%xmm0
+  2b:	c5 fb 10 49 18       	vmovsd 0x18(%rcx),%xmm1
+  30:	c4 e2 f1 a9 c8       	vfmadd213sd %xmm0,%xmm1,%xmm1
+  35:	c5 f3 51 c1          	vsqrtsd %xmm1,%xmm1,%xmm0
+  39:	c5 fb 11 00          	vmovsd %xmm0,(%rax)
+  3d:	31 c0                	xor    %eax,%eax
+  3f:	5d                   	pop    %rbp
+  40:	c3                   	ret

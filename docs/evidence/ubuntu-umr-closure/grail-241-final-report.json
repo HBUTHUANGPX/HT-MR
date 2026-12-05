@@ -1,0 +1,134 @@
+{
+  "durable_exact": {
+    "exact": true,
+    "files": [
+      "dataset.npz",
+      "result.npz",
+      "train/checkpoint-final.pt",
+      "train/correspondence_slots_final.npz"
+    ]
+  },
+  "qpos_shape": [
+    241,
+    36
+  ],
+  "comparison_command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+    "-B",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_artifact_tree.py",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/durable/reference",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/durable/output"
+  ],
+  "reuse_command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-native",
+    "hsi-pipeline",
+    "--root",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+    "--config",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/config.json",
+    "--defaults",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/defaults.json",
+    "--stage",
+    "all",
+    "--skip-view",
+    "--work-dir",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/output/work"
+  ],
+  "reuse_exit": 0,
+  "reuse_durable_exact": true,
+  "reuse_file_unchanged": {
+    "dataset.npz": true,
+    "result.npz": false,
+    "train/checkpoint-final.pt": true,
+    "train/correspondence_slots_final.npz": true
+  },
+  "prepared_and_config": {
+    "work/configs/terrain_slopes__slope_003__000_runtime_config.json": {
+      "json_semantic_exact": true,
+      "bytes_exact": false
+    },
+    "work/motion/terrain_slopes__slope_003__000.npz": {
+      "poses": true,
+      "pose_aa": true,
+      "trans": true,
+      "transl": true,
+      "betas": true,
+      "beta": true,
+      "gender": true,
+      "fps": true,
+      "mocap_frame_rate": true,
+      "source_dataset": true,
+      "source_format": true,
+      "source_sequence_key": true,
+      "source_data_dir": true,
+      "samp_output_up": true,
+      "human_scale": true,
+      "human_scale_mode": true,
+      "samp_objects": true
+    }
+  },
+  "files": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/reference/dataset.npz",
+      "bytes": 3644748,
+      "sha256": "c048f453e271640d1f7d5dee36d8fe4303c912b94478c8410240cf9d3cebc908"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/output/dataset.npz",
+      "bytes": 3644711,
+      "sha256": "bcc5da6f685d1b14e05f75161e42aeef73a9a422494266d14e030829af6bfd7c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/reference/result.npz",
+      "bytes": 36327,
+      "sha256": "a8f65200586b6079e9654d30b0dd74bd64a94c27231504b6f97c90911bbaac4d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/output/result.npz",
+      "bytes": 36245,
+      "sha256": "8b61607f5c1e5079781543a648937fb93aafd3079e659e9eacd7792dd01172f5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/reference/train/checkpoint-final.pt",
+      "bytes": 21571957,
+      "sha256": "45237d419b92fc4193e7799aab070d51ca75960ab88936333853b737c6f56a6b"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/output/train/checkpoint-final.pt",
+      "bytes": 21563320,
+      "sha256": "e13fc97ea4475876e32e53ab403c0ae3d3d98e0949e72036a2eab6327ac1a3e4"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/reference/train/correspondence_slots_final.npz",
+      "bytes": 67459,
+      "sha256": "92dcc0723c9b170d134ec6d668e29d6eae0a97e7b2f1ef580eefc467decc3b5e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/output/train/correspondence_slots_final.npz",
+      "bytes": 67459,
+      "sha256": "f3886741089388069225ad8557157c730b710aac6f48c2b9899fc018ee359ee5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/reference/work/configs/terrain_slopes__slope_003__000_runtime_config.json",
+      "bytes": 9461,
+      "sha256": "065f8bb90b3de57bd276efcbb3bf30d9688bf86102cf03d660b1ec249c821dd6"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/output/work/configs/terrain_slopes__slope_003__000_runtime_config.json",
+      "bytes": 7327,
+      "sha256": "4b0376a3aba0feb187c75fc9413593143f8e19ade0993673d505b8e0f4f98353"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/reference/work/motion/terrain_slopes__slope_003__000.npz",
+      "bytes": 131158,
+      "sha256": "fe62ae27c6bf5338cd27f1d957dd189e71c16e88d057425123aee7322c8ea081"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-241-final-validation/output/work/motion/terrain_slopes__slope_003__000.npz",
+      "bytes": 131158,
+      "sha256": "af776bf5907eb2bd27d91644f6a2a518ba1d77bb1d294777dbe36efd6bb4349d"
+    }
+  ],
+  "scope": "real GRAIL 241 frames CPU; 256 points 3 epochs; not default training/CUDA/historical golden",
+  "strict_tree_failure": "runtime config JSON bytes differ; semantic equality separately verified"
+}

@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 #include "umr/value.hpp"
 namespace umr {
 void view_ui_control(Value &ui, const std::string &name, const Value &control,

@@ -1,0 +1,23 @@
+{
+  "count": 44,
+  "nq": 36,
+  "n": 35,
+  "p": 372,
+  "eps_abs": 1e-05,
+  "max_iter": 10000,
+  "ruiz": true,
+  "target_kappa": 0.0,
+  "source_warm": true,
+  "trace_sha256": "9143f0f72e239efe3f720b88b23a8d3b5e1b4fc7504ac68b0236b837653a4767",
+  "trace_size": 5170560,
+  "penalty_values_counts": [
+    [
+      1000000.0,
+      100000000.0
+    ],
+    [
+      340,
+      32
+    ]
+  ]
+}

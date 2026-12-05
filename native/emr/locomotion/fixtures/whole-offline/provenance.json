@@ -1,0 +1,77 @@
+{
+  "source": "Frozen original whole OfflineRetargeter module_0213.jit_batched, JAX 0.9.1 Linux x86_64; not native expected outputs",
+  "kernel_cases": {
+    "recorded": 44,
+    "seeded_random": 512,
+    "seed": 42197
+  },
+  "sources": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/original-objects.so",
+      "size": 517480,
+      "sha256": "81c980c7c20e825933af63a58db38d4cb2438c89e84638bab97df17249a53bea"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/kernel-probes.npz",
+      "size": 376588,
+      "sha256": "d52af463636605b13674ceb716d0a8836b7cd5b9677d94f76a8e2d132395f1a5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/initial-intermediates.npz",
+      "size": 4880523,
+      "sha256": "09645ccf5693915eaf34860f0b8942f780f726c93007c66824d5e01e2c227e1a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/init-q.npy",
+      "size": 416,
+      "sha256": "40cbbbf36a894732daa275498c81143b04b0872620badb6cbe57ed59a3c7ce7c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/init-G.npy",
+      "size": 104288,
+      "sha256": "0a2ed12b4ae1d8a0c1a6d89be47aac259fe800d3e66f013486f8f1493a3ca299"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/init-h.npy",
+      "size": 3104,
+      "sha256": "5ad13c8ae4be7723ca4cbc3ffeb0fef6bb955e8da345c7caf8ea9d8487aeefab"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/replay.py",
+      "size": 7104,
+      "sha256": "0b9dd4107e3f5dbbab5695843845bacafe375707d0f0961a65bd30a3dfe2bdc8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/freeze_scoped_kernels.py",
+      "size": 1127,
+      "sha256": "7597249dc5848afddf5531961c01912bf8d63ce3eaecac30616648ff4270cad5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-3968.hlo",
+      "size": 3359711,
+      "sha256": "db4980c1ea87e70fd5fa96ce1ede32f910f5b132c2b03c0988c1aa60e5b4f272"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/tests/fixtures/linux-x86_64/capsule.bin",
+      "size": 25639,
+      "sha256": "5940fc34a742c3d90fea4abcc03d2a86f8f4a4ccb499ddda5bfd7ca3be0f9c23"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.maximum_sqrt_fusion.5_kernel_module.o",
+      "size": 1568,
+      "sha256": "192dcb229a91685f13821480d2d67a236693912657b81c39ece8a963d9ffcd17"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-offline/kernels.bin",
+      "size": 4310128,
+      "sha256": "ae4219c52ff3757df6c3111d784ef076817d89a707d0769fe98425e72c141be2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-offline/capsule-initial.bin",
+      "size": 25639,
+      "sha256": "57973395d35e9f44a7ae2fd0586aee551fae16bef5a187f10dfdfd9f0670eb44"
+    }
+  ]
+}

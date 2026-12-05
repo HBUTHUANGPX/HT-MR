@@ -1,0 +1,20 @@
+{
+  "dance3945": {
+    "frames": 3945,
+    "values": 2603866,
+    "different": 0,
+    "max_abs": 0.0,
+    "rest_different": 0,
+    "input": "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+    "input_sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3",
+    "native_sha256": "ef5bb1a44a0ed7b2f36f42b1d19282a4dd24333602b6c002c57546be2f250117",
+    "original_sha256": "ef5bb1a44a0ed7b2f36f42b1d19282a4dd24333602b6c002c57546be2f250117",
+    "first": []
+  },
+  "soccer5771": {
+    "input": "sample_data/omnicontact/soccer/case3_kick_right/20260330000586_1_1775269234/motion_actor.npz",
+    "original_rejected": "up axis 'y'; only z-up files are supported",
+    "native_rejected": "SMPL-X only supports z-up input",
+    "scope": "input rejection parity; not an EMR trajectory validation"
+  }
+}

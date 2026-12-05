@@ -1,0 +1,9 @@
+import json,os,sys,subprocess
+from pathlib import Path
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';w=base/'htmr-regression/cpu-full-20261204';p=w/'g1/diagnostic';p.mkdir(exist_ok=True)
+phase=sys.argv[1];prov=json.loads((w/'g1'/f'{phase}.provenance.json').read_text());env=dict(os.environ,**prov['environment'],PYTHONUNBUFFERED='1',PYTHONDONTWRITEBYTECODE='1')
+if phase=='reference':cmd=[sys.executable,'-B',str(d/'reference-checks/capture_g1.py'),str(d/'umr-reference-449a344/scripts'),str(w/'g1/config.json'),str(base/'htmr-regression/umr_assets/g1/correspondence_slots_final.npz'),str(p/'reference')]
+else:
+ cmd=prov['command'];cmd[cmd.index('--out')+1]=str(p/'native/result.npz');(p/'native').mkdir(exist_ok=True);cmd+=['--trajectory-trace',str(p/'native/trace.npz')]
+with (p/f'{phase}.log').open('w') as f:r=subprocess.run(cmd,env=env,stdout=f,stderr=subprocess.STDOUT,cwd=d/'umr-reference-449a344')
+print(phase,r.returncode);sys.exit(r.returncode)

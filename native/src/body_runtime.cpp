@@ -1,4 +1,5 @@
 #include "umr/body_runtime.hpp"
+#include "umr/aten_runtime.hpp"
 #include "umr/profile.hpp"
 #include <ATen/DeviceAccelerator.h>
 #include <algorithm>
@@ -24,6 +25,7 @@ std::string canonical_key(const std::filesystem::path &p) {
 }
 } // namespace
 at::Device resolve_body_device(std::string requested) {
+  initialize_aten_runtime();
   requested = lower(requested.empty() ? "auto" : requested);
   if (requested.starts_with("cuda:"))
     requested = "cuda";
@@ -45,6 +47,7 @@ at::Device resolve_body_device(std::string requested) {
 }
 BodyRuntime::BodyRuntime() : BodyRuntime(nullptr) {}
 BodyRuntime::BodyRuntime(std::ostream *log) : log_(log) {
+  initialize_aten_runtime();
   const char *value = std::getenv("UMR_SMPLX_MODEL_CACHE_MAX");
   cache_max_ = std::max(1, value ? std::stoi(value) : 2);
 }

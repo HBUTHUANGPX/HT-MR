@@ -1,0 +1,20 @@
+{
+  "full8_frames": 38793,
+  "full8_conversion_and_retarget_exact": true,
+  "additional_backend_full_cases_exact": 4,
+  "nr_full_frames": 5509,
+  "job_records": 50,
+  "zero_exit_jobs": 44,
+  "nonzero_jobs_preserved": {
+    "available-family-fk": 1,
+    "batch-direct-4": 1,
+    "batch-dry-2": 1,
+    "nr-cold-cpu": 1,
+    "hsi-object-cpu": 1,
+    "batch-direct-2": 1
+  },
+  "artifact_hashes_rechecked": 320,
+  "all_entrypoint_evidence_paths_exist": true,
+  "full_input_acceptance": false,
+  "scope": "CPU only; strict batch summary and JSON byte-format differences retained; original-side family harness failure retained"
+}

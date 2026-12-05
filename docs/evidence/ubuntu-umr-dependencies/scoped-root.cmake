@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.22)
+project(umr_numerical_subgraph LANGUAGES CXX)
+enable_testing()
+add_subdirectory(native)
+get_property(targets DIRECTORY native PROPERTY BUILDSYSTEM_TARGETS)
+foreach(target IN LISTS targets)
+  if(target MATCHES "test")
+    target_compile_options(${target} PRIVATE -UNDEBUG)
+  endif()
+endforeach()
+file(WRITE "${CMAKE_BINARY_DIR}/native/capabilities.txt"
+  "scope=numerical-subgraph-only\nconfig=enabled\nstorage=enabled\nsolver=enabled\nnumerics=enabled\nsparse=enabled\nkinematics=enabled\nframe=enabled\nbody-model=disabled\nretarget=disabled\npipeline=disabled\n")

@@ -1,0 +1,8 @@
+719972 native/emr/diffik/fixtures/small-kernels/full-weighted-vector.bin
+5460100 native/emr/diffik/fixtures/small-kernels/original-qp-broad.bin
+274100 native/emr/diffik/fixtures/small-kernels/original-qp-edge.bin
+5636100 native/emr/diffik/fixtures/small-kernels/original-qp-fresh.bin
+5531620 native/emr/diffik/fixtures/small-kernels/original-qp-narrow.bin
+1087172 native/emr/diffik/fixtures/small-kernels/original-qp.bin
+982084 native/emr/diffik/fixtures/small-kernels/w-weighted-vector.bin
+4789372 /home/ubuntu/HPX_LOCO_2/htmr-oracle/assembly-small/holdout/full.bin

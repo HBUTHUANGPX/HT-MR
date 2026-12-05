@@ -1,10 +1,10 @@
 #include "umr/training_geometry.hpp"
 #include "umr/smplx.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 int main(int argc, char **argv) {
   if (argc != 6)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   auto arrays = umr::load_cache(argv[1]);
   auto input = umr::array_tensor(arrays.at(0).second);
   if (std::string(argv[3]) == "geodesic") {

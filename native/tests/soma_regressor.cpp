@@ -1,10 +1,10 @@
 #include "umr/soma_regressor.hpp"
 #include "umr/smplx.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 int main(int argc, char **argv) {
   if (argc != 4)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   if (std::getenv("UMR_REGRESSOR_DIAGNOSTIC_DETERMINISTIC"))
     at::globalContext().setDeterministicAlgorithms(true, false);
   at::Device d(argv[1]);

@@ -1,0 +1,73 @@
+--- a/native/emr/dexterous/CMakeLists.txt
++++ b/native/emr/dexterous/CMakeLists.txt
+@@ -299,14 +299,15 @@
+   COMMAND htmr-test-emr-trajectory-filter "${_htmr_filter_fixture}")
+  set_tests_properties(emr.dexterous_trajectory_filter_byte_exact_reference PROPERTIES
+   ENVIRONMENT "OPENBLAS_NUM_THREADS=1" LABELS "emr;dexterous;byte-exact" TIMEOUT 60)
+- if(TARGET umr-scipy-blas-runtime)
+-  file(SHA256 "${UMR_SCIPY_BLAS_LIBRARY}" _htmr_information_blas_sha)
+-  if(NOT _htmr_information_blas_sha STREQUAL "${_htmr_filter_blas_sha}")
+-   message(FATAL_ERROR "Information smoothing requires the same pinned SciPy BLAS profile")
+-  endif()
++ # EMR owns its validated SciPy profile independently of UMR/SuperLU.
++ add_library(htmr-emr-information-blas-runtime STATIC ../../src/emr_scipy_blas_runtime.cpp)
++ target_compile_features(htmr-emr-information-blas-runtime PRIVATE cxx_std_20)
++ target_compile_definitions(htmr-emr-information-blas-runtime PRIVATE
++   HTMR_EMR_INFORMATION_SCIPY_BLAS_PATH="${_htmr_filter_blas}")
++ target_link_libraries(htmr-emr-information-blas-runtime PRIVATE ${CMAKE_DL_LIBS})
+   add_library(htmr-emr-surface-information surface_information.cpp)
+   target_compile_features(htmr-emr-surface-information PUBLIC cxx_std_20)
+-  target_link_libraries(htmr-emr-surface-information PUBLIC Eigen3::Eigen PRIVATE umr-scipy-blas-runtime)
++  target_link_libraries(htmr-emr-surface-information PUBLIC Eigen3::Eigen PRIVATE htmr-emr-information-blas-runtime)
+   target_include_directories(htmr-emr-surface-information PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+   target_compile_options(htmr-emr-surface-information PRIVATE -ffp-contract=off -fno-fast-math)
+   add_executable(htmr-test-emr-surface-information test_surface_information.cpp)
+@@ -316,7 +317,25 @@
+   add_test(NAME emr.dexterous_surface_information_extended_exact COMMAND htmr-test-emr-surface-information
+     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/surface-information-extended.bin)
+   set_tests_properties(emr.dexterous_surface_information_exact emr.dexterous_surface_information_extended_exact PROPERTIES
+-    ENVIRONMENT "OPENBLAS_NUM_THREADS=1;UMR_SCIPY_BLAS_LIBRARY=${_htmr_filter_blas}"
++    ENVIRONMENT "OPENBLAS_NUM_THREADS=1"
+     LABELS "exact;dexterous;surface-polish-component" TIMEOUT 60)
+- endif()
+-endif()
++  # A UMR environment override must never redirect the EMR provider.
++  add_test(NAME emr.dexterous_surface_information_umr_env_independent
++    COMMAND htmr-test-emr-surface-information ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/surface-information.bin)
++  set_tests_properties(emr.dexterous_surface_information_umr_env_independent PROPERTIES
++    ENVIRONMENT "OPENBLAS_NUM_THREADS=1;UMR_SCIPY_BLAS_LIBRARY=/nonexistent/umr-profile.so" TIMEOUT 60)
++  if(TARGET umr-sparse AND TARGET umr-scipy-blas-runtime)
++    add_executable(htmr-test-emr-information-umr-coexist test_surface_information.cpp)
++    target_compile_definitions(htmr-test-emr-information-umr-coexist PRIVATE HTMR_TEST_INFORMATION_UMR_COEXIST=1)
++    target_link_libraries(htmr-test-emr-information-umr-coexist PRIVATE htmr-emr-surface-information umr-sparse)
++    foreach(order umr-first emr-first)
++      add_test(NAME emr.dexterous_information_umr_coexist_${order}
++        COMMAND htmr-test-emr-information-umr-coexist ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/surface-information-extended.bin)
++      set_tests_properties(emr.dexterous_information_umr_coexist_${order} PROPERTIES
++        ENVIRONMENT "OPENBLAS_NUM_THREADS=1;UMR_SCIPY_BLAS_LIBRARY=${UMR_SCIPY_BLAS_LIBRARY}"
++        TIMEOUT 60)
++    endforeach()
++    set_property(TEST emr.dexterous_information_umr_coexist_emr-first APPEND PROPERTY
++      ENVIRONMENT "HTMR_TEST_EMR_FIRST=1")
++  endif()
++endif()
+--- a/native/emr/dexterous/surface_information.cpp
++++ b/native/emr/dexterous/surface_information.cpp
+@@ -2,7 +2,7 @@
+ #include <cmath>
+ #include <limits>
+ #include <stdexcept>
+-extern "C" void umr_scipy_dpbsv_(const char*,const int*,const int*,const int*,
++extern "C" void htmr_emr_scipy_dpbsv_(const char*,const int*,const int*,const int*,
+     double*,const int*,double*,const int*,int*);
+ namespace htmr::emr::dexterous {
+ Eigen::MatrixXd information_smooth(const Eigen::MatrixXd &delta,
+@@ -49,7 +49,7 @@
+   if(!bands.allFinite()||!rhs.allFinite())
+     throw std::invalid_argument("nonfinite information system");
+   const char upper='U';int info=0;
+-  umr_scipy_dpbsv_(&upper,&count,&bandwidth,&one,bands.data(),&rows,rhs.data(),&count,&info);
++  htmr_emr_scipy_dpbsv_(&upper,&count,&bandwidth,&one,bands.data(),&rows,rhs.data(),&count,&info);
+   if(info)throw std::runtime_error("information smoother Cholesky failed: "+std::to_string(info));
+   Eigen::MatrixXd out(T,n);
+   for(Eigen::Index t=0;t<T;++t)for(Eigen::Index j=0;j<n;++j)out(t,j)=rhs[t*n+j];

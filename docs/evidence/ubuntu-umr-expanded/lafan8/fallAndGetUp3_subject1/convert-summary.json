@@ -1,0 +1,10 @@
+{
+  "id": "fallAndGetUp3_subject1",
+  "frames": 3066,
+  "stage": "convert",
+  "exact": true,
+  "fields": 5,
+  "raw_sha256": "4a67afdd0ae0aaa1034a59b327fe558a6c8381939a7ac4afca324f4913ba0128",
+  "native_motion_file_sha256": "c007c86170cb16e20ce7ca94ceec9250cc1eaae4628df86196ea9ce8606167bb",
+  "historical_motion_file_sha256": "7ff477c34b719c4fab6d3ecf8de52af10fab322d674ff754454a8901270fefaa"
+}

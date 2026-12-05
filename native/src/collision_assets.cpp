@@ -13,6 +13,7 @@
 #include <sstream>
 #include <sys/file.h>
 #include <unistd.h>
+#include "umr/numpy_lapack_symbols.hpp"
 extern "C" void dgesdd_64_(const char *, const int64_t *, const int64_t *,
                            double *, const int64_t *, double *, double *,
                            const int64_t *, double *, const int64_t *, double *,

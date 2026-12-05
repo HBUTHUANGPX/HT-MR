@@ -34,7 +34,7 @@ if [[ "$device" != cpu ]]; then
  mapfile -t drivers < <(ldconfig -p | awk '/libcuda.so.1 |libnvidia-ptxjitcompiler.so.1 |libnvidia-nvvm.so.4 / {if ($0 ~ /x86-64/) print $NF}')
  for lib in "${drivers[@]}"; do args+=(--ro-bind "$lib" "/runtime/lib/$(basename "$lib")"); done
 fi
-args+=(--chdir /audit --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv HOME /audit --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1)
+args+=(--chdir /audit --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv HOME /audit --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16)
 bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o /audit/runtime.trace /bin/umr-test-soma-mhr-body /assets "$lod" "$device" /warp /sources /audit/cold_warp_cache /input.npz /audit/result.npz > "$output/runtime.log" 2>&1
 if grep -E 'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+' "$output/runtime.trace"; then
  echo 'Unexpected Python access' >&2; exit 1

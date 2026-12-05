@@ -1,0 +1,7 @@
+{
+  "frax": "f5e87ab59a0b82ba43095e882c1b88c9b0dacf07",
+  "jax": "0.9.1",
+  "numpy": "2.5.5",
+  "context": "JIT forward(q), separately JIT joint_jacobians(tfs), same inputs as parent frozen fixture",
+  "sha256": "98bb859f446784d6b9ca56bd6e2b26971c5c6124040fdd5b1743dd7cb59d2ea2"
+}

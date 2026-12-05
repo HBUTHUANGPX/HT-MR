@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/production-probe.so",
+    "size": 8040456,
+    "sha256": "a1959d6a323a49afbd7e55a86f48d04604173e2578fa54a4180750cf34fe681a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/probe.so",
+    "size": 146192,
+    "sha256": "ee49c60e10128d58e0ba7e16c929a1988cf1180ae8ae1046f48dd96b62eefb29"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/probe-pinned.so",
+    "size": 145928,
+    "sha256": "ec0056f8e10c3ef07e506daf7cea99d394d22a47440bd1d8b0587c130ef8e8c1"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/probe-thread.so",
+    "size": 1017104,
+    "sha256": "bfc0b8aad5b73bc5d07011403ec4e898284d9c8ee6a7be4dc1373943dd267203"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/eigen-pinned.tar.gz",
+    "size": 2984046,
+    "sha256": "a71517b3815984c1a8174db1ebc58a17d4f5c23c06e377bbc4a5dfc85855a516"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/source/native/emr/tests/fixtures/linux-x86_64/assembly-gram.bin",
+    "size": 735500,
+    "sha256": "4bfe326ff2b6180f6a79c166f3ff50c89b5747e6db218b705aed98fdfe85e328"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-gram/native/emr/diffik/htmr-test-emr-gram-reference",
+    "size": 1966208,
+    "sha256": "5adc1c16e149191ef04965296a0549360aaf894222b444072c8046219f61715f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/dot_lib.h",
+    "size": 5531,
+    "sha256": "3f2a3b7a2750742dd0bdccbdf0af3a4e42c892c78ea4c37d318d76445bfef210"
+  }
+]

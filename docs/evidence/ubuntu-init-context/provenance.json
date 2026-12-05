@@ -1,0 +1,105 @@
+{
+  "reference_emr": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "reference_frax": "f5e87ab59a0b82ba43095e882c1b88c9b0dacf07",
+  "jax": "0.9.1",
+  "numpy": "2.5.5",
+  "norm1_norm2_hlo_canonical_identical": true,
+  "full_retarget_rerun": false,
+  "artifacts": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-3968.hlo",
+      "size": 3359711,
+      "sha256": "db4980c1ea87e70fd5fa96ce1ede32f910f5b132c2b03c0988c1aa60e5b4f272"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/native-convergence-integrations.bin",
+      "size": 37152,
+      "sha256": "5f534d8577030f9168b3ba315025850fed9e4e726d050d0dc1f60976baa1e995"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/native-convergence-trace.bin",
+      "size": 5170560,
+      "sha256": "59624f0702007588fee2a208f8728df72b5205990903b3ada423746dee9ad1a9"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.concatenate_concatenate_fusion.1_kernel_module.o",
+      "size": 1216,
+      "sha256": "db1e388067d30814e6b41096e1aa7c7617a7add6acd5b0f02d83625dcec19596"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.concatenate_bitcast_fusion.1_kernel_module.o",
+      "size": 1448,
+      "sha256": "7fb5f426ab18c09fd3ffac101797385e707057674e1e639b1eccbfbd9bb87204"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.bitcast_concatenate_fusion.1_kernel_module.o",
+      "size": 3592,
+      "sha256": "830881a7b170a9f47182df817e91b6ede1cb7d3e9453c886d28244acc65c156d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.broadcast_divide_fusion.1_kernel_module.o",
+      "size": 992,
+      "sha256": "b7e9b68de091680384f61f3ee413056c5ba08df10d9a2fdd79c4680c55419710"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.compare_reduce_fusion.1_kernel_module.o",
+      "size": 928,
+      "sha256": "864d9074c540c057a60803a61df1ee606c07e6d8062a5d92a02d6bd63d583210"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.gather_reduce_fusion.1_kernel_module.o",
+      "size": 1088,
+      "sha256": "8b56f398a5b0b6f2d09f7a626a68596c47645feb70964f923304c9d1196f8d39"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.bitcast_copy_fusion.1_kernel_module.o",
+      "size": 2088,
+      "sha256": "9942ed1003f90ef8910b304d6727bc9aa540763e1357381cda48d61cca257c1c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.concatenate_pad_fusion.1_kernel_module.o",
+      "size": 1288,
+      "sha256": "9474cfec432c57a04e80636a826484e9b9ca4077bf3f368ac54b7d9a6c899a24"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.select_pad_fusion.1_kernel_module.o",
+      "size": 976,
+      "sha256": "46bb870f872446dd572e0466f49185cdcd0614262bebd1ee57e40239c73d4b54"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.negate_bitcast_fusion.1_kernel_module.o",
+      "size": 2184,
+      "sha256": "610c9fd5686e0608ac1d433db3a66b073a93792f58005309f6cbf76b260e039a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.gather_multiply_fusion.1_kernel_module.o",
+      "size": 1048,
+      "sha256": "9c56c18c9fabb0e91d404000258d1092264eda3b5cc3c5166de08ca5c88a026d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.minimum_bitcast_fusion.1_kernel_module.o",
+      "size": 2112,
+      "sha256": "997f16b14211887ccd32023b2e4345db02109bacad2ad0605dbe66ae3ae85c3f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/replay_actual_init_integrate.py",
+      "size": 4215,
+      "sha256": "877e7964bdfb43ee352922f695527b317dd4212d29ae7504250bd1e0995d5654"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/replay_actual_init_rotation.py",
+      "size": 1441,
+      "sha256": "2c12c36677a628a4bbf309023202b15bc4c7da53f9e4d32a919bfec73b17e0d1"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/replay_actual_initial_root.py",
+      "size": 2221,
+      "sha256": "a3823d6f398cb26bc12add67c644fd4ab36d4793c18e3b1bfa2ac4738736f893"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/wrap_convergence_integrations.py",
+      "size": 1331,
+      "sha256": "ddf5dc3232ea3411d92ef39eb2b74e7694bab3091ecae6bdd6894442169d794a"
+    }
+  ]
+}

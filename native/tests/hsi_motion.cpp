@@ -1,7 +1,7 @@
 #include "umr/hsi_motion.hpp"
 #include "umr/hsi_source.hpp"
 #include "umr/value.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 #include <fstream>
 int main(int argc, char **argv) {
   if (argc == 4) {
@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
   }
   if (argc != 3)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   auto m = umr::load_hsi_motion(argv[1]);
   umr::save_cache(argv[2], {{"poses", umr::tensor_array(m.pose)},
                             {"trans", umr::tensor_array(m.translation)},

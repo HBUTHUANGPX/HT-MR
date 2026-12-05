@@ -1,0 +1,252 @@
+[
+  {
+    "path": "docs/design/ubuntu-sphere-numerics.md",
+    "size": 11393,
+    "sha256": "88e3cb5c00ce9f9fd201a06f0e11ee4386cb77ec7757b99f48252a9e2bc08c65"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/README.md",
+    "size": 700,
+    "sha256": "7d0e8651ef709d632c6f2f1689140497564b1aaa1cd9b5d19706a6273c7c82d8"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/build-final.log",
+    "size": 4718,
+    "sha256": "e21458e65d77e294f2c765a81041039b2333dce0e5ce1a2926f3a91edd8b0a6c"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/build-noslip.log",
+    "size": 4844,
+    "sha256": "efbe4dec738040506cf30154ea2b49ab6a759e6ccf3a46a43fa643cb70901270"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/configure.log",
+    "size": 4827,
+    "sha256": "0feb17a88ff5c33923264ad2279391a0b65038f0e116c7447494b4e380cdedbd"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/ctest-final.log",
+    "size": 11094,
+    "sha256": "7a803e74be7a897b46c86d2c7e4a1edfe9bb87f87a8f1970901de5086d487f18"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/delivered-files.json",
+    "size": 380,
+    "sha256": "00543e851f311f4aced8399665b30e80d4e6df4cdf8572d088c39fc467b21ca7"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/external-artifacts.json",
+    "size": 293365,
+    "sha256": "8b221b505a49fb783db68cac20eedbd2ce3b8da28550042b588acc261c45e6b7"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/full-qp-context.json",
+    "size": 411,
+    "sha256": "1aa01861abe8a1f5d63167902ad16053f5cbaf5dc89956ced1a403bb93f48d07"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/full-qp-native-comparison.json",
+    "size": 1024,
+    "sha256": "4716b9f7e66f9dfb25c75f276146988cca68ddb225db16b2f91f64b5756b68ff"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/full-qp-native-final.json",
+    "size": 803,
+    "sha256": "ccdbad16a2adc603dabec328c76f0e517fb7be91025752a287fad7d08ab6667f"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/h-patterns.json",
+    "size": 3870,
+    "sha256": "27e1ab4235fbb6950b9c3887c6a81da205f5d754fdd8fdc5fb80e7dab9a51a2e"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/links/branch-activity.json",
+    "size": 720,
+    "sha256": "3e7f9d94c5437ecdfac00987fb7116343d7b76532268857bfcd64527ebd68360"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/links/comparison.json",
+    "size": 430,
+    "sha256": "73d751b5c0d1d6ebde46f4a2a7e95a09902fa5c424baf76599e4976d1908dbda"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/links/native-report.json",
+    "size": 4445,
+    "sha256": "48308a9fb1e78ca287da783c69f6cabb529e9ed62d7c3c0bbe99046663e6c750"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/links/native.npz",
+    "size": 10062,
+    "sha256": "c47b9e5f1e8091a6f342d689bb49416d453c78bb3f5e4b0ab07961c2af803fad"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/links/normalized-original.json",
+    "size": 10767,
+    "sha256": "f326845ce7f46c4f8414e796cad039c8538148f3e372e85384d4179d5a8c61bd"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/links/original-report.json",
+    "size": 480,
+    "sha256": "b482bc925ccf42ec5f12762d85613ad5d2444fd68086f2919c81710198a6fe3a"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/main-noslip-update.json",
+    "size": 317,
+    "sha256": "f3670a2ba9bd296c5892959dded7fe4bb6dab1dc89635c392668c76f41096ec9"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/main-point-position-update.json",
+    "size": 431,
+    "sha256": "93f2a9c396d3383d9b617f63631e541ad0ecc7da2bd9184e8c2a953a9e9a50a1"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/no-python.log",
+    "size": 32,
+    "sha256": "d34e564c2ee2c8f0857ceed2af66f0d76aaa4081d1cacf0d0048696f8a2123d1"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/norm-native-report.json",
+    "size": 105,
+    "sha256": "c7de7114eaaef6d45911b8ca54accbb31d72b970197c1be0a7d27783270abe0d"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/norm-vectorization.json",
+    "size": 4332,
+    "sha256": "113af5fc8398ea5da1d678eb43348b164150094d02f14cb1c9d0a507bb8df33d"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/oracle-context-report.json",
+    "size": 4823,
+    "sha256": "ed065478b77f3b5a1d4a7468866f6715e1db64dc64e3a9735da0986f9111f23b"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/rows-dot.json",
+    "size": 12040,
+    "sha256": "e1541008b5d798148ee269ccd5cd9577ab2ba5a3289fcaebf367f7205c2310b6"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/rows-final-eager.json",
+    "size": 10163,
+    "sha256": "4a29b8dba7ea3f96589ec813d79ada869cf18394068163bc00881134b341130a"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/rows-final.json",
+    "size": 9281,
+    "sha256": "79a41ecbcf7c534eb36204c1a6a2023afa8959dcb225c42bf04078e1e3f95901"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/rows-h-compiled.json",
+    "size": 7172,
+    "sha256": "3255799a301ff57646ebd9e497ab0770f08bd28d6df8019a75f6cbc3361a362c"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/rows-initial.json",
+    "size": 12040,
+    "sha256": "24a5ab7912aa7a1333e0896e9a92e0e48d95045efdd42d8025ac469f447c6a8e"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/rows-normal-compiled.json",
+    "size": 9608,
+    "sha256": "d8805c7d34c27441c2cd7f678b49c2e53bd304595d23b05daa149eab1e9a54bc"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/rows-offset.json",
+    "size": 11121,
+    "sha256": "b70d7c9375550d77b91dd1cb1b14fe8f6657090e73b656c3982d0316e023a6b6"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/rows-root-jac-compiled.json",
+    "size": 9658,
+    "sha256": "07a104e0c258c8818cf7f921e2cfa4659f36e00149a92d170e82325b6cf5bf19"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/rows-tail-compiled.json",
+    "size": 9640,
+    "sha256": "8d4b79bbcb3b716e82ab21e59ada3141cc5afa0d82839cff3bdd9c2338f75dd9"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/snapshot-verification.json",
+    "size": 948,
+    "sha256": "4b5c940cdfcc8bc6b7de7d2d00ae3252653a812c4efdaac9fe6d0f61206c9bac"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/source-final.json",
+    "size": 159663,
+    "sha256": "af331c4e463e27a2aba23f56e3c9336b0ec8e7a735438c801963e67b33c5563b"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/source-initial.json",
+    "size": 159523,
+    "sha256": "15eaf89335daa45eaff9b4bae685cb4d254b7962ba2475d1223696edd1fcd67e"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/sphere_collision.diff",
+    "size": 7410,
+    "sha256": "20d7b58d0e9eec22ad243b875071428ab67be572a33da7c4157ed222890173f5"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/spheres/branch-activity.json",
+    "size": 724,
+    "sha256": "cf45bb1aede1606403cccd574ee8b3eea5576ae60a44c384bdbf2ae30cec7360"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/spheres/comparison.json",
+    "size": 432,
+    "sha256": "2ed44408f60995e9f58020a498434ef9566f0b01a651e3243766121e1f6603a3"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/spheres/native-report.json",
+    "size": 4452,
+    "sha256": "e6467a38c261529ec84fae199fee972385a698e57e70b842f33474a7ac46f6bf"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/spheres/native.npz",
+    "size": 10062,
+    "sha256": "c47b9e5f1e8091a6f342d689bb49416d453c78bb3f5e4b0ab07961c2af803fad"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/spheres/normalized-original.json",
+    "size": 10770,
+    "sha256": "9eb5fbf9aa58ed3e2661d144c6e9a493227187ea848a55c84196b17f97f2e365"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/spheres/original-report.json",
+    "size": 484,
+    "sha256": "bb8156ad90b3b3d48750e2aa46b3f6c2eb4eb2a1777d43ac4864433b237577f6"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/zero-green-build.log",
+    "size": 4718,
+    "sha256": "5ea5c0bb6b08f734893efd0e11b3ceada76f95be3e1f72d3369d768d3df9f81c"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/zero-red-build.log",
+    "size": 2417,
+    "sha256": "8ddc58c4106ae7fa512e44f89845baa83df2fdb5481931da4e63254ffa5afcb8"
+  },
+  {
+    "path": "docs/evidence/ubuntu-sphere-numerics/zero-red.json",
+    "size": 9789,
+    "sha256": "e6ba112c36801869af5500fc479bb7e2fde2093f02f620d00b5f3e29c13091a7"
+  },
+  {
+    "path": "native/emr/locomotion/fixtures/SPHERE_COLLISION_PROVENANCE.md",
+    "size": 4191,
+    "sha256": "c4090a5dd72d82bffb4b6ce1541fe05395c6afb52b80a2facb91d8efaaec9802"
+  },
+  {
+    "path": "native/emr/locomotion/fixtures/sphere-collision-compiled-rows.json",
+    "size": 265210,
+    "sha256": "6d2940adce6afa76388544d369105eee2b239a1ad701c280dc8e931f03874d71"
+  },
+  {
+    "path": "native/emr/locomotion/sphere_collision.cpp",
+    "size": 9797,
+    "sha256": "1c39c47602181bdce83bd1cfc0554f4db6a8e2ee2e0475c7be17009083bdeac6"
+  },
+  {
+    "path": "native/emr/locomotion/test_sphere_collision.cpp",
+    "size": 11399,
+    "sha256": "db9fffbbbd675dc45027aed3c85fb46eab16881a0f18ef8c576ea7a62cf6f4b6"
+  }
+]

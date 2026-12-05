@@ -1,0 +1,27 @@
+{
+  "selection": "spheres",
+  "self_collision_enabled": true,
+  "constraint_classes": [
+    "JointLimits",
+    "PointFloorConstraint",
+    "LinkPointFloorConstraint",
+    "SelfCollisionConstraint"
+  ],
+  "collision_class": "SelfCollisionConstraint",
+  "collision_rows": 32,
+  "collision_penalty": 1000000.0,
+  "collision_h_min": 1.466446265285694,
+  "collision_negative_h": 0,
+  "per_frame_min_h": [
+    1.4859855585191188,
+    1.5323923025284722,
+    1.5428722183710533,
+    1.5270713872794632,
+    1.5179473881398604,
+    1.509801565537449,
+    1.4984667687754356,
+    1.466446265285694
+  ],
+  "total_inequality_rows": 372,
+  "note": "h activity is inspected at output configurations, not every intermediate QP iterate"
+}

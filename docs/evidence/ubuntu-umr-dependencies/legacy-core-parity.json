@@ -1,0 +1,77 @@
+{
+  "scope": "legacy C ABI synthetic QP parity; not full trajectories",
+  "reference_clarabel": "0.11.1",
+  "cases": [
+    {
+      "n": 2,
+      "soc": false,
+      "exact": true,
+      "iterations": 5,
+      "max_abs": 0.0
+    },
+    {
+      "n": 2,
+      "soc": true,
+      "exact": true,
+      "iterations": 7,
+      "max_abs": 0.0
+    },
+    {
+      "n": 8,
+      "soc": false,
+      "exact": true,
+      "iterations": 5,
+      "max_abs": 0.0
+    },
+    {
+      "n": 8,
+      "soc": true,
+      "exact": true,
+      "iterations": 9,
+      "max_abs": 0.0
+    },
+    {
+      "n": 28,
+      "soc": false,
+      "exact": true,
+      "iterations": 5,
+      "max_abs": 0.0
+    },
+    {
+      "n": 28,
+      "soc": true,
+      "exact": true,
+      "iterations": 10,
+      "max_abs": 0.0
+    },
+    {
+      "n": 31,
+      "soc": false,
+      "exact": true,
+      "iterations": 5,
+      "max_abs": 0.0
+    },
+    {
+      "n": 31,
+      "soc": true,
+      "exact": true,
+      "iterations": 10,
+      "max_abs": 0.0
+    },
+    {
+      "n": 35,
+      "soc": false,
+      "exact": true,
+      "iterations": 5,
+      "max_abs": 0.0
+    },
+    {
+      "n": 35,
+      "soc": true,
+      "exact": true,
+      "iterations": 10,
+      "max_abs": 0.0
+    }
+  ],
+  "exact": true
+}

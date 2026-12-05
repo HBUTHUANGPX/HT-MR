@@ -1,0 +1,1179 @@
+{
+  "scope": "same-host pinned CPU profile; not CUDA acceptance",
+  "output_contract_decisions": {
+    "runtime_changed": false,
+    "batch": {
+      "disposition": "Documented additive extension, not runtime defect",
+      "contract_quote": "New summary fields are additive.",
+      "contract_path": "/home/ubuntu/HPX_LOCO_2/HT-MR/docs/source_thread_execution_notes.md",
+      "strict_old_schema_equal": false,
+      "exact_allowed_extensions": [
+        "cpu_executor",
+        "source_executor",
+        "source_in_parent_process",
+        "source_batch_audit",
+        "reference_source_cache"
+      ],
+      "negative_controls": [
+        {
+          "case": "unknown_field",
+          "rejected": true
+        },
+        {
+          "case": "wrong_executor",
+          "rejected": true
+        },
+        {
+          "case": "wrong_bool_type",
+          "rejected": true
+        },
+        {
+          "case": "changed_original_field",
+          "rejected": true
+        },
+        {
+          "case": "missing_audit",
+          "rejected": true
+        }
+      ],
+      "new_live_matrix_cases": 10,
+      "old_failures_retained": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-extension-analysis.json"
+    },
+    "adapt": {
+      "disposition": "JSON semantic equality is the original comparator contract, not file-byte equality",
+      "original_comparator": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_adapt_viewer.py",
+      "original_comparator_docstring": "Offline viewer artifact oracle: binaries, analysis arrays, JSON semantics.",
+      "viewer_cases_passed": 6,
+      "manifest_file_bytes_equal": false,
+      "old_failure_retained": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/trace-artifact-comparison.log"
+    },
+    "contract_files": [
+      {
+        "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/docs/source_thread_execution_notes.md",
+        "sha256": "fd099427a80e3d545fd68d631c6a2d9005e2d922992d570de3497205e1d7f0e3"
+      },
+      {
+        "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/docs/cpu_executor_implementation_notes.md",
+        "sha256": "310478a8c37446c19b5c627f94226df6238a7c5b4cfe488d530819090ba29755"
+      },
+      {
+        "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/docs/native_continuation_20261202.md",
+        "sha256": "47bef37549e47766ce442b32c7837b64578b03127832ed0da278daa56b48a6cd"
+      }
+    ]
+  },
+  "checks": {
+    "nr-stage-fixture": {
+      "name": "nr-stage-fixture",
+      "exit_code": 0,
+      "elapsed_seconds": 21.282181169022806,
+      "timing_claim": false
+    },
+    "check_source_cache": {
+      "name": "check_source_cache",
+      "exit_code": 0,
+      "elapsed_seconds": 2.0217713930178434,
+      "timing_claim": false
+    },
+    "batch-legacy-direct-2": {
+      "name": "batch-legacy-direct-2",
+      "exit_code": 0,
+      "elapsed_seconds": 15.976268393918872,
+      "timing_claim": false
+    },
+    "soma-rig-edges-correct-target": {
+      "name": "soma-rig-edges-correct-target",
+      "exit_code": 0,
+      "elapsed_seconds": 3.396237406996079,
+      "timing_claim": false
+    },
+    "check_adapt_viewer": {
+      "name": "check_adapt_viewer",
+      "exit_code": 0,
+      "elapsed_seconds": 3.7447646490763873,
+      "timing_claim": false
+    },
+    "check_storage": {
+      "name": "check_storage",
+      "exit_code": 0,
+      "elapsed_seconds": 3.8895138209918514,
+      "timing_claim": false
+    },
+    "check_nr_stages": {
+      "name": "check_nr_stages",
+      "exit_code": 0,
+      "elapsed_seconds": 50.97007352800574,
+      "timing_claim": false
+    },
+    "check_hiphi_batch_modes": {
+      "name": "check_hiphi_batch_modes",
+      "exit_code": 0,
+      "elapsed_seconds": 4.198895148001611,
+      "timing_claim": false
+    },
+    "check_adapt_dataset": {
+      "name": "check_adapt_dataset",
+      "exit_code": 0,
+      "elapsed_seconds": 3.350425694952719,
+      "timing_claim": false
+    },
+    "soma-skinning-cpu": {
+      "name": "soma-skinning-cpu",
+      "exit_code": 0,
+      "elapsed_seconds": 4.873185578966513,
+      "timing_claim": false
+    },
+    "batch-thread-dry-2": {
+      "name": "batch-thread-dry-2",
+      "exit_code": 0,
+      "elapsed_seconds": 0.9622882819967344,
+      "timing_claim": false
+    },
+    "batch-legacy-direct-8": {
+      "name": "batch-legacy-direct-8",
+      "exit_code": 0,
+      "elapsed_seconds": 16.349261449999176,
+      "timing_claim": false
+    },
+    "soma-current-legacy": {
+      "name": "soma-current-legacy",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5805828819284216,
+      "timing_claim": false
+    },
+    "check_unicode_scalars": {
+      "name": "check_unicode_scalars",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11158276197966188,
+      "timing_claim": false
+    },
+    "check_batch_failure_logging": {
+      "name": "check_batch_failure_logging",
+      "exit_code": 0,
+      "elapsed_seconds": 42.244970494066365,
+      "timing_claim": false
+    },
+    "batch-legacy-dry-2": {
+      "name": "batch-legacy-dry-2",
+      "exit_code": 0,
+      "elapsed_seconds": 1.0031402339227498,
+      "timing_claim": false
+    },
+    "training-combinations": {
+      "name": "training-combinations",
+      "exit_code": 0,
+      "elapsed_seconds": 16.254943968961015,
+      "timing_claim": false
+    },
+    "soma-procedural-cpu": {
+      "name": "soma-procedural-cpu",
+      "exit_code": 0,
+      "elapsed_seconds": 3.9036825300427154,
+      "timing_claim": false
+    },
+    "soma-regressor-cpu": {
+      "name": "soma-regressor-cpu",
+      "exit_code": 0,
+      "elapsed_seconds": 3.3098611569730565,
+      "timing_claim": false
+    },
+    "check_object_storage": {
+      "name": "check_object_storage",
+      "exit_code": 0,
+      "elapsed_seconds": 1.4255155069986358,
+      "timing_claim": false
+    },
+    "check_hsi_reuse_preparation": {
+      "name": "check_hsi_reuse_preparation",
+      "exit_code": 0,
+      "elapsed_seconds": 22.25053217704408,
+      "timing_claim": false
+    },
+    "check_training_schedule": {
+      "name": "check_training_schedule",
+      "exit_code": 0,
+      "elapsed_seconds": 8.201144534046762,
+      "timing_claim": false
+    },
+    "batch-thread-direct-4": {
+      "name": "batch-thread-direct-4",
+      "exit_code": 0,
+      "elapsed_seconds": 17.05307698796969,
+      "timing_claim": false
+    },
+    "batch-legacy-direct-1": {
+      "name": "batch-legacy-direct-1",
+      "exit_code": 0,
+      "elapsed_seconds": 30.320534778991714,
+      "timing_claim": false
+    },
+    "check_dataset_cli": {
+      "name": "check_dataset_cli",
+      "exit_code": 0,
+      "elapsed_seconds": 57.143118052976206,
+      "timing_claim": false
+    },
+    "check_pipeline_reuse_names": {
+      "name": "check_pipeline_reuse_names",
+      "exit_code": 0,
+      "elapsed_seconds": 2.850149378995411,
+      "timing_claim": false
+    },
+    "check_soma_rig": {
+      "name": "check_soma_rig",
+      "exit_code": 1,
+      "elapsed_seconds": 2.8290329839801416,
+      "timing_claim": false
+    },
+    "check_character_arguments": {
+      "name": "check_character_arguments",
+      "exit_code": 0,
+      "elapsed_seconds": 11.232193488045596,
+      "timing_claim": false
+    },
+    "batch-thread-direct-2": {
+      "name": "batch-thread-direct-2",
+      "exit_code": 0,
+      "elapsed_seconds": 16.551580687984824,
+      "timing_claim": false
+    },
+    "check_soma_rig_edges": {
+      "name": "check_soma_rig_edges",
+      "exit_code": 1,
+      "elapsed_seconds": 2.7698986469767988,
+      "timing_claim": false
+    },
+    "batch-thread-direct-8": {
+      "name": "batch-thread-direct-8",
+      "exit_code": 0,
+      "elapsed_seconds": 16.332860336988233,
+      "timing_claim": false
+    },
+    "soma-rig-correct-target": {
+      "name": "soma-rig-correct-target",
+      "exit_code": 0,
+      "elapsed_seconds": 4.3776712629478425,
+      "timing_claim": false
+    },
+    "check_dataset_edge_cases": {
+      "name": "check_dataset_edge_cases",
+      "exit_code": 0,
+      "elapsed_seconds": 27.616514315013774,
+      "timing_claim": false
+    },
+    "check_joblib": {
+      "name": "check_joblib",
+      "exit_code": 0,
+      "elapsed_seconds": 0.33652349398471415,
+      "timing_claim": false
+    },
+    "batch-thread-direct-1": {
+      "name": "batch-thread-direct-1",
+      "exit_code": 0,
+      "elapsed_seconds": 29.74707776599098,
+      "timing_claim": false
+    },
+    "training-resample": {
+      "name": "training-resample",
+      "exit_code": 0,
+      "elapsed_seconds": 17.308944160002284,
+      "timing_claim": false
+    },
+    "check_training_arguments": {
+      "name": "check_training_arguments",
+      "exit_code": 0,
+      "elapsed_seconds": 2.1804840590339154,
+      "timing_claim": false
+    },
+    "check_npz_members": {
+      "name": "check_npz_members",
+      "exit_code": 0,
+      "elapsed_seconds": 2.3884259070036933,
+      "timing_claim": false
+    },
+    "independent-matrix": {
+      "name": "independent-matrix",
+      "exit_code": 0,
+      "elapsed_seconds": 57.39371980796568,
+      "timing_claim": false
+    },
+    "batch-legacy-direct-4": {
+      "name": "batch-legacy-direct-4",
+      "exit_code": 0,
+      "elapsed_seconds": 16.748773393104784,
+      "timing_claim": false
+    },
+    "check_hsi_result": {
+      "name": "check_hsi_result",
+      "exit_code": 0,
+      "elapsed_seconds": 2.6975957449758425,
+      "timing_claim": false
+    }
+  },
+  "character_default_training": {
+    "reference_last_logged_epoch": 500,
+    "native_last_logged_epoch": 1,
+    "report": null,
+    "config": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/config.json",
+    "complete": false
+  },
+  "base_default_training": {
+    "reference_last_logged_epoch": 500,
+    "native_last_logged_epoch": 0,
+    "report": null,
+    "config": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/config.json",
+    "complete": false
+  },
+  "independent_matrix": [
+    {
+      "name": "process-1",
+      "executor": "process",
+      "workers": 1,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/process-1/batch.json"
+      ],
+      "exit_code": 0,
+      "outputs": [
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "dee7f35ed46669966ae1cdf9534a298467c94ecb74bab2547c7aa184e463c9e9",
+          "native_sha256": "c2dc9c82b6a81adc1d156d3d9c95edb30487bede87ef20e84e7ba8b753f7b807"
+        },
+        {
+          "name": "fourth_unitree_g1.npz",
+          "frames": 5,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "a9a74bf3e21a6b219d22cb4b7ad7a450c794e5925c381d208260b60faa1941c6",
+          "native_sha256": "71f167c7198551b43f116f058186caf5a7125a640c01a0e93890ce5df2c2b7b5"
+        },
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "3bf329fdbcff0dcac2580b055cdabbc68a262bf4916b53a413130e9a6e10344d",
+          "native_sha256": "33437ec0be051c5721ff38facbcfae433b00f256bcdf69d6f604be3b8d293348"
+        },
+        {
+          "name": "third_unitree_g1.npz",
+          "frames": 9,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "fe940db775645486628f61c7b45470fd6434c796ea022a6ab6231d81f36bbab3",
+          "native_sha256": "d5c16fe67c7d254f67017a16bc034767a675135d88fb22c7ddf58650bb842a7d"
+        }
+      ],
+      "ownership_audit": {
+        "exact": true,
+        "errors": [],
+        "assignments": [
+          {
+            "worker_id": 0,
+            "task_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/first.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/fourth.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/second.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/third.npz"
+            ],
+            "wall_seconds": 13.104817271
+          }
+        ],
+        "minimum_tasks_per_worker": 4
+      },
+      "exact": true,
+      "scope": "CPU independent source+solve per task; original short-trajectory outputs; not CUDA or speed"
+    },
+    {
+      "name": "process-2",
+      "executor": "process",
+      "workers": 2,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/process-2/batch.json"
+      ],
+      "exit_code": 0,
+      "outputs": [
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "dee7f35ed46669966ae1cdf9534a298467c94ecb74bab2547c7aa184e463c9e9",
+          "native_sha256": "c2dc9c82b6a81adc1d156d3d9c95edb30487bede87ef20e84e7ba8b753f7b807"
+        },
+        {
+          "name": "fourth_unitree_g1.npz",
+          "frames": 5,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "a9a74bf3e21a6b219d22cb4b7ad7a450c794e5925c381d208260b60faa1941c6",
+          "native_sha256": "71f167c7198551b43f116f058186caf5a7125a640c01a0e93890ce5df2c2b7b5"
+        },
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "3bf329fdbcff0dcac2580b055cdabbc68a262bf4916b53a413130e9a6e10344d",
+          "native_sha256": "33437ec0be051c5721ff38facbcfae433b00f256bcdf69d6f604be3b8d293348"
+        },
+        {
+          "name": "third_unitree_g1.npz",
+          "frames": 9,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "fe940db775645486628f61c7b45470fd6434c796ea022a6ab6231d81f36bbab3",
+          "native_sha256": "d5c16fe67c7d254f67017a16bc034767a675135d88fb22c7ddf58650bb842a7d"
+        }
+      ],
+      "ownership_audit": {
+        "exact": true,
+        "errors": [],
+        "assignments": [
+          {
+            "worker_id": 0,
+            "task_ids": [
+              1,
+              2
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/first.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/fourth.npz"
+            ],
+            "wall_seconds": 6.919068171
+          },
+          {
+            "worker_id": 1,
+            "task_ids": [
+              3,
+              4
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/second.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/third.npz"
+            ],
+            "wall_seconds": 6.943769709
+          }
+        ],
+        "minimum_tasks_per_worker": 2
+      },
+      "exact": true,
+      "scope": "CPU independent source+solve per task; original short-trajectory outputs; not CUDA or speed"
+    },
+    {
+      "name": "process-4",
+      "executor": "process",
+      "workers": 4,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/process-4/batch.json"
+      ],
+      "exit_code": 0,
+      "outputs": [
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "dee7f35ed46669966ae1cdf9534a298467c94ecb74bab2547c7aa184e463c9e9",
+          "native_sha256": "c2dc9c82b6a81adc1d156d3d9c95edb30487bede87ef20e84e7ba8b753f7b807"
+        },
+        {
+          "name": "fourth_unitree_g1.npz",
+          "frames": 5,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "a9a74bf3e21a6b219d22cb4b7ad7a450c794e5925c381d208260b60faa1941c6",
+          "native_sha256": "71f167c7198551b43f116f058186caf5a7125a640c01a0e93890ce5df2c2b7b5"
+        },
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "3bf329fdbcff0dcac2580b055cdabbc68a262bf4916b53a413130e9a6e10344d",
+          "native_sha256": "33437ec0be051c5721ff38facbcfae433b00f256bcdf69d6f604be3b8d293348"
+        },
+        {
+          "name": "third_unitree_g1.npz",
+          "frames": 9,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "fe940db775645486628f61c7b45470fd6434c796ea022a6ab6231d81f36bbab3",
+          "native_sha256": "d5c16fe67c7d254f67017a16bc034767a675135d88fb22c7ddf58650bb842a7d"
+        }
+      ],
+      "ownership_audit": {
+        "exact": true,
+        "errors": [],
+        "assignments": [
+          {
+            "worker_id": 0,
+            "task_ids": [
+              1
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/first.npz"
+            ],
+            "wall_seconds": 4.247507765
+          },
+          {
+            "worker_id": 1,
+            "task_ids": [
+              2
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/fourth.npz"
+            ],
+            "wall_seconds": 3.730001357
+          },
+          {
+            "worker_id": 2,
+            "task_ids": [
+              3
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/second.npz"
+            ],
+            "wall_seconds": 4.229366734
+          },
+          {
+            "worker_id": 3,
+            "task_ids": [
+              4
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/third.npz"
+            ],
+            "wall_seconds": 4.153267886
+          }
+        ],
+        "minimum_tasks_per_worker": 1
+      },
+      "exact": true,
+      "scope": "CPU independent source+solve per task; original short-trajectory outputs; not CUDA or speed"
+    },
+    {
+      "name": "process-8",
+      "executor": "process",
+      "workers": 8,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/process-8/batch.json"
+      ],
+      "exit_code": 0,
+      "outputs": [
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "dee7f35ed46669966ae1cdf9534a298467c94ecb74bab2547c7aa184e463c9e9",
+          "native_sha256": "c2dc9c82b6a81adc1d156d3d9c95edb30487bede87ef20e84e7ba8b753f7b807"
+        },
+        {
+          "name": "fourth_unitree_g1.npz",
+          "frames": 5,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "a9a74bf3e21a6b219d22cb4b7ad7a450c794e5925c381d208260b60faa1941c6",
+          "native_sha256": "71f167c7198551b43f116f058186caf5a7125a640c01a0e93890ce5df2c2b7b5"
+        },
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "3bf329fdbcff0dcac2580b055cdabbc68a262bf4916b53a413130e9a6e10344d",
+          "native_sha256": "33437ec0be051c5721ff38facbcfae433b00f256bcdf69d6f604be3b8d293348"
+        },
+        {
+          "name": "third_unitree_g1.npz",
+          "frames": 9,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "fe940db775645486628f61c7b45470fd6434c796ea022a6ab6231d81f36bbab3",
+          "native_sha256": "d5c16fe67c7d254f67017a16bc034767a675135d88fb22c7ddf58650bb842a7d"
+        }
+      ],
+      "ownership_audit": {
+        "exact": true,
+        "errors": [],
+        "assignments": [
+          {
+            "worker_id": 0,
+            "task_ids": [
+              1
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/first.npz"
+            ],
+            "wall_seconds": 3.833789582
+          },
+          {
+            "worker_id": 1,
+            "task_ids": [
+              2
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/fourth.npz"
+            ],
+            "wall_seconds": 3.950471891
+          },
+          {
+            "worker_id": 2,
+            "task_ids": [
+              3
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/second.npz"
+            ],
+            "wall_seconds": 3.948479095
+          },
+          {
+            "worker_id": 3,
+            "task_ids": [
+              4
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/third.npz"
+            ],
+            "wall_seconds": 3.817113819
+          },
+          {
+            "worker_id": 4,
+            "task_ids": [],
+            "motions": [],
+            "wall_seconds": 3.857e-05
+          },
+          {
+            "worker_id": 5,
+            "task_ids": [],
+            "motions": [],
+            "wall_seconds": 2.517e-06
+          },
+          {
+            "worker_id": 6,
+            "task_ids": [],
+            "motions": [],
+            "wall_seconds": 3.73e-06
+          },
+          {
+            "worker_id": 7,
+            "task_ids": [],
+            "motions": [],
+            "wall_seconds": 5.271e-06
+          }
+        ],
+        "minimum_tasks_per_worker": 0
+      },
+      "exact": true,
+      "scope": "CPU independent source+solve per task; original short-trajectory outputs; not CUDA or speed"
+    },
+    {
+      "name": "thread-1",
+      "executor": "thread",
+      "workers": 1,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/thread-1/batch.json"
+      ],
+      "exit_code": 0,
+      "outputs": [
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "dee7f35ed46669966ae1cdf9534a298467c94ecb74bab2547c7aa184e463c9e9",
+          "native_sha256": "c2dc9c82b6a81adc1d156d3d9c95edb30487bede87ef20e84e7ba8b753f7b807"
+        },
+        {
+          "name": "fourth_unitree_g1.npz",
+          "frames": 5,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "a9a74bf3e21a6b219d22cb4b7ad7a450c794e5925c381d208260b60faa1941c6",
+          "native_sha256": "71f167c7198551b43f116f058186caf5a7125a640c01a0e93890ce5df2c2b7b5"
+        },
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "3bf329fdbcff0dcac2580b055cdabbc68a262bf4916b53a413130e9a6e10344d",
+          "native_sha256": "33437ec0be051c5721ff38facbcfae433b00f256bcdf69d6f604be3b8d293348"
+        },
+        {
+          "name": "third_unitree_g1.npz",
+          "frames": 9,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "fe940db775645486628f61c7b45470fd6434c796ea022a6ab6231d81f36bbab3",
+          "native_sha256": "d5c16fe67c7d254f67017a16bc034767a675135d88fb22c7ddf58650bb842a7d"
+        }
+      ],
+      "ownership_audit": {
+        "exact": true,
+        "errors": [],
+        "assignments": [
+          {
+            "worker_id": 0,
+            "task_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/first.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/fourth.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/second.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/third.npz"
+            ],
+            "wall_seconds": 12.018280852
+          }
+        ],
+        "minimum_tasks_per_worker": 4
+      },
+      "exact": true,
+      "scope": "CPU independent source+solve per task; original short-trajectory outputs; not CUDA or speed"
+    },
+    {
+      "name": "thread-2",
+      "executor": "thread",
+      "workers": 2,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/thread-2/batch.json"
+      ],
+      "exit_code": 0,
+      "outputs": [
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "dee7f35ed46669966ae1cdf9534a298467c94ecb74bab2547c7aa184e463c9e9",
+          "native_sha256": "c2dc9c82b6a81adc1d156d3d9c95edb30487bede87ef20e84e7ba8b753f7b807"
+        },
+        {
+          "name": "fourth_unitree_g1.npz",
+          "frames": 5,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "a9a74bf3e21a6b219d22cb4b7ad7a450c794e5925c381d208260b60faa1941c6",
+          "native_sha256": "71f167c7198551b43f116f058186caf5a7125a640c01a0e93890ce5df2c2b7b5"
+        },
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "3bf329fdbcff0dcac2580b055cdabbc68a262bf4916b53a413130e9a6e10344d",
+          "native_sha256": "33437ec0be051c5721ff38facbcfae433b00f256bcdf69d6f604be3b8d293348"
+        },
+        {
+          "name": "third_unitree_g1.npz",
+          "frames": 9,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "fe940db775645486628f61c7b45470fd6434c796ea022a6ab6231d81f36bbab3",
+          "native_sha256": "d5c16fe67c7d254f67017a16bc034767a675135d88fb22c7ddf58650bb842a7d"
+        }
+      ],
+      "ownership_audit": {
+        "exact": true,
+        "errors": [],
+        "assignments": [
+          {
+            "worker_id": 0,
+            "task_ids": [
+              1,
+              2
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/first.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/fourth.npz"
+            ],
+            "wall_seconds": 6.566523837
+          },
+          {
+            "worker_id": 1,
+            "task_ids": [
+              3,
+              4
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/second.npz",
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/third.npz"
+            ],
+            "wall_seconds": 6.470086181
+          }
+        ],
+        "minimum_tasks_per_worker": 2
+      },
+      "exact": true,
+      "scope": "CPU independent source+solve per task; original short-trajectory outputs; not CUDA or speed"
+    },
+    {
+      "name": "thread-4",
+      "executor": "thread",
+      "workers": 4,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/thread-4/batch.json"
+      ],
+      "exit_code": 0,
+      "outputs": [
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "dee7f35ed46669966ae1cdf9534a298467c94ecb74bab2547c7aa184e463c9e9",
+          "native_sha256": "c2dc9c82b6a81adc1d156d3d9c95edb30487bede87ef20e84e7ba8b753f7b807"
+        },
+        {
+          "name": "fourth_unitree_g1.npz",
+          "frames": 5,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "a9a74bf3e21a6b219d22cb4b7ad7a450c794e5925c381d208260b60faa1941c6",
+          "native_sha256": "71f167c7198551b43f116f058186caf5a7125a640c01a0e93890ce5df2c2b7b5"
+        },
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "3bf329fdbcff0dcac2580b055cdabbc68a262bf4916b53a413130e9a6e10344d",
+          "native_sha256": "33437ec0be051c5721ff38facbcfae433b00f256bcdf69d6f604be3b8d293348"
+        },
+        {
+          "name": "third_unitree_g1.npz",
+          "frames": 9,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "fe940db775645486628f61c7b45470fd6434c796ea022a6ab6231d81f36bbab3",
+          "native_sha256": "d5c16fe67c7d254f67017a16bc034767a675135d88fb22c7ddf58650bb842a7d"
+        }
+      ],
+      "ownership_audit": {
+        "exact": true,
+        "errors": [],
+        "assignments": [
+          {
+            "worker_id": 0,
+            "task_ids": [
+              1
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/first.npz"
+            ],
+            "wall_seconds": 3.700635893
+          },
+          {
+            "worker_id": 1,
+            "task_ids": [
+              2
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/fourth.npz"
+            ],
+            "wall_seconds": 4.183017511
+          },
+          {
+            "worker_id": 2,
+            "task_ids": [
+              3
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/second.npz"
+            ],
+            "wall_seconds": 3.816927362
+          },
+          {
+            "worker_id": 3,
+            "task_ids": [
+              4
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/third.npz"
+            ],
+            "wall_seconds": 4.045748612
+          }
+        ],
+        "minimum_tasks_per_worker": 1
+      },
+      "exact": true,
+      "scope": "CPU independent source+solve per task; original short-trajectory outputs; not CUDA or speed"
+    },
+    {
+      "name": "thread-8",
+      "executor": "thread",
+      "workers": 8,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/thread-8/batch.json"
+      ],
+      "exit_code": 0,
+      "outputs": [
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "dee7f35ed46669966ae1cdf9534a298467c94ecb74bab2547c7aa184e463c9e9",
+          "native_sha256": "c2dc9c82b6a81adc1d156d3d9c95edb30487bede87ef20e84e7ba8b753f7b807"
+        },
+        {
+          "name": "fourth_unitree_g1.npz",
+          "frames": 5,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "a9a74bf3e21a6b219d22cb4b7ad7a450c794e5925c381d208260b60faa1941c6",
+          "native_sha256": "71f167c7198551b43f116f058186caf5a7125a640c01a0e93890ce5df2c2b7b5"
+        },
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "3bf329fdbcff0dcac2580b055cdabbc68a262bf4916b53a413130e9a6e10344d",
+          "native_sha256": "33437ec0be051c5721ff38facbcfae433b00f256bcdf69d6f604be3b8d293348"
+        },
+        {
+          "name": "third_unitree_g1.npz",
+          "frames": 9,
+          "fields": 12,
+          "exact": true,
+          "reference_sha256": "fe940db775645486628f61c7b45470fd6434c796ea022a6ab6231d81f36bbab3",
+          "native_sha256": "d5c16fe67c7d254f67017a16bc034767a675135d88fb22c7ddf58650bb842a7d"
+        }
+      ],
+      "ownership_audit": {
+        "exact": true,
+        "errors": [],
+        "assignments": [
+          {
+            "worker_id": 0,
+            "task_ids": [
+              1
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/first.npz"
+            ],
+            "wall_seconds": 3.720433766
+          },
+          {
+            "worker_id": 1,
+            "task_ids": [
+              2
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/fourth.npz"
+            ],
+            "wall_seconds": 4.189409231
+          },
+          {
+            "worker_id": 2,
+            "task_ids": [
+              3
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/second.npz"
+            ],
+            "wall_seconds": 4.024404354
+          },
+          {
+            "worker_id": 3,
+            "task_ids": [
+              4
+            ],
+            "motions": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs/third.npz"
+            ],
+            "wall_seconds": 3.870033511
+          },
+          {
+            "worker_id": 4,
+            "task_ids": [],
+            "motions": [],
+            "wall_seconds": 0.000141972
+          },
+          {
+            "worker_id": 5,
+            "task_ids": [],
+            "motions": [],
+            "wall_seconds": 0.000187706
+          },
+          {
+            "worker_id": 6,
+            "task_ids": [],
+            "motions": [],
+            "wall_seconds": 1.4401e-05
+          },
+          {
+            "worker_id": 7,
+            "task_ids": [],
+            "motions": [],
+            "wall_seconds": 1.4162e-05
+          }
+        ],
+        "minimum_tasks_per_worker": 0
+      },
+      "exact": true,
+      "scope": "CPU independent source+solve per task; original short-trajectory outputs; not CUDA or speed"
+    }
+  ],
+  "public_soma_downloads": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/SOMA_wrap_lod1.obj",
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/SOMA_wrap_lod1.obj?download=true",
+      "expected_bytes": 1816801,
+      "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+      "verified": true,
+      "bytes": 1816801,
+      "sha256": "9ab7a2328d5b026c17ef1d09ed692ffeb68f96d3fc74970cba72e667dbe0f728",
+      "git_blob_sha1": "1a6d0ddabfec15b7a525b3e87dc8a21b7d7896d8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/base_body_lod1.obj",
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/base_body_lod1.obj?download=true",
+      "expected_bytes": 2277452,
+      "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+      "verified": true,
+      "bytes": 2277452,
+      "sha256": "e8bbb3f3681d76737635c10a9e6f6a058ad3d9be5a75547f84a578cea572e916",
+      "git_blob_sha1": "7c0cc19ef4497f5cdba12c80ac1fd41902dbad04"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/mhr_model_lod1.pt",
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/mhr_model_lod1.pt?download=true",
+      "expected_bytes": 696110248,
+      "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+      "verified": false,
+      "error": "AssertionError: ('MHR/mhr_model_lod1.pt', 113739495, 696110248)"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz",
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz?download=true",
+      "expected_bytes": 26608121,
+      "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+      "verified": true,
+      "bytes": 26608121,
+      "sha256": "5829af4a5333abdba5ad449360b868faacee99d395971e62f35c0e7169432b63",
+      "git_blob_sha1": "8992f88fe50e353398d8244ff517f227e27d3c23"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_procedural_transforms.json",
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_procedural_transforms.json?download=true",
+      "expected_bytes": 20045,
+      "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+      "verified": true,
+      "bytes": 20045,
+      "sha256": "9853e19ab51625ffaa7d9e7ccf0e443272c2740837604e6bacd66604e8edf509",
+      "git_blob_sha1": "ab4d75f7e22d51c333cf1d108b50e46239f208f2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_template_rig.usda",
+      "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_template_rig.usda?download=true",
+      "expected_bytes": 28306038,
+      "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+      "verified": true,
+      "bytes": 28306038,
+      "sha256": "a952cb7bdf4ccd801e355d53122d395b985b69d0d9181439edad5081bb171856",
+      "git_blob_sha1": "a01c29f98702fdf0ac535eec731334799966cd56"
+    }
+  ],
+  "soma_legacy_asset": {
+    "asset": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+    "reference": {
+      "accepted": false,
+      "exception": "KeyError",
+      "message": "'bind_shape is not a file in the archive'"
+    },
+    "native_exit_code": 1,
+    "native_message": "map::at\n",
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-soma-body",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+      "mid",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/soma-current-legacy-rejection/native.npz",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/soma-current-legacy-rejection/native.json"
+    ],
+    "missing_legacy_fields": [
+      "bind_shape",
+      "bind_pose_world",
+      "t_pose_world",
+      "joint_names"
+    ],
+    "both_rejected": true,
+    "scope": "Public current asset is not the historical enriched bind/T-pose NPZ; MHR/public-rig path assessed separately"
+  },
+  "native_algorithms_changed_this_round": false,
+  "root_cmake_changed_this_round": false,
+  "full_umr_acceptance": false,
+  "cuda_acceptance": false,
+  "timing_claim": false
+}

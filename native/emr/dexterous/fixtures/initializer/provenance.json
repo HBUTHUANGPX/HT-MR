@@ -1,0 +1,10 @@
+{
+  "source_commit": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "source": "RobotHand.from_config(sharpa_wave,dtype=torch.float64); geometry.centerline, rest_palm_frame(), apex_local",
+  "generator": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/original-fk.py",
+  "generator_sha256": "96543ab915951a1b25ff3a7d686c4a3458d18fe9e6fb9d2ab2c0615afaacb6f5",
+  "fixture_sha256": "c8b46283854046473652bddfc4840d918373863d5c21c79266d8dcf626603edf",
+  "format": "little endian float64, C row order, concatenated centerline[17,17,3], rest_palm[3,3], apex_local[5,3]",
+  "scope": "Same original geometry inputs for human preparation only; production geometry is separately tested. Human source and expected outputs remain existing human_preparation_67ad41c.txt unchanged.",
+  "source_human_fixture_sha256": "1081c19a86565a8f9d1379d86c199420acfd50b539979db929242ea35d77df8e"
+}

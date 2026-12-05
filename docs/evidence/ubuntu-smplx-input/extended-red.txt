@@ -1,0 +1,24 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+    Start 42: emr.smplx_parameter_inputs
+1/1 Test #42: emr.smplx_parameter_inputs .......***Failed    0.02 sec
+five original SMPL-X input branches match bytes and metadata
+fps_extra_hex: expected ValueError, got accept
+fps_extra_underscore: source accepted, native ValueError
+gender_scalar_million: gender: 1e+06
+gender_scalar_tiny: gender: 1e-04
+precedence_up_trans: expected ValueError, got KeyError
+precedence_fps_trans: expected TypeError, got KeyError
+precedence_converter_trans_shape: expected AttributeError, got ValueError
+precedence_offset_hand: expected TypeError, got ValueError
+precedence_root_body_missing: expected KeyError, got TypeError
+SMPL-X audit: 137 cases, 90 accepted exact, 35 rejected with matching category, 3 intentionally unsupported, 31995 doubles checked, 9 failures
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.02 sec
+
+The following tests FAILED:
+	 42 - emr.smplx_parameter_inputs (Failed)
+Errors while running CTest

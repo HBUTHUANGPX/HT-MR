@@ -1,0 +1,469 @@
+[
+  {
+    "package": "bumpalo-3.20.4",
+    "registry_checksum": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+    "source": "https://static.crates.io/crates/bumpalo/bumpalo-3.20.4.crate",
+    "repository": "https://github.com/fitzgen/bumpalo",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "9b301879f9c53ea2403d474187668fc1a46f3a1c"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "crunchy-0.2.4",
+    "registry_checksum": "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5",
+    "source": "https://static.crates.io/crates/crunchy/crunchy-0.2.4.crate",
+    "repository": "https://github.com/eira-fransham/crunchy",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "ba7b86cea6ba89ccfc72ccb24cc4a4ac6d9c6272"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "enum-as-inner-0.6.1",
+    "registry_checksum": "a1e6a265c649f3f5979b601d26f1d05ada116434c87741c9493cb56218f76cbc",
+    "source": "https://static.crates.io/crates/enum-as-inner/enum-as-inner-0.6.1.crate",
+    "repository": "https://github.com/bluejekyll/enum-as-inner",
+    "license": "MIT/Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "6f09fca6ece8243a7d002f7f87a015fe9139af17"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "equator-0.2.2",
+    "registry_checksum": "c35da53b5a021d2484a7cc49b2ac7f2d840f8236a286f84202369bd338d761ea",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-ek/equator/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "9d4107bdd6a75598aed4a60fe46200c9e9f4e653"
+      },
+      "path_in_vcs": "equator"
+    }
+  },
+  {
+    "package": "equator-macro-0.2.1",
+    "registry_checksum": "3bf679796c0322556351f287a51b49e48f7c4986e727b5dd78c972d30e2e16cc",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-ek/equator/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "c9061f3da9a7cc53b0d388f26ab6bb95422823c3"
+      },
+      "path_in_vcs": "equator-macro"
+    }
+  },
+  {
+    "package": "faer-0.21.9",
+    "registry_checksum": "ebe9ac2a073e05ca749eeea503fae16a91440b20d2e92b6fc6f6c6919b9964eb",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-quinones/faer-rs/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "23df390c90650ff31e1cd86c63fa9bde1f5fde3b"
+      },
+      "path_in_vcs": "faer"
+    }
+  },
+  {
+    "package": "faer-macros-0.21.0",
+    "registry_checksum": "9d0a255d1442b5825c61812a7eafda9034ec53d969c98555251085e148428e6a",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-quinones/faer-rs/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "83e30d21d61e846a330dac2eea3b04807100938c"
+      },
+      "path_in_vcs": "faer-macros"
+    }
+  },
+  {
+    "package": "faer-traits-0.21.5",
+    "registry_checksum": "1430e111b20872c7eaa82c7ada071bff1c3e3ac09cc6f4df676065fd2d41eb62",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-quinones/faer-rs/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "727c92ae82dd0a817d365ee92342b1c7509a7c55"
+      },
+      "path_in_vcs": "faer-traits"
+    }
+  },
+  {
+    "package": "futures-core-0.3.34",
+    "registry_checksum": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e",
+    "source": "https://static.crates.io/crates/futures-core/futures-core-0.3.34.crate",
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c"
+      },
+      "path_in_vcs": "futures-core"
+    }
+  },
+  {
+    "package": "futures-task-0.3.34",
+    "registry_checksum": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd",
+    "source": "https://static.crates.io/crates/futures-task/futures-task-0.3.34.crate",
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c"
+      },
+      "path_in_vcs": "futures-task"
+    }
+  },
+  {
+    "package": "futures-util-0.3.34",
+    "registry_checksum": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc",
+    "source": "https://static.crates.io/crates/futures-util/futures-util-0.3.34.crate",
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c"
+      },
+      "path_in_vcs": "futures-util"
+    }
+  },
+  {
+    "package": "heck-0.5.0",
+    "registry_checksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+    "source": "https://static.crates.io/crates/heck/heck-0.5.0.crate",
+    "repository": "https://github.com/withoutboats/heck",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "070693322aee7c5c7fbee7c9964bf8d7d3a29c96"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "js-sys-0.3.107",
+    "registry_checksum": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+    "source": "https://static.crates.io/crates/js-sys/js-sys-0.3.107.crate",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+      },
+      "path_in_vcs": "crates/js-sys"
+    }
+  },
+  {
+    "package": "nano-gemm-0.1.3",
+    "registry_checksum": "bb5ba2bea1c00e53de11f6ab5bd0761ba87dc0045d63b0c87ee471d2d3061376",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-ek/nano-gemm/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "0beb2d01293b8a9be5f94d65fd86cc6239cc163b"
+      },
+      "path_in_vcs": "nano-gemm"
+    }
+  },
+  {
+    "package": "nano-gemm-c32-0.1.0",
+    "registry_checksum": "a40449e57a5713464c3a1208c4c3301c8d29ee1344711822cf022bc91373a91b",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-ek/nano-gemm/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "3fd0899bcc450daccd9441c93d16213a753bccc2"
+      },
+      "path_in_vcs": "nano-gemm-c32"
+    }
+  },
+  {
+    "package": "nano-gemm-c64-0.1.0",
+    "registry_checksum": "743a6e6211358fba85d1009616751e4107da86f4c95b24e684ce85f25c25b3bf",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-ek/nano-gemm/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "3fd0899bcc450daccd9441c93d16213a753bccc2"
+      },
+      "path_in_vcs": "nano-gemm-c64"
+    }
+  },
+  {
+    "package": "nano-gemm-codegen-0.1.0",
+    "registry_checksum": "963bf7c7110d55430169dc74c67096375491ed580cd2ef84842550ac72e781fa",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-ek/nano-gemm/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "d891c53a839db924309765a7c91e6bb6abec0123"
+      },
+      "path_in_vcs": "nano-gemm-codegen"
+    }
+  },
+  {
+    "package": "nano-gemm-core-0.1.0",
+    "registry_checksum": "fe3fc4f83ae8861bad79dc3c016bd6b0220da5f9de302e07d3112d16efc24aa6",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-ek/nano-gemm/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "94fdd65f108a9459654b113d6723ad6c64bc9e50"
+      },
+      "path_in_vcs": "nano-gemm-core"
+    }
+  },
+  {
+    "package": "nano-gemm-f32-0.1.0",
+    "registry_checksum": "4e3681b7ce35658f79da94b7f62c60a005e29c373c7111ed070e3bf64546a8bb",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-ek/nano-gemm/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "d891c53a839db924309765a7c91e6bb6abec0123"
+      },
+      "path_in_vcs": "nano-gemm-f32"
+    }
+  },
+  {
+    "package": "nano-gemm-f64-0.1.0",
+    "registry_checksum": "bc1e619ed04d801809e1f63e61b669d380c4119e8b0cdd6ed184c6b111f046d8",
+    "source": "local registry",
+    "repository": "https://github.com/sarah-ek/nano-gemm/",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "d891c53a839db924309765a7c91e6bb6abec0123"
+      },
+      "path_in_vcs": "nano-gemm-f64"
+    }
+  },
+  {
+    "package": "npyz-0.8.4",
+    "registry_checksum": "9f0e759e014e630f90af745101b614f761306ddc541681e546649068e25ec1b9",
+    "source": "local registry",
+    "repository": "https://github.com/ExpHP/npyz",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "1cdb39f4d2b167111b65d6f597398177a9a40a47"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "pin-project-lite-0.2.18",
+    "registry_checksum": "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752",
+    "source": "https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.18.crate",
+    "repository": "https://github.com/taiki-e/pin-project-lite",
+    "license": "Apache-2.0 OR MIT",
+    "vcs": {
+      "git": {
+        "sha1": "281af7d8b23d1a87c30f32af73b1596703f29d5f"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "rustversion-1.0.23",
+    "registry_checksum": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+    "source": "https://static.crates.io/crates/rustversion/rustversion-1.0.23.crate",
+    "repository": "https://github.com/dtolnay/rustversion",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "3a7c76605450b9a7299c6502a421909de9126a59"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "same-file-1.0.6",
+    "registry_checksum": "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502",
+    "source": "https://static.crates.io/crates/same-file/same-file-1.0.6.crate",
+    "repository": "https://github.com/BurntSushi/same-file",
+    "license": "Unlicense/MIT",
+    "vcs": {
+      "git": {
+        "sha1": "5799cd323b8eefd17a089c950dac113f66c89c9e"
+      }
+    }
+  },
+  {
+    "package": "slab-0.4.12",
+    "registry_checksum": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
+    "source": "https://static.crates.io/crates/slab/slab-0.4.12.crate",
+    "repository": "https://github.com/tokio-rs/slab",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "a1e4346070a48c936d808de75191dee5d01e433c"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "sysctl-0.6.0",
+    "registry_checksum": "01198a2debb237c62b6826ec7081082d951f46dbb64b0e8c7649a452230d1dfc",
+    "source": "https://static.crates.io/crates/sysctl/sysctl-0.6.0.crate",
+    "repository": "https://github.com/johalun/sysctl-rs",
+    "license": "MIT",
+    "vcs": {
+      "git": {
+        "sha1": "c21917246d825b260ca0490e311df9de4252a9a1"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "walkdir-2.5.1",
+    "registry_checksum": "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403",
+    "source": "https://static.crates.io/crates/walkdir/walkdir-2.5.1.crate",
+    "repository": "https://github.com/BurntSushi/walkdir",
+    "license": "Unlicense/MIT",
+    "vcs": {
+      "git": {
+        "sha1": "c00aa730c3e58ebe9677052c5f123f80d53fc9ff"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "wasi-0.11.1+wasi-snapshot-preview1",
+    "registry_checksum": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b",
+    "source": "https://static.crates.io/crates/wasi/wasi-0.11.1+wasi-snapshot-preview1.crate",
+    "repository": "https://github.com/bytecodealliance/wasi",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "vcs": {
+      "git": {
+        "sha1": "f136a81add9706ed0b36ac3c4b0da943de8e690d"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "wasm-bindgen-0.2.130",
+    "registry_checksum": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+    "source": "https://static.crates.io/crates/wasm-bindgen/wasm-bindgen-0.2.130.crate",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "wasm-bindgen-macro-0.2.130",
+    "registry_checksum": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+    "source": "https://static.crates.io/crates/wasm-bindgen-macro/wasm-bindgen-macro-0.2.130.crate",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+      },
+      "path_in_vcs": "crates/macro"
+    }
+  },
+  {
+    "package": "wasm-bindgen-macro-support-0.2.130",
+    "registry_checksum": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+    "source": "https://static.crates.io/crates/wasm-bindgen-macro-support/wasm-bindgen-macro-support-0.2.130.crate",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+      },
+      "path_in_vcs": "crates/macro-support"
+    }
+  },
+  {
+    "package": "wasm-bindgen-shared-0.2.130",
+    "registry_checksum": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+    "source": "https://static.crates.io/crates/wasm-bindgen-shared/wasm-bindgen-shared-0.2.130.crate",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+      },
+      "path_in_vcs": "crates/shared"
+    }
+  },
+  {
+    "package": "web-time-0.2.4",
+    "registry_checksum": "aa30049b1c872b72c89866d458eae9f20380ab280ffd1b1e18df2d3e2d98cfe0",
+    "source": "https://static.crates.io/crates/web-time/web-time-0.2.4.crate",
+    "repository": "https://github.com/daxpedda/web-time",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "e8f0aac287f80df7d5c0b369a331de191311a48c"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "winapi-util-0.1.11",
+    "registry_checksum": "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22",
+    "source": "https://static.crates.io/crates/winapi-util/winapi-util-0.1.11.crate",
+    "repository": "https://github.com/BurntSushi/winapi-util",
+    "license": "Unlicense OR MIT",
+    "vcs": {
+      "git": {
+        "sha1": "803874c57dc1f10ecd42f7c86d9de72f53818432"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "package": "windows-link-0.2.1",
+    "registry_checksum": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+    "source": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238"
+      },
+      "path_in_vcs": "crates/libs/link"
+    }
+  },
+  {
+    "package": "windows-sys-0.61.2",
+    "registry_checksum": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+    "source": "https://static.crates.io/crates/windows-sys/windows-sys-0.61.2.crate",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "vcs": {
+      "git": {
+        "sha1": "32c3144490c016fe496a0aed769bce60987a2e9d"
+      },
+      "path_in_vcs": "crates/libs/sys"
+    }
+  }
+]

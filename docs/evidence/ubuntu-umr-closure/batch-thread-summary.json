@@ -1,0 +1,32 @@
+[
+  {
+    "name": "batch-thread-direct-1",
+    "exit_code": 0,
+    "elapsed_seconds": 29.74707776599098,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-thread-direct-2",
+    "exit_code": 0,
+    "elapsed_seconds": 16.551580687984824,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-thread-direct-4",
+    "exit_code": 0,
+    "elapsed_seconds": 17.05307698796969,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-thread-direct-8",
+    "exit_code": 0,
+    "elapsed_seconds": 16.332860336988233,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-thread-dry-2",
+    "exit_code": 0,
+    "elapsed_seconds": 0.9622882819967344,
+    "timing_claim": false
+  }
+]

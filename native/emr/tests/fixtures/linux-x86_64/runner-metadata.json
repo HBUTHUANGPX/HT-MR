@@ -1,0 +1,157 @@
+{
+  "default": {
+    "human_model": "smplx",
+    "human_meta": {
+      "source": "test/dance.npz"
+    },
+    "config": "locomotion/smplx_to_unitree_g1.json",
+    "robot_config": "robots/unitree_g1.json",
+    "spheres": "fitted",
+    "self_collision": true,
+    "floor_constraint": true,
+    "clip_params": {
+      "leg_scale": 0.8,
+      "upper_scale": 0.9,
+      "floor_dz": 0.1,
+      "human_leg": 1.0,
+      "human_upper": 2.0,
+      "human_ankle_height": 3.0
+    },
+    "floor_point_links": [
+      "left_ankle_roll_link",
+      "right_ankle_roll_link"
+    ],
+    "floor_body_point_links": [
+      "pelvis",
+      "left_hip_pitch_link",
+      "left_hip_roll_link",
+      "left_hip_yaw_link",
+      "left_knee_link",
+      "left_ankle_pitch_link",
+      "right_hip_pitch_link",
+      "right_hip_roll_link",
+      "right_hip_yaw_link",
+      "right_knee_link",
+      "right_ankle_pitch_link",
+      "waist_yaw_link",
+      "waist_roll_link",
+      "torso_link",
+      "left_shoulder_pitch_link",
+      "left_shoulder_roll_link",
+      "left_shoulder_yaw_link",
+      "left_elbow_link",
+      "left_wrist_roll_link",
+      "left_wrist_pitch_link",
+      "left_wrist_yaw_link",
+      "right_shoulder_pitch_link",
+      "right_shoulder_roll_link",
+      "right_shoulder_yaw_link",
+      "right_elbow_link",
+      "right_wrist_roll_link",
+      "right_wrist_pitch_link",
+      "right_wrist_yaw_link"
+    ]
+  },
+  "disabled": {
+    "human_model": "smplx",
+    "human_meta": {
+      "source": "test/dance.npz"
+    },
+    "config": "locomotion/smplx_to_unitree_g1.json",
+    "robot_config": "robots/unitree_g1.json",
+    "spheres": "fitted",
+    "self_collision": false,
+    "floor_constraint": false,
+    "clip_params": {
+      "leg_scale": 0.8,
+      "upper_scale": 0.9,
+      "floor_dz": 0.1,
+      "human_leg": 1.0,
+      "human_upper": 2.0,
+      "human_ankle_height": 3.0
+    },
+    "floor_point_links": [
+      "left_ankle_roll_link",
+      "right_ankle_roll_link"
+    ],
+    "floor_body_point_links": [
+      "pelvis",
+      "left_hip_pitch_link",
+      "left_hip_roll_link",
+      "left_hip_yaw_link",
+      "left_knee_link",
+      "left_ankle_pitch_link",
+      "right_hip_pitch_link",
+      "right_hip_roll_link",
+      "right_hip_yaw_link",
+      "right_knee_link",
+      "right_ankle_pitch_link",
+      "waist_yaw_link",
+      "waist_roll_link",
+      "torso_link",
+      "left_shoulder_pitch_link",
+      "left_shoulder_roll_link",
+      "left_shoulder_yaw_link",
+      "left_elbow_link",
+      "left_wrist_roll_link",
+      "left_wrist_pitch_link",
+      "left_wrist_yaw_link",
+      "right_shoulder_pitch_link",
+      "right_shoulder_roll_link",
+      "right_shoulder_yaw_link",
+      "right_elbow_link",
+      "right_wrist_roll_link",
+      "right_wrist_pitch_link",
+      "right_wrist_yaw_link"
+    ]
+  },
+  "alternate": {
+    "human_model": "smplx",
+    "human_meta": {
+      "source": "test/dance.npz"
+    },
+    "config": "locomotion/smplx_to_unitree_g1.json",
+    "robot_config": "robots/unitree_g1.json",
+    "spheres": "fitted_collision_geoms",
+    "self_collision": true,
+    "floor_constraint": true,
+    "clip_params": {
+      "leg_scale": 0.8,
+      "upper_scale": 0.9,
+      "floor_dz": 0.1,
+      "human_leg": 1.0,
+      "human_upper": 2.0,
+      "human_ankle_height": 3.0
+    },
+    "floor_body_point_links": [
+      "pelvis",
+      "left_hip_pitch_link",
+      "left_hip_roll_link",
+      "left_hip_yaw_link",
+      "left_knee_link",
+      "left_ankle_pitch_link",
+      "right_hip_pitch_link",
+      "right_hip_roll_link",
+      "right_hip_yaw_link",
+      "right_knee_link",
+      "right_ankle_pitch_link",
+      "waist_yaw_link",
+      "waist_roll_link",
+      "torso_link",
+      "left_shoulder_pitch_link",
+      "left_shoulder_roll_link",
+      "left_shoulder_yaw_link",
+      "left_elbow_link",
+      "left_wrist_roll_link",
+      "left_wrist_pitch_link",
+      "left_wrist_yaw_link",
+      "right_shoulder_pitch_link",
+      "right_shoulder_roll_link",
+      "right_shoulder_yaw_link",
+      "right_elbow_link",
+      "right_wrist_roll_link",
+      "right_wrist_pitch_link",
+      "right_wrist_yaw_link"
+    ]
+  }
+}

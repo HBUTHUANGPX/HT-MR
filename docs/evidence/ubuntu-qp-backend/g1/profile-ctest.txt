@@ -1,0 +1,27 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+UpdateCTestConfiguration  from :/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/DartConfiguration.tcl
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 26
+    Start 26: emr.qp_g1_full_ffi_reference
+
+26: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/solver/htmr-test-emr-qp-g1-profile "/home/ubuntu/HPX_LOCO_2/htmr-oracle/qp-backend/g1/g1-ffi.bin"
+26: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/solver
+26: Test timeout computed to be: 10000000
+26: mode=0 cases=44 values=101420 different=0 fields=0,0,0,0,0,0,0,0,0,0,0,
+26: mode=1 cases=44 values=101420 different=0 fields=0,0,0,0,0,0,0,0,0,0,0,
+26: mode=2 cases=44 values=101420 different=0 fields=0,0,0,0,0,0,0,0,0,0,0,
+1/1 Test #26: emr.qp_g1_full_ffi_reference .....   Passed    0.12 sec
+
+The following tests passed:
+	emr.qp_g1_full_ffi_reference
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.12 sec

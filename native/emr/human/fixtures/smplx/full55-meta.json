@@ -1,0 +1,9 @@
+{
+  "format": "amass_npz",
+  "ground": "data",
+  "ground_offset_z": 0.23,
+  "source": "full55.npz",
+  "source_root": "unknown",
+  "converted_from": "original.bvh",
+  "converter": "source-test"
+}

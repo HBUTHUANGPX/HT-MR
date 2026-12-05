@@ -1,0 +1,20 @@
+from pathlib import Path
+import json,hashlib,shutil
+base=Path('/home/ubuntu/HPX_LOCO_2');w=base/'htmr-regression/cpu-expanded-20261204';r=base/'HT-MR';e=r/'docs/evidence/ubuntu-umr-expanded';e.mkdir(exist_ok=True)
+for f in w.rglob('*'):
+ if f.is_file() and f.suffix in ['.json','.log']:
+  dest=e/f.relative_to(w);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,dest)
+def read(p):return json.loads(p.read_text()) if p.exists() else None
+records=[]
+for folder in ['backends-g1','backends-piplus']:
+ for rec in read(w/folder/'report.json') or []:records.append({'case':folder.removeprefix('backends-'),**rec})
+clips=[]
+old=read(r/'docs/native_full_evidence/parallel_execution_20261203/manifest.json')
+for j in old['jobs']:
+ clips.append({'id':j['id'],'frames':j['frames'],'conversion':read(w/'lafan8'/j['id']/'convert-summary.json'),'retarget':read(w/'lafan8'/j['id']/'retarget-summary.json')})
+checks={p.parent.name:read(p) for p in (w/'jobs').glob('*/status.json')}
+summary={'scope':'CPU portable NumPy profile; historical CUDA acceptance remains separate','backends':records,'eight_motion_raw_inputs':read(w/'lafan8/historical-raw-check.json'),'eight_motion':clips,'checks':checks,'character_cold':read(w/'character-cold-smoke-with-tqdm/report.json'),'unchanged_numerical_sources':True,'failures_retained':['converter standard SMPLX defaults: 16 betas vs 10 shape dirs','converter broad oracle environment imported incompatible optional JAX','character original tqdm fallback cannot accept total= without package','NR harness template nr_fbx mismatched nr_xuzeyan_seat09 runtime name','HSI missing obj2mjcf dependency before install','batch strict summary comparison: five additional native diagnostic fields','generic AdaPT viewer manifest byte comparison: JSON formatting differs, parsed values exact','original family FK SMPL-X batch=3 implicit hands shape mismatch; isolated SMPL and explicit-batch SMPL-X checks pass'],'nr_full':read(w/'nr-full/report.json'),'generic_cold':read(w/'pipeline-cold-cpu/parity.json'),'adapt_cold':read(w/'adapt-cold-cpu/parity.json'),'character_retarget_branches':read(w/'character-retarget-branches/report.json'),'batch_schema_differences':read(w/'batch-extension-analysis.json'),'native_traces':read(w/'expanded-native-traces.json'),'adapt_trace_semantics':read(w/'adapt-trace-artifact-semantics.json'),'remaining_acceptance':read(w/'remaining-acceptance.json'),'available_smpl_fk':read(w/'smpl-only-fk/report.json'),'available_family_datasets':read(w/'available-family-dataset/report.json'),'template_dispatch':read(w/'template-type-dispatch/report.json'),'region_reprepare':read(w/'region-reprepare/parity.json'),'region_failure_cases':read(w/'region-prepare-failures/parity.json'),'full_input_branch_acceptance':False,'timing_claim':False}
+(e/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+for name in ['run_expanded_jobs.py','run_lafan8_cpu.py','fetch_full8.py','check_nr_pipeline_cpu.py','check_hsi_pipeline_relocated.py','collect_expanded_evidence.py','finish_expanded_evidence.py','check_smplx_cpu.py','check_motion_cpu.py','check_adapt_pipeline_cpu.py','check_pipeline_execution_cpu.py','check_batch_execution_cpu.py','check_nr_wrapper_cpu.py','check_hiphi_batch_cpu.py','check_batch_summary_extensions.py','trace_expanded_native.py','check_adapt_trace_artifacts.py','prepare_available_family_checks.py','check_smpl_family_available.py','check_smpl_family_dataset_available.py','check_smpl_only.py','prepare_region_recheck.py']:
+ dest=e/'offline-drivers'/(name+'.txt');dest.parent.mkdir(exist_ok=True);shutil.copy2(base/'htmr-deps/reference-checks'/name,dest)
+print(json.dumps({'backends_exact':sum(x['exact'] for x in records),'conversions_exact':sum(bool(x['conversion'] and x['conversion'].get('exact')) for x in clips),'full8_retargets_exact':sum(bool(x['retarget'] and x['retarget'].get('exact')) for x in clips),'completed_checks':len(checks)}))

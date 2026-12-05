@@ -1,0 +1,1141 @@
+{
+  "scope": "CPU portable NumPy profile; historical CUDA acceptance remains separate",
+  "backends": [
+    {
+      "case": "g1",
+      "backend": "cpp",
+      "frames": 3945,
+      "fields": 12,
+      "exact": true
+    },
+    {
+      "case": "g1",
+      "backend": "cpp_core",
+      "frames": 3945,
+      "fields": 12,
+      "exact": true
+    },
+    {
+      "case": "piplus",
+      "backend": "cpp",
+      "frames": 5771,
+      "fields": 12,
+      "exact": true
+    },
+    {
+      "case": "piplus",
+      "backend": "cpp_core",
+      "frames": 5771,
+      "fields": 12,
+      "exact": true
+    }
+  ],
+  "eight_motion_raw_inputs": [
+    {
+      "id": "dance1_subject2",
+      "frames": 3945,
+      "sha256": "4f15d0b1caac72f9e58745f5ab9183d7dc051dd6fcdc4e1bd90af128b8cfab4d",
+      "matches_history": true
+    },
+    {
+      "id": "push1_subject2",
+      "frames": 3066,
+      "sha256": "c41a108f028ba09ace1d7ba677d11ba57f0ad4bd567ecb023b1db913afeea19c",
+      "matches_history": true
+    },
+    {
+      "id": "fallAndGetUp3_subject1",
+      "frames": 3066,
+      "sha256": "4a67afdd0ae0aaa1034a59b327fe558a6c8381939a7ac4afca324f4913ba0128",
+      "matches_history": true
+    },
+    {
+      "id": "multipleActions1_subject4",
+      "frames": 4587,
+      "sha256": "f73d503584c1ba1566d85d2ca91f854d9278e9c4865fe697e69d0def3db223cb",
+      "matches_history": true
+    },
+    {
+      "id": "ground1_subject1",
+      "frames": 4742,
+      "sha256": "74125060069440a0c038a1404ca685ace42735c77dfd31526b556f4a3c3ded4e",
+      "matches_history": true
+    },
+    {
+      "id": "walk4_subject1",
+      "frames": 4918,
+      "sha256": "900a3b7806b6436d99b7725cef095c82418ee8521c7f1893530d173e21ab9900",
+      "matches_history": true
+    },
+    {
+      "id": "run1_subject2",
+      "frames": 7135,
+      "sha256": "823dbe4f386a8c4a471999381a16cd0bc4d93a39907098442ccda886dcec9c95",
+      "matches_history": true
+    },
+    {
+      "id": "jumps1_subject2",
+      "frames": 7334,
+      "sha256": "e059d1449b83de0897c7379237bb5f92d67ce4f74fa39dcd56929547b4d49ea0",
+      "matches_history": true
+    }
+  ],
+  "eight_motion": [
+    {
+      "id": "dance1_subject2",
+      "frames": 3945,
+      "conversion": {
+        "id": "dance1_subject2",
+        "frames": 3945,
+        "stage": "convert",
+        "exact": true,
+        "fields": 5,
+        "raw_sha256": "4f15d0b1caac72f9e58745f5ab9183d7dc051dd6fcdc4e1bd90af128b8cfab4d",
+        "native_motion_file_sha256": "7841bbfdcd8074a58656be18b33af43b9f2c04b29e51828e0d28ee8a5f37b4e7",
+        "historical_motion_file_sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3"
+      },
+      "retarget": {
+        "id": "dance1_subject2",
+        "frames": 3945,
+        "stage": "retarget",
+        "exact": true,
+        "fields": 12
+      }
+    },
+    {
+      "id": "push1_subject2",
+      "frames": 3066,
+      "conversion": {
+        "id": "push1_subject2",
+        "frames": 3066,
+        "stage": "convert",
+        "exact": true,
+        "fields": 5,
+        "raw_sha256": "c41a108f028ba09ace1d7ba677d11ba57f0ad4bd567ecb023b1db913afeea19c",
+        "native_motion_file_sha256": "cda0930e7f761c1d1fb267336d9acb25cc28e1927ce9ac3de5ecade9612dbc26",
+        "historical_motion_file_sha256": "3b0c76b5d90f5df22151bb6c02ee85ad2f0b7a549f51c9e7a1b16be26f284893"
+      },
+      "retarget": {
+        "id": "push1_subject2",
+        "frames": 3066,
+        "stage": "retarget",
+        "exact": true,
+        "fields": 12
+      }
+    },
+    {
+      "id": "fallAndGetUp3_subject1",
+      "frames": 3066,
+      "conversion": {
+        "id": "fallAndGetUp3_subject1",
+        "frames": 3066,
+        "stage": "convert",
+        "exact": true,
+        "fields": 5,
+        "raw_sha256": "4a67afdd0ae0aaa1034a59b327fe558a6c8381939a7ac4afca324f4913ba0128",
+        "native_motion_file_sha256": "c007c86170cb16e20ce7ca94ceec9250cc1eaae4628df86196ea9ce8606167bb",
+        "historical_motion_file_sha256": "7ff477c34b719c4fab6d3ecf8de52af10fab322d674ff754454a8901270fefaa"
+      },
+      "retarget": {
+        "id": "fallAndGetUp3_subject1",
+        "frames": 3066,
+        "stage": "retarget",
+        "exact": true,
+        "fields": 12
+      }
+    },
+    {
+      "id": "multipleActions1_subject4",
+      "frames": 4587,
+      "conversion": {
+        "id": "multipleActions1_subject4",
+        "frames": 4587,
+        "stage": "convert",
+        "exact": true,
+        "fields": 5,
+        "raw_sha256": "f73d503584c1ba1566d85d2ca91f854d9278e9c4865fe697e69d0def3db223cb",
+        "native_motion_file_sha256": "32ef15bd64eea11270963905dd54f4378ac1bc44584b4bee2bbe79c62212e262",
+        "historical_motion_file_sha256": "6d6b3a131ba98a555a61ff7f2055ba0ea6a0f29a9e1ee1da953adc7a92f328e0"
+      },
+      "retarget": {
+        "id": "multipleActions1_subject4",
+        "frames": 4587,
+        "stage": "retarget",
+        "exact": true,
+        "fields": 12
+      }
+    },
+    {
+      "id": "ground1_subject1",
+      "frames": 4742,
+      "conversion": {
+        "id": "ground1_subject1",
+        "frames": 4742,
+        "stage": "convert",
+        "exact": true,
+        "fields": 5,
+        "raw_sha256": "74125060069440a0c038a1404ca685ace42735c77dfd31526b556f4a3c3ded4e",
+        "native_motion_file_sha256": "c310cdb4b77ff22d20d252640954cef9202a614bb71e894618a58b1383763e79",
+        "historical_motion_file_sha256": "ad584b62df87fb93b98f2d710c5e5fff9238e34801f1f659148a23f99b10d232"
+      },
+      "retarget": {
+        "id": "ground1_subject1",
+        "frames": 4742,
+        "stage": "retarget",
+        "exact": true,
+        "fields": 12
+      }
+    },
+    {
+      "id": "walk4_subject1",
+      "frames": 4918,
+      "conversion": {
+        "id": "walk4_subject1",
+        "frames": 4918,
+        "stage": "convert",
+        "exact": true,
+        "fields": 5,
+        "raw_sha256": "900a3b7806b6436d99b7725cef095c82418ee8521c7f1893530d173e21ab9900",
+        "native_motion_file_sha256": "ab3336639eb986e4fcd8e51ea0e0691ea0962bbff7433ad655191636048c6ddb",
+        "historical_motion_file_sha256": "da77ba4d025138ef873fc7ee146c92a9e19945972a8f1ba2edbc76ec72ca0f7d"
+      },
+      "retarget": {
+        "id": "walk4_subject1",
+        "frames": 4918,
+        "stage": "retarget",
+        "exact": true,
+        "fields": 12
+      }
+    },
+    {
+      "id": "run1_subject2",
+      "frames": 7135,
+      "conversion": {
+        "id": "run1_subject2",
+        "frames": 7135,
+        "stage": "convert",
+        "exact": true,
+        "fields": 5,
+        "raw_sha256": "823dbe4f386a8c4a471999381a16cd0bc4d93a39907098442ccda886dcec9c95",
+        "native_motion_file_sha256": "4f13b89360f17dacb07f659c8f8fc379eb008ace87c12ffc90bcaebd43a46216",
+        "historical_motion_file_sha256": "a23ae43b75aa92cfcc16a4af470e720ca7d98de065bbbf53abd4b75c81ce079d"
+      },
+      "retarget": {
+        "id": "run1_subject2",
+        "frames": 7135,
+        "stage": "retarget",
+        "exact": true,
+        "fields": 12
+      }
+    },
+    {
+      "id": "jumps1_subject2",
+      "frames": 7334,
+      "conversion": {
+        "id": "jumps1_subject2",
+        "frames": 7334,
+        "stage": "convert",
+        "exact": true,
+        "fields": 5,
+        "raw_sha256": "e059d1449b83de0897c7379237bb5f92d67ce4f74fa39dcd56929547b4d49ea0",
+        "native_motion_file_sha256": "2f16c1210b98e65714bd58c2b088fd1a6e168157d2756ac829e6e8fbaffe508d",
+        "historical_motion_file_sha256": "13558516a73cdd76314b3751d6573707ccd5c534fbe390fa5cff657670120a73"
+      },
+      "retarget": {
+        "id": "jumps1_subject2",
+        "frames": 7334,
+        "stage": "retarget",
+        "exact": true,
+        "fields": 12
+      }
+    }
+  ],
+  "checks": {
+    "hiphi-batch-cpu": {
+      "name": "hiphi-batch-cpu",
+      "exit_code": 0,
+      "elapsed_seconds": 25.121774772997014,
+      "timing_claim": false
+    },
+    "check_adapt_prepare": {
+      "name": "check_adapt_prepare",
+      "exit_code": 0,
+      "elapsed_seconds": 8.016016640001908,
+      "timing_claim": false
+    },
+    "check_character_joint_branches": {
+      "name": "check_character_joint_branches",
+      "exit_code": 0,
+      "elapsed_seconds": 3.1596249329159036,
+      "timing_claim": false
+    },
+    "available-family-fk": {
+      "name": "available-family-fk",
+      "exit_code": 1,
+      "elapsed_seconds": 4.032683426979929,
+      "timing_claim": false
+    },
+    "batch-direct-4": {
+      "name": "batch-direct-4",
+      "exit_code": 1,
+      "elapsed_seconds": 16.216586904018186,
+      "timing_claim": false
+    },
+    "check_legacy_backend_cli": {
+      "name": "check_legacy_backend_cli",
+      "exit_code": 0,
+      "elapsed_seconds": 9.217644474003464,
+      "timing_claim": false
+    },
+    "check_nr_selection": {
+      "name": "check_nr_selection",
+      "exit_code": 0,
+      "elapsed_seconds": 1.0908839359181002,
+      "timing_claim": false
+    },
+    "backends-g1": {
+      "name": "backends-g1",
+      "exit_code": 0,
+      "elapsed_seconds": 247.64534036291298,
+      "timing_claim": false
+    },
+    "check_region_cli": {
+      "name": "check_region_cli",
+      "exit_code": 0,
+      "elapsed_seconds": 5.056589095969684,
+      "timing_claim": false
+    },
+    "batch-dry-2": {
+      "name": "batch-dry-2",
+      "exit_code": 1,
+      "elapsed_seconds": 0.7832053289748728,
+      "timing_claim": false
+    },
+    "hsi-flat-cpu": {
+      "name": "hsi-flat-cpu",
+      "exit_code": 0,
+      "elapsed_seconds": 20.760223106015474,
+      "timing_claim": false
+    },
+    "nr-cold-cpu-valid-template": {
+      "name": "nr-cold-cpu-valid-template",
+      "exit_code": 0,
+      "elapsed_seconds": 17.591512164101005,
+      "timing_claim": false
+    },
+    "check_region_prepare_failures": {
+      "name": "check_region_prepare_failures",
+      "exit_code": 0,
+      "elapsed_seconds": 63.93280975695234,
+      "timing_claim": false
+    },
+    "lafan-source": {
+      "name": "lafan-source",
+      "exit_code": 0,
+      "elapsed_seconds": 2.0340430199867114,
+      "timing_claim": false
+    },
+    "smplx-overlay": {
+      "name": "smplx-overlay",
+      "exit_code": 0,
+      "elapsed_seconds": 11.183966645039618,
+      "timing_claim": false
+    },
+    "hsi-object-with-obj2mjcf": {
+      "name": "hsi-object-with-obj2mjcf",
+      "exit_code": 0,
+      "elapsed_seconds": 24.37303208000958,
+      "timing_claim": false
+    },
+    "adapt-cold-cpu": {
+      "name": "adapt-cold-cpu",
+      "exit_code": 0,
+      "elapsed_seconds": 20.931097321910784,
+      "timing_claim": false
+    },
+    "backends-piplus": {
+      "name": "backends-piplus",
+      "exit_code": 0,
+      "elapsed_seconds": 471.6112763079582,
+      "timing_claim": false
+    },
+    "smplx-pkl": {
+      "name": "smplx-pkl",
+      "exit_code": 0,
+      "elapsed_seconds": 10.547534714918584,
+      "timing_claim": false
+    },
+    "check_character_retarget_branches": {
+      "name": "check_character_retarget_branches",
+      "exit_code": 0,
+      "elapsed_seconds": 88.53355124394875,
+      "timing_claim": false
+    },
+    "check_pickle": {
+      "name": "check_pickle",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1515225920593366,
+      "timing_claim": false
+    },
+    "check_motion_collection": {
+      "name": "check_motion_collection",
+      "exit_code": 0,
+      "elapsed_seconds": 16.123454457963817,
+      "timing_claim": false
+    },
+    "check_arguments": {
+      "name": "check_arguments",
+      "exit_code": 0,
+      "elapsed_seconds": 5.047292261035182,
+      "timing_claim": false
+    },
+    "check_nr_fbx": {
+      "name": "check_nr_fbx",
+      "exit_code": 0,
+      "elapsed_seconds": 1.5690406661015004,
+      "timing_claim": false
+    },
+    "check_object_retarget": {
+      "name": "check_object_retarget",
+      "exit_code": 0,
+      "elapsed_seconds": 42.92750453995541,
+      "timing_claim": false
+    },
+    "nr-cold-cpu": {
+      "name": "nr-cold-cpu",
+      "exit_code": 1,
+      "elapsed_seconds": 5.927861513919197,
+      "timing_claim": false
+    },
+    "check_hsi_config": {
+      "name": "check_hsi_config",
+      "exit_code": 0,
+      "elapsed_seconds": 1.7128160640131682,
+      "timing_claim": false
+    },
+    "check_motion_dtypes": {
+      "name": "check_motion_dtypes",
+      "exit_code": 0,
+      "elapsed_seconds": 10.710688941995613,
+      "timing_claim": false
+    },
+    "nr-full": {
+      "name": "nr-full",
+      "exit_code": 0,
+      "elapsed_seconds": 76.56115343794227,
+      "timing_claim": false
+    },
+    "check_nr_source": {
+      "name": "check_nr_source",
+      "exit_code": 0,
+      "elapsed_seconds": 1.8477275701006874,
+      "timing_claim": false
+    },
+    "pipeline-cold-cpu": {
+      "name": "pipeline-cold-cpu",
+      "exit_code": 0,
+      "elapsed_seconds": 23.326338938903064,
+      "timing_claim": false
+    },
+    "check_pipeline_defaults": {
+      "name": "check_pipeline_defaults",
+      "exit_code": 0,
+      "elapsed_seconds": 1.8504194030538201,
+      "timing_claim": false
+    },
+    "hsi-object-cpu": {
+      "name": "hsi-object-cpu",
+      "exit_code": 1,
+      "elapsed_seconds": 1.3295296820579097,
+      "timing_claim": false
+    },
+    "check_character_collection": {
+      "name": "check_character_collection",
+      "exit_code": 0,
+      "elapsed_seconds": 5.38665299594868,
+      "timing_claim": false
+    },
+    "check_character_pipeline": {
+      "name": "check_character_pipeline",
+      "exit_code": 0,
+      "elapsed_seconds": 25.760457834927365,
+      "timing_claim": false
+    },
+    "check_character_surface": {
+      "name": "check_character_surface",
+      "exit_code": 0,
+      "elapsed_seconds": 2.7815822520060465,
+      "timing_claim": false
+    },
+    "batch-direct-2": {
+      "name": "batch-direct-2",
+      "exit_code": 1,
+      "elapsed_seconds": 16.095281118992716,
+      "timing_claim": false
+    },
+    "nr-wrapper-cpu": {
+      "name": "nr-wrapper-cpu",
+      "exit_code": 0,
+      "elapsed_seconds": 21.060988015960902,
+      "timing_claim": false
+    },
+    "motion-cpu": {
+      "name": "motion-cpu",
+      "exit_code": 0,
+      "elapsed_seconds": 6.191856794059277,
+      "timing_claim": false
+    },
+    "check_region_prepare": {
+      "name": "check_region_prepare",
+      "exit_code": 0,
+      "elapsed_seconds": 15.041344476980157,
+      "timing_claim": false
+    },
+    "smpl-only-fk": {
+      "name": "smpl-only-fk",
+      "exit_code": 0,
+      "elapsed_seconds": 3.2037964418996125,
+      "timing_claim": false
+    },
+    "check_object_motion": {
+      "name": "check_object_motion",
+      "exit_code": 0,
+      "elapsed_seconds": 2.9380869229789823,
+      "timing_claim": false
+    },
+    "check_hsi_motion": {
+      "name": "check_hsi_motion",
+      "exit_code": 0,
+      "elapsed_seconds": 3.0631140070036054,
+      "timing_claim": false
+    },
+    "check_grail_motion": {
+      "name": "check_grail_motion",
+      "exit_code": 0,
+      "elapsed_seconds": 1.5868898009648547,
+      "timing_claim": false
+    },
+    "available-family-dataset": {
+      "name": "available-family-dataset",
+      "exit_code": 0,
+      "elapsed_seconds": 10.217999970074743,
+      "timing_claim": false
+    },
+    "check_nr_config": {
+      "name": "check_nr_config",
+      "exit_code": 0,
+      "elapsed_seconds": 2.7099214809713885,
+      "timing_claim": false
+    },
+    "check_motion_metadata": {
+      "name": "check_motion_metadata",
+      "exit_code": 0,
+      "elapsed_seconds": 12.169237341964617,
+      "timing_claim": false
+    },
+    "check_template_type_dispatch": {
+      "name": "check_template_type_dispatch",
+      "exit_code": 0,
+      "elapsed_seconds": 23.829953670036048,
+      "timing_claim": false
+    },
+    "check_help": {
+      "name": "check_help",
+      "exit_code": 0,
+      "elapsed_seconds": 45.3909153980203,
+      "timing_claim": false
+    },
+    "smplx-npz": {
+      "name": "smplx-npz",
+      "exit_code": 0,
+      "elapsed_seconds": 10.071132090990432,
+      "timing_claim": false
+    }
+  },
+  "character_cold": {
+    "exact": true,
+    "files": [
+      "dataset.npz",
+      "result.npz",
+      "train/checkpoint-final.pt",
+      "train/checkpoint-latest.pt",
+      "train/correspondence_slots_final.npz",
+      "train/correspondence_slots_latest.npz"
+    ],
+    "full_defaults": false,
+    "frames": 78,
+    "points": 256,
+    "epochs": 2,
+    "warm_reuse_exact": true
+  },
+  "unchanged_numerical_sources": true,
+  "failures_retained": [
+    "converter standard SMPLX defaults: 16 betas vs 10 shape dirs",
+    "converter broad oracle environment imported incompatible optional JAX",
+    "character original tqdm fallback cannot accept total= without package",
+    "NR harness template nr_fbx mismatched nr_xuzeyan_seat09 runtime name",
+    "HSI missing obj2mjcf dependency before install",
+    "batch strict summary comparison: five additional native diagnostic fields",
+    "generic AdaPT viewer manifest byte comparison: JSON formatting differs, parsed values exact",
+    "original family FK SMPL-X batch=3 implicit hands shape mismatch; isolated SMPL and explicit-batch SMPL-X checks pass"
+  ],
+  "nr_full": [
+    {
+      "backend": "native",
+      "frames": 5509,
+      "fields": 12,
+      "exact": true
+    }
+  ],
+  "generic_cold": {
+    "exact": true,
+    "files": [
+      "result.npz",
+      "dataset.npz",
+      "train/correspondence_slots_final.npz",
+      "train/correspondence_slots_latest.npz",
+      "train/checkpoint-latest.pt",
+      "train/checkpoint-final.pt"
+    ],
+    "warm_reuse_unchanged": true,
+    "scope": "256 points, 3 training epochs, up to 12 retarget frames; functional integration fixture, not full trajectory or speed"
+  },
+  "adapt_cold": {
+    "exact": true,
+    "artifacts": [
+      "result.npz",
+      "dataset.npz",
+      "motion.npz",
+      "track.npz",
+      "train/correspondence_slots_final.npz",
+      "train/correspondence_slots_latest.npz",
+      "train/checkpoint-latest.pt",
+      "train/checkpoint-final.pt",
+      "viewer/source_learned_highlight_colors.u8",
+      "viewer/g1_learned_positions.f32",
+      "viewer/source_input_highlight_colors.u8",
+      "viewer/manifest.json",
+      "viewer/source_input_positions.f32",
+      "viewer/racket_correspondence_analysis.npz",
+      "viewer/g1_learned_highlight_colors.u8",
+      "viewer/g1_input_highlight_colors.u8",
+      "viewer/racket_correspondence_lines.f32",
+      "viewer/source_input_colors.u8",
+      "viewer/source_learned_colors.u8",
+      "viewer/g1_learned_colors.u8",
+      "viewer/source_learned_positions.f32",
+      "viewer/g1_input_colors.u8",
+      "viewer/index.html",
+      "viewer/g1_input_positions.f32",
+      "viewer/app.js"
+    ],
+    "frames": 13,
+    "epochs": 3,
+    "points": 256,
+    "fixture": "existing body motion, synthetic racket track, original G1 racket robot; correctness only"
+  },
+  "character_retarget_branches": [
+    {
+      "fixture": "default",
+      "argv": [],
+      "exact": true,
+      "frames": 78
+    },
+    {
+      "fixture": "chunk1",
+      "argv": [
+        "--stream-chunk-frames",
+        "1"
+      ],
+      "exact": true,
+      "frames": 78
+    },
+    {
+      "fixture": "chunk17",
+      "argv": [
+        "--stream-chunk-frames",
+        "17"
+      ],
+      "exact": true,
+      "frames": 78
+    },
+    {
+      "fixture": "direct_normals",
+      "argv": [
+        "--surface-normal-cost-mode",
+        "direct"
+      ],
+      "exact": true,
+      "frames": 78
+    },
+    {
+      "fixture": "no_ground",
+      "argv": [
+        "--source-ground-align",
+        "none"
+      ],
+      "exact": true,
+      "frames": 78
+    },
+    {
+      "fixture": "contacts",
+      "argv": [
+        "--ground-contact-anchor-cost",
+        "2",
+        "--self-contact-map-cost",
+        "1",
+        "--self-contact-map-threshold",
+        ".12"
+      ],
+      "exact": true,
+      "frames": 78
+    },
+    {
+      "fixture": "no_projection",
+      "argv": [
+        "--no-project-robot-slots"
+      ],
+      "exact": true,
+      "frames": 78
+    },
+    {
+      "fixture": "explicit_heights",
+      "argv": [
+        "--source-height",
+        "1.7",
+        "--robot-height",
+        "1.3"
+      ],
+      "exact": true,
+      "frames": 78
+    },
+    {
+      "fixture": "slice",
+      "argv": [
+        "--start",
+        "3",
+        "--end",
+        "73",
+        "--stride",
+        "2"
+      ],
+      "exact": true,
+      "frames": 35
+    },
+    {
+      "fixture": "floating_disabled",
+      "argv": [
+        "--force-no-floating-root"
+      ],
+      "exact": true,
+      "frames": 78
+    }
+  ],
+  "batch_schema_differences": [
+    {
+      "case": "batch-dry-2",
+      "full_summary_exact": false,
+      "original_summary_fields_exact_after_timing_exclusion": true,
+      "native_extra_summary_fields": {
+        "source_batch_audit": [],
+        "source_executor": "process",
+        "source_in_parent_process": false,
+        "cpu_executor": "process",
+        "reference_source_cache": false
+      },
+      "missing_summary_fields": [],
+      "outputs": [],
+      "warm_native_reuse_files_unchanged": true,
+      "reuse_command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-dry-2/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-dry-2/batch.json",
+        "--dry-run"
+      ],
+      "scope": "Diagnostic-key extension retained as strict schema incompatibility; not a blanket batch pass"
+    },
+    {
+      "case": "batch-direct-2",
+      "full_summary_exact": false,
+      "original_summary_fields_exact_after_timing_exclusion": true,
+      "native_extra_summary_fields": {
+        "source_batch_audit": [],
+        "source_executor": "process",
+        "source_in_parent_process": false,
+        "cpu_executor": "process",
+        "reference_source_cache": false
+      },
+      "missing_summary_fields": [],
+      "outputs": [
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true
+        },
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true
+        }
+      ],
+      "warm_native_reuse_files_unchanged": true,
+      "reuse_command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/batch.json"
+      ],
+      "scope": "Diagnostic-key extension retained as strict schema incompatibility; not a blanket batch pass"
+    },
+    {
+      "case": "batch-direct-4",
+      "full_summary_exact": false,
+      "original_summary_fields_exact_after_timing_exclusion": true,
+      "native_extra_summary_fields": {
+        "source_batch_audit": [],
+        "source_executor": "process",
+        "source_in_parent_process": false,
+        "cpu_executor": "process",
+        "reference_source_cache": false
+      },
+      "missing_summary_fields": [],
+      "outputs": [
+        {
+          "name": "fourth_unitree_g1.npz",
+          "frames": 5,
+          "fields": 12,
+          "exact": true
+        },
+        {
+          "name": "third_unitree_g1.npz",
+          "frames": 9,
+          "fields": 12,
+          "exact": true
+        },
+        {
+          "name": "second_unitree_g1.npz",
+          "frames": 7,
+          "fields": 12,
+          "exact": true
+        },
+        {
+          "name": "first_unitree_g1.npz",
+          "frames": 12,
+          "fields": 12,
+          "exact": true
+        }
+      ],
+      "warm_native_reuse_files_unchanged": true,
+      "reuse_command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "batch",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/config.json",
+        "--batch-config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/batch.json"
+      ],
+      "scope": "Diagnostic-key extension retained as strict schema incompatibility; not a blanket batch pass"
+    }
+  ],
+  "native_traces": [
+    {
+      "case": "nr-cold-cpu-valid-template",
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "pipeline",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/config.json",
+        "--stage",
+        "all",
+        "--skip-view",
+        "--force-build",
+        "--force-train",
+        "--force-retarget"
+      ],
+      "trace_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/native-cold.strace",
+      "trace_sha256": "773d7d3d6a620bd7e4acc2301cba08e35e8d93d182162be7f9eff06a1031702c",
+      "exit_code": 0,
+      "artifact_comparison_exit_code": 0,
+      "execve_lines": [
+        "3744130 execve(\"/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native\", [\"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"pipeline\", \"--root\", \"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"--config\", \"/home/ubuntu/HPX_LOCO_2/htmr-reg\"..., \"--stage\", \"all\", \"--skip-view\", \"--force-build\", \"--force-train\", \"--force-retarget\"], 0x7ffe3a4d6180 /* 155 vars */) = 0"
+      ],
+      "python_or_node_runtime_access": [],
+      "exact_artifacts": true,
+      "native_closure_pass": true
+    },
+    {
+      "case": "adapt-cold-cpu",
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+        "adapt-pipeline",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+        "--config",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/config.json",
+        "--stage",
+        "all",
+        "--skip-view",
+        "--force-build",
+        "--force-train",
+        "--force-retarget",
+        "--force-prepare"
+      ],
+      "trace_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/native-cold.strace",
+      "trace_sha256": "44a0d961a4c7548a22cc5ffb600600bacb3bed01bab1b691526c3c29e8000c42",
+      "exit_code": 0,
+      "artifact_comparison_exit_code": 1,
+      "execve_lines": [
+        "3744291 execve(\"/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native\", [\"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"adapt-pipeline\", \"--root\", \"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"--config\", \"/home/ubuntu/HPX_LOCO_2/htmr-reg\"..., \"--stage\", \"all\", \"--skip-view\", \"--force-build\", \"--force-train\", \"--force-retarget\", \"--force-prepare\"], 0x7ffc7c3f39b8 /* 155 vars */) = 0"
+      ],
+      "python_or_node_runtime_access": [],
+      "exact_artifacts": false,
+      "native_closure_pass": true
+    }
+  ],
+  "adapt_trace_semantics": {
+    "original_adapt_artifact_comparator_exact": true,
+    "files": [
+      "result.npz",
+      "dataset.npz",
+      "motion.npz",
+      "track.npz",
+      "train/correspondence_slots_final.npz",
+      "train/correspondence_slots_latest.npz",
+      "train/checkpoint-latest.pt",
+      "train/checkpoint-final.pt",
+      "viewer/source_learned_highlight_colors.u8",
+      "viewer/g1_learned_positions.f32",
+      "viewer/source_input_highlight_colors.u8",
+      "viewer/manifest.json",
+      "viewer/source_input_positions.f32",
+      "viewer/racket_correspondence_analysis.npz",
+      "viewer/g1_learned_highlight_colors.u8",
+      "viewer/g1_input_highlight_colors.u8",
+      "viewer/racket_correspondence_lines.f32",
+      "viewer/source_input_colors.u8",
+      "viewer/source_learned_colors.u8",
+      "viewer/g1_learned_colors.u8",
+      "viewer/source_learned_positions.f32",
+      "viewer/g1_input_colors.u8",
+      "viewer/index.html",
+      "viewer/g1_input_positions.f32",
+      "viewer/app.js"
+    ],
+    "json_comparison": "original comparator uses parsed JSON equality",
+    "viewer_manifest_json_value_exact": true,
+    "viewer_manifest_file_byte_exact": false,
+    "generic_byte_comparator_failure_preserved": "trace-artifact-comparison.log",
+    "native_closure_report": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/expanded-native-traces.json"
+  },
+  "remaining_acceptance": {
+    "historical_cuda_exact": false,
+    "frozen_historical_golden_npz_available": false,
+    "full_input_branch_acceptance": false,
+    "open": [
+      {
+        "area": "batch summary schema",
+        "status": "confirmed difference",
+        "detail": "native adds source_batch_audit, source_executor, source_in_parent_process, cpu_executor, reference_source_cache; strict original comparison failed in direct 2/4-worker and dry-run. NPZ fields and original summary fields exact."
+      },
+      {
+        "area": "AdaPT viewer manifest serialization",
+        "status": "confirmed byte difference",
+        "detail": "Parsed JSON exact under original AdaPT comparator; generic byte comparator fails on compact vs pretty JSON. All numeric/checkpoint/viewer buffers remain exact."
+      },
+      {
+        "area": "GPU",
+        "status": "unvalidated",
+        "detail": "CPU torch 2.15.0+cpu; no CUDA exact or GPU scheduling/decoupled GPU cache acceptance; driver mismatch recorded in dependency audit."
+      },
+      {
+        "area": "SOMA/BONES-SEED/MHR and SMPLH trajectory",
+        "status": "not exercised in this expanded UMR trajectory run",
+        "detail": "Real SMPL FK (4 cases) and SMPL/SMPL-X template dataset (8 cases) now validated separately. Still no full SOMA/BONES-SEED/MHR or real SMPLH model trajectory; do not borrow EMR evidence or substitute template-label dispatch for SMPLH FK."
+      },
+      {
+        "area": "default training",
+        "status": "unvalidated",
+        "detail": "Current cold suites use 128/256 points, 2/3 epochs. Historical 4096-point/500-epoch full training is not established."
+      },
+      {
+        "area": "physical scenes and racket",
+        "status": "limited fixture",
+        "detail": "HSI/object terms use synthetic boxes, AdaPT synthetic racket trajectory, HiPHI batch two short sequences; not full real multi-object/racket trajectory acceptance."
+      },
+      {
+        "area": "viewer and all option combinations",
+        "status": "unvalidated",
+        "detail": "22 entrypoint mapping is scoped. Interactive GLFW/Viser/EGL, source-specific view behavior, GUI captures and failure combinations are not implied by help or numeric tests."
+      },
+      {
+        "area": "original SMPL-family FK harness",
+        "status": "original-side failure retained",
+        "detail": "Standard SMPL-X default batch=1 cannot concatenate implicit hand tensors with batch=3 in this frozen harness. Explicit-batch SMPL-X cases and isolated SMPL cases pass; this mixed harness is not marked passed."
+      },
+      {
+        "area": "timing",
+        "status": "not claimed",
+        "detail": "Tests were concurrent; elapsed times are operational logs, not clean speed comparison."
+      }
+    ]
+  },
+  "available_smpl_fk": [
+    {
+      "case": "smpl_1_False",
+      "device": "cpu",
+      "exact": true
+    },
+    {
+      "case": "smpl_1_True",
+      "device": "cpu",
+      "exact": true
+    },
+    {
+      "case": "smpl_3_False",
+      "device": "cpu",
+      "exact": true
+    },
+    {
+      "case": "smpl_3_True",
+      "device": "cpu",
+      "exact": true
+    }
+  ],
+  "available_family_datasets": [
+    {
+      "case": "smpl_0",
+      "fields": 31,
+      "exact": true,
+      "names": [
+        "smpl_neutral",
+        "test_robot"
+      ]
+    },
+    {
+      "case": "smpl_1",
+      "fields": 31,
+      "exact": true,
+      "names": [
+        "smpl_neutral",
+        "test_robot"
+      ]
+    },
+    {
+      "case": "smpl_2",
+      "fields": 31,
+      "exact": true,
+      "names": [
+        "smpl_neutral",
+        "test_robot"
+      ]
+    },
+    {
+      "case": "smpl_3",
+      "fields": 31,
+      "exact": true,
+      "names": [
+        "smpl_neutral",
+        "test_robot"
+      ]
+    },
+    {
+      "case": "smplx_0",
+      "fields": 31,
+      "exact": true,
+      "names": [
+        "smplx_neutral",
+        "test_robot"
+      ]
+    },
+    {
+      "case": "smplx_1",
+      "fields": 31,
+      "exact": true,
+      "names": [
+        "smplx_neutral",
+        "test_robot"
+      ]
+    },
+    {
+      "case": "smplx_2",
+      "fields": 31,
+      "exact": true,
+      "names": [
+        "smplx_neutral",
+        "test_robot"
+      ]
+    },
+    {
+      "case": "smplx_3",
+      "fields": 31,
+      "exact": true,
+      "names": [
+        "smplx_neutral",
+        "test_robot"
+      ]
+    }
+  ],
+  "template_dispatch": [
+    {
+      "template_type": "smpl",
+      "body_model": "smplx",
+      "fields": 12,
+      "exact": true
+    },
+    {
+      "template_type": "smplh",
+      "body_model": "smplx",
+      "fields": 12,
+      "exact": true
+    }
+  ],
+  "region_reprepare": {
+    "exact": true,
+    "slots": 4096,
+    "arrays": 13,
+    "audit": true
+  },
+  "region_failure_cases": [
+    {
+      "case": "points_columns",
+      "category": "ValueError"
+    },
+    {
+      "case": "short_geoms",
+      "category": "IndexError"
+    },
+    {
+      "case": "short_parts",
+      "category": "ValueError"
+    },
+    {
+      "case": "positive_oob",
+      "category": "IndexError"
+    },
+    {
+      "case": "negative_oob",
+      "category": "IndexError"
+    },
+    {
+      "case": "negative_valid",
+      "category": "ValueError"
+    }
+  ],
+  "full_input_branch_acceptance": false,
+  "timing_claim": false
+}

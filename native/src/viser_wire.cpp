@@ -1,5 +1,6 @@
 #include "umr/viser_wire.hpp"
 #include <bit>
+#include <cstdint>
 #include <cstring>
 #include <limits>
 #include <zstd.h>

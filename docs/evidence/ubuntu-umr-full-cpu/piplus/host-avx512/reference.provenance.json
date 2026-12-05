@@ -1,0 +1,28 @@
+{
+  "case": "piplus",
+  "phase": "reference",
+  "scope": "cpu-same-host",
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+    "-B",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/local_regions/retarget.py",
+    "--config",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/piplus/config.json",
+    "--prepared",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/piplus_prepared",
+    "--audit-dir",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/piplus/reference_audit",
+    "--backend",
+    "native"
+  ],
+  "executable_sha256": "5476d1ed41cbe1890054d655290449af7a7b7ea885da96495c3ee56e29e20e07",
+  "config_sha256": "c9705ca0d8a6f6483190f897591f776041bbf5ffd30d058ea6c1b34f34dbf4db",
+  "environment": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "",
+    "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu"
+  }
+}

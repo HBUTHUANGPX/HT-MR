@@ -1,0 +1,8 @@
+[
+  {
+    "name": "check_batch_failure_logging",
+    "exit_code": 0,
+    "elapsed_seconds": 42.244970494066365,
+    "timing_claim": false
+  }
+]

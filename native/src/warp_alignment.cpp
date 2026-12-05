@@ -1,3 +1,4 @@
+#include "umr/runtime_library.hpp"
 #include "umr/warp_alignment.hpp"
 #include <algorithm>
 #include <array>
@@ -24,6 +25,7 @@ template <class T> T symbol(void *h, const char *name) {
   return reinterpret_cast<T>(p);
 }
 void *open_library(const std::filesystem::path &p) {
+  htmr::runtime::verify(p.filename().string(),p);
   auto h = dlopen(p.c_str(), RTLD_NOW | RTLD_GLOBAL);
   if (!h)
     throw std::runtime_error(std::string("Warp library: ") + dlerror());
@@ -155,11 +157,16 @@ struct WarpAlignment::Impl {
   void *core = nullptr, *llvm = nullptr, *module = nullptr, *context = nullptr;
   at::Device device;
   std::string name;
-  Impl(const std::filesystem::path &bundle,
+  Impl(const std::filesystem::path &requested_bundle,
        const std::filesystem::path &sources, const std::filesystem::path &cache,
        at::Device d)
       : device(d) {
     std::lock_guard lock(compiler_mutex);
+    const auto bundle=requested_bundle.empty()
+      ? htmr::runtime::library("warp.so").parent_path().parent_path()
+      : requested_bundle;
+    htmr::runtime::verify_prefix_at("warp-source/",bundle / "native");
+    htmr::runtime::verify_prefix_at("warp-kernel/",sources);
     core = open_library(bundle / "bin/warp.so");
     if (symbol<int (*)(const char *)>(core, "wp_init")("1.19.0"))
       throw std::runtime_error("Warp initialization failed");

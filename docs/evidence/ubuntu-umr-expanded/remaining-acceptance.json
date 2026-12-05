@@ -1,0 +1,52 @@
+{
+  "historical_cuda_exact": false,
+  "frozen_historical_golden_npz_available": false,
+  "full_input_branch_acceptance": false,
+  "open": [
+    {
+      "area": "batch summary schema",
+      "status": "confirmed difference",
+      "detail": "native adds source_batch_audit, source_executor, source_in_parent_process, cpu_executor, reference_source_cache; strict original comparison failed in direct 2/4-worker and dry-run. NPZ fields and original summary fields exact."
+    },
+    {
+      "area": "AdaPT viewer manifest serialization",
+      "status": "confirmed byte difference",
+      "detail": "Parsed JSON exact under original AdaPT comparator; generic byte comparator fails on compact vs pretty JSON. All numeric/checkpoint/viewer buffers remain exact."
+    },
+    {
+      "area": "GPU",
+      "status": "unvalidated",
+      "detail": "CPU torch 2.15.0+cpu; no CUDA exact or GPU scheduling/decoupled GPU cache acceptance; driver mismatch recorded in dependency audit."
+    },
+    {
+      "area": "SOMA/BONES-SEED/MHR and SMPLH trajectory",
+      "status": "not exercised in this expanded UMR trajectory run",
+      "detail": "Real SMPL FK (4 cases) and SMPL/SMPL-X template dataset (8 cases) now validated separately. Still no full SOMA/BONES-SEED/MHR or real SMPLH model trajectory; do not borrow EMR evidence or substitute template-label dispatch for SMPLH FK."
+    },
+    {
+      "area": "default training",
+      "status": "unvalidated",
+      "detail": "Current cold suites use 128/256 points, 2/3 epochs. Historical 4096-point/500-epoch full training is not established."
+    },
+    {
+      "area": "physical scenes and racket",
+      "status": "limited fixture",
+      "detail": "HSI/object terms use synthetic boxes, AdaPT synthetic racket trajectory, HiPHI batch two short sequences; not full real multi-object/racket trajectory acceptance."
+    },
+    {
+      "area": "viewer and all option combinations",
+      "status": "unvalidated",
+      "detail": "22 entrypoint mapping is scoped. Interactive GLFW/Viser/EGL, source-specific view behavior, GUI captures and failure combinations are not implied by help or numeric tests."
+    },
+    {
+      "area": "original SMPL-family FK harness",
+      "status": "original-side failure retained",
+      "detail": "Standard SMPL-X default batch=1 cannot concatenate implicit hand tensors with batch=3 in this frozen harness. Explicit-batch SMPL-X cases and isolated SMPL cases pass; this mixed harness is not marked passed."
+    },
+    {
+      "area": "timing",
+      "status": "not claimed",
+      "detail": "Tests were concurrent; elapsed times are operational logs, not clean speed comparison."
+    }
+  ]
+}

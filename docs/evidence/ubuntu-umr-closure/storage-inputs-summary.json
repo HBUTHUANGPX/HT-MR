@@ -1,0 +1,38 @@
+[
+  {
+    "name": "check_joblib",
+    "exit_code": 0,
+    "elapsed_seconds": 0.33652349398471415,
+    "timing_claim": false
+  },
+  {
+    "name": "check_npz_members",
+    "exit_code": 0,
+    "elapsed_seconds": 2.3884259070036933,
+    "timing_claim": false
+  },
+  {
+    "name": "check_storage",
+    "exit_code": 0,
+    "elapsed_seconds": 3.8895138209918514,
+    "timing_claim": false
+  },
+  {
+    "name": "check_unicode_scalars",
+    "exit_code": 0,
+    "elapsed_seconds": 0.11158276197966188,
+    "timing_claim": false
+  },
+  {
+    "name": "check_object_storage",
+    "exit_code": 0,
+    "elapsed_seconds": 1.4255155069986358,
+    "timing_claim": false
+  },
+  {
+    "name": "check_hsi_result",
+    "exit_code": 0,
+    "elapsed_seconds": 2.6975957449758425,
+    "timing_claim": false
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/native/CMakeLists.txt": "ac2c4a205771440a5a3019d3c501140e4bb0679705c3ee9c71b24b6c8f5bf668",
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/native/deps/build_ubuntu_numerics.sh": "f263f90b889b400cce374ffbf861444fe717b2fdc1b7120c0ae90845da3f7d1f",
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/native/clarabel_runtime/Cargo.toml": "32e7916341d1ff4989c73e60e878b85123ba51442a034f4823a0b2b3ef5443c6",
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/native/clarabel_runtime/Cargo.lock": "c720b5d95159bcfdb5cb8680a7a164e84b6c9a6435d516caeb43a9ba0dd71600",
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/native/clarabel_runtime/src/lib.rs": "8354354930365fd24b6c0f9c5122183e59a923d97044c6373ffdb97fc1dc8838",
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/native/rust/clarabel_core/Cargo.toml": "0950e37e5b862a4b6d5458caa61ae74cb7c7ba6af11a625f49909aa8ef064474",
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/native/rust/clarabel_core/Cargo.lock": "78eac7daadd3602ad34406ff14e8bb51d33bebc401e0304a53768faead7373e3",
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/native/rust/clarabel_core/src/lib.rs": "8ade1da29cd862b8424941d8fce145848d33789ddcaddfae8a0a7d6fc91ee442",
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_sparse.py": "842be67dc0258e7c232ef346ddbb861c54351556d198d81e9c8f5326c58608e3",
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_solver.py": "e9df25bfb3da8178ea256c3737effdf9e9c388bed43cda193733cf335dacf3da",
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_matmul.py": "3d467cfb2a8a861386b5209af6e96075c780f3d88b63d98a5363cca12b557dda",
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/legacy_core_abi.py": "81f107f70a1aa8ffb5ce9f97dfba9c08ab669f7f856652de0656d366e6a0d8b0"
+}

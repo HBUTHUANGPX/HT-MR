@@ -1,0 +1,11 @@
+scope=numerical-subgraph-only
+config=enabled
+storage=enabled
+solver=enabled
+numerics=enabled
+sparse=enabled
+kinematics=enabled
+frame=enabled
+body-model=disabled
+retarget=disabled
+pipeline=disabled

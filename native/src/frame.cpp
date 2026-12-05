@@ -3,6 +3,7 @@
 #include "umr/normal_backend.hpp"
 #include "umr/profile.hpp"
 #include "umr/sort.hpp"
+#include "source_sort_numpy126.hpp"
 #include <algorithm>
 #include <cmath>
 #include <numeric>
@@ -32,7 +33,7 @@ std::vector<int> active_ground(const FrameInput &in, const FrameOptions &o,
     std::vector<double> values;
     for (int id : active)
       values.push_back(rank[id]);
-    auto order = argsort(values);
+    auto order = source_numpy126_argsort(values);
     std::vector<int> chosen;
     for (int i = 0; i < o.ground_contact_maximum; ++i)
       chosen.push_back(active[order[i]]);

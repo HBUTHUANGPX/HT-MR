@@ -1,0 +1,403 @@
+{
+  "status": "scoped initializer+pad exact; full hand acceptance remains separate",
+  "baseline": {
+    "full_profile_total": 50,
+    "initializer": 35,
+    "pad_targets": 15
+  },
+  "red_green": {
+    "same_original_geometry_before": 37,
+    "initializer_before": 30,
+    "pad_before": 7,
+    "after": 0,
+    "values": 4326
+  },
+  "published_verification": {
+    "runs": [
+      {
+        "mode": "same-input",
+        "exit": 0,
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/same-input",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures",
+          "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/configs/robots/sharpa_wave.json",
+          "/tmp/htmr-hand-assets"
+        ],
+        "output": "anchor_active mismatches=0 max_abs=0\nanchor_c mismatches=0 max_abs=0\nanchor_d mismatches=0 max_abs=0\nanchor_force mismatches=0 max_abs=0\napex mismatches=0 max_abs=0\naxes mismatches=0 max_abs=0\nbones mismatches=0 max_abs=0\ninitializer mismatches=0 max_abs=0\nnormal mismatches=0 max_abs=0\npad_targets mismatches=0 max_abs=0\npalm mismatches=0 max_abs=0\npalmar mismatches=0 max_abs=0\nstyle_targets mismatches=0 max_abs=0\nhuman preparation original values=4326 mismatch=0 max_abs=0\n"
+      },
+      {
+        "mode": "derived-geometry",
+        "exit": 0,
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/derived-geometry",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures",
+          "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/configs/robots/sharpa_wave.json",
+          "/tmp/htmr-hand-assets",
+          "--byte-exact"
+        ],
+        "output": "anchor_active mismatches=0 max_abs=0\nanchor_c mismatches=0 max_abs=0\nanchor_d mismatches=0 max_abs=0\nanchor_force mismatches=0 max_abs=0\napex mismatches=0 max_abs=0\naxes mismatches=0 max_abs=0\nbones mismatches=0 max_abs=0\ninitializer mismatches=0 max_abs=0\nnormal mismatches=0 max_abs=0\npad_targets mismatches=0 max_abs=0\npalm mismatches=0 max_abs=0\npalmar mismatches=0 max_abs=0\nstyle_targets mismatches=0 max_abs=0\nhuman preparation original values=4326 mismatch=0 max_abs=0\n"
+      }
+    ],
+    "build_commands": [
+      [
+        "c++",
+        "-DHTMR_EMR_NUMPY_LAPACK=1",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/vendor/elastiqp/include",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/include",
+        "-I/home/ubuntu/anaconda3/include",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/minizip",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-UNDEBUG",
+        "-c",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/human_preparation.cpp",
+        "-o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/human_preparation.o"
+      ],
+      [
+        "c++",
+        "-DHTMR_EMR_NUMPY_LAPACK=1",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/vendor/elastiqp/include",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/include",
+        "-I/home/ubuntu/anaconda3/include",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/minizip",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-UNDEBUG",
+        "-DHTMR_DEXTEROUS_NUMPY=1",
+        "-DHTMR_DEXTEROUS_NUMPY_SVML=1",
+        "-c",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/numpy_profile.cpp",
+        "-o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/numpy_profile.o"
+      ],
+      [
+        "c++",
+        "-c",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/numpy_acos.S",
+        "-o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/numpy_acos.o"
+      ],
+      [
+        "c++",
+        "-c",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/numpy_asin.S",
+        "-o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/numpy_asin.o"
+      ],
+      [
+        "c++",
+        "-DHTMR_EMR_NUMPY_LAPACK=1",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/vendor/elastiqp/include",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/include",
+        "-I/home/ubuntu/anaconda3/include",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/minizip",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-UNDEBUG",
+        "-c",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_human_initializer_reference.cpp",
+        "-o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/test_human_initializer_reference.o"
+      ],
+      [
+        "/usr/bin/c++",
+        "-O3",
+        "-DNDEBUG",
+        "-Wl,--disable-new-dtags",
+        "-Wl,--no-as-needed",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/test_human_initializer_reference.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/human_preparation.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/numpy_profile.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/numpy_acos.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/numpy_asin.o",
+        "-o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/same-input",
+        "-Wl,-rpath,/tmp/htmr-dexterous-deps/root/usr/lib/x86_64-linux-gnu:/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/rtree.libs:/tmp/htmr-dexterous-deps/manifold-install/lib:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-human-preparation.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-robot-production.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-hand-mapping.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-robot-production.a",
+        "/tmp/htmr-dexterous-deps/root/usr/lib/x86_64-linux-gnu/libqhull_r.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-contact.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-human-preparation.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-production.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-hand-model.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-prepared-solver.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-cost-rows.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-geometry.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-controller.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-qp.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-kinematics.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-human.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs/libscipy_openblas64_-4b78795a.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-sparse.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-superlu.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-scipy-blas-runtime.a",
+        "-ldl",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/rtree.libs/libspatialindex-e5350069.so",
+        "/tmp/htmr-dexterous-deps/manifold-install/lib/libmanifold.so.3.5.5",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-body-model.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib/libc10.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-soma-reader.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-storage.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-config.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libyaml.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libminizip.so",
+        "/usr/lib/x86_64-linux-gnu/libz.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libbz2.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblz4.so"
+      ],
+      [
+        "c++",
+        "-DHTMR_EMR_NUMPY_LAPACK=1",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/vendor/elastiqp/include",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/include",
+        "-I/home/ubuntu/anaconda3/include",
+        "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include",
+        "-isystem",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/minizip",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-UNDEBUG",
+        "-c",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_human_preparation_reference.cpp",
+        "-o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/test_human_preparation_reference.o"
+      ],
+      [
+        "/usr/bin/c++",
+        "-O3",
+        "-DNDEBUG",
+        "-Wl,--disable-new-dtags",
+        "-Wl,--no-as-needed",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/test_human_preparation_reference.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/human_preparation.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/numpy_profile.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/numpy_acos.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/numpy_asin.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/frozen215-production_geometry.o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/frozen215-geometry_kernels.o",
+        "-o",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/published/derived-geometry",
+        "-Wl,-rpath,/tmp/htmr-dexterous-deps/root/usr/lib/x86_64-linux-gnu:/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/rtree.libs:/tmp/htmr-dexterous-deps/manifold-install/lib:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-human-preparation.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-robot-production.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-hand-mapping.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-robot-production.a",
+        "/tmp/htmr-dexterous-deps/root/usr/lib/x86_64-linux-gnu/libqhull_r.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-contact.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-human-preparation.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-production.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-hand-model.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-prepared-solver.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-cost-rows.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-geometry.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-dexterous-controller.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-qp.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-kinematics.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libhtmr-emr-human.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs/libscipy_openblas64_-4b78795a.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-sparse.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-superlu.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-scipy-blas-runtime.a",
+        "-ldl",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/rtree.libs/libspatialindex-e5350069.so",
+        "/tmp/htmr-dexterous-deps/manifold-install/lib/libmanifold.so.3.5.5",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-body-model.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib/libc10.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-soma-reader.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-storage.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/full-deps/libumr-config.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libyaml.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libminizip.so",
+        "/usr/lib/x86_64-linux-gnu/libz.so",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libbz2.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblz4.so"
+      ]
+    ],
+    "source_hashes": {
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/human_preparation.cpp": "31e322228ba6c3fe914de33aa566a0628a49f9194b9e94130859dfa046cda990",
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/numpy_profile.cpp": "dad45b5c391c939d5e8c80a885911c76552291524502869ebf08767f7900b997",
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/numpy_profile.hpp": "50302ccda6bb5c4a091f90e20f81410f82f063ae04d096e0df9309f467aed631",
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/numpy_acos.S": "8fb5ec53bc2e92044d321144b8f4cd21619e00c27214bc102724f497dd08ef8f",
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/numpy_asin.S": "96cb4a444c950cea47d3df61c7c0d8b868073f1f8fe0e5f064957cbf986eefbd",
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_human_initializer_reference.cpp": "004d2f94d82be6affb643120935cefc2e3e6fa707792dd72660964e0742afc5a"
+    }
+  },
+  "geometry_objects": {
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/production-geometry-review/frozen215/geometry_kernels.cpp": {
+      "size": 11466,
+      "sha256": "ff226a7a3908900098bcd3c8925ef3208cf346b8a28eac9fb0c979f986a7f8e8"
+    },
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/production-geometry-review/frozen215/production_geometry.o": {
+      "size": 428288,
+      "sha256": "0562d2365350936ea5d9e7b35289193010255f9422b7a34ffc5e685dd9b6e697"
+    },
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/production-geometry-review/frozen215/build-info.json": {
+      "size": 2488,
+      "sha256": "d2efbcf800bdd9cb577646c76b4e3feeb187e350cfa70717c39167b58107028c"
+    },
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/production-geometry-review/frozen215/production_geometry.cpp": {
+      "size": 26885,
+      "sha256": "c58b2147c9d26505b7e303296ce88be8f39f4092b67c767eaf6a74641f5d73ae"
+    },
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/production-geometry-review/frozen215/geometry_kernels.o": {
+      "size": 96384,
+      "sha256": "d315c4482b3d53ef80a7d8ae68589c3e8ea1a7a3b1045445973ad8b3cb9903ed"
+    },
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/production-geometry-review/frozen215/latest.log": {
+      "size": 818,
+      "sha256": "3559888b35e83b562a7c129884ca5a7433f99ed463eea9c0600bc91b5354201f"
+    }
+  },
+  "causes": [
+    "Scalar libm acos/asin differs from pinned NumPy SVML; same-input atan2 exact, no atan2 change",
+    "Original thumb map uses T-by-12 GEMM, explicit feature einsum reduction and BLAS wrist matrix product",
+    "Initializer FK uses original Torch Rodrigues and unfused small matrix products, kept local to this consumer",
+    "Apex world multiply uses 0,1,2; final NumPy translation einsum uses 0,2,1",
+    "Centerline interpolation is lo + w*(hi-lo), not (1-w)*lo+w*hi"
+  ],
+  "not_cause": "Isolated BLAS/LAPACK experiment left the full-profile 50 differences unchanged",
+  "limitations": [
+    "Verified seven-frame Sharpa original fixture and its exact intermediate inputs, not all robot shapes, lengths or platforms",
+    "SVML profile requires Linux x86_64 AVX512 SKX; other CPUs retain libm, not claimed exact",
+    "No whole hand final trajectory acceptance; geometry frozen215 separately retains capsule/palm-test differences",
+    "Independent test injects original geometry at the consumer boundary; existing production reference with frozen215 objects passes without injection",
+    "No CMake/main build/commit/push performed"
+  ],
+  "files": {
+    "native/emr/dexterous/human_preparation.cpp": {
+      "sha256": "31e322228ba6c3fe914de33aa566a0628a49f9194b9e94130859dfa046cda990",
+      "bytes": 21793
+    },
+    "native/emr/dexterous/numpy_profile.cpp": {
+      "sha256": "dad45b5c391c939d5e8c80a885911c76552291524502869ebf08767f7900b997",
+      "bytes": 4976
+    },
+    "native/emr/dexterous/numpy_profile.hpp": {
+      "sha256": "50302ccda6bb5c4a091f90e20f81410f82f063ae04d096e0df9309f467aed631",
+      "bytes": 505
+    },
+    "native/emr/dexterous/numpy_acos.S": {
+      "sha256": "8fb5ec53bc2e92044d321144b8f4cd21619e00c27214bc102724f497dd08ef8f",
+      "bytes": 99
+    },
+    "native/emr/dexterous/numpy_asin.S": {
+      "sha256": "96cb4a444c950cea47d3df61c7c0d8b868073f1f8fe0e5f064957cbf986eefbd",
+      "bytes": 92
+    },
+    "native/emr/dexterous/vendor/svml/svml_z0_asin_d_ha.s": {
+      "sha256": "5402129202bede7a281967586988f421f6c0dbcafc651a29dd3e31865293bb49",
+      "bytes": 52189
+    },
+    "native/emr/dexterous/vendor/svml/LICENSE": {
+      "sha256": "c17011467b4fe6e20fbfbeda4df09e58c2bca5480a063e55735a4000a379aad9",
+      "bytes": 1543
+    },
+    "native/emr/dexterous/vendor/svml/README.md": {
+      "sha256": "1e8a36ccdde87deaa3edb814d3e984afe63646ddad475bf17ed55137fee3713a",
+      "bytes": 626
+    },
+    "native/emr/dexterous/test_human_initializer_reference.cpp": {
+      "sha256": "004d2f94d82be6affb643120935cefc2e3e6fa707792dd72660964e0742afc5a",
+      "bytes": 6626
+    },
+    "native/emr/dexterous/fixtures/initializer/original-geometry.bin": {
+      "sha256": "c8b46283854046473652bddfc4840d918373863d5c21c79266d8dcf626603edf",
+      "bytes": 7128
+    },
+    "native/emr/dexterous/fixtures/initializer/provenance.json": {
+      "sha256": "41be9da01ed4c0f2ccac85ea6c3192055a65bc4e8c9262edf75b8755cb4e50bd",
+      "bytes": 879
+    },
+    "docs/evidence/trajectory-filter/2026-12-04-pipeline-dependencies.md": {
+      "sha256": "99feb43d92573cf74f93a802e38a40cdc5fbe33b815f0692fcf54233a325d58b",
+      "bytes": 6417
+    }
+  },
+  "external_evidence": {
+    "publication-red-green.json": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/publication-red-green.json",
+      "sha256": "ea06e56a85859483d115803f9bed093763824b411dfd1bde6e996dcae1a62f63"
+    },
+    "pad-red-green.json": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/pad-red-green.json",
+      "sha256": "e4f1c5966b4e95ee660897e7ac411db632c259e5f4178b9f5372cce2a152ae49"
+    },
+    "joint-geometry-result.json": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/joint-geometry-result.json",
+      "sha256": "00d5754be9d87f07dd90bfbbb7fa9e68bc93a6effd8a60d03b77b441a5bef727"
+    },
+    "original-fk.py": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/original-fk.py",
+      "sha256": "96543ab915951a1b25ff3a7d686c4a3458d18fe9e6fb9d2ab2c0615afaacb6f5"
+    },
+    "original-fk.npz": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/original-fk.npz",
+      "sha256": "ec8dfc6bac3e9e5f738f2728eb65534d59bff6e948660a8a624f9791831fbf4c"
+    },
+    "fk-intermediate-comparison.json": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/fk-intermediate-comparison.json",
+      "sha256": "294933c12f0f33032866ba6b1efaf81c32720cd45d50383d0b8c66cb93a5c3e9"
+    },
+    "batch-intermediate-comparison.json": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/batch-intermediate-comparison.json",
+      "sha256": "15255ab81203a3b14f49701459b839deef4f2c0e906ab7173e39f7bcd1642ca7"
+    },
+    "verify-published.py": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-numpy-isolation/verify-published.py",
+      "sha256": "1bdc1efb18213f002300203ab1de276008a92646dc887c923ed7577c82f4ab38"
+    }
+  }
+}

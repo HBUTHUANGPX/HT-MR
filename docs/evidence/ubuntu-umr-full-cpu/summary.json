@@ -1,0 +1,52 @@
+{
+  "scope": "CPU same-host original/native comparison with pinned portable NumPy sort; not historical CUDA exact reproduction",
+  "backend": "native",
+  "root_build_exit": 0,
+  "ctest_pass": 19,
+  "ctest_fail": 0,
+  "full_retarget_gate": true,
+  "original_source": "449a344689f32e5339ecd7dee1b9f6b9d73db4ca",
+  "asset_commit": "3641b66c8753c193cbc96255aa1a748b55d3ceb9",
+  "cases": {
+    "g1": {
+      "frames": 3945,
+      "qpos_shape": [
+        3945,
+        36
+      ],
+      "fields": 12,
+      "exact": true,
+      "field_order_exact": true,
+      "python_runtime_events": 0
+    },
+    "piplus": {
+      "frames": 5771,
+      "qpos_shape": [
+        5771,
+        29
+      ],
+      "fields": 12,
+      "exact": true,
+      "field_order_exact": true,
+      "python_runtime_events": 0
+    }
+  },
+  "environment": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F"
+  },
+  "g1_initial_failure": {
+    "profile": "host AVX512 sorting",
+    "different_frames": 120,
+    "max_abs": 0.002380460500717163,
+    "resolved": "portable NumPy sorting profile; no numerical source changes"
+  },
+  "sort_regression_cases_exact": 209,
+  "historical_frozen_outputs_available": false,
+  "historical_cuda_reproduction": false,
+  "timing_claim": false,
+  "other_backend_and_input_suites_accepted": false
+}

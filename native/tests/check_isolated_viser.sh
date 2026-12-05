@@ -32,7 +32,7 @@ for lib in "${libs[@]}"; do
  args+=(--ro-bind "$lib" "/runtime/lib/$base")
  case "$base" in ld-linux*) args+=(--ro-bind "$lib" "/lib64/$base");; esac
 done
-args+=("${mounts[@]}" --ro-bind "$root/native/assets/viser-1.1.1" /browser --bind "$output" "$output" --chdir "$output" --clearenv --setenv PATH /bin --setenv HOME "$output" --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 --setenv IMAGEIO_FFMPEG_EXE /bin/ffmpeg --setenv UMR_VISER_CLIENT_ROOT /browser --setenv UMR_VISER_TEST_PORT "$UMR_VISER_TEST_PORT" --setenv UMR_VISER_TEST_STOP "$UMR_VISER_TEST_STOP")
+args+=("${mounts[@]}" --ro-bind "$root/native/assets/viser-1.1.1" /browser --bind "$output" "$output" --chdir "$output" --clearenv --setenv PATH /bin --setenv HOME "$output" --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv IMAGEIO_FFMPEG_EXE /bin/ffmpeg --setenv UMR_VISER_CLIENT_ROOT /browser --setenv UMR_VISER_TEST_PORT "$UMR_VISER_TEST_PORT" --setenv UMR_VISER_TEST_STOP "$UMR_VISER_TEST_STOP")
 bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o "$output/runtime.trace" /bin/viewer "${command[@]}"
 if grep -E 'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+' "$output/runtime.trace"; then
  echo 'Unexpected Python access' >&2; exit 1

@@ -1,0 +1,14 @@
+from pathlib import Path
+import sys,json,hashlib
+base=Path('/home/ubuntu/HPX_LOCO_2');ref=base/'htmr-deps/umr-reference-449a344';sys.path.insert(0,str(ref/'scripts/benchmarks/native_workflow'))
+import fetch_lafan_parallel_clips as f
+old=json.loads((base/'HT-MR/docs/native_full_evidence/parallel_execution_20261203/manifest.json').read_text());url='https://media.githubusercontent.com/media/ubisoft/ubisoft-laforge-animation-dataset/master/lafan1/lafan1.zip';digest=old['upstream_lfs_sha256'];out=base/'htmr-regression/cpu-expanded-20261204/lafan8';out.mkdir(exist_ok=True)
+tail,size=f.fetch_range(url,digest,'-65536');members=f.archive_members(tail)
+entries=[]
+for job in old['jobs']:
+ name=job['id']+'.bvh';h=members[name];entries.append({'file':name,'zip_crc32':f'{h[7]:08x}','uncompressed_bytes':h[9]})
+manifest={'archive_url':url,'archive_sha256':digest,'inputs':entries};(out/'download-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');f.download(manifest,out,4)
+checks=[]
+for job in old['jobs']:
+ p=out/'raw'/(job['id']+'.bvh');got=hashlib.sha256(p.read_bytes()).hexdigest();assert got==job['sha256']['bvh'],(job['id'],got,job['sha256']['bvh']);checks.append({'id':job['id'],'frames':job['frames'],'sha256':got,'matches_history':True})
+(out/'historical-raw-check.json').write_text(json.dumps(checks,indent=2)+'\n');print(json.dumps(checks))

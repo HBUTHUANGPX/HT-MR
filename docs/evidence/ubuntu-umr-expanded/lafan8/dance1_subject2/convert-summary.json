@@ -1,0 +1,10 @@
+{
+  "id": "dance1_subject2",
+  "frames": 3945,
+  "stage": "convert",
+  "exact": true,
+  "fields": 5,
+  "raw_sha256": "4f15d0b1caac72f9e58745f5ab9183d7dc051dd6fcdc4e1bd90af128b8cfab4d",
+  "native_motion_file_sha256": "7841bbfdcd8074a58656be18b33af43b9f2c04b29e51828e0d28ee8a5f37b4e7",
+  "historical_motion_file_sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3"
+}

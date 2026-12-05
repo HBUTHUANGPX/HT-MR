@@ -1,0 +1,20 @@
+[
+  {
+    "name": "batch-direct-2",
+    "exit_code": 1,
+    "elapsed_seconds": 16.095281118992716,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-direct-4",
+    "exit_code": 1,
+    "elapsed_seconds": 16.216586904018186,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-dry-2",
+    "exit_code": 1,
+    "elapsed_seconds": 0.7832053289748728,
+    "timing_claim": false
+  }
+]

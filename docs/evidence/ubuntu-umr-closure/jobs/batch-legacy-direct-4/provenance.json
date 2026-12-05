@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+    "-B",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_batch_execution_contract.py",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-base.json",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4",
+    "direct",
+    "4"
+  ],
+  "scope": "CPU portable NumPy; offline original oracle",
+  "environment": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+    "OMP_NUM_THREADS": "1",
+    "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+    "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+    "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so",
+    "UMR_CLOSURE_EXECUTOR": "legacy"
+  },
+  "script_sha256": "5c9c7bf57fdc19c04884c293f44b78400b18a9657f9e5a41ef8758248565e040"
+}

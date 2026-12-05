@@ -1,0 +1,8 @@
+{
+  "source": "100 poses from frozen g1_frax_100.bin; capsule-shape-all-31",
+  "poses": 100,
+  "values_per_pose": 1147,
+  "oracle": "EMR 67ad41c; Frax f5e87ab; JAX 0.9.1; original jit distances(tf), original jit rows(q,{}) unchanged outputs",
+  "sha256": "07bc3c9ec390ff55abd40fe01c0aabe34fc5b69c26944724f96db4f290ecd30a",
+  "bytes": 962227
+}

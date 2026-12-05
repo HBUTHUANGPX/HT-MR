@@ -1,0 +1,55 @@
+{
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "fixture": "100-frame synthetic prepared SOMA; NOT recorded motion",
+  "frames": 100,
+  "shape": [
+    100,
+    36
+  ],
+  "byte_equal": false,
+  "different": 3092,
+  "max_abs": 3.3006930522105904e-13,
+  "first": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      10
+    ]
+  ],
+  "accepted": false
+}

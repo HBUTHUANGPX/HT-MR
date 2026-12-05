@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "reference": "unchanged umr-reference-449a344 smplx_model_loader.build_smplx_model, CPU ambient16",
+  "threads": {
+    "OMP_NUM_THREADS": 16,
+    "MKL_NUM_THREADS": 16,
+    "OPENBLAS_NUM_THREADS": 16
+  },
+  "batches": [
+    1,
+    4,
+    120
+  ],
+  "cases": "zero and random poses/betas; original RNG seed 967; zero translations",
+  "comparison": "float32 vertices and joints, shape/dtype/finite and bit exact; no tolerance",
+  "fixtures": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b1-zero1-input.npz",
+      "bytes": 1062,
+      "sha256": "30f4485016fb2a0e1d7f4736188d1465ad623c085b694d7d10f4dfd09207b61c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b1-zero1-original.npz",
+      "bytes": 127738,
+      "sha256": "950e1543aff4bb7fd08cba9fa458156b7da3f80676dfea58476cb75d43aa4a8a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b1-zero0-input.npz",
+      "bytes": 1062,
+      "sha256": "1b86e7f745d5c8a691a402c32b6f5789321a0394145765e32871cc7c7c7e886e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b1-zero0-original.npz",
+      "bytes": 127738,
+      "sha256": "5c3ffc95536057f8c7d0b01e716bd25ed6f41713d2fb5facab4ea3a50582a555"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b4-zero1-input.npz",
+      "bytes": 2010,
+      "sha256": "51537efa075d8f2baea40409407cc7111a78ef7e2e755dc223c754ff7d37ab92"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b4-zero1-original.npz",
+      "bytes": 509410,
+      "sha256": "50ebd0b79b1e9b4e303b6a19c623e78d259c6827e929641dc61d612a3fa33a5b"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b4-zero0-input.npz",
+      "bytes": 2010,
+      "sha256": "216185c9a5ad0d58457c06fd3013fc4fe475503109ba7e96273a41b11998c8e7"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b4-zero0-original.npz",
+      "bytes": 509410,
+      "sha256": "439d2879126e40e25a5e86293bcff58d117a0bf46d456d5fe9bbb51be9ab8a28"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b120-zero1-input.npz",
+      "bytes": 38666,
+      "sha256": "af3678cee29768f03d19f8670711f11aacc68ea5f741d4129a9314970ea440e4"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b120-zero1-original.npz",
+      "bytes": 15267394,
+      "sha256": "ec75181ae81c6aac46636f1099c9b61e2c487ff6512d31e8efd52b2ef7ba25ec"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b120-zero0-input.npz",
+      "bytes": 38666,
+      "sha256": "a20ddff717b7cdcb5e62e7e515d086f153ff53fbd9624d5fcbe9677f74663780"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/model16/b120-zero0-original.npz",
+      "bytes": 15267394,
+      "sha256": "902af2e99d995a046ed81870b83af4eaed9839fa40b61ef68a765d64774337ed"
+    }
+  ],
+  "model": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/smplx/SMPLX_NEUTRAL.npz",
+    "bytes": 108752058,
+    "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+  },
+  "capture_driver": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/check_model16.py",
+    "bytes": 1819,
+    "sha256": "f9b97efa23eb1f7f1f62aade79a520f7be9ddb1950237d39124fab30d8a8f1a5"
+  },
+  "existing_green_log": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/check-model16-ambient.log",
+    "bytes": 1274,
+    "sha256": "10b394a3b26240ee4a962bee1ac51c9e47a615ab8e1a14b315b998290e5d2877"
+  },
+  "notes": "Original input/output files are reused byte-for-byte outside repo; no model redistribution or oracle regeneration. Native test also repeats after scoped hand reduction helpers."
+}

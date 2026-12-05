@@ -1,0 +1,2124 @@
+HloModule jit__lambda, is_scheduled=true, entry_computation_layout={(f64[36]{0})->(f64[32,35]{1,0}, f64[32]{0})}, allow_spmd_sharding_propagation_to_parameters={true}, allow_spmd_sharding_propagation_to_output={true,true}
+
+FileNames
+1 "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule_exact_dump.py"
+2 "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/tasks/locomotion/constraints.py"
+3 "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/frax/utils/general_utils.py"
+4 "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/frax/core/robot.py"
+5 "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/frax/utils/transform_utils.py"
+6 "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/frax/utils/rotation_utils.py"
+7 "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/frax/utils/spatial_utils.py"
+
+FunctionNames
+1 "<module>"
+2 "<lambda>"
+3 "CapsuleSelfCollision.rows"
+4 "CapsuleSelfCollision.distances"
+5 "segment_closest_points"
+6 "highest_matmul_precision_func.<locals>.wrapper"
+7 "Robot._joint_jacobians"
+8 "Robot.joint_to_world_transforms"
+9 "Robot._unrolled_fk"
+10 "Robot._local_joint_transforms"
+11 "joint_transform"
+12 "revolute_transform"
+13 "prismatic_transform"
+14 "Robot._quaternion_base_transforms"
+15 "quat_wxyz_to_rmat"
+16 "CapsuleSelfCollision.segments"
+17 "point_jacobians"
+
+FileLocations
+1 {file_name_id=1 function_name_id=1 line=8 end_line=8 column=10 end_column=32}
+2 {file_name_id=1 function_name_id=2 line=7 end_line=7 column=68 end_column=82}
+3 {file_name_id=2 function_name_id=3 line=220 end_line=220 column=20 end_column=45}
+4 {file_name_id=2 function_name_id=4 line=214 end_line=214 column=17 end_column=67}
+5 {file_name_id=2 function_name_id=5 line=150 end_line=150 column=14 end_column=34}
+6 {file_name_id=2 function_name_id=5 line=150 end_line=150 column=36 end_column=56}
+7 {file_name_id=2 function_name_id=5 line=150 end_line=150 column=58 end_column=77}
+8 {file_name_id=2 function_name_id=5 line=151 end_line=151 column=11 end_column=30}
+9 {file_name_id=2 function_name_id=5 line=151 end_line=151 column=32 end_column=52}
+10 {file_name_id=2 function_name_id=4 line=215 end_line=215 column=33 end_column=60}
+11 {file_name_id=2 function_name_id=3 line=226 end_line=226 column=40 end_column=79}
+12 {file_name_id=2 function_name_id=3 line=231 end_line=231 column=21 end_column=34}
+13 {file_name_id=2 function_name_id=3 line=227 end_line=227 column=17 end_column=55}
+14 {file_name_id=3 function_name_id=6 line=18 end_line=18 column=19 end_column=40}
+15 {file_name_id=4 function_name_id=7 line=948 end_line=948 column=12 end_column=59}
+16 {file_name_id=2 function_name_id=3 line=226 end_line=226 column=28 end_column=87}
+17 {file_name_id=2 function_name_id=4 line=215 end_line=215 column=21 end_column=68}
+18 {file_name_id=2 function_name_id=3 line=219 end_line=219 column=20 end_column=59}
+19 {file_name_id=4 function_name_id=8 line=400 end_line=400 column=15 end_column=35}
+20 {file_name_id=4 function_name_id=9 line=437 end_line=437 column=20 end_column=46}
+21 {file_name_id=4 function_name_id=9 line=435 end_line=435 column=20 end_column=51}
+22 {file_name_id=4 function_name_id=10 line=410 end_line=412 column=21 end_column=9}
+23 {file_name_id=5 function_name_id=11 line=143 end_line=143 column=8 end_column=63}
+24 {file_name_id=4 function_name_id=10 line=411 end_line=411 column=12 end_column=19}
+25 {file_name_id=5 function_name_id=11 line=141 end_line=143 column=32 end_column=5}
+26 {file_name_id=5 function_name_id=12 line=57 end_line=57 column=18 end_column=39}
+27 {file_name_id=5 function_name_id=12 line=57 end_line=57 column=11 end_column=39}
+28 {file_name_id=5 function_name_id=12 line=58 end_line=58 column=4 end_column=14}
+29 {file_name_id=5 function_name_id=12 line=59 end_line=59 column=8 end_column=18}
+30 {file_name_id=5 function_name_id=12 line=60 end_line=60 column=8 end_column=18}
+31 {file_name_id=5 function_name_id=12 line=61 end_line=61 column=8 end_column=13}
+32 {file_name_id=5 function_name_id=12 line=64 end_line=64 column=13 end_column=19}
+33 {file_name_id=5 function_name_id=12 line=64 end_line=64 column=30 end_column=36}
+34 {file_name_id=5 function_name_id=12 line=64 end_line=64 column=44 end_column=50}
+35 {file_name_id=5 function_name_id=12 line=64 end_line=64 column=52 end_column=58}
+36 {file_name_id=5 function_name_id=12 line=64 end_line=64 column=66 end_column=72}
+37 {file_name_id=5 function_name_id=12 line=65 end_line=65 column=13 end_column=19}
+38 {file_name_id=5 function_name_id=12 line=65 end_line=65 column=27 end_column=33}
+39 {file_name_id=5 function_name_id=12 line=65 end_line=65 column=35 end_column=41}
+40 {file_name_id=5 function_name_id=12 line=65 end_line=65 column=52 end_column=58}
+41 {file_name_id=5 function_name_id=12 line=65 end_line=65 column=66 end_column=72}
+42 {file_name_id=5 function_name_id=12 line=66 end_line=66 column=13 end_column=19}
+43 {file_name_id=5 function_name_id=12 line=66 end_line=66 column=27 end_column=33}
+44 {file_name_id=5 function_name_id=12 line=66 end_line=66 column=35 end_column=41}
+45 {file_name_id=5 function_name_id=12 line=66 end_line=66 column=49 end_column=55}
+46 {file_name_id=5 function_name_id=12 line=66 end_line=66 column=57 end_column=63}
+47 {file_name_id=5 function_name_id=12 line=62 end_line=69 column=11 end_column=5}
+48 {file_name_id=5 function_name_id=11 line=143 end_line=143 column=21 end_column=63}
+49 {file_name_id=5 function_name_id=13 line=83 end_line=83 column=18 end_column=26}
+50 {file_name_id=5 function_name_id=13 line=83 end_line=83 column=29 end_column=50}
+51 {file_name_id=5 function_name_id=13 line=86 end_line=86 column=28 end_column=42}
+52 {file_name_id=5 function_name_id=13 line=87 end_line=87 column=28 end_column=42}
+53 {file_name_id=5 function_name_id=13 line=88 end_line=88 column=28 end_column=42}
+54 {file_name_id=5 function_name_id=13 line=84 end_line=91 column=11 end_column=5}
+55 {file_name_id=5 function_name_id=11 line=141 end_line=143 column=11 end_column=63}
+56 {file_name_id=4 function_name_id=10 line=414 end_line=414 column=15 end_column=62}
+57 {file_name_id=4 function_name_id=9 line=441 end_line=441 column=49 end_column=84}
+58 {file_name_id=4 function_name_id=14 line=423 end_line=423 column=14 end_column=19}
+59 {file_name_id=4 function_name_id=14 line=424 end_line=424 column=30 end_column=36}
+60 {file_name_id=4 function_name_id=14 line=424 end_line=424 column=12 end_column=37}
+61 {file_name_id=6 function_name_id=15 line=176 end_line=176 column=28 end_column=54}
+62 {file_name_id=6 function_name_id=15 line=176 end_line=176 column=16 end_column=54}
+63 {file_name_id=6 function_name_id=15 line=177 end_line=177 column=4 end_column=14}
+64 {file_name_id=6 function_name_id=15 line=180 end_line=180 column=17 end_column=22}
+65 {file_name_id=6 function_name_id=15 line=180 end_line=180 column=13 end_column=26}
+66 {file_name_id=6 function_name_id=15 line=180 end_line=180 column=29 end_column=34}
+67 {file_name_id=6 function_name_id=15 line=180 end_line=180 column=40 end_column=45}
+68 {file_name_id=6 function_name_id=15 line=180 end_line=180 column=52 end_column=57}
+69 {file_name_id=6 function_name_id=15 line=180 end_line=180 column=63 end_column=68}
+70 {file_name_id=6 function_name_id=15 line=180 end_line=180 column=75 end_column=80}
+71 {file_name_id=6 function_name_id=15 line=181 end_line=181 column=13 end_column=18}
+72 {file_name_id=6 function_name_id=15 line=181 end_line=181 column=25 end_column=30}
+73 {file_name_id=6 function_name_id=15 line=181 end_line=181 column=40 end_column=45}
+74 {file_name_id=6 function_name_id=15 line=181 end_line=181 column=36 end_column=49}
+75 {file_name_id=6 function_name_id=15 line=181 end_line=181 column=52 end_column=57}
+76 {file_name_id=6 function_name_id=15 line=181 end_line=181 column=63 end_column=68}
+77 {file_name_id=6 function_name_id=15 line=181 end_line=181 column=75 end_column=80}
+78 {file_name_id=6 function_name_id=15 line=182 end_line=182 column=13 end_column=18}
+79 {file_name_id=6 function_name_id=15 line=182 end_line=182 column=25 end_column=30}
+80 {file_name_id=6 function_name_id=15 line=182 end_line=182 column=36 end_column=41}
+81 {file_name_id=6 function_name_id=15 line=182 end_line=182 column=48 end_column=53}
+82 {file_name_id=6 function_name_id=15 line=182 end_line=182 column=63 end_column=68}
+83 {file_name_id=6 function_name_id=15 line=182 end_line=182 column=59 end_column=72}
+84 {file_name_id=6 function_name_id=15 line=182 end_line=182 column=75 end_column=80}
+85 {file_name_id=6 function_name_id=15 line=178 end_line=184 column=11 end_column=5}
+86 {file_name_id=4 function_name_id=14 line=427 end_line=427 column=28 end_column=38}
+87 {file_name_id=4 function_name_id=14 line=427 end_line=427 column=40 end_column=52}
+88 {file_name_id=4 function_name_id=14 line=427 end_line=427 column=16 end_column=69}
+89 {file_name_id=4 function_name_id=14 line=429 end_line=429 column=32 end_column=44}
+90 {file_name_id=4 function_name_id=14 line=429 end_line=429 column=17 end_column=61}
+91 {file_name_id=4 function_name_id=14 line=430 end_line=430 column=15 end_column=71}
+92 {file_name_id=4 function_name_id=9 line=441 end_line=441 column=24 end_column=85}
+93 {file_name_id=4 function_name_id=9 line=444 end_line=444 column=24 end_column=41}
+94 {file_name_id=4 function_name_id=9 line=445 end_line=445 column=56 end_column=76}
+95 {file_name_id=4 function_name_id=9 line=445 end_line=445 column=44 end_column=76}
+96 {file_name_id=4 function_name_id=9 line=445 end_line=445 column=24 end_column=77}
+97 {file_name_id=2 function_name_id=4 line=212 end_line=212 column=17 end_column=41}
+98 {file_name_id=2 function_name_id=16 line=206 end_line=206 column=14 end_column=39}
+99 {file_name_id=2 function_name_id=16 line=207 end_line=207 column=19 end_column=33}
+100 {file_name_id=2 function_name_id=16 line=207 end_line=207 column=35 end_column=48}
+101 {file_name_id=2 function_name_id=16 line=208 end_line=208 column=22 end_column=60}
+102 {file_name_id=2 function_name_id=16 line=208 end_line=208 column=16 end_column=60}
+103 {file_name_id=2 function_name_id=16 line=208 end_line=208 column=68 end_column=106}
+104 {file_name_id=2 function_name_id=16 line=208 end_line=208 column=62 end_column=106}
+105 {file_name_id=2 function_name_id=4 line=214 end_line=214 column=40 end_column=45}
+106 {file_name_id=2 function_name_id=4 line=214 end_line=214 column=47 end_column=52}
+107 {file_name_id=2 function_name_id=4 line=214 end_line=214 column=54 end_column=59}
+108 {file_name_id=2 function_name_id=4 line=214 end_line=214 column=61 end_column=66}
+109 {file_name_id=2 function_name_id=5 line=149 end_line=149 column=16 end_column=23}
+110 {file_name_id=2 function_name_id=5 line=149 end_line=149 column=25 end_column=32}
+111 {file_name_id=2 function_name_id=5 line=149 end_line=149 column=34 end_column=41}
+112 {file_name_id=2 function_name_id=5 line=150 end_line=150 column=22 end_column=29}
+113 {file_name_id=2 function_name_id=5 line=150 end_line=150 column=44 end_column=51}
+114 {file_name_id=2 function_name_id=5 line=150 end_line=150 column=66 end_column=72}
+115 {file_name_id=2 function_name_id=5 line=151 end_line=151 column=19 end_column=25}
+116 {file_name_id=2 function_name_id=5 line=151 end_line=151 column=40 end_column=47}
+117 {file_name_id=2 function_name_id=5 line=152 end_line=152 column=12 end_column=17}
+118 {file_name_id=2 function_name_id=5 line=152 end_line=152 column=20 end_column=25}
+119 {file_name_id=2 function_name_id=5 line=153 end_line=153 column=18 end_column=29}
+120 {file_name_id=2 function_name_id=5 line=153 end_line=153 column=41 end_column=46}
+121 {file_name_id=2 function_name_id=5 line=153 end_line=153 column=49 end_column=54}
+122 {file_name_id=2 function_name_id=5 line=153 end_line=153 column=68 end_column=79}
+123 {file_name_id=2 function_name_id=5 line=153 end_line=153 column=58 end_column=92}
+124 {file_name_id=2 function_name_id=5 line=153 end_line=153 column=40 end_column=92}
+125 {file_name_id=2 function_name_id=5 line=153 end_line=153 column=31 end_column=103}
+126 {file_name_id=2 function_name_id=5 line=153 end_line=153 column=8 end_column=109}
+127 {file_name_id=2 function_name_id=5 line=154 end_line=154 column=18 end_column=25}
+128 {file_name_id=2 function_name_id=5 line=154 end_line=154 column=39 end_column=41}
+129 {file_name_id=2 function_name_id=5 line=154 end_line=154 column=54 end_column=61}
+130 {file_name_id=2 function_name_id=5 line=154 end_line=154 column=44 end_column=70}
+131 {file_name_id=2 function_name_id=5 line=154 end_line=154 column=30 end_column=81}
+132 {file_name_id=2 function_name_id=5 line=154 end_line=154 column=8 end_column=82}
+133 {file_name_id=2 function_name_id=5 line=155 end_line=155 column=18 end_column=25}
+134 {file_name_id=2 function_name_id=5 line=155 end_line=155 column=8 end_column=34}
+135 {file_name_id=2 function_name_id=5 line=156 end_line=156 column=18 end_column=25}
+136 {file_name_id=2 function_name_id=5 line=156 end_line=156 column=28 end_column=33}
+137 {file_name_id=2 function_name_id=5 line=156 end_line=156 column=51 end_column=58}
+138 {file_name_id=2 function_name_id=5 line=156 end_line=156 column=41 end_column=67}
+139 {file_name_id=2 function_name_id=5 line=156 end_line=156 column=27 end_column=67}
+140 {file_name_id=2 function_name_id=5 line=156 end_line=156 column=8 end_column=73}
+141 {file_name_id=2 function_name_id=5 line=158 end_line=158 column=9 end_column=30}
+142 {file_name_id=2 function_name_id=5 line=159 end_line=159 column=19 end_column=26}
+143 {file_name_id=2 function_name_id=5 line=159 end_line=159 column=31 end_column=38}
+144 {file_name_id=2 function_name_id=5 line=159 end_line=159 column=18 end_column=39}
+145 {file_name_id=2 function_name_id=5 line=159 end_line=159 column=51 end_column=57}
+146 {file_name_id=2 function_name_id=5 line=159 end_line=159 column=75 end_column=82}
+147 {file_name_id=2 function_name_id=5 line=159 end_line=159 column=65 end_column=91}
+148 {file_name_id=2 function_name_id=5 line=159 end_line=159 column=50 end_column=91}
+149 {file_name_id=2 function_name_id=5 line=159 end_line=159 column=41 end_column=102}
+150 {file_name_id=2 function_name_id=5 line=159 end_line=159 column=8 end_column=106}
+151 {file_name_id=2 function_name_id=5 line=160 end_line=160 column=16 end_column=28}
+152 {file_name_id=2 function_name_id=5 line=160 end_line=160 column=11 end_column=33}
+153 {file_name_id=2 function_name_id=5 line=160 end_line=160 column=40 end_column=53}
+154 {file_name_id=2 function_name_id=5 line=160 end_line=160 column=35 end_column=58}
+155 {file_name_id=2 function_name_id=4 line=215 end_line=215 column=42 end_column=49}
+156 {file_name_id=2 function_name_id=4 line=215 end_line=215 column=41 end_column=55}
+157 {file_name_id=2 function_name_id=4 line=215 end_line=215 column=12 end_column=69}
+158 {file_name_id=2 function_name_id=4 line=216 end_line=216 column=15 end_column=30}
+159 {file_name_id=2 function_name_id=3 line=221 end_line=221 column=71 end_column=73}
+160 {file_name_id=2 function_name_id=3 line=221 end_line=221 column=57 end_column=89}
+161 {file_name_id=2 function_name_id=3 line=222 end_line=222 column=16 end_column=45}
+162 {file_name_id=2 function_name_id=3 line=223 end_line=223 column=45 end_column=56}
+163 {file_name_id=2 function_name_id=3 line=223 end_line=223 column=17 end_column=57}
+164 {file_name_id=2 function_name_id=3 line=223 end_line=223 column=87 end_column=98}
+165 {file_name_id=2 function_name_id=3 line=223 end_line=223 column=59 end_column=99}
+166 {file_name_id=2 function_name_id=3 line=224 end_line=224 column=20 end_column=28}
+167 {file_name_id=2 function_name_id=3 line=224 end_line=224 column=30 end_column=38}
+168 {file_name_id=2 function_name_id=3 line=224 end_line=224 column=40 end_column=47}
+169 {file_name_id=2 function_name_id=3 line=225 end_line=225 column=15 end_column=22}
+170 {file_name_id=2 function_name_id=3 line=226 end_line=226 column=48 end_column=59}
+171 {file_name_id=2 function_name_id=3 line=226 end_line=226 column=19 end_column=88}
+172 {file_name_id=2 function_name_id=3 line=226 end_line=226 column=12 end_column=88}
+173 {file_name_id=4 function_name_id=7 line=922 end_line=922 column=20 end_column=46}
+174 {file_name_id=4 function_name_id=7 line=926 end_line=926 column=26 end_column=53}
+175 {file_name_id=4 function_name_id=7 line=925 end_line=927 column=33 end_column=9}
+176 {file_name_id=4 function_name_id=7 line=931 end_line=931 column=12 end_column=71}
+177 {file_name_id=4 function_name_id=7 line=936 end_line=936 column=21 end_column=79}
+178 {file_name_id=4 function_name_id=7 line=941 end_line=941 column=53 end_column=84}
+179 {file_name_id=4 function_name_id=7 line=940 end_line=942 column=53 end_column=9}
+180 {file_name_id=4 function_name_id=7 line=942 end_line=942 column=10 end_column=28}
+181 {file_name_id=4 function_name_id=7 line=940 end_line=942 column=20 end_column=28}
+182 {file_name_id=4 function_name_id=7 line=947 end_line=947 column=12 end_column=43}
+183 {file_name_id=4 function_name_id=7 line=945 end_line=949 column=53 end_column=9}
+184 {file_name_id=4 function_name_id=7 line=949 end_line=949 column=10 end_column=28}
+185 {file_name_id=4 function_name_id=7 line=945 end_line=949 column=20 end_column=28}
+186 {file_name_id=2 function_name_id=3 line=228 end_line=228 column=30 end_column=36}
+187 {file_name_id=2 function_name_id=3 line=228 end_line=228 column=38 end_column=44}
+188 {file_name_id=2 function_name_id=3 line=228 end_line=228 column=51 end_column=71}
+189 {file_name_id=2 function_name_id=3 line=228 end_line=228 column=46 end_column=71}
+190 {file_name_id=2 function_name_id=3 line=228 end_line=228 column=14 end_column=72}
+191 {file_name_id=7 function_name_id=17 line=153 end_line=153 column=30 end_column=43}
+192 {file_name_id=7 function_name_id=17 line=153 end_line=153 column=16 end_column=71}
+193 {file_name_id=7 function_name_id=17 line=153 end_line=153 column=11 end_column=71}
+194 {file_name_id=2 function_name_id=3 line=229 end_line=229 column=30 end_column=36}
+195 {file_name_id=2 function_name_id=3 line=229 end_line=229 column=38 end_column=44}
+196 {file_name_id=2 function_name_id=3 line=229 end_line=229 column=51 end_column=71}
+197 {file_name_id=2 function_name_id=3 line=229 end_line=229 column=46 end_column=71}
+198 {file_name_id=2 function_name_id=3 line=229 end_line=229 column=14 end_column=72}
+199 {file_name_id=2 function_name_id=3 line=230 end_line=230 column=42 end_column=51}
+200 {file_name_id=2 function_name_id=3 line=230 end_line=230 column=14 end_column=52}
+201 {file_name_id=2 function_name_id=3 line=231 end_line=231 column=15 end_column=19}
+
+StackFrames
+1 {file_location_id=1 parent_frame_id=1}
+2 {file_location_id=2 parent_frame_id=2}
+3 {file_location_id=3 parent_frame_id=3}
+4 {file_location_id=4 parent_frame_id=4}
+5 {file_location_id=5 parent_frame_id=5}
+6 {file_location_id=6 parent_frame_id=5}
+7 {file_location_id=7 parent_frame_id=5}
+8 {file_location_id=8 parent_frame_id=5}
+9 {file_location_id=9 parent_frame_id=5}
+10 {file_location_id=10 parent_frame_id=4}
+11 {file_location_id=11 parent_frame_id=3}
+12 {file_location_id=12 parent_frame_id=3}
+13 {file_location_id=13 parent_frame_id=3}
+14 {file_location_id=14 parent_frame_id=14}
+15 {file_location_id=15 parent_frame_id=15}
+16 {file_location_id=16 parent_frame_id=3}
+17 {file_location_id=17 parent_frame_id=4}
+18 {file_location_id=18 parent_frame_id=3}
+19 {file_location_id=14 parent_frame_id=19}
+20 {file_location_id=19 parent_frame_id=20}
+21 {file_location_id=14 parent_frame_id=21}
+22 {file_location_id=20 parent_frame_id=22}
+23 {file_location_id=21 parent_frame_id=22}
+24 {file_location_id=14 parent_frame_id=24}
+25 {file_location_id=22 parent_frame_id=25}
+26 {file_location_id=23 parent_frame_id=26}
+27 {file_location_id=24 parent_frame_id=25}
+28 {file_location_id=2 parent_frame_id=1}
+29 {file_location_id=18 parent_frame_id=29}
+30 {file_location_id=14 parent_frame_id=30}
+31 {file_location_id=19 parent_frame_id=31}
+32 {file_location_id=14 parent_frame_id=32}
+33 {file_location_id=21 parent_frame_id=33}
+34 {file_location_id=14 parent_frame_id=34}
+35 {file_location_id=22 parent_frame_id=35}
+36 {file_location_id=25 parent_frame_id=36}
+37 {file_location_id=26 parent_frame_id=37}
+38 {file_location_id=27 parent_frame_id=37}
+39 {file_location_id=28 parent_frame_id=37}
+40 {file_location_id=29 parent_frame_id=37}
+41 {file_location_id=30 parent_frame_id=37}
+42 {file_location_id=31 parent_frame_id=37}
+43 {file_location_id=32 parent_frame_id=37}
+44 {file_location_id=33 parent_frame_id=37}
+45 {file_location_id=34 parent_frame_id=37}
+46 {file_location_id=35 parent_frame_id=37}
+47 {file_location_id=36 parent_frame_id=37}
+48 {file_location_id=37 parent_frame_id=37}
+49 {file_location_id=38 parent_frame_id=37}
+50 {file_location_id=39 parent_frame_id=37}
+51 {file_location_id=40 parent_frame_id=37}
+52 {file_location_id=41 parent_frame_id=37}
+53 {file_location_id=42 parent_frame_id=37}
+54 {file_location_id=43 parent_frame_id=37}
+55 {file_location_id=44 parent_frame_id=37}
+56 {file_location_id=45 parent_frame_id=37}
+57 {file_location_id=46 parent_frame_id=37}
+58 {file_location_id=47 parent_frame_id=37}
+59 {file_location_id=48 parent_frame_id=36}
+60 {file_location_id=49 parent_frame_id=60}
+61 {file_location_id=50 parent_frame_id=60}
+62 {file_location_id=51 parent_frame_id=60}
+63 {file_location_id=52 parent_frame_id=60}
+64 {file_location_id=53 parent_frame_id=60}
+65 {file_location_id=54 parent_frame_id=60}
+66 {file_location_id=55 parent_frame_id=26}
+67 {file_location_id=56 parent_frame_id=25}
+68 {file_location_id=57 parent_frame_id=22}
+69 {file_location_id=14 parent_frame_id=69}
+70 {file_location_id=58 parent_frame_id=70}
+71 {file_location_id=59 parent_frame_id=70}
+72 {file_location_id=57 parent_frame_id=33}
+73 {file_location_id=14 parent_frame_id=73}
+74 {file_location_id=60 parent_frame_id=74}
+75 {file_location_id=61 parent_frame_id=75}
+76 {file_location_id=60 parent_frame_id=70}
+77 {file_location_id=62 parent_frame_id=77}
+78 {file_location_id=63 parent_frame_id=77}
+79 {file_location_id=64 parent_frame_id=77}
+80 {file_location_id=65 parent_frame_id=77}
+81 {file_location_id=66 parent_frame_id=77}
+82 {file_location_id=67 parent_frame_id=77}
+83 {file_location_id=68 parent_frame_id=77}
+84 {file_location_id=69 parent_frame_id=77}
+85 {file_location_id=70 parent_frame_id=77}
+86 {file_location_id=71 parent_frame_id=77}
+87 {file_location_id=72 parent_frame_id=77}
+88 {file_location_id=73 parent_frame_id=77}
+89 {file_location_id=74 parent_frame_id=77}
+90 {file_location_id=75 parent_frame_id=77}
+91 {file_location_id=76 parent_frame_id=77}
+92 {file_location_id=77 parent_frame_id=77}
+93 {file_location_id=78 parent_frame_id=77}
+94 {file_location_id=79 parent_frame_id=77}
+95 {file_location_id=80 parent_frame_id=77}
+96 {file_location_id=81 parent_frame_id=77}
+97 {file_location_id=82 parent_frame_id=77}
+98 {file_location_id=83 parent_frame_id=77}
+99 {file_location_id=84 parent_frame_id=77}
+100 {file_location_id=85 parent_frame_id=77}
+101 {file_location_id=86 parent_frame_id=70}
+102 {file_location_id=87 parent_frame_id=70}
+103 {file_location_id=88 parent_frame_id=74}
+104 {file_location_id=89 parent_frame_id=70}
+105 {file_location_id=90 parent_frame_id=74}
+106 {file_location_id=91 parent_frame_id=70}
+107 {file_location_id=92 parent_frame_id=22}
+108 {file_location_id=93 parent_frame_id=22}
+109 {file_location_id=94 parent_frame_id=22}
+110 {file_location_id=95 parent_frame_id=22}
+111 {file_location_id=96 parent_frame_id=22}
+112 {file_location_id=97 parent_frame_id=4}
+113 {file_location_id=98 parent_frame_id=113}
+114 {file_location_id=99 parent_frame_id=113}
+115 {file_location_id=100 parent_frame_id=113}
+116 {file_location_id=101 parent_frame_id=113}
+117 {file_location_id=102 parent_frame_id=113}
+118 {file_location_id=103 parent_frame_id=113}
+119 {file_location_id=104 parent_frame_id=113}
+120 {file_location_id=105 parent_frame_id=4}
+121 {file_location_id=106 parent_frame_id=4}
+122 {file_location_id=107 parent_frame_id=4}
+123 {file_location_id=108 parent_frame_id=4}
+124 {file_location_id=109 parent_frame_id=5}
+125 {file_location_id=110 parent_frame_id=5}
+126 {file_location_id=111 parent_frame_id=5}
+127 {file_location_id=112 parent_frame_id=5}
+128 {file_location_id=113 parent_frame_id=5}
+129 {file_location_id=114 parent_frame_id=5}
+130 {file_location_id=115 parent_frame_id=5}
+131 {file_location_id=116 parent_frame_id=5}
+132 {file_location_id=117 parent_frame_id=5}
+133 {file_location_id=118 parent_frame_id=5}
+134 {file_location_id=119 parent_frame_id=5}
+135 {file_location_id=120 parent_frame_id=5}
+136 {file_location_id=121 parent_frame_id=5}
+137 {file_location_id=122 parent_frame_id=5}
+138 {file_location_id=3 parent_frame_id=29}
+139 {file_location_id=4 parent_frame_id=139}
+140 {file_location_id=123 parent_frame_id=140}
+141 {file_location_id=124 parent_frame_id=5}
+142 {file_location_id=125 parent_frame_id=140}
+143 {file_location_id=126 parent_frame_id=140}
+144 {file_location_id=127 parent_frame_id=5}
+145 {file_location_id=128 parent_frame_id=5}
+146 {file_location_id=129 parent_frame_id=5}
+147 {file_location_id=130 parent_frame_id=140}
+148 {file_location_id=131 parent_frame_id=140}
+149 {file_location_id=132 parent_frame_id=140}
+150 {file_location_id=133 parent_frame_id=5}
+151 {file_location_id=134 parent_frame_id=140}
+152 {file_location_id=135 parent_frame_id=5}
+153 {file_location_id=136 parent_frame_id=5}
+154 {file_location_id=137 parent_frame_id=5}
+155 {file_location_id=138 parent_frame_id=140}
+156 {file_location_id=139 parent_frame_id=5}
+157 {file_location_id=140 parent_frame_id=140}
+158 {file_location_id=141 parent_frame_id=140}
+159 {file_location_id=142 parent_frame_id=5}
+160 {file_location_id=143 parent_frame_id=5}
+161 {file_location_id=144 parent_frame_id=5}
+162 {file_location_id=145 parent_frame_id=5}
+163 {file_location_id=146 parent_frame_id=5}
+164 {file_location_id=147 parent_frame_id=140}
+165 {file_location_id=148 parent_frame_id=5}
+166 {file_location_id=149 parent_frame_id=140}
+167 {file_location_id=150 parent_frame_id=140}
+168 {file_location_id=151 parent_frame_id=5}
+169 {file_location_id=152 parent_frame_id=5}
+170 {file_location_id=153 parent_frame_id=5}
+171 {file_location_id=154 parent_frame_id=5}
+172 {file_location_id=155 parent_frame_id=4}
+173 {file_location_id=156 parent_frame_id=4}
+174 {file_location_id=157 parent_frame_id=4}
+175 {file_location_id=158 parent_frame_id=4}
+176 {file_location_id=159 parent_frame_id=3}
+177 {file_location_id=160 parent_frame_id=3}
+178 {file_location_id=161 parent_frame_id=3}
+179 {file_location_id=162 parent_frame_id=3}
+180 {file_location_id=163 parent_frame_id=3}
+181 {file_location_id=164 parent_frame_id=3}
+182 {file_location_id=165 parent_frame_id=3}
+183 {file_location_id=166 parent_frame_id=3}
+184 {file_location_id=167 parent_frame_id=3}
+185 {file_location_id=168 parent_frame_id=3}
+186 {file_location_id=169 parent_frame_id=3}
+187 {file_location_id=170 parent_frame_id=3}
+188 {file_location_id=171 parent_frame_id=3}
+189 {file_location_id=172 parent_frame_id=3}
+190 {file_location_id=173 parent_frame_id=15}
+191 {file_location_id=174 parent_frame_id=15}
+192 {file_location_id=175 parent_frame_id=15}
+193 {file_location_id=176 parent_frame_id=15}
+194 {file_location_id=13 parent_frame_id=29}
+195 {file_location_id=14 parent_frame_id=195}
+196 {file_location_id=177 parent_frame_id=196}
+197 {file_location_id=178 parent_frame_id=15}
+198 {file_location_id=179 parent_frame_id=196}
+199 {file_location_id=180 parent_frame_id=15}
+200 {file_location_id=181 parent_frame_id=15}
+201 {file_location_id=182 parent_frame_id=15}
+202 {file_location_id=183 parent_frame_id=196}
+203 {file_location_id=184 parent_frame_id=15}
+204 {file_location_id=185 parent_frame_id=15}
+205 {file_location_id=186 parent_frame_id=3}
+206 {file_location_id=187 parent_frame_id=3}
+207 {file_location_id=188 parent_frame_id=3}
+208 {file_location_id=189 parent_frame_id=3}
+209 {file_location_id=190 parent_frame_id=3}
+210 {file_location_id=191 parent_frame_id=210}
+211 {file_location_id=190 parent_frame_id=29}
+212 {file_location_id=192 parent_frame_id=212}
+213 {file_location_id=193 parent_frame_id=210}
+214 {file_location_id=194 parent_frame_id=3}
+215 {file_location_id=195 parent_frame_id=3}
+216 {file_location_id=196 parent_frame_id=3}
+217 {file_location_id=197 parent_frame_id=3}
+218 {file_location_id=198 parent_frame_id=3}
+219 {file_location_id=191 parent_frame_id=219}
+220 {file_location_id=198 parent_frame_id=29}
+221 {file_location_id=192 parent_frame_id=221}
+222 {file_location_id=193 parent_frame_id=219}
+223 {file_location_id=199 parent_frame_id=3}
+224 {file_location_id=200 parent_frame_id=3}
+225 {file_location_id=201 parent_frame_id=3}
+
+
+%fused_computation (param_0.3: f64[], param_1.7: f64[]) -> pred[] {
+  %param_1.7 = f64[] parameter(1)
+  %bitcast-convert.3 = s64[] bitcast-convert(%param_1.7)
+  %constant.1311 = s64[] constant(0)
+  %compare.246 = pred[] compare(%bitcast-convert.3, %constant.1311), direction=LT
+  %constant.1310 = s64[] constant(9223372036854775807)
+  %xor.3 = s64[] xor(%constant.1310, %bitcast-convert.3)
+  %select.93 = s64[] select(%compare.246, %xor.3, %bitcast-convert.3)
+  %param_0.3 = f64[] parameter(0)
+  %bitcast-convert.2 = s64[] bitcast-convert(%param_0.3)
+  %compare.245 = pred[] compare(%bitcast-convert.2, %constant.1311), direction=LT
+  %xor.2 = s64[] xor(%constant.1310, %bitcast-convert.2)
+  %select.92 = s64[] select(%compare.245, %xor.2, %bitcast-convert.2)
+  ROOT %compare.244 = pred[] compare(%select.93, %select.92), direction=GT
+}
+
+%compare-greater-than.1 (p.0.lhs.1: f64[], p.0.rhs.1: f64[], p.1.lhs.1: s32[], p.1.rhs.1: s32[]) -> pred[] {
+  %p.1.lhs.1 = s32[] parameter(2)
+  %p.1.rhs.1 = s32[] parameter(3)
+  %p.0.lhs.1 = f64[] parameter(0)
+  %p.0.rhs.1 = f64[] parameter(1)
+  ROOT %select_compare_fusion = pred[] fusion(%p.0.rhs.1, %p.0.lhs.1), kind=kLoop, calls=%fused_computation
+}
+
+%fused_computation.1 (param_0.6: f64[545], param_1.15: s32[545]) -> f64[32] {
+  %param_0.6 = f64[545]{0} parameter(0)
+  %param_1.15 = s32[545]{0} parameter(1)
+  %slice.477 = s32[32]{0} slice(%param_1.15), slice={[0:32]}, metadata={op_name="jit(<lambda>)/top_k" stack_frame_id=177}
+  %constant.1314 = s32[] constant(0)
+  %broadcast.525 = s32[32]{0} broadcast(%constant.1314), dimensions={}
+  %lt.0 = pred[32]{0} compare(%slice.477, %broadcast.525), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=184}
+  %constant.1313 = s32[] constant(545)
+  %broadcast.524 = s32[32]{0} broadcast(%constant.1313), dimensions={}
+  %add.150 = s32[32]{0} add(%slice.477, %broadcast.524), metadata={op_name="jit(<lambda>)/add" stack_frame_id=184}
+  %select_n.34 = s32[32]{0} select(%lt.0, %add.150, %slice.477), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=184}
+  %bitcast.178 = s32[32,1]{1,0} bitcast(%select_n.34), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=184}
+  %gather.34 = f64[32,1]{1,0} gather(%param_0.6, %bitcast.178), offset_dims={1}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=185}
+  %constant.1312 = f64[] constant(30)
+  %broadcast.523 = f64[32,1]{1,0} broadcast(%constant.1312), dimensions={}, metadata={op_name="jit(<lambda>)/mul" stack_frame_id=12}
+  %mul.104 = f64[32,1]{1,0} multiply(%gather.34, %broadcast.523), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=12}
+  ROOT %bitcast.177 = f64[32]{0} bitcast(%mul.104), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=12}
+}
+
+%fused_computation.2 (param_0.9: f64[32,1,3,1], param_1.20: s64[32,1], param_2.25: f64[32,1,3,1], param_3.24: f64[35,3], param_4.27: pred[35], param_5.33: f64[35,35], param_6.22: s64[32,1], param_7.23: f64[3,35,35], param_8.30: f64[32,1,3], param_9.16: f64[32,1,3]) -> f64[32,3,35] {
+  %param_5.33 = f64[35,35]{1,0} parameter(5)
+  %broadcast.528 = f64[35,35,3]{2,1,0} broadcast(%param_5.33), dimensions={0,1}, metadata={op_name="jit(<lambda>)/mul" stack_frame_id=200}
+  %param_4.27 = pred[35]{0} parameter(4)
+  %broadcast_in_dim.37 = pred[35,35,3]{2,1,0} broadcast(%param_4.27), dimensions={1}, metadata={op_name="jit(<lambda>)/jit(_where)/broadcast_in_dim"}
+  %param_7.23 = f64[3,35,35]{2,1,0} parameter(7)
+  %transpose.56 = f64[35,35,3]{1,0,2} transpose(%param_7.23), dimensions={1,2,0}, metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %copy.35 = f64[35,35,3]{2,1,0} copy(%transpose.56), metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %param_3.24 = f64[35,3]{1,0} parameter(3)
+  %broadcast_in_dim.36 = f64[35,35,3]{2,1,0} broadcast(%param_3.24), dimensions={1,2}, metadata={op_name="jit(<lambda>)/jit(_where)/broadcast_in_dim"}
+  %select_n.38 = f64[35,35,3]{2,1,0} select(%broadcast_in_dim.37, %copy.35, %broadcast_in_dim.36), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %mul.150 = f64[35,35,3]{2,1,0} multiply(%broadcast.528, %select_n.38), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=200}
+  %transpose.55 = f64[35,3,35]{1,2,0} transpose(%mul.150), dimensions={0,2,1}, metadata={op_name="jit(<lambda>)/mul" stack_frame_id=200}
+  %copy.34 = f64[35,3,35]{2,1,0} copy(%transpose.55), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=200}
+  %param_6.22 = s64[32,1]{1,0} parameter(6)
+  %bitcast.210 = s64[32]{0} bitcast(%param_6.22), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=182}
+  %constant.1316 = s64[] constant(0)
+  %broadcast.527 = s64[32]{0} broadcast(%constant.1316), dimensions={}
+  %lt.2 = pred[32]{0} compare(%bitcast.210, %broadcast.527), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=214}
+  %constant.1315 = s64[] constant(35)
+  %broadcast.526 = s64[32]{0} broadcast(%constant.1315), dimensions={}
+  %add.154 = s64[32]{0} add(%bitcast.210, %broadcast.526), metadata={op_name="jit(<lambda>)/add" stack_frame_id=214}
+  %select_n.37 = s64[32]{0} select(%lt.2, %add.154, %bitcast.210), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=214}
+  %convert_element_type.1 = s32[32]{0} convert(%select_n.37), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=214}
+  %bitcast.209 = s32[32,1]{1,0} bitcast(%convert_element_type.1), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=214}
+  %gather.38 = f64[32,1,3,35]{3,2,1,0} gather(%copy.34, %bitcast.209), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3,35}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=214}
+  %bitcast.208 = f64[32,3,35]{2,1,0} bitcast(%gather.38), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=214}
+  %mul.149 = f64[35,3,35]{2,1,0} broadcast(%param_5.33), dimensions={0,2}, metadata={op_name="jit(<lambda>)/mul" stack_frame_id=204}
+  %broadcast_in_dim.35 = pred[1,35,3]{2,1,0} broadcast(%param_4.27), dimensions={1}, metadata={op_name="jit(<lambda>)/jit(_where)/broadcast_in_dim"}
+  %bitcast.207 = f64[1,35,3]{2,1,0} bitcast(%param_3.24), metadata={op_name="jit(<lambda>)/qij,qj->qi/dot_general" stack_frame_id=192}
+  %constant.1317 = f64[] constant(0)
+  %broadcast_in_dim.34 = f64[1,35,3]{2,1,0} broadcast(%constant.1317), dimensions={}, metadata={op_name="jit(<lambda>)/broadcast_in_dim" stack_frame_id=15}
+  %select_n.36 = f64[1,35,3]{2,1,0} select(%broadcast_in_dim.35, %bitcast.207, %broadcast_in_dim.34), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %transpose.54 = f64[1,3,35]{1,2,0} transpose(%select_n.36), dimensions={0,2,1}, metadata={op_name="jit(<lambda>)/transpose" stack_frame_id=203}
+  %copy.33 = f64[1,3,35]{2,1,0} copy(%transpose.54), metadata={op_name="jit(<lambda>)/transpose" stack_frame_id=203}
+  %bitcast.206 = f64[3,35]{1,0} bitcast(%copy.33), metadata={op_name="jit(<lambda>)/transpose" stack_frame_id=203}
+  %mul.148 = f64[35,3,35]{2,1,0} broadcast(%bitcast.206), dimensions={1,2}, metadata={op_name="jit(<lambda>)/mul" stack_frame_id=204}
+  %mul.147 = f64[35,3,35]{2,1,0} multiply(%mul.149, %mul.148), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=204}
+  %gather.37 = f64[32,1,3,35]{3,2,1,0} gather(%mul.147, %bitcast.209), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3,35}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=215}
+  %bitcast.205 = f64[32,3,35]{2,1,0} bitcast(%gather.37), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=215}
+  %transpose.53 = f64[32,35,3]{1,2,0} transpose(%bitcast.205), dimensions={0,2,1}, metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %copy.32 = f64[32,35,3]{2,1,0} copy(%transpose.53), metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %slice.489 = f64[32,35,1]{2,1,0} slice(%copy.32), slice={[0:32], [0:35], [1:2]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.204 = f64[32,35]{1,0} bitcast(%slice.489), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %param_9.16 = f64[32,1,3]{2,1,0} parameter(9)
+  %bitcast.212 = f64[32,3]{1,0} bitcast(%param_9.16), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=184}
+  %param_2.25 = f64[32,1,3,1]{3,2,1,0} parameter(2)
+  %bitcast.203 = f64[32,3]{1,0} bitcast(%param_2.25), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=216}
+  %sub.20 = f64[32,3]{1,0} subtract(%bitcast.212, %bitcast.203), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=217}
+  %bitcast.202 = f64[32,1,3]{2,0,1} bitcast(%sub.20), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=217}
+  %copy.31 = f64[32,1,3]{2,1,0} copy(%bitcast.202), metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %slice.488 = f64[32,1,1]{2,1,0} slice(%copy.31), slice={[0:32], [0:1], [2:3]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.201 = f64[32]{0} bitcast(%slice.488), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.146 = f64[32,35]{1,0} broadcast(%bitcast.201), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.145 = f64[32,35]{1,0} multiply(%bitcast.204, %mul.146), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %slice.487 = f64[32,35,1]{2,1,0} slice(%copy.32), slice={[0:32], [0:35], [2:3]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.200 = f64[32,35]{1,0} bitcast(%slice.487), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %slice.486 = f64[32,1,1]{2,1,0} slice(%copy.31), slice={[0:32], [0:1], [1:2]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.199 = f64[32]{0} bitcast(%slice.486), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.144 = f64[32,35]{1,0} broadcast(%bitcast.199), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.143 = f64[32,35]{1,0} multiply(%bitcast.200, %mul.144), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %sub.19 = f64[32,35]{1,0} subtract(%mul.145, %mul.143), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %bitcast.198 = f64[1,32,35]{2,1,0} bitcast(%sub.19), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %slice.485 = f64[32,1,1]{2,1,0} slice(%copy.31), slice={[0:32], [0:1], [0:1]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.197 = f64[32]{0} bitcast(%slice.485), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.142 = f64[32,35]{1,0} broadcast(%bitcast.197), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.141 = f64[32,35]{1,0} multiply(%bitcast.200, %mul.142), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %slice.484 = f64[32,35,1]{2,1,0} slice(%copy.32), slice={[0:32], [0:35], [0:1]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.196 = f64[32,35]{1,0} bitcast(%slice.484), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.140 = f64[32,35]{1,0} multiply(%bitcast.196, %mul.146), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %sub.18 = f64[32,35]{1,0} subtract(%mul.141, %mul.140), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %bitcast.195 = f64[1,32,35]{2,1,0} bitcast(%sub.18), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %mul.139 = f64[32,35]{1,0} multiply(%bitcast.196, %mul.144), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.114 = f64[32,35]{1,0} multiply(%bitcast.204, %mul.142), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %sub.17 = f64[32,35]{1,0} subtract(%mul.139, %mul.114), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %bitcast.194 = f64[1,32,35]{2,1,0} bitcast(%sub.17), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %concatenate.120 = f64[3,32,35]{2,1,0} concatenate(%bitcast.198, %bitcast.195, %bitcast.194), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(cross)/concatenate"}
+  %transpose.52 = f64[32,3,35]{2,0,1} transpose(%concatenate.120), dimensions={1,0,2}, metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %copy.26 = f64[32,3,35]{2,1,0} copy(%transpose.52), metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %add.153 = f64[32,3,35]{2,1,0} add(%bitcast.208, %copy.26), metadata={op_name="jit(<lambda>)/add" stack_frame_id=222}
+  %param_1.20 = s64[32,1]{1,0} parameter(1)
+  %bitcast.193 = s64[32]{0} bitcast(%param_1.20), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=180}
+  %lt.1 = pred[32]{0} compare(%bitcast.193, %broadcast.527), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=205}
+  %add.152 = s64[32]{0} add(%bitcast.193, %broadcast.526), metadata={op_name="jit(<lambda>)/add" stack_frame_id=205}
+  %select_n.35 = s64[32]{0} select(%lt.1, %add.152, %bitcast.193), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=205}
+  %convert_element_type.0 = s32[32]{0} convert(%select_n.35), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=205}
+  %bitcast.192 = s32[32,1]{1,0} bitcast(%convert_element_type.0), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=205}
+  %gather.36 = f64[32,1,3,35]{3,2,1,0} gather(%copy.34, %bitcast.192), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3,35}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=205}
+  %bitcast.191 = f64[32,3,35]{2,1,0} bitcast(%gather.36), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=205}
+  %gather.35 = f64[32,1,3,35]{3,2,1,0} gather(%mul.147, %bitcast.192), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3,35}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=206}
+  %bitcast.190 = f64[32,3,35]{2,1,0} bitcast(%gather.35), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=206}
+  %transpose.51 = f64[32,35,3]{1,2,0} transpose(%bitcast.190), dimensions={0,2,1}, metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %copy.24 = f64[32,35,3]{2,1,0} copy(%transpose.51), metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %slice.483 = f64[32,35,1]{2,1,0} slice(%copy.24), slice={[0:32], [0:35], [1:2]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.189 = f64[32,35]{1,0} bitcast(%slice.483), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %param_8.30 = f64[32,1,3]{2,1,0} parameter(8)
+  %bitcast.211 = f64[32,3]{1,0} bitcast(%param_8.30), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=183}
+  %param_0.9 = f64[32,1,3,1]{3,2,1,0} parameter(0)
+  %bitcast.188 = f64[32,3]{1,0} bitcast(%param_0.9), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=207}
+  %sub.16 = f64[32,3]{1,0} subtract(%bitcast.211, %bitcast.188), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=208}
+  %bitcast.187 = f64[32,1,3]{2,0,1} bitcast(%sub.16), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=208}
+  %copy.23 = f64[32,1,3]{2,1,0} copy(%bitcast.187), metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %slice.482 = f64[32,1,1]{2,1,0} slice(%copy.23), slice={[0:32], [0:1], [2:3]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.186 = f64[32]{0} bitcast(%slice.482), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.113 = f64[32,35]{1,0} broadcast(%bitcast.186), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.112 = f64[32,35]{1,0} multiply(%bitcast.189, %mul.113), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %slice.481 = f64[32,35,1]{2,1,0} slice(%copy.24), slice={[0:32], [0:35], [2:3]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.185 = f64[32,35]{1,0} bitcast(%slice.481), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %slice.480 = f64[32,1,1]{2,1,0} slice(%copy.23), slice={[0:32], [0:1], [1:2]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.184 = f64[32]{0} bitcast(%slice.480), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.111 = f64[32,35]{1,0} broadcast(%bitcast.184), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.110 = f64[32,35]{1,0} multiply(%bitcast.185, %mul.111), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %sub.15 = f64[32,35]{1,0} subtract(%mul.112, %mul.110), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %bitcast.183 = f64[1,32,35]{2,1,0} bitcast(%sub.15), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %slice.479 = f64[32,1,1]{2,1,0} slice(%copy.23), slice={[0:32], [0:1], [0:1]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.182 = f64[32]{0} bitcast(%slice.479), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.109 = f64[32,35]{1,0} broadcast(%bitcast.182), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.108 = f64[32,35]{1,0} multiply(%bitcast.185, %mul.109), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %slice.478 = f64[32,35,1]{2,1,0} slice(%copy.24), slice={[0:32], [0:35], [0:1]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.181 = f64[32,35]{1,0} bitcast(%slice.478), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.107 = f64[32,35]{1,0} multiply(%bitcast.181, %mul.113), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %sub.14 = f64[32,35]{1,0} subtract(%mul.108, %mul.107), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %bitcast.180 = f64[1,32,35]{2,1,0} bitcast(%sub.14), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %mul.106 = f64[32,35]{1,0} multiply(%bitcast.181, %mul.111), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.105 = f64[32,35]{1,0} multiply(%bitcast.189, %mul.109), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %sub.13 = f64[32,35]{1,0} subtract(%mul.106, %mul.105), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %bitcast.179 = f64[1,32,35]{2,1,0} bitcast(%sub.13), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %concatenate.119 = f64[3,32,35]{2,1,0} concatenate(%bitcast.183, %bitcast.180, %bitcast.179), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(cross)/concatenate"}
+  %transpose.50 = f64[32,3,35]{2,0,1} transpose(%concatenate.119), dimensions={1,0,2}, metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %copy.18 = f64[32,3,35]{2,1,0} copy(%transpose.50), metadata={op_name="jit(<lambda>)/jit(cross)/transpose"}
+  %add.151 = f64[32,3,35]{2,1,0} add(%bitcast.191, %copy.18), metadata={op_name="jit(<lambda>)/add" stack_frame_id=213}
+  ROOT %sub.12 = f64[32,3,35]{2,1,0} subtract(%add.153, %add.151), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=223}
+}
+
+%fused_computation.3 (param_0.10: f64[35,4,4], param_1.26: s64[32,1]) -> f64[32,1,3,1] {
+  %param_0.10 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.26 = s64[32,1]{1,0} parameter(1)
+  %bitcast.214 = s64[32]{0} bitcast(%param_1.26), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=180}
+  %constant.1320 = s64[] constant(0)
+  %broadcast.532 = s64[32]{0} broadcast(%constant.1320), dimensions={}
+  %lt.3 = pred[32]{0} compare(%bitcast.214, %broadcast.532), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=205}
+  %constant.1319 = s64[] constant(35)
+  %broadcast.531 = s64[32]{0} broadcast(%constant.1319), dimensions={}
+  %add.155 = s64[32]{0} add(%bitcast.214, %broadcast.531), metadata={op_name="jit(<lambda>)/add" stack_frame_id=205}
+  %select_n.39 = s64[32]{0} select(%lt.3, %add.155, %bitcast.214), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=205}
+  %convert_element_type.2 = s32[32]{0} convert(%select_n.39), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=205}
+  %bitcast.213 = s32[32,1]{1,0} bitcast(%convert_element_type.2), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=205}
+  %constant.1318 = s32[] constant(3)
+  %broadcast.530 = s32[32,1]{1,0} broadcast(%constant.1318), dimensions={}
+  %constant.1321 = s32[] constant(0)
+  %broadcast.529 = s32[32,1]{1,0} broadcast(%constant.1321), dimensions={}
+  %concatenate.121 = s32[32,3]{1,0} concatenate(%bitcast.213, %broadcast.530, %broadcast.529), dimensions={1}, metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=207}
+  ROOT %gather.39 = f64[32,1,3,1]{3,2,1,0} gather(%param_0.10, %concatenate.121), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0,2,1}, index_vector_dim=1, slice_sizes={1,3,1}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=207}
+}
+
+%fused_computation.4 (param_0.11: s64[36], param_1.35: s64[32,1,2]) -> s64[32,1] {
+  %param_0.11 = s64[36]{0} parameter(0)
+  %param_1.35 = s64[32,1,2]{2,1,0} parameter(1)
+  %bitcast.217 = s64[32,2]{1,0} bitcast(%param_1.35), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=178}
+  %slice.490 = s64[32,1]{1,0} slice(%bitcast.217), slice={[0:32], [0:1]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=179}
+  %bitcast.216 = s64[32]{0} bitcast(%slice.490), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=179}
+  %constant.1323 = s64[] constant(0)
+  %broadcast.534 = s64[32]{0} broadcast(%constant.1323), dimensions={}
+  %lt.4 = pred[32]{0} compare(%bitcast.216, %broadcast.534), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=180}
+  %constant.1322 = s64[] constant(36)
+  %broadcast.533 = s64[32]{0} broadcast(%constant.1322), dimensions={}
+  %add.156 = s64[32]{0} add(%bitcast.216, %broadcast.533), metadata={op_name="jit(<lambda>)/add" stack_frame_id=180}
+  %select_n.40 = s64[32]{0} select(%lt.4, %add.156, %bitcast.216), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=180}
+  %convert_element_type.3 = s32[32]{0} convert(%select_n.40), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=180}
+  %bitcast.215 = s32[32,1]{1,0} bitcast(%convert_element_type.3), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=180}
+  ROOT %gather.40 = s64[32,1]{1,0} gather(%param_0.11, %bitcast.215), offset_dims={1}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=180}
+}
+
+%fused_computation.5 (param_0.12: f64[35,4,4], param_1.39: s64[32,1]) -> f64[32,1,3,1] {
+  %param_0.12 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.39 = s64[32,1]{1,0} parameter(1)
+  %bitcast.219 = s64[32]{0} bitcast(%param_1.39), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=182}
+  %constant.1326 = s64[] constant(0)
+  %broadcast.538 = s64[32]{0} broadcast(%constant.1326), dimensions={}
+  %lt.5 = pred[32]{0} compare(%bitcast.219, %broadcast.538), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=214}
+  %constant.1325 = s64[] constant(35)
+  %broadcast.537 = s64[32]{0} broadcast(%constant.1325), dimensions={}
+  %add.157 = s64[32]{0} add(%bitcast.219, %broadcast.537), metadata={op_name="jit(<lambda>)/add" stack_frame_id=214}
+  %select_n.41 = s64[32]{0} select(%lt.5, %add.157, %bitcast.219), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=214}
+  %convert_element_type.4 = s32[32]{0} convert(%select_n.41), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=214}
+  %bitcast.218 = s32[32,1]{1,0} bitcast(%convert_element_type.4), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=214}
+  %constant.1324 = s32[] constant(3)
+  %broadcast.536 = s32[32,1]{1,0} broadcast(%constant.1324), dimensions={}
+  %constant.1327 = s32[] constant(0)
+  %broadcast.535 = s32[32,1]{1,0} broadcast(%constant.1327), dimensions={}
+  %concatenate.122 = s32[32,3]{1,0} concatenate(%bitcast.218, %broadcast.536, %broadcast.535), dimensions={1}, metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=216}
+  ROOT %gather.41 = f64[32,1,3,1]{3,2,1,0} gather(%param_0.12, %concatenate.122), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0,2,1}, index_vector_dim=1, slice_sizes={1,3,1}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=216}
+}
+
+%fused_computation.6 (param_0.13: s64[36], param_1.47: s64[32,1,2]) -> s64[32,1] {
+  %param_0.13 = s64[36]{0} parameter(0)
+  %param_1.47 = s64[32,1,2]{2,1,0} parameter(1)
+  %bitcast.222 = s64[32,2]{1,0} bitcast(%param_1.47), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=178}
+  %slice.491 = s64[32,1]{1,0} slice(%bitcast.222), slice={[0:32], [1:2]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=181}
+  %bitcast.221 = s64[32]{0} bitcast(%slice.491), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=181}
+  %constant.1329 = s64[] constant(0)
+  %broadcast.540 = s64[32]{0} broadcast(%constant.1329), dimensions={}
+  %lt.6 = pred[32]{0} compare(%bitcast.221, %broadcast.540), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=182}
+  %constant.1328 = s64[] constant(36)
+  %broadcast.539 = s64[32]{0} broadcast(%constant.1328), dimensions={}
+  %add.158 = s64[32]{0} add(%bitcast.221, %broadcast.539), metadata={op_name="jit(<lambda>)/add" stack_frame_id=182}
+  %select_n.42 = s64[32]{0} select(%lt.6, %add.158, %bitcast.221), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=182}
+  %convert_element_type.5 = s32[32]{0} convert(%select_n.42), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=182}
+  %bitcast.220 = s32[32,1]{1,0} bitcast(%convert_element_type.5), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=182}
+  ROOT %gather.42 = s64[32,1]{1,0} gather(%param_0.13, %bitcast.220), offset_dims={1}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=182}
+}
+
+%fused_computation.7 (param_0.14: s64[545,2], param_1.53: s32[545]) -> s64[32,1,2] {
+  %param_0.14 = s64[545,2]{1,0} parameter(0)
+  %param_1.53 = s32[545]{0} parameter(1)
+  %slice.492 = s32[32]{0} slice(%param_1.53), slice={[0:32]}, metadata={op_name="jit(<lambda>)/top_k" stack_frame_id=177}
+  %constant.1331 = s32[] constant(0)
+  %broadcast.542 = s32[32]{0} broadcast(%constant.1331), dimensions={}
+  %lt.7 = pred[32]{0} compare(%slice.492, %broadcast.542), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=184}
+  %constant.1330 = s32[] constant(545)
+  %broadcast.541 = s32[32]{0} broadcast(%constant.1330), dimensions={}
+  %add.159 = s32[32]{0} add(%slice.492, %broadcast.541), metadata={op_name="jit(<lambda>)/add" stack_frame_id=184}
+  %select_n.43 = s32[32]{0} select(%lt.7, %add.159, %slice.492), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=184}
+  %bitcast.223 = s32[32,1]{1,0} bitcast(%select_n.43), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=184}
+  ROOT %gather.43 = s64[32,1,2]{2,1,0} gather(%param_0.14, %bitcast.223), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,2}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=178}
+}
+
+%fused_computation.8 (param_0.17: f64[35,3], param_1.59: f64[35,4,4]) -> f64[3,35,35] {
+  %param_0.17 = f64[35,3]{1,0} parameter(0)
+  %slice.499 = f64[35,1]{1,0} slice(%param_0.17), slice={[0:35], [1:2]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.233 = f64[35]{0} bitcast(%slice.499), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.159 = f64[35,35]{1,0} broadcast(%bitcast.233), dimensions={1}, metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %param_1.59 = f64[35,4,4]{2,1,0} parameter(1)
+  %slice.498 = f64[35,3,1]{2,1,0} slice(%param_1.59), slice={[0:35], [0:3], [3:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=190}
+  %bitcast.232 = f64[35,3]{1,0} bitcast(%slice.498), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=190}
+  %sub.26 = f64[35,35,3]{2,1,0} broadcast(%bitcast.232), dimensions={0,2}, metadata={op_name="jit(<lambda>)/sub" stack_frame_id=193}
+  %sub.25 = f64[35,35,3]{2,1,0} broadcast(%bitcast.232), dimensions={1,2}, metadata={op_name="jit(<lambda>)/sub" stack_frame_id=193}
+  %sub.24 = f64[35,35,3]{2,1,0} subtract(%sub.26, %sub.25), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=193}
+  %slice.497 = f64[35,35,1]{2,1,0} slice(%sub.24), slice={[0:35], [0:35], [2:3]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.231 = f64[35,35]{1,0} bitcast(%slice.497), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.158 = f64[35,35]{1,0} multiply(%mul.159, %bitcast.231), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %slice.496 = f64[35,1]{1,0} slice(%param_0.17), slice={[0:35], [2:3]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.230 = f64[35]{0} bitcast(%slice.496), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.157 = f64[35,35]{1,0} broadcast(%bitcast.230), dimensions={1}, metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %slice.495 = f64[35,35,1]{2,1,0} slice(%sub.24), slice={[0:35], [0:35], [1:2]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.229 = f64[35,35]{1,0} bitcast(%slice.495), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.156 = f64[35,35]{1,0} multiply(%mul.157, %bitcast.229), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %sub.23 = f64[35,35]{1,0} subtract(%mul.158, %mul.156), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %bitcast.228 = f64[1,35,35]{2,1,0} bitcast(%sub.23), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %slice.494 = f64[35,35,1]{2,1,0} slice(%sub.24), slice={[0:35], [0:35], [0:1]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.227 = f64[35,35]{1,0} bitcast(%slice.494), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.155 = f64[35,35]{1,0} multiply(%mul.157, %bitcast.227), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %slice.493 = f64[35,1]{1,0} slice(%param_0.17), slice={[0:35], [0:1]}, metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %bitcast.226 = f64[35]{0} bitcast(%slice.493), metadata={op_name="jit(<lambda>)/jit(cross)/slice"}
+  %mul.154 = f64[35,35]{1,0} broadcast(%bitcast.226), dimensions={1}, metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.153 = f64[35,35]{1,0} multiply(%mul.154, %bitcast.231), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %sub.22 = f64[35,35]{1,0} subtract(%mul.155, %mul.153), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %bitcast.225 = f64[1,35,35]{2,1,0} bitcast(%sub.22), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %mul.152 = f64[35,35]{1,0} multiply(%mul.154, %bitcast.229), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %mul.151 = f64[35,35]{1,0} multiply(%mul.159, %bitcast.227), metadata={op_name="jit(<lambda>)/jit(cross)/mul"}
+  %sub.21 = f64[35,35]{1,0} subtract(%mul.152, %mul.151), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  %bitcast.224 = f64[1,35,35]{2,1,0} bitcast(%sub.21), metadata={op_name="jit(<lambda>)/jit(cross)/sub"}
+  ROOT %concatenate.123 = f64[3,35,35]{2,1,0} concatenate(%bitcast.228, %bitcast.225, %bitcast.224), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(cross)/concatenate"}
+}
+
+%fused_computation.9 (param_0.19: f64[35,4,4], param_1.62: f64[4,4]) -> f64[35,3,3] {
+  %param_0.19 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.62 = f64[4,4]{1,0} parameter(1)
+  %bitcast.234 = f64[1,4,4]{2,1,0} bitcast(%param_1.62), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1332 = s32[] constant(34)
+  %constant.1333 = s32[] constant(0)
+  %dynamic-update-slice.150 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.19, %bitcast.234, %constant.1332, %constant.1333, %constant.1333), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  ROOT %slice.500 = f64[35,3,3]{2,1,0} slice(%dynamic-update-slice.150), slice={[0:35], [0:3], [0:3]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=191}
+}
+
+%fused_computation.10 (param_0.20: f64[32,3], param_1.64: f64[32]) -> f64[32,3] {
+  %param_0.20 = f64[32,3]{1,0} parameter(0)
+  %param_1.64 = f64[32]{0} parameter(1)
+  %div.1 = f64[32,3]{1,0} broadcast(%param_1.64), dimensions={0}, metadata={op_name="jit(<lambda>)/div" stack_frame_id=189}
+  ROOT %div.0 = f64[32,3]{1,0} divide(%param_0.20, %div.1), metadata={op_name="jit(<lambda>)/div" stack_frame_id=189}
+}
+
+%region_38.45 (reduce_sum.61: f64[], reduce_sum.62: f64[]) -> f64[] {
+  %reduce_sum.61 = f64[] parameter(0), metadata={op_name="reduce_sum"}
+  %reduce_sum.62 = f64[] parameter(1), metadata={op_name="reduce_sum"}
+  ROOT %reduce_sum.63 = f64[] add(%reduce_sum.61, %reduce_sum.62), metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=11}
+}
+
+%fused_computation.11 (param_0.25: f64[32,3]) -> f64[32] {
+  %param_0.25 = f64[32,3]{1,0} parameter(0)
+  %mul.160 = f64[32,3]{1,0} multiply(%param_0.25, %param_0.25), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=187}
+  %constant.1335 = f64[] constant(0)
+  %reduce_sum.14 = f64[32]{0} reduce(%mul.160, %constant.1335), dimensions={1}, to_apply=%region_38.45, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=11}
+  %constant.1334 = f64[] constant(1e-18)
+  %broadcast.543 = f64[32]{0} broadcast(%constant.1334), dimensions={}, metadata={op_name="jit(<lambda>)/max" stack_frame_id=16}
+  %max.21 = f64[32]{0} maximum(%reduce_sum.14, %broadcast.543), metadata={op_name="jit(<lambda>)/max" stack_frame_id=16}
+  ROOT %sqrt.9 = f64[32]{0} sqrt(%max.21), metadata={op_name="jit(<lambda>)/sqrt" stack_frame_id=188}
+}
+
+%fused_computation.12 (param_0.27: f64[32,1,3], param_1.72: f64[32,1,3]) -> f64[32,3] {
+  %param_1.72 = f64[32,1,3]{2,1,0} parameter(1)
+  %bitcast.236 = f64[32,3]{1,0} bitcast(%param_1.72), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=184}
+  %param_0.27 = f64[32,1,3]{2,1,0} parameter(0)
+  %bitcast.235 = f64[32,3]{1,0} bitcast(%param_0.27), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=183}
+  ROOT %sub.27 = f64[32,3]{1,0} subtract(%bitcast.236, %bitcast.235), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=186}
+}
+
+%fused_computation.13 (param_0.28: f64[545,3], param_1.78: s32[545]) -> f64[32,1,3] {
+  %param_0.28 = f64[545,3]{1,0} parameter(0)
+  %param_1.78 = s32[545]{0} parameter(1)
+  %slice.501 = s32[32]{0} slice(%param_1.78), slice={[0:32]}, metadata={op_name="jit(<lambda>)/top_k" stack_frame_id=177}
+  %constant.1337 = s32[] constant(0)
+  %broadcast.545 = s32[32]{0} broadcast(%constant.1337), dimensions={}
+  %lt.8 = pred[32]{0} compare(%slice.501, %broadcast.545), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=184}
+  %constant.1336 = s32[] constant(545)
+  %broadcast.544 = s32[32]{0} broadcast(%constant.1336), dimensions={}
+  %add.160 = s32[32]{0} add(%slice.501, %broadcast.544), metadata={op_name="jit(<lambda>)/add" stack_frame_id=184}
+  %select_n.44 = s32[32]{0} select(%lt.8, %add.160, %slice.501), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=184}
+  %bitcast.237 = s32[32,1]{1,0} bitcast(%select_n.44), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=184}
+  ROOT %gather.44 = f64[32,1,3]{2,1,0} gather(%param_0.28, %bitcast.237), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=183}
+}
+
+%fused_computation.14 (param_0.29: f64[545,3], param_1.84: s32[545]) -> f64[32,1,3] {
+  %param_0.29 = f64[545,3]{1,0} parameter(0)
+  %param_1.84 = s32[545]{0} parameter(1)
+  %slice.502 = s32[32]{0} slice(%param_1.84), slice={[0:32]}, metadata={op_name="jit(<lambda>)/top_k" stack_frame_id=177}
+  %constant.1339 = s32[] constant(0)
+  %broadcast.547 = s32[32]{0} broadcast(%constant.1339), dimensions={}
+  %lt.9 = pred[32]{0} compare(%slice.502, %broadcast.547), direction=LT, metadata={op_name="jit(<lambda>)/lt" stack_frame_id=184}
+  %constant.1338 = s32[] constant(545)
+  %broadcast.546 = s32[32]{0} broadcast(%constant.1338), dimensions={}
+  %add.161 = s32[32]{0} add(%slice.502, %broadcast.546), metadata={op_name="jit(<lambda>)/add" stack_frame_id=184}
+  %select_n.45 = s32[32]{0} select(%lt.9, %add.161, %slice.502), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=184}
+  %bitcast.238 = s32[32,1]{1,0} bitcast(%select_n.45), metadata={op_name="jit(<lambda>)/select_n" stack_frame_id=184}
+  ROOT %gather.45 = f64[32,1,3]{2,1,0} gather(%param_0.29, %bitcast.238), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=184}
+}
+
+%region_37.44 (reduce_sum.54: f64[], reduce_sum.55: f64[]) -> f64[] {
+  %reduce_sum.54 = f64[] parameter(0), metadata={op_name="reduce_sum"}
+  %reduce_sum.55 = f64[] parameter(1), metadata={op_name="reduce_sum"}
+  ROOT %reduce_sum.56 = f64[] add(%reduce_sum.54, %reduce_sum.55), metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=10}
+}
+
+%fused_computation.15 (param_0.31: f64[545], param_1.90: f64[545,3], param_2.90: f64[545,3]) -> f64[545] {
+  %param_1.90 = f64[545,3]{1,0} parameter(1)
+  %param_2.90 = f64[545,3]{1,0} parameter(2)
+  %sub.28 = f64[545,3]{1,0} subtract(%param_1.90, %param_2.90), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=172}
+  %integer_pow.0 = f64[545,3]{1,0} multiply(%sub.28, %sub.28), metadata={op_name="jit(<lambda>)/integer_pow" stack_frame_id=173}
+  %constant.1341 = f64[] constant(0)
+  %reduce_sum.16 = f64[545]{0} reduce(%integer_pow.0, %constant.1341), dimensions={1}, to_apply=%region_37.44, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=10}
+  %constant.1340 = f64[] constant(1e-18)
+  %max.23 = f64[545]{0} broadcast(%constant.1340), dimensions={}, metadata={op_name="jit(<lambda>)/max" stack_frame_id=17}
+  %max.22 = f64[545]{0} maximum(%reduce_sum.16, %max.23), metadata={op_name="jit(<lambda>)/max" stack_frame_id=17}
+  %sqrt.10 = f64[545]{0} sqrt(%max.22), metadata={op_name="jit(<lambda>)/sqrt" stack_frame_id=174}
+  %param_0.31 = f64[545]{0} parameter(0)
+  ROOT %add.162 = f64[545]{0} add(%sqrt.10, %param_0.31), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=175}
+}
+
+%fused_computation.16 (param_0.33: f64[545,3], param_1.95: f64[545], param_2.97: f64[545], param_3.81: f64[545], param_4.55: f64[545], param_5.58: f64[545], param_6.43: f64[545], param_7.35: f64[545], param_8.43: f64[545,1,3]) -> f64[545,3] {
+  %param_8.43 = f64[545,1,3]{2,1,0} parameter(8)
+  %bitcast.239 = f64[545,3]{1,0} bitcast(%param_8.43), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=120}
+  %param_7.35 = f64[545]{0} parameter(7)
+  %constant.1342 = f64[] constant(1e-12)
+  %broadcast.548 = f64[545]{0} broadcast(%constant.1342), dimensions={}
+  %gt.2 = pred[545]{0} compare(%param_7.35, %broadcast.548), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=152}
+  %param_2.97 = f64[545]{0} parameter(2)
+  %constant.1343 = f64[] constant(0)
+  %max.24 = f64[545]{0} broadcast(%constant.1343), dimensions={}, metadata={op_name="jit(<lambda>)/jit(clip)/max"}
+  %select_n.47 = f64[545]{0} select(%gt.2, %param_2.97, %max.24), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %constant.1344 = f64[] constant(1)
+  %broadcast_in_dim.38 = f64[545]{0} broadcast(%constant.1344), dimensions={}, metadata={op_name="jit(<lambda>)/jit(_where)/broadcast_in_dim"}
+  %clamp.5 = f64[545]{0} clamp(%max.24, %select_n.47, %broadcast_in_dim.38), metadata={op_name="jit(<lambda>)/jit(clip)/min"}
+  %ne.0 = pred[545]{0} compare(%select_n.47, %clamp.5), direction=NE, metadata={op_name="jit(<lambda>)/ne" stack_frame_id=159}
+  %param_6.43 = f64[545]{0} parameter(6)
+  %gt.1 = pred[545]{0} compare(%param_6.43, %broadcast.548), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=150}
+  %and.121 = pred[545]{0} and(%ne.0, %gt.1), metadata={op_name="jit(<lambda>)/and" stack_frame_id=161}
+  %param_1.95 = f64[545]{0} parameter(1)
+  %clamp.4 = f64[545]{0} clamp(%max.24, %param_1.95, %broadcast_in_dim.38), metadata={op_name="jit(<lambda>)/jit(clip)/min"}
+  %mul.164 = f64[545]{0} multiply(%param_6.43, %param_7.35), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=132}
+  %param_5.58 = f64[545]{0} parameter(5)
+  %mul.163 = f64[545]{0} multiply(%param_5.58, %param_5.58), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=133}
+  %sub.29 = f64[545]{0} subtract(%mul.164, %mul.163), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=132}
+  %gt.0 = pred[545]{0} compare(%sub.29, %broadcast.548), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=134}
+  %param_4.55 = f64[545]{0} parameter(4)
+  %clamp.7 = f64[545]{0} clamp(%max.24, %param_4.55, %broadcast_in_dim.38), metadata={op_name="jit(<lambda>)/jit(clip)/min"}
+  %select_n.50 = f64[545]{0} select(%gt.0, %clamp.7, %max.24), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %param_3.81 = f64[545]{0} parameter(3)
+  %clamp.6 = f64[545]{0} clamp(%max.24, %param_3.81, %broadcast_in_dim.38), metadata={op_name="jit(<lambda>)/jit(clip)/min"}
+  %select_n.49 = f64[545]{0} select(%gt.2, %select_n.50, %clamp.6), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %select_n.48 = f64[545]{0} select(%gt.1, %select_n.49, %max.24), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %select_n.46 = f64[545]{0} select(%and.121, %clamp.4, %select_n.48), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %mul.162 = f64[545,3]{1,0} broadcast(%select_n.46), dimensions={0}, metadata={op_name="jit(<lambda>)/mul" stack_frame_id=168}
+  %param_0.33 = f64[545,3]{1,0} parameter(0)
+  %mul.161 = f64[545,3]{1,0} multiply(%mul.162, %param_0.33), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=168}
+  ROOT %add.163 = f64[545,3]{1,0} add(%bitcast.239, %mul.161), metadata={op_name="jit(<lambda>)/add" stack_frame_id=169}
+}
+
+%fused_computation.17 (param_0.36: f64[545], param_1.99: f64[545], param_2.102: f64[545], param_3.87: f64[545], param_4.62: f64[545]) -> f64[545] {
+  %constant.1346 = f64[] constant(0)
+  %max.25 = f64[545]{0} broadcast(%constant.1346), dimensions={}, metadata={op_name="jit(<lambda>)/jit(clip)/max"}
+  %param_4.62 = f64[545]{0} parameter(4)
+  %constant.1345 = f64[] constant(1e-12)
+  %broadcast.549 = f64[545]{0} broadcast(%constant.1345), dimensions={}
+  %gt.4 = pred[545]{0} compare(%param_4.62, %broadcast.549), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=152}
+  %param_2.102 = f64[545]{0} parameter(2)
+  %select_n.51 = f64[545]{0} select(%gt.4, %param_2.102, %max.25), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %constant.1347 = f64[] constant(1)
+  %broadcast_in_dim.39 = f64[545]{0} broadcast(%constant.1347), dimensions={}, metadata={op_name="jit(<lambda>)/jit(_where)/broadcast_in_dim"}
+  %clamp.8 = f64[545]{0} clamp(%max.25, %select_n.51, %broadcast_in_dim.39), metadata={op_name="jit(<lambda>)/jit(clip)/min"}
+  %param_1.99 = f64[545]{0} parameter(1)
+  %mul.165 = f64[545]{0} multiply(%clamp.8, %param_1.99), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=162}
+  %param_0.36 = f64[545]{0} parameter(0)
+  %sub.30 = f64[545]{0} subtract(%mul.165, %param_0.36), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=162}
+  %param_3.87 = f64[545]{0} parameter(3)
+  %gt.3 = pred[545]{0} compare(%param_3.87, %broadcast.549), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=150}
+  %select_n.52 = f64[545]{0} select(%gt.3, %param_3.87, %broadcast_in_dim.39), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  ROOT %div.2 = f64[545]{0} divide(%sub.30, %select_n.52), metadata={op_name="jit(<lambda>)/div" stack_frame_id=165}
+}
+
+%fused_computation.18 (param_0.38: f64[545,3], param_1.103: f64[545], param_2.108: f64[545], param_3.94: f64[545,1,3]) -> f64[545,3] {
+  %param_3.94 = f64[545,1,3]{2,1,0} parameter(3)
+  %bitcast.240 = f64[545,3]{1,0} bitcast(%param_3.94), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=122}
+  %constant.1349 = f64[] constant(0)
+  %max.26 = f64[545]{0} broadcast(%constant.1349), dimensions={}, metadata={op_name="jit(<lambda>)/jit(clip)/max"}
+  %param_2.108 = f64[545]{0} parameter(2)
+  %constant.1348 = f64[] constant(1e-12)
+  %broadcast.550 = f64[545]{0} broadcast(%constant.1348), dimensions={}
+  %gt.5 = pred[545]{0} compare(%param_2.108, %broadcast.550), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=152}
+  %param_1.103 = f64[545]{0} parameter(1)
+  %select_n.53 = f64[545]{0} select(%gt.5, %param_1.103, %max.26), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %constant.1350 = f64[] constant(1)
+  %broadcast_in_dim.40 = f64[545]{0} broadcast(%constant.1350), dimensions={}, metadata={op_name="jit(<lambda>)/jit(_where)/broadcast_in_dim"}
+  %clamp.9 = f64[545]{0} clamp(%max.26, %select_n.53, %broadcast_in_dim.40), metadata={op_name="jit(<lambda>)/jit(clip)/min"}
+  %mul.167 = f64[545,3]{1,0} broadcast(%clamp.9), dimensions={0}, metadata={op_name="jit(<lambda>)/mul" stack_frame_id=170}
+  %param_0.38 = f64[545,3]{1,0} parameter(0)
+  %mul.166 = f64[545,3]{1,0} multiply(%mul.167, %param_0.38), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=170}
+  ROOT %add.164 = f64[545,3]{1,0} add(%bitcast.240, %mul.166), metadata={op_name="jit(<lambda>)/add" stack_frame_id=171}
+}
+
+%fused_computation.19 (param_0.41: f64[545], param_1.107: f64[545], param_2.112: f64[545], param_3.100: f64[545], param_4.75: f64[545], param_5.77: f64[545]) -> f64[545] {
+  %param_2.112 = f64[545]{0} parameter(2)
+  %param_5.77 = f64[545]{0} parameter(5)
+  %constant.1351 = f64[] constant(1e-12)
+  %broadcast.551 = f64[545]{0} broadcast(%constant.1351), dimensions={}
+  %gt.7 = pred[545]{0} compare(%param_5.77, %broadcast.551), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=150}
+  %param_0.41 = f64[545]{0} parameter(0)
+  %gt.8 = pred[545]{0} compare(%param_0.41, %broadcast.551), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=152}
+  %mul.170 = f64[545]{0} multiply(%param_5.77, %param_0.41), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=132}
+  %mul.169 = f64[545]{0} multiply(%param_2.112, %param_2.112), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=133}
+  %sub.31 = f64[545]{0} subtract(%mul.170, %mul.169), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=132}
+  %gt.6 = pred[545]{0} compare(%sub.31, %broadcast.551), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=134}
+  %constant.1352 = f64[] constant(0)
+  %max.27 = f64[545]{0} broadcast(%constant.1352), dimensions={}, metadata={op_name="jit(<lambda>)/jit(clip)/max"}
+  %param_4.75 = f64[545]{0} parameter(4)
+  %constant.1353 = f64[] constant(1)
+  %broadcast_in_dim.41 = f64[545]{0} broadcast(%constant.1353), dimensions={}, metadata={op_name="jit(<lambda>)/jit(_where)/broadcast_in_dim"}
+  %clamp.11 = f64[545]{0} clamp(%max.27, %param_4.75, %broadcast_in_dim.41), metadata={op_name="jit(<lambda>)/jit(clip)/min"}
+  %select_n.57 = f64[545]{0} select(%gt.6, %clamp.11, %max.27), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %param_3.100 = f64[545]{0} parameter(3)
+  %clamp.10 = f64[545]{0} clamp(%max.27, %param_3.100, %broadcast_in_dim.41), metadata={op_name="jit(<lambda>)/jit(clip)/min"}
+  %select_n.56 = f64[545]{0} select(%gt.8, %select_n.57, %clamp.10), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %select_n.55 = f64[545]{0} select(%gt.7, %select_n.56, %max.27), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  %mul.168 = f64[545]{0} multiply(%param_2.112, %select_n.55), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=153}
+  %param_1.107 = f64[545]{0} parameter(1)
+  %add.165 = f64[545]{0} add(%mul.168, %param_1.107), metadata={op_name="jit(<lambda>)/add" stack_frame_id=153}
+  %select_n.54 = f64[545]{0} select(%gt.8, %param_0.41, %broadcast_in_dim.41), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  ROOT %div.3 = f64[545]{0} divide(%add.165, %select_n.54), metadata={op_name="jit(<lambda>)/div" stack_frame_id=156}
+}
+
+%fused_computation.20 (param_0.44: f64[545], param_1.111: f64[545]) -> f64[545] {
+  %param_1.111 = f64[545]{0} parameter(1)
+  %neg.0 = f64[545]{0} negate(%param_1.111), metadata={op_name="jit(<lambda>)/neg" stack_frame_id=145}
+  %param_0.44 = f64[545]{0} parameter(0)
+  %constant.1354 = f64[] constant(1e-12)
+  %broadcast.552 = f64[545]{0} broadcast(%constant.1354), dimensions={}
+  %gt.18 = pred[545]{0} compare(%param_0.44, %broadcast.552), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=150}
+  %constant.1355 = f64[] constant(1)
+  %broadcast_in_dim.42 = f64[545]{0} broadcast(%constant.1355), dimensions={}, metadata={op_name="jit(<lambda>)/jit(_where)/broadcast_in_dim"}
+  %select_n.58 = f64[545]{0} select(%gt.18, %param_0.44, %broadcast_in_dim.42), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  ROOT %div.4 = f64[545]{0} divide(%neg.0, %select_n.58), metadata={op_name="jit(<lambda>)/div" stack_frame_id=145}
+}
+
+%fused_computation.21 (param_0.49: f64[545], param_1.117: f64[545], param_2.121: f64[545], param_3.112: f64[545], param_4.81: f64[545]) -> f64[545] {
+  %param_2.121 = f64[545]{0} parameter(2)
+  %param_3.112 = f64[545]{0} parameter(3)
+  %mul.172 = f64[545]{0} multiply(%param_2.121, %param_3.112), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=135}
+  %param_0.49 = f64[545]{0} parameter(0)
+  %param_1.117 = f64[545]{0} parameter(1)
+  %mul.171 = f64[545]{0} multiply(%param_0.49, %param_1.117), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=136}
+  %sub.35 = f64[545]{0} subtract(%mul.172, %mul.171), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=135}
+  %param_4.81 = f64[545]{0} parameter(4)
+  %mul.198 = f64[545]{0} multiply(%param_4.81, %param_1.117), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=132}
+  %mul.173 = f64[545]{0} multiply(%param_2.121, %param_2.121), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=133}
+  %sub.36 = f64[545]{0} subtract(%mul.198, %mul.173), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=132}
+  %constant.1356 = f64[] constant(1e-12)
+  %broadcast.553 = f64[545]{0} broadcast(%constant.1356), dimensions={}
+  %gt.19 = pred[545]{0} compare(%sub.36, %broadcast.553), direction=GT, metadata={op_name="jit(<lambda>)/gt" stack_frame_id=134}
+  %constant.1357 = f64[] constant(1)
+  %broadcast_in_dim.44 = f64[545]{0} broadcast(%constant.1357), dimensions={}, metadata={op_name="jit(<lambda>)/jit(_where)/broadcast_in_dim"}
+  %select_n.59 = f64[545]{0} select(%gt.19, %sub.36, %broadcast_in_dim.44), metadata={op_name="jit(<lambda>)/jit(_where)/select_n"}
+  ROOT %div.5 = f64[545]{0} divide(%sub.35, %select_n.59), metadata={op_name="jit(<lambda>)/div" stack_frame_id=141}
+}
+
+%region_35.39 (reduce_sum.40: f64[], reduce_sum.41: f64[]) -> f64[] {
+  %reduce_sum.40 = f64[] parameter(0), metadata={op_name="reduce_sum"}
+  %reduce_sum.41 = f64[] parameter(1), metadata={op_name="reduce_sum"}
+  ROOT %reduce_sum.42 = f64[] add(%reduce_sum.40, %reduce_sum.41), metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=8}
+}
+
+%fused_computation.22 (param_0.52: f64[545,3], param_1.120: f64[545,1,3], param_2.126: f64[545,1,3]) -> f64[545] {
+  %param_0.52 = f64[545,3]{1,0} parameter(0)
+  %param_1.120 = f64[545,1,3]{2,1,0} parameter(1)
+  %bitcast.241 = f64[545,3]{1,0} bitcast(%param_1.120), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=120}
+  %param_2.126 = f64[545,1,3]{2,1,0} parameter(2)
+  %bitcast.242 = f64[545,3]{1,0} bitcast(%param_2.126), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=122}
+  %sub.37 = f64[545,3]{1,0} subtract(%bitcast.241, %bitcast.242), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=126}
+  %mul.298 = f64[545,3]{1,0} multiply(%param_0.52, %sub.37), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=130}
+  %constant.1358 = f64[] constant(0)
+  ROOT %reduce_sum.17 = f64[545]{0} reduce(%mul.298, %constant.1358), dimensions={1}, to_apply=%region_35.39, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=8}
+}
+
+%region_34.38 (reduce_sum.33: f64[], reduce_sum.34: f64[]) -> f64[] {
+  %reduce_sum.33 = f64[] parameter(0), metadata={op_name="reduce_sum"}
+  %reduce_sum.34 = f64[] parameter(1), metadata={op_name="reduce_sum"}
+  ROOT %reduce_sum.35 = f64[] add(%reduce_sum.33, %reduce_sum.34), metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=7}
+}
+
+%fused_computation.23 (param_0.55: f64[545,3], param_1.123: f64[545,1,3], param_2.131: f64[545,1,3]) -> f64[545] {
+  %param_0.55 = f64[545,3]{1,0} parameter(0)
+  %param_1.123 = f64[545,1,3]{2,1,0} parameter(1)
+  %bitcast.243 = f64[545,3]{1,0} bitcast(%param_1.123), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=120}
+  %param_2.131 = f64[545,1,3]{2,1,0} parameter(2)
+  %bitcast.244 = f64[545,3]{1,0} bitcast(%param_2.131), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=122}
+  %sub.38 = f64[545,3]{1,0} subtract(%bitcast.243, %bitcast.244), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=126}
+  %mul.299 = f64[545,3]{1,0} multiply(%param_0.55, %sub.38), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=129}
+  %constant.1359 = f64[] constant(0)
+  ROOT %reduce_sum.18 = f64[545]{0} reduce(%mul.299, %constant.1359), dimensions={1}, to_apply=%region_34.38, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=7}
+}
+
+%region_32.36 (reduce_sum.19: f64[], reduce_sum.20: f64[]) -> f64[] {
+  %reduce_sum.19 = f64[] parameter(0), metadata={op_name="reduce_sum"}
+  %reduce_sum.20 = f64[] parameter(1), metadata={op_name="reduce_sum"}
+  ROOT %reduce_sum.21 = f64[] add(%reduce_sum.19, %reduce_sum.20), metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=5}
+}
+
+%fused_computation.24 (param_0.58: f64[545,3]) -> f64[545] {
+  %param_0.58 = f64[545,3]{1,0} parameter(0)
+  %mul.300 = f64[545,3]{1,0} multiply(%param_0.58, %param_0.58), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=127}
+  %constant.1360 = f64[] constant(0)
+  ROOT %reduce_sum.22 = f64[545]{0} reduce(%mul.300, %constant.1360), dimensions={1}, to_apply=%region_32.36, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=5}
+}
+
+%region_36.40 (reduce_sum.47: f64[], reduce_sum.48: f64[]) -> f64[] {
+  %reduce_sum.47 = f64[] parameter(0), metadata={op_name="reduce_sum"}
+  %reduce_sum.48 = f64[] parameter(1), metadata={op_name="reduce_sum"}
+  ROOT %reduce_sum.49 = f64[] add(%reduce_sum.47, %reduce_sum.48), metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=9}
+}
+
+%fused_computation.25 (param_0.61: f64[545,3], param_1.128: f64[545,3]) -> f64[545] {
+  %param_0.61 = f64[545,3]{1,0} parameter(0)
+  %param_1.128 = f64[545,3]{1,0} parameter(1)
+  %mul.301 = f64[545,3]{1,0} multiply(%param_0.61, %param_1.128), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=131}
+  %constant.1361 = f64[] constant(0)
+  ROOT %reduce_sum.23 = f64[545]{0} reduce(%mul.301, %constant.1361), dimensions={1}, to_apply=%region_36.40, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=9}
+}
+
+%fused_computation.26 (param_0.63: f64[545,1,3], param_1.133: s32[545,1], param_2.135: f64[36,3], param_3.122: f64[36,1,4,4]) -> f64[545,3] {
+  %param_3.122 = f64[36,1,4,4]{3,2,1,0} parameter(3)
+  %bitcast.248 = f64[36,4,4]{2,1,0} bitcast(%param_3.122), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=113}
+  %slice.503 = f64[36,3,1]{2,1,0} slice(%bitcast.248), slice={[0:36], [0:3], [3:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=115}
+  %bitcast.247 = f64[36,3]{1,0} bitcast(%slice.503), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=115}
+  %param_2.135 = f64[36,3]{1,0} parameter(2)
+  %add.166 = f64[36,3]{1,0} add(%bitcast.247, %param_2.135), metadata={op_name="jit(<lambda>)/add" stack_frame_id=119}
+  %param_1.133 = s32[545,1]{1,0} parameter(1)
+  %gather.46 = f64[545,1,3]{2,1,0} gather(%add.166, %param_1.133), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=121}
+  %bitcast.246 = f64[545,3]{1,0} bitcast(%gather.46), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=121}
+  %param_0.63 = f64[545,1,3]{2,1,0} parameter(0)
+  %bitcast.245 = f64[545,3]{1,0} bitcast(%param_0.63), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=120}
+  ROOT %sub.42 = f64[545,3]{1,0} subtract(%bitcast.246, %bitcast.245), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=124}
+}
+
+%fused_computation.27 (param_0.65: s32[545,1], param_1.136: f64[36,3], param_2.139: f64[36,1,4,4]) -> f64[545,1,3] {
+  %param_2.139 = f64[36,1,4,4]{3,2,1,0} parameter(2)
+  %bitcast.250 = f64[36,4,4]{2,1,0} bitcast(%param_2.139), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=113}
+  %slice.504 = f64[36,3,1]{2,1,0} slice(%bitcast.250), slice={[0:36], [0:3], [3:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=115}
+  %bitcast.249 = f64[36,3]{1,0} bitcast(%slice.504), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=115}
+  %param_1.136 = f64[36,3]{1,0} parameter(1)
+  %add.167 = f64[36,3]{1,0} add(%bitcast.249, %param_1.136), metadata={op_name="jit(<lambda>)/add" stack_frame_id=117}
+  %param_0.65 = s32[545,1]{1,0} parameter(0)
+  ROOT %gather.47 = f64[545,1,3]{2,1,0} gather(%add.167, %param_0.65), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=120}
+}
+
+%region_33.37 (reduce_sum.26: f64[], reduce_sum.27: f64[]) -> f64[] {
+  %reduce_sum.26 = f64[] parameter(0), metadata={op_name="reduce_sum"}
+  %reduce_sum.27 = f64[] parameter(1), metadata={op_name="reduce_sum"}
+  ROOT %reduce_sum.28 = f64[] add(%reduce_sum.26, %reduce_sum.27), metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=6}
+}
+
+%fused_computation.28 (param_0.68: f64[545,3]) -> f64[545] {
+  %param_0.68 = f64[545,3]{1,0} parameter(0)
+  %mul.302 = f64[545,3]{1,0} multiply(%param_0.68, %param_0.68), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=128}
+  %constant.1362 = f64[] constant(0)
+  ROOT %reduce_sum.24 = f64[545]{0} reduce(%mul.302, %constant.1362), dimensions={1}, to_apply=%region_33.37, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=6}
+}
+
+%fused_computation.29 (param_0.71: s32[545,1], param_1.144: f64[36,3], param_2.143: f64[545,1,3], param_3.127: f64[36,1,4,4]) -> f64[545,3] {
+  %param_3.127 = f64[36,1,4,4]{3,2,1,0} parameter(3)
+  %bitcast.254 = f64[36,4,4]{2,1,0} bitcast(%param_3.127), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=113}
+  %slice.505 = f64[36,3,1]{2,1,0} slice(%bitcast.254), slice={[0:36], [0:3], [3:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=115}
+  %bitcast.253 = f64[36,3]{1,0} bitcast(%slice.505), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=115}
+  %param_1.144 = f64[36,3]{1,0} parameter(1)
+  %add.168 = f64[36,3]{1,0} add(%bitcast.253, %param_1.144), metadata={op_name="jit(<lambda>)/add" stack_frame_id=119}
+  %param_0.71 = s32[545,1]{1,0} parameter(0)
+  %gather.48 = f64[545,1,3]{2,1,0} gather(%add.168, %param_0.71), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=123}
+  %bitcast.251 = f64[545,3]{1,0} bitcast(%gather.48), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=123}
+  %param_2.143 = f64[545,1,3]{2,1,0} parameter(2)
+  %bitcast.252 = f64[545,3]{1,0} bitcast(%param_2.143), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=122}
+  ROOT %sub.43 = f64[545,3]{1,0} subtract(%bitcast.251, %bitcast.252), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=125}
+}
+
+%fused_computation.30 (param_0.73: s32[545,1], param_1.147: f64[36,3], param_2.147: f64[36,1,4,4]) -> f64[545,1,3] {
+  %param_2.147 = f64[36,1,4,4]{3,2,1,0} parameter(2)
+  %bitcast.256 = f64[36,4,4]{2,1,0} bitcast(%param_2.147), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=113}
+  %slice.506 = f64[36,3,1]{2,1,0} slice(%bitcast.256), slice={[0:36], [0:3], [3:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=115}
+  %bitcast.255 = f64[36,3]{1,0} bitcast(%slice.506), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=115}
+  %param_1.147 = f64[36,3]{1,0} parameter(1)
+  %add.169 = f64[36,3]{1,0} add(%bitcast.255, %param_1.147), metadata={op_name="jit(<lambda>)/add" stack_frame_id=117}
+  %param_0.73 = s32[545,1]{1,0} parameter(0)
+  ROOT %gather.49 = f64[545,1,3]{2,1,0} gather(%add.169, %param_0.73), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,3}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=122}
+}
+
+%fused_computation.31 (param_0.75: f64[36,1,4,4]) -> f64[36,3,3] {
+  %param_0.75 = f64[36,1,4,4]{3,2,1,0} parameter(0)
+  %bitcast.257 = f64[36,4,4]{2,1,0} bitcast(%param_0.75), metadata={op_name="jit(<lambda>)/gather" stack_frame_id=113}
+  ROOT %slice.507 = f64[36,3,3]{2,1,0} slice(%bitcast.257), slice={[0:36], [0:3], [0:3]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=114}
+}
+
+%fused_computation.32 (param_0.77: s32[36,1], param_1.149: f64[35,4,4], param_2.150: f64[4,4]) -> f64[36,1,4,4] {
+  %param_1.149 = f64[35,4,4]{2,1,0} parameter(1)
+  %param_2.150 = f64[4,4]{1,0} parameter(2)
+  %bitcast.258 = f64[1,4,4]{2,1,0} bitcast(%param_2.150), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1363 = s32[] constant(34)
+  %constant.1364 = s32[] constant(0)
+  %dynamic-update-slice.151 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_1.149, %bitcast.258, %constant.1363, %constant.1364, %constant.1364), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %param_0.77 = s32[36,1]{1,0} parameter(0)
+  ROOT %gather.50 = f64[36,1,4,4]{3,2,1,0} gather(%dynamic-update-slice.151, %param_0.77), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,4,4}, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=113}
+}
+
+%fused_computation.33 (param_0.78: f64[35,4,4], param_1.153: f64[4,4]) -> f64[35,4,4] {
+  %param_0.78 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.153 = f64[4,4]{1,0} parameter(1)
+  %bitcast.259 = f64[1,4,4]{2,1,0} bitcast(%param_1.153), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1365 = s32[] constant(34)
+  %constant.1366 = s32[] constant(0)
+  ROOT %dynamic-update-slice.152 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.78, %bitcast.259, %constant.1365, %constant.1366, %constant.1366), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.34 (param_0.80: f64[29,4,4]) -> f64[4,4] {
+  %param_0.80 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.508 = f64[1,4,4]{2,1,0} slice(%param_0.80), slice={[28:29], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.260 = f64[4,4]{1,0} bitcast(%slice.508), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.35 (param_0.82: f64[35,4,4]) -> f64[4,4] {
+  %param_0.82 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.509 = f64[1,4,4]{2,1,0} slice(%param_0.82), slice={[33:34], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.261 = f64[4,4]{1,0} bitcast(%slice.509), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.36 (param_0.83: f64[35,4,4], param_1.157: f64[4,4]) -> f64[35,4,4] {
+  %param_0.83 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.157 = f64[4,4]{1,0} parameter(1)
+  %bitcast.262 = f64[1,4,4]{2,1,0} bitcast(%param_1.157), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1367 = s32[] constant(33)
+  %constant.1368 = s32[] constant(0)
+  ROOT %dynamic-update-slice.153 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.83, %bitcast.262, %constant.1367, %constant.1368, %constant.1368), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.37 (param_0.85: f64[29,4,4]) -> f64[4,4] {
+  %param_0.85 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.510 = f64[1,4,4]{2,1,0} slice(%param_0.85), slice={[27:28], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.263 = f64[4,4]{1,0} bitcast(%slice.510), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.38 (param_0.87: f64[35,4,4]) -> f64[4,4] {
+  %param_0.87 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.511 = f64[1,4,4]{2,1,0} slice(%param_0.87), slice={[32:33], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.264 = f64[4,4]{1,0} bitcast(%slice.511), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.39 (param_0.88: f64[35,4,4], param_1.161: f64[4,4]) -> f64[35,4,4] {
+  %param_0.88 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.161 = f64[4,4]{1,0} parameter(1)
+  %bitcast.265 = f64[1,4,4]{2,1,0} bitcast(%param_1.161), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1369 = s32[] constant(32)
+  %constant.1370 = s32[] constant(0)
+  ROOT %dynamic-update-slice.154 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.88, %bitcast.265, %constant.1369, %constant.1370, %constant.1370), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.40 (param_0.90: f64[29,4,4]) -> f64[4,4] {
+  %param_0.90 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.512 = f64[1,4,4]{2,1,0} slice(%param_0.90), slice={[26:27], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.266 = f64[4,4]{1,0} bitcast(%slice.512), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.41 (param_0.92: f64[35,4,4]) -> f64[4,4] {
+  %param_0.92 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.513 = f64[1,4,4]{2,1,0} slice(%param_0.92), slice={[31:32], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.267 = f64[4,4]{1,0} bitcast(%slice.513), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.42 (param_0.93: f64[35,4,4], param_1.165: f64[4,4]) -> f64[35,4,4] {
+  %param_0.93 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.165 = f64[4,4]{1,0} parameter(1)
+  %bitcast.268 = f64[1,4,4]{2,1,0} bitcast(%param_1.165), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1371 = s32[] constant(31)
+  %constant.1372 = s32[] constant(0)
+  ROOT %dynamic-update-slice.155 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.93, %bitcast.268, %constant.1371, %constant.1372, %constant.1372), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.43 (param_0.95: f64[29,4,4]) -> f64[4,4] {
+  %param_0.95 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.514 = f64[1,4,4]{2,1,0} slice(%param_0.95), slice={[25:26], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.269 = f64[4,4]{1,0} bitcast(%slice.514), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.44 (param_0.97: f64[35,4,4]) -> f64[4,4] {
+  %param_0.97 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.515 = f64[1,4,4]{2,1,0} slice(%param_0.97), slice={[30:31], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.270 = f64[4,4]{1,0} bitcast(%slice.515), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.45 (param_0.98: f64[35,4,4], param_1.169: f64[4,4]) -> f64[35,4,4] {
+  %param_0.98 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.169 = f64[4,4]{1,0} parameter(1)
+  %bitcast.271 = f64[1,4,4]{2,1,0} bitcast(%param_1.169), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1373 = s32[] constant(30)
+  %constant.1374 = s32[] constant(0)
+  ROOT %dynamic-update-slice.156 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.98, %bitcast.271, %constant.1373, %constant.1374, %constant.1374), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.46 (param_0.100: f64[29,4,4]) -> f64[4,4] {
+  %param_0.100 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.516 = f64[1,4,4]{2,1,0} slice(%param_0.100), slice={[24:25], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.272 = f64[4,4]{1,0} bitcast(%slice.516), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.47 (param_0.102: f64[35,4,4]) -> f64[4,4] {
+  %param_0.102 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.517 = f64[1,4,4]{2,1,0} slice(%param_0.102), slice={[29:30], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.273 = f64[4,4]{1,0} bitcast(%slice.517), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.48 (param_0.103: f64[35,4,4], param_1.173: f64[4,4]) -> f64[35,4,4] {
+  %param_0.103 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.173 = f64[4,4]{1,0} parameter(1)
+  %bitcast.274 = f64[1,4,4]{2,1,0} bitcast(%param_1.173), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1375 = s32[] constant(29)
+  %constant.1376 = s32[] constant(0)
+  ROOT %dynamic-update-slice.157 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.103, %bitcast.274, %constant.1375, %constant.1376, %constant.1376), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.49 (param_0.105: f64[29,4,4]) -> f64[4,4] {
+  %param_0.105 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.518 = f64[1,4,4]{2,1,0} slice(%param_0.105), slice={[23:24], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.275 = f64[4,4]{1,0} bitcast(%slice.518), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.50 (param_0.107: f64[35,4,4]) -> f64[4,4] {
+  %param_0.107 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.519 = f64[1,4,4]{2,1,0} slice(%param_0.107), slice={[28:29], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.276 = f64[4,4]{1,0} bitcast(%slice.519), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.51 (param_0.108: f64[35,4,4], param_1.177: f64[4,4]) -> f64[35,4,4] {
+  %param_0.108 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.177 = f64[4,4]{1,0} parameter(1)
+  %bitcast.277 = f64[1,4,4]{2,1,0} bitcast(%param_1.177), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1377 = s32[] constant(28)
+  %constant.1378 = s32[] constant(0)
+  ROOT %dynamic-update-slice.158 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.108, %bitcast.277, %constant.1377, %constant.1378, %constant.1378), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.52 (param_0.110: f64[29,4,4]) -> f64[4,4] {
+  %param_0.110 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.520 = f64[1,4,4]{2,1,0} slice(%param_0.110), slice={[22:23], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.278 = f64[4,4]{1,0} bitcast(%slice.520), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.53 (param_0.112: f64[35,4,4]) -> f64[4,4] {
+  %param_0.112 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.521 = f64[1,4,4]{2,1,0} slice(%param_0.112), slice={[20:21], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.279 = f64[4,4]{1,0} bitcast(%slice.521), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.54 (param_0.113: f64[35,4,4], param_1.181: f64[4,4]) -> f64[35,4,4] {
+  %param_0.113 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.181 = f64[4,4]{1,0} parameter(1)
+  %bitcast.280 = f64[1,4,4]{2,1,0} bitcast(%param_1.181), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1379 = s32[] constant(27)
+  %constant.1380 = s32[] constant(0)
+  ROOT %dynamic-update-slice.159 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.113, %bitcast.280, %constant.1379, %constant.1380, %constant.1380), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.55 (param_0.115: f64[29,4,4]) -> f64[4,4] {
+  %param_0.115 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.522 = f64[1,4,4]{2,1,0} slice(%param_0.115), slice={[21:22], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.281 = f64[4,4]{1,0} bitcast(%slice.522), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.56 (param_0.117: f64[35,4,4]) -> f64[4,4] {
+  %param_0.117 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.523 = f64[1,4,4]{2,1,0} slice(%param_0.117), slice={[26:27], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.282 = f64[4,4]{1,0} bitcast(%slice.523), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.57 (param_0.118: f64[35,4,4], param_1.185: f64[4,4]) -> f64[35,4,4] {
+  %param_0.118 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.185 = f64[4,4]{1,0} parameter(1)
+  %bitcast.283 = f64[1,4,4]{2,1,0} bitcast(%param_1.185), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1381 = s32[] constant(26)
+  %constant.1382 = s32[] constant(0)
+  ROOT %dynamic-update-slice.160 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.118, %bitcast.283, %constant.1381, %constant.1382, %constant.1382), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.58 (param_0.120: f64[29,4,4]) -> f64[4,4] {
+  %param_0.120 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.524 = f64[1,4,4]{2,1,0} slice(%param_0.120), slice={[20:21], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.284 = f64[4,4]{1,0} bitcast(%slice.524), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.59 (param_0.122: f64[35,4,4]) -> f64[4,4] {
+  %param_0.122 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.525 = f64[1,4,4]{2,1,0} slice(%param_0.122), slice={[25:26], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.285 = f64[4,4]{1,0} bitcast(%slice.525), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.60 (param_0.123: f64[35,4,4], param_1.189: f64[4,4]) -> f64[35,4,4] {
+  %param_0.123 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.189 = f64[4,4]{1,0} parameter(1)
+  %bitcast.286 = f64[1,4,4]{2,1,0} bitcast(%param_1.189), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1383 = s32[] constant(25)
+  %constant.1384 = s32[] constant(0)
+  ROOT %dynamic-update-slice.161 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.123, %bitcast.286, %constant.1383, %constant.1384, %constant.1384), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.61 (param_0.125: f64[29,4,4]) -> f64[4,4] {
+  %param_0.125 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.526 = f64[1,4,4]{2,1,0} slice(%param_0.125), slice={[19:20], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.287 = f64[4,4]{1,0} bitcast(%slice.526), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.62 (param_0.127: f64[35,4,4]) -> f64[4,4] {
+  %param_0.127 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.527 = f64[1,4,4]{2,1,0} slice(%param_0.127), slice={[24:25], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.288 = f64[4,4]{1,0} bitcast(%slice.527), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.63 (param_0.128: f64[35,4,4], param_1.193: f64[4,4]) -> f64[35,4,4] {
+  %param_0.128 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.193 = f64[4,4]{1,0} parameter(1)
+  %bitcast.289 = f64[1,4,4]{2,1,0} bitcast(%param_1.193), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1385 = s32[] constant(24)
+  %constant.1386 = s32[] constant(0)
+  ROOT %dynamic-update-slice.162 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.128, %bitcast.289, %constant.1385, %constant.1386, %constant.1386), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.64 (param_0.130: f64[29,4,4]) -> f64[4,4] {
+  %param_0.130 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.528 = f64[1,4,4]{2,1,0} slice(%param_0.130), slice={[18:19], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.290 = f64[4,4]{1,0} bitcast(%slice.528), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.65 (param_0.132: f64[35,4,4]) -> f64[4,4] {
+  %param_0.132 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.529 = f64[1,4,4]{2,1,0} slice(%param_0.132), slice={[23:24], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.291 = f64[4,4]{1,0} bitcast(%slice.529), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.66 (param_0.133: f64[35,4,4], param_1.197: f64[4,4]) -> f64[35,4,4] {
+  %param_0.133 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.197 = f64[4,4]{1,0} parameter(1)
+  %bitcast.292 = f64[1,4,4]{2,1,0} bitcast(%param_1.197), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1387 = s32[] constant(23)
+  %constant.1388 = s32[] constant(0)
+  ROOT %dynamic-update-slice.163 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.133, %bitcast.292, %constant.1387, %constant.1388, %constant.1388), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.67 (param_0.135: f64[29,4,4]) -> f64[4,4] {
+  %param_0.135 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.530 = f64[1,4,4]{2,1,0} slice(%param_0.135), slice={[17:18], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.293 = f64[4,4]{1,0} bitcast(%slice.530), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.68 (param_0.137: f64[35,4,4]) -> f64[4,4] {
+  %param_0.137 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.531 = f64[1,4,4]{2,1,0} slice(%param_0.137), slice={[22:23], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.294 = f64[4,4]{1,0} bitcast(%slice.531), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.69 (param_0.138: f64[35,4,4], param_1.201: f64[4,4]) -> f64[35,4,4] {
+  %param_0.138 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.201 = f64[4,4]{1,0} parameter(1)
+  %bitcast.295 = f64[1,4,4]{2,1,0} bitcast(%param_1.201), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1389 = s32[] constant(22)
+  %constant.1390 = s32[] constant(0)
+  ROOT %dynamic-update-slice.164 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.138, %bitcast.295, %constant.1389, %constant.1390, %constant.1390), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.70 (param_0.140: f64[29,4,4]) -> f64[4,4] {
+  %param_0.140 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.532 = f64[1,4,4]{2,1,0} slice(%param_0.140), slice={[16:17], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.296 = f64[4,4]{1,0} bitcast(%slice.532), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.71 (param_0.142: f64[35,4,4]) -> f64[4,4] {
+  %param_0.142 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.533 = f64[1,4,4]{2,1,0} slice(%param_0.142), slice={[21:22], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.297 = f64[4,4]{1,0} bitcast(%slice.533), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.72 (param_0.143: f64[35,4,4], param_1.205: f64[4,4]) -> f64[35,4,4] {
+  %param_0.143 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.205 = f64[4,4]{1,0} parameter(1)
+  %bitcast.298 = f64[1,4,4]{2,1,0} bitcast(%param_1.205), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1391 = s32[] constant(21)
+  %constant.1392 = s32[] constant(0)
+  ROOT %dynamic-update-slice.165 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.143, %bitcast.298, %constant.1391, %constant.1392, %constant.1392), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.73 (param_0.145: f64[29,4,4]) -> f64[4,4] {
+  %param_0.145 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.534 = f64[1,4,4]{2,1,0} slice(%param_0.145), slice={[15:16], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.299 = f64[4,4]{1,0} bitcast(%slice.534), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.74 (param_0.147: f64[35,4,4]) -> f64[4,4] {
+  %param_0.147 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.535 = f64[1,4,4]{2,1,0} slice(%param_0.147), slice={[20:21], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.300 = f64[4,4]{1,0} bitcast(%slice.535), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.75 (param_0.148: f64[35,4,4], param_1.209: f64[4,4]) -> f64[35,4,4] {
+  %param_0.148 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.209 = f64[4,4]{1,0} parameter(1)
+  %bitcast.301 = f64[1,4,4]{2,1,0} bitcast(%param_1.209), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1393 = s32[] constant(20)
+  %constant.1394 = s32[] constant(0)
+  ROOT %dynamic-update-slice.166 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.148, %bitcast.301, %constant.1393, %constant.1394, %constant.1394), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.76 (param_0.150: f64[29,4,4]) -> f64[4,4] {
+  %param_0.150 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.536 = f64[1,4,4]{2,1,0} slice(%param_0.150), slice={[14:15], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.302 = f64[4,4]{1,0} bitcast(%slice.536), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.77 (param_0.152: f64[35,4,4]) -> f64[4,4] {
+  %param_0.152 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.537 = f64[1,4,4]{2,1,0} slice(%param_0.152), slice={[19:20], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.303 = f64[4,4]{1,0} bitcast(%slice.537), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.78 (param_0.153: f64[35,4,4], param_1.213: f64[4,4]) -> f64[35,4,4] {
+  %param_0.153 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.213 = f64[4,4]{1,0} parameter(1)
+  %bitcast.304 = f64[1,4,4]{2,1,0} bitcast(%param_1.213), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1395 = s32[] constant(19)
+  %constant.1396 = s32[] constant(0)
+  ROOT %dynamic-update-slice.167 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.153, %bitcast.304, %constant.1395, %constant.1396, %constant.1396), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.79 (param_0.155: f64[29,4,4]) -> f64[4,4] {
+  %param_0.155 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.538 = f64[1,4,4]{2,1,0} slice(%param_0.155), slice={[13:14], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.305 = f64[4,4]{1,0} bitcast(%slice.538), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.80 (param_0.157: f64[35,4,4]) -> f64[4,4] {
+  %param_0.157 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.539 = f64[1,4,4]{2,1,0} slice(%param_0.157), slice={[18:19], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.306 = f64[4,4]{1,0} bitcast(%slice.539), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.81 (param_0.158: f64[35,4,4], param_1.217: f64[4,4]) -> f64[35,4,4] {
+  %param_0.158 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.217 = f64[4,4]{1,0} parameter(1)
+  %bitcast.307 = f64[1,4,4]{2,1,0} bitcast(%param_1.217), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1397 = s32[] constant(18)
+  %constant.1398 = s32[] constant(0)
+  ROOT %dynamic-update-slice.168 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.158, %bitcast.307, %constant.1397, %constant.1398, %constant.1398), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.82 (param_0.160: f64[29,4,4]) -> f64[4,4] {
+  %param_0.160 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.540 = f64[1,4,4]{2,1,0} slice(%param_0.160), slice={[12:13], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.308 = f64[4,4]{1,0} bitcast(%slice.540), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.83 (param_0.162: f64[35,4,4]) -> f64[4,4] {
+  %param_0.162 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.541 = f64[1,4,4]{2,1,0} slice(%param_0.162), slice={[5:6], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.309 = f64[4,4]{1,0} bitcast(%slice.541), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.84 (param_0.163: f64[35,4,4], param_1.221: f64[4,4]) -> f64[35,4,4] {
+  %param_0.163 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.221 = f64[4,4]{1,0} parameter(1)
+  %bitcast.310 = f64[1,4,4]{2,1,0} bitcast(%param_1.221), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1399 = s32[] constant(17)
+  %constant.1400 = s32[] constant(0)
+  ROOT %dynamic-update-slice.169 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.163, %bitcast.310, %constant.1399, %constant.1400, %constant.1400), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.85 (param_0.165: f64[29,4,4]) -> f64[4,4] {
+  %param_0.165 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.542 = f64[1,4,4]{2,1,0} slice(%param_0.165), slice={[11:12], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.311 = f64[4,4]{1,0} bitcast(%slice.542), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.86 (param_0.167: f64[35,4,4]) -> f64[4,4] {
+  %param_0.167 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.543 = f64[1,4,4]{2,1,0} slice(%param_0.167), slice={[16:17], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.312 = f64[4,4]{1,0} bitcast(%slice.543), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.87 (param_0.168: f64[35,4,4], param_1.225: f64[4,4]) -> f64[35,4,4] {
+  %param_0.168 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.225 = f64[4,4]{1,0} parameter(1)
+  %bitcast.313 = f64[1,4,4]{2,1,0} bitcast(%param_1.225), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1401 = s32[] constant(16)
+  %constant.1402 = s32[] constant(0)
+  ROOT %dynamic-update-slice.170 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.168, %bitcast.313, %constant.1401, %constant.1402, %constant.1402), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.88 (param_0.170: f64[29,4,4]) -> f64[4,4] {
+  %param_0.170 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.544 = f64[1,4,4]{2,1,0} slice(%param_0.170), slice={[10:11], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.314 = f64[4,4]{1,0} bitcast(%slice.544), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.89 (param_0.172: f64[35,4,4]) -> f64[4,4] {
+  %param_0.172 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.545 = f64[1,4,4]{2,1,0} slice(%param_0.172), slice={[15:16], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.315 = f64[4,4]{1,0} bitcast(%slice.545), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.90 (param_0.173: f64[35,4,4], param_1.229: f64[4,4]) -> f64[35,4,4] {
+  %param_0.173 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.229 = f64[4,4]{1,0} parameter(1)
+  %bitcast.316 = f64[1,4,4]{2,1,0} bitcast(%param_1.229), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1403 = s32[] constant(15)
+  %constant.1404 = s32[] constant(0)
+  ROOT %dynamic-update-slice.171 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.173, %bitcast.316, %constant.1403, %constant.1404, %constant.1404), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.91 (param_0.175: f64[29,4,4]) -> f64[4,4] {
+  %param_0.175 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.546 = f64[1,4,4]{2,1,0} slice(%param_0.175), slice={[9:10], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.317 = f64[4,4]{1,0} bitcast(%slice.546), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.92 (param_0.177: f64[35,4,4]) -> f64[4,4] {
+  %param_0.177 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.547 = f64[1,4,4]{2,1,0} slice(%param_0.177), slice={[14:15], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.318 = f64[4,4]{1,0} bitcast(%slice.547), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.93 (param_0.178: f64[35,4,4], param_1.233: f64[4,4]) -> f64[35,4,4] {
+  %param_0.178 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.233 = f64[4,4]{1,0} parameter(1)
+  %bitcast.319 = f64[1,4,4]{2,1,0} bitcast(%param_1.233), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1405 = s32[] constant(14)
+  %constant.1406 = s32[] constant(0)
+  ROOT %dynamic-update-slice.172 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.178, %bitcast.319, %constant.1405, %constant.1406, %constant.1406), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.94 (param_0.180: f64[29,4,4]) -> f64[4,4] {
+  %param_0.180 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.548 = f64[1,4,4]{2,1,0} slice(%param_0.180), slice={[8:9], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.320 = f64[4,4]{1,0} bitcast(%slice.548), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.95 (param_0.182: f64[35,4,4]) -> f64[4,4] {
+  %param_0.182 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.549 = f64[1,4,4]{2,1,0} slice(%param_0.182), slice={[13:14], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.321 = f64[4,4]{1,0} bitcast(%slice.549), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.96 (param_0.183: f64[35,4,4], param_1.237: f64[4,4]) -> f64[35,4,4] {
+  %param_0.183 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.237 = f64[4,4]{1,0} parameter(1)
+  %bitcast.322 = f64[1,4,4]{2,1,0} bitcast(%param_1.237), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1407 = s32[] constant(13)
+  %constant.1408 = s32[] constant(0)
+  ROOT %dynamic-update-slice.173 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.183, %bitcast.322, %constant.1407, %constant.1408, %constant.1408), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.97 (param_0.185: f64[29,4,4]) -> f64[4,4] {
+  %param_0.185 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.550 = f64[1,4,4]{2,1,0} slice(%param_0.185), slice={[7:8], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.323 = f64[4,4]{1,0} bitcast(%slice.550), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.98 (param_0.187: f64[35,4,4]) -> f64[4,4] {
+  %param_0.187 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.551 = f64[1,4,4]{2,1,0} slice(%param_0.187), slice={[12:13], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.324 = f64[4,4]{1,0} bitcast(%slice.551), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.99 (param_0.188: f64[35,4,4], param_1.241: f64[4,4]) -> f64[35,4,4] {
+  %param_0.188 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.241 = f64[4,4]{1,0} parameter(1)
+  %bitcast.325 = f64[1,4,4]{2,1,0} bitcast(%param_1.241), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1409 = s32[] constant(12)
+  %constant.1410 = s32[] constant(0)
+  ROOT %dynamic-update-slice.174 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.188, %bitcast.325, %constant.1409, %constant.1410, %constant.1410), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.100 (param_0.190: f64[29,4,4]) -> f64[4,4] {
+  %param_0.190 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.552 = f64[1,4,4]{2,1,0} slice(%param_0.190), slice={[6:7], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.326 = f64[4,4]{1,0} bitcast(%slice.552), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.101 (param_0.192: f64[35,4,4]) -> f64[4,4] {
+  %param_0.192 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.553 = f64[1,4,4]{2,1,0} slice(%param_0.192), slice={[5:6], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.327 = f64[4,4]{1,0} bitcast(%slice.553), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.102 (param_0.193: f64[35,4,4], param_1.245: f64[4,4]) -> f64[35,4,4] {
+  %param_0.193 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.245 = f64[4,4]{1,0} parameter(1)
+  %bitcast.328 = f64[1,4,4]{2,1,0} bitcast(%param_1.245), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1411 = s32[] constant(11)
+  %constant.1412 = s32[] constant(0)
+  ROOT %dynamic-update-slice.175 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.193, %bitcast.328, %constant.1411, %constant.1412, %constant.1412), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.103 (param_0.195: f64[29,4,4]) -> f64[4,4] {
+  %param_0.195 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.554 = f64[1,4,4]{2,1,0} slice(%param_0.195), slice={[5:6], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.329 = f64[4,4]{1,0} bitcast(%slice.554), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.104 (param_0.197: f64[35,4,4]) -> f64[4,4] {
+  %param_0.197 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.555 = f64[1,4,4]{2,1,0} slice(%param_0.197), slice={[10:11], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.330 = f64[4,4]{1,0} bitcast(%slice.555), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.105 (param_0.198: f64[35,4,4], param_1.249: f64[4,4]) -> f64[35,4,4] {
+  %param_0.198 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.249 = f64[4,4]{1,0} parameter(1)
+  %bitcast.331 = f64[1,4,4]{2,1,0} bitcast(%param_1.249), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1413 = s32[] constant(10)
+  %constant.1414 = s32[] constant(0)
+  ROOT %dynamic-update-slice.176 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.198, %bitcast.331, %constant.1413, %constant.1414, %constant.1414), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.106 (param_0.200: f64[29,4,4]) -> f64[4,4] {
+  %param_0.200 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.556 = f64[1,4,4]{2,1,0} slice(%param_0.200), slice={[4:5], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.332 = f64[4,4]{1,0} bitcast(%slice.556), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.107 (param_0.202: f64[35,4,4]) -> f64[4,4] {
+  %param_0.202 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.557 = f64[1,4,4]{2,1,0} slice(%param_0.202), slice={[9:10], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.333 = f64[4,4]{1,0} bitcast(%slice.557), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.108 (param_0.203: f64[35,4,4], param_1.253: f64[4,4]) -> f64[35,4,4] {
+  %param_0.203 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.253 = f64[4,4]{1,0} parameter(1)
+  %bitcast.334 = f64[1,4,4]{2,1,0} bitcast(%param_1.253), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1415 = s32[] constant(9)
+  %constant.1416 = s32[] constant(0)
+  ROOT %dynamic-update-slice.177 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.203, %bitcast.334, %constant.1415, %constant.1416, %constant.1416), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.109 (param_0.205: f64[29,4,4]) -> f64[4,4] {
+  %param_0.205 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.558 = f64[1,4,4]{2,1,0} slice(%param_0.205), slice={[3:4], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.335 = f64[4,4]{1,0} bitcast(%slice.558), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.110 (param_0.207: f64[35,4,4]) -> f64[4,4] {
+  %param_0.207 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.559 = f64[1,4,4]{2,1,0} slice(%param_0.207), slice={[8:9], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.336 = f64[4,4]{1,0} bitcast(%slice.559), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.111 (param_0.208: f64[35,4,4], param_1.257: f64[4,4]) -> f64[35,4,4] {
+  %param_0.208 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.257 = f64[4,4]{1,0} parameter(1)
+  %bitcast.337 = f64[1,4,4]{2,1,0} bitcast(%param_1.257), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1417 = s32[] constant(8)
+  %constant.1418 = s32[] constant(0)
+  ROOT %dynamic-update-slice.178 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.208, %bitcast.337, %constant.1417, %constant.1418, %constant.1418), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.112 (param_0.210: f64[29,4,4]) -> f64[4,4] {
+  %param_0.210 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.560 = f64[1,4,4]{2,1,0} slice(%param_0.210), slice={[2:3], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.338 = f64[4,4]{1,0} bitcast(%slice.560), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.113 (param_0.212: f64[35,4,4]) -> f64[4,4] {
+  %param_0.212 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.561 = f64[1,4,4]{2,1,0} slice(%param_0.212), slice={[7:8], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.339 = f64[4,4]{1,0} bitcast(%slice.561), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.114 (param_0.213: f64[35,4,4], param_1.261: f64[4,4]) -> f64[35,4,4] {
+  %param_0.213 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.261 = f64[4,4]{1,0} parameter(1)
+  %bitcast.340 = f64[1,4,4]{2,1,0} bitcast(%param_1.261), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1419 = s32[] constant(7)
+  %constant.1420 = s32[] constant(0)
+  ROOT %dynamic-update-slice.179 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.213, %bitcast.340, %constant.1419, %constant.1420, %constant.1420), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.115 (param_0.215: f64[29,4,4]) -> f64[4,4] {
+  %param_0.215 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.562 = f64[1,4,4]{2,1,0} slice(%param_0.215), slice={[1:2], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.341 = f64[4,4]{1,0} bitcast(%slice.562), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.116 (param_0.217: f64[35,4,4]) -> f64[4,4] {
+  %param_0.217 = f64[35,4,4]{2,1,0} parameter(0)
+  %slice.563 = f64[1,4,4]{2,1,0} slice(%param_0.217), slice={[6:7], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  ROOT %bitcast.342 = f64[4,4]{1,0} bitcast(%slice.563), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+}
+
+%fused_computation.117 (param_0.218: f64[35,4,4], param_1.264: f64[4,4]) -> f64[35,4,4] {
+  %param_0.218 = f64[35,4,4]{2,1,0} parameter(0)
+  %param_1.264 = f64[4,4]{1,0} parameter(1)
+  %bitcast.343 = f64[1,4,4]{2,1,0} bitcast(%param_1.264), metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.1422 = s32[] constant(6)
+  %constant.1421 = s32[] constant(0)
+  ROOT %dynamic-update-slice.180 = f64[35,4,4]{2,1,0} dynamic-update-slice(%param_0.218, %bitcast.343, %constant.1422, %constant.1421, %constant.1421), metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+}
+
+%fused_computation.118 (param_0.220: f64[29,4,4]) -> f64[4,4] {
+  %param_0.220 = f64[29,4,4]{2,1,0} parameter(0)
+  %slice.564 = f64[1,4,4]{2,1,0} slice(%param_0.220), slice={[0:1], [0:4], [0:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  ROOT %bitcast.344 = f64[4,4]{1,0} bitcast(%slice.564), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+}
+
+%fused_computation.119 (param_0.223: f64[29,3], param_1.272: f64[4], param_2.247: f64[29], param_3.199: f64[29], param_4.94: f64[29], param_5.98: f64[36]) -> f64[29,4,4] {
+  %constant.1424 = f64[] constant(1)
+  %broadcast.558 = f64[29]{0} broadcast(%constant.1424), dimensions={}
+  %param_5.98 = f64[36]{0} parameter(5)
+  %slice.568 = f64[29]{0} slice(%param_5.98), slice={[7:36]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=27}
+  %cos.0 = f64[29]{0} cosine(%slice.568), metadata={op_name="jit(<lambda>)/vmap()/cos" stack_frame_id=40}
+  %sub.79 = f64[29]{0} subtract(%broadcast.558, %cos.0), metadata={op_name="jit(<lambda>)/vmap()/sub" stack_frame_id=42}
+  %param_3.199 = f64[29]{0} parameter(3)
+  %mul.313 = f64[29]{0} multiply(%sub.79, %param_3.199), metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=43}
+  %add.176 = f64[29]{0} add(%mul.313, %cos.0), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=43}
+  %bitcast.359 = f64[29,1]{1,0} bitcast(%add.176), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=43}
+  %constant.1423 = f64[] constant(0)
+  %broadcast.557 = f64[29]{0} broadcast(%constant.1423), dimensions={}
+  %mul.312 = f64[29]{0} multiply(%sub.79, %broadcast.557), metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=44}
+  %sin.0 = f64[29]{0} sine(%slice.568), metadata={op_name="jit(<lambda>)/vmap()/sin" stack_frame_id=41}
+  %param_2.247 = f64[29]{0} parameter(2)
+  %mul.311 = f64[29]{0} multiply(%sin.0, %param_2.247), metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=45}
+  %sub.78 = f64[29]{0} subtract(%mul.312, %mul.311), metadata={op_name="jit(<lambda>)/vmap()/sub" stack_frame_id=44}
+  %bitcast.358 = f64[29,1]{1,0} bitcast(%sub.78), metadata={op_name="jit(<lambda>)/vmap()/sub" stack_frame_id=44}
+  %param_4.94 = f64[29]{0} parameter(4)
+  %mul.310 = f64[29]{0} multiply(%sin.0, %param_4.94), metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=47}
+  %add.175 = f64[29]{0} add(%mul.312, %mul.310), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=46}
+  %bitcast.357 = f64[29,1]{1,0} bitcast(%add.175), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=46}
+  %broadcast.556 = f64[29,1]{1,0} broadcast(%constant.1423), dimensions={}
+  %concatenate.131 = f64[29,4]{1,0} concatenate(%bitcast.359, %bitcast.358, %bitcast.357, %broadcast.556), dimensions={1}, metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=58}
+  %bitcast.356 = f64[29,1,4]{2,1,0} bitcast(%concatenate.131), metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=58}
+  %add.174 = f64[29]{0} add(%mul.312, %mul.311), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=48}
+  %bitcast.355 = f64[29,1]{1,0} bitcast(%add.174), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=48}
+  %mul.309 = f64[29]{0} multiply(%sub.79, %param_4.94), metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=50}
+  %add.173 = f64[29]{0} add(%mul.309, %cos.0), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=50}
+  %bitcast.354 = f64[29,1]{1,0} bitcast(%add.173), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=50}
+  %mul.308 = f64[29]{0} multiply(%sin.0, %param_3.199), metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=52}
+  %sub.77 = f64[29]{0} subtract(%mul.312, %mul.308), metadata={op_name="jit(<lambda>)/vmap()/sub" stack_frame_id=51}
+  %bitcast.353 = f64[29,1]{1,0} bitcast(%sub.77), metadata={op_name="jit(<lambda>)/vmap()/sub" stack_frame_id=51}
+  %concatenate.130 = f64[29,4]{1,0} concatenate(%bitcast.355, %bitcast.354, %bitcast.353, %broadcast.556), dimensions={1}, metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=58}
+  %bitcast.352 = f64[29,1,4]{2,1,0} bitcast(%concatenate.130), metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=58}
+  %sub.76 = f64[29]{0} subtract(%mul.312, %mul.310), metadata={op_name="jit(<lambda>)/vmap()/sub" stack_frame_id=53}
+  %bitcast.351 = f64[29,1]{1,0} bitcast(%sub.76), metadata={op_name="jit(<lambda>)/vmap()/sub" stack_frame_id=53}
+  %add.172 = f64[29]{0} add(%mul.312, %mul.308), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=55}
+  %bitcast.350 = f64[29,1]{1,0} bitcast(%add.172), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=55}
+  %mul.307 = f64[29]{0} multiply(%sub.79, %param_2.247), metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=57}
+  %add.171 = f64[29]{0} add(%mul.307, %cos.0), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=57}
+  %bitcast.349 = f64[29,1]{1,0} bitcast(%add.171), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=57}
+  %concatenate.129 = f64[29,4]{1,0} concatenate(%bitcast.351, %bitcast.350, %bitcast.349, %broadcast.556), dimensions={1}, metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=58}
+  %bitcast.348 = f64[29,1,4]{2,1,0} bitcast(%concatenate.129), metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=58}
+  %param_1.272 = f64[4]{0} parameter(1)
+  %broadcast_in_dim.45 = f64[29,1,4]{2,1,0} broadcast(%param_1.272), dimensions={2}, metadata={op_name="jit(<lambda>)/vmap()/broadcast_in_dim" stack_frame_id=58}
+  %concatenate.128 = f64[29,4,4]{2,1,0} concatenate(%bitcast.356, %bitcast.352, %bitcast.348, %broadcast_in_dim.45), dimensions={1}, metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=58}
+  %broadcast.555 = f64[29,1]{1,0} broadcast(%constant.1424), dimensions={}
+  %broadcast.554 = f64[29,2]{1,0} broadcast(%constant.1423), dimensions={}
+  %mul.306 = f64[29,3]{1,0} broadcast(%slice.568), dimensions={0}, metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=60}
+  %param_0.223 = f64[29,3]{1,0} parameter(0)
+  %mul.305 = f64[29,3]{1,0} multiply(%mul.306, %param_0.223), metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=60}
+  %slice.567 = f64[29,1]{1,0} slice(%mul.305), slice={[0:29], [0:1]}, metadata={op_name="jit(<lambda>)/vmap()/slice" stack_frame_id=62}
+  %concatenate.127 = f64[29,4]{1,0} concatenate(%broadcast.555, %broadcast.554, %slice.567), dimensions={1}, metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=65}
+  %bitcast.347 = f64[29,1,4]{2,1,0} bitcast(%concatenate.127), metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=65}
+  %slice.566 = f64[29,1]{1,0} slice(%mul.305), slice={[0:29], [1:2]}, metadata={op_name="jit(<lambda>)/vmap()/slice" stack_frame_id=63}
+  %concatenate.126 = f64[29,4]{1,0} concatenate(%broadcast.556, %broadcast.555, %broadcast.556, %slice.566), dimensions={1}, metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=65}
+  %bitcast.346 = f64[29,1,4]{2,1,0} bitcast(%concatenate.126), metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=65}
+  %slice.565 = f64[29,1]{1,0} slice(%mul.305), slice={[0:29], [2:3]}, metadata={op_name="jit(<lambda>)/vmap()/slice" stack_frame_id=64}
+  %concatenate.125 = f64[29,4]{1,0} concatenate(%broadcast.554, %broadcast.555, %slice.565), dimensions={1}, metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=65}
+  %bitcast.345 = f64[29,1,4]{2,1,0} bitcast(%concatenate.125), metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=65}
+  %concatenate.124 = f64[29,4,4]{2,1,0} concatenate(%bitcast.347, %bitcast.346, %bitcast.345, %broadcast_in_dim.45), dimensions={1}, metadata={op_name="jit(<lambda>)/vmap()/concatenate" stack_frame_id=65}
+  %mul.304 = f64[29,4,4]{2,1,0} broadcast(%constant.1423), dimensions={}, metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=26}
+  %mul.303 = f64[29,4,4]{2,1,0} multiply(%concatenate.124, %mul.304), metadata={op_name="jit(<lambda>)/vmap()/mul" stack_frame_id=26}
+  ROOT %add.170 = f64[29,4,4]{2,1,0} add(%concatenate.128, %mul.303), metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=66}
+}
+
+%fused_computation.120 (param_0.227: f64[4,4], param_1.278: f64[1,4], param_2.252: f64[36]) -> f64[35,4,4] {
+  %iota.8 = s64[3,3]{1,0} iota(), iota_dimension=0, metadata={op_name="jit(<lambda>)/iota" stack_frame_id=101}
+  %iota.3 = s64[3,3]{1,0} iota(), iota_dimension=1, metadata={op_name="jit(<lambda>)/iota" stack_frame_id=101}
+  %eq.0 = pred[3,3]{1,0} compare(%iota.8, %iota.3), direction=EQ, metadata={op_name="jit(<lambda>)/eq" stack_frame_id=101}
+  %convert_element_type.6 = f64[3,3]{1,0} convert(%eq.0), metadata={op_name="jit(<lambda>)/convert_element_type" stack_frame_id=101}
+  %param_2.252 = f64[36]{0} parameter(2)
+  %slice.569 = f64[3]{0} slice(%param_2.252), slice={[0:3]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=70}
+  %bitcast.362 = f64[3,1]{1,0} bitcast(%slice.569), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=70}
+  %concatenate.134 = f64[3,4]{1,0} concatenate(%convert_element_type.6, %bitcast.362), dimensions={1}, metadata={op_name="jit(<lambda>)/jit(block)/concatenate"}
+  %param_1.278 = f64[1,4]{1,0} parameter(1)
+  %concatenate.133 = f64[4,4]{1,0} concatenate(%concatenate.134, %param_1.278), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(block)/concatenate"}
+  %bitcast.361 = f64[1,4,4]{2,1,0} bitcast(%concatenate.133), metadata={op_name="jit(<lambda>)/jit(block)/concatenate"}
+  %param_0.227 = f64[4,4]{1,0} parameter(0)
+  %bitcast.360 = f64[1,4,4]{2,1,0} bitcast(%param_0.227), metadata={op_name="jit(<lambda>)/jit(block)/concatenate"}
+  %concatenate.132 = f64[6,4,4]{2,1,0} concatenate(%bitcast.361, %bitcast.361, %bitcast.361, %bitcast.360, %bitcast.360, /*index=5*/%bitcast.360), dimensions={0}, metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=106}
+  %constant.1425 = f64[] constant(0)
+  ROOT %pad.31 = f64[35,4,4]{2,1,0} pad(%concatenate.132, %constant.1425), padding=0_29x0_0x0_0, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=107}
+}
+
+%fused_computation.121 (param_0.229: f64[1,4], param_1.282: f64[4], param_2.260: f64[36]) -> f64[4,4] {
+  %constant.1427 = f64[] constant(1)
+  %param_1.282 = f64[4]{0} parameter(1)
+  %slice.573 = f64[1]{0} slice(%param_1.282), slice={[2:3]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=78}
+  %bitcast.378 = f64[] bitcast(%slice.573), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=78}
+  %constant.1426 = f64[] constant(2)
+  %mul.325 = f64[] multiply(%bitcast.378, %constant.1426), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=79}
+  %mul.324 = f64[] multiply(%mul.325, %bitcast.378), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=79}
+  %sub.87 = f64[] subtract(%constant.1427, %mul.324), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=80}
+  %slice.572 = f64[1]{0} slice(%param_1.282), slice={[3:4]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=78}
+  %bitcast.377 = f64[] bitcast(%slice.572), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=78}
+  %mul.323 = f64[] multiply(%bitcast.377, %constant.1426), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=81}
+  %mul.322 = f64[] multiply(%mul.323, %bitcast.377), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=81}
+  %sub.86 = f64[] subtract(%sub.87, %mul.322), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=80}
+  %bitcast.376 = f64[1]{0} bitcast(%sub.86), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=80}
+  %slice.571 = f64[1]{0} slice(%param_1.282), slice={[1:2]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=78}
+  %bitcast.375 = f64[] bitcast(%slice.571), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=78}
+  %mul.321 = f64[] multiply(%bitcast.375, %constant.1426), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=82}
+  %mul.320 = f64[] multiply(%mul.321, %bitcast.378), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=82}
+  %slice.570 = f64[1]{0} slice(%param_1.282), slice={[0:1]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=78}
+  %bitcast.374 = f64[] bitcast(%slice.570), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=78}
+  %mul.319 = f64[] multiply(%mul.323, %bitcast.374), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=83}
+  %sub.85 = f64[] subtract(%mul.320, %mul.319), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=82}
+  %bitcast.373 = f64[1]{0} bitcast(%sub.85), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=82}
+  %mul.318 = f64[] multiply(%mul.321, %bitcast.377), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=84}
+  %mul.317 = f64[] multiply(%mul.325, %bitcast.374), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=85}
+  %add.179 = f64[] add(%mul.318, %mul.317), metadata={op_name="jit(<lambda>)/add" stack_frame_id=84}
+  %bitcast.372 = f64[1]{0} bitcast(%add.179), metadata={op_name="jit(<lambda>)/add" stack_frame_id=84}
+  %concatenate.140 = f64[3]{0} concatenate(%bitcast.376, %bitcast.373, %bitcast.372), dimensions={0}, metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=100}
+  %bitcast.371 = f64[1,3]{1,0} bitcast(%concatenate.140), metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=100}
+  %add.178 = f64[] add(%mul.320, %mul.319), metadata={op_name="jit(<lambda>)/add" stack_frame_id=86}
+  %bitcast.370 = f64[1]{0} bitcast(%add.178), metadata={op_name="jit(<lambda>)/add" stack_frame_id=86}
+  %mul.316 = f64[] multiply(%mul.321, %bitcast.375), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=88}
+  %sub.84 = f64[] subtract(%constant.1427, %mul.316), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=89}
+  %sub.83 = f64[] subtract(%sub.84, %mul.322), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=89}
+  %bitcast.369 = f64[1]{0} bitcast(%sub.83), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=89}
+  %mul.315 = f64[] multiply(%mul.325, %bitcast.377), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=91}
+  %mul.314 = f64[] multiply(%mul.321, %bitcast.374), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=92}
+  %sub.82 = f64[] subtract(%mul.315, %mul.314), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=91}
+  %bitcast.368 = f64[1]{0} bitcast(%sub.82), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=91}
+  %concatenate.139 = f64[3]{0} concatenate(%bitcast.370, %bitcast.369, %bitcast.368), dimensions={0}, metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=100}
+  %bitcast.367 = f64[1,3]{1,0} bitcast(%concatenate.139), metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=100}
+  %sub.81 = f64[] subtract(%mul.318, %mul.317), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=93}
+  %bitcast.366 = f64[1]{0} bitcast(%sub.81), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=93}
+  %add.177 = f64[] add(%mul.315, %mul.314), metadata={op_name="jit(<lambda>)/add" stack_frame_id=95}
+  %bitcast.365 = f64[1]{0} bitcast(%add.177), metadata={op_name="jit(<lambda>)/add" stack_frame_id=95}
+  %sub.80 = f64[] subtract(%sub.84, %mul.324), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=98}
+  %bitcast.364 = f64[1]{0} bitcast(%sub.80), metadata={op_name="jit(<lambda>)/sub" stack_frame_id=98}
+  %concatenate.138 = f64[3]{0} concatenate(%bitcast.366, %bitcast.365, %bitcast.364), dimensions={0}, metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=100}
+  %bitcast.363 = f64[1,3]{1,0} bitcast(%concatenate.138), metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=100}
+  %concatenate.137 = f64[3,3]{1,0} concatenate(%bitcast.371, %bitcast.367, %bitcast.363), dimensions={0}, metadata={op_name="jit(<lambda>)/concatenate" stack_frame_id=100}
+  %param_2.260 = f64[36]{0} parameter(2)
+  %slice.574 = f64[3]{0} slice(%param_2.260), slice={[0:3]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=70}
+  %bitcast.379 = f64[3,1]{1,0} bitcast(%slice.574), metadata={op_name="jit(<lambda>)/slice" stack_frame_id=70}
+  %concatenate.136 = f64[3,4]{1,0} concatenate(%concatenate.137, %bitcast.379), dimensions={1}, metadata={op_name="jit(<lambda>)/jit(block)/concatenate"}
+  %param_0.229 = f64[1,4]{1,0} parameter(0)
+  ROOT %concatenate.135 = f64[4,4]{1,0} concatenate(%concatenate.136, %param_0.229), dimensions={0}, metadata={op_name="jit(<lambda>)/jit(block)/concatenate"}
+}
+
+%fused_computation.122 (param_0.231: f64[], param_1.285: f64[36]) -> f64[4] {
+  %param_1.285 = f64[36]{0} parameter(1)
+  %slice.575 = f64[4]{0} slice(%param_1.285), slice={[3:7]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=71}
+  %param_0.231 = f64[] parameter(0)
+  %div.7 = f64[4]{0} broadcast(%param_0.231), dimensions={}, metadata={op_name="jit(<lambda>)/div" stack_frame_id=77}
+  ROOT %div.6 = f64[4]{0} divide(%slice.575, %div.7), metadata={op_name="jit(<lambda>)/div" stack_frame_id=77}
+}
+
+%region_1.3 (reduce_sum.11: f64[], reduce_sum.12: f64[]) -> f64[] {
+  %reduce_sum.11 = f64[] parameter(0), metadata={op_name="reduce_sum"}
+  %reduce_sum.12 = f64[] parameter(1), metadata={op_name="reduce_sum"}
+  ROOT %reduce_sum.13 = f64[] add(%reduce_sum.11, %reduce_sum.12), metadata={op_name="reduce_sum"}
+}
+
+%fused_computation.123 (param_0.235: f64[36]) -> f64[] {
+  %param_0.235 = f64[36]{0} parameter(0)
+  %slice.576 = f64[4]{0} slice(%param_0.235), slice={[3:7]}, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=71}
+  %mul.326 = f64[4]{0} multiply(%slice.576, %slice.576), metadata={op_name="jit(<lambda>)/jit(norm)/mul"}
+  %constant.1428 = f64[] constant(0)
+  %reduce_sum.25 = f64[] reduce(%mul.326, %constant.1428), dimensions={0}, to_apply=%region_1.3, metadata={op_name="jit(<lambda>)/jit(norm)/reduce_sum"}
+  ROOT %sqrt.11 = f64[] sqrt(%reduce_sum.25), metadata={op_name="jit(<lambda>)/jit(norm)/sqrt"}
+}
+
+%wrapped_negate_computation (param_0.236: f64[545]) -> f64[545] {
+  %param_0.236 = f64[545]{0} parameter(0)
+  ROOT %neg.1 = f64[545]{0} negate(%param_0.236), metadata={op_name="jit(<lambda>)/neg" stack_frame_id=176}
+}
+
+%wrapped_iota_computation () -> s32[545] {
+  ROOT %iota.9 = s32[545]{0} iota(), iota_dimension=0, metadata={op_name="jit(<lambda>)/top_k" stack_frame_id=177}
+}
+
+%wrapped_negate_computation.1 (param_0.237: f64[32,35]) -> f64[32,35] {
+  %param_0.237 = f64[32,35]{1,0} parameter(0)
+  ROOT %neg.2 = f64[32,35]{1,0} negate(%param_0.237), metadata={op_name="jit(<lambda>)/neg" stack_frame_id=225}
+}
+
+ENTRY %main.50 (q.1: f64[36]) -> (f64[32,35], f64[32]) {
+  %constant.12 = f64[29]{0} constant({...}), metadata={op_name="jit(<lambda>)/vmap()/squeeze" stack_frame_id=39}
+  %constant.124 = f64[29,3]{1,0} constant({...})
+  %constant.14 = f64[29]{0} constant({...}), metadata={op_name="jit(<lambda>)/vmap()/squeeze" stack_frame_id=39}
+  %constant.16 = f64[29]{0} constant({...}), metadata={op_name="jit(<lambda>)/vmap()/squeeze" stack_frame_id=39}
+  %constant.17 = f64[4]{0} constant({0, 0, 0, 1})
+  %q.1 = f64[36]{0} parameter(0), metadata={op_name="q"}
+  %multiply_add_fusion.2 = f64[29,4,4]{2,1,0} fusion(%constant.124, %constant.17, %constant.16, %constant.12, %constant.14, /*index=5*/%q.1), kind=kLoop, calls=%fused_computation.119, metadata={op_name="jit(<lambda>)/vmap()/add" stack_frame_id=66}
+  %constant.125 = f64[29,4,4]{2,1,0} constant({...})
+  %dot_general.34 = f64[29,4,4]{2,1,0} dot(%constant.125, %multiply_add_fusion.2), lhs_batch_dims={0}, lhs_contracting_dims={2}, rhs_batch_dims={0}, rhs_contracting_dims={1}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=67}
+  %slice_bitcast_fusion.56 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.118, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %reduce_sqrt_fusion = f64[] fusion(%q.1), kind=kLoop, calls=%fused_computation.123, metadata={op_name="jit(<lambda>)/jit(norm)/sqrt"}
+  %broadcast_divide_fusion.1 = f64[4]{0} fusion(%reduce_sqrt_fusion, %q.1), kind=kLoop, calls=%fused_computation.122, metadata={op_name="jit(<lambda>)/div" stack_frame_id=77}
+  %constant.126 = f64[1,4]{1,0} constant({ { 0, 0, 0, 1 } })
+  %concatenate_concatenate_fusion = f64[4,4]{1,0} fusion(%constant.126, %broadcast_divide_fusion.1, %q.1), kind=kLoop, calls=%fused_computation.121, metadata={op_name="jit(<lambda>)/jit(block)/concatenate"}
+  %dot_general.35 = f64[4,4]{1,0} dot(%concatenate_concatenate_fusion, %slice_bitcast_fusion.56), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %concatenate_pad_fusion = f64[35,4,4]{2,1,0} fusion(%concatenate_concatenate_fusion, %constant.126, %q.1), kind=kLoop, calls=%fused_computation.120, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=107}
+  %bitcast_dynamic-update-slice_fusion.28 = f64[35,4,4]{2,1,0} fusion(%concatenate_pad_fusion, %dot_general.35), kind=kLoop, calls=%fused_computation.117, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.55 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.28), kind=kLoop, calls=%fused_computation.116, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.54 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.115, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.36 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.55, %slice_bitcast_fusion.54), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.27 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.28, %dot_general.36), kind=kLoop, calls=%fused_computation.114, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.53 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.27), kind=kLoop, calls=%fused_computation.113, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.52 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.112, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.37 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.53, %slice_bitcast_fusion.52), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.26 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.27, %dot_general.37), kind=kLoop, calls=%fused_computation.111, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.51 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.26), kind=kLoop, calls=%fused_computation.110, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.50 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.109, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.38 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.51, %slice_bitcast_fusion.50), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.25 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.26, %dot_general.38), kind=kLoop, calls=%fused_computation.108, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.49 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.25), kind=kLoop, calls=%fused_computation.107, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.48 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.106, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.39 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.49, %slice_bitcast_fusion.48), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.24 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.25, %dot_general.39), kind=kLoop, calls=%fused_computation.105, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.47 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.24), kind=kLoop, calls=%fused_computation.104, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.46 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.103, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.40 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.47, %slice_bitcast_fusion.46), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.23 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.24, %dot_general.40), kind=kLoop, calls=%fused_computation.102, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.45 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.23), kind=kLoop, calls=%fused_computation.101, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.44 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.100, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.41 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.45, %slice_bitcast_fusion.44), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.22 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.23, %dot_general.41), kind=kLoop, calls=%fused_computation.99, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.43 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.22), kind=kLoop, calls=%fused_computation.98, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.42 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.97, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.42 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.43, %slice_bitcast_fusion.42), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.21 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.22, %dot_general.42), kind=kLoop, calls=%fused_computation.96, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.41 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.21), kind=kLoop, calls=%fused_computation.95, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.40 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.94, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.43 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.41, %slice_bitcast_fusion.40), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.20 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.21, %dot_general.43), kind=kLoop, calls=%fused_computation.93, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.39 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.20), kind=kLoop, calls=%fused_computation.92, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.38 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.91, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.44 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.39, %slice_bitcast_fusion.38), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.19 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.20, %dot_general.44), kind=kLoop, calls=%fused_computation.90, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.37 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.19), kind=kLoop, calls=%fused_computation.89, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.36 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.88, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.45 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.37, %slice_bitcast_fusion.36), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.18 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.19, %dot_general.45), kind=kLoop, calls=%fused_computation.87, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.35 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.18), kind=kLoop, calls=%fused_computation.86, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.34 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.85, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.46 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.35, %slice_bitcast_fusion.34), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.17 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.18, %dot_general.46), kind=kLoop, calls=%fused_computation.84, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.33 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.17), kind=kLoop, calls=%fused_computation.83, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.32 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.82, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.47 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.33, %slice_bitcast_fusion.32), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.16 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.17, %dot_general.47), kind=kLoop, calls=%fused_computation.81, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.31 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.16), kind=kLoop, calls=%fused_computation.80, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.30 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.79, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.48 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.31, %slice_bitcast_fusion.30), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.15 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.16, %dot_general.48), kind=kLoop, calls=%fused_computation.78, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.29 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.15), kind=kLoop, calls=%fused_computation.77, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.28 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.76, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.49 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.29, %slice_bitcast_fusion.28), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.14 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.15, %dot_general.49), kind=kLoop, calls=%fused_computation.75, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.27 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.14), kind=kLoop, calls=%fused_computation.74, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.26 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.73, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.50 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.27, %slice_bitcast_fusion.26), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.13 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.14, %dot_general.50), kind=kLoop, calls=%fused_computation.72, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.25 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.13), kind=kLoop, calls=%fused_computation.71, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.24 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.70, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.51 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.25, %slice_bitcast_fusion.24), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.12 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.13, %dot_general.51), kind=kLoop, calls=%fused_computation.69, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.23 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.12), kind=kLoop, calls=%fused_computation.68, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.22 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.67, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.52 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.23, %slice_bitcast_fusion.22), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.11 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.12, %dot_general.52), kind=kLoop, calls=%fused_computation.66, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.21 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.11), kind=kLoop, calls=%fused_computation.65, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.20 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.64, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.53 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.21, %slice_bitcast_fusion.20), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.10 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.11, %dot_general.53), kind=kLoop, calls=%fused_computation.63, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.19 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.10), kind=kLoop, calls=%fused_computation.62, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.18 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.61, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.54 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.19, %slice_bitcast_fusion.18), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.9 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.10, %dot_general.54), kind=kLoop, calls=%fused_computation.60, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.17 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.9), kind=kLoop, calls=%fused_computation.59, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.16 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.58, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.55 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.17, %slice_bitcast_fusion.16), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.8 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.9, %dot_general.55), kind=kLoop, calls=%fused_computation.57, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.15 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.8), kind=kLoop, calls=%fused_computation.56, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.14 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.55, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.56 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.15, %slice_bitcast_fusion.14), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.7 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.8, %dot_general.56), kind=kLoop, calls=%fused_computation.54, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.13 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.7), kind=kLoop, calls=%fused_computation.53, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.12 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.52, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.57 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.13, %slice_bitcast_fusion.12), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.6 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.7, %dot_general.57), kind=kLoop, calls=%fused_computation.51, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.11 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.6), kind=kLoop, calls=%fused_computation.50, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.10 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.49, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.58 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.11, %slice_bitcast_fusion.10), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.5 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.6, %dot_general.58), kind=kLoop, calls=%fused_computation.48, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.9 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.5), kind=kLoop, calls=%fused_computation.47, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.8 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.46, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.59 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.9, %slice_bitcast_fusion.8), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.4 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.5, %dot_general.59), kind=kLoop, calls=%fused_computation.45, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.7 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.4), kind=kLoop, calls=%fused_computation.44, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.6 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.43, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.60 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.7, %slice_bitcast_fusion.6), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.3 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.4, %dot_general.60), kind=kLoop, calls=%fused_computation.42, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.5 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.3), kind=kLoop, calls=%fused_computation.41, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.4 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.40, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.61 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.5, %slice_bitcast_fusion.4), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.2 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.3, %dot_general.61), kind=kLoop, calls=%fused_computation.39, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.3 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.2), kind=kLoop, calls=%fused_computation.38, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion.2 = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.37, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.62 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.3, %slice_bitcast_fusion.2), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %bitcast_dynamic-update-slice_fusion.1 = f64[35,4,4]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.2, %dot_general.62), kind=kLoop, calls=%fused_computation.36, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %slice_bitcast_fusion.1 = f64[4,4]{1,0} fusion(%bitcast_dynamic-update-slice_fusion.1), kind=kLoop, calls=%fused_computation.35, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=108}
+  %slice_bitcast_fusion = f64[4,4]{1,0} fusion(%dot_general.34), kind=kLoop, calls=%fused_computation.34, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=109}
+  %dot_general.63 = f64[4,4]{1,0} dot(%slice_bitcast_fusion.1, %slice_bitcast_fusion), lhs_contracting_dims={1}, rhs_contracting_dims={0}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/dot_general" stack_frame_id=110}
+  %constant.84 = s32[36,1]{1,0} constant({...})
+  %dynamic-update-slice_gather_fusion = f64[36,1,4,4]{3,2,1,0} fusion(%constant.84, %bitcast_dynamic-update-slice_fusion.1, %dot_general.63), kind=kLoop, calls=%fused_computation.32, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=113}
+  %bitcast_slice_fusion = f64[36,3,3]{2,1,0} fusion(%dynamic-update-slice_gather_fusion), kind=kLoop, calls=%fused_computation.31, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=114}
+  %constant.128 = f64[36,3]{1,0} constant({...})
+  %dot_general.64 = f64[36,3]{1,0} dot(%bitcast_slice_fusion, %constant.128), lhs_batch_dims={0}, lhs_contracting_dims={2}, rhs_batch_dims={0}, rhs_contracting_dims={1}, metadata={op_name="jit(<lambda>)/cab,cb->ca/dot_general" stack_frame_id=116}
+  %constant.82 = s32[545,1]{1,0} constant({...})
+  %add_gather_fusion.1 = f64[545,1,3]{2,1,0} fusion(%constant.82, %dot_general.64, %dynamic-update-slice_gather_fusion), kind=kLoop, calls=%fused_computation.30, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=122}
+  %constant.129 = f64[36,3]{1,0} constant({...})
+  %dot_general.65 = f64[36,3]{1,0} dot(%bitcast_slice_fusion, %constant.129), lhs_batch_dims={0}, lhs_contracting_dims={2}, rhs_batch_dims={0}, rhs_contracting_dims={1}, metadata={op_name="jit(<lambda>)/cab,cb->ca/dot_general" stack_frame_id=118}
+  %bitcast_subtract_fusion.2 = f64[545,3]{1,0} fusion(%constant.82, %dot_general.65, %add_gather_fusion.1, %dynamic-update-slice_gather_fusion), kind=kLoop, calls=%fused_computation.29, metadata={op_name="jit(<lambda>)/sub" stack_frame_id=125}
+  %constant.83 = s32[545,1]{1,0} constant({...})
+  %add_gather_fusion = f64[545,1,3]{2,1,0} fusion(%constant.83, %dot_general.64, %dynamic-update-slice_gather_fusion), kind=kLoop, calls=%fused_computation.27, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=120}
+  %multiply_reduce_fusion.1 = f64[545]{0} fusion(%bitcast_subtract_fusion.2, %add_gather_fusion, %add_gather_fusion.1), kind=kLoop, calls=%fused_computation.23, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=7}
+  %bitcast_subtract_fusion.1 = f64[545,3]{1,0} fusion(%add_gather_fusion, %constant.83, %dot_general.65, %dynamic-update-slice_gather_fusion), kind=kLoop, calls=%fused_computation.26, metadata={op_name="jit(<lambda>)/sub" stack_frame_id=124}
+  %multiply_reduce_fusion.3 = f64[545]{0} fusion(%bitcast_subtract_fusion.1, %bitcast_subtract_fusion.2), kind=kLoop, calls=%fused_computation.25, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=9}
+  %multiply_reduce_fusion.4 = f64[545]{0} fusion(%bitcast_subtract_fusion.2), kind=kLoop, calls=%fused_computation.28, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=6}
+  %multiply_reduce_fusion = f64[545]{0} fusion(%bitcast_subtract_fusion.1, %add_gather_fusion, %add_gather_fusion.1), kind=kLoop, calls=%fused_computation.22, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=8}
+  %multiply_reduce_fusion.2 = f64[545]{0} fusion(%bitcast_subtract_fusion.1), kind=kLoop, calls=%fused_computation.24, metadata={op_name="jit(<lambda>)/reduce_sum" stack_frame_id=5}
+  %select_divide_fusion.2 = f64[545]{0} fusion(%multiply_reduce_fusion, %multiply_reduce_fusion.4, %multiply_reduce_fusion.3, %multiply_reduce_fusion.1, %multiply_reduce_fusion.2), kind=kLoop, calls=%fused_computation.21, metadata={op_name="jit(<lambda>)/div" stack_frame_id=141}
+  %select_divide_fusion.1 = f64[545]{0} fusion(%multiply_reduce_fusion.2, %multiply_reduce_fusion), kind=kLoop, calls=%fused_computation.20, metadata={op_name="jit(<lambda>)/div" stack_frame_id=145}
+  %select_divide_fusion = f64[545]{0} fusion(%multiply_reduce_fusion.4, %multiply_reduce_fusion.1, %multiply_reduce_fusion.3, %select_divide_fusion.1, %select_divide_fusion.2, /*index=5*/%multiply_reduce_fusion.2), kind=kLoop, calls=%fused_computation.19, metadata={op_name="jit(<lambda>)/div" stack_frame_id=156}
+  %multiply_add_fusion.1 = f64[545,3]{1,0} fusion(%bitcast_subtract_fusion.2, %select_divide_fusion, %multiply_reduce_fusion.4, %add_gather_fusion.1), kind=kLoop, calls=%fused_computation.18, metadata={op_name="jit(<lambda>)/add" stack_frame_id=171}
+  %subtract_divide_fusion = f64[545]{0} fusion(%multiply_reduce_fusion, %multiply_reduce_fusion.3, %select_divide_fusion, %multiply_reduce_fusion.2, %multiply_reduce_fusion.4), kind=kLoop, calls=%fused_computation.17, metadata={op_name="jit(<lambda>)/div" stack_frame_id=165}
+  %multiply_add_fusion = f64[545,3]{1,0} fusion(%bitcast_subtract_fusion.1, %subtract_divide_fusion, %select_divide_fusion, %select_divide_fusion.1, %select_divide_fusion.2, /*index=5*/%multiply_reduce_fusion.3, %multiply_reduce_fusion.2, %multiply_reduce_fusion.4, %add_gather_fusion), kind=kLoop, calls=%fused_computation.16, metadata={op_name="jit(<lambda>)/add" stack_frame_id=169}
+  %constant.22 = f64[545]{0} constant({...})
+  %sqrt_add_fusion = f64[545]{0} fusion(%constant.22, %multiply_add_fusion.1, %multiply_add_fusion), kind=kLoop, calls=%fused_computation.15, metadata={op_name="jit(<lambda>)/sub" stack_frame_id=175}
+  %wrapped_negate = f64[545]{0} fusion(%sqrt_add_fusion), kind=kLoop, calls=%wrapped_negate_computation, metadata={op_name="jit(<lambda>)/neg" stack_frame_id=176}
+  %wrapped_iota = s32[545]{0} fusion(), kind=kLoop, calls=%wrapped_iota_computation, metadata={op_name="jit(<lambda>)/top_k" stack_frame_id=177}
+  %sort = (f64[545]{0}, s32[545]{0}) sort(%wrapped_negate, %wrapped_iota), dimensions={0}, is_stable=true, to_apply=%compare-greater-than.1, metadata={op_name="jit(<lambda>)/top_k" stack_frame_id=177}
+  %get-tuple-element.1 = s32[545]{0} get-tuple-element(%sort), index=1, metadata={op_name="jit(<lambda>)/top_k" stack_frame_id=177}
+  %multiply_bitcast_fusion = f64[32]{0} fusion(%sqrt_add_fusion, %get-tuple-element.1), kind=kLoop, calls=%fused_computation.1, metadata={op_name="jit(<lambda>)/mul" stack_frame_id=12}
+  %copy.64 = f64[35,4,4]{2,1,0} copy(%bitcast_dynamic-update-slice_fusion.1)
+  %bitcast_dynamic-update-slice_fusion = f64[35,4,4]{2,1,0} fusion(%copy.64, %dot_general.63), kind=kLoop, calls=%fused_computation.33, metadata={op_name="jit(<lambda>)/scatter" stack_frame_id=111}
+  %dynamic-update-slice_slice_fusion = f64[35,3,3]{2,1,0} fusion(%bitcast_dynamic-update-slice_fusion.1, %dot_general.63), kind=kLoop, calls=%fused_computation.9, metadata={op_name="jit(<lambda>)/slice" stack_frame_id=191}
+  %constant.132 = f64[35,3]{1,0} constant({...})
+  %dot_general.66 = f64[35,3]{1,0} dot(%dynamic-update-slice_slice_fusion, %constant.132), lhs_batch_dims={0}, lhs_contracting_dims={2}, rhs_batch_dims={0}, rhs_contracting_dims={1}, operand_precision={highest,highest}, metadata={op_name="jit(<lambda>)/qij,qj->qi/dot_general" stack_frame_id=192}
+  %bitcast_concatenate_fusion = f64[3,35,35]{2,1,0} fusion(%dot_general.66, %bitcast_dynamic-update-slice_fusion), kind=kLoop, calls=%fused_computation.8, metadata={op_name="jit(<lambda>)/jit(cross)/concatenate"}
+  %constant.131 = s64[545,2]{1,0} constant({...})
+  %bitcast_gather_fusion.2 = s64[32,1,2]{2,1,0} fusion(%constant.131, %get-tuple-element.1), kind=kLoop, calls=%fused_computation.7, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=178}
+  %constant.127 = s64[36]{0} constant({...})
+  %bitcast_gather_fusion.1 = s64[32,1]{1,0} fusion(%constant.127, %bitcast_gather_fusion.2), kind=kLoop, calls=%fused_computation.6, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=182}
+  %concatenate_gather_fusion.1 = f64[32,1,3,1]{3,2,1,0} fusion(%bitcast_dynamic-update-slice_fusion, %bitcast_gather_fusion.1), kind=kLoop, calls=%fused_computation.5, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=216}
+  %bitcast_gather_fusion = s64[32,1]{1,0} fusion(%constant.127, %bitcast_gather_fusion.2), kind=kLoop, calls=%fused_computation.4, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=180}
+  %concatenate_gather_fusion = f64[32,1,3,1]{3,2,1,0} fusion(%bitcast_dynamic-update-slice_fusion, %bitcast_gather_fusion), kind=kLoop, calls=%fused_computation.3, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=207}
+  %bitcast_gather_fusion.4 = f64[32,1,3]{2,1,0} fusion(%multiply_add_fusion.1, %get-tuple-element.1), kind=kLoop, calls=%fused_computation.14, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=184}
+  %bitcast_gather_fusion.3 = f64[32,1,3]{2,1,0} fusion(%multiply_add_fusion, %get-tuple-element.1), kind=kLoop, calls=%fused_computation.13, metadata={op_name="jit(<lambda>)/gather" stack_frame_id=183}
+  %constant.23 = f64[35,35]{1,0} constant({...}), metadata={op_name="jit(<lambda>)/mul" stack_frame_id=200}
+  %constant.24 = pred[35]{0} constant({...})
+  %add_subtract_fusion = f64[32,3,35]{2,1,0} fusion(%concatenate_gather_fusion, %bitcast_gather_fusion, %concatenate_gather_fusion.1, %dot_general.66, %constant.24, /*index=5*/%constant.23, %bitcast_gather_fusion.1, %bitcast_concatenate_fusion, %bitcast_gather_fusion.3, %bitcast_gather_fusion.4), kind=kLoop, calls=%fused_computation.2, metadata={op_name="jit(<lambda>)/sub" stack_frame_id=223}
+  %bitcast_subtract_fusion = f64[32,3]{1,0} fusion(%bitcast_gather_fusion.3, %bitcast_gather_fusion.4), kind=kLoop, calls=%fused_computation.12, metadata={op_name="jit(<lambda>)/sub" stack_frame_id=186}
+  %maximum_sqrt_fusion = f64[32]{0} fusion(%bitcast_subtract_fusion), kind=kLoop, calls=%fused_computation.11, metadata={op_name="jit(<lambda>)/sqrt" stack_frame_id=188}
+  %broadcast_divide_fusion = f64[32,3]{1,0} fusion(%bitcast_subtract_fusion, %maximum_sqrt_fusion), kind=kLoop, calls=%fused_computation.10, metadata={op_name="jit(<lambda>)/div" stack_frame_id=189}
+  %dot_general.67 = f64[32,35]{1,0} dot(%broadcast_divide_fusion, %add_subtract_fusion), lhs_batch_dims={0}, lhs_contracting_dims={1}, rhs_batch_dims={0}, rhs_contracting_dims={1}, metadata={op_name="jit(<lambda>)/ka,kav->kv/dot_general" stack_frame_id=224}
+  %wrapped_negate.1 = f64[32,35]{1,0} fusion(%dot_general.67), kind=kLoop, calls=%wrapped_negate_computation.1, metadata={op_name="jit(<lambda>)/neg" stack_frame_id=225}
+  ROOT %tuple.1 = (f64[32,35]{1,0}, f64[32]{0}) tuple(%wrapped_negate.1, %multiply_bitcast_fusion)
+}
+

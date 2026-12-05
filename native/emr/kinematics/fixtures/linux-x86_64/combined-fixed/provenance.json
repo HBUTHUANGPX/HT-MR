@@ -1,0 +1,60 @@
+{
+  "source": "unchanged frax Robot; original arrays frozen before this fix by mimic/assets.py; no oracle recomputation or edits",
+  "models": [
+    {
+      "model": "unitree_g1_sharpa_wave",
+      "frames": 5,
+      "values": 178850,
+      "source_npz": [
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_g1_sharpa_wave-frame0.npz",
+          "sha256": "9095831ef626c5369d24ade2e8fa7bcffb8df388835d5cf215f05f9d0dc70226"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_g1_sharpa_wave-frame1.npz",
+          "sha256": "4532d7e98eace5622f91bb6fb16e3c6879a044521bae4da83319baa0e899135c"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_g1_sharpa_wave-frame2.npz",
+          "sha256": "0224d9ee736de8a2b7bb72a13243ac2a69a6ef12d26c7bfeb4090daad5c373e0"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_g1_sharpa_wave-frame3.npz",
+          "sha256": "c575a71c007aa604f29614a3b7794256d384a7ff923081b6f4b88601105b73ab"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_g1_sharpa_wave-frame4.npz",
+          "sha256": "6bb44b0093af3aec197442e639f31aa1706fccf8622b5dcb51247c8d716227ed"
+        }
+      ]
+    },
+    {
+      "model": "unitree_h2_sharpa_wave",
+      "frames": 5,
+      "values": 188250,
+      "source_npz": [
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_h2_sharpa_wave-frame0.npz",
+          "sha256": "3c5c4d1efd6b098da7f91cc3954b8a3b6722de6a200bb8d11042a4f8f1ad3fa0"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_h2_sharpa_wave-frame1.npz",
+          "sha256": "53c6c4ccda0ac0436e59b6312b3d3e237f14dea07e09c887ce3408d03d16a3a0"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_h2_sharpa_wave-frame2.npz",
+          "sha256": "c9e8b644b62a3d094fd42cbfd6bfd3b70baf6c73cdc3e2f1034873d8da46624c"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_h2_sharpa_wave-frame3.npz",
+          "sha256": "0e98bcde7c069b64bb60b74e47caca7a661c4a965a55b816696a5792e49ba865"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mimic/unitree_h2_sharpa_wave-frame4.npz",
+          "sha256": "406faf4de597f6aec146129cc0666a25a4cbc648b7231172e2664a993307a961"
+        }
+      ]
+    }
+  ],
+  "fixture_sha256": "f8689e8b101fef05d5c78769d09e16ad18b4e831d13615fddb22ebe34a9a1087"
+}

@@ -1,0 +1,10 @@
+from pathlib import Path
+import json,subprocess,sys,numpy as np
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';w=base/'htmr-regression/cpu-closure-20261204';assets=base/'htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42';ref=d/'umr-reference-449a344';p=w/'soma-current-legacy-rejection';p.mkdir(exist_ok=False)
+sys.path.insert(0,str(ref/'scripts'));import soma_source
+try:soma_source.load_soma_bind_tpose_template(assets,'mid');reference={'accepted':True}
+except Exception as e:reference={'accepted':False,'exception':type(e).__name__,'message':str(e)}
+cmd=[str(d/'build-umr-cpu/native/umr-test-soma-body'),str(assets),'mid',str(p/'native.npz'),str(p/'native.json')];res=subprocess.run(cmd,capture_output=True,text=True);(p/'native.log').write_text(res.stdout+res.stderr)
+with np.load(assets/'SOMA_neutral.npz') as z:missing=[k for k in ['bind_shape','bind_pose_world','t_pose_world','joint_names'] if k not in z.files]
+report={'asset':str(assets),'reference':reference,'native_exit_code':res.returncode,'native_message':res.stderr,'command':cmd,'missing_legacy_fields':missing,'both_rejected':not reference['accepted'] and res.returncode!=0,'scope':'Public current asset is not the historical enriched bind/T-pose NPZ; MHR/public-rig path assessed separately'}
+(p/'report.json').write_text(json.dumps(report,indent=2)+'\n');assert report['both_rejected'];print(json.dumps(report))

@@ -1,0 +1,8 @@
+{
+  "oracle": "original EMR LocomotionRetargeter.lock_stance_targets, unchanged source",
+  "cases": 36,
+  "values": 20676,
+  "sha256": "63e96c5ed07a30e530edcb83ee22ea93cf76e1f62991e57e37e2fc1177d7929c",
+  "bytes": 341738,
+  "includes": "both dance3945 ankle tracks; random fixed-seed clips, ramps0..128, clipped/overlapping contact boundaries"
+}

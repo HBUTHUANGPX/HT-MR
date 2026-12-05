@@ -1,0 +1,272 @@
+[
+  {
+    "case": 0,
+    "model": "small",
+    "mode": "spheres",
+    "rows": 19,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 5,
+    "eager_jit_h": 11
+  },
+  {
+    "case": 1,
+    "model": "small",
+    "mode": "spheres",
+    "rows": 19,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 22,
+    "eager_jit_h": 9
+  },
+  {
+    "case": 2,
+    "model": "small",
+    "mode": "spheres",
+    "rows": 5,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 3
+  },
+  {
+    "case": 3,
+    "model": "small",
+    "mode": "spheres",
+    "rows": 5,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 3
+  },
+  {
+    "case": 4,
+    "model": "small",
+    "mode": "links",
+    "rows": 6,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 5,
+    "model": "small",
+    "mode": "links",
+    "rows": 6,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 2,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 6,
+    "model": "small",
+    "mode": "links",
+    "rows": 3,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 7,
+    "model": "small",
+    "mode": "links",
+    "rows": 3,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 8,
+    "model": "small",
+    "mode": "links",
+    "rows": 10,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 9,
+    "model": "small",
+    "mode": "links",
+    "rows": 10,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 2,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 10,
+    "model": "small",
+    "mode": "links",
+    "rows": 12,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 11,
+    "model": "small",
+    "mode": "links",
+    "rows": 12,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 38,
+    "eager_jit_h": 6
+  },
+  {
+    "case": 12,
+    "model": "small",
+    "mode": "links",
+    "rows": 6,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 13,
+    "model": "small",
+    "mode": "links",
+    "rows": 6,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 2,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 14,
+    "model": "g1",
+    "mode": "spheres",
+    "rows": 8,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 15,
+    "model": "g1",
+    "mode": "spheres",
+    "rows": 8,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 19,
+    "eager_jit_h": 3
+  },
+  {
+    "case": 16,
+    "model": "g1",
+    "mode": "links",
+    "rows": 8,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 17,
+    "model": "g1",
+    "mode": "links",
+    "rows": 8,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 39,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 18,
+    "model": "g1",
+    "mode": "links",
+    "rows": 16,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 19,
+    "model": "g1",
+    "mode": "links",
+    "rows": 16,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 55,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 20,
+    "model": "fixed",
+    "mode": "spheres",
+    "rows": 29,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 21,
+    "eager_jit_h": 16
+  },
+  {
+    "case": 21,
+    "model": "fixed",
+    "mode": "spheres",
+    "rows": 29,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 19,
+    "eager_jit_h": 11
+  },
+  {
+    "case": 22,
+    "model": "fixed",
+    "mode": "spheres",
+    "rows": 5,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 3
+  },
+  {
+    "case": 23,
+    "model": "fixed",
+    "mode": "spheres",
+    "rows": 5,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 3
+  },
+  {
+    "case": 24,
+    "model": "dense",
+    "mode": "links",
+    "rows": 1,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 25,
+    "model": "dense",
+    "mode": "links",
+    "rows": 3,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  },
+  {
+    "case": 26,
+    "model": "dense",
+    "mode": "spheres",
+    "rows": 2,
+    "eager_fixture_G": 0,
+    "eager_fixture_h": 0,
+    "eager_jit_G": 0,
+    "eager_jit_h": 0
+  }
+]

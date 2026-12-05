@@ -1,0 +1,6 @@
+{
+  "name": "pipeline-cold-cpu",
+  "exit_code": 0,
+  "elapsed_seconds": 23.326338938903064,
+  "timing_claim": false
+}

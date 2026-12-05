@@ -7,7 +7,15 @@ namespace htmr::emr {
 namespace {
 Eigen::MatrixXd gaussian(const Eigen::MatrixXd&x,double sigma){
  const int radius=static_cast<int>(4.*sigma+.5);std::vector<double>w(2*radius+1);double sum=0.;for(int i=-radius;i<=radius;++i){w[i+radius]=std::exp(-.5/(sigma*sigma)*double(i*i));sum+=w[i+radius];}for(auto&v:w)v/=sum;
- Eigen::MatrixXd y(x.rows(),x.cols());for(int t=0;t<x.rows();++t)for(int c=0;c<x.cols();++c){double value=x(t,c)*w[radius];for(int i=radius;i>=1;--i)value=std::fma(x(std::max(t-i,0),c)+x(std::min<int>(t+i,x.rows()-1),c),w[radius+i],value);y(t,c)=value;}return y;
+ Eigen::MatrixXd y(x.rows(),x.cols());for(int t=0;t<x.rows();++t)for(int c=0;c<x.cols();++c){double value=x(t,c)*w[radius];for(int i=radius;i>=1;--i){
+ const double pair=x(std::max(t-i,0),c)+x(std::min<int>(t+i,x.rows()-1),c);
+#if defined(__linux__) && defined(__x86_64__)
+ // SciPy 1.18.1 Linux ndimage correlator: separate product and addition.
+ value+=pair*w[radius+i];
+#else
+ value=std::fma(pair,w[radius+i],value);
+#endif
+ }y(t,c)=value;}return y;
 }
 }
 Eigen::MatrixXd smooth_poses(const Eigen::MatrixXd&input,double dt,double sigma_pos,double sigma_rot){

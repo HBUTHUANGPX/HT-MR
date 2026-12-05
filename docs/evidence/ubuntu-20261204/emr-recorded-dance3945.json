@@ -1,0 +1,56 @@
+{
+  "input": "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+  "input_sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3",
+  "frames": 3945,
+  "shape": [
+    3945,
+    36
+  ],
+  "scope": "full recorded SMPL-X locomotion q, bucket128 original; metadata still development output",
+  "different": 105889,
+  "different_frames": 3945,
+  "max_abs": 6.09512440519211e-14,
+  "first": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      0,
+      12
+    ],
+    [
+      0,
+      13
+    ]
+  ],
+  "accepted": false
+}

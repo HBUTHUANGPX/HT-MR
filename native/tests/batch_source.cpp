@@ -1,10 +1,10 @@
 #include "umr/arguments.hpp"
 #include "umr/source_setup.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 int main(int argc, char **argv) {
   if (argc != 6)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   auto args = umr::parse_retarget_arguments(
       {"--config", argv[2], "--slots", argv[3], "--stream-chunk-frames", "300"},
       argv[1]);

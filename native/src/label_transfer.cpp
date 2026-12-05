@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
-#include <minizip/unzip.h>
+#include <unzip.h>
 namespace umr {
 namespace {
 Pickle state(const Pickle &p) {

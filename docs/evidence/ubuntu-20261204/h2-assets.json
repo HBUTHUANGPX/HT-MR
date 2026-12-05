@@ -1,0 +1,17 @@
+{
+  "upstream": "https://github.com/unitreerobotics/unitree_ros",
+  "commit": "38a9b00ecbff0b70e85a7627eb9c65db9a2341f7",
+  "selection": "original EMR fetch_assets.py pinned unitree_ros revision",
+  "files": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-assets/robots/unitree_h2/H2.urdf",
+      "bytes": 33905,
+      "sha256": "32866f6f2dae8ed79dc622b015160f4f8fc018ce266ce4f84322084ddc741401"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-assets/unitree_ros-LICENSE",
+      "bytes": 1558,
+      "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "status": "scoped_exact_pass",
+  "values": 8267,
+  "tests": 2,
+  "default_log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/object-parts/ctest-final-default.log",
+  "threads16_log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/object-parts/ctest-16threads.log",
+  "red_numeric_log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/object-parts/ctest-numeric-first.log",
+  "initial_mismatches": 22,
+  "fix": "NumPy einsum three-lane reduction and zero accumulator order",
+  "commands": [
+    "PYTHONPATH=/home/ubuntu/HPX_LOCO_2/htmr-reference-emr /home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-full-closure/object-parts/freeze.py",
+    "PYTHONPATH=/home/ubuntu/HPX_LOCO_2/htmr-reference-emr /home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-full-closure/object-parts/freeze_v2.py",
+    "cmake --build /home/ubuntu/HPX_LOCO_2/htmr-full-closure/object-parts/build --target htmr-test-emr-object-parts",
+    "ctest --test-dir /home/ubuntu/HPX_LOCO_2/htmr-full-closure/object-parts/build -R object_parts --output-on-failure -V"
+  ],
+  "scope": "Original reduction/world planes/spheres/near-selection oracle; raw CoACD preparation uses same pinned CoACD native C ABI. Original object_parts consumes prepared convex parts; raw preparation is native integration extension. No full production pipeline acceptance claimed.",
+  "files": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/object_parts.hpp",
+      "bytes": 2450,
+      "sha256": "8756715cfe27b6105558cebc76e876f6ccca61cb8e2a80e26928f6c73c7d15e5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/object_parts.cpp",
+      "bytes": 13079,
+      "sha256": "c52b3fe716c2f91bd0385e3dcd1fa0085310f63eb32ec9e55596440625203a86"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_object_parts.cpp",
+      "bytes": 5687,
+      "sha256": "15a4bf009ce9bd9c84f12974e15847d3e0ae1c30de6f8007d828c86bdc4d6b7c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/object_parts.cmake",
+      "bytes": 2798,
+      "sha256": "424e588d572ce34960aa28730fb39a891037dec680c5a5eac3a9d20fb8fb54bc"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/object-parts/original-v1.bin",
+      "bytes": 33264,
+      "sha256": "8307effbb6fe03618167113ae7a4ee44ca5bbb348f485bf11c98ae89c6b32c76"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/object-parts/original-v2.bin",
+      "bytes": 59888,
+      "sha256": "3fe518d85ae9a878420ebbccc146ef21b8eea4e1bf409df3dd490da7d509d0e3"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/tasks/dexterous/object_parts.py",
+      "bytes": 20533,
+      "sha256": "751c7409a5f1e769820ded8e633a9488c5e2cb679c53e116ab7fc927db84b91d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/object-parts/freeze.py",
+      "bytes": 4098,
+      "sha256": "a17319c6504f68010b8d01437869ae5d87a4d914825c3bff206835aa71221c6d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/object-parts/freeze_v2.py",
+      "bytes": 2397,
+      "sha256": "2cd3cf78c4e74e91c060d318adfda0f6c9bf21d618222610f45ab882b1a4cda3"
+    }
+  ]
+}

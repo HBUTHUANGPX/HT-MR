@@ -1,0 +1,45 @@
+{
+  "P": {
+    "values": 1225,
+    "different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "c": {
+    "values": 35,
+    "different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "G": {
+    "values": 13020,
+    "different": 51,
+    "max_abs": 2.7755575615628914e-17,
+    "first": [
+      11938,
+      11939,
+      11940,
+      11953,
+      11954,
+      11955,
+      11965,
+      12108,
+      12249,
+      12282
+    ]
+  },
+  "h": {
+    "values": 372,
+    "different": 1,
+    "max_abs": 8.326672684688674e-16,
+    "first": [
+      341
+    ]
+  },
+  "cost": {
+    "values": 1,
+    "different": 0,
+    "max_abs": 0.0,
+    "first": []
+  }
+}

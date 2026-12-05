@@ -10,6 +10,7 @@ struct ResolvedEngineGeometry {
  std::vector<LinkFloorPoints> floor_points,body_points;
  std::vector<Capsule> capsules;
  std::vector<CapsulePair> capsule_pairs;
+ SphereCollisionGeometry sphere_collision;
  std::vector<EngineFoot> feet;
  bool floor_resolved=false,collision_resolved=false,feet_resolved=false;
 };

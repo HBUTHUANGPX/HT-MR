@@ -1,0 +1,23 @@
+[
+  {
+    "device": "cpu",
+    "batch": 2,
+    "scheduler": "cosine",
+    "normalization": "per_sample_height",
+    "exact": true
+  },
+  {
+    "device": "cpu",
+    "batch": 1,
+    "scheduler": "none",
+    "normalization": "mean_radius",
+    "exact": true
+  },
+  {
+    "device": "cpu",
+    "batch": 2,
+    "scheduler": "none",
+    "normalization": "none",
+    "exact": true
+  }
+]

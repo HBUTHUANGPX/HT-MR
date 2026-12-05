@@ -1,0 +1,19 @@
+{
+  "selection": "spheres",
+  "frames": 8,
+  "shape": [
+    8,
+    36
+  ],
+  "seconds": 25.37443553796038,
+  "bucket": 1024,
+  "nonfinite": 0,
+  "q_bytes_sha256": "b38a2983f95ff3e422d24908cfa32d3e626572f65cb26845ab887deff34dc701",
+  "jax": "0.9.1",
+  "engine": "original public LocomotionRetargeter.retarget",
+  "config_override": {
+    "selection": "spheres",
+    "zero_pose_clearance": false
+  },
+  "source": "first 8 frames of synthetic SOMA random fixture; not recorded motion"
+}

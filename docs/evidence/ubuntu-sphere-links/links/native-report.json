@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-sphere-collision/native/emr/locomotion/htmr-emr-pipeline-replay",
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory/links/configs",
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory/links/configs/robots/unitree_g1.json",
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/source-20261204-strict/native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf",
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory/input-8.npz",
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory/links/native.npz"
+  ],
+  "exit_code": 0,
+  "seconds": 0.34137744607869536,
+  "binary_sha256": "f56254436d174a123dcf565f657f5b310a46feba1a8e7c2e965151ddfc01e96d",
+  "stdout": "",
+  "stderr": ""
+}

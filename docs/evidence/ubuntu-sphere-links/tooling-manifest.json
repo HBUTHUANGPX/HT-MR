@@ -1,0 +1,26 @@
+{
+  "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/oracle.py": {
+    "size": 6869,
+    "sha256": "03230993a2ecb5e02c2ee6a2c253034ea9a89828601b32ec5c216a72cab9cb0a"
+  },
+  "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory_oracle.py": {
+    "size": 1526,
+    "sha256": "fefd9805728c0243990faeaf8a520add0acd7528b8708c5955f345af25ad828e"
+  },
+  "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory_native.py": {
+    "size": 947,
+    "sha256": "d125980658e34298a7d7d5c14239a695db6a00132c078326115654c8657dce8c"
+  },
+  "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory_activity.py": {
+    "size": 1496,
+    "sha256": "5f7ba71ebb30b3301368571d65fe15fa0a5568edf5d966333ca61139803f4838"
+  },
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-sphere-collision/native/emr/locomotion/htmr-emr-pipeline-replay": {
+    "size": 1686864,
+    "sha256": "f56254436d174a123dcf565f657f5b310a46feba1a8e7c2e965151ddfc01e96d"
+  },
+  "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-sphere-collision/native/emr/locomotion/htmr-test-emr-sphere-collision": {
+    "size": 1062896,
+    "sha256": "bbccda7f6051a3bbe1e193faa9ebf1ab53d5d2afa41d31c49b58f52570cfa633"
+  }
+}

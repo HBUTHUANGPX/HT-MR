@@ -1,0 +1,15 @@
+{
+  "source_snapshot": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/source-20261204-strict",
+  "source_files": 1353,
+  "changed_source_files": [],
+  "config_checks": {
+    "spheres": {
+      "files": 28,
+      "changed": []
+    },
+    "links": {
+      "files": 28,
+      "changed": []
+    }
+  }
+}

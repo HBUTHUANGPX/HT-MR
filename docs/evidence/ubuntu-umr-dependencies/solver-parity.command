@@ -1,0 +1,1 @@
+["/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python", "-B", "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_solver.py", "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-scoped/clarabel/release/umr-clarabel-runtime", "/home/ubuntu/HPX_LOCO_2/htmr-deps/evidence-umr/scoped/solver-parity.json"]

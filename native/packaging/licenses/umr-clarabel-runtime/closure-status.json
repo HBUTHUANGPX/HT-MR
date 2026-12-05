@@ -1,0 +1,19 @@
+{
+  "reviewed_missing_crates": 36,
+  "exact_commit_license_crates": 35,
+  "exact_commit_license_files": 78,
+  "cargo_lock_packages": 126,
+  "packages_with_license_or_notice": 126,
+  "packages_without_any_license_or_notice": [],
+  "npyz": {
+    "status": "original README author/license declaration preserved; upstream has no full MIT text",
+    "commit": "1cdb39f4d2b167111b65d6f597398177a9a40a47",
+    "url": "https://raw.githubusercontent.com/ExpHP/npyz/1cdb39f4d2b167111b65d6f597398177a9a40a47/README.md",
+    "readme_sha256": "379d38b654196d340cae0297cc21b73b9a49c295a45e6a0fac8c3d9652a32fe6",
+    "notice_sha256": "70b74c758656a2a0bdf74d3bbced10d0b4e504e0540eb13cea9facf28e332f60"
+  },
+  "provider": {
+    "sha256": "fb08b8618c34726059604fd04ef08798f5055a41befd58eba136894bdd4a3161",
+    "bytes": 2120064
+  }
+}

@@ -1,0 +1,18 @@
+from pathlib import Path
+import json,shutil,re,hashlib
+base=Path('/home/ubuntu/HPX_LOCO_2');r=base/'HT-MR';w=base/'htmr-regression/cpu-closure-20261204';e=r/'docs/evidence/ubuntu-umr-closure';e.mkdir(parents=True,exist_ok=True)
+def read(p):return json.loads(p.read_text()) if p.is_file() else None
+checks={p.parent.name:read(p) for p in (w/'jobs').glob('*/status.json')}
+def training(folder,log,report):
+ p=w/folder;baseline=p/log;native=p/'native.log'
+ def epochs(f):return [int(x) for x in re.findall(r'epoch=(\d+)',f.read_text())] if f.exists() else []
+ return {'reference_last_logged_epoch':max(epochs(baseline),default=0),'native_last_logged_epoch':max(epochs(native),default=0),'report':read(p/report),'config':str(p/'config.json'),'complete':(p/report).exists()}
+summary={'scope':'same-host pinned CPU profile; not CUDA acceptance','output_contract_decisions':read(w/'output-contract-decisions.json'),'checks':checks,'character_default_training':training('character-defaults','reference.log','report.json'),'base_default_training':training('base-defaults-full-cpu','oracle.log','parity.json'),'independent_matrix':read(w/'independent-matrix/report.json'),'public_soma_downloads':read(w/'public-soma-downloads.json'),'soma_legacy_asset':read(w/'soma-current-legacy-rejection/report.json'),'native_algorithms_changed_this_round':False,'root_cmake_changed_this_round':False,'full_umr_acceptance':False,'cuda_acceptance':False,'timing_claim':False}
+(w/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+for f in w.rglob('*'):
+ if 'repo' in f.relative_to(w).parts:continue
+ if f.is_file() and f.suffix in ['.json','.log']:
+  dest=e/f.relative_to(w);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,dest)
+for f in [base/'htmr-deps/reference-checks'/n for n in ['run_closure_jobs.py','prepare_closure_batch.py','check_batch_execution_contract.py','check_output_contracts.py','check_pipeline_defaults_full_cpu.py','check_independent_cpu_matrix.py','check_training_workflow_cpu.py','fetch_public_soma.py','check_current_soma_legacy_asset.py','collect_closure_evidence.py']]:
+ dest=e/'offline-drivers'/(f.name+'.txt');dest.parent.mkdir(exist_ok=True);shutil.copy2(f,dest)
+print(json.dumps({'completed_job_records':len(checks),'nonzero_jobs':{k:v['exit_code'] for k,v in checks.items() if v['exit_code']},'character_training':summary['character_default_training'],'base_training':summary['base_default_training']},indent=2))

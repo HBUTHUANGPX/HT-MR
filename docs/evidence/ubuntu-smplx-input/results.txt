@@ -1,0 +1,2 @@
+five original SMPL-X input branches match bytes and metadata
+SMPL-X audit: 140 cases, 93 accepted exact, 41 rejected with matching category, 6 intentionally unsupported, 32343 doubles checked, 0 failures

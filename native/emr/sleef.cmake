@@ -10,3 +10,43 @@ add_library(htmr-emr-math STATIC ${CMAKE_CURRENT_LIST_DIR}/src/math.cpp)
 target_include_directories(htmr-emr-math PUBLIC ${CMAKE_CURRENT_LIST_DIR}/include PRIVATE ${CMAKE_BINARY_DIR}/include)
 target_link_libraries(htmr-emr-math PRIVATE sleef)
 target_compile_features(htmr-emr-math PUBLIC cxx_std_20)
+
+# Opt-in profile; the existing Apple/SLEEF fixture remains available unchanged.
+set(HTMR_EMR_PRIMITIVES_MKL_LIBRARY "" CACHE FILEPATH "Standalone MKL 2024.2 libmkl_intel_lp64.so.2 for Linux Torch primitive parity")
+set(HTMR_EMR_PRIMITIVES_MKL_INCLUDE_DIR "" CACHE PATH "MKL 2024.2 include directory")
+if(HTMR_EMR_PRIMITIVES_MKL_LIBRARY)
+ if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  message(FATAL_ERROR "Primitives MKL profile is validated only on Linux x86_64")
+ endif()
+ if(NOT EXISTS "${HTMR_EMR_PRIMITIVES_MKL_LIBRARY}")
+  message(FATAL_ERROR "Primitives MKL library does not exist")
+ endif()
+ if(NOT EXISTS "${HTMR_EMR_PRIMITIVES_MKL_INCLUDE_DIR}/mkl_vml.h")
+  message(FATAL_ERROR "Primitives MKL profile requires standalone MKL headers")
+ endif()
+ target_sources(htmr-emr-math PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/primitives_mkl.cpp)
+ target_compile_definitions(htmr-emr-math PUBLIC HTMR_EMR_PRIMITIVES_MKL_PROFILE=1)
+ get_filename_component(primitives_mkl_dir "${HTMR_EMR_PRIMITIVES_MKL_LIBRARY}" DIRECTORY)
+ get_filename_component(primitives_mkl_name "${HTMR_EMR_PRIMITIVES_MKL_LIBRARY}" NAME)
+ if(NOT primitives_mkl_name STREQUAL "libmkl_intel_lp64.so.2")
+  message(FATAL_ERROR "Primitives profile requires LP64 interface libmkl_intel_lp64.so.2, not the global runtime dispatcher")
+ endif()
+ foreach(component IN ITEMS libmkl_sequential.so.2 libmkl_core.so.2)
+  if(NOT EXISTS "${primitives_mkl_dir}/${component}")
+   message(FATAL_ERROR "Missing standalone MKL component: ${component}")
+  endif()
+ endforeach()
+ # MKL must never enter the host ELF dependency scope (body-model links Torch).
+ # Only this private bridge owns MKL dependencies; host opens it with dlmopen.
+ add_library(htmr-emr-primitives-mkl-bridge SHARED ${CMAKE_CURRENT_LIST_DIR}/src/primitives_mkl_bridge.cpp)
+ target_include_directories(htmr-emr-primitives-mkl-bridge PRIVATE "${HTMR_EMR_PRIMITIVES_MKL_INCLUDE_DIR}")
+ target_compile_options(htmr-emr-primitives-mkl-bridge PRIVATE -fvisibility=hidden)
+ target_link_libraries(htmr-emr-primitives-mkl-bridge PRIVATE
+  "-Wl,--push-state,--no-as-needed"
+  "${HTMR_EMR_PRIMITIVES_MKL_LIBRARY}"
+  "${primitives_mkl_dir}/libmkl_sequential.so.2"
+  "${primitives_mkl_dir}/libmkl_core.so.2"
+  "-Wl,--pop-state" ${CMAKE_DL_LIBS} pthread m)
+ target_link_libraries(htmr-emr-math PRIVATE ${CMAKE_DL_LIBS})
+ add_dependencies(htmr-emr-math htmr-emr-primitives-mkl-bridge)
+endif()

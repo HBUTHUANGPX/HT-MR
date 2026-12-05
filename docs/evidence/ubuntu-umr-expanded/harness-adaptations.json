@@ -1,0 +1,10 @@
+{
+  "check_nr_pipeline_cpu.py": [
+    "CUDA device to CPU profile only",
+    "absolute path to unchanged check_artifact_tree.py"
+  ],
+  "check_hsi_pipeline_relocated.py": [
+    "historical absolute slots path to verified supplied slots"
+  ],
+  "numerical_source_changes": []
+}

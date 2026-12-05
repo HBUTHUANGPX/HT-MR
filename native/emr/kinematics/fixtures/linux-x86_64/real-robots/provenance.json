@@ -1,0 +1,37 @@
+{
+  "original_commit": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "context": "unchanged frax FK jit and separate joint Jacobian jit, x64; only visual/collision removed for oracle loader",
+  "jax": "0.9.1",
+  "models": [
+    {
+      "name": "unitree_h2",
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-assets/robots/unitree_h2/H2.urdf",
+      "bytes": 33905,
+      "sha256": "32866f6f2dae8ed79dc622b015160f4f8fc018ce266ce4f84322084ddc741401",
+      "dof": 31,
+      "mimics": 0,
+      "frames": 5,
+      "fixture_sha256": "81e012ff2a026435680b0a044c380c3d0dd1e72a2c5ad450dfed84fb61ecdb23"
+    },
+    {
+      "name": "sharpa_right",
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/sharpa/right_sharpa_wave.urdf",
+      "bytes": 34545,
+      "sha256": "7a9ab7f824482d23765b2da40b7e96fc605e7e70eda4615a5ca51fea88afb845",
+      "dof": 22,
+      "mimics": 0,
+      "frames": 5,
+      "fixture_sha256": "42cd247ed57c9e153fbe67c59843282972622f931e32ec688fdb82f30268db46"
+    },
+    {
+      "name": "sharpa_left",
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/deployment/isolated-all-inputs/assets/robots/sharpa_wave/left/left_sharpa_wave.urdf",
+      "bytes": 34493,
+      "sha256": "4cf9fcf07a4545b538995c6c17aaf1a5768e61541b11b1cc385026da3626bad8",
+      "dof": 22,
+      "mimics": 0,
+      "frames": 5,
+      "fixture_sha256": "0a16180fe0463d97be7b8196eba67904a33db6b9841526dce41a516a0de76183"
+    }
+  ]
+}

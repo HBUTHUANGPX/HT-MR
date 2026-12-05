@@ -1,0 +1,44 @@
+{
+  "title": "AdaPT body+racket correspondence",
+  "clouds": [
+    {
+      "name": "source_input",
+      "kind": "input",
+      "positions": "source_input_positions.f32",
+      "colors": "source_input_colors.u8",
+      "highlight_colors": "source_input_highlight_colors.u8"
+    },
+    {
+      "name": "source_learned",
+      "kind": "learned",
+      "positions": "source_learned_positions.f32",
+      "colors": "source_learned_colors.u8",
+      "highlight_colors": "source_learned_highlight_colors.u8"
+    },
+    {
+      "name": "g1_input",
+      "kind": "input",
+      "positions": "g1_input_positions.f32",
+      "colors": "g1_input_colors.u8",
+      "highlight_colors": "g1_input_highlight_colors.u8"
+    },
+    {
+      "name": "g1_learned",
+      "kind": "learned",
+      "positions": "g1_learned_positions.f32",
+      "colors": "g1_learned_colors.u8",
+      "highlight_colors": "g1_learned_highlight_colors.u8"
+    }
+  ],
+  "racket_lines": "racket_correspondence_lines.f32",
+  "device": "cpu",
+  "epochs": 3,
+  "source_racket_samples": 25,
+  "target_racket_samples": 31,
+  "source_racket_slots": 25,
+  "target_racket_slots": 25,
+  "racket_slot_matches": 25,
+  "racket_mapping_rate": 1.0,
+  "source_bind_error_mean": 0.006350439973175526,
+  "target_bind_error_mean": 0.05120862275362015
+}

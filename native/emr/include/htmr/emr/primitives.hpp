@@ -22,9 +22,18 @@ inline Mat3 multiply(Mat3 a,Mat3 b){Mat3 c{};for(int i=0;i<3;++i)for(int j=0;j<3
 inline Mat3 skew(Vec3 v){return {0,-v[2],v[1],v[2],0,-v[0],-v[1],v[0],0};}
 inline Mat3 axis_angle_to_matrix(Vec3 w){
  const double s=dot(w,w), t=std::sqrt(s<1e-6?1:s);
- const double a=s<1e-6?1-s/6+s*s/120:sleef_sin(t)/t;
- const double b=s<1e-6?0.5-s/24+s*s/720:(1-sleef_cos(t))/s;
- auto k=skew(w),kk=multiply(k,k);Mat3 out{};
+ const double a=s<1e-6?1-s/6+s*s/120:primitive_sin(t)/t;
+ const double b=s<1e-6?0.5-s/24+s*s/720:(1-primitive_cos(t))/s;
+ auto k=skew(w);Mat3 kk{};
+#ifdef HTMR_EMR_PRIMITIVES_MKL_PROFILE
+ // Pinned Linux Torch uses an unfused small batched GEMM for skew(w)^2.
+ // Do not change multiply(): other callers have separate arithmetic profiles.
+ for(int i=0;i<3;++i)for(int j=0;j<3;++j)for(int l=0;l<3;++l)
+   kk[3*i+j]+=k[3*i+l]*k[3*l+j];
+#else
+ kk=multiply(k,k);
+#endif
+ Mat3 out{};
  for(int i=0;i<9;++i)out[i]=(i%4==0?1.:0.)+a*k[i]+b*kk[i];return out;
 }
 inline Quat matrix_to_quaternion(Mat3 m){

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "nr-cold-cpu",
+    "exit_code": 1,
+    "elapsed_seconds": 5.927861513919197,
+    "timing_claim": false
+  },
+  {
+    "name": "hsi-flat-cpu",
+    "exit_code": 0,
+    "elapsed_seconds": 20.760223106015474,
+    "timing_claim": false
+  }
+]

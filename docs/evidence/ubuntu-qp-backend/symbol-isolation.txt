@@ -1,0 +1,12 @@
+Public Eigen/elastiqp defined weak/global symbols: 0
+Isolated profile defined symbols: 42
+0000000000000000 W htmr_qp_eigen334::PlainObjectBase<htmr_qp_eigen334::Matrix<double, -1, -1, 0, -1, -1> >::resize(long, long)
+0000000000000000 W htmr_qp_eigen334::internal::queryCacheSizes(int&, int&, int&)
+0000000000000000 W htmr_qp_eigen334::internal::throw_std_bad_alloc()
+0000000000000000 W htmr_qp_eigen334::internal::triangular_solve_matrix<double, long, 1, 1, false, 1, 0>::run(long, long, double const*, long, double*, long, htmr_qp_eigen334::internal::level3_blocking<double, double>&)
+0000000000000000 W htmr_qp_eigen334::internal::triangular_solve_matrix<double, long, 2, 2, false, 1, 0>::run(long, long, double const*, long, double*, long, htmr_qp_eigen334::internal::level3_blocking<double, double>&)
+0000000000000000 W htmr_qp_eigen334::internal::triangular_solve_vector<double, double, long, 1, 1, false, 0>::run(long, double const*, long, double*)
+0000000000000000 W htmr_qp_eigen334::internal::triangular_solve_vector<double, double, long, 1, 1, false, 1>::run(long, double const*, long, double*)
+0000000000000000 W htmr_qp_eigen334::internal::triangular_solve_vector<double, double, long, 1, 2, false, 0>::run(long, double const*, long, double*)
+0000000000000000 W htmr_qp_eigen334::internal::triangular_solve_vector<double, double, long, 1, 2, false, 1>::run(long, double const*, long, double*)
+0000000000000000 W htmr_qp_eigen334::internal::triangular_solve_vector<double, double, long, 1, 5, false, 0>::run(long, double const*, long, double*)

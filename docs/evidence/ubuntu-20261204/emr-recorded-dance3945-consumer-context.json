@@ -1,0 +1,20 @@
+{
+  "reference": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/dance3945-original-q.npy",
+  "native": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/dance3945-native-consumer-context.npz",
+  "shape": [
+    3945,
+    36
+  ],
+  "values": 142020,
+  "differing_values": 97696,
+  "differing_frames": 3941,
+  "max_abs": 3.863576125695545e-14,
+  "nonfinite": 0,
+  "first_difference": [
+    4,
+    4
+  ],
+  "exact": false,
+  "reference_sha256": "ebc7c773705f8cb53d0a031cd104b7202112b50b16fcebd15c85a86cf82e466c",
+  "native_sha256": "7db223d9c76bc434d5e9894038cdeb325a4d818e835ec4433bb9120ba0a3526d"
+}

@@ -1,0 +1,15 @@
+{
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "clarabel": "0.11.1",
+  "mujoco": "3.3.7",
+  "torch": "2.15.0+cpu",
+  "torch_cuda": null,
+  "torch_cxx11_abi": true,
+  "numpy_avx512f": false,
+  "original_source_pins": {
+    "smpl_surface_retarget_common.py": "10fb5bc1bcb970b736b98f65cf9be5eaa28005e615f2c2672bb39cb31e24a211",
+    "retarget_smpl_to_humanoid_surface_vector.py": "d767f5ca84866ed17efac811545a7e6603c9dd678a68e3a6e14f0e86a0753a6f",
+    "source_self_contact.py": "4e4afc770f868eae536d322ccd0c1d52ba65a385dc0dad6fd1f58f2c19d66985"
+  }
+}

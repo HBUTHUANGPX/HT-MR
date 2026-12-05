@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+    "-B",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_nr_source.py",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-nr-source",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source"
+  ],
+  "scope": "CPU portable NumPy; offline original oracle",
+  "environment": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+    "OMP_NUM_THREADS": "1",
+    "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+    "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle"
+  },
+  "script_sha256": "2a5cadbd9c4be7c1c6a305c0d2e9a4937ff30d3f4ac218b967fc4818cf8c04a8"
+}

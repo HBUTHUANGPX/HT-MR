@@ -1,0 +1,12 @@
+[
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+  "convert-lafan",
+  "--bvh-file",
+  "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/raw/multipleActions1_subject4.bvh",
+  "--model-path",
+  "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+  "--model-type",
+  "smplx",
+  "--out",
+  "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/multipleActions1_subject4/native-motion.npz"
+]

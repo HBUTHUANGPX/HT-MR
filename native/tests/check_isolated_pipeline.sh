@@ -41,7 +41,7 @@ if [[ -n "${9:-}" ]]; then
 else
   args+=(--ro-bind "$model_dir/SMPLX_NEUTRAL.npz" "$model_dir/SMPLX_NEUTRAL.npz")
 fi
-args+=(--bind "$output/robot_assets" "$robot_assets" --bind "$output" /audit --bind "$output/payload" "$original_output" --chdir "$source_root" --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 --setenv HOME /audit --setenv UMR_BATCH_PROFILE 1)
+args+=(--bind "$output/robot_assets" "$robot_assets" --bind "$output" /audit --bind "$output/payload" "$original_output" --chdir "$source_root" --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv HOME /audit --setenv UMR_BATCH_PROFILE 1)
 if [[ -n "${9:-}" ]]; then args+=(--setenv UMR_SOMA_ASSETS_PATH "$soma_assets"); fi
 if [[ -n "${10:-}" ]]; then
   wrap_assets=$(realpath "${10}")

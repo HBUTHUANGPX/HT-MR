@@ -1,0 +1,17 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+    Start 42: emr.smplx_parameter_inputs
+1/1 Test #42: emr.smplx_parameter_inputs .......***Failed    0.01 sec
+five original SMPL-X input branches match bytes and metadata
+unsupported_half_metadata: unsupported dtype was silently accepted
+unsupported_wrapped_metadata: unsupported dtype was silently accepted
+SMPL-X audit: 140 cases, 93 accepted exact, 41 rejected with matching category, 4 intentionally unsupported, 32343 doubles checked, 2 failures
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.02 sec
+
+The following tests FAILED:
+	 42 - emr.smplx_parameter_inputs (Failed)
+Errors while running CTest

@@ -1,0 +1,48 @@
+{
+  "correspondence": {
+    "slots": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/g1/correspondence_slots_final.npz",
+    "status": "reused"
+  },
+  "data_root": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu",
+  "object_workers": 2,
+  "objects": [
+    {
+      "log": "[HiPHIMJCF] converted object=chair mesh=/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/object_meshes/chair.obj method=exact_convex_components parts=1 xml=/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/object_meshes/chair.xml",
+      "mesh": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/object_meshes/chair.obj",
+      "object": "chair",
+      "status": "prepared"
+    }
+  ],
+  "results": [
+    {
+      "cache_bytes": null,
+      "motion": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/data/clip_a",
+      "out": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/out/unitree_g1/clip_a_hsi_hoi_unitree_g1.npz",
+      "profile": null,
+      "queue_seconds": 0.0,
+      "source_profile": null,
+      "status": "ok",
+      "wall_seconds": 17.25885414192453
+    },
+    {
+      "cache_bytes": null,
+      "motion": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/data/clip_b",
+      "out": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/out/unitree_g1/clip_b_hsi_hoi_unitree_g1.npz",
+      "profile": null,
+      "queue_seconds": 0.0,
+      "source_profile": null,
+      "status": "ok",
+      "wall_seconds": 14.793319944990799
+    }
+  ],
+  "retarget_cpu_threads": 1,
+  "retarget_gpus": [],
+  "retarget_workers": 2,
+  "robot": "unitree_g1",
+  "sequence_count": 2,
+  "sequences": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/data/clip_a",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/data/clip_b"
+  ],
+  "stream_chunk_frames": 7
+}

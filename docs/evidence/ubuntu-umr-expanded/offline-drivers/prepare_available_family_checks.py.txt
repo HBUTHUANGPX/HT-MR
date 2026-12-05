@@ -1,0 +1,16 @@
+from pathlib import Path
+import json,hashlib,pickle,numpy as np
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';w=base/'htmr-regression/cpu-expanded-20261204';ref=d/'umr-reference-449a344';models=w/'available-body-models';records=[]
+for kind,src,folder in [('smpl',base/'mimic_baseline/dataset_converter/SMPL/SMPL_NEUTRAL.npz','smpl_models'),('smplx',base/'htmr-regression/umr_assets/smplx/SMPLX_NEUTRAL.npz','smplx_pkl')]:
+ dst=models/folder/(kind.upper()+'_NEUTRAL.pkl');dst.parent.mkdir(parents=True,exist_ok=True)
+ with np.load(src,allow_pickle=True) as z:fields=dict(z)
+ dst.write_bytes(pickle.dumps(fields,protocol=4))
+ records.append({'model_type':kind,'source':str(src),'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'derived_pickle':str(dst),'derived_sha256':hashlib.sha256(dst.read_bytes()).hexdigest(),'conversion':'original array dictionary serialized protocol 4, no numerical changes','fields':list(fields)})
+adapt=[]
+for name,old,new in [('check_smpl_family',"['smplh','smplx','smpl']","['smplx','smpl']"),('check_smpl_family_dataset',"['smpl','smplh','smplx']","['smpl','smplx']")]:
+ src=ref/'scripts/benchmarks/native_workflow'/(name+'.py');dst=d/'reference-checks'/(name+'_available.py');s=src.read_text();assert s.count(old)==1;dst.write_text(s.replace(old,new));adapt.append({'source':str(src),'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'adapted':str(dst),'adapted_sha256':hashlib.sha256(dst.read_bytes()).hexdigest(),'change':'Only absent SMPLH asset case omitted, explicitly unvalidated'})
+(w/'available-family-provenance.json').write_text(json.dumps({'models':records,'harnesses':adapt,'smplh_asset_found':False},indent=2)+'\n')
+c=json.loads((base/'htmr-regression/cpu-full-20261204/g1/config.json').read_text());c['correspondence']['train']['out_dir']=str(base/'htmr-regression/umr_assets/g1');(w/'dispatch-base.json').write_text(json.dumps(c,indent=2)+'\n')
+p=d/'reference-checks/run_expanded_jobs.py';s=p.read_text();assert "group=='body-family'" not in s;s=s.replace('else:raise ValueError(group)',"""elif group=='body-family':
+ jobs=[('available-family-fk',[py,'-B',d/'reference-checks/check_smpl_family_available.py',b/'umr-test-smplx',w/'available-body-models',w/'available-family-fk']),('available-family-dataset',[py,'-B',d/'reference-checks/check_smpl_family_dataset_available.py',b/'umr-native',ref,w/'available-body-models',w/'available-family-dataset']),check('check_template_type_dispatch',b/'umr-native',ref,w/'dispatch-base.json',w/'template-type-dispatch')]
+else:raise ValueError(group)""");p.write_text(s)

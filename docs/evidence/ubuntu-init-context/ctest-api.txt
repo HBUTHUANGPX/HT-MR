@@ -1,0 +1,64 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact
+UpdateCTestConfiguration  from :/home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/DartConfiguration.tcl
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 29
+    Start  29: emr.diffik_state_machine
+
+29: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/diffik/htmr-test-emr-step
+29: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/diffik
+29: Test timeout computed to be: 10000000
+29: Initialization accept/reject/state and base integration checks passed
+1/5 Test  #29: emr.diffik_state_machine ........................   Passed    0.00 sec
+test 31
+    Start  31: emr.integration_linux_exact_reference
+
+31: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/diffik/htmr-test-emr-integrate-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/../tests/fixtures/linux-x86_64/integrate.bin"
+31: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/diffik
+31: Test timeout computed to be: 10000000
+31: 36000 values, 0 different
+2/5 Test  #31: emr.integration_linux_exact_reference ...........   Passed    0.00 sec
+test 36
+    Start  36: emr.integration_context_linux_exact_reference
+
+36: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/diffik/htmr-test-emr-integration-context-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/whole-init/integration.bin" "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/whole-init/root-transform.bin" "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/../kinematics/fixtures"
+36: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/diffik
+36: Test timeout computed to be: 10000000
+36: stored_q values=37548 different=0
+36: fk_quaternion values=4172 different=0
+36: root_transform values=12516 different=0
+36: legacy_q values=37548 different=0
+3/5 Test  #36: emr.integration_context_linux_exact_reference ...   Passed    0.02 sec
+test 110
+    Start 110: emr.kinematics
+
+110: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/kinematics/htmr-test-emr-kinematics
+110: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/kinematics
+110: Test timeout computed to be: 10000000
+110: quaternion-base FK and all Jacobian columns verified
+4/5 Test #110: emr.kinematics ..................................   Passed    0.00 sec
+test 112
+    Start 112: emr.kinematics_linux_exact_reference
+
+112: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/kinematics/htmr-test-emr-kinematics-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures" "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures/linux-x86_64/g1_frax_100.bin"
+112: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/native/emr/kinematics
+112: Test timeout computed to be: 10000000
+112: cases=100 compared=655400 byte_mismatches=0 max_abs=0
+5/5 Test #112: emr.kinematics_linux_exact_reference ............   Passed    0.02 sec
+
+The following tests passed:
+	emr.diffik_state_machine
+	emr.integration_linux_exact_reference
+	emr.integration_context_linux_exact_reference
+	emr.kinematics
+	emr.kinematics_linux_exact_reference
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.06 sec

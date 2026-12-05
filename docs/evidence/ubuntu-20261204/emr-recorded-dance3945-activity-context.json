@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-04",
+  "native": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli/dance1_subject2.npz",
+  "native_sha256": "e45692b0981e57ec30864140838933568ae6e122230cb8ecb886fe50cd054202",
+  "reference": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/dance3945-original-q.npy",
+  "reference_sha256": "ebc7c773705f8cb53d0a031cd104b7202112b50b16fcebd15c85a86cf82e466c",
+  "shape": [
+    3945,
+    36
+  ],
+  "different_values": 0,
+  "different_frames": 0,
+  "first": null,
+  "max_abs": 0.0,
+  "nonfinite": 0,
+  "exact": true,
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "PJRT_NPROC": "32"
+  },
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-emr-body/native/emr/locomotion/htmr-emr-retarget",
+    "--motion",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+    "--body-models",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+    "--out-dir",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli"
+  ],
+  "exit_code": 0,
+  "files": {
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-emr-body/native/emr/locomotion/htmr-emr-retarget": {
+      "size": 4896648,
+      "sha256": "9da2d5c0e2c54e297032c109c6b4bcf73eae8cc2cc203859654572b7a37f730e"
+    },
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz": {
+      "size": 2652396,
+      "sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3"
+    },
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/pipeline.cpp": {
+      "size": 2387,
+      "sha256": "e395ea29a1f584bbb7273395bbf5f41c8da6c4b8d36b0cc94d4fe54047c75064"
+    }
+  },
+  "comparison": "uint64 view comparison of all float64 q elements, including signed zero"
+}

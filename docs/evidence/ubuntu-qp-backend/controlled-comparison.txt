@@ -1,0 +1,2 @@
+Eigen 3.4.0: x max delta 1.1363512908424411e-09; z max delta 1.1920928955078125e-07; 43/128 bitwise mismatches including metadata
+Isolated Eigen 3.3.4: x max delta 0; z max delta 0; 0/128 bitwise mismatches including metadata

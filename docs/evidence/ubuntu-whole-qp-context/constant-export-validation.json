@@ -1,0 +1,11 @@
+{
+  "whole_instruction_definitions": 19540,
+  "whole_differences": 0,
+  "standalone_instruction_definitions": 2114,
+  "standalone_differences": 0,
+  "comparison": "unordered name-keyed instruction definitions, excluding metadata only; original objects retained for arithmetic",
+  "whole_frozen_sha256": "db4980c1ea87e70fd5fa96ce1ede32f910f5b132c2b03c0988c1aa60e5b4f272",
+  "whole_constant_export_sha256": "94390897a3ffd65bf653f780908e686a6a1d65d14b96f0159c90d2231faef856",
+  "standalone_frozen_sha256": "c16647d577b985fb047edcafc014f5424ed30e17926b4e2fcb96eb2b0199863d",
+  "standalone_constant_export_sha256": "68f1a003a4d07cb6fda18a053f94833626192ab07f2173ee02a4cec77ad304da"
+}

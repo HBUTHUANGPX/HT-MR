@@ -1,0 +1,44 @@
+[
+  {
+    "name": "check_dataset_edge_cases",
+    "exit_code": 0,
+    "elapsed_seconds": 27.616514315013774,
+    "timing_claim": false
+  },
+  {
+    "name": "check_dataset_cli",
+    "exit_code": 0,
+    "elapsed_seconds": 57.143118052976206,
+    "timing_claim": false
+  },
+  {
+    "name": "check_training_arguments",
+    "exit_code": 0,
+    "elapsed_seconds": 2.1804840590339154,
+    "timing_claim": false
+  },
+  {
+    "name": "check_pipeline_reuse_names",
+    "exit_code": 0,
+    "elapsed_seconds": 2.850149378995411,
+    "timing_claim": false
+  },
+  {
+    "name": "check_character_arguments",
+    "exit_code": 0,
+    "elapsed_seconds": 11.232193488045596,
+    "timing_claim": false
+  },
+  {
+    "name": "check_source_cache",
+    "exit_code": 0,
+    "elapsed_seconds": 2.0217713930178434,
+    "timing_claim": false
+  },
+  {
+    "name": "check_training_schedule",
+    "exit_code": 0,
+    "elapsed_seconds": 8.201144534046762,
+    "timing_claim": false
+  }
+]

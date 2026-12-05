@@ -1,0 +1,2537 @@
+{
+  "profile": "default",
+  "PJRT_NPROC": null,
+  "NPROC": null,
+  "affinity_count": 32,
+  "jax": "0.9.1",
+  "seed": 385091,
+  "cases": 168,
+  "values": 235392,
+  "different_scalars": 0,
+  "different_bytes": 0,
+  "native_nonfinite": 0,
+  "oracle_nonfinite": 0,
+  "max_abs": 0.0,
+  "case_reports": [
+    {
+      "label": "frozen/0",
+      "shape": [
+        129,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/1",
+      "shape": [
+        129,
+        5
+      ],
+      "unaligned": false,
+      "values": 25,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/2",
+      "shape": [
+        129,
+        8
+      ],
+      "unaligned": false,
+      "values": 64,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/3",
+      "shape": [
+        129,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/4",
+      "shape": [
+        129,
+        28
+      ],
+      "unaligned": false,
+      "values": 784,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/5",
+      "shape": [
+        129,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/6",
+      "shape": [
+        129,
+        32
+      ],
+      "unaligned": false,
+      "values": 1024,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/7",
+      "shape": [
+        129,
+        33
+      ],
+      "unaligned": false,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/8",
+      "shape": [
+        129,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/9",
+      "shape": [
+        129,
+        36
+      ],
+      "unaligned": false,
+      "values": 1296,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/10",
+      "shape": [
+        129,
+        41
+      ],
+      "unaligned": false,
+      "values": 1681,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/11",
+      "shape": [
+        4,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/12",
+      "shape": [
+        16,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/13",
+      "shape": [
+        90,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/14",
+      "shape": [
+        128,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/15",
+      "shape": [
+        152,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/16",
+      "shape": [
+        257,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "frozen/17",
+      "shape": [
+        513,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        129,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        129,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        129,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        129,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        129,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        129,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        129,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        129,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        129,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        129,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        256,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        256,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        256,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        256,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        256,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        256,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        256,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        256,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        256,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        256,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        257,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        257,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        257,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        257,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        257,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        257,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        257,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        257,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        257,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        257,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        384,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        384,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        384,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        384,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        384,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        384,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        384,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        384,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        384,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        384,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        511,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        511,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        511,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        511,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        511,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        511,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        511,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        511,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        511,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        511,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        512,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        512,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        512,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        512,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        512,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        512,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        512,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        512,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        512,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        512,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        513,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        513,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        513,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        513,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        513,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        513,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        513,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        513,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        513,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        513,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        514,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        514,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        514,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        514,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        514,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        514,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        514,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        514,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        514,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        514,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        768,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        768,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        768,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        768,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        768,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        768,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        768,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        768,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        768,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        768,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1024,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1024,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1024,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1024,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1024,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1024,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1024,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1024,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1024,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1024,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1025,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1025,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1025,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1025,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1025,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1025,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1025,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1025,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        1025,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        1025,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        2049,
+        4
+      ],
+      "unaligned": false,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        2049,
+        4
+      ],
+      "unaligned": true,
+      "values": 16,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        2049,
+        16
+      ],
+      "unaligned": false,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        2049,
+        16
+      ],
+      "unaligned": true,
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        2049,
+        29
+      ],
+      "unaligned": false,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        2049,
+        29
+      ],
+      "unaligned": true,
+      "values": 841,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        2049,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        2049,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        2049,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        2049,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        4,
+        33
+      ],
+      "unaligned": false,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        4,
+        33
+      ],
+      "unaligned": true,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        4,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        4,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        4,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        4,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        16,
+        33
+      ],
+      "unaligned": false,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        16,
+        33
+      ],
+      "unaligned": true,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        16,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        16,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        16,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        16,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        64,
+        33
+      ],
+      "unaligned": false,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        64,
+        33
+      ],
+      "unaligned": true,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        64,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        64,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        64,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        64,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        90,
+        33
+      ],
+      "unaligned": false,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        90,
+        33
+      ],
+      "unaligned": true,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        90,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        90,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        90,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        90,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        128,
+        33
+      ],
+      "unaligned": false,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        128,
+        33
+      ],
+      "unaligned": true,
+      "values": 1089,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        128,
+        35
+      ],
+      "unaligned": false,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        128,
+        35
+      ],
+      "unaligned": true,
+      "values": 1225,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh",
+      "shape": [
+        128,
+        64
+      ],
+      "unaligned": false,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    },
+    {
+      "label": "fresh/unaligned",
+      "shape": [
+        128,
+        64
+      ],
+      "unaligned": true,
+      "values": 4096,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "first_mismatch": null,
+      "native_nonfinite": 0,
+      "oracle_nonfinite": 0,
+      "max_abs": 0.0
+    }
+  ]
+}

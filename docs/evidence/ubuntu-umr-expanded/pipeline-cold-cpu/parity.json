@@ -1,0 +1,13 @@
+{
+  "exact": true,
+  "files": [
+    "result.npz",
+    "dataset.npz",
+    "train/correspondence_slots_final.npz",
+    "train/correspondence_slots_latest.npz",
+    "train/checkpoint-latest.pt",
+    "train/checkpoint-final.pt"
+  ],
+  "warm_reuse_unchanged": true,
+  "scope": "256 points, 3 training epochs, up to 12 retarget frames; functional integration fixture, not full trajectory or speed"
+}

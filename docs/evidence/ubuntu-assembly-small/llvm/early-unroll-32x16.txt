@@ -1,0 +1,1694 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+remark: <unknown>:0:0: completely unrolled loop with 16 iterations
+remark: <unknown>:0:0: completely unrolled loop with 32 iterations
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_header.preheader:        ; preds = %1, %dot_general.0.inner.loop_exit
+  %multiply_dot_fusion.invar_address.dim.0.011 = phi i64 [ 0, %1 ], [ %invar.inc, %dot_general.0.inner.loop_exit ]
+  %invariant.gep = getelementptr inbounds nuw double, ptr %arg0, i64 %multiply_dot_fusion.invar_address.dim.0.011
+  br label %dot_general.0.inner.loop_body
+
+; Loop:
+dot_general.0.inner.loop_body:                    ; preds = %dot_general.0.inner.loop_header.preheader, %dot_general.0.inner.loop_body
+  %dot_general.0.inner.invar_address.010 = phi i64 [ 0, %dot_general.0.inner.loop_header.preheader ], [ %invar.inc7, %dot_general.0.inner.loop_body ]
+  %dot_acc.09 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_header.preheader ], [ %10, %dot_general.0.inner.loop_body ]
+  %2 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010
+  %3 = load double, ptr %2, align 8, !invariant.load !3, !noalias !8
+  %4 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010
+  %5 = load double, ptr %4, align 8, !invariant.load !3, !noalias !8
+  %6 = fneg double %5
+  %7 = fmul double %3, %6
+  %gep = getelementptr inbounds nuw [16 x double], ptr %invariant.gep, i64 %dot_general.0.inner.invar_address.010
+  %8 = load double, ptr %gep, align 8, !invariant.load !3, !noalias !8
+  %mul.0 = fmul double %3, %8
+  %9 = fmul double %7, %mul.0
+  %10 = fadd reassoc double %dot_acc.09, %9
+  %invar.inc7 = add nuw nsw i64 %dot_general.0.inner.invar_address.010, 1
+  %exitcond = icmp eq i64 %invar.inc7, 32
+  br i1 %exitcond, label %dot_general.0.inner.loop_exit, label %dot_general.0.inner.loop_body
+
+; Exit blocks
+dot_general.0.inner.loop_exit:                    ; preds = %dot_general.0.inner.loop_body
+  %.lcssa = phi double [ %10, %dot_general.0.inner.loop_body ]
+  %11 = getelementptr inbounds nuw double, ptr %arg3, i64 %multiply_dot_fusion.invar_address.dim.0.011
+  store double %.lcssa, ptr %11, align 8, !alias.scope !8
+  %invar.inc = add nuw nsw i64 %multiply_dot_fusion.invar_address.dim.0.011, 1
+  %12 = icmp samesign ugt i64 %multiply_dot_fusion.invar_address.dim.0.011, 14
+  br i1 %12, label %return, label %dot_general.0.inner.loop_header.preheader
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_header.preheader:        ; preds = %1, %dot_general.0.inner.loop_exit
+  %multiply_dot_fusion.invar_address.dim.0.011 = phi i64 [ 0, %1 ], [ %invar.inc, %dot_general.0.inner.loop_exit ]
+  %invariant.gep = getelementptr inbounds nuw double, ptr %arg0, i64 %multiply_dot_fusion.invar_address.dim.0.011
+  br label %dot_general.0.inner.loop_body
+
+; Loop:
+dot_general.0.inner.loop_body:                    ; preds = %dot_general.0.inner.loop_header.preheader, %dot_general.0.inner.loop_body
+  %dot_general.0.inner.invar_address.010 = phi i64 [ 0, %dot_general.0.inner.loop_header.preheader ], [ %invar.inc7, %dot_general.0.inner.loop_body ]
+  %dot_acc.09 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_header.preheader ], [ %10, %dot_general.0.inner.loop_body ]
+  %2 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010
+  %3 = load double, ptr %2, align 8, !invariant.load !3, !noalias !8
+  %4 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010
+  %5 = load double, ptr %4, align 8, !invariant.load !3, !noalias !8
+  %6 = fneg double %5
+  %7 = fmul double %3, %6
+  %gep = getelementptr inbounds nuw [16 x double], ptr %invariant.gep, i64 %dot_general.0.inner.invar_address.010
+  %8 = load double, ptr %gep, align 8, !invariant.load !3, !noalias !8
+  %mul.0 = fmul double %3, %8
+  %9 = fmul double %7, %mul.0
+  %10 = fadd reassoc double %dot_acc.09, %9
+  %invar.inc7 = add nuw nsw i64 %dot_general.0.inner.invar_address.010, 1
+  %exitcond = icmp eq i64 %invar.inc7, 32
+  br i1 %exitcond, label %dot_general.0.inner.loop_exit, label %dot_general.0.inner.loop_body
+
+; Exit blocks
+dot_general.0.inner.loop_exit:                    ; preds = %dot_general.0.inner.loop_body
+  %.lcssa = phi double [ %10, %dot_general.0.inner.loop_body ]
+  %11 = getelementptr inbounds nuw double, ptr %arg3, i64 %multiply_dot_fusion.invar_address.dim.0.011
+  store double %.lcssa, ptr %11, align 8, !alias.scope !8
+  %invar.inc = add nuw nsw i64 %multiply_dot_fusion.invar_address.dim.0.011, 1
+  %12 = icmp samesign ugt i64 %multiply_dot_fusion.invar_address.dim.0.011, 14
+  br i1 %12, label %return, label %dot_general.0.inner.loop_header.preheader
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_header.preheader in function multiply_dot_fusion ***
+
+; Preheader:
+  %args_gep = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %args = load ptr, ptr %args_gep, align 8
+  %arg0 = load ptr, ptr %args, align 8, !invariant.load !3, !dereferenceable !4, !align !5
+  %arg1_gep = getelementptr i8, ptr %args, i64 16
+  %arg1 = load ptr, ptr %arg1_gep, align 8, !invariant.load !3, !dereferenceable !6, !align !5
+  %arg2_gep = getelementptr i8, ptr %args, i64 32
+  %arg2 = load ptr, ptr %arg2_gep, align 8, !invariant.load !3, !dereferenceable !6, !align !5
+  %arg3_gep = getelementptr i8, ptr %args, i64 48
+  %arg3 = load ptr, ptr %arg3_gep, align 8, !invariant.load !3, !dereferenceable !7, !align !5
+  br label %dot_general.0.inner.loop_header.preheader
+
+; Loop:
+dot_general.0.inner.loop_header.preheader:        ; preds = %1, %dot_general.0.inner.loop_exit
+  %multiply_dot_fusion.invar_address.dim.0.011 = phi i64 [ 0, %1 ], [ %invar.inc, %dot_general.0.inner.loop_exit ]
+  %invariant.gep = getelementptr inbounds nuw double, ptr %arg0, i64 %multiply_dot_fusion.invar_address.dim.0.011
+  br label %dot_general.0.inner.loop_body
+
+dot_general.0.inner.loop_body:                    ; preds = %dot_general.0.inner.loop_header.preheader, %dot_general.0.inner.loop_body
+  %dot_general.0.inner.invar_address.010 = phi i64 [ 0, %dot_general.0.inner.loop_header.preheader ], [ %invar.inc7, %dot_general.0.inner.loop_body ]
+  %dot_acc.09 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_header.preheader ], [ %10, %dot_general.0.inner.loop_body ]
+  %2 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010
+  %3 = load double, ptr %2, align 8, !invariant.load !3, !noalias !8
+  %4 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010
+  %5 = load double, ptr %4, align 8, !invariant.load !3, !noalias !8
+  %6 = fneg double %5
+  %7 = fmul double %3, %6
+  %gep = getelementptr inbounds nuw [16 x double], ptr %invariant.gep, i64 %dot_general.0.inner.invar_address.010
+  %8 = load double, ptr %gep, align 8, !invariant.load !3, !noalias !8
+  %mul.0 = fmul double %3, %8
+  %9 = fmul double %7, %mul.0
+  %10 = fadd reassoc double %dot_acc.09, %9
+  %invar.inc7 = add nuw nsw i64 %dot_general.0.inner.invar_address.010, 1
+  %exitcond = icmp eq i64 %invar.inc7, 32
+  br i1 %exitcond, label %dot_general.0.inner.loop_exit, label %dot_general.0.inner.loop_body
+
+dot_general.0.inner.loop_exit:                    ; preds = %dot_general.0.inner.loop_body
+  %.lcssa = phi double [ %10, %dot_general.0.inner.loop_body ]
+  %11 = getelementptr inbounds nuw double, ptr %arg3, i64 %multiply_dot_fusion.invar_address.dim.0.011
+  store double %.lcssa, ptr %11, align 8, !alias.scope !8
+  %invar.inc = add nuw nsw i64 %multiply_dot_fusion.invar_address.dim.0.011, 1
+  %exitcond12 = icmp eq i64 %invar.inc, 16
+  br i1 %exitcond12, label %return, label %dot_general.0.inner.loop_header.preheader
+
+; Exit blocks
+return:                                           ; preds = %dot_general.0.inner.loop_exit
+  ret ptr null
+remark: <unknown>:0:0: completely unrolled loop with 16 iterations
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_header.preheader in function multiply_dot_fusion (invalidated) ***
+; Function Attrs: uwtable
+define ptr @multiply_dot_fusion(ptr readonly captures(none) %0) local_unnamed_addr #0 {
+  %args_gep = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %args = load ptr, ptr %args_gep, align 8
+  %arg0 = load ptr, ptr %args, align 8, !invariant.load !3, !dereferenceable !4, !align !5
+  %arg1_gep = getelementptr i8, ptr %args, i64 16
+  %arg1 = load ptr, ptr %arg1_gep, align 8, !invariant.load !3, !dereferenceable !6, !align !5
+  %arg2_gep = getelementptr i8, ptr %args, i64 32
+  %arg2 = load ptr, ptr %arg2_gep, align 8, !invariant.load !3, !dereferenceable !6, !align !5
+  %arg3_gep = getelementptr i8, ptr %args, i64 48
+  %arg3 = load ptr, ptr %arg3_gep, align 8, !invariant.load !3, !dereferenceable !7, !align !5
+  br label %dot_general.0.inner.loop_header.preheader
+
+dot_general.0.inner.loop_header.preheader:        ; preds = %1
+  br label %dot_general.0.inner.loop_body
+
+dot_general.0.inner.loop_body:                    ; preds = %dot_general.0.inner.loop_header.preheader, %dot_general.0.inner.loop_body
+  %dot_general.0.inner.invar_address.010 = phi i64 [ 0, %dot_general.0.inner.loop_header.preheader ], [ %invar.inc7, %dot_general.0.inner.loop_body ]
+  %dot_acc.09 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_header.preheader ], [ %10, %dot_general.0.inner.loop_body ]
+  %2 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010
+  %3 = load double, ptr %2, align 8, !invariant.load !3, !noalias !8
+  %4 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010
+  %5 = load double, ptr %4, align 8, !invariant.load !3, !noalias !8
+  %6 = fneg double %5
+  %7 = fmul double %3, %6
+  %gep = getelementptr inbounds nuw [16 x double], ptr %arg0, i64 %dot_general.0.inner.invar_address.010
+  %8 = load double, ptr %gep, align 8, !invariant.load !3, !noalias !8
+  %mul.0 = fmul double %3, %8
+  %9 = fmul double %7, %mul.0
+  %10 = fadd reassoc double %dot_acc.09, %9
+  %invar.inc7 = add nuw nsw i64 %dot_general.0.inner.invar_address.010, 1
+  %exitcond = icmp eq i64 %invar.inc7, 32
+  br i1 %exitcond, label %dot_general.0.inner.loop_exit, label %dot_general.0.inner.loop_body
+
+dot_general.0.inner.loop_exit:                    ; preds = %dot_general.0.inner.loop_body
+  %.lcssa = phi double [ %10, %dot_general.0.inner.loop_body ]
+  store double %.lcssa, ptr %arg3, align 8, !alias.scope !8
+  %invariant.gep.1 = getelementptr inbounds nuw double, ptr %arg0, i64 1
+  br label %dot_general.0.inner.loop_body.1
+
+dot_general.0.inner.loop_body.1:                  ; preds = %dot_general.0.inner.loop_body.1, %dot_general.0.inner.loop_exit
+  %dot_general.0.inner.invar_address.010.1 = phi i64 [ 0, %dot_general.0.inner.loop_exit ], [ %invar.inc7.1, %dot_general.0.inner.loop_body.1 ]
+  %dot_acc.09.1 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit ], [ %19, %dot_general.0.inner.loop_body.1 ]
+  %11 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.1
+  %12 = load double, ptr %11, align 8, !invariant.load !3, !noalias !8
+  %13 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.1
+  %14 = load double, ptr %13, align 8, !invariant.load !3, !noalias !8
+  %15 = fneg double %14
+  %16 = fmul double %12, %15
+  %gep.1 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.1, i64 %dot_general.0.inner.invar_address.010.1
+  %17 = load double, ptr %gep.1, align 8, !invariant.load !3, !noalias !8
+  %mul.0.1 = fmul double %12, %17
+  %18 = fmul double %16, %mul.0.1
+  %19 = fadd reassoc double %dot_acc.09.1, %18
+  %invar.inc7.1 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.1, 1
+  %exitcond.1 = icmp eq i64 %invar.inc7.1, 32
+  br i1 %exitcond.1, label %dot_general.0.inner.loop_exit.1, label %dot_general.0.inner.loop_body.1
+
+dot_general.0.inner.loop_exit.1:                  ; preds = %dot_general.0.inner.loop_body.1
+  %.lcssa.1 = phi double [ %19, %dot_general.0.inner.loop_body.1 ]
+  %20 = getelementptr inbounds nuw double, ptr %arg3, i64 1
+  store double %.lcssa.1, ptr %20, align 8, !alias.scope !8
+  %invariant.gep.2 = getelementptr inbounds nuw double, ptr %arg0, i64 2
+  br label %dot_general.0.inner.loop_body.2
+
+dot_general.0.inner.loop_body.2:                  ; preds = %dot_general.0.inner.loop_body.2, %dot_general.0.inner.loop_exit.1
+  %dot_general.0.inner.invar_address.010.2 = phi i64 [ 0, %dot_general.0.inner.loop_exit.1 ], [ %invar.inc7.2, %dot_general.0.inner.loop_body.2 ]
+  %dot_acc.09.2 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.1 ], [ %29, %dot_general.0.inner.loop_body.2 ]
+  %21 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.2
+  %22 = load double, ptr %21, align 8, !invariant.load !3, !noalias !8
+  %23 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.2
+  %24 = load double, ptr %23, align 8, !invariant.load !3, !noalias !8
+  %25 = fneg double %24
+  %26 = fmul double %22, %25
+  %gep.2 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.2, i64 %dot_general.0.inner.invar_address.010.2
+  %27 = load double, ptr %gep.2, align 8, !invariant.load !3, !noalias !8
+  %mul.0.2 = fmul double %22, %27
+  %28 = fmul double %26, %mul.0.2
+  %29 = fadd reassoc double %dot_acc.09.2, %28
+  %invar.inc7.2 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.2, 1
+  %exitcond.2 = icmp eq i64 %invar.inc7.2, 32
+  br i1 %exitcond.2, label %dot_general.0.inner.loop_exit.2, label %dot_general.0.inner.loop_body.2
+
+dot_general.0.inner.loop_exit.2:                  ; preds = %dot_general.0.inner.loop_body.2
+  %.lcssa.2 = phi double [ %29, %dot_general.0.inner.loop_body.2 ]
+  %30 = getelementptr inbounds nuw double, ptr %arg3, i64 2
+  store double %.lcssa.2, ptr %30, align 8, !alias.scope !8
+  %invariant.gep.3 = getelementptr inbounds nuw double, ptr %arg0, i64 3
+  br label %dot_general.0.inner.loop_body.3
+
+dot_general.0.inner.loop_body.3:                  ; preds = %dot_general.0.inner.loop_body.3, %dot_general.0.inner.loop_exit.2
+  %dot_general.0.inner.invar_address.010.3 = phi i64 [ 0, %dot_general.0.inner.loop_exit.2 ], [ %invar.inc7.3, %dot_general.0.inner.loop_body.3 ]
+  %dot_acc.09.3 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.2 ], [ %39, %dot_general.0.inner.loop_body.3 ]
+  %31 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.3
+  %32 = load double, ptr %31, align 8, !invariant.load !3, !noalias !8
+  %33 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.3
+  %34 = load double, ptr %33, align 8, !invariant.load !3, !noalias !8
+  %35 = fneg double %34
+  %36 = fmul double %32, %35
+  %gep.3 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.3, i64 %dot_general.0.inner.invar_address.010.3
+  %37 = load double, ptr %gep.3, align 8, !invariant.load !3, !noalias !8
+  %mul.0.3 = fmul double %32, %37
+  %38 = fmul double %36, %mul.0.3
+  %39 = fadd reassoc double %dot_acc.09.3, %38
+  %invar.inc7.3 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.3, 1
+  %exitcond.3 = icmp eq i64 %invar.inc7.3, 32
+  br i1 %exitcond.3, label %dot_general.0.inner.loop_exit.3, label %dot_general.0.inner.loop_body.3
+
+dot_general.0.inner.loop_exit.3:                  ; preds = %dot_general.0.inner.loop_body.3
+  %.lcssa.3 = phi double [ %39, %dot_general.0.inner.loop_body.3 ]
+  %40 = getelementptr inbounds nuw double, ptr %arg3, i64 3
+  store double %.lcssa.3, ptr %40, align 8, !alias.scope !8
+  %invariant.gep.4 = getelementptr inbounds nuw double, ptr %arg0, i64 4
+  br label %dot_general.0.inner.loop_body.4
+
+dot_general.0.inner.loop_body.4:                  ; preds = %dot_general.0.inner.loop_body.4, %dot_general.0.inner.loop_exit.3
+  %dot_general.0.inner.invar_address.010.4 = phi i64 [ 0, %dot_general.0.inner.loop_exit.3 ], [ %invar.inc7.4, %dot_general.0.inner.loop_body.4 ]
+  %dot_acc.09.4 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.3 ], [ %49, %dot_general.0.inner.loop_body.4 ]
+  %41 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.4
+  %42 = load double, ptr %41, align 8, !invariant.load !3, !noalias !8
+  %43 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.4
+  %44 = load double, ptr %43, align 8, !invariant.load !3, !noalias !8
+  %45 = fneg double %44
+  %46 = fmul double %42, %45
+  %gep.4 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.4, i64 %dot_general.0.inner.invar_address.010.4
+  %47 = load double, ptr %gep.4, align 8, !invariant.load !3, !noalias !8
+  %mul.0.4 = fmul double %42, %47
+  %48 = fmul double %46, %mul.0.4
+  %49 = fadd reassoc double %dot_acc.09.4, %48
+  %invar.inc7.4 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.4, 1
+  %exitcond.4 = icmp eq i64 %invar.inc7.4, 32
+  br i1 %exitcond.4, label %dot_general.0.inner.loop_exit.4, label %dot_general.0.inner.loop_body.4
+
+dot_general.0.inner.loop_exit.4:                  ; preds = %dot_general.0.inner.loop_body.4
+  %.lcssa.4 = phi double [ %49, %dot_general.0.inner.loop_body.4 ]
+  %50 = getelementptr inbounds nuw double, ptr %arg3, i64 4
+  store double %.lcssa.4, ptr %50, align 8, !alias.scope !8
+  %invariant.gep.5 = getelementptr inbounds nuw double, ptr %arg0, i64 5
+  br label %dot_general.0.inner.loop_body.5
+
+dot_general.0.inner.loop_body.5:                  ; preds = %dot_general.0.inner.loop_body.5, %dot_general.0.inner.loop_exit.4
+  %dot_general.0.inner.invar_address.010.5 = phi i64 [ 0, %dot_general.0.inner.loop_exit.4 ], [ %invar.inc7.5, %dot_general.0.inner.loop_body.5 ]
+  %dot_acc.09.5 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.4 ], [ %59, %dot_general.0.inner.loop_body.5 ]
+  %51 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.5
+  %52 = load double, ptr %51, align 8, !invariant.load !3, !noalias !8
+  %53 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.5
+  %54 = load double, ptr %53, align 8, !invariant.load !3, !noalias !8
+  %55 = fneg double %54
+  %56 = fmul double %52, %55
+  %gep.5 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.5, i64 %dot_general.0.inner.invar_address.010.5
+  %57 = load double, ptr %gep.5, align 8, !invariant.load !3, !noalias !8
+  %mul.0.5 = fmul double %52, %57
+  %58 = fmul double %56, %mul.0.5
+  %59 = fadd reassoc double %dot_acc.09.5, %58
+  %invar.inc7.5 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.5, 1
+  %exitcond.5 = icmp eq i64 %invar.inc7.5, 32
+  br i1 %exitcond.5, label %dot_general.0.inner.loop_exit.5, label %dot_general.0.inner.loop_body.5
+
+dot_general.0.inner.loop_exit.5:                  ; preds = %dot_general.0.inner.loop_body.5
+  %.lcssa.5 = phi double [ %59, %dot_general.0.inner.loop_body.5 ]
+  %60 = getelementptr inbounds nuw double, ptr %arg3, i64 5
+  store double %.lcssa.5, ptr %60, align 8, !alias.scope !8
+  %invariant.gep.6 = getelementptr inbounds nuw double, ptr %arg0, i64 6
+  br label %dot_general.0.inner.loop_body.6
+
+dot_general.0.inner.loop_body.6:                  ; preds = %dot_general.0.inner.loop_body.6, %dot_general.0.inner.loop_exit.5
+  %dot_general.0.inner.invar_address.010.6 = phi i64 [ 0, %dot_general.0.inner.loop_exit.5 ], [ %invar.inc7.6, %dot_general.0.inner.loop_body.6 ]
+  %dot_acc.09.6 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.5 ], [ %69, %dot_general.0.inner.loop_body.6 ]
+  %61 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.6
+  %62 = load double, ptr %61, align 8, !invariant.load !3, !noalias !8
+  %63 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.6
+  %64 = load double, ptr %63, align 8, !invariant.load !3, !noalias !8
+  %65 = fneg double %64
+  %66 = fmul double %62, %65
+  %gep.6 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.6, i64 %dot_general.0.inner.invar_address.010.6
+  %67 = load double, ptr %gep.6, align 8, !invariant.load !3, !noalias !8
+  %mul.0.6 = fmul double %62, %67
+  %68 = fmul double %66, %mul.0.6
+  %69 = fadd reassoc double %dot_acc.09.6, %68
+  %invar.inc7.6 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.6, 1
+  %exitcond.6 = icmp eq i64 %invar.inc7.6, 32
+  br i1 %exitcond.6, label %dot_general.0.inner.loop_exit.6, label %dot_general.0.inner.loop_body.6
+
+dot_general.0.inner.loop_exit.6:                  ; preds = %dot_general.0.inner.loop_body.6
+  %.lcssa.6 = phi double [ %69, %dot_general.0.inner.loop_body.6 ]
+  %70 = getelementptr inbounds nuw double, ptr %arg3, i64 6
+  store double %.lcssa.6, ptr %70, align 8, !alias.scope !8
+  %invariant.gep.7 = getelementptr inbounds nuw double, ptr %arg0, i64 7
+  br label %dot_general.0.inner.loop_body.7
+
+dot_general.0.inner.loop_body.7:                  ; preds = %dot_general.0.inner.loop_body.7, %dot_general.0.inner.loop_exit.6
+  %dot_general.0.inner.invar_address.010.7 = phi i64 [ 0, %dot_general.0.inner.loop_exit.6 ], [ %invar.inc7.7, %dot_general.0.inner.loop_body.7 ]
+  %dot_acc.09.7 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.6 ], [ %79, %dot_general.0.inner.loop_body.7 ]
+  %71 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.7
+  %72 = load double, ptr %71, align 8, !invariant.load !3, !noalias !8
+  %73 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.7
+  %74 = load double, ptr %73, align 8, !invariant.load !3, !noalias !8
+  %75 = fneg double %74
+  %76 = fmul double %72, %75
+  %gep.7 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.7, i64 %dot_general.0.inner.invar_address.010.7
+  %77 = load double, ptr %gep.7, align 8, !invariant.load !3, !noalias !8
+  %mul.0.7 = fmul double %72, %77
+  %78 = fmul double %76, %mul.0.7
+  %79 = fadd reassoc double %dot_acc.09.7, %78
+  %invar.inc7.7 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.7, 1
+  %exitcond.7 = icmp eq i64 %invar.inc7.7, 32
+  br i1 %exitcond.7, label %dot_general.0.inner.loop_exit.7, label %dot_general.0.inner.loop_body.7
+
+dot_general.0.inner.loop_exit.7:                  ; preds = %dot_general.0.inner.loop_body.7
+  %.lcssa.7 = phi double [ %79, %dot_general.0.inner.loop_body.7 ]
+  %80 = getelementptr inbounds nuw double, ptr %arg3, i64 7
+  store double %.lcssa.7, ptr %80, align 8, !alias.scope !8
+  %invariant.gep.8 = getelementptr inbounds nuw double, ptr %arg0, i64 8
+  br label %dot_general.0.inner.loop_body.8
+
+dot_general.0.inner.loop_body.8:                  ; preds = %dot_general.0.inner.loop_body.8, %dot_general.0.inner.loop_exit.7
+  %dot_general.0.inner.invar_address.010.8 = phi i64 [ 0, %dot_general.0.inner.loop_exit.7 ], [ %invar.inc7.8, %dot_general.0.inner.loop_body.8 ]
+  %dot_acc.09.8 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.7 ], [ %89, %dot_general.0.inner.loop_body.8 ]
+  %81 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.8
+  %82 = load double, ptr %81, align 8, !invariant.load !3, !noalias !8
+  %83 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.8
+  %84 = load double, ptr %83, align 8, !invariant.load !3, !noalias !8
+  %85 = fneg double %84
+  %86 = fmul double %82, %85
+  %gep.8 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.8, i64 %dot_general.0.inner.invar_address.010.8
+  %87 = load double, ptr %gep.8, align 8, !invariant.load !3, !noalias !8
+  %mul.0.8 = fmul double %82, %87
+  %88 = fmul double %86, %mul.0.8
+  %89 = fadd reassoc double %dot_acc.09.8, %88
+  %invar.inc7.8 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.8, 1
+  %exitcond.8 = icmp eq i64 %invar.inc7.8, 32
+  br i1 %exitcond.8, label %dot_general.0.inner.loop_exit.8, label %dot_general.0.inner.loop_body.8
+
+dot_general.0.inner.loop_exit.8:                  ; preds = %dot_general.0.inner.loop_body.8
+  %.lcssa.8 = phi double [ %89, %dot_general.0.inner.loop_body.8 ]
+  %90 = getelementptr inbounds nuw double, ptr %arg3, i64 8
+  store double %.lcssa.8, ptr %90, align 8, !alias.scope !8
+  %invariant.gep.9 = getelementptr inbounds nuw double, ptr %arg0, i64 9
+  br label %dot_general.0.inner.loop_body.9
+
+dot_general.0.inner.loop_body.9:                  ; preds = %dot_general.0.inner.loop_body.9, %dot_general.0.inner.loop_exit.8
+  %dot_general.0.inner.invar_address.010.9 = phi i64 [ 0, %dot_general.0.inner.loop_exit.8 ], [ %invar.inc7.9, %dot_general.0.inner.loop_body.9 ]
+  %dot_acc.09.9 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.8 ], [ %99, %dot_general.0.inner.loop_body.9 ]
+  %91 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.9
+  %92 = load double, ptr %91, align 8, !invariant.load !3, !noalias !8
+  %93 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.9
+  %94 = load double, ptr %93, align 8, !invariant.load !3, !noalias !8
+  %95 = fneg double %94
+  %96 = fmul double %92, %95
+  %gep.9 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.9, i64 %dot_general.0.inner.invar_address.010.9
+  %97 = load double, ptr %gep.9, align 8, !invariant.load !3, !noalias !8
+  %mul.0.9 = fmul double %92, %97
+  %98 = fmul double %96, %mul.0.9
+  %99 = fadd reassoc double %dot_acc.09.9, %98
+  %invar.inc7.9 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.9, 1
+  %exitcond.9 = icmp eq i64 %invar.inc7.9, 32
+  br i1 %exitcond.9, label %dot_general.0.inner.loop_exit.9, label %dot_general.0.inner.loop_body.9
+
+dot_general.0.inner.loop_exit.9:                  ; preds = %dot_general.0.inner.loop_body.9
+  %.lcssa.9 = phi double [ %99, %dot_general.0.inner.loop_body.9 ]
+  %100 = getelementptr inbounds nuw double, ptr %arg3, i64 9
+  store double %.lcssa.9, ptr %100, align 8, !alias.scope !8
+  %invariant.gep.10 = getelementptr inbounds nuw double, ptr %arg0, i64 10
+  br label %dot_general.0.inner.loop_body.10
+
+dot_general.0.inner.loop_body.10:                 ; preds = %dot_general.0.inner.loop_body.10, %dot_general.0.inner.loop_exit.9
+  %dot_general.0.inner.invar_address.010.10 = phi i64 [ 0, %dot_general.0.inner.loop_exit.9 ], [ %invar.inc7.10, %dot_general.0.inner.loop_body.10 ]
+  %dot_acc.09.10 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.9 ], [ %109, %dot_general.0.inner.loop_body.10 ]
+  %101 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.10
+  %102 = load double, ptr %101, align 8, !invariant.load !3, !noalias !8
+  %103 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.10
+  %104 = load double, ptr %103, align 8, !invariant.load !3, !noalias !8
+  %105 = fneg double %104
+  %106 = fmul double %102, %105
+  %gep.10 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.10, i64 %dot_general.0.inner.invar_address.010.10
+  %107 = load double, ptr %gep.10, align 8, !invariant.load !3, !noalias !8
+  %mul.0.10 = fmul double %102, %107
+  %108 = fmul double %106, %mul.0.10
+  %109 = fadd reassoc double %dot_acc.09.10, %108
+  %invar.inc7.10 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.10, 1
+  %exitcond.10 = icmp eq i64 %invar.inc7.10, 32
+  br i1 %exitcond.10, label %dot_general.0.inner.loop_exit.10, label %dot_general.0.inner.loop_body.10
+
+dot_general.0.inner.loop_exit.10:                 ; preds = %dot_general.0.inner.loop_body.10
+  %.lcssa.10 = phi double [ %109, %dot_general.0.inner.loop_body.10 ]
+  %110 = getelementptr inbounds nuw double, ptr %arg3, i64 10
+  store double %.lcssa.10, ptr %110, align 8, !alias.scope !8
+  %invariant.gep.11 = getelementptr inbounds nuw double, ptr %arg0, i64 11
+  br label %dot_general.0.inner.loop_body.11
+
+dot_general.0.inner.loop_body.11:                 ; preds = %dot_general.0.inner.loop_body.11, %dot_general.0.inner.loop_exit.10
+  %dot_general.0.inner.invar_address.010.11 = phi i64 [ 0, %dot_general.0.inner.loop_exit.10 ], [ %invar.inc7.11, %dot_general.0.inner.loop_body.11 ]
+  %dot_acc.09.11 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.10 ], [ %119, %dot_general.0.inner.loop_body.11 ]
+  %111 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.11
+  %112 = load double, ptr %111, align 8, !invariant.load !3, !noalias !8
+  %113 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.11
+  %114 = load double, ptr %113, align 8, !invariant.load !3, !noalias !8
+  %115 = fneg double %114
+  %116 = fmul double %112, %115
+  %gep.11 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.11, i64 %dot_general.0.inner.invar_address.010.11
+  %117 = load double, ptr %gep.11, align 8, !invariant.load !3, !noalias !8
+  %mul.0.11 = fmul double %112, %117
+  %118 = fmul double %116, %mul.0.11
+  %119 = fadd reassoc double %dot_acc.09.11, %118
+  %invar.inc7.11 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.11, 1
+  %exitcond.11 = icmp eq i64 %invar.inc7.11, 32
+  br i1 %exitcond.11, label %dot_general.0.inner.loop_exit.11, label %dot_general.0.inner.loop_body.11
+
+dot_general.0.inner.loop_exit.11:                 ; preds = %dot_general.0.inner.loop_body.11
+  %.lcssa.11 = phi double [ %119, %dot_general.0.inner.loop_body.11 ]
+  %120 = getelementptr inbounds nuw double, ptr %arg3, i64 11
+  store double %.lcssa.11, ptr %120, align 8, !alias.scope !8
+  %invariant.gep.12 = getelementptr inbounds nuw double, ptr %arg0, i64 12
+  br label %dot_general.0.inner.loop_body.12
+
+dot_general.0.inner.loop_body.12:                 ; preds = %dot_general.0.inner.loop_body.12, %dot_general.0.inner.loop_exit.11
+  %dot_general.0.inner.invar_address.010.12 = phi i64 [ 0, %dot_general.0.inner.loop_exit.11 ], [ %invar.inc7.12, %dot_general.0.inner.loop_body.12 ]
+  %dot_acc.09.12 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.11 ], [ %129, %dot_general.0.inner.loop_body.12 ]
+  %121 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.12
+  %122 = load double, ptr %121, align 8, !invariant.load !3, !noalias !8
+  %123 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.12
+  %124 = load double, ptr %123, align 8, !invariant.load !3, !noalias !8
+  %125 = fneg double %124
+  %126 = fmul double %122, %125
+  %gep.12 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.12, i64 %dot_general.0.inner.invar_address.010.12
+  %127 = load double, ptr %gep.12, align 8, !invariant.load !3, !noalias !8
+  %mul.0.12 = fmul double %122, %127
+  %128 = fmul double %126, %mul.0.12
+  %129 = fadd reassoc double %dot_acc.09.12, %128
+  %invar.inc7.12 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.12, 1
+  %exitcond.12 = icmp eq i64 %invar.inc7.12, 32
+  br i1 %exitcond.12, label %dot_general.0.inner.loop_exit.12, label %dot_general.0.inner.loop_body.12
+
+dot_general.0.inner.loop_exit.12:                 ; preds = %dot_general.0.inner.loop_body.12
+  %.lcssa.12 = phi double [ %129, %dot_general.0.inner.loop_body.12 ]
+  %130 = getelementptr inbounds nuw double, ptr %arg3, i64 12
+  store double %.lcssa.12, ptr %130, align 8, !alias.scope !8
+  %invariant.gep.13 = getelementptr inbounds nuw double, ptr %arg0, i64 13
+  br label %dot_general.0.inner.loop_body.13
+
+dot_general.0.inner.loop_body.13:                 ; preds = %dot_general.0.inner.loop_body.13, %dot_general.0.inner.loop_exit.12
+  %dot_general.0.inner.invar_address.010.13 = phi i64 [ 0, %dot_general.0.inner.loop_exit.12 ], [ %invar.inc7.13, %dot_general.0.inner.loop_body.13 ]
+  %dot_acc.09.13 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.12 ], [ %139, %dot_general.0.inner.loop_body.13 ]
+  %131 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.13
+  %132 = load double, ptr %131, align 8, !invariant.load !3, !noalias !8
+  %133 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.13
+  %134 = load double, ptr %133, align 8, !invariant.load !3, !noalias !8
+  %135 = fneg double %134
+  %136 = fmul double %132, %135
+  %gep.13 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.13, i64 %dot_general.0.inner.invar_address.010.13
+  %137 = load double, ptr %gep.13, align 8, !invariant.load !3, !noalias !8
+  %mul.0.13 = fmul double %132, %137
+  %138 = fmul double %136, %mul.0.13
+  %139 = fadd reassoc double %dot_acc.09.13, %138
+  %invar.inc7.13 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.13, 1
+  %exitcond.13 = icmp eq i64 %invar.inc7.13, 32
+  br i1 %exitcond.13, label %dot_general.0.inner.loop_exit.13, label %dot_general.0.inner.loop_body.13
+
+dot_general.0.inner.loop_exit.13:                 ; preds = %dot_general.0.inner.loop_body.13
+  %.lcssa.13 = phi double [ %139, %dot_general.0.inner.loop_body.13 ]
+  %140 = getelementptr inbounds nuw double, ptr %arg3, i64 13
+  store double %.lcssa.13, ptr %140, align 8, !alias.scope !8
+  %invariant.gep.14 = getelementptr inbounds nuw double, ptr %arg0, i64 14
+  br label %dot_general.0.inner.loop_body.14
+
+dot_general.0.inner.loop_body.14:                 ; preds = %dot_general.0.inner.loop_body.14, %dot_general.0.inner.loop_exit.13
+  %dot_general.0.inner.invar_address.010.14 = phi i64 [ 0, %dot_general.0.inner.loop_exit.13 ], [ %invar.inc7.14, %dot_general.0.inner.loop_body.14 ]
+  %dot_acc.09.14 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.13 ], [ %149, %dot_general.0.inner.loop_body.14 ]
+  %141 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.14
+  %142 = load double, ptr %141, align 8, !invariant.load !3, !noalias !8
+  %143 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.14
+  %144 = load double, ptr %143, align 8, !invariant.load !3, !noalias !8
+  %145 = fneg double %144
+  %146 = fmul double %142, %145
+  %gep.14 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.14, i64 %dot_general.0.inner.invar_address.010.14
+  %147 = load double, ptr %gep.14, align 8, !invariant.load !3, !noalias !8
+  %mul.0.14 = fmul double %142, %147
+  %148 = fmul double %146, %mul.0.14
+  %149 = fadd reassoc double %dot_acc.09.14, %148
+  %invar.inc7.14 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.14, 1
+  %exitcond.14 = icmp eq i64 %invar.inc7.14, 32
+  br i1 %exitcond.14, label %dot_general.0.inner.loop_exit.14, label %dot_general.0.inner.loop_body.14
+
+dot_general.0.inner.loop_exit.14:                 ; preds = %dot_general.0.inner.loop_body.14
+  %.lcssa.14 = phi double [ %149, %dot_general.0.inner.loop_body.14 ]
+  %150 = getelementptr inbounds nuw double, ptr %arg3, i64 14
+  store double %.lcssa.14, ptr %150, align 8, !alias.scope !8
+  %invariant.gep.15 = getelementptr inbounds nuw double, ptr %arg0, i64 15
+  br label %dot_general.0.inner.loop_body.15
+
+dot_general.0.inner.loop_body.15:                 ; preds = %dot_general.0.inner.loop_body.15, %dot_general.0.inner.loop_exit.14
+  %dot_general.0.inner.invar_address.010.15 = phi i64 [ 0, %dot_general.0.inner.loop_exit.14 ], [ %invar.inc7.15, %dot_general.0.inner.loop_body.15 ]
+  %dot_acc.09.15 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.14 ], [ %159, %dot_general.0.inner.loop_body.15 ]
+  %151 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.15
+  %152 = load double, ptr %151, align 8, !invariant.load !3, !noalias !8
+  %153 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.15
+  %154 = load double, ptr %153, align 8, !invariant.load !3, !noalias !8
+  %155 = fneg double %154
+  %156 = fmul double %152, %155
+  %gep.15 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.15, i64 %dot_general.0.inner.invar_address.010.15
+  %157 = load double, ptr %gep.15, align 8, !invariant.load !3, !noalias !8
+  %mul.0.15 = fmul double %152, %157
+  %158 = fmul double %156, %mul.0.15
+  %159 = fadd reassoc double %dot_acc.09.15, %158
+  %invar.inc7.15 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.15, 1
+  %exitcond.15 = icmp eq i64 %invar.inc7.15, 32
+  br i1 %exitcond.15, label %dot_general.0.inner.loop_exit.15, label %dot_general.0.inner.loop_body.15
+
+dot_general.0.inner.loop_exit.15:                 ; preds = %dot_general.0.inner.loop_body.15
+  %.lcssa.15 = phi double [ %159, %dot_general.0.inner.loop_body.15 ]
+  %160 = getelementptr inbounds nuw double, ptr %arg3, i64 15
+  store double %.lcssa.15, ptr %160, align 8, !alias.scope !8
+  ret ptr null
+}
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.15 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.14:                 ; preds = %dot_general.0.inner.loop_body.14
+  %.lcssa.14 = phi double [ %149, %dot_general.0.inner.loop_body.14 ]
+  %150 = getelementptr inbounds nuw double, ptr %arg3, i64 14
+  store double %.lcssa.14, ptr %150, align 8, !alias.scope !8
+  %invariant.gep.15 = getelementptr inbounds nuw double, ptr %arg0, i64 15
+  br label %dot_general.0.inner.loop_body.15
+
+; Loop:
+dot_general.0.inner.loop_body.15:                 ; preds = %dot_general.0.inner.loop_body.15, %dot_general.0.inner.loop_exit.14
+  %dot_general.0.inner.invar_address.010.15 = phi i64 [ 0, %dot_general.0.inner.loop_exit.14 ], [ %invar.inc7.15, %dot_general.0.inner.loop_body.15 ]
+  %dot_acc.09.15 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.14 ], [ %159, %dot_general.0.inner.loop_body.15 ]
+  %151 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.15
+  %152 = load double, ptr %151, align 8, !invariant.load !3, !noalias !8
+  %153 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.15
+  %154 = load double, ptr %153, align 8, !invariant.load !3, !noalias !8
+  %155 = fneg double %154
+  %156 = fmul double %152, %155
+  %gep.15 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.15, i64 %dot_general.0.inner.invar_address.010.15
+  %157 = load double, ptr %gep.15, align 8, !invariant.load !3, !noalias !8
+  %mul.0.15 = fmul double %152, %157
+  %158 = fmul double %156, %mul.0.15
+  %159 = fadd reassoc double %dot_acc.09.15, %158
+  %invar.inc7.15 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.15, 1
+  %exitcond.15 = icmp eq i64 %invar.inc7.15, 32
+  br i1 %exitcond.15, label %dot_general.0.inner.loop_exit.15, label %dot_general.0.inner.loop_body.15
+
+; Exit blocks
+dot_general.0.inner.loop_exit.15:                 ; preds = %dot_general.0.inner.loop_body.15
+  %.lcssa.15 = phi double [ %159, %dot_general.0.inner.loop_body.15 ]
+  %160 = getelementptr inbounds nuw double, ptr %arg3, i64 15
+  store double %.lcssa.15, ptr %160, align 8, !alias.scope !8
+  ret ptr null
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.15 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.14:                 ; preds = %dot_general.0.inner.loop_body.14
+  %.lcssa.14 = phi double [ %149, %dot_general.0.inner.loop_body.14 ]
+  %150 = getelementptr inbounds nuw double, ptr %arg3, i64 14
+  store double %.lcssa.14, ptr %150, align 8, !alias.scope !8
+  %invariant.gep.15 = getelementptr inbounds nuw double, ptr %arg0, i64 15
+  br label %dot_general.0.inner.loop_body.15
+
+; Loop:
+dot_general.0.inner.loop_body.15:                 ; preds = %dot_general.0.inner.loop_body.15, %dot_general.0.inner.loop_exit.14
+  %dot_general.0.inner.invar_address.010.15 = phi i64 [ 0, %dot_general.0.inner.loop_exit.14 ], [ %invar.inc7.15, %dot_general.0.inner.loop_body.15 ]
+  %dot_acc.09.15 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.14 ], [ %159, %dot_general.0.inner.loop_body.15 ]
+  %151 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.15
+  %152 = load double, ptr %151, align 8, !invariant.load !3, !noalias !8
+  %153 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.15
+  %154 = load double, ptr %153, align 8, !invariant.load !3, !noalias !8
+  %155 = fneg double %154
+  %156 = fmul double %152, %155
+  %gep.15 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.15, i64 %dot_general.0.inner.invar_address.010.15
+  %157 = load double, ptr %gep.15, align 8, !invariant.load !3, !noalias !8
+  %mul.0.15 = fmul double %152, %157
+  %158 = fmul double %156, %mul.0.15
+  %159 = fadd reassoc double %dot_acc.09.15, %158
+  %invar.inc7.15 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.15, 1
+  %exitcond.15 = icmp eq i64 %invar.inc7.15, 32
+  br i1 %exitcond.15, label %dot_general.0.inner.loop_exit.15, label %dot_general.0.inner.loop_body.15
+
+; Exit blocks
+dot_general.0.inner.loop_exit.15:                 ; preds = %dot_general.0.inner.loop_body.15
+  %.lcssa.15 = phi double [ %159, %dot_general.0.inner.loop_body.15 ]
+  %160 = getelementptr inbounds nuw double, ptr %arg3, i64 15
+  store double %.lcssa.15, ptr %160, align 8, !alias.scope !8
+  ret ptr null
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.14 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.13:                 ; preds = %dot_general.0.inner.loop_body.13
+  %.lcssa.13 = phi double [ %139, %dot_general.0.inner.loop_body.13 ]
+  %140 = getelementptr inbounds nuw double, ptr %arg3, i64 13
+  store double %.lcssa.13, ptr %140, align 8, !alias.scope !8
+  %invariant.gep.14 = getelementptr inbounds nuw double, ptr %arg0, i64 14
+  br label %dot_general.0.inner.loop_body.14
+
+; Loop:
+dot_general.0.inner.loop_body.14:                 ; preds = %dot_general.0.inner.loop_body.14, %dot_general.0.inner.loop_exit.13
+  %dot_general.0.inner.invar_address.010.14 = phi i64 [ 0, %dot_general.0.inner.loop_exit.13 ], [ %invar.inc7.14, %dot_general.0.inner.loop_body.14 ]
+  %dot_acc.09.14 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.13 ], [ %149, %dot_general.0.inner.loop_body.14 ]
+  %141 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.14
+  %142 = load double, ptr %141, align 8, !invariant.load !3, !noalias !8
+  %143 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.14
+  %144 = load double, ptr %143, align 8, !invariant.load !3, !noalias !8
+  %145 = fneg double %144
+  %146 = fmul double %142, %145
+  %gep.14 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.14, i64 %dot_general.0.inner.invar_address.010.14
+  %147 = load double, ptr %gep.14, align 8, !invariant.load !3, !noalias !8
+  %mul.0.14 = fmul double %142, %147
+  %148 = fmul double %146, %mul.0.14
+  %149 = fadd reassoc double %dot_acc.09.14, %148
+  %invar.inc7.14 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.14, 1
+  %exitcond.14 = icmp eq i64 %invar.inc7.14, 32
+  br i1 %exitcond.14, label %dot_general.0.inner.loop_exit.14, label %dot_general.0.inner.loop_body.14
+
+; Exit blocks
+dot_general.0.inner.loop_exit.14:                 ; preds = %dot_general.0.inner.loop_body.14
+  %.lcssa.14 = phi double [ %149, %dot_general.0.inner.loop_body.14 ]
+  %150 = getelementptr inbounds nuw double, ptr %arg3, i64 14
+  store double %.lcssa.14, ptr %150, align 8, !alias.scope !8
+  %invariant.gep.15 = getelementptr inbounds nuw double, ptr %arg0, i64 15
+  br label %dot_general.0.inner.loop_body.15
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.14 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.13:                 ; preds = %dot_general.0.inner.loop_body.13
+  %.lcssa.13 = phi double [ %139, %dot_general.0.inner.loop_body.13 ]
+  %140 = getelementptr inbounds nuw double, ptr %arg3, i64 13
+  store double %.lcssa.13, ptr %140, align 8, !alias.scope !8
+  %invariant.gep.14 = getelementptr inbounds nuw double, ptr %arg0, i64 14
+  br label %dot_general.0.inner.loop_body.14
+
+; Loop:
+dot_general.0.inner.loop_body.14:                 ; preds = %dot_general.0.inner.loop_body.14, %dot_general.0.inner.loop_exit.13
+  %dot_general.0.inner.invar_address.010.14 = phi i64 [ 0, %dot_general.0.inner.loop_exit.13 ], [ %invar.inc7.14, %dot_general.0.inner.loop_body.14 ]
+  %dot_acc.09.14 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.13 ], [ %149, %dot_general.0.inner.loop_body.14 ]
+  %141 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.14
+  %142 = load double, ptr %141, align 8, !invariant.load !3, !noalias !8
+  %143 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.14
+  %144 = load double, ptr %143, align 8, !invariant.load !3, !noalias !8
+  %145 = fneg double %144
+  %146 = fmul double %142, %145
+  %gep.14 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.14, i64 %dot_general.0.inner.invar_address.010.14
+  %147 = load double, ptr %gep.14, align 8, !invariant.load !3, !noalias !8
+  %mul.0.14 = fmul double %142, %147
+  %148 = fmul double %146, %mul.0.14
+  %149 = fadd reassoc double %dot_acc.09.14, %148
+  %invar.inc7.14 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.14, 1
+  %exitcond.14 = icmp eq i64 %invar.inc7.14, 32
+  br i1 %exitcond.14, label %dot_general.0.inner.loop_exit.14, label %dot_general.0.inner.loop_body.14
+
+; Exit blocks
+dot_general.0.inner.loop_exit.14:                 ; preds = %dot_general.0.inner.loop_body.14
+  %.lcssa.14 = phi double [ %149, %dot_general.0.inner.loop_body.14 ]
+  %150 = getelementptr inbounds nuw double, ptr %arg3, i64 14
+  store double %.lcssa.14, ptr %150, align 8, !alias.scope !8
+  %invariant.gep.15 = getelementptr inbounds nuw double, ptr %arg0, i64 15
+  br label %dot_general.0.inner.loop_body.15
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.13 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.12:                 ; preds = %dot_general.0.inner.loop_body.12
+  %.lcssa.12 = phi double [ %129, %dot_general.0.inner.loop_body.12 ]
+  %130 = getelementptr inbounds nuw double, ptr %arg3, i64 12
+  store double %.lcssa.12, ptr %130, align 8, !alias.scope !8
+  %invariant.gep.13 = getelementptr inbounds nuw double, ptr %arg0, i64 13
+  br label %dot_general.0.inner.loop_body.13
+
+; Loop:
+dot_general.0.inner.loop_body.13:                 ; preds = %dot_general.0.inner.loop_body.13, %dot_general.0.inner.loop_exit.12
+  %dot_general.0.inner.invar_address.010.13 = phi i64 [ 0, %dot_general.0.inner.loop_exit.12 ], [ %invar.inc7.13, %dot_general.0.inner.loop_body.13 ]
+  %dot_acc.09.13 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.12 ], [ %139, %dot_general.0.inner.loop_body.13 ]
+  %131 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.13
+  %132 = load double, ptr %131, align 8, !invariant.load !3, !noalias !8
+  %133 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.13
+  %134 = load double, ptr %133, align 8, !invariant.load !3, !noalias !8
+  %135 = fneg double %134
+  %136 = fmul double %132, %135
+  %gep.13 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.13, i64 %dot_general.0.inner.invar_address.010.13
+  %137 = load double, ptr %gep.13, align 8, !invariant.load !3, !noalias !8
+  %mul.0.13 = fmul double %132, %137
+  %138 = fmul double %136, %mul.0.13
+  %139 = fadd reassoc double %dot_acc.09.13, %138
+  %invar.inc7.13 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.13, 1
+  %exitcond.13 = icmp eq i64 %invar.inc7.13, 32
+  br i1 %exitcond.13, label %dot_general.0.inner.loop_exit.13, label %dot_general.0.inner.loop_body.13
+
+; Exit blocks
+dot_general.0.inner.loop_exit.13:                 ; preds = %dot_general.0.inner.loop_body.13
+  %.lcssa.13 = phi double [ %139, %dot_general.0.inner.loop_body.13 ]
+  %140 = getelementptr inbounds nuw double, ptr %arg3, i64 13
+  store double %.lcssa.13, ptr %140, align 8, !alias.scope !8
+  %invariant.gep.14 = getelementptr inbounds nuw double, ptr %arg0, i64 14
+  br label %dot_general.0.inner.loop_body.14
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.13 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.12:                 ; preds = %dot_general.0.inner.loop_body.12
+  %.lcssa.12 = phi double [ %129, %dot_general.0.inner.loop_body.12 ]
+  %130 = getelementptr inbounds nuw double, ptr %arg3, i64 12
+  store double %.lcssa.12, ptr %130, align 8, !alias.scope !8
+  %invariant.gep.13 = getelementptr inbounds nuw double, ptr %arg0, i64 13
+  br label %dot_general.0.inner.loop_body.13
+
+; Loop:
+dot_general.0.inner.loop_body.13:                 ; preds = %dot_general.0.inner.loop_body.13, %dot_general.0.inner.loop_exit.12
+  %dot_general.0.inner.invar_address.010.13 = phi i64 [ 0, %dot_general.0.inner.loop_exit.12 ], [ %invar.inc7.13, %dot_general.0.inner.loop_body.13 ]
+  %dot_acc.09.13 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.12 ], [ %139, %dot_general.0.inner.loop_body.13 ]
+  %131 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.13
+  %132 = load double, ptr %131, align 8, !invariant.load !3, !noalias !8
+  %133 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.13
+  %134 = load double, ptr %133, align 8, !invariant.load !3, !noalias !8
+  %135 = fneg double %134
+  %136 = fmul double %132, %135
+  %gep.13 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.13, i64 %dot_general.0.inner.invar_address.010.13
+  %137 = load double, ptr %gep.13, align 8, !invariant.load !3, !noalias !8
+  %mul.0.13 = fmul double %132, %137
+  %138 = fmul double %136, %mul.0.13
+  %139 = fadd reassoc double %dot_acc.09.13, %138
+  %invar.inc7.13 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.13, 1
+  %exitcond.13 = icmp eq i64 %invar.inc7.13, 32
+  br i1 %exitcond.13, label %dot_general.0.inner.loop_exit.13, label %dot_general.0.inner.loop_body.13
+
+; Exit blocks
+dot_general.0.inner.loop_exit.13:                 ; preds = %dot_general.0.inner.loop_body.13
+  %.lcssa.13 = phi double [ %139, %dot_general.0.inner.loop_body.13 ]
+  %140 = getelementptr inbounds nuw double, ptr %arg3, i64 13
+  store double %.lcssa.13, ptr %140, align 8, !alias.scope !8
+  %invariant.gep.14 = getelementptr inbounds nuw double, ptr %arg0, i64 14
+  br label %dot_general.0.inner.loop_body.14
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.12 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.11:                 ; preds = %dot_general.0.inner.loop_body.11
+  %.lcssa.11 = phi double [ %119, %dot_general.0.inner.loop_body.11 ]
+  %120 = getelementptr inbounds nuw double, ptr %arg3, i64 11
+  store double %.lcssa.11, ptr %120, align 8, !alias.scope !8
+  %invariant.gep.12 = getelementptr inbounds nuw double, ptr %arg0, i64 12
+  br label %dot_general.0.inner.loop_body.12
+
+; Loop:
+dot_general.0.inner.loop_body.12:                 ; preds = %dot_general.0.inner.loop_body.12, %dot_general.0.inner.loop_exit.11
+  %dot_general.0.inner.invar_address.010.12 = phi i64 [ 0, %dot_general.0.inner.loop_exit.11 ], [ %invar.inc7.12, %dot_general.0.inner.loop_body.12 ]
+  %dot_acc.09.12 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.11 ], [ %129, %dot_general.0.inner.loop_body.12 ]
+  %121 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.12
+  %122 = load double, ptr %121, align 8, !invariant.load !3, !noalias !8
+  %123 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.12
+  %124 = load double, ptr %123, align 8, !invariant.load !3, !noalias !8
+  %125 = fneg double %124
+  %126 = fmul double %122, %125
+  %gep.12 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.12, i64 %dot_general.0.inner.invar_address.010.12
+  %127 = load double, ptr %gep.12, align 8, !invariant.load !3, !noalias !8
+  %mul.0.12 = fmul double %122, %127
+  %128 = fmul double %126, %mul.0.12
+  %129 = fadd reassoc double %dot_acc.09.12, %128
+  %invar.inc7.12 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.12, 1
+  %exitcond.12 = icmp eq i64 %invar.inc7.12, 32
+  br i1 %exitcond.12, label %dot_general.0.inner.loop_exit.12, label %dot_general.0.inner.loop_body.12
+
+; Exit blocks
+dot_general.0.inner.loop_exit.12:                 ; preds = %dot_general.0.inner.loop_body.12
+  %.lcssa.12 = phi double [ %129, %dot_general.0.inner.loop_body.12 ]
+  %130 = getelementptr inbounds nuw double, ptr %arg3, i64 12
+  store double %.lcssa.12, ptr %130, align 8, !alias.scope !8
+  %invariant.gep.13 = getelementptr inbounds nuw double, ptr %arg0, i64 13
+  br label %dot_general.0.inner.loop_body.13
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.12 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.11:                 ; preds = %dot_general.0.inner.loop_body.11
+  %.lcssa.11 = phi double [ %119, %dot_general.0.inner.loop_body.11 ]
+  %120 = getelementptr inbounds nuw double, ptr %arg3, i64 11
+  store double %.lcssa.11, ptr %120, align 8, !alias.scope !8
+  %invariant.gep.12 = getelementptr inbounds nuw double, ptr %arg0, i64 12
+  br label %dot_general.0.inner.loop_body.12
+
+; Loop:
+dot_general.0.inner.loop_body.12:                 ; preds = %dot_general.0.inner.loop_body.12, %dot_general.0.inner.loop_exit.11
+  %dot_general.0.inner.invar_address.010.12 = phi i64 [ 0, %dot_general.0.inner.loop_exit.11 ], [ %invar.inc7.12, %dot_general.0.inner.loop_body.12 ]
+  %dot_acc.09.12 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.11 ], [ %129, %dot_general.0.inner.loop_body.12 ]
+  %121 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.12
+  %122 = load double, ptr %121, align 8, !invariant.load !3, !noalias !8
+  %123 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.12
+  %124 = load double, ptr %123, align 8, !invariant.load !3, !noalias !8
+  %125 = fneg double %124
+  %126 = fmul double %122, %125
+  %gep.12 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.12, i64 %dot_general.0.inner.invar_address.010.12
+  %127 = load double, ptr %gep.12, align 8, !invariant.load !3, !noalias !8
+  %mul.0.12 = fmul double %122, %127
+  %128 = fmul double %126, %mul.0.12
+  %129 = fadd reassoc double %dot_acc.09.12, %128
+  %invar.inc7.12 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.12, 1
+  %exitcond.12 = icmp eq i64 %invar.inc7.12, 32
+  br i1 %exitcond.12, label %dot_general.0.inner.loop_exit.12, label %dot_general.0.inner.loop_body.12
+
+; Exit blocks
+dot_general.0.inner.loop_exit.12:                 ; preds = %dot_general.0.inner.loop_body.12
+  %.lcssa.12 = phi double [ %129, %dot_general.0.inner.loop_body.12 ]
+  %130 = getelementptr inbounds nuw double, ptr %arg3, i64 12
+  store double %.lcssa.12, ptr %130, align 8, !alias.scope !8
+  %invariant.gep.13 = getelementptr inbounds nuw double, ptr %arg0, i64 13
+  br label %dot_general.0.inner.loop_body.13
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.11 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.10:                 ; preds = %dot_general.0.inner.loop_body.10
+  %.lcssa.10 = phi double [ %109, %dot_general.0.inner.loop_body.10 ]
+  %110 = getelementptr inbounds nuw double, ptr %arg3, i64 10
+  store double %.lcssa.10, ptr %110, align 8, !alias.scope !8
+  %invariant.gep.11 = getelementptr inbounds nuw double, ptr %arg0, i64 11
+  br label %dot_general.0.inner.loop_body.11
+
+; Loop:
+dot_general.0.inner.loop_body.11:                 ; preds = %dot_general.0.inner.loop_body.11, %dot_general.0.inner.loop_exit.10
+  %dot_general.0.inner.invar_address.010.11 = phi i64 [ 0, %dot_general.0.inner.loop_exit.10 ], [ %invar.inc7.11, %dot_general.0.inner.loop_body.11 ]
+  %dot_acc.09.11 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.10 ], [ %119, %dot_general.0.inner.loop_body.11 ]
+  %111 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.11
+  %112 = load double, ptr %111, align 8, !invariant.load !3, !noalias !8
+  %113 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.11
+  %114 = load double, ptr %113, align 8, !invariant.load !3, !noalias !8
+  %115 = fneg double %114
+  %116 = fmul double %112, %115
+  %gep.11 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.11, i64 %dot_general.0.inner.invar_address.010.11
+  %117 = load double, ptr %gep.11, align 8, !invariant.load !3, !noalias !8
+  %mul.0.11 = fmul double %112, %117
+  %118 = fmul double %116, %mul.0.11
+  %119 = fadd reassoc double %dot_acc.09.11, %118
+  %invar.inc7.11 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.11, 1
+  %exitcond.11 = icmp eq i64 %invar.inc7.11, 32
+  br i1 %exitcond.11, label %dot_general.0.inner.loop_exit.11, label %dot_general.0.inner.loop_body.11
+
+; Exit blocks
+dot_general.0.inner.loop_exit.11:                 ; preds = %dot_general.0.inner.loop_body.11
+  %.lcssa.11 = phi double [ %119, %dot_general.0.inner.loop_body.11 ]
+  %120 = getelementptr inbounds nuw double, ptr %arg3, i64 11
+  store double %.lcssa.11, ptr %120, align 8, !alias.scope !8
+  %invariant.gep.12 = getelementptr inbounds nuw double, ptr %arg0, i64 12
+  br label %dot_general.0.inner.loop_body.12
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.11 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.10:                 ; preds = %dot_general.0.inner.loop_body.10
+  %.lcssa.10 = phi double [ %109, %dot_general.0.inner.loop_body.10 ]
+  %110 = getelementptr inbounds nuw double, ptr %arg3, i64 10
+  store double %.lcssa.10, ptr %110, align 8, !alias.scope !8
+  %invariant.gep.11 = getelementptr inbounds nuw double, ptr %arg0, i64 11
+  br label %dot_general.0.inner.loop_body.11
+
+; Loop:
+dot_general.0.inner.loop_body.11:                 ; preds = %dot_general.0.inner.loop_body.11, %dot_general.0.inner.loop_exit.10
+  %dot_general.0.inner.invar_address.010.11 = phi i64 [ 0, %dot_general.0.inner.loop_exit.10 ], [ %invar.inc7.11, %dot_general.0.inner.loop_body.11 ]
+  %dot_acc.09.11 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.10 ], [ %119, %dot_general.0.inner.loop_body.11 ]
+  %111 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.11
+  %112 = load double, ptr %111, align 8, !invariant.load !3, !noalias !8
+  %113 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.11
+  %114 = load double, ptr %113, align 8, !invariant.load !3, !noalias !8
+  %115 = fneg double %114
+  %116 = fmul double %112, %115
+  %gep.11 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.11, i64 %dot_general.0.inner.invar_address.010.11
+  %117 = load double, ptr %gep.11, align 8, !invariant.load !3, !noalias !8
+  %mul.0.11 = fmul double %112, %117
+  %118 = fmul double %116, %mul.0.11
+  %119 = fadd reassoc double %dot_acc.09.11, %118
+  %invar.inc7.11 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.11, 1
+  %exitcond.11 = icmp eq i64 %invar.inc7.11, 32
+  br i1 %exitcond.11, label %dot_general.0.inner.loop_exit.11, label %dot_general.0.inner.loop_body.11
+
+; Exit blocks
+dot_general.0.inner.loop_exit.11:                 ; preds = %dot_general.0.inner.loop_body.11
+  %.lcssa.11 = phi double [ %119, %dot_general.0.inner.loop_body.11 ]
+  %120 = getelementptr inbounds nuw double, ptr %arg3, i64 11
+  store double %.lcssa.11, ptr %120, align 8, !alias.scope !8
+  %invariant.gep.12 = getelementptr inbounds nuw double, ptr %arg0, i64 12
+  br label %dot_general.0.inner.loop_body.12
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.10 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.9:                  ; preds = %dot_general.0.inner.loop_body.9
+  %.lcssa.9 = phi double [ %99, %dot_general.0.inner.loop_body.9 ]
+  %100 = getelementptr inbounds nuw double, ptr %arg3, i64 9
+  store double %.lcssa.9, ptr %100, align 8, !alias.scope !8
+  %invariant.gep.10 = getelementptr inbounds nuw double, ptr %arg0, i64 10
+  br label %dot_general.0.inner.loop_body.10
+
+; Loop:
+dot_general.0.inner.loop_body.10:                 ; preds = %dot_general.0.inner.loop_body.10, %dot_general.0.inner.loop_exit.9
+  %dot_general.0.inner.invar_address.010.10 = phi i64 [ 0, %dot_general.0.inner.loop_exit.9 ], [ %invar.inc7.10, %dot_general.0.inner.loop_body.10 ]
+  %dot_acc.09.10 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.9 ], [ %109, %dot_general.0.inner.loop_body.10 ]
+  %101 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.10
+  %102 = load double, ptr %101, align 8, !invariant.load !3, !noalias !8
+  %103 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.10
+  %104 = load double, ptr %103, align 8, !invariant.load !3, !noalias !8
+  %105 = fneg double %104
+  %106 = fmul double %102, %105
+  %gep.10 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.10, i64 %dot_general.0.inner.invar_address.010.10
+  %107 = load double, ptr %gep.10, align 8, !invariant.load !3, !noalias !8
+  %mul.0.10 = fmul double %102, %107
+  %108 = fmul double %106, %mul.0.10
+  %109 = fadd reassoc double %dot_acc.09.10, %108
+  %invar.inc7.10 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.10, 1
+  %exitcond.10 = icmp eq i64 %invar.inc7.10, 32
+  br i1 %exitcond.10, label %dot_general.0.inner.loop_exit.10, label %dot_general.0.inner.loop_body.10
+
+; Exit blocks
+dot_general.0.inner.loop_exit.10:                 ; preds = %dot_general.0.inner.loop_body.10
+  %.lcssa.10 = phi double [ %109, %dot_general.0.inner.loop_body.10 ]
+  %110 = getelementptr inbounds nuw double, ptr %arg3, i64 10
+  store double %.lcssa.10, ptr %110, align 8, !alias.scope !8
+  %invariant.gep.11 = getelementptr inbounds nuw double, ptr %arg0, i64 11
+  br label %dot_general.0.inner.loop_body.11
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.10 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.9:                  ; preds = %dot_general.0.inner.loop_body.9
+  %.lcssa.9 = phi double [ %99, %dot_general.0.inner.loop_body.9 ]
+  %100 = getelementptr inbounds nuw double, ptr %arg3, i64 9
+  store double %.lcssa.9, ptr %100, align 8, !alias.scope !8
+  %invariant.gep.10 = getelementptr inbounds nuw double, ptr %arg0, i64 10
+  br label %dot_general.0.inner.loop_body.10
+
+; Loop:
+dot_general.0.inner.loop_body.10:                 ; preds = %dot_general.0.inner.loop_body.10, %dot_general.0.inner.loop_exit.9
+  %dot_general.0.inner.invar_address.010.10 = phi i64 [ 0, %dot_general.0.inner.loop_exit.9 ], [ %invar.inc7.10, %dot_general.0.inner.loop_body.10 ]
+  %dot_acc.09.10 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.9 ], [ %109, %dot_general.0.inner.loop_body.10 ]
+  %101 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.10
+  %102 = load double, ptr %101, align 8, !invariant.load !3, !noalias !8
+  %103 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.10
+  %104 = load double, ptr %103, align 8, !invariant.load !3, !noalias !8
+  %105 = fneg double %104
+  %106 = fmul double %102, %105
+  %gep.10 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.10, i64 %dot_general.0.inner.invar_address.010.10
+  %107 = load double, ptr %gep.10, align 8, !invariant.load !3, !noalias !8
+  %mul.0.10 = fmul double %102, %107
+  %108 = fmul double %106, %mul.0.10
+  %109 = fadd reassoc double %dot_acc.09.10, %108
+  %invar.inc7.10 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.10, 1
+  %exitcond.10 = icmp eq i64 %invar.inc7.10, 32
+  br i1 %exitcond.10, label %dot_general.0.inner.loop_exit.10, label %dot_general.0.inner.loop_body.10
+
+; Exit blocks
+dot_general.0.inner.loop_exit.10:                 ; preds = %dot_general.0.inner.loop_body.10
+  %.lcssa.10 = phi double [ %109, %dot_general.0.inner.loop_body.10 ]
+  %110 = getelementptr inbounds nuw double, ptr %arg3, i64 10
+  store double %.lcssa.10, ptr %110, align 8, !alias.scope !8
+  %invariant.gep.11 = getelementptr inbounds nuw double, ptr %arg0, i64 11
+  br label %dot_general.0.inner.loop_body.11
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.9 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.8:                  ; preds = %dot_general.0.inner.loop_body.8
+  %.lcssa.8 = phi double [ %89, %dot_general.0.inner.loop_body.8 ]
+  %90 = getelementptr inbounds nuw double, ptr %arg3, i64 8
+  store double %.lcssa.8, ptr %90, align 8, !alias.scope !8
+  %invariant.gep.9 = getelementptr inbounds nuw double, ptr %arg0, i64 9
+  br label %dot_general.0.inner.loop_body.9
+
+; Loop:
+dot_general.0.inner.loop_body.9:                  ; preds = %dot_general.0.inner.loop_body.9, %dot_general.0.inner.loop_exit.8
+  %dot_general.0.inner.invar_address.010.9 = phi i64 [ 0, %dot_general.0.inner.loop_exit.8 ], [ %invar.inc7.9, %dot_general.0.inner.loop_body.9 ]
+  %dot_acc.09.9 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.8 ], [ %99, %dot_general.0.inner.loop_body.9 ]
+  %91 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.9
+  %92 = load double, ptr %91, align 8, !invariant.load !3, !noalias !8
+  %93 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.9
+  %94 = load double, ptr %93, align 8, !invariant.load !3, !noalias !8
+  %95 = fneg double %94
+  %96 = fmul double %92, %95
+  %gep.9 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.9, i64 %dot_general.0.inner.invar_address.010.9
+  %97 = load double, ptr %gep.9, align 8, !invariant.load !3, !noalias !8
+  %mul.0.9 = fmul double %92, %97
+  %98 = fmul double %96, %mul.0.9
+  %99 = fadd reassoc double %dot_acc.09.9, %98
+  %invar.inc7.9 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.9, 1
+  %exitcond.9 = icmp eq i64 %invar.inc7.9, 32
+  br i1 %exitcond.9, label %dot_general.0.inner.loop_exit.9, label %dot_general.0.inner.loop_body.9
+
+; Exit blocks
+dot_general.0.inner.loop_exit.9:                  ; preds = %dot_general.0.inner.loop_body.9
+  %.lcssa.9 = phi double [ %99, %dot_general.0.inner.loop_body.9 ]
+  %100 = getelementptr inbounds nuw double, ptr %arg3, i64 9
+  store double %.lcssa.9, ptr %100, align 8, !alias.scope !8
+  %invariant.gep.10 = getelementptr inbounds nuw double, ptr %arg0, i64 10
+  br label %dot_general.0.inner.loop_body.10
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.9 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.8:                  ; preds = %dot_general.0.inner.loop_body.8
+  %.lcssa.8 = phi double [ %89, %dot_general.0.inner.loop_body.8 ]
+  %90 = getelementptr inbounds nuw double, ptr %arg3, i64 8
+  store double %.lcssa.8, ptr %90, align 8, !alias.scope !8
+  %invariant.gep.9 = getelementptr inbounds nuw double, ptr %arg0, i64 9
+  br label %dot_general.0.inner.loop_body.9
+
+; Loop:
+dot_general.0.inner.loop_body.9:                  ; preds = %dot_general.0.inner.loop_body.9, %dot_general.0.inner.loop_exit.8
+  %dot_general.0.inner.invar_address.010.9 = phi i64 [ 0, %dot_general.0.inner.loop_exit.8 ], [ %invar.inc7.9, %dot_general.0.inner.loop_body.9 ]
+  %dot_acc.09.9 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.8 ], [ %99, %dot_general.0.inner.loop_body.9 ]
+  %91 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.9
+  %92 = load double, ptr %91, align 8, !invariant.load !3, !noalias !8
+  %93 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.9
+  %94 = load double, ptr %93, align 8, !invariant.load !3, !noalias !8
+  %95 = fneg double %94
+  %96 = fmul double %92, %95
+  %gep.9 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.9, i64 %dot_general.0.inner.invar_address.010.9
+  %97 = load double, ptr %gep.9, align 8, !invariant.load !3, !noalias !8
+  %mul.0.9 = fmul double %92, %97
+  %98 = fmul double %96, %mul.0.9
+  %99 = fadd reassoc double %dot_acc.09.9, %98
+  %invar.inc7.9 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.9, 1
+  %exitcond.9 = icmp eq i64 %invar.inc7.9, 32
+  br i1 %exitcond.9, label %dot_general.0.inner.loop_exit.9, label %dot_general.0.inner.loop_body.9
+
+; Exit blocks
+dot_general.0.inner.loop_exit.9:                  ; preds = %dot_general.0.inner.loop_body.9
+  %.lcssa.9 = phi double [ %99, %dot_general.0.inner.loop_body.9 ]
+  %100 = getelementptr inbounds nuw double, ptr %arg3, i64 9
+  store double %.lcssa.9, ptr %100, align 8, !alias.scope !8
+  %invariant.gep.10 = getelementptr inbounds nuw double, ptr %arg0, i64 10
+  br label %dot_general.0.inner.loop_body.10
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.8 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.7:                  ; preds = %dot_general.0.inner.loop_body.7
+  %.lcssa.7 = phi double [ %79, %dot_general.0.inner.loop_body.7 ]
+  %80 = getelementptr inbounds nuw double, ptr %arg3, i64 7
+  store double %.lcssa.7, ptr %80, align 8, !alias.scope !8
+  %invariant.gep.8 = getelementptr inbounds nuw double, ptr %arg0, i64 8
+  br label %dot_general.0.inner.loop_body.8
+
+; Loop:
+dot_general.0.inner.loop_body.8:                  ; preds = %dot_general.0.inner.loop_body.8, %dot_general.0.inner.loop_exit.7
+  %dot_general.0.inner.invar_address.010.8 = phi i64 [ 0, %dot_general.0.inner.loop_exit.7 ], [ %invar.inc7.8, %dot_general.0.inner.loop_body.8 ]
+  %dot_acc.09.8 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.7 ], [ %89, %dot_general.0.inner.loop_body.8 ]
+  %81 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.8
+  %82 = load double, ptr %81, align 8, !invariant.load !3, !noalias !8
+  %83 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.8
+  %84 = load double, ptr %83, align 8, !invariant.load !3, !noalias !8
+  %85 = fneg double %84
+  %86 = fmul double %82, %85
+  %gep.8 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.8, i64 %dot_general.0.inner.invar_address.010.8
+  %87 = load double, ptr %gep.8, align 8, !invariant.load !3, !noalias !8
+  %mul.0.8 = fmul double %82, %87
+  %88 = fmul double %86, %mul.0.8
+  %89 = fadd reassoc double %dot_acc.09.8, %88
+  %invar.inc7.8 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.8, 1
+  %exitcond.8 = icmp eq i64 %invar.inc7.8, 32
+  br i1 %exitcond.8, label %dot_general.0.inner.loop_exit.8, label %dot_general.0.inner.loop_body.8
+
+; Exit blocks
+dot_general.0.inner.loop_exit.8:                  ; preds = %dot_general.0.inner.loop_body.8
+  %.lcssa.8 = phi double [ %89, %dot_general.0.inner.loop_body.8 ]
+  %90 = getelementptr inbounds nuw double, ptr %arg3, i64 8
+  store double %.lcssa.8, ptr %90, align 8, !alias.scope !8
+  %invariant.gep.9 = getelementptr inbounds nuw double, ptr %arg0, i64 9
+  br label %dot_general.0.inner.loop_body.9
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.8 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.7:                  ; preds = %dot_general.0.inner.loop_body.7
+  %.lcssa.7 = phi double [ %79, %dot_general.0.inner.loop_body.7 ]
+  %80 = getelementptr inbounds nuw double, ptr %arg3, i64 7
+  store double %.lcssa.7, ptr %80, align 8, !alias.scope !8
+  %invariant.gep.8 = getelementptr inbounds nuw double, ptr %arg0, i64 8
+  br label %dot_general.0.inner.loop_body.8
+
+; Loop:
+dot_general.0.inner.loop_body.8:                  ; preds = %dot_general.0.inner.loop_body.8, %dot_general.0.inner.loop_exit.7
+  %dot_general.0.inner.invar_address.010.8 = phi i64 [ 0, %dot_general.0.inner.loop_exit.7 ], [ %invar.inc7.8, %dot_general.0.inner.loop_body.8 ]
+  %dot_acc.09.8 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.7 ], [ %89, %dot_general.0.inner.loop_body.8 ]
+  %81 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.8
+  %82 = load double, ptr %81, align 8, !invariant.load !3, !noalias !8
+  %83 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.8
+  %84 = load double, ptr %83, align 8, !invariant.load !3, !noalias !8
+  %85 = fneg double %84
+  %86 = fmul double %82, %85
+  %gep.8 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.8, i64 %dot_general.0.inner.invar_address.010.8
+  %87 = load double, ptr %gep.8, align 8, !invariant.load !3, !noalias !8
+  %mul.0.8 = fmul double %82, %87
+  %88 = fmul double %86, %mul.0.8
+  %89 = fadd reassoc double %dot_acc.09.8, %88
+  %invar.inc7.8 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.8, 1
+  %exitcond.8 = icmp eq i64 %invar.inc7.8, 32
+  br i1 %exitcond.8, label %dot_general.0.inner.loop_exit.8, label %dot_general.0.inner.loop_body.8
+
+; Exit blocks
+dot_general.0.inner.loop_exit.8:                  ; preds = %dot_general.0.inner.loop_body.8
+  %.lcssa.8 = phi double [ %89, %dot_general.0.inner.loop_body.8 ]
+  %90 = getelementptr inbounds nuw double, ptr %arg3, i64 8
+  store double %.lcssa.8, ptr %90, align 8, !alias.scope !8
+  %invariant.gep.9 = getelementptr inbounds nuw double, ptr %arg0, i64 9
+  br label %dot_general.0.inner.loop_body.9
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.7 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.6:                  ; preds = %dot_general.0.inner.loop_body.6
+  %.lcssa.6 = phi double [ %69, %dot_general.0.inner.loop_body.6 ]
+  %70 = getelementptr inbounds nuw double, ptr %arg3, i64 6
+  store double %.lcssa.6, ptr %70, align 8, !alias.scope !8
+  %invariant.gep.7 = getelementptr inbounds nuw double, ptr %arg0, i64 7
+  br label %dot_general.0.inner.loop_body.7
+
+; Loop:
+dot_general.0.inner.loop_body.7:                  ; preds = %dot_general.0.inner.loop_body.7, %dot_general.0.inner.loop_exit.6
+  %dot_general.0.inner.invar_address.010.7 = phi i64 [ 0, %dot_general.0.inner.loop_exit.6 ], [ %invar.inc7.7, %dot_general.0.inner.loop_body.7 ]
+  %dot_acc.09.7 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.6 ], [ %79, %dot_general.0.inner.loop_body.7 ]
+  %71 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.7
+  %72 = load double, ptr %71, align 8, !invariant.load !3, !noalias !8
+  %73 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.7
+  %74 = load double, ptr %73, align 8, !invariant.load !3, !noalias !8
+  %75 = fneg double %74
+  %76 = fmul double %72, %75
+  %gep.7 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.7, i64 %dot_general.0.inner.invar_address.010.7
+  %77 = load double, ptr %gep.7, align 8, !invariant.load !3, !noalias !8
+  %mul.0.7 = fmul double %72, %77
+  %78 = fmul double %76, %mul.0.7
+  %79 = fadd reassoc double %dot_acc.09.7, %78
+  %invar.inc7.7 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.7, 1
+  %exitcond.7 = icmp eq i64 %invar.inc7.7, 32
+  br i1 %exitcond.7, label %dot_general.0.inner.loop_exit.7, label %dot_general.0.inner.loop_body.7
+
+; Exit blocks
+dot_general.0.inner.loop_exit.7:                  ; preds = %dot_general.0.inner.loop_body.7
+  %.lcssa.7 = phi double [ %79, %dot_general.0.inner.loop_body.7 ]
+  %80 = getelementptr inbounds nuw double, ptr %arg3, i64 7
+  store double %.lcssa.7, ptr %80, align 8, !alias.scope !8
+  %invariant.gep.8 = getelementptr inbounds nuw double, ptr %arg0, i64 8
+  br label %dot_general.0.inner.loop_body.8
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.7 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.6:                  ; preds = %dot_general.0.inner.loop_body.6
+  %.lcssa.6 = phi double [ %69, %dot_general.0.inner.loop_body.6 ]
+  %70 = getelementptr inbounds nuw double, ptr %arg3, i64 6
+  store double %.lcssa.6, ptr %70, align 8, !alias.scope !8
+  %invariant.gep.7 = getelementptr inbounds nuw double, ptr %arg0, i64 7
+  br label %dot_general.0.inner.loop_body.7
+
+; Loop:
+dot_general.0.inner.loop_body.7:                  ; preds = %dot_general.0.inner.loop_body.7, %dot_general.0.inner.loop_exit.6
+  %dot_general.0.inner.invar_address.010.7 = phi i64 [ 0, %dot_general.0.inner.loop_exit.6 ], [ %invar.inc7.7, %dot_general.0.inner.loop_body.7 ]
+  %dot_acc.09.7 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.6 ], [ %79, %dot_general.0.inner.loop_body.7 ]
+  %71 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.7
+  %72 = load double, ptr %71, align 8, !invariant.load !3, !noalias !8
+  %73 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.7
+  %74 = load double, ptr %73, align 8, !invariant.load !3, !noalias !8
+  %75 = fneg double %74
+  %76 = fmul double %72, %75
+  %gep.7 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.7, i64 %dot_general.0.inner.invar_address.010.7
+  %77 = load double, ptr %gep.7, align 8, !invariant.load !3, !noalias !8
+  %mul.0.7 = fmul double %72, %77
+  %78 = fmul double %76, %mul.0.7
+  %79 = fadd reassoc double %dot_acc.09.7, %78
+  %invar.inc7.7 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.7, 1
+  %exitcond.7 = icmp eq i64 %invar.inc7.7, 32
+  br i1 %exitcond.7, label %dot_general.0.inner.loop_exit.7, label %dot_general.0.inner.loop_body.7
+
+; Exit blocks
+dot_general.0.inner.loop_exit.7:                  ; preds = %dot_general.0.inner.loop_body.7
+  %.lcssa.7 = phi double [ %79, %dot_general.0.inner.loop_body.7 ]
+  %80 = getelementptr inbounds nuw double, ptr %arg3, i64 7
+  store double %.lcssa.7, ptr %80, align 8, !alias.scope !8
+  %invariant.gep.8 = getelementptr inbounds nuw double, ptr %arg0, i64 8
+  br label %dot_general.0.inner.loop_body.8
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.6 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.5:                  ; preds = %dot_general.0.inner.loop_body.5
+  %.lcssa.5 = phi double [ %59, %dot_general.0.inner.loop_body.5 ]
+  %60 = getelementptr inbounds nuw double, ptr %arg3, i64 5
+  store double %.lcssa.5, ptr %60, align 8, !alias.scope !8
+  %invariant.gep.6 = getelementptr inbounds nuw double, ptr %arg0, i64 6
+  br label %dot_general.0.inner.loop_body.6
+
+; Loop:
+dot_general.0.inner.loop_body.6:                  ; preds = %dot_general.0.inner.loop_body.6, %dot_general.0.inner.loop_exit.5
+  %dot_general.0.inner.invar_address.010.6 = phi i64 [ 0, %dot_general.0.inner.loop_exit.5 ], [ %invar.inc7.6, %dot_general.0.inner.loop_body.6 ]
+  %dot_acc.09.6 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.5 ], [ %69, %dot_general.0.inner.loop_body.6 ]
+  %61 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.6
+  %62 = load double, ptr %61, align 8, !invariant.load !3, !noalias !8
+  %63 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.6
+  %64 = load double, ptr %63, align 8, !invariant.load !3, !noalias !8
+  %65 = fneg double %64
+  %66 = fmul double %62, %65
+  %gep.6 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.6, i64 %dot_general.0.inner.invar_address.010.6
+  %67 = load double, ptr %gep.6, align 8, !invariant.load !3, !noalias !8
+  %mul.0.6 = fmul double %62, %67
+  %68 = fmul double %66, %mul.0.6
+  %69 = fadd reassoc double %dot_acc.09.6, %68
+  %invar.inc7.6 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.6, 1
+  %exitcond.6 = icmp eq i64 %invar.inc7.6, 32
+  br i1 %exitcond.6, label %dot_general.0.inner.loop_exit.6, label %dot_general.0.inner.loop_body.6
+
+; Exit blocks
+dot_general.0.inner.loop_exit.6:                  ; preds = %dot_general.0.inner.loop_body.6
+  %.lcssa.6 = phi double [ %69, %dot_general.0.inner.loop_body.6 ]
+  %70 = getelementptr inbounds nuw double, ptr %arg3, i64 6
+  store double %.lcssa.6, ptr %70, align 8, !alias.scope !8
+  %invariant.gep.7 = getelementptr inbounds nuw double, ptr %arg0, i64 7
+  br label %dot_general.0.inner.loop_body.7
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.6 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.5:                  ; preds = %dot_general.0.inner.loop_body.5
+  %.lcssa.5 = phi double [ %59, %dot_general.0.inner.loop_body.5 ]
+  %60 = getelementptr inbounds nuw double, ptr %arg3, i64 5
+  store double %.lcssa.5, ptr %60, align 8, !alias.scope !8
+  %invariant.gep.6 = getelementptr inbounds nuw double, ptr %arg0, i64 6
+  br label %dot_general.0.inner.loop_body.6
+
+; Loop:
+dot_general.0.inner.loop_body.6:                  ; preds = %dot_general.0.inner.loop_body.6, %dot_general.0.inner.loop_exit.5
+  %dot_general.0.inner.invar_address.010.6 = phi i64 [ 0, %dot_general.0.inner.loop_exit.5 ], [ %invar.inc7.6, %dot_general.0.inner.loop_body.6 ]
+  %dot_acc.09.6 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.5 ], [ %69, %dot_general.0.inner.loop_body.6 ]
+  %61 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.6
+  %62 = load double, ptr %61, align 8, !invariant.load !3, !noalias !8
+  %63 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.6
+  %64 = load double, ptr %63, align 8, !invariant.load !3, !noalias !8
+  %65 = fneg double %64
+  %66 = fmul double %62, %65
+  %gep.6 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.6, i64 %dot_general.0.inner.invar_address.010.6
+  %67 = load double, ptr %gep.6, align 8, !invariant.load !3, !noalias !8
+  %mul.0.6 = fmul double %62, %67
+  %68 = fmul double %66, %mul.0.6
+  %69 = fadd reassoc double %dot_acc.09.6, %68
+  %invar.inc7.6 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.6, 1
+  %exitcond.6 = icmp eq i64 %invar.inc7.6, 32
+  br i1 %exitcond.6, label %dot_general.0.inner.loop_exit.6, label %dot_general.0.inner.loop_body.6
+
+; Exit blocks
+dot_general.0.inner.loop_exit.6:                  ; preds = %dot_general.0.inner.loop_body.6
+  %.lcssa.6 = phi double [ %69, %dot_general.0.inner.loop_body.6 ]
+  %70 = getelementptr inbounds nuw double, ptr %arg3, i64 6
+  store double %.lcssa.6, ptr %70, align 8, !alias.scope !8
+  %invariant.gep.7 = getelementptr inbounds nuw double, ptr %arg0, i64 7
+  br label %dot_general.0.inner.loop_body.7
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.5 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.4:                  ; preds = %dot_general.0.inner.loop_body.4
+  %.lcssa.4 = phi double [ %49, %dot_general.0.inner.loop_body.4 ]
+  %50 = getelementptr inbounds nuw double, ptr %arg3, i64 4
+  store double %.lcssa.4, ptr %50, align 8, !alias.scope !8
+  %invariant.gep.5 = getelementptr inbounds nuw double, ptr %arg0, i64 5
+  br label %dot_general.0.inner.loop_body.5
+
+; Loop:
+dot_general.0.inner.loop_body.5:                  ; preds = %dot_general.0.inner.loop_body.5, %dot_general.0.inner.loop_exit.4
+  %dot_general.0.inner.invar_address.010.5 = phi i64 [ 0, %dot_general.0.inner.loop_exit.4 ], [ %invar.inc7.5, %dot_general.0.inner.loop_body.5 ]
+  %dot_acc.09.5 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.4 ], [ %59, %dot_general.0.inner.loop_body.5 ]
+  %51 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.5
+  %52 = load double, ptr %51, align 8, !invariant.load !3, !noalias !8
+  %53 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.5
+  %54 = load double, ptr %53, align 8, !invariant.load !3, !noalias !8
+  %55 = fneg double %54
+  %56 = fmul double %52, %55
+  %gep.5 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.5, i64 %dot_general.0.inner.invar_address.010.5
+  %57 = load double, ptr %gep.5, align 8, !invariant.load !3, !noalias !8
+  %mul.0.5 = fmul double %52, %57
+  %58 = fmul double %56, %mul.0.5
+  %59 = fadd reassoc double %dot_acc.09.5, %58
+  %invar.inc7.5 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.5, 1
+  %exitcond.5 = icmp eq i64 %invar.inc7.5, 32
+  br i1 %exitcond.5, label %dot_general.0.inner.loop_exit.5, label %dot_general.0.inner.loop_body.5
+
+; Exit blocks
+dot_general.0.inner.loop_exit.5:                  ; preds = %dot_general.0.inner.loop_body.5
+  %.lcssa.5 = phi double [ %59, %dot_general.0.inner.loop_body.5 ]
+  %60 = getelementptr inbounds nuw double, ptr %arg3, i64 5
+  store double %.lcssa.5, ptr %60, align 8, !alias.scope !8
+  %invariant.gep.6 = getelementptr inbounds nuw double, ptr %arg0, i64 6
+  br label %dot_general.0.inner.loop_body.6
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.5 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.4:                  ; preds = %dot_general.0.inner.loop_body.4
+  %.lcssa.4 = phi double [ %49, %dot_general.0.inner.loop_body.4 ]
+  %50 = getelementptr inbounds nuw double, ptr %arg3, i64 4
+  store double %.lcssa.4, ptr %50, align 8, !alias.scope !8
+  %invariant.gep.5 = getelementptr inbounds nuw double, ptr %arg0, i64 5
+  br label %dot_general.0.inner.loop_body.5
+
+; Loop:
+dot_general.0.inner.loop_body.5:                  ; preds = %dot_general.0.inner.loop_body.5, %dot_general.0.inner.loop_exit.4
+  %dot_general.0.inner.invar_address.010.5 = phi i64 [ 0, %dot_general.0.inner.loop_exit.4 ], [ %invar.inc7.5, %dot_general.0.inner.loop_body.5 ]
+  %dot_acc.09.5 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.4 ], [ %59, %dot_general.0.inner.loop_body.5 ]
+  %51 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.5
+  %52 = load double, ptr %51, align 8, !invariant.load !3, !noalias !8
+  %53 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.5
+  %54 = load double, ptr %53, align 8, !invariant.load !3, !noalias !8
+  %55 = fneg double %54
+  %56 = fmul double %52, %55
+  %gep.5 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.5, i64 %dot_general.0.inner.invar_address.010.5
+  %57 = load double, ptr %gep.5, align 8, !invariant.load !3, !noalias !8
+  %mul.0.5 = fmul double %52, %57
+  %58 = fmul double %56, %mul.0.5
+  %59 = fadd reassoc double %dot_acc.09.5, %58
+  %invar.inc7.5 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.5, 1
+  %exitcond.5 = icmp eq i64 %invar.inc7.5, 32
+  br i1 %exitcond.5, label %dot_general.0.inner.loop_exit.5, label %dot_general.0.inner.loop_body.5
+
+; Exit blocks
+dot_general.0.inner.loop_exit.5:                  ; preds = %dot_general.0.inner.loop_body.5
+  %.lcssa.5 = phi double [ %59, %dot_general.0.inner.loop_body.5 ]
+  %60 = getelementptr inbounds nuw double, ptr %arg3, i64 5
+  store double %.lcssa.5, ptr %60, align 8, !alias.scope !8
+  %invariant.gep.6 = getelementptr inbounds nuw double, ptr %arg0, i64 6
+  br label %dot_general.0.inner.loop_body.6
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.4 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.3:                  ; preds = %dot_general.0.inner.loop_body.3
+  %.lcssa.3 = phi double [ %39, %dot_general.0.inner.loop_body.3 ]
+  %40 = getelementptr inbounds nuw double, ptr %arg3, i64 3
+  store double %.lcssa.3, ptr %40, align 8, !alias.scope !8
+  %invariant.gep.4 = getelementptr inbounds nuw double, ptr %arg0, i64 4
+  br label %dot_general.0.inner.loop_body.4
+
+; Loop:
+dot_general.0.inner.loop_body.4:                  ; preds = %dot_general.0.inner.loop_body.4, %dot_general.0.inner.loop_exit.3
+  %dot_general.0.inner.invar_address.010.4 = phi i64 [ 0, %dot_general.0.inner.loop_exit.3 ], [ %invar.inc7.4, %dot_general.0.inner.loop_body.4 ]
+  %dot_acc.09.4 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.3 ], [ %49, %dot_general.0.inner.loop_body.4 ]
+  %41 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.4
+  %42 = load double, ptr %41, align 8, !invariant.load !3, !noalias !8
+  %43 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.4
+  %44 = load double, ptr %43, align 8, !invariant.load !3, !noalias !8
+  %45 = fneg double %44
+  %46 = fmul double %42, %45
+  %gep.4 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.4, i64 %dot_general.0.inner.invar_address.010.4
+  %47 = load double, ptr %gep.4, align 8, !invariant.load !3, !noalias !8
+  %mul.0.4 = fmul double %42, %47
+  %48 = fmul double %46, %mul.0.4
+  %49 = fadd reassoc double %dot_acc.09.4, %48
+  %invar.inc7.4 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.4, 1
+  %exitcond.4 = icmp eq i64 %invar.inc7.4, 32
+  br i1 %exitcond.4, label %dot_general.0.inner.loop_exit.4, label %dot_general.0.inner.loop_body.4
+
+; Exit blocks
+dot_general.0.inner.loop_exit.4:                  ; preds = %dot_general.0.inner.loop_body.4
+  %.lcssa.4 = phi double [ %49, %dot_general.0.inner.loop_body.4 ]
+  %50 = getelementptr inbounds nuw double, ptr %arg3, i64 4
+  store double %.lcssa.4, ptr %50, align 8, !alias.scope !8
+  %invariant.gep.5 = getelementptr inbounds nuw double, ptr %arg0, i64 5
+  br label %dot_general.0.inner.loop_body.5
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.4 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.3:                  ; preds = %dot_general.0.inner.loop_body.3
+  %.lcssa.3 = phi double [ %39, %dot_general.0.inner.loop_body.3 ]
+  %40 = getelementptr inbounds nuw double, ptr %arg3, i64 3
+  store double %.lcssa.3, ptr %40, align 8, !alias.scope !8
+  %invariant.gep.4 = getelementptr inbounds nuw double, ptr %arg0, i64 4
+  br label %dot_general.0.inner.loop_body.4
+
+; Loop:
+dot_general.0.inner.loop_body.4:                  ; preds = %dot_general.0.inner.loop_body.4, %dot_general.0.inner.loop_exit.3
+  %dot_general.0.inner.invar_address.010.4 = phi i64 [ 0, %dot_general.0.inner.loop_exit.3 ], [ %invar.inc7.4, %dot_general.0.inner.loop_body.4 ]
+  %dot_acc.09.4 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.3 ], [ %49, %dot_general.0.inner.loop_body.4 ]
+  %41 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.4
+  %42 = load double, ptr %41, align 8, !invariant.load !3, !noalias !8
+  %43 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.4
+  %44 = load double, ptr %43, align 8, !invariant.load !3, !noalias !8
+  %45 = fneg double %44
+  %46 = fmul double %42, %45
+  %gep.4 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.4, i64 %dot_general.0.inner.invar_address.010.4
+  %47 = load double, ptr %gep.4, align 8, !invariant.load !3, !noalias !8
+  %mul.0.4 = fmul double %42, %47
+  %48 = fmul double %46, %mul.0.4
+  %49 = fadd reassoc double %dot_acc.09.4, %48
+  %invar.inc7.4 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.4, 1
+  %exitcond.4 = icmp eq i64 %invar.inc7.4, 32
+  br i1 %exitcond.4, label %dot_general.0.inner.loop_exit.4, label %dot_general.0.inner.loop_body.4
+
+; Exit blocks
+dot_general.0.inner.loop_exit.4:                  ; preds = %dot_general.0.inner.loop_body.4
+  %.lcssa.4 = phi double [ %49, %dot_general.0.inner.loop_body.4 ]
+  %50 = getelementptr inbounds nuw double, ptr %arg3, i64 4
+  store double %.lcssa.4, ptr %50, align 8, !alias.scope !8
+  %invariant.gep.5 = getelementptr inbounds nuw double, ptr %arg0, i64 5
+  br label %dot_general.0.inner.loop_body.5
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.3 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.2:                  ; preds = %dot_general.0.inner.loop_body.2
+  %.lcssa.2 = phi double [ %29, %dot_general.0.inner.loop_body.2 ]
+  %30 = getelementptr inbounds nuw double, ptr %arg3, i64 2
+  store double %.lcssa.2, ptr %30, align 8, !alias.scope !8
+  %invariant.gep.3 = getelementptr inbounds nuw double, ptr %arg0, i64 3
+  br label %dot_general.0.inner.loop_body.3
+
+; Loop:
+dot_general.0.inner.loop_body.3:                  ; preds = %dot_general.0.inner.loop_body.3, %dot_general.0.inner.loop_exit.2
+  %dot_general.0.inner.invar_address.010.3 = phi i64 [ 0, %dot_general.0.inner.loop_exit.2 ], [ %invar.inc7.3, %dot_general.0.inner.loop_body.3 ]
+  %dot_acc.09.3 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.2 ], [ %39, %dot_general.0.inner.loop_body.3 ]
+  %31 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.3
+  %32 = load double, ptr %31, align 8, !invariant.load !3, !noalias !8
+  %33 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.3
+  %34 = load double, ptr %33, align 8, !invariant.load !3, !noalias !8
+  %35 = fneg double %34
+  %36 = fmul double %32, %35
+  %gep.3 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.3, i64 %dot_general.0.inner.invar_address.010.3
+  %37 = load double, ptr %gep.3, align 8, !invariant.load !3, !noalias !8
+  %mul.0.3 = fmul double %32, %37
+  %38 = fmul double %36, %mul.0.3
+  %39 = fadd reassoc double %dot_acc.09.3, %38
+  %invar.inc7.3 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.3, 1
+  %exitcond.3 = icmp eq i64 %invar.inc7.3, 32
+  br i1 %exitcond.3, label %dot_general.0.inner.loop_exit.3, label %dot_general.0.inner.loop_body.3
+
+; Exit blocks
+dot_general.0.inner.loop_exit.3:                  ; preds = %dot_general.0.inner.loop_body.3
+  %.lcssa.3 = phi double [ %39, %dot_general.0.inner.loop_body.3 ]
+  %40 = getelementptr inbounds nuw double, ptr %arg3, i64 3
+  store double %.lcssa.3, ptr %40, align 8, !alias.scope !8
+  %invariant.gep.4 = getelementptr inbounds nuw double, ptr %arg0, i64 4
+  br label %dot_general.0.inner.loop_body.4
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.3 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.2:                  ; preds = %dot_general.0.inner.loop_body.2
+  %.lcssa.2 = phi double [ %29, %dot_general.0.inner.loop_body.2 ]
+  %30 = getelementptr inbounds nuw double, ptr %arg3, i64 2
+  store double %.lcssa.2, ptr %30, align 8, !alias.scope !8
+  %invariant.gep.3 = getelementptr inbounds nuw double, ptr %arg0, i64 3
+  br label %dot_general.0.inner.loop_body.3
+
+; Loop:
+dot_general.0.inner.loop_body.3:                  ; preds = %dot_general.0.inner.loop_body.3, %dot_general.0.inner.loop_exit.2
+  %dot_general.0.inner.invar_address.010.3 = phi i64 [ 0, %dot_general.0.inner.loop_exit.2 ], [ %invar.inc7.3, %dot_general.0.inner.loop_body.3 ]
+  %dot_acc.09.3 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.2 ], [ %39, %dot_general.0.inner.loop_body.3 ]
+  %31 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.3
+  %32 = load double, ptr %31, align 8, !invariant.load !3, !noalias !8
+  %33 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.3
+  %34 = load double, ptr %33, align 8, !invariant.load !3, !noalias !8
+  %35 = fneg double %34
+  %36 = fmul double %32, %35
+  %gep.3 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.3, i64 %dot_general.0.inner.invar_address.010.3
+  %37 = load double, ptr %gep.3, align 8, !invariant.load !3, !noalias !8
+  %mul.0.3 = fmul double %32, %37
+  %38 = fmul double %36, %mul.0.3
+  %39 = fadd reassoc double %dot_acc.09.3, %38
+  %invar.inc7.3 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.3, 1
+  %exitcond.3 = icmp eq i64 %invar.inc7.3, 32
+  br i1 %exitcond.3, label %dot_general.0.inner.loop_exit.3, label %dot_general.0.inner.loop_body.3
+
+; Exit blocks
+dot_general.0.inner.loop_exit.3:                  ; preds = %dot_general.0.inner.loop_body.3
+  %.lcssa.3 = phi double [ %39, %dot_general.0.inner.loop_body.3 ]
+  %40 = getelementptr inbounds nuw double, ptr %arg3, i64 3
+  store double %.lcssa.3, ptr %40, align 8, !alias.scope !8
+  %invariant.gep.4 = getelementptr inbounds nuw double, ptr %arg0, i64 4
+  br label %dot_general.0.inner.loop_body.4
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.2 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.1:                  ; preds = %dot_general.0.inner.loop_body.1
+  %.lcssa.1 = phi double [ %19, %dot_general.0.inner.loop_body.1 ]
+  %20 = getelementptr inbounds nuw double, ptr %arg3, i64 1
+  store double %.lcssa.1, ptr %20, align 8, !alias.scope !8
+  %invariant.gep.2 = getelementptr inbounds nuw double, ptr %arg0, i64 2
+  br label %dot_general.0.inner.loop_body.2
+
+; Loop:
+dot_general.0.inner.loop_body.2:                  ; preds = %dot_general.0.inner.loop_body.2, %dot_general.0.inner.loop_exit.1
+  %dot_general.0.inner.invar_address.010.2 = phi i64 [ 0, %dot_general.0.inner.loop_exit.1 ], [ %invar.inc7.2, %dot_general.0.inner.loop_body.2 ]
+  %dot_acc.09.2 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.1 ], [ %29, %dot_general.0.inner.loop_body.2 ]
+  %21 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.2
+  %22 = load double, ptr %21, align 8, !invariant.load !3, !noalias !8
+  %23 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.2
+  %24 = load double, ptr %23, align 8, !invariant.load !3, !noalias !8
+  %25 = fneg double %24
+  %26 = fmul double %22, %25
+  %gep.2 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.2, i64 %dot_general.0.inner.invar_address.010.2
+  %27 = load double, ptr %gep.2, align 8, !invariant.load !3, !noalias !8
+  %mul.0.2 = fmul double %22, %27
+  %28 = fmul double %26, %mul.0.2
+  %29 = fadd reassoc double %dot_acc.09.2, %28
+  %invar.inc7.2 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.2, 1
+  %exitcond.2 = icmp eq i64 %invar.inc7.2, 32
+  br i1 %exitcond.2, label %dot_general.0.inner.loop_exit.2, label %dot_general.0.inner.loop_body.2
+
+; Exit blocks
+dot_general.0.inner.loop_exit.2:                  ; preds = %dot_general.0.inner.loop_body.2
+  %.lcssa.2 = phi double [ %29, %dot_general.0.inner.loop_body.2 ]
+  %30 = getelementptr inbounds nuw double, ptr %arg3, i64 2
+  store double %.lcssa.2, ptr %30, align 8, !alias.scope !8
+  %invariant.gep.3 = getelementptr inbounds nuw double, ptr %arg0, i64 3
+  br label %dot_general.0.inner.loop_body.3
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.2 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit.1:                  ; preds = %dot_general.0.inner.loop_body.1
+  %.lcssa.1 = phi double [ %19, %dot_general.0.inner.loop_body.1 ]
+  %20 = getelementptr inbounds nuw double, ptr %arg3, i64 1
+  store double %.lcssa.1, ptr %20, align 8, !alias.scope !8
+  %invariant.gep.2 = getelementptr inbounds nuw double, ptr %arg0, i64 2
+  br label %dot_general.0.inner.loop_body.2
+
+; Loop:
+dot_general.0.inner.loop_body.2:                  ; preds = %dot_general.0.inner.loop_body.2, %dot_general.0.inner.loop_exit.1
+  %dot_general.0.inner.invar_address.010.2 = phi i64 [ 0, %dot_general.0.inner.loop_exit.1 ], [ %invar.inc7.2, %dot_general.0.inner.loop_body.2 ]
+  %dot_acc.09.2 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit.1 ], [ %29, %dot_general.0.inner.loop_body.2 ]
+  %21 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.2
+  %22 = load double, ptr %21, align 8, !invariant.load !3, !noalias !8
+  %23 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.2
+  %24 = load double, ptr %23, align 8, !invariant.load !3, !noalias !8
+  %25 = fneg double %24
+  %26 = fmul double %22, %25
+  %gep.2 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.2, i64 %dot_general.0.inner.invar_address.010.2
+  %27 = load double, ptr %gep.2, align 8, !invariant.load !3, !noalias !8
+  %mul.0.2 = fmul double %22, %27
+  %28 = fmul double %26, %mul.0.2
+  %29 = fadd reassoc double %dot_acc.09.2, %28
+  %invar.inc7.2 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.2, 1
+  %exitcond.2 = icmp eq i64 %invar.inc7.2, 32
+  br i1 %exitcond.2, label %dot_general.0.inner.loop_exit.2, label %dot_general.0.inner.loop_body.2
+
+; Exit blocks
+dot_general.0.inner.loop_exit.2:                  ; preds = %dot_general.0.inner.loop_body.2
+  %.lcssa.2 = phi double [ %29, %dot_general.0.inner.loop_body.2 ]
+  %30 = getelementptr inbounds nuw double, ptr %arg3, i64 2
+  store double %.lcssa.2, ptr %30, align 8, !alias.scope !8
+  %invariant.gep.3 = getelementptr inbounds nuw double, ptr %arg0, i64 3
+  br label %dot_general.0.inner.loop_body.3
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.1 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit:                    ; preds = %dot_general.0.inner.loop_body
+  %.lcssa = phi double [ %10, %dot_general.0.inner.loop_body ]
+  store double %.lcssa, ptr %arg3, align 8, !alias.scope !8
+  %invariant.gep.1 = getelementptr inbounds nuw double, ptr %arg0, i64 1
+  br label %dot_general.0.inner.loop_body.1
+
+; Loop:
+dot_general.0.inner.loop_body.1:                  ; preds = %dot_general.0.inner.loop_body.1, %dot_general.0.inner.loop_exit
+  %dot_general.0.inner.invar_address.010.1 = phi i64 [ 0, %dot_general.0.inner.loop_exit ], [ %invar.inc7.1, %dot_general.0.inner.loop_body.1 ]
+  %dot_acc.09.1 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit ], [ %19, %dot_general.0.inner.loop_body.1 ]
+  %11 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.1
+  %12 = load double, ptr %11, align 8, !invariant.load !3, !noalias !8
+  %13 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.1
+  %14 = load double, ptr %13, align 8, !invariant.load !3, !noalias !8
+  %15 = fneg double %14
+  %16 = fmul double %12, %15
+  %gep.1 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.1, i64 %dot_general.0.inner.invar_address.010.1
+  %17 = load double, ptr %gep.1, align 8, !invariant.load !3, !noalias !8
+  %mul.0.1 = fmul double %12, %17
+  %18 = fmul double %16, %mul.0.1
+  %19 = fadd reassoc double %dot_acc.09.1, %18
+  %invar.inc7.1 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.1, 1
+  %exitcond.1 = icmp eq i64 %invar.inc7.1, 32
+  br i1 %exitcond.1, label %dot_general.0.inner.loop_exit.1, label %dot_general.0.inner.loop_body.1
+
+; Exit blocks
+dot_general.0.inner.loop_exit.1:                  ; preds = %dot_general.0.inner.loop_body.1
+  %.lcssa.1 = phi double [ %19, %dot_general.0.inner.loop_body.1 ]
+  %20 = getelementptr inbounds nuw double, ptr %arg3, i64 1
+  store double %.lcssa.1, ptr %20, align 8, !alias.scope !8
+  %invariant.gep.2 = getelementptr inbounds nuw double, ptr %arg0, i64 2
+  br label %dot_general.0.inner.loop_body.2
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body.1 in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_exit:                    ; preds = %dot_general.0.inner.loop_body
+  %.lcssa = phi double [ %10, %dot_general.0.inner.loop_body ]
+  store double %.lcssa, ptr %arg3, align 8, !alias.scope !8
+  %invariant.gep.1 = getelementptr inbounds nuw double, ptr %arg0, i64 1
+  br label %dot_general.0.inner.loop_body.1
+
+; Loop:
+dot_general.0.inner.loop_body.1:                  ; preds = %dot_general.0.inner.loop_body.1, %dot_general.0.inner.loop_exit
+  %dot_general.0.inner.invar_address.010.1 = phi i64 [ 0, %dot_general.0.inner.loop_exit ], [ %invar.inc7.1, %dot_general.0.inner.loop_body.1 ]
+  %dot_acc.09.1 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_exit ], [ %19, %dot_general.0.inner.loop_body.1 ]
+  %11 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010.1
+  %12 = load double, ptr %11, align 8, !invariant.load !3, !noalias !8
+  %13 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010.1
+  %14 = load double, ptr %13, align 8, !invariant.load !3, !noalias !8
+  %15 = fneg double %14
+  %16 = fmul double %12, %15
+  %gep.1 = getelementptr inbounds nuw [16 x double], ptr %invariant.gep.1, i64 %dot_general.0.inner.invar_address.010.1
+  %17 = load double, ptr %gep.1, align 8, !invariant.load !3, !noalias !8
+  %mul.0.1 = fmul double %12, %17
+  %18 = fmul double %16, %mul.0.1
+  %19 = fadd reassoc double %dot_acc.09.1, %18
+  %invar.inc7.1 = add nuw nsw i64 %dot_general.0.inner.invar_address.010.1, 1
+  %exitcond.1 = icmp eq i64 %invar.inc7.1, 32
+  br i1 %exitcond.1, label %dot_general.0.inner.loop_exit.1, label %dot_general.0.inner.loop_body.1
+
+; Exit blocks
+dot_general.0.inner.loop_exit.1:                  ; preds = %dot_general.0.inner.loop_body.1
+  %.lcssa.1 = phi double [ %19, %dot_general.0.inner.loop_body.1 ]
+  %20 = getelementptr inbounds nuw double, ptr %arg3, i64 1
+  store double %.lcssa.1, ptr %20, align 8, !alias.scope !8
+  %invariant.gep.2 = getelementptr inbounds nuw double, ptr %arg0, i64 2
+  br label %dot_general.0.inner.loop_body.2
+; *** IR Dump Before LoopFullUnrollPass on loop %dot_general.0.inner.loop_body in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_header.preheader:        ; preds = %1
+  br label %dot_general.0.inner.loop_body
+
+; Loop:
+dot_general.0.inner.loop_body:                    ; preds = %dot_general.0.inner.loop_header.preheader, %dot_general.0.inner.loop_body
+  %dot_general.0.inner.invar_address.010 = phi i64 [ 0, %dot_general.0.inner.loop_header.preheader ], [ %invar.inc7, %dot_general.0.inner.loop_body ]
+  %dot_acc.09 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_header.preheader ], [ %10, %dot_general.0.inner.loop_body ]
+  %2 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010
+  %3 = load double, ptr %2, align 8, !invariant.load !3, !noalias !8
+  %4 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010
+  %5 = load double, ptr %4, align 8, !invariant.load !3, !noalias !8
+  %6 = fneg double %5
+  %7 = fmul double %3, %6
+  %gep = getelementptr inbounds nuw [16 x double], ptr %arg0, i64 %dot_general.0.inner.invar_address.010
+  %8 = load double, ptr %gep, align 8, !invariant.load !3, !noalias !8
+  %mul.0 = fmul double %3, %8
+  %9 = fmul double %7, %mul.0
+  %10 = fadd reassoc double %dot_acc.09, %9
+  %invar.inc7 = add nuw nsw i64 %dot_general.0.inner.invar_address.010, 1
+  %exitcond = icmp eq i64 %invar.inc7, 32
+  br i1 %exitcond, label %dot_general.0.inner.loop_exit, label %dot_general.0.inner.loop_body
+
+; Exit blocks
+dot_general.0.inner.loop_exit:                    ; preds = %dot_general.0.inner.loop_body
+  %.lcssa = phi double [ %10, %dot_general.0.inner.loop_body ]
+  store double %.lcssa, ptr %arg3, align 8, !alias.scope !8
+  %invariant.gep.1 = getelementptr inbounds nuw double, ptr %arg0, i64 1
+  br label %dot_general.0.inner.loop_body.1
+; *** IR Dump After LoopFullUnrollPass on loop %dot_general.0.inner.loop_body in function multiply_dot_fusion ***
+
+; Preheader:
+dot_general.0.inner.loop_header.preheader:        ; preds = %1
+  br label %dot_general.0.inner.loop_body
+
+; Loop:
+dot_general.0.inner.loop_body:                    ; preds = %dot_general.0.inner.loop_header.preheader, %dot_general.0.inner.loop_body
+  %dot_general.0.inner.invar_address.010 = phi i64 [ 0, %dot_general.0.inner.loop_header.preheader ], [ %invar.inc7, %dot_general.0.inner.loop_body ]
+  %dot_acc.09 = phi double [ 0.000000e+00, %dot_general.0.inner.loop_header.preheader ], [ %10, %dot_general.0.inner.loop_body ]
+  %2 = getelementptr inbounds nuw double, ptr %arg1, i64 %dot_general.0.inner.invar_address.010
+  %3 = load double, ptr %2, align 8, !invariant.load !3, !noalias !8
+  %4 = getelementptr inbounds nuw double, ptr %arg2, i64 %dot_general.0.inner.invar_address.010
+  %5 = load double, ptr %4, align 8, !invariant.load !3, !noalias !8
+  %6 = fneg double %5
+  %7 = fmul double %3, %6
+  %gep = getelementptr inbounds nuw [16 x double], ptr %arg0, i64 %dot_general.0.inner.invar_address.010
+  %8 = load double, ptr %gep, align 8, !invariant.load !3, !noalias !8
+  %mul.0 = fmul double %3, %8
+  %9 = fmul double %7, %mul.0
+  %10 = fadd reassoc double %dot_acc.09, %9
+  %invar.inc7 = add nuw nsw i64 %dot_general.0.inner.invar_address.010, 1
+  %exitcond = icmp eq i64 %invar.inc7, 32
+  br i1 %exitcond, label %dot_general.0.inner.loop_exit, label %dot_general.0.inner.loop_body
+
+; Exit blocks
+dot_general.0.inner.loop_exit:                    ; preds = %dot_general.0.inner.loop_body
+  %.lcssa = phi double [ %10, %dot_general.0.inner.loop_body ]
+  store double %.lcssa, ptr %arg3, align 8, !alias.scope !8
+  %invariant.gep.1 = getelementptr inbounds nuw double, ptr %arg0, i64 1
+  br label %dot_general.0.inner.loop_body.1
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+remark: <unknown>:0:0: completely unrolled loop with 2 iterations
+[-32. -32. -32. -32. -32. -32. -32. -32. -32. -32. -32. -32. -32. -32.
+ -32. -32.]

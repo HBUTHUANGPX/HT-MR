@@ -1,0 +1,53 @@
+from pathlib import Path
+import hashlib,json,shutil,subprocess,os
+import numpy as np, scipy, clarabel,mujoco,torch
+base=Path('/home/ubuntu/HPX_LOCO_2');r=base/'HT-MR';d=base/'htmr-deps';w=base/'htmr-regression/cpu-full-20261204';e=r/'docs/evidence/ubuntu-umr-full-cpu';e.mkdir(exist_ok=True)
+def sha(p):
+ with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def copy(p,dest):
+ dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest)
+for f in (d/'evidence-umr/full').glob('*'):
+ if f.is_file():copy(f,e/f.name)
+records={};artifacts=[]
+for case,nframes in [('g1',3945),('piplus',5771)]:
+ p=w/case
+ for phase in ['reference','native']:
+  status=json.loads((p/f'{phase}.status.json').read_text());assert status['exit_code']==0 and status['frames']==nframes and status['fields']==12
+ assert json.loads((p/'comparison.json').read_text())['exact']
+ assert json.loads((p/'reference.provenance.json').read_text())['environment']['NPY_DISABLE_CPU_FEATURES']=='AVX512F'
+ trace=json.loads((p/'deployment-trace/report.json').read_text());assert trace['returncode']==0 and not trace['forbidden_python_events'] and trace['matches_untraced_native_all_fields']
+ for f in p.glob('*'):
+  if f.is_file() and f.suffix in ['.json','.log']:copy(f,e/case/f.name)
+ for sub in ['host-avx512','deployment-trace']:
+  for f in (p/sub).glob('*'):
+   if f.is_file() and f.suffix in ['.json','.log']:copy(f,e/case/sub/f.name)
+ with np.load(p/'reference.npz',allow_pickle=True) as a,np.load(p/'native.npz',allow_pickle=True) as b:
+  assert a.files==b.files
+  for k in a.files:assert a[k].shape==b[k].shape and a[k].dtype==b[k].dtype and (np.array_equal(a[k],b[k]) if a[k].dtype.hasobject else a[k].tobytes()==b[k].tobytes()),(case,k)
+  records[case]={'frames':nframes,'qpos_shape':list(a['qpos'].shape),'fields':len(a.files),'exact':True,'field_order_exact':True,'python_runtime_events':0}
+ for name in ['reference.npz','native.npz','config.json','deployment-trace/result.npz']:
+  f=p/name;artifacts.append({'path':str(f),'size':f.stat().st_size,'sha256':sha(f)})
+for f in [w/'protocol.json',w/'schema-check.json']:copy(f,e/f.name)
+for f in (w/'g1/diagnostic').glob('*'):
+ if f.is_file() and f.suffix in ['.json','.log']:copy(f,e/'g1/diagnostic'/f.name)
+for f in (w/'g1/diagnostic/first-frame/0').glob('*'):
+ if f.is_file() and f.suffix=='.json':copy(f,e/'g1/diagnostic/first-frame'/f.name)
+for f in [d/'build-umr-cpu/native/umr-native',d/'build-umr/clarabel/release/libumr_clarabel_runtime.so',d/'build-umr-cpu/native/legacy_core/release/libhpx_clarabel_core.so',w/'shared-binding.npz']:
+ artifacts.append({'path':str(f),'size':f.stat().st_size,'sha256':sha(f)})
+for f in (base/'htmr-regression/umr_assets').rglob('*'):
+ if f.is_file():artifacts.append({'path':str(f),'size':f.stat().st_size,'sha256':sha(f)})
+for f in [w/'clip_a.npz',r/'sample_data/omnicontact/soccer/case3_kick_right/20260330000586_1_1775269234/motion_actor.npz',base/'GMR/assets/unitree_g1/g1_mocap_29dof.xml',r/'assets/piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml']:
+ artifacts.append({'path':str(f),'size':f.stat().st_size,'sha256':sha(f)})
+(e/'artifacts.json').write_text(json.dumps(artifacts,indent=2)+'\n')
+pins=json.loads((r/'native/rust/clarabel_core/native_pins.json').read_text())
+for name,want in pins.items():assert sha(d/'umr-reference-449a344/scripts'/name)==want
+versions={'numpy':np.__version__,'scipy':scipy.__version__,'clarabel':clarabel.__version__,'mujoco':mujoco.__version__,'torch':torch.__version__,'torch_cuda':torch.version.cuda,'torch_cxx11_abi':torch._C._GLIBCXX_USE_CXX11_ABI,'numpy_avx512f':np.core._multiarray_umath.__cpu_features__['AVX512F'],'original_source_pins':pins}
+assert not versions['numpy_avx512f'];(e/'versions.json').write_text(json.dumps(versions,indent=2)+'\n')
+for f in ['run_full_phase.py','prepare_full_configs.py','capture_g1.py','capture_g1_frame.py','run_g1_trace.py','run_native_trace.py','collect_full_evidence.py']:
+ copy(d/'reference-checks'/f,e/'offline-drivers'/f'{f}.txt')
+sources={}
+for f in [r/'CMakeLists.txt',r/'native/CMakeLists.txt',r/'native/probes/aten.cpp',*sorted((r/'native/src').glob('*.cpp')),*sorted((r/'native/include/umr').glob('*.hpp')),r/'native/clarabel_runtime/Cargo.toml',r/'native/clarabel_runtime/Cargo.lock',r/'native/rust/clarabel_core/Cargo.toml',r/'native/rust/clarabel_core/Cargo.lock']:
+ sources[str(f.relative_to(r))]=sha(f)
+(e/'current-source-sha256.json').write_text(json.dumps(sources,indent=2)+'\n')
+summary={'scope':'CPU same-host original/native comparison with pinned portable NumPy sort; not historical CUDA exact reproduction','backend':'native','root_build_exit':0,'ctest_pass':19,'ctest_fail':0,'full_retarget_gate':True,'original_source':'449a344689f32e5339ecd7dee1b9f6b9d73db4ca','asset_commit':'3641b66c8753c193cbc96255aa1a748b55d3ceb9','cases':records,'environment':{'OPENBLAS_CORETYPE':'Haswell','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NPY_DISABLE_CPU_FEATURES':'AVX512F'},'g1_initial_failure':{'profile':'host AVX512 sorting','different_frames':120,'max_abs':0.002380460500717163,'resolved':'portable NumPy sorting profile; no numerical source changes'},'sort_regression_cases_exact':209,'historical_frozen_outputs_available':False,'historical_cuda_reproduction':False,'timing_claim':False,'other_backend_and_input_suites_accepted':False}
+(e/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary,indent=2))

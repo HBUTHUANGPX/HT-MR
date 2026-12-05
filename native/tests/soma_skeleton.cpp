@@ -1,10 +1,10 @@
 #include "umr/soma_skeleton.hpp"
 #include "umr/smplx.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 int main(int argc, char **argv) {
   if (argc != 7)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   at::Device d(argv[4]);
   umr::WarpAlignment warp(argv[1], argv[2], argv[3], d);
   auto raw = umr::load_cache(argv[5]);

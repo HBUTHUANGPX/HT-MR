@@ -1,0 +1,38 @@
+{
+  "scope": "Four independent native filter helpers; no CMake or production wiring changes",
+  "run_directory": "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-helpers/delivery-8subr5q1",
+  "oracle_commit": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "oracle_worktree_clean": true,
+  "oracle_command": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-regression/filter-helpers/delivery-8subr5q1/freeze-follow.py",
+  "build_and_test_command": "bash /home/ubuntu/HPX_LOCO_2/htmr-regression/filter-helpers/delivery-8subr5q1/build.sh",
+  "cases": 90,
+  "float64_values": 10557,
+  "bit_mismatches": 0,
+  "fixture_sha256": "71d589b82faf108c5e5a4bb831fccda9a2a5b4d2ee577f8f42b8022537148935",
+  "fresh_fixture_matches_repository": true,
+  "files_sha256": {
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/filter_helpers.cpp": "e4ccc19733d339faf07f36c8aed48d6812e9ac3df69d2bfc60e08d55f0762eac",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/filter_helpers.hpp": "d7f02e7444b5fcee5b4ff6f94df225da00fdcfb67f17e5ed91a43991db21cee7",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/filter_torch_profile.hpp": "cdbc890383fbc329b9604fcc5f8c2a6bdd790820f120449f8a7dfe029deaea99",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/filter_torch_profile.cpp": "98d9e6857ee7a0f5f767d485a87fc66e79c919291d8668102490a648ddc684ee",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/filter_torch_profile_bridge.cpp": "0abf231f7bb401bfb44a7ee88b53fbe4c1bbe49dce197d60ce5c3fe6280bc0f2",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_filter_helpers.cpp": "595d2d14bce87028d6ea9126253d8ad3ff2241f0054b95dc53984ce09fc508b3"
+  },
+  "historical_red_logs": {
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-helpers/first.log": {
+      "sha256": "026a458d2dbccf3e0f2a1df8adf4682edb1214b3dc13431f2e2a94d566c3181b",
+      "last_line": "values 2505 mismatch 233"
+    },
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-helpers/cross-order.log": {
+      "sha256": "7267a06a291d0214cfadb4cb4d2b8575cee49c07595cb1ccc3aab2c49580c6d5",
+      "last_line": "values 2505 mismatch 2"
+    }
+  },
+  "fresh_log": "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-helpers/delivery-8subr5q1/build-test.log",
+  "fresh_binary_sha256": "061ce046b4775056309e05b3fdfee4754a50821b9a91de05fa73fbe116a8b14e",
+  "integration_pending": [
+    "Main-owned helper/bridge target registration and pinned dependency SHA checks",
+    "Deployment paths and full-hand linkage-context validation",
+    "Production filter stage gates and solver wiring"
+  ]
+}

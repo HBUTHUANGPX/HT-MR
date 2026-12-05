@@ -1,0 +1,405 @@
+{
+  "artifacts": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/audit-runtime.log",
+      "size": 2780,
+      "sha256": "2c45c1e8add91730d4e95413c534dd661ccddfb32a0252692ec3ee3a5ea1967c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/audit.log",
+      "size": 2669,
+      "sha256": "79214dc9e4fb64ebde608f032c53d536a06bfb8b3f519d13f8c0e2982e61bbf5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/audit.py",
+      "size": 3456,
+      "sha256": "ef1e3b9e809bacbf6bed7b64aada17e463942019d0e2453803769bf4fe670275"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/bitcast_dot_fusion.1.ll",
+      "size": 6847,
+      "sha256": "28c9f58ae5a9ed14950ea1cb406c3e9d7a0337ce760fc3fe279cf60fa1596b51"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/bitcast_dot_fusion.8.ll",
+      "size": 6847,
+      "sha256": "1af2bdb7212435c3dbd2806cfb4080a2ab2f137e1160f50aaf2108193c5d7304"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/body-first-intermediates.npz",
+      "size": 2289423,
+      "sha256": "3fd08dc12b3cb322fa3c70c696e1325e8fab4652cbcea096bba6507cfb8b2570"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/capsule-dot-inputs.npz",
+      "size": 37366,
+      "sha256": "2c63182310d0fef2931802ee4c17e1531482072aed32f99cd8b91ed9e51aae77"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/compare_collision_kernels.py",
+      "size": 1398,
+      "sha256": "32162cd70e458d1347a007ba91a0ced902af88336746d2fd06ba4d3c9c968627"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/compare_intermediates.py",
+      "size": 796,
+      "sha256": "4e87423fa903679021bafa945ecebde6e442e452ee6dd299428c179525ffb6cf"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/constant-export-validation.json",
+      "size": 679,
+      "sha256": "97e05244ff50450fd54f3ba7e8f2fef8b627c0996913ff314d92bd0486f46229"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/context-probe-validation.json",
+      "size": 454,
+      "sha256": "08870059eb6b494274512d589d739cdaa444c8d640ebf721aa03ae15f5a19227"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/context_probe.cpp",
+      "size": 951,
+      "sha256": "58222afb93aefa76af3468202757b80a18d3b4e7b910ea6c007407fc2f2c635f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/context_probe.so",
+      "size": 15664,
+      "sha256": "52163ca65ccbdd84f91171745cc245da240d7b5ea946ea9c8a2d5ddf028092cb"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/dot.4178_kernel.ll",
+      "size": 5868,
+      "sha256": "a7e14e1d254638bc6e146d19e586341c7852f8000eb12f8db9161b195916c49b"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/dot.754_kernel.ll",
+      "size": 15440,
+      "sha256": "d483eee0bd05d7811be7080c2353042894ba90f3dca8304920bd302852e00073"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/explain.log",
+      "size": 2173,
+      "sha256": "920cebdadae6db9795782fe92a45e4da3b8ba92e6c83cbe4879af23c64e62eea"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/explain.py",
+      "size": 1878,
+      "sha256": "aa18454a462d7d78ea1a847940357e70cb93faf38d29468d6569d67801fb106b"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/export-standalone.log",
+      "size": 577,
+      "sha256": "dc5889be9956c5f73503f0758224adc29837c9d803f4ab4d42677138cd76e894"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/export.log",
+      "size": 577,
+      "sha256": "dc5889be9956c5f73503f0758224adc29837c9d803f4ab4d42677138cd76e894"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/export_constants.py",
+      "size": 682,
+      "sha256": "1a033e9455c5c76be7ec78747750884b266da6d4e935cbdaf63b3a30ce20bced"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/export_standalone.py",
+      "size": 736,
+      "sha256": "d10463651e0569d797e921dcf0a6172fa5e8031da69a5f4d9fc7a1bae5e22c1a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/full-constants.hlo",
+      "size": 4329197,
+      "sha256": "94390897a3ffd65bf653f780908e686a6a1d65d14b96f0159c90d2231faef856"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/init-G.npy",
+      "size": 104288,
+      "sha256": "0a2ed12b4ae1d8a0c1a6d89be47aac259fe800d3e66f013486f8f1493a3ca299"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/init-P.npy",
+      "size": 9928,
+      "sha256": "5ac955cd3e0feca5187158fda864c36448f4b1e0d255d5f63dd8b86cdd120426"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/init-c.npy",
+      "size": 408,
+      "sha256": "bda23ecd27dcc77493dfabbd8ff6f3d21b739d3b7b88552b844930cbe58ae7f5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/init-cost.npy",
+      "size": 136,
+      "sha256": "628dc694b5a43a7081b1102d2278906099f438f67e690faf23f027c2c6e9d429"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/init-h.npy",
+      "size": 3104,
+      "sha256": "5ad13c8ae4be7723ca4cbc3ffeb0fef6bb955e8da345c7caf8ea9d8487aeefab"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/init-q.npy",
+      "size": 416,
+      "sha256": "40cbbbf36a894732daa275498c81143b04b0872620badb6cbe57ed59a3c7ce7c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/initial-collision-inputs.json",
+      "size": 3562,
+      "sha256": "f9542830800fec86ecc8cc37154bbb45018ebedfcdf1cd3b7dd5a03751af5e2a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/initial-intermediates.npz",
+      "size": 4880523,
+      "sha256": "09645ccf5693915eaf34860f0b8942f780f726c93007c66824d5e01e2c227e1a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/inspect_rows.py",
+      "size": 1040,
+      "sha256": "38ac05c793629297a36176f7f0f4bf1af892ce737431f9e414bff0ec792cb286"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/kernel-probes.npz",
+      "size": 376588,
+      "sha256": "d52af463636605b13674ceb716d0a8836b7cd5b9677d94f76a8e2d132395f1a5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/object-audit.json",
+      "size": 120439,
+      "sha256": "6a3e0e25129db13eca9af83510932c12676cd1e39bf655c0fd9cf381539ca4a6"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/original-objects.so",
+      "size": 517480,
+      "sha256": "81c980c7c20e825933af63a58db38d4cb2438c89e84638bab97df17249a53bea"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/package_evidence.py",
+      "size": 2938,
+      "sha256": "d9f6456374d11b76b3fb5fbc32ef92fce0d12c5b7ce72959b967952db9370f01"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/recompiled-abbreviated.hlo",
+      "size": 3359711,
+      "sha256": "c69cd0a250903cebac31deefb8f94bbd02957baa5896d708183e0c200e9fd029"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/replay.py",
+      "size": 7104,
+      "sha256": "0b9dd4107e3f5dbbab5695843845bacafe375707d0f0961a65bd30a3dfe2bdc8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-audit.log",
+      "size": 3351,
+      "sha256": "10adad3f6b491a3fab1b7abc140e098f9eda319f38b4c78771aabbf2ecdeeac8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-both-compare.log",
+      "size": 8597,
+      "sha256": "575529a66c05bfca44e0a8e0f42cdc3d0f9ab690daffd0c9b2e0d249a46e14bf"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-both-comparison.json",
+      "size": 184743,
+      "sha256": "a8f0af028f846233eba8163393f26cb6afdd7a4252f87adcc0f87e18c1a7f8fb"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-both-diagnostic.npz",
+      "size": 10383122,
+      "sha256": "e9f20f5586c05cf45df3519cd2e3537b1b8c6352b095aa1b43e76d6b32d6d9ac"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-both-original.npz",
+      "size": 10383122,
+      "sha256": "7fcb76f7052e7d1363389bc437b9e79b43e7f063d027570fbc57f6431d65e5ed"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-both.log",
+      "size": 1235,
+      "sha256": "ab7e502ad1d4cc47b5abeed50194101015cd9ddfdca7b58318a00fadca39441f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-first-intermediates.npz",
+      "size": 6288951,
+      "sha256": "6788938e86d4a8a6e15e5a4c2c18b57683ebf5f5a3dff9774438da171588d7b2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-first-qp.npz",
+      "size": 5183936,
+      "sha256": "b7d92fecdb9f85feb56646ec69cc7691355746b81641194f37ca507c30ea1d8a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-standalone-qp.npz",
+      "size": 5158462,
+      "sha256": "0d8b957a699fb822c6701b28f8c76934062227161ad34d9fd54635895c86fd6a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-standalone.log",
+      "size": 2185,
+      "sha256": "0500c68e888dafaebb1cfeea7ce7be4c3e9c85c4c69263b6e688481b32d2890d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan-whole-vs-standalone.json",
+      "size": 45034,
+      "sha256": "8d6b1bd69fb3e68c5958dff1251edfdf999ffad2d1e7d821fa6614251aff1b07"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan_audit.py",
+      "size": 1075,
+      "sha256": "d148fe9a3dade506dd258fdde3e1e6b0cb0d3e01a6cb9f4d2da13735eaef7c29"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan_both.py",
+      "size": 2422,
+      "sha256": "e7323a9a917d129a87d3529b2ecfca99f6e342fa987a3468497ac4cb0845a480"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan_both_compare.py",
+      "size": 1372,
+      "sha256": "97a6766e6977539dde198eb1e75a94d7c4c466e94e9f46a82316137f419fb62a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/scan_standalone.py",
+      "size": 912,
+      "sha256": "580584ea122c6dfba551080130a2cbc5e9bf83f23974088642270f9aa57931cd"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-abbreviated.hlo",
+      "size": 326866,
+      "sha256": "0a3d6e51e59409c1803d1478a6fe2c530037ebd7ce59e359d6c45df2026a2fc2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-collision.so",
+      "size": 15152,
+      "sha256": "31b62d3d050f29feec429f384e150cd83757cc3dc67ef6856df82aeabb9071af"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-eval.log",
+      "size": 703,
+      "sha256": "ed414df75eaf68fe94844a451b637375e519fec69212006f7a953a9deedefe69"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-full.hlo",
+      "size": 527482,
+      "sha256": "68f1a003a4d07cb6fda18a053f94833626192ab07f2173ee02a4cec77ad304da"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-intermediates.npz",
+      "size": 1321587,
+      "sha256": "1baf5bb65deb3c92a4013bb34a335d5c5354c959ab6460523f381d5f65f2145d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-jacobian-sameinputs.npy",
+      "size": 27008,
+      "sha256": "6b31f8db922a18e1f16aa00d08b24afcc8c3ceca0af17ccfeee9e490aefcd86d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-objects.so",
+      "size": 148584,
+      "sha256": "3d90e53c5c23287aebf26a0ebb897a1675308a30301d273539e94ba39f4f5747"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-pinned-dump.log",
+      "size": 2827,
+      "sha256": "5b9008aa47489a4cb4f81f85da3b6bbad931411085e4e1c49a0cfae3c5b3cf2a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-qp-old-path.npz",
+      "size": 5159054,
+      "sha256": "69ac63e5b7c3232a66bf0f98b0680589f4c3c13e13a2e7b8b60b980c0bd3bc8f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-task-0.npz",
+      "size": 25610,
+      "sha256": "fe4f63225137f39bd5b89dfacaed400cd27623080f1228074683d00ac48b0c8e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone-task-1.npz",
+      "size": 20874,
+      "sha256": "7beaa48bfeed52d0ac1c9d64b4b5da8a66f2943453f3b1b65fcf2bb2c496b137"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone.log",
+      "size": 2827,
+      "sha256": "5b9008aa47489a4cb4f81f85da3b6bbad931411085e4e1c49a0cfae3c5b3cf2a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone.py",
+      "size": 1171,
+      "sha256": "68ba02b820300796257a0c8618487df37f2863ab490617e03a4a17b12fd7ec5d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/standalone_eval.py",
+      "size": 965,
+      "sha256": "b45dc044bd81347fa39aa437b757745527633acafedffd387cc58726d0433427"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/test_context_probe.py",
+      "size": 1709,
+      "sha256": "e8019364e479a20ba2487f5d2480490d691f62292e1000d28b867f86c91fe26c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/three-context-substitutions.json",
+      "size": 43607,
+      "sha256": "8195ffa78466e2ff4322f264a43dc28759363755ac1cf6b406ecb1167c002284"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/trace-versions.json",
+      "size": 3349,
+      "sha256": "f52a8ce1b55921aaada7015562266f3fa90b5e37bee43442f809d8ac500b0ab1"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/whole-qp-old-path.npz",
+      "size": 5159054,
+      "sha256": "2bf4522b7acc824c5eeec680fa269aa3f7d068cbf09499952c38b8f8a086fb56"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/whole-vs-standalone.json",
+      "size": 56089,
+      "sha256": "ea83eb23f5f5b2f25e32c0658b60770a28872e8334d852761171f2cf4e18eaa3"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-3968.hlo",
+      "size": 3359711,
+      "sha256": "db4980c1ea87e70fd5fa96ce1ede32f910f5b132c2b03c0988c1aa60e5b4f272"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/native-convergence-trace.bin",
+      "size": 5170560,
+      "sha256": "59624f0702007588fee2a208f8728df72b5205990903b3ada423746dee9ad1a9"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/native-convergence-integrations.bin",
+      "size": 37152,
+      "sha256": "5f534d8577030f9168b3ba315025850fed9e4e726d050d0dc1f60976baa1e995"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/convergence-trace.bin",
+      "size": 5170560,
+      "sha256": "9143f0f72e239efe3f720b88b23a8d3b5e1b4fc7504ac68b0236b837653a4767"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-convergence-integration.npz",
+      "size": 43898,
+      "sha256": "95022e1febd0e1ef8e18e8f06fbb669763ef3c5bbf36289b97da3e25698777de"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-initial.npz",
+      "size": 5460898,
+      "sha256": "41ef89af3c2eae1281801d32ca4ed1baa333f3ace22d7766ae73ec3a607956fc"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-scan.npz",
+      "size": 5460898,
+      "sha256": "41ef89af3c2eae1281801d32ca4ed1baa333f3ace22d7766ae73ec3a607956fc"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/frames.npz",
+      "size": 3346362,
+      "sha256": "039387d4073b29980ad2bea22efb6912c65059c278097339d569aba4904432e4"
+    }
+  ],
+  "excluded": [
+    "wrong-flags-dump",
+    "standalone-dump (missing single-thread Eigen flag)",
+    "exploratory replay logs before ABI validation"
+  ],
+  "python_policy": "All Python oracle sources are external; none copied to repository."
+}

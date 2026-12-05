@@ -1,0 +1,14 @@
+{
+  "records": 24,
+  "independent_original_object_outputs_compared": 1008,
+  "bitwise_mismatches": 0,
+  "nonfinite": 0,
+  "cross_context_q_raw_equal_cases": 12,
+  "verified_source_files": 64,
+  "binary_sha256": "041a316339ec3603a3507b2e4785db047d09dce188af4957cdb8d3e6acc3fdf4",
+  "validator": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/validate_whole_scan.py",
+    "size": 2867,
+    "sha256": "c37c2902265a77b020e010bdfdbbbf6b12d1f3c3be336d2721a9371680b05869"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "oracle": "jax.jit(lambda h: jnp.clip(1-h/.01,0,1)) from AccelSmoothRetargeter.local_activity",
+  "seed": 57,
+  "cases": 10000,
+  "sha256": "ac82211a36504496fb2f3931421ac8dc89181cbd83ca3a682fa94da37d4cae2a"
+}

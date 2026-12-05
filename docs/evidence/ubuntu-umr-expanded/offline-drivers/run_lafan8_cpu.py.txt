@@ -1,0 +1,35 @@
+from pathlib import Path
+import os,sys,json,subprocess,time,hashlib,copy
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';r=base/'HT-MR';ref=d/'umr-reference-449a344';py=d/'oracle-umr/bin/python';b=d/'build-umr-cpu/native/umr-native';w=base/'htmr-regression/cpu-expanded-20261204/lafan8';old=base/'htmr-regression/cpu-full-20261204';assets=base/'htmr-regression/umr_assets'
+env=dict(os.environ,**json.loads((old/'g1/reference.provenance.json').read_text())['environment'],PYTHONDONTWRITEBYTECODE='1',PYTHONUNBUFFERED='1',PYTHONPATH=str(d/'gmr-lafan-81ce42e'))
+manifest=json.loads((r/'docs/native_full_evidence/parallel_execution_20261203/manifest.json').read_text());jobs=manifest['jobs'];mode=sys.argv[1];selected=sys.argv[2:];jobs=[j for j in jobs if not selected or j['id'] in selected]
+def sha(p):
+ with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def run(cmd,out,label):
+ cmd=list(map(str,cmd));(out/(label+'.command.json')).write_text(json.dumps(cmd,indent=2)+'\n');start=time.monotonic()
+ with (out/(label+'.log')).open('w') as f:res=subprocess.run(cmd,env=env,cwd=ref,stdout=f,stderr=subprocess.STDOUT)
+ status={'exit_code':res.returncode,'elapsed_seconds':time.monotonic()-start,'timing_claim':False};(out/(label+'.status.json')).write_text(json.dumps(status,indent=2)+'\n');return res.returncode
+
+def worker(j):
+ name=j['id'];out=w/name;out.mkdir(exist_ok=True);raw=w/'raw'/(name+'.bvh');record={'id':name,'frames':j['frames'],'stage':mode}
+ try:
+  if mode=='convert':
+   for phase in ['reference','native']:
+    dest=out/(phase+'-motion.npz')
+    if phase=='reference':cmd=[d/'oracle-lafan/bin/python','-B',d/'lafan-converter/lafan_to_smplx.py','--bvh_file',raw,'--smplx_model_path',assets,'--output_file',dest]
+    else:cmd=[b,'convert-lafan','--bvh-file',raw,'--model-path',assets,'--model-type','smplx','--out',dest]
+    assert run(cmd,out,'convert-'+phase)==0,phase+' converter failed'
+   a=np.load(out/'reference-motion.npz',allow_pickle=True);bb=np.load(out/'native-motion.npz',allow_pickle=True);assert set(a.files)==set(bb.files)
+   fields={k:{'exact':a[k].dtype==bb[k].dtype and a[k].shape==bb[k].shape and a[k].tobytes()==bb[k].tobytes(),'shape':list(a[k].shape),'reference_sha256':hashlib.sha256(a[k].tobytes()).hexdigest(),'native_sha256':hashlib.sha256(bb[k].tobytes()).hexdigest()} for k in a.files};(out/'conversion-comparison.json').write_text(json.dumps(fields,indent=2)+'\n');assert all(x['exact'] for x in fields.values()),'conversion fields differ';assert a['poses'].shape[0]==j['frames'];record.update(exact=True,fields=len(fields),raw_sha256=sha(raw),native_motion_file_sha256=sha(out/'native-motion.npz'),historical_motion_file_sha256=j['sha256']['motion'])
+  elif mode=='retarget':
+   assert json.loads((out/'convert-summary.json').read_text())['exact']
+   cfg=json.loads((old/'g1/config.json').read_text());cfg['motion'].update(data=str(out/'native-motion.npz'),seq_key='native-motion',seq_index=0);cfg['retarget']['out']=str(out/'result.npz');config=out/'config.json';config.write_text(json.dumps(cfg,indent=2)+'\n')
+   cmd=[py,'-B',ref/'scripts/benchmarks/native_workflow/check_legacy_full.py','--root',ref,'--native',b,'--config',config,'--slots',assets/'g1/correspondence_slots_final.npz','--backends','native','--out',out/'retarget']
+   assert run(cmd,out,'retarget')==0,'full retarget comparison failed';res=json.loads((out/'retarget/report.json').read_text());assert res==[{'backend':'native','frames':j['frames'],'fields':12,'exact':True}];record.update(exact=True,fields=12)
+  else:raise ValueError(mode)
+ except Exception as e:record.update(exact=False,error=str(e))
+ (out/(mode+'-summary.json')).write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(record),flush=True);return record
+with ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(worker,jobs))
+(w/(mode+'-summary.json')).write_text(json.dumps(results,indent=2)+'\n')

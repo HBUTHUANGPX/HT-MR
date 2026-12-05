@@ -1,0 +1,87 @@
+[
+  {
+    "pairs": 1,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 2,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 3,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 4,
+    "sqrt_add_fusion_vectorized": true,
+    "multiply_add_fusion_vectorized": true
+  },
+  {
+    "pairs": 5,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 6,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 7,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 8,
+    "sqrt_add_fusion_vectorized": true,
+    "multiply_add_fusion_vectorized": true
+  },
+  {
+    "pairs": 9,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 10,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 11,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 12,
+    "sqrt_add_fusion_vectorized": true,
+    "multiply_add_fusion_vectorized": true
+  },
+  {
+    "pairs": 13,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 14,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 15,
+    "sqrt_add_fusion_vectorized": false,
+    "multiply_add_fusion_vectorized": false
+  },
+  {
+    "pairs": 16,
+    "sqrt_add_fusion_vectorized": true,
+    "multiply_add_fusion_vectorized": true
+  },
+  {
+    "pairs": 17,
+    "sqrt_add_fusion_vectorized": true,
+    "multiply_add_fusion_vectorized": true
+  }
+]

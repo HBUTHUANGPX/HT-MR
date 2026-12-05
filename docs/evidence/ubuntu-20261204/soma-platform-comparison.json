@@ -1,0 +1,126 @@
+{
+  "soma-random": {
+    "native_vs_linux": {
+      "values": 92400,
+      "differing": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "linux_vs_frozen_mac": {
+      "values": 92400,
+      "differing": 11039,
+      "max_abs": 1.7763568394002505e-15,
+      "first": [
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ]
+      ]
+    },
+    "native_vs_frozen_mac": {
+      "values": 92400,
+      "differing": 11039,
+      "max_abs": 1.7763568394002505e-15,
+      "first": [
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ]
+      ]
+    }
+  },
+  "soma-matrix": {
+    "native_vs_linux": {
+      "values": 92400,
+      "differing": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "linux_vs_frozen_mac": {
+      "values": 92400,
+      "differing": 27380,
+      "max_abs": 1.7763568394002505e-15,
+      "first": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          8,
+          2
+        ]
+      ]
+    },
+    "native_vs_frozen_mac": {
+      "values": 92400,
+      "differing": 27380,
+      "max_abs": 1.7763568394002505e-15,
+      "first": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          8,
+          2
+        ]
+      ]
+    }
+  }
+}

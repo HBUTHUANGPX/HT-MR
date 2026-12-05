@@ -1,0 +1,24 @@
+{
+  "source_root": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-numerics/source",
+  "build_root": "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-sphere-numerics",
+  "files": 1421,
+  "changed_from_initial": [
+    "native/emr/locomotion/test_sphere_collision.cpp",
+    "native/emr/locomotion/engine.cpp",
+    "native/emr/locomotion/no_slip.cpp",
+    "native/emr/locomotion/sphere_collision.cpp",
+    "native/emr/locomotion/sphere_floor.cpp",
+    "native/emr/src/math.cpp",
+    "native/emr/kinematics/robot.hpp",
+    "native/emr/kinematics/robot.cpp",
+    "native/emr/include/htmr/emr/math.hpp"
+  ],
+  "added": [
+    "native/emr/locomotion/fixtures/sphere-collision-compiled-rows.json"
+  ],
+  "delivered_files_equal_snapshot": true,
+  "binary": {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-sphere-numerics/native/emr/locomotion/htmr-emr-pipeline-replay",
+    "sha256": "104b6d6fe8916a4153a380d5e7ad1959e03098b76544590d82b55f0de7243e01"
+  }
+}

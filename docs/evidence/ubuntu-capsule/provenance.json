@@ -1,0 +1,77 @@
+{
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "XLA_FLAGS": "--xla_cpu_scheduler_type=CPU_SCHEDULER_TYPE_MEMORY_OPTIMIZED --xla_cpu_multi_thread_eigen=false",
+    "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-assets",
+    "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr"
+  },
+  "inputs": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/tests/fixtures/linux-x86_64/capsule.bin",
+      "size": 25639,
+      "sha256": "5940fc34a742c3d90fea4abcc03d2a86f8f4a4ccb499ddda5bfd7ca3be0f9c23"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures/linux-x86_64/g1_frax_100.bin",
+      "size": 5272016,
+      "sha256": "98bb859f446784d6b9ca56bd6e2b26971c5c6124040fdd5b1743dd7cb59d2ea2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/dance3945-original-q.npy",
+      "size": 1136288,
+      "sha256": "ebc7c773705f8cb53d0a031cd104b7202112b50b16fcebd15c85a86cf82e466c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-dance3945.bin",
+      "size": 55210091,
+      "sha256": "a47af6b7eba52c40d3e44ab14378a50a82616a09200778730944dc2a00b4b334"
+    }
+  ],
+  "htmr-reference-emr": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "htmr-reference-frax": "f5e87ab59a0b82ba43095e882c1b88c9b0dacf07",
+  "cpu": "model name\t: Intel(R) Xeon(R) w5-3435X",
+  "versions": {
+    "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:27:36) [GCC 11.2.0]",
+    "jax": "0.9.1",
+    "numpy": "2.5.5"
+  },
+  "generator_scripts": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/freeze_capsule_sequences.py",
+      "sha256": "48c13798577f581cd75a950c8954d508c4acecbefd7b02c3eefda8436901acd5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule_shape_probe.py",
+      "sha256": "8c3e11e12b455fc2cc77745c0965a8bfe655971c296886a7bbad14a6815de208"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule_allrows_probe.py",
+      "sha256": "9d765e2f12beaf212657c51fdff59dff53da9c2b91f323e22440c44b73613585"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule_keep_probe.py",
+      "sha256": "29480e459377a6155dc0af465bc60a0026c71fec65d25ea99a7292fb61534581"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule_exact_dump.py",
+      "sha256": "61ce33ee8a5f4154b5f266d09a779ca152d6caa98303483211ef7adba19fda61"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule_dump_shape32.py",
+      "sha256": "4f10c9f751c58185893ffa70ae3b8ce34762b015efb77edbc98aa04eeb3ac9f6"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule_dump_small.py",
+      "sha256": "750f7d1d2ce050a97385c37fc6d578cf43870aa02189e50be845b158655ee500"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule_vector_width.py",
+      "sha256": "60591c0b5d3562f2498ec4f7f9cada4c3e7a9c0d86698d94c38b52f4c19dda97"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/verify_capsule_matrix.py",
+      "sha256": "2a54736a3e83310c78cbfb3ad7cf42c07a61cc076512da318e47b0cc0fea4937"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "batch": {
+    "motion_folder": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-failures/inputs",
+    "patterns": [
+      "clip_a.npz"
+    ],
+    "recursive": false,
+    "output_root": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-failures/compact_False_tail_3/output",
+    "workers": 1,
+    "correspondence_workers": 1,
+    "retarget_cpu_threads": 1,
+    "retarget_gpus": "none",
+    "persistent_workers": false,
+    "skip_existing": false,
+    "keep_temp_configs": false,
+    "progress_bars": false,
+    "compact_log": false,
+    "tail_lines_on_error": 3
+  },
+  "motion": {
+    "max_frames": 2
+  },
+  "retarget": {
+    "decoupled_source_preprocess": false,
+    "smplx_device": "cpu"
+  }
+}

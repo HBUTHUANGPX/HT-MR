@@ -1,0 +1,46 @@
+{
+  "JointLimits": {
+    "rows": [
+      0,
+      58
+    ],
+    "G_different": 0,
+    "G_numeric_different": 0,
+    "G_max_abs": 0.0,
+    "h_different": 0,
+    "h_max_abs": 0.0
+  },
+  "PointFloorConstraint": {
+    "rows": [
+      58,
+      228
+    ],
+    "G_different": 0,
+    "G_numeric_different": 0,
+    "G_max_abs": 0.0,
+    "h_different": 0,
+    "h_max_abs": 0.0
+  },
+  "LinkPointFloorConstraint": {
+    "rows": [
+      228,
+      340
+    ],
+    "G_different": 0,
+    "G_numeric_different": 0,
+    "G_max_abs": 0.0,
+    "h_different": 0,
+    "h_max_abs": 0.0
+  },
+  "CapsuleSelfCollision": {
+    "rows": [
+      340,
+      372
+    ],
+    "G_different": 953,
+    "G_numeric_different": 236,
+    "G_max_abs": 8.326672684688674e-17,
+    "h_different": 1,
+    "h_max_abs": 8.326672684688674e-16
+  }
+}

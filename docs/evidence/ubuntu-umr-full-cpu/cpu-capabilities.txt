@@ -1,0 +1,11 @@
+config=enabled
+storage=enabled
+solver=enabled
+numerics=enabled
+sparse=enabled
+body-model=enabled
+kinematics=enabled
+frame=enabled
+retarget=enabled
+pipeline=enabled
+character-pipeline=enabled

@@ -1,6 +1,6 @@
 #include "umr/soma_quaternion.hpp"
 #include "umr/smplx.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 int main(int argc, char **argv) {
   if (argc == 2 && std::string(argv[1]) == "--invalid-shapes") {
     int caught = 0;
@@ -18,7 +18,7 @@ int main(int argc, char **argv) {
   }
   if (argc != 4)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   at::Device d(argv[1]);
   auto raw = umr::load_cache(argv[2]);
   std::map<std::string, umr::Array> a(raw.begin(), raw.end());

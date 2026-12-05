@@ -1,5 +1,5 @@
 #include "umr/character_surface.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 #include <cstring>
 #include <iostream>
 template <class T>
@@ -12,7 +12,7 @@ umr::Array array(const std::vector<T> &v, const char *dtype,
 int main(int argc, char **argv) try {
   if (argc != 6)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   bool convert = std::stoi(argv[5]);
   auto s = umr::character_surface(argv[1], "body:pelvis", "auto", convert);
   auto input = umr::load_cache(argv[3]);

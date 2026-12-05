@@ -1,0 +1,20 @@
+[
+  {
+    "name": "available-family-fk",
+    "exit_code": 1,
+    "elapsed_seconds": 4.032683426979929,
+    "timing_claim": false
+  },
+  {
+    "name": "available-family-dataset",
+    "exit_code": 0,
+    "elapsed_seconds": 10.217999970074743,
+    "timing_claim": false
+  },
+  {
+    "name": "check_template_type_dispatch",
+    "exit_code": 0,
+    "elapsed_seconds": 23.829953670036048,
+    "timing_claim": false
+  }
+]

@@ -1,0 +1,4 @@
+J values=238000 different=0 max_abs=0
+desired values=6800 different=0 max_abs=0
+weight values=6800 different=0 max_abs=0
+frames=100 different_frames=0

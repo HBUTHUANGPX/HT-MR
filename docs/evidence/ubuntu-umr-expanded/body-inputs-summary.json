@@ -1,0 +1,26 @@
+[
+  {
+    "name": "smplx-npz",
+    "exit_code": 0,
+    "elapsed_seconds": 10.071132090990432,
+    "timing_claim": false
+  },
+  {
+    "name": "smplx-pkl",
+    "exit_code": 0,
+    "elapsed_seconds": 10.547534714918584,
+    "timing_claim": false
+  },
+  {
+    "name": "smplx-overlay",
+    "exit_code": 0,
+    "elapsed_seconds": 11.183966645039618,
+    "timing_claim": false
+  },
+  {
+    "name": "motion-cpu",
+    "exit_code": 0,
+    "elapsed_seconds": 6.191856794059277,
+    "timing_claim": false
+  }
+]

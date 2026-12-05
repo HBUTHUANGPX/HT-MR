@@ -1,0 +1,1836 @@
+{
+  "verified_at_utc": "2026-12-04T07:01:28.385001+00:00",
+  "scope": "CPU saved-artifact revalidation; not CUDA or historical golden",
+  "checker": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_artifact_tree.py",
+    "size": 1630,
+    "sha256": "be4aef682737143351a20ddb97a2abaa0c67ce09542624dc82d093f607bf219e"
+  },
+  "jobs": [
+    {
+      "name": "check_character_pipeline",
+      "original_provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_character_pipeline.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/config.json",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults",
+          "--full"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "5ed2d928b81145bd36749e05591b4eb889afe7e9d44f6ce76899084625bd6a0e"
+      },
+      "original_status": {
+        "name": "check_character_pipeline",
+        "exit_code": 0,
+        "elapsed_seconds": 2096.0411742869765,
+        "timing_claim": false
+      },
+      "recheck_command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+        "-B",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_artifact_tree.py",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/reference",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/output"
+      ],
+      "recheck_exit": 0,
+      "comparison": {
+        "exact": true,
+        "files": [
+          "dataset.npz",
+          "result.npz",
+          "train/checkpoint-final.pt",
+          "train/correspondence_slots_final.npz"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/reference/dataset.npz",
+          "size": 3584137,
+          "sha256": "89088ee7e3af3f5972669f59d19cfb242fe471c3350f53b2f73ff5c88b1f18d3",
+          "fields": {
+            "names": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U27"
+            },
+            "points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "root_offsets": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "center_modes": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U19"
+            },
+            "num_points": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "seed": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "surface_oversample_ratio": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "surface_curvature_weight": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "surface_curvature_power": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "robot_exterior_surface": {
+              "shape": [],
+              "dtype": "bool"
+            },
+            "robot_exterior_occlusion_distance": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "robot_exterior_method": {
+              "shape": [],
+              "dtype": "<U9"
+            },
+            "robot_exterior_ray_distance": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "correspondence_frame_name": {
+              "shape": [],
+              "dtype": "<U6"
+            },
+            "source_character_name": {
+              "shape": [],
+              "dtype": "<U27"
+            },
+            "source_character_xml": {
+              "shape": [],
+              "dtype": "<U84"
+            },
+            "source_character_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U11"
+            },
+            "source_character_to_smpl_frame": {
+              "shape": [
+                1
+              ],
+              "dtype": "bool"
+            },
+            "custom_robot_name": {
+              "shape": [],
+              "dtype": "<U10"
+            },
+            "custom_robot_xml": {
+              "shape": [],
+              "dtype": "<U64"
+            },
+            "custom_robot_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_retarget_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_to_smpl_frame": {
+              "shape": [
+                1
+              ],
+              "dtype": "bool"
+            },
+            "custom_robot_frame_transform": {
+              "shape": [
+                3,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "custom_robot_root_to_correspondence_matrix": {
+              "shape": [
+                3,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_vertices_0": {
+              "shape": [
+                6208,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_faces_0": {
+              "shape": [
+                11640,
+                3
+              ],
+              "dtype": "int32"
+            },
+            "sample_face_ids_0": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "betas_0": {
+              "shape": [
+                0
+              ],
+              "dtype": "float32"
+            },
+            "mesh_vertices_1": {
+              "shape": [
+                196692,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_faces_1": {
+              "shape": [
+                393270,
+                3
+              ],
+              "dtype": "int32"
+            },
+            "sample_face_ids_1": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "betas_1": {
+              "shape": [
+                0
+              ],
+              "dtype": "float32"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/reference/result.npz",
+          "size": 12941,
+          "sha256": "c2e4d11d4cf79f7da966867ee8c9e63791ed10ffc94fe8e1a0da13f1cc4f446b",
+          "fields": {
+            "qpos": {
+              "shape": [
+                78,
+                36
+              ],
+              "dtype": "float32"
+            },
+            "fps": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "frame_ids": {
+              "shape": [
+                78
+              ],
+              "dtype": "int32"
+            },
+            "robot_xml": {
+              "shape": [],
+              "dtype": "<U70"
+            },
+            "robot_name": {
+              "shape": [],
+              "dtype": "<U10"
+            },
+            "robot_joint_names": {
+              "shape": [
+                29
+              ],
+              "dtype": "object"
+            },
+            "source_data": {
+              "shape": [],
+              "dtype": "<U108"
+            },
+            "source_sequence_key": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "source_format": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "smpl_scale": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "ground_z": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/reference/train/checkpoint-final.pt",
+          "size": 94645749,
+          "sha256": "17f894c32db1057a9ca7c61b5ffc94ea614a126cf5e8aae69ada2d74551e0341",
+          "checkpoint_keys": [
+            "model",
+            "optimizer",
+            "scheduler",
+            "epoch",
+            "names",
+            "args",
+            "template_sort_index",
+            "template_edge_index",
+            "training_mode"
+          ],
+          "scalar_metadata": {
+            "epoch": 500,
+            "training_mode": "all_samples"
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/reference/train/correspondence_slots_final.npz",
+          "size": 909699,
+          "sha256": "df080c52958eb3697de0e2115971c50d3e5349583229d37e63e2a16af0479528",
+          "fields": {
+            "names": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U27"
+            },
+            "target_points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "reconstructed_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "residual_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "root_offsets": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "center_modes": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U19"
+            },
+            "normalized_target_points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalized_reconstructed_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalized_residual_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalization_mode": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "normalization_centers": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalization_scales": {
+              "shape": [
+                2
+              ],
+              "dtype": "float32"
+            },
+            "normalization_height_mode": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "normalization_robot_height": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "template_name": {
+              "shape": [],
+              "dtype": "<U27"
+            },
+            "template_points": {
+              "shape": [
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "template_sort_index": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "template_edge_index": {
+              "shape": [
+                131072,
+                2
+              ],
+              "dtype": "int64"
+            },
+            "template_edge_graph": {
+              "shape": [],
+              "dtype": "<U8"
+            },
+            "latents": {
+              "shape": [
+                2,
+                1024
+              ],
+              "dtype": "float32"
+            },
+            "slot_index": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "training_mode": {
+              "shape": [],
+              "dtype": "<U11"
+            },
+            "train_sample_indices": {
+              "shape": [
+                2
+              ],
+              "dtype": "int32"
+            },
+            "fixed_template_indices": {
+              "shape": [
+                0
+              ],
+              "dtype": "int32"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/output/dataset.npz",
+          "size": 3584137,
+          "sha256": "a4c716e31c8604797796535044915dbe27060c9738843f312403e14b0190b657",
+          "fields": {
+            "names": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U27"
+            },
+            "points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "root_offsets": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "center_modes": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U19"
+            },
+            "num_points": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "seed": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "surface_oversample_ratio": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "surface_curvature_weight": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "surface_curvature_power": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "robot_exterior_surface": {
+              "shape": [],
+              "dtype": "bool"
+            },
+            "robot_exterior_occlusion_distance": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "robot_exterior_method": {
+              "shape": [],
+              "dtype": "<U9"
+            },
+            "robot_exterior_ray_distance": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "correspondence_frame_name": {
+              "shape": [],
+              "dtype": "<U6"
+            },
+            "source_character_name": {
+              "shape": [],
+              "dtype": "<U27"
+            },
+            "source_character_xml": {
+              "shape": [],
+              "dtype": "<U84"
+            },
+            "source_character_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U11"
+            },
+            "source_character_to_smpl_frame": {
+              "shape": [
+                1
+              ],
+              "dtype": "bool"
+            },
+            "custom_robot_name": {
+              "shape": [],
+              "dtype": "<U10"
+            },
+            "custom_robot_xml": {
+              "shape": [],
+              "dtype": "<U64"
+            },
+            "custom_robot_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_retarget_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_to_smpl_frame": {
+              "shape": [
+                1
+              ],
+              "dtype": "bool"
+            },
+            "custom_robot_frame_transform": {
+              "shape": [
+                3,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "custom_robot_root_to_correspondence_matrix": {
+              "shape": [
+                3,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_vertices_0": {
+              "shape": [
+                6208,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_faces_0": {
+              "shape": [
+                11640,
+                3
+              ],
+              "dtype": "int32"
+            },
+            "sample_face_ids_0": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "betas_0": {
+              "shape": [
+                0
+              ],
+              "dtype": "float32"
+            },
+            "mesh_vertices_1": {
+              "shape": [
+                196692,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_faces_1": {
+              "shape": [
+                393270,
+                3
+              ],
+              "dtype": "int32"
+            },
+            "sample_face_ids_1": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "betas_1": {
+              "shape": [
+                0
+              ],
+              "dtype": "float32"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/output/result.npz",
+          "size": 12859,
+          "sha256": "d459447a97fcde75be0dedbd01e40f24cbdad46b033b98711eb59916212d771e",
+          "fields": {
+            "qpos": {
+              "shape": [
+                78,
+                36
+              ],
+              "dtype": "float32"
+            },
+            "fps": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "frame_ids": {
+              "shape": [
+                78
+              ],
+              "dtype": "int32"
+            },
+            "robot_xml": {
+              "shape": [],
+              "dtype": "<U70"
+            },
+            "robot_name": {
+              "shape": [],
+              "dtype": "<U10"
+            },
+            "robot_joint_names": {
+              "shape": [
+                29
+              ],
+              "dtype": "object"
+            },
+            "source_data": {
+              "shape": [],
+              "dtype": "<U108"
+            },
+            "source_sequence_key": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "source_format": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "smpl_scale": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "ground_z": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/output/train/checkpoint-final.pt",
+          "size": 94507973,
+          "sha256": "162241b02315216b16d72d5d21a501e5693ff23c965f5fb91fde33cd93bd55ad",
+          "checkpoint_keys": [
+            "model",
+            "optimizer",
+            "scheduler",
+            "epoch",
+            "names",
+            "args",
+            "template_sort_index",
+            "template_edge_index",
+            "training_mode"
+          ],
+          "scalar_metadata": {
+            "epoch": 500,
+            "training_mode": "all_samples"
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/output/train/correspondence_slots_final.npz",
+          "size": 909699,
+          "sha256": "94300402526347ae36c42b23c9ee242ffdc0977c259f9c4878a8e8142641ef63",
+          "fields": {
+            "names": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U27"
+            },
+            "target_points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "reconstructed_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "residual_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "root_offsets": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "center_modes": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U19"
+            },
+            "normalized_target_points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalized_reconstructed_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalized_residual_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalization_mode": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "normalization_centers": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalization_scales": {
+              "shape": [
+                2
+              ],
+              "dtype": "float32"
+            },
+            "normalization_height_mode": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "normalization_robot_height": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "template_name": {
+              "shape": [],
+              "dtype": "<U27"
+            },
+            "template_points": {
+              "shape": [
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "template_sort_index": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "template_edge_index": {
+              "shape": [
+                131072,
+                2
+              ],
+              "dtype": "int64"
+            },
+            "template_edge_graph": {
+              "shape": [],
+              "dtype": "<U8"
+            },
+            "latents": {
+              "shape": [
+                2,
+                1024
+              ],
+              "dtype": "float32"
+            },
+            "slot_index": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "training_mode": {
+              "shape": [],
+              "dtype": "<U11"
+            },
+            "train_sample_indices": {
+              "shape": [
+                2
+              ],
+              "dtype": "int32"
+            },
+            "fixed_template_indices": {
+              "shape": [
+                0
+              ],
+              "dtype": "int32"
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/comparison.log",
+          "size": 125,
+          "sha256": "676100876c7af3ce220624244107dd17eb43fcf5d98e1a9841a980c85b2ec26c"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/native.log",
+          "size": 895,
+          "sha256": "24a6a188b51767ae74f7a37e2eeb5ca3bcbdf59203ce9e050fecaaabebb91d66"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/native_reuse.log",
+          "size": 467,
+          "sha256": "222b4bda1e19c59a5685bb0971e462afe685c68efb0dbf35241fc43641781a7b"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/reference.log",
+          "size": 10582,
+          "sha256": "da323122f84b6a3d4da0b4b99e4a3edecf85f827c2547cf75522543d801ca8ab"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/reference_reuse.log",
+          "size": 461,
+          "sha256": "3ed8a4a6e10d1677f47f52c89fc9e6cd45a295c33f72daeb657ea0089950d260"
+        }
+      ],
+      "config": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/character-defaults/config.json",
+        "size": 2069,
+        "sha256": "39372eebcf68eb8cc8386eef1100bc41c04d0e06767aac1a8d09c3e7530f0242"
+      }
+    },
+    {
+      "name": "base-defaults-full-cpu",
+      "original_provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_pipeline_defaults_full_cpu.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/config.json",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "abfbc09171510977b016433456e0d8a39caf9013cd4b4093c012b12ac7c92e85"
+      },
+      "original_status": {
+        "name": "base-defaults-full-cpu",
+        "exit_code": 0,
+        "elapsed_seconds": 2273.4025877410313,
+        "timing_claim": false
+      },
+      "recheck_command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+        "-B",
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_artifact_tree.py",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/reference",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/output"
+      ],
+      "recheck_exit": 0,
+      "comparison": {
+        "exact": true,
+        "files": [
+          "dataset.npz",
+          "result.npz",
+          "train/checkpoint-final.pt",
+          "train/correspondence_slots_final.npz"
+        ]
+      },
+      "artifacts": [
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/reference/dataset.npz",
+          "size": 3753454,
+          "sha256": "f7cf6fa70b0e4e92f44a71344e70d67961a64d64b1384eb3f889fcd28f9e0887",
+          "fields": {
+            "names": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U30"
+            },
+            "points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "root_offsets": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "center_modes": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U19"
+            },
+            "num_points": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "seed": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "surface_oversample_ratio": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "surface_curvature_weight": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "surface_curvature_power": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "bbox_center_ratio": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "robot_exterior_surface": {
+              "shape": [],
+              "dtype": "bool"
+            },
+            "robot_exterior_occlusion_distance": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "robot_exterior_method": {
+              "shape": [],
+              "dtype": "<U9"
+            },
+            "robot_exterior_ray_distance": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "custom_robot_name": {
+              "shape": [],
+              "dtype": "<U10"
+            },
+            "custom_robot_xml": {
+              "shape": [],
+              "dtype": "<U64"
+            },
+            "custom_robot_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_retarget_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_root_body": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_retarget_root_body": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_sample_pose": {
+              "shape": [],
+              "dtype": "<U5"
+            },
+            "custom_robot_sample_qpos_names": {
+              "shape": [
+                4
+              ],
+              "dtype": "object"
+            },
+            "custom_robot_sample_qpos_values": {
+              "shape": [
+                4
+              ],
+              "dtype": "float32"
+            },
+            "mesh_vertices_0": {
+              "shape": [
+                10475,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_faces_0": {
+              "shape": [
+                20908,
+                3
+              ],
+              "dtype": "int32"
+            },
+            "sample_face_ids_0": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "betas_0": {
+              "shape": [
+                10
+              ],
+              "dtype": "float32"
+            },
+            "mesh_vertices_1": {
+              "shape": [
+                196692,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_faces_1": {
+              "shape": [
+                393270,
+                3
+              ],
+              "dtype": "int32"
+            },
+            "sample_face_ids_1": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "betas_1": {
+              "shape": [
+                0
+              ],
+              "dtype": "float32"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/reference/result.npz",
+          "size": 537963,
+          "sha256": "62d85376808dd653b2fd4b3229f93b789457c942191f3ee23909dccc1cf4a667",
+          "fields": {
+            "qpos": {
+              "shape": [
+                3945,
+                36
+              ],
+              "dtype": "float32"
+            },
+            "fps": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "frame_ids": {
+              "shape": [
+                3945
+              ],
+              "dtype": "int32"
+            },
+            "robot_xml": {
+              "shape": [],
+              "dtype": "<U70"
+            },
+            "robot_name": {
+              "shape": [],
+              "dtype": "<U10"
+            },
+            "robot_joint_names": {
+              "shape": [
+                29
+              ],
+              "dtype": "object"
+            },
+            "source_data": {
+              "shape": [],
+              "dtype": "<U68"
+            },
+            "source_sequence_key": {
+              "shape": [],
+              "dtype": "<U6"
+            },
+            "source_format": {
+              "shape": [],
+              "dtype": "<U9"
+            },
+            "smpl_scale": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "ground_z": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "zero_source_finger_pose": {
+              "shape": [
+                1
+              ],
+              "dtype": "bool"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/reference/train/checkpoint-final.pt",
+          "size": 94641717,
+          "sha256": "ad8d1db55861c3d7946cdb98552281b006f5be1925d6e9d07ff07087dfcd7ff6",
+          "checkpoint_keys": [
+            "model",
+            "optimizer",
+            "scheduler",
+            "epoch",
+            "names",
+            "args",
+            "template_sort_index",
+            "template_edge_index",
+            "training_mode"
+          ],
+          "scalar_metadata": {
+            "epoch": 500,
+            "training_mode": "all_samples"
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/reference/train/correspondence_slots_final.npz",
+          "size": 915843,
+          "sha256": "e5d774b92b6a80488dfdc27403ee8d5221f4da6533c0e21e8d7b90464bc25c33",
+          "fields": {
+            "names": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U30"
+            },
+            "target_points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "reconstructed_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "residual_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "root_offsets": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "center_modes": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U19"
+            },
+            "normalized_target_points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalized_reconstructed_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalized_residual_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalization_mode": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "normalization_centers": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalization_scales": {
+              "shape": [
+                2
+              ],
+              "dtype": "float32"
+            },
+            "normalization_height_mode": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "normalization_robot_height": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "template_name": {
+              "shape": [],
+              "dtype": "<U30"
+            },
+            "template_points": {
+              "shape": [
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "template_sort_index": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "template_edge_index": {
+              "shape": [
+                131072,
+                2
+              ],
+              "dtype": "int64"
+            },
+            "template_edge_graph": {
+              "shape": [],
+              "dtype": "<U8"
+            },
+            "latents": {
+              "shape": [
+                2,
+                1024
+              ],
+              "dtype": "float32"
+            },
+            "slot_index": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "training_mode": {
+              "shape": [],
+              "dtype": "<U11"
+            },
+            "train_sample_indices": {
+              "shape": [
+                2
+              ],
+              "dtype": "int32"
+            },
+            "fixed_template_indices": {
+              "shape": [
+                0
+              ],
+              "dtype": "int32"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/output/dataset.npz",
+          "size": 3753417,
+          "sha256": "aaf97b70e683000614139ecd458d1f2fc83e9ac84b26ffa296e511b4ed4b46d1",
+          "fields": {
+            "names": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U30"
+            },
+            "points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "root_offsets": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "center_modes": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U19"
+            },
+            "num_points": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "seed": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "surface_oversample_ratio": {
+              "shape": [],
+              "dtype": "int32"
+            },
+            "surface_curvature_weight": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "surface_curvature_power": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "bbox_center_ratio": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "robot_exterior_surface": {
+              "shape": [],
+              "dtype": "bool"
+            },
+            "robot_exterior_occlusion_distance": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "robot_exterior_method": {
+              "shape": [],
+              "dtype": "<U9"
+            },
+            "robot_exterior_ray_distance": {
+              "shape": [],
+              "dtype": "float32"
+            },
+            "custom_robot_name": {
+              "shape": [],
+              "dtype": "<U10"
+            },
+            "custom_robot_xml": {
+              "shape": [],
+              "dtype": "<U64"
+            },
+            "custom_robot_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_retarget_point_cloud_center": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_root_body": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_retarget_root_body": {
+              "shape": [],
+              "dtype": "<U19"
+            },
+            "custom_robot_sample_pose": {
+              "shape": [],
+              "dtype": "<U5"
+            },
+            "custom_robot_sample_qpos_names": {
+              "shape": [
+                4
+              ],
+              "dtype": "object"
+            },
+            "custom_robot_sample_qpos_values": {
+              "shape": [
+                4
+              ],
+              "dtype": "float32"
+            },
+            "mesh_vertices_0": {
+              "shape": [
+                10475,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_faces_0": {
+              "shape": [
+                20908,
+                3
+              ],
+              "dtype": "int32"
+            },
+            "sample_face_ids_0": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "betas_0": {
+              "shape": [
+                10
+              ],
+              "dtype": "float32"
+            },
+            "mesh_vertices_1": {
+              "shape": [
+                196692,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "mesh_faces_1": {
+              "shape": [
+                393270,
+                3
+              ],
+              "dtype": "int32"
+            },
+            "sample_face_ids_1": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "betas_1": {
+              "shape": [
+                0
+              ],
+              "dtype": "float32"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/output/result.npz",
+          "size": 537881,
+          "sha256": "d115b8282342052409facbcef99a9270eea15862286ff4e8b4b09ae0234caf50",
+          "fields": {
+            "qpos": {
+              "shape": [
+                3945,
+                36
+              ],
+              "dtype": "float32"
+            },
+            "fps": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "frame_ids": {
+              "shape": [
+                3945
+              ],
+              "dtype": "int32"
+            },
+            "robot_xml": {
+              "shape": [],
+              "dtype": "<U70"
+            },
+            "robot_name": {
+              "shape": [],
+              "dtype": "<U10"
+            },
+            "robot_joint_names": {
+              "shape": [
+                29
+              ],
+              "dtype": "object"
+            },
+            "source_data": {
+              "shape": [],
+              "dtype": "<U68"
+            },
+            "source_sequence_key": {
+              "shape": [],
+              "dtype": "<U6"
+            },
+            "source_format": {
+              "shape": [],
+              "dtype": "<U9"
+            },
+            "smpl_scale": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "ground_z": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "zero_source_finger_pose": {
+              "shape": [
+                1
+              ],
+              "dtype": "bool"
+            }
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/output/train/checkpoint-final.pt",
+          "size": 94507986,
+          "sha256": "da7449dcde9879b2c8b479efac72144590f29ded1a11edeb5186d726a7760f9c",
+          "checkpoint_keys": [
+            "model",
+            "optimizer",
+            "scheduler",
+            "epoch",
+            "names",
+            "args",
+            "template_sort_index",
+            "template_edge_index",
+            "training_mode"
+          ],
+          "scalar_metadata": {
+            "epoch": 500,
+            "training_mode": "all_samples"
+          }
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/output/train/correspondence_slots_final.npz",
+          "size": 915843,
+          "sha256": "bc2a299e0c58caaf3ca2ada397deb8fb8ea83751e075f90bbb5fd1dec2288045",
+          "fields": {
+            "names": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U30"
+            },
+            "target_points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "reconstructed_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "residual_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "root_offsets": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "center_modes": {
+              "shape": [
+                2
+              ],
+              "dtype": "<U19"
+            },
+            "normalized_target_points": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalized_reconstructed_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalized_residual_slots": {
+              "shape": [
+                2,
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalization_mode": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "normalization_centers": {
+              "shape": [
+                2,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "normalization_scales": {
+              "shape": [
+                2
+              ],
+              "dtype": "float32"
+            },
+            "normalization_height_mode": {
+              "shape": [],
+              "dtype": "<U17"
+            },
+            "normalization_robot_height": {
+              "shape": [
+                1
+              ],
+              "dtype": "float32"
+            },
+            "template_name": {
+              "shape": [],
+              "dtype": "<U30"
+            },
+            "template_points": {
+              "shape": [
+                4096,
+                3
+              ],
+              "dtype": "float32"
+            },
+            "template_sort_index": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "template_edge_index": {
+              "shape": [
+                131072,
+                2
+              ],
+              "dtype": "int64"
+            },
+            "template_edge_graph": {
+              "shape": [],
+              "dtype": "<U8"
+            },
+            "latents": {
+              "shape": [
+                2,
+                1024
+              ],
+              "dtype": "float32"
+            },
+            "slot_index": {
+              "shape": [
+                4096
+              ],
+              "dtype": "int32"
+            },
+            "training_mode": {
+              "shape": [],
+              "dtype": "<U11"
+            },
+            "train_sample_indices": {
+              "shape": [
+                2
+              ],
+              "dtype": "int32"
+            },
+            "fixed_template_indices": {
+              "shape": [
+                0
+              ],
+              "dtype": "int32"
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/native.log",
+          "size": 1495,
+          "sha256": "52ca168885ab6193848c8a789ed826294d83bb2366894892d2a177b9a97d007e"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/oracle.log",
+          "size": 120458,
+          "sha256": "5433e3f439d0d9e10127114b8711f203ee27d2de661d7d4f6fd23e90b3a73814"
+        },
+        {
+          "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/reuse.log",
+          "size": 631,
+          "sha256": "917fe301a557a1d3fa6c1549f1d3335119b0f6dd2cb228e5974cc0cd344ff4e8"
+        }
+      ],
+      "config": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/base-defaults-full-cpu/config.json",
+        "size": 7347,
+        "sha256": "00a4b548511d627ce593ba9d6b9c190d34075f0a35ac3e2a22c4f9060b37b482"
+      }
+    }
+  ]
+}

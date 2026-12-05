@@ -1,0 +1,11 @@
+{
+  "source_mapping": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/history/piplus_mapping.npz",
+  "source_sha256": "4e3d9cd2280d5dd68736872a87053d58561aeb90aaaf5e452bd158a4ca8c2efe",
+  "mapping": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/piplus-mapping-relocated.npz",
+  "mapping_sha256": "47879dd08dc24a94ea1213e06be557e5673d3f0534958fd0ce8b33c93971d39d",
+  "only_changed_field": "robot_xml",
+  "original_xml": "/home/sunteng/HPXLoco_ht/HT_UMR_cpp_integration/assets/piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml",
+  "relocated_xml": "/home/ubuntu/HPX_LOCO_2/HT-MR/assets/piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml",
+  "slots_fixture": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/piplus_prepared/constrained_slots.npz",
+  "scope": "re-preparation with verified constrained slots as explicit input; NOT original missing untrained/trained slot provenance"
+}

@@ -1,0 +1,1 @@
+{"source_character": {"xml": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/assets/mimickit/humanoid.xml", "name": "mimickit_humanoid_character"}, "robot": {"name": "unitree_g1", "xml": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/assets/mimickit/humanoid.xml", "point_cloud_center": "body:pelvis"}}

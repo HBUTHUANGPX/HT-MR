@@ -1,0 +1,149 @@
+[
+  {
+    "dtype": "<f8",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": ">f8",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "<f4",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": ">f4",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "<f2",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": ">f2",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "i1",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "<i2",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": ">i2",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "<i4",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": ">i4",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "<i8",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": ">i8",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "u1",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "<u2",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": ">u2",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "<u4",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": ">u4",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "<u8",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": ">u8",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  {
+    "dtype": "bool",
+    "frames": 7,
+    "values": 6468,
+    "different": 0,
+    "max_abs": 0.0
+  }
+]

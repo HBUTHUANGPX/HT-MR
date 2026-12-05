@@ -1,0 +1,21 @@
+from pathlib import Path
+import json,copy,hashlib
+base=Path('/home/ubuntu/HPX_LOCO_2');r=base/'HT-MR';w=base/'htmr-regression/cpu-closure-20261204';prev=base/'htmr-regression/cpu-expanded-20261204'
+expected={'cpu_executor':'process','source_executor':'process','source_in_parent_process':False,'source_batch_audit':[],'reference_source_cache':False}
+def validate(reference,native,extensions):
+ assert native.keys()-reference.keys()==extensions.keys()
+ assert reference.keys()<=native.keys()
+ for k,v in extensions.items():assert type(native[k]) is type(v) and native[k]==v
+ assert {k:v for k,v in native.items() if k not in extensions}==reference
+sample=json.loads((w/'batch-legacy-direct-2/output/unitree_g1/batch_summary.json').read_text());reference={k:v for k,v in sample.items() if k not in expected};validate(reference,sample,expected)
+negative=[]
+for name,mutate in [('unknown_field',lambda x:x.update(undocumented=True)),('wrong_executor',lambda x:x.update(cpu_executor='thread')),('wrong_bool_type',lambda x:x.update(reference_source_cache=0)),('changed_original_field',lambda x:x.update(workers=999)),('missing_audit',lambda x:x.pop('source_batch_audit'))]:
+ bad=copy.deepcopy(sample);mutate(bad)
+ try:validate(reference,bad,expected)
+ except AssertionError:negative.append({'case':name,'rejected':True})
+ else:raise AssertionError(name)
+files=['docs/source_thread_execution_notes.md','docs/cpu_executor_implementation_notes.md','docs/native_continuation_20261202.md']
+report={'runtime_changed':False,'batch':{'disposition':'Documented additive extension, not runtime defect','contract_quote':'New summary fields are additive.','contract_path':str(r/files[0]),'strict_old_schema_equal':False,'exact_allowed_extensions':list(expected),'negative_controls':negative,'new_live_matrix_cases':10,'old_failures_retained':str(prev/'batch-extension-analysis.json')},'adapt':{'disposition':'JSON semantic equality is the original comparator contract, not file-byte equality','original_comparator':str(base/'htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_adapt_viewer.py'),'original_comparator_docstring':'Offline viewer artifact oracle: binaries, analysis arrays, JSON semantics.','viewer_cases_passed':6,'manifest_file_bytes_equal':False,'old_failure_retained':str(prev/'adapt-cold-cpu/trace-artifact-comparison.log')},'contract_files':[{'path':str(r/f),'sha256':hashlib.sha256((r/f).read_bytes()).hexdigest()} for f in files]}
+for name in ['batch-legacy','batch-thread','adapt-viewer']:
+ cases=json.loads((w/(name+'-summary.json')).read_text());assert all(x['exit_code']==0 for x in cases)
+(w/'output-contract-decisions.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

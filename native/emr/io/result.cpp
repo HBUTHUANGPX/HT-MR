@@ -13,16 +13,17 @@ void relative(const umr::Value& v,const std::string& path="meta") {
  if(v.kind==K::Array)for(std::size_t i=0;i<v.items.size();++i)relative(v.items[i],path+"["+std::to_string(i)+"]");
  if(v.kind==K::String){const auto&s=v.text;if((!s.empty()&&s[0]=='/')||(s.size()>2&&s[1]==':'&&(s[2]=='/'||s[2]=='\\')))throw std::invalid_argument(path+" is an absolute path; store it relative to a root");}
 }
-std::string json_ascii(const umr::Value &v) {
-  // Match json.dumps(..., sort_keys=True), including separators and Unicode
-  // escaping. Objects here contain path/name strings only.
+std::string json_ascii(const umr::Value &v, int indent, int depth=0) {
+  // Match json.dumps(..., sort_keys=True): default separators and ASCII escapes.
   if (v.kind == umr::Value::Kind::Array) {
     std::string out = "[";
     for (auto &item : v.items) {
       if (out.size() > 1)
-        out += ", ";
-      out += json_ascii(item);
+        out += indent < 0 ? ", " : ",";
+      if (indent >= 0) out += "\n" + std::string((depth+1)*indent, ' ');
+      out += json_ascii(item, indent, depth+1);
     }
+    if (indent >= 0 && !v.items.empty()) out += "\n" + std::string(depth*indent, ' ');
     return out + "]";
   }
   if (v.kind == umr::Value::Kind::Object) {
@@ -32,15 +33,17 @@ std::string json_ascii(const umr::Value &v) {
     std::string out = "{";
     for (auto &[k, value] : entries) {
       if (out.size() > 1)
-        out += ", ";
-      out += json_ascii(umr::Value::string(k)) + ": " + json_ascii(value);
+        out += indent < 0 ? ", " : ",";
+      if (indent >= 0) out += "\n" + std::string((depth+1)*indent, ' ');
+      out += json_ascii(umr::Value::string(k), indent) + ": " + json_ascii(value, indent, depth+1);
     }
+    if (indent >= 0 && !entries.empty()) out += "\n" + std::string(depth*indent, ' ');
     return out + "}";
   }
   if (v.kind != umr::Value::Kind::String)
     return v.json();
-  auto quoted = v.json();
-  std::string out;
+  const auto& quoted = v.text;
+  std::string out = "\"";
   auto escaped = [&](uint32_t cp) {
     const char *hex = "0123456789abcdef";
     out += "\\u";
@@ -50,6 +53,18 @@ std::string json_ascii(const umr::Value &v) {
   };
   for (size_t i = 0; i < quoted.size();) {
     unsigned char c = quoted[i++];
+    // Python uses short escapes for these controls, unlike Value::json().
+    switch (c) {
+    case '"': out += "\\\""; continue;
+    case '\\': out += "\\\\"; continue;
+    case '\b': out += "\\b"; continue;
+    case '\f': out += "\\f"; continue;
+    case '\n': out += "\\n"; continue;
+    case '\r': out += "\\r"; continue;
+    case '\t': out += "\\t"; continue;
+    }
+    if (c < 32) { escaped(c); continue; }
+    if (c == 127) { escaped(c); continue; }
     if (c < 128) {
       out += char(c);
       continue;
@@ -66,10 +81,9 @@ std::string json_ascii(const umr::Value &v) {
       escaped(0xdc00 + (cp & 1023));
     }
   }
-  return out;
+  return out + '"';
 }
 
-umr::Value sorted(umr::Value v){for(auto&x:v.items)x=sorted(x);for(auto&[k,x]:v.entries)x=sorted(x);std::sort(v.entries.begin(),v.entries.end(),[](auto&a,auto&b){return a.first<b.first;});return v;}
 umr::Array matrix(const Eigen::MatrixXd& m){std::vector<std::byte>b(m.size()*sizeof(double));for(Eigen::Index r=0;r<m.rows();++r)for(Eigen::Index c=0;c<m.cols();++c){double x=m(r,c);std::memcpy(b.data()+(r*m.cols()+c)*8,&x,8);}return umr::make_array("<f8",{static_cast<size_t>(m.rows()),static_cast<size_t>(m.cols())},false,std::move(b));}
 template<class T> double scalar_bytes(const std::byte* p,bool swap){std::array<std::byte,sizeof(T)> bytes;std::memcpy(bytes.data(),p,sizeof(T));if(swap)std::reverse(bytes.begin(),bytes.end());T value;std::memcpy(&value,bytes.data(),sizeof(T));return static_cast<double>(value);}
 double number(const umr::Array&a,std::size_t i){const auto&d=a.dtype;const auto*p=a.data+i*a.itemsize;const bool swap=d[0]=='>';const char kind=d.size()>1?d[1]:'?';
@@ -80,12 +94,16 @@ double number(const umr::Array&a,std::size_t i){const auto&d=a.dtype;const auto*
 }
 const umr::Array& field(const umr::Cache& c,const std::string& k){for(auto&[n,a]:c)if(n==k)return a;throw std::invalid_argument("missing EMR result field: "+k);}
 }
+std::string result_json(const umr::Value& value, int indent) {
+ if (indent < -1) throw std::invalid_argument("JSON indent must be -1 or nonnegative");
+ return json_ascii(value, indent);
+}
 void LocomotionResult::save(const std::filesystem::path& path) const {
  relative(meta);
  if(q.cols()<7)throw std::invalid_argument("EMR q requires at least seven columns");
  auto metadata=umr::Value::object();metadata.set("robot",umr::Value::string(robot));metadata.set("root_link",umr::Value::string(root_link));metadata.set("timing",timing);for(auto&[k,v]:meta.entries)metadata.set(k,v);
  std::vector<std::byte> fps_bytes(8);std::memcpy(fps_bytes.data(),&fps,8);
- umr::Cache arrays{{"q",matrix(q)},{"fps",umr::make_array("<f8",{},false,std::move(fps_bytes))},{"joint_names",umr::unicode_strings(joint_names)},{"root_link",umr::unicode_scalar(root_link)},{"root_pos",matrix(q.leftCols(3))},{"root_quat_wxyz",matrix(q.middleCols(3,4))},{"dof_pos",matrix(q.rightCols(q.cols()-7))},{"meta_json",umr::unicode_scalar(json_ascii(metadata))}};
+ umr::Cache arrays{{"q",matrix(q)},{"fps",umr::make_array("<f8",{},false,std::move(fps_bytes))},{"joint_names",umr::unicode_strings(joint_names)},{"root_link",umr::unicode_scalar(root_link)},{"root_pos",matrix(q.leftCols(3))},{"root_quat_wxyz",matrix(q.middleCols(3,4))},{"dof_pos",matrix(q.rightCols(q.cols()-7))},{"meta_json",umr::unicode_scalar(result_json(metadata))}};
  auto destination=path;if(destination.extension()!=".npz")destination+=".npz";
  if(!path.parent_path().empty())std::filesystem::create_directories(path.parent_path());
  umr::save_result_npz(destination,arrays,false);

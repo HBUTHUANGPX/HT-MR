@@ -1,0 +1,2534 @@
+{
+  "cargo_lock_sha256": "c720b5d95159bcfdb5cb8680a7a164e84b6c9a6435d516caeb43a9ba0dd71600",
+  "licenses": [
+    {
+      "package": "amd",
+      "version": "0.2.2",
+      "registry_checksum": "a679e001575697a3bd195813feb57a4718ecc08dc194944015cbc5f6213c2b96",
+      "relative_file": "amd-0.2.2/LICENSE",
+      "sha256": "d843afc7c19651136b68d4be185c66fe1999a873b9099496173a7ea954bb97d8"
+    },
+    {
+      "package": "ar_archive_writer",
+      "version": "0.5.5",
+      "registry_checksum": "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec",
+      "relative_file": "ar_archive_writer-0.5.5/LICENSE.txt",
+      "sha256": "f72b120d1385408e9e380acc020756eb6ba1b461d66c328ea67327ba08d7dcfd"
+    },
+    {
+      "package": "autocfg",
+      "version": "1.5.1",
+      "registry_checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+      "relative_file": "autocfg-1.5.1/LICENSE-MIT",
+      "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac"
+    },
+    {
+      "package": "autocfg",
+      "version": "1.5.1",
+      "registry_checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+      "relative_file": "autocfg-1.5.1/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "bitflags",
+      "version": "2.13.2",
+      "registry_checksum": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+      "relative_file": "bitflags-2.13.2/LICENSE-MIT",
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    {
+      "package": "bitflags",
+      "version": "2.13.2",
+      "registry_checksum": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+      "relative_file": "bitflags-2.13.2/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "bytemuck",
+      "version": "1.25.2",
+      "registry_checksum": "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797",
+      "relative_file": "bytemuck-1.25.2/LICENSE-MIT",
+      "sha256": "9df9ba60a11af705f2e451b53762686e615d86f76b169cf075c3237730dbd7e2"
+    },
+    {
+      "package": "bytemuck",
+      "version": "1.25.2",
+      "registry_checksum": "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797",
+      "relative_file": "bytemuck-1.25.2/LICENSE-ZLIB",
+      "sha256": "84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151"
+    },
+    {
+      "package": "bytemuck",
+      "version": "1.25.2",
+      "registry_checksum": "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797",
+      "relative_file": "bytemuck-1.25.2/LICENSE-APACHE",
+      "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+    },
+    {
+      "package": "bytemuck_derive",
+      "version": "1.12.1",
+      "registry_checksum": "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c",
+      "relative_file": "bytemuck_derive-1.12.1/LICENSE-MIT",
+      "sha256": "9df9ba60a11af705f2e451b53762686e615d86f76b169cf075c3237730dbd7e2"
+    },
+    {
+      "package": "bytemuck_derive",
+      "version": "1.12.1",
+      "registry_checksum": "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c",
+      "relative_file": "bytemuck_derive-1.12.1/LICENSE-ZLIB",
+      "sha256": "84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151"
+    },
+    {
+      "package": "bytemuck_derive",
+      "version": "1.12.1",
+      "registry_checksum": "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c",
+      "relative_file": "bytemuck_derive-1.12.1/LICENSE-APACHE",
+      "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+    },
+    {
+      "package": "byteorder",
+      "version": "1.5.0",
+      "registry_checksum": "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b",
+      "relative_file": "byteorder-1.5.0/LICENSE-MIT",
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+    },
+    {
+      "package": "byteorder",
+      "version": "1.5.0",
+      "registry_checksum": "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b",
+      "relative_file": "byteorder-1.5.0/COPYING",
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+    },
+    {
+      "package": "cc",
+      "version": "1.12.0",
+      "registry_checksum": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66",
+      "relative_file": "cc-1.12.0/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "package": "cc",
+      "version": "1.12.0",
+      "registry_checksum": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66",
+      "relative_file": "cc-1.12.0/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "cfg-if",
+      "version": "1.0.5",
+      "registry_checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "relative_file": "cfg-if-1.0.5/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "package": "cfg-if",
+      "version": "1.0.5",
+      "registry_checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "relative_file": "cfg-if-1.0.5/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "clarabel",
+      "version": "0.11.1",
+      "registry_checksum": "d950c870fad4feed732bc3f7da489d223ba3911eac0522e6512eed7e659cfafe",
+      "relative_file": "clarabel-0.11.1/LICENSE.md",
+      "sha256": "6e2f382771f8aab58e4868ddd0afe0c2fefe6b54f9681493a9c3d0f32906cfe1"
+    },
+    {
+      "package": "crossbeam-deque",
+      "version": "0.8.8",
+      "registry_checksum": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+      "relative_file": "crossbeam-deque-0.8.8/LICENSE-MIT",
+      "sha256": "5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab"
+    },
+    {
+      "package": "crossbeam-deque",
+      "version": "0.8.8",
+      "registry_checksum": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+      "relative_file": "crossbeam-deque-0.8.8/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "crossbeam-epoch",
+      "version": "0.9.21",
+      "registry_checksum": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+      "relative_file": "crossbeam-epoch-0.9.21/LICENSE-MIT",
+      "sha256": "5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab"
+    },
+    {
+      "package": "crossbeam-epoch",
+      "version": "0.9.21",
+      "registry_checksum": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+      "relative_file": "crossbeam-epoch-0.9.21/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "crossbeam-utils",
+      "version": "0.8.23",
+      "registry_checksum": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+      "relative_file": "crossbeam-utils-0.8.23/LICENSE-MIT",
+      "sha256": "5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab"
+    },
+    {
+      "package": "crossbeam-utils",
+      "version": "0.8.23",
+      "registry_checksum": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+      "relative_file": "crossbeam-utils-0.8.23/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "darling",
+      "version": "0.14.4",
+      "registry_checksum": "7b750cb3417fd1b327431a470f388520309479ab0bf5e323505daf0290cd3850",
+      "relative_file": "darling-0.14.4/LICENSE",
+      "sha256": "8ea93490d74a5a1b1af3ff71d786271b3f1e5f0bea79ac16e02ec533cef040d6"
+    },
+    {
+      "package": "darling_core",
+      "version": "0.14.4",
+      "registry_checksum": "109c1ca6e6b7f82cc233a97004ea8ed7ca123a9af07a8230878fcfda9b158bf0",
+      "relative_file": "darling_core-0.14.4/LICENSE",
+      "sha256": "8ea93490d74a5a1b1af3ff71d786271b3f1e5f0bea79ac16e02ec533cef040d6"
+    },
+    {
+      "package": "darling_macro",
+      "version": "0.14.4",
+      "registry_checksum": "a4aab4dbc9f7611d8b55048a3a16d2d010c2c8334e46304b40ac1cc14bf3b48e",
+      "relative_file": "darling_macro-0.14.4/LICENSE",
+      "sha256": "8ea93490d74a5a1b1af3ff71d786271b3f1e5f0bea79ac16e02ec533cef040d6"
+    },
+    {
+      "package": "derive_builder",
+      "version": "0.11.2",
+      "registry_checksum": "d07adf7be193b71cc36b193d0f5fe60b918a3a9db4dad0449f57bcfd519704a3",
+      "relative_file": "derive_builder-0.11.2/LICENSE-MIT",
+      "sha256": "8c9612877aacfa1b42f5e80b679e6c3c93a7ba2bb99dfaf6e87e200dca4b4e6c"
+    },
+    {
+      "package": "derive_builder",
+      "version": "0.11.2",
+      "registry_checksum": "d07adf7be193b71cc36b193d0f5fe60b918a3a9db4dad0449f57bcfd519704a3",
+      "relative_file": "derive_builder-0.11.2/LICENSE-APACHE",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "package": "derive_builder_core",
+      "version": "0.11.2",
+      "registry_checksum": "1f91d4cfa921f1c05904dc3c57b4a32c38aed3340cce209f3a6fd1478babafc4",
+      "relative_file": "derive_builder_core-0.11.2/LICENSE-MIT",
+      "sha256": "8c9612877aacfa1b42f5e80b679e6c3c93a7ba2bb99dfaf6e87e200dca4b4e6c"
+    },
+    {
+      "package": "derive_builder_core",
+      "version": "0.11.2",
+      "registry_checksum": "1f91d4cfa921f1c05904dc3c57b4a32c38aed3340cce209f3a6fd1478babafc4",
+      "relative_file": "derive_builder_core-0.11.2/LICENSE-APACHE",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "package": "derive_builder_macro",
+      "version": "0.11.2",
+      "registry_checksum": "8f0314b72bed045f3a68671b3c86328386762c93f82d98c65c3cb5e5f573dd68",
+      "relative_file": "derive_builder_macro-0.11.2/LICENSE-MIT",
+      "sha256": "8c9612877aacfa1b42f5e80b679e6c3c93a7ba2bb99dfaf6e87e200dca4b4e6c"
+    },
+    {
+      "package": "derive_builder_macro",
+      "version": "0.11.2",
+      "registry_checksum": "8f0314b72bed045f3a68671b3c86328386762c93f82d98c65c3cb5e5f573dd68",
+      "relative_file": "derive_builder_macro-0.11.2/LICENSE-APACHE",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "package": "dyn-stack",
+      "version": "0.13.2",
+      "registry_checksum": "1c4713e43e2886ba72b8271aa66c93d722116acf7a75555cce11dcde84388fe8",
+      "relative_file": "dyn-stack-0.13.2/LICENSE",
+      "sha256": "bf5a93d1014429b43e01c57d45bea928748fbf37d059306145a1a0a91aec2014"
+    },
+    {
+      "package": "dyn-stack-macros",
+      "version": "0.1.3",
+      "registry_checksum": "e1d926b4d407d372f141f93bb444696142c29d32962ccbd3531117cf3aa0bfa9",
+      "relative_file": "dyn-stack-macros-0.1.3/LICENSE",
+      "sha256": "4263a9907c8e8d799f714d5cf2ec18663772f09e7eef3eeaaab074ea29ee1358"
+    },
+    {
+      "package": "either",
+      "version": "1.19.0",
+      "registry_checksum": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be",
+      "relative_file": "either-1.19.0/LICENSE-MIT",
+      "sha256": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+    },
+    {
+      "package": "either",
+      "version": "1.19.0",
+      "registry_checksum": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be",
+      "relative_file": "either-1.19.0/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "enum_dispatch",
+      "version": "0.3.13",
+      "registry_checksum": "aa18ce2bc66555b3218614519ac839ddb759a7d6720732f979ef8d13be147ecd",
+      "relative_file": "enum_dispatch-0.3.13/LICENSE",
+      "sha256": "1e5d3ddaf5cbc111c8517df39e6f252e4c16dbda26b7cc1ad54c9e3efb0586be"
+    },
+    {
+      "package": "equator",
+      "version": "0.4.2",
+      "registry_checksum": "4711b213838dfee0117e3be6ac926007d7f433d7bbe33595975d4190cb07e6fc",
+      "relative_file": "equator-0.4.2/LICENSE",
+      "sha256": "97d3424e347e8fa236806725ce9837bb453d4dfc9ce1d4733fd6023a8038000a"
+    },
+    {
+      "package": "equator-macro",
+      "version": "0.4.2",
+      "registry_checksum": "44f23cf4b44bfce11a86ace86f8a73ffdec849c9fd00a386a53d278bd9e81fb3",
+      "relative_file": "equator-macro-0.4.2/LICENSE",
+      "sha256": "97d3424e347e8fa236806725ce9837bb453d4dfc9ce1d4733fd6023a8038000a"
+    },
+    {
+      "package": "find-msvc-tools",
+      "version": "0.1.16",
+      "registry_checksum": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8",
+      "relative_file": "find-msvc-tools-0.1.16/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "package": "find-msvc-tools",
+      "version": "0.1.16",
+      "registry_checksum": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8",
+      "relative_file": "find-msvc-tools-0.1.16/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "fnv",
+      "version": "1.0.7",
+      "registry_checksum": "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1",
+      "relative_file": "fnv-1.0.7/LICENSE-MIT",
+      "sha256": "65fdb6c76cd61612070c066eec9ecdb30ee74fb27859d0d9af58b9f499fd0c3e"
+    },
+    {
+      "package": "fnv",
+      "version": "1.0.7",
+      "registry_checksum": "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1",
+      "relative_file": "fnv-1.0.7/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "gemm",
+      "version": "0.18.2",
+      "registry_checksum": "ab96b703d31950f1aeddded248bc95543c9efc7ac9c4a21fda8703a83ee35451",
+      "relative_file": "gemm-0.18.2/LICENSE",
+      "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+    },
+    {
+      "package": "gemm-c32",
+      "version": "0.18.2",
+      "registry_checksum": "f6db9fd9f40421d00eea9dd0770045a5603b8d684654816637732463f4073847",
+      "relative_file": "gemm-c32-0.18.2/LICENSE",
+      "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+    },
+    {
+      "package": "gemm-c64",
+      "version": "0.18.2",
+      "registry_checksum": "dfcad8a3d35a43758330b635d02edad980c1e143dc2f21e6fd25f9e4eada8edf",
+      "relative_file": "gemm-c64-0.18.2/LICENSE",
+      "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+    },
+    {
+      "package": "gemm-common",
+      "version": "0.18.2",
+      "registry_checksum": "a352d4a69cbe938b9e2a9cb7a3a63b7e72f9349174a2752a558a8a563510d0f3",
+      "relative_file": "gemm-common-0.18.2/LICENSE",
+      "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+    },
+    {
+      "package": "gemm-f16",
+      "version": "0.18.2",
+      "registry_checksum": "cff95ae3259432f3c3410eaa919033cd03791d81cebd18018393dc147952e109",
+      "relative_file": "gemm-f16-0.18.2/LICENSE",
+      "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+    },
+    {
+      "package": "gemm-f32",
+      "version": "0.18.2",
+      "registry_checksum": "bc8d3d4385393304f407392f754cd2dc4b315d05063f62cf09f47b58de276864",
+      "relative_file": "gemm-f32-0.18.2/LICENSE",
+      "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+    },
+    {
+      "package": "gemm-f64",
+      "version": "0.18.2",
+      "registry_checksum": "35b2a4f76ce4b8b16eadc11ccf2e083252d8237c1b589558a49b0183545015bd",
+      "relative_file": "gemm-f64-0.18.2/LICENSE",
+      "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+    },
+    {
+      "package": "generativity",
+      "version": "1.2.1",
+      "registry_checksum": "d2c81fb5260e37854d09d5c87183309fd8c555b75289427884b25660bc87a85e",
+      "relative_file": "generativity-1.2.1/LICENSE-MIT",
+      "sha256": "7230950be2113ed0293b254c19d93f365bc8add64b06dd6b8ae3811028bdc3fd"
+    },
+    {
+      "package": "generativity",
+      "version": "1.2.1",
+      "registry_checksum": "d2c81fb5260e37854d09d5c87183309fd8c555b75289427884b25660bc87a85e",
+      "relative_file": "generativity-1.2.1/LICENSE-APACHE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "package": "getrandom",
+      "version": "0.2.17",
+      "registry_checksum": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+      "relative_file": "getrandom-0.2.17/LICENSE-MIT",
+      "sha256": "42fa16951ce7f24b5a467a40e5b449a1d41e662f97ca779864f053f39e097737"
+    },
+    {
+      "package": "getrandom",
+      "version": "0.2.17",
+      "registry_checksum": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+      "relative_file": "getrandom-0.2.17/LICENSE-APACHE",
+      "sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf"
+    },
+    {
+      "package": "half",
+      "version": "2.7.1",
+      "registry_checksum": "6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b",
+      "relative_file": "half-2.7.1/LICENSE-MIT",
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    {
+      "package": "half",
+      "version": "2.7.1",
+      "registry_checksum": "6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b",
+      "relative_file": "half-2.7.1/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "package": "ident_case",
+      "version": "1.0.1",
+      "registry_checksum": "b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39",
+      "relative_file": "ident_case-1.0.1/LICENSE",
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    {
+      "package": "itertools",
+      "version": "0.11.0",
+      "registry_checksum": "b1c173a5686ce8bfa551b3563d0c2170bf24ca44da99c7ca4bfdab5418c3fe57",
+      "relative_file": "itertools-0.11.0/LICENSE-MIT",
+      "sha256": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+    },
+    {
+      "package": "itertools",
+      "version": "0.11.0",
+      "registry_checksum": "b1c173a5686ce8bfa551b3563d0c2170bf24ca44da99c7ca4bfdab5418c3fe57",
+      "relative_file": "itertools-0.11.0/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "itoa",
+      "version": "1.0.19",
+      "registry_checksum": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+      "relative_file": "itoa-1.0.19/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "itoa",
+      "version": "1.0.19",
+      "registry_checksum": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+      "relative_file": "itoa-1.0.19/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "lazy_static",
+      "version": "1.5.1",
+      "registry_checksum": "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb",
+      "relative_file": "lazy_static-1.5.1/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "lazy_static",
+      "version": "1.5.1",
+      "registry_checksum": "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb",
+      "relative_file": "lazy_static-1.5.1/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "libc",
+      "version": "0.2.191",
+      "registry_checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "relative_file": "libc-0.2.191/LICENSE-MIT",
+      "sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e"
+    },
+    {
+      "package": "libc",
+      "version": "0.2.191",
+      "registry_checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "relative_file": "libc-0.2.191/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "libm",
+      "version": "0.2.16",
+      "registry_checksum": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981",
+      "relative_file": "libm-0.2.16/LICENSE.txt",
+      "sha256": "3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7"
+    },
+    {
+      "package": "memchr",
+      "version": "2.8.3",
+      "registry_checksum": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+      "relative_file": "memchr-2.8.3/LICENSE-MIT",
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+    },
+    {
+      "package": "memchr",
+      "version": "2.8.3",
+      "registry_checksum": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+      "relative_file": "memchr-2.8.3/COPYING",
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+    },
+    {
+      "package": "num-bigint",
+      "version": "0.4.8",
+      "registry_checksum": "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367",
+      "relative_file": "num-bigint-0.4.8/LICENSE-MIT",
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    {
+      "package": "num-bigint",
+      "version": "0.4.8",
+      "registry_checksum": "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367",
+      "relative_file": "num-bigint-0.4.8/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "num-complex",
+      "version": "0.4.6",
+      "registry_checksum": "73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495",
+      "relative_file": "num-complex-0.4.6/LICENSE-MIT",
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    {
+      "package": "num-complex",
+      "version": "0.4.6",
+      "registry_checksum": "73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495",
+      "relative_file": "num-complex-0.4.6/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "num-integer",
+      "version": "0.1.47",
+      "registry_checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+      "relative_file": "num-integer-0.1.47/LICENSE-MIT",
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    {
+      "package": "num-integer",
+      "version": "0.1.47",
+      "registry_checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+      "relative_file": "num-integer-0.1.47/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "num-traits",
+      "version": "0.2.19",
+      "registry_checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+      "relative_file": "num-traits-0.2.19/LICENSE-MIT",
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    {
+      "package": "num-traits",
+      "version": "0.2.19",
+      "registry_checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+      "relative_file": "num-traits-0.2.19/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "object",
+      "version": "0.39.1",
+      "registry_checksum": "2e5a6c098c7a3b6547378093f5cc30bc54fd361ce711e05293a5cc589562739b",
+      "relative_file": "object-0.39.1/LICENSE-MIT",
+      "sha256": "0b74dfa0bcee5c420c6b7f67b4b2658f9ab8388c97b8e733975f2cecbdd668a6"
+    },
+    {
+      "package": "object",
+      "version": "0.39.1",
+      "registry_checksum": "2e5a6c098c7a3b6547378093f5cc30bc54fd361ce711e05293a5cc589562739b",
+      "relative_file": "object-0.39.1/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "once_cell",
+      "version": "1.21.4",
+      "registry_checksum": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+      "relative_file": "once_cell-1.21.4/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "once_cell",
+      "version": "1.21.4",
+      "registry_checksum": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+      "relative_file": "once_cell-1.21.4/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "paste",
+      "version": "1.0.15",
+      "registry_checksum": "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a",
+      "relative_file": "paste-1.0.15/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "paste",
+      "version": "1.0.15",
+      "registry_checksum": "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a",
+      "relative_file": "paste-1.0.15/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "pest",
+      "version": "2.9.7",
+      "registry_checksum": "44cf434b793f79ab490e99ae3b2f9acce4ef02cdac3eee541a69de78c1aadd7c",
+      "relative_file": "pest-2.9.7/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "pest",
+      "version": "2.9.7",
+      "registry_checksum": "44cf434b793f79ab490e99ae3b2f9acce4ef02cdac3eee541a69de78c1aadd7c",
+      "relative_file": "pest-2.9.7/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "pest_derive",
+      "version": "2.9.7",
+      "registry_checksum": "082f5f21b49230a02b9ee78a8a39d5771fd0ed6dc4d88ecc9fd583cb781e5751",
+      "relative_file": "pest_derive-2.9.7/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "pest_derive",
+      "version": "2.9.7",
+      "registry_checksum": "082f5f21b49230a02b9ee78a8a39d5771fd0ed6dc4d88ecc9fd583cb781e5751",
+      "relative_file": "pest_derive-2.9.7/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "pest_generator",
+      "version": "2.9.7",
+      "registry_checksum": "5e4725db179c5bc5ea719d3312ce518f4b70d368139d630f4c9309d9117a3ac1",
+      "relative_file": "pest_generator-2.9.7/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "pest_generator",
+      "version": "2.9.7",
+      "registry_checksum": "5e4725db179c5bc5ea719d3312ce518f4b70d368139d630f4c9309d9117a3ac1",
+      "relative_file": "pest_generator-2.9.7/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "pest_meta",
+      "version": "2.9.7",
+      "registry_checksum": "8363b5d48f0960fc3db68b1c8aa0bdc1a370d465a8c74287172ed5093a4cf293",
+      "relative_file": "pest_meta-2.9.7/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "pest_meta",
+      "version": "2.9.7",
+      "registry_checksum": "8363b5d48f0960fc3db68b1c8aa0bdc1a370d465a8c74287172ed5093a4cf293",
+      "relative_file": "pest_meta-2.9.7/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "pest_stack_guard",
+      "version": "1.0.1",
+      "registry_checksum": "9ac6154fd4418b8f0b82532c59c26f303f9ca59a64c883e8ce3971fd82733439",
+      "relative_file": "pest_stack_guard-1.0.1/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "pest_stack_guard",
+      "version": "1.0.1",
+      "registry_checksum": "9ac6154fd4418b8f0b82532c59c26f303f9ca59a64c883e8ce3971fd82733439",
+      "relative_file": "pest_stack_guard-1.0.1/LICENSE-APACHE",
+      "sha256": "9b40875025d726c3e2f46fdd88c062462dd0f86d4e6e1deb8da067e0ef337cd8"
+    },
+    {
+      "package": "ppv-lite86",
+      "version": "0.2.21",
+      "registry_checksum": "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9",
+      "relative_file": "ppv-lite86-0.2.21/LICENSE-MIT",
+      "sha256": "4cada0bd02ea3692eee6f16400d86c6508bbd3bafb2b65fed0419f36d4f83e8f"
+    },
+    {
+      "package": "ppv-lite86",
+      "version": "0.2.21",
+      "registry_checksum": "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9",
+      "relative_file": "ppv-lite86-0.2.21/LICENSE-APACHE",
+      "sha256": "0218327e7a480793ffdd4eb792379a9709e5c135c7ba267f709d6f6d4d70af0a"
+    },
+    {
+      "package": "proc-macro2",
+      "version": "1.0.107",
+      "registry_checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "relative_file": "proc-macro2-1.0.107/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "proc-macro2",
+      "version": "1.0.107",
+      "registry_checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "relative_file": "proc-macro2-1.0.107/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "psm",
+      "version": "0.1.32",
+      "registry_checksum": "4dcd034599e63b970727f70d79e02d62390a4a84f7c6b827c27c46d5ac3fa622",
+      "relative_file": "psm-0.1.32/LICENSE-MIT",
+      "sha256": "3e3714aa69bd874601741fd7d7ad5298740cece37778e279fc1ab4451c5a11af"
+    },
+    {
+      "package": "psm",
+      "version": "0.1.32",
+      "registry_checksum": "4dcd034599e63b970727f70d79e02d62390a4a84f7c6b827c27c46d5ac3fa622",
+      "relative_file": "psm-0.1.32/LICENSE-APACHE",
+      "sha256": "965a63a81d9a2fbeb5f9096954dabb49690f9dffcdac9825f675b25c807252a2"
+    },
+    {
+      "package": "pulp",
+      "version": "0.21.5",
+      "registry_checksum": "96b86df24f0a7ddd5e4b95c94fc9ed8a98f1ca94d3b01bdce2824097e7835907",
+      "relative_file": "pulp-0.21.5/LICENSE",
+      "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+    },
+    {
+      "package": "py_literal",
+      "version": "0.4.0",
+      "registry_checksum": "102df7a3d46db9d3891f178dcc826dc270a6746277a9ae6436f8d29fd490a8e1",
+      "relative_file": "py_literal-0.4.0/LICENSE-MIT",
+      "sha256": "2113741119d38a3d20165a9d2f9fada98d3e8e9d8df6d901358519e630f9acda"
+    },
+    {
+      "package": "py_literal",
+      "version": "0.4.0",
+      "registry_checksum": "102df7a3d46db9d3891f178dcc826dc270a6746277a9ae6436f8d29fd490a8e1",
+      "relative_file": "py_literal-0.4.0/LICENSE-APACHE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "package": "quote",
+      "version": "1.0.47",
+      "registry_checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "relative_file": "quote-1.0.47/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "quote",
+      "version": "1.0.47",
+      "registry_checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "relative_file": "quote-1.0.47/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "rand",
+      "version": "0.8.8",
+      "registry_checksum": "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c",
+      "relative_file": "rand-0.8.8/LICENSE-MIT",
+      "sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b"
+    },
+    {
+      "package": "rand",
+      "version": "0.8.8",
+      "registry_checksum": "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c",
+      "relative_file": "rand-0.8.8/COPYRIGHT",
+      "sha256": "90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5"
+    },
+    {
+      "package": "rand",
+      "version": "0.8.8",
+      "registry_checksum": "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c",
+      "relative_file": "rand-0.8.8/LICENSE-APACHE",
+      "sha256": "35242e7a83f69875e6edeff02291e688c97caafe2f8902e4e19b49d3e78b4cab"
+    },
+    {
+      "package": "rand_chacha",
+      "version": "0.3.1",
+      "registry_checksum": "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88",
+      "relative_file": "rand_chacha-0.3.1/LICENSE-MIT",
+      "sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b"
+    },
+    {
+      "package": "rand_chacha",
+      "version": "0.3.1",
+      "registry_checksum": "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88",
+      "relative_file": "rand_chacha-0.3.1/COPYRIGHT",
+      "sha256": "90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5"
+    },
+    {
+      "package": "rand_chacha",
+      "version": "0.3.1",
+      "registry_checksum": "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88",
+      "relative_file": "rand_chacha-0.3.1/LICENSE-APACHE",
+      "sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf"
+    },
+    {
+      "package": "rand_core",
+      "version": "0.6.4",
+      "registry_checksum": "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c",
+      "relative_file": "rand_core-0.6.4/LICENSE-MIT",
+      "sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b"
+    },
+    {
+      "package": "rand_core",
+      "version": "0.6.4",
+      "registry_checksum": "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c",
+      "relative_file": "rand_core-0.6.4/COPYRIGHT",
+      "sha256": "90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5"
+    },
+    {
+      "package": "rand_core",
+      "version": "0.6.4",
+      "registry_checksum": "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c",
+      "relative_file": "rand_core-0.6.4/LICENSE-APACHE",
+      "sha256": "6df43f6f4b5d4587f3d8d71e45532c688fd168afa5fe89d571cb32fa09c4ef51"
+    },
+    {
+      "package": "rand_distr",
+      "version": "0.4.3",
+      "registry_checksum": "32cb0b9bc82b0a0876c2dd994a7e7a2683d3e7390ca40e6886785ef0c7e3ee31",
+      "relative_file": "rand_distr-0.4.3/LICENSE-MIT",
+      "sha256": "a771e4354f6b3ad4c92da1a5c9a239b6c291527db869632ecea4f20e24ca1135"
+    },
+    {
+      "package": "rand_distr",
+      "version": "0.4.3",
+      "registry_checksum": "32cb0b9bc82b0a0876c2dd994a7e7a2683d3e7390ca40e6886785ef0c7e3ee31",
+      "relative_file": "rand_distr-0.4.3/COPYRIGHT",
+      "sha256": "90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5"
+    },
+    {
+      "package": "rand_distr",
+      "version": "0.4.3",
+      "registry_checksum": "32cb0b9bc82b0a0876c2dd994a7e7a2683d3e7390ca40e6886785ef0c7e3ee31",
+      "relative_file": "rand_distr-0.4.3/LICENSE-APACHE",
+      "sha256": "6df43f6f4b5d4587f3d8d71e45532c688fd168afa5fe89d571cb32fa09c4ef51"
+    },
+    {
+      "package": "raw-cpuid",
+      "version": "11.6.0",
+      "registry_checksum": "498cd0dc59d73224351ee52a95fee0f1a617a2eae0e7d9d720cc622c73a54186",
+      "relative_file": "raw-cpuid-11.6.0/LICENSE.md",
+      "sha256": "cdd45f4d0c552c3a51725728215919e0dedb1e1af250f130e7c2d60eef6721fe"
+    },
+    {
+      "package": "rayon",
+      "version": "1.12.0",
+      "registry_checksum": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+      "relative_file": "rayon-1.12.0/LICENSE-MIT",
+      "sha256": "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720"
+    },
+    {
+      "package": "rayon",
+      "version": "1.12.0",
+      "registry_checksum": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+      "relative_file": "rayon-1.12.0/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "rayon-core",
+      "version": "1.13.0",
+      "registry_checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+      "relative_file": "rayon-core-1.13.0/LICENSE-MIT",
+      "sha256": "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720"
+    },
+    {
+      "package": "rayon-core",
+      "version": "1.13.0",
+      "registry_checksum": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+      "relative_file": "rayon-core-1.13.0/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "reborrow",
+      "version": "0.5.5",
+      "registry_checksum": "03251193000f4bd3b042892be858ee50e8b3719f2b08e5833ac4353724632430",
+      "relative_file": "reborrow-0.5.5/LICENSE",
+      "sha256": "bf5a93d1014429b43e01c57d45bea928748fbf37d059306145a1a0a91aec2014"
+    },
+    {
+      "package": "seq-macro",
+      "version": "0.3.6",
+      "registry_checksum": "1bc711410fbe7399f390ca1c3b60ad0f53f80e95c5eb935e52268a0e2cd49acc",
+      "relative_file": "seq-macro-0.3.6/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "seq-macro",
+      "version": "0.3.6",
+      "registry_checksum": "1bc711410fbe7399f390ca1c3b60ad0f53f80e95c5eb935e52268a0e2cd49acc",
+      "relative_file": "seq-macro-0.3.6/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "serde",
+      "version": "1.0.229",
+      "registry_checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+      "relative_file": "serde-1.0.229/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "serde",
+      "version": "1.0.229",
+      "registry_checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+      "relative_file": "serde-1.0.229/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "serde-big-array",
+      "version": "0.5.1",
+      "registry_checksum": "11fc7cc2c76d73e0f27ee52abbd64eec84d46f370c88371120433196934e4b7f",
+      "relative_file": "serde-big-array-0.5.1/LICENSE-MIT",
+      "sha256": "42f47aca13ea949271e5fc396966e95509a3380d51dcada709aa605b901f23d2"
+    },
+    {
+      "package": "serde-big-array",
+      "version": "0.5.1",
+      "registry_checksum": "11fc7cc2c76d73e0f27ee52abbd64eec84d46f370c88371120433196934e4b7f",
+      "relative_file": "serde-big-array-0.5.1/LICENSE-APACHE",
+      "sha256": "5e8bb0726d139ddfaa7dec0b9c65183825ba02b77b1a2016af9ce9839db8511d"
+    },
+    {
+      "package": "serde_core",
+      "version": "1.0.229",
+      "registry_checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+      "relative_file": "serde_core-1.0.229/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "serde_core",
+      "version": "1.0.229",
+      "registry_checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+      "relative_file": "serde_core-1.0.229/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "serde_derive",
+      "version": "1.0.229",
+      "registry_checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+      "relative_file": "serde_derive-1.0.229/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "serde_derive",
+      "version": "1.0.229",
+      "registry_checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+      "relative_file": "serde_derive-1.0.229/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "serde_json",
+      "version": "1.0.154",
+      "registry_checksum": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+      "relative_file": "serde_json-1.0.154/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "serde_json",
+      "version": "1.0.154",
+      "registry_checksum": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+      "relative_file": "serde_json-1.0.154/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "shlex",
+      "version": "2.0.1",
+      "registry_checksum": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+      "relative_file": "shlex-2.0.1/LICENSE-MIT",
+      "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
+    },
+    {
+      "package": "shlex",
+      "version": "2.0.1",
+      "registry_checksum": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+      "relative_file": "shlex-2.0.1/LICENSE-APACHE",
+      "sha256": "553fffcd9b1cb158bc3e9edc35da85ca5c3b3d7d2e61c883ebcfa8a65814b583"
+    },
+    {
+      "package": "stacker",
+      "version": "0.1.25",
+      "registry_checksum": "707f49d46706bacf8a2b00d51dace3f9de527c13eec3778f570c411f89e69967",
+      "relative_file": "stacker-0.1.25/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "package": "stacker",
+      "version": "0.1.25",
+      "registry_checksum": "707f49d46706bacf8a2b00d51dace3f9de527c13eec3778f570c411f89e69967",
+      "relative_file": "stacker-0.1.25/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "strsim",
+      "version": "0.10.0",
+      "registry_checksum": "73473c0e59e6d5812c5dfe2a064a6444949f089e20eec9a2e5506596494e4623",
+      "relative_file": "strsim-0.10.0/LICENSE",
+      "sha256": "1e697ce8d21401fbf1bddd9b5c3fd4c4c79ae1e3bdf51f81761c85e11d5a89cd"
+    },
+    {
+      "package": "syn",
+      "version": "1.0.109",
+      "registry_checksum": "72b64191b275b66ffe2469e8af2c1cfe3bafa67b529ead792a6d0160888b4237",
+      "relative_file": "syn-1.0.109/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "syn",
+      "version": "1.0.109",
+      "registry_checksum": "72b64191b275b66ffe2469e8af2c1cfe3bafa67b529ead792a6d0160888b4237",
+      "relative_file": "syn-1.0.109/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "syn",
+      "version": "2.0.119",
+      "registry_checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "relative_file": "syn-2.0.119/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "syn",
+      "version": "2.0.119",
+      "registry_checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "relative_file": "syn-2.0.119/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "syn",
+      "version": "3.0.10",
+      "registry_checksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "relative_file": "syn-3.0.10/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "syn",
+      "version": "3.0.10",
+      "registry_checksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "relative_file": "syn-3.0.10/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "thiserror",
+      "version": "1.0.69",
+      "registry_checksum": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52",
+      "relative_file": "thiserror-1.0.69/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "thiserror",
+      "version": "1.0.69",
+      "registry_checksum": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52",
+      "relative_file": "thiserror-1.0.69/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "thiserror-impl",
+      "version": "1.0.69",
+      "registry_checksum": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1",
+      "relative_file": "thiserror-impl-1.0.69/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "thiserror-impl",
+      "version": "1.0.69",
+      "registry_checksum": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1",
+      "relative_file": "thiserror-impl-1.0.69/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "ucd-trie",
+      "version": "0.1.8",
+      "registry_checksum": "8f20bdbfc9915686faa18fb5bbe8b4552778505defbf9f12289beefbc44092a6",
+      "relative_file": "ucd-trie-0.1.8/LICENSE-MIT",
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+    },
+    {
+      "package": "ucd-trie",
+      "version": "0.1.8",
+      "registry_checksum": "8f20bdbfc9915686faa18fb5bbe8b4552778505defbf9f12289beefbc44092a6",
+      "relative_file": "ucd-trie-0.1.8/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "unicode-ident",
+      "version": "1.0.27",
+      "registry_checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "relative_file": "unicode-ident-1.0.27/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "package": "unicode-ident",
+      "version": "1.0.27",
+      "registry_checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "relative_file": "unicode-ident-1.0.27/LICENSE-UNICODE",
+      "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
+    },
+    {
+      "package": "unicode-ident",
+      "version": "1.0.27",
+      "registry_checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "relative_file": "unicode-ident-1.0.27/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "package": "version_check",
+      "version": "0.9.5",
+      "registry_checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+      "relative_file": "version_check-0.9.5/LICENSE-MIT",
+      "sha256": "b7e650f3fce5c53249d1cdc608b54df156a97edd636cf9d23498d0cfe7aec63e"
+    },
+    {
+      "package": "version_check",
+      "version": "0.9.5",
+      "registry_checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+      "relative_file": "version_check-0.9.5/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "package": "zerocopy",
+      "version": "0.8.66",
+      "registry_checksum": "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a",
+      "relative_file": "zerocopy-0.8.66/LICENSE-MIT",
+      "sha256": "1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df"
+    },
+    {
+      "package": "zerocopy",
+      "version": "0.8.66",
+      "registry_checksum": "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a",
+      "relative_file": "zerocopy-0.8.66/LICENSE-APACHE",
+      "sha256": "9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3"
+    },
+    {
+      "package": "zerocopy",
+      "version": "0.8.66",
+      "registry_checksum": "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a",
+      "relative_file": "zerocopy-0.8.66/LICENSE-BSD",
+      "sha256": "83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32"
+    },
+    {
+      "package": "zerocopy-derive",
+      "version": "0.8.66",
+      "registry_checksum": "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94",
+      "relative_file": "zerocopy-derive-0.8.66/LICENSE-MIT",
+      "sha256": "1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df"
+    },
+    {
+      "package": "zerocopy-derive",
+      "version": "0.8.66",
+      "registry_checksum": "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94",
+      "relative_file": "zerocopy-derive-0.8.66/LICENSE-APACHE",
+      "sha256": "9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3"
+    },
+    {
+      "package": "zerocopy-derive",
+      "version": "0.8.66",
+      "registry_checksum": "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94",
+      "relative_file": "zerocopy-derive-0.8.66/LICENSE-BSD",
+      "sha256": "83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32"
+    },
+    {
+      "package": "zmij",
+      "version": "1.0.23",
+      "registry_checksum": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+      "relative_file": "zmij-1.0.23/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    }
+  ],
+  "missing": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bumpalo-3.20.4",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crunchy-0.2.4",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/enum-as-inner-0.6.1",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/equator-0.2.2",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/equator-macro-0.2.1",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/faer-0.21.9",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/faer-macros-0.21.0",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/faer-traits-0.21.5",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/futures-core-0.3.34",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/futures-task-0.3.34",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/futures-util-0.3.34",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/heck-0.5.0",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/js-sys-0.3.107",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nano-gemm-0.1.3",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nano-gemm-c32-0.1.0",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nano-gemm-c64-0.1.0",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nano-gemm-codegen-0.1.0",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nano-gemm-core-0.1.0",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nano-gemm-f32-0.1.0",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nano-gemm-f64-0.1.0",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/npyz-0.8.4",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pin-project-lite-0.2.18",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustversion-1.0.23",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/same-file-1.0.6",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/slab-0.4.12",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sysctl-0.6.0",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/walkdir-2.5.1",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasi-0.11.1+wasi-snapshot-preview1",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-0.2.130",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-macro-0.2.130",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-macro-support-0.2.130",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-shared-0.2.130",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/web-time-0.2.4",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/winapi-util-0.1.11",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-sys-0.61.2"
+  ],
+  "missing_original_review": [
+    {
+      "package": "npyz-0.8.4",
+      "repository": "https://github.com/ExpHP/npyz",
+      "commit": "1cdb39f4d2b167111b65d6f597398177a9a40a47",
+      "reason": "official commit tree contains no LICENSE/NOTICE/COPYING file; README declares license but is not a license file"
+    }
+  ],
+  "upstream_license_files": [
+    {
+      "package": "bumpalo-3.20.4",
+      "repository": "https://github.com/fitzgen/bumpalo",
+      "commit": "9b301879f9c53ea2403d474187668fc1a46f3a1c",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/fitzgen/bumpalo/9b301879f9c53ea2403d474187668fc1a46f3a1c/LICENSE-APACHE",
+      "relative_file": "bumpalo-3.20.4/upstream/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "git_blob_sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    {
+      "package": "bumpalo-3.20.4",
+      "repository": "https://github.com/fitzgen/bumpalo",
+      "commit": "9b301879f9c53ea2403d474187668fc1a46f3a1c",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/fitzgen/bumpalo/9b301879f9c53ea2403d474187668fc1a46f3a1c/LICENSE-MIT",
+      "relative_file": "bumpalo-3.20.4/upstream/LICENSE-MIT",
+      "sha256": "65f94e99ddaf4f5d1782a6dae23f35d4293a9a01444a13135a6887017d353cee",
+      "git_blob_sha": "bac6fb98de263cc49643b5c038496070684e0004"
+    },
+    {
+      "package": "crunchy-0.2.4",
+      "repository": "https://github.com/eira-fransham/crunchy",
+      "commit": "ba7b86cea6ba89ccfc72ccb24cc4a4ac6d9c6272",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/eira-fransham/crunchy/ba7b86cea6ba89ccfc72ccb24cc4a4ac6d9c6272/LICENSE",
+      "relative_file": "crunchy-0.2.4/upstream/LICENSE",
+      "sha256": "3eab77734a181b2a2e8418af9004f960f715f04aac4d76a26cf774f63a7b13d1",
+      "git_blob_sha": "635c0d97254804d85bc0dae96b73811bc658b009"
+    },
+    {
+      "package": "enum-as-inner-0.6.1",
+      "repository": "https://github.com/bluejekyll/enum-as-inner",
+      "commit": "6f09fca6ece8243a7d002f7f87a015fe9139af17",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/bluejekyll/enum-as-inner/6f09fca6ece8243a7d002f7f87a015fe9139af17/LICENSE-APACHE",
+      "relative_file": "enum-as-inner-0.6.1/upstream/LICENSE-APACHE",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "git_blob_sha": "8f71f43fee3f78649d238238cbde51e6d7055c82"
+    },
+    {
+      "package": "enum-as-inner-0.6.1",
+      "repository": "https://github.com/bluejekyll/enum-as-inner",
+      "commit": "6f09fca6ece8243a7d002f7f87a015fe9139af17",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/bluejekyll/enum-as-inner/6f09fca6ece8243a7d002f7f87a015fe9139af17/LICENSE-MIT",
+      "relative_file": "enum-as-inner-0.6.1/upstream/LICENSE-MIT",
+      "sha256": "10d73bf26900fa6dd6f2613bb962b7bd8fa1e66618fcf0f9f899aa071a4ee200",
+      "git_blob_sha": "b497b098ee847777b3505b320ad2d7d0e73550fc"
+    },
+    {
+      "package": "enum-as-inner-0.6.1",
+      "repository": "https://github.com/bluejekyll/enum-as-inner",
+      "commit": "6f09fca6ece8243a7d002f7f87a015fe9139af17",
+      "path_in_vcs": "",
+      "repository_file": "copyright.txt",
+      "url": "https://raw.githubusercontent.com/bluejekyll/enum-as-inner/6f09fca6ece8243a7d002f7f87a015fe9139af17/copyright.txt",
+      "relative_file": "enum-as-inner-0.6.1/upstream/copyright.txt",
+      "sha256": "b54db71f7d0b1f62c8c1b6b297347b81f7c217b4ce7e58223a20d2275535cd17",
+      "git_blob_sha": "cdf7e65f9c61e28d923a5efb795cfae5b7905f8b"
+    },
+    {
+      "package": "equator-0.2.2",
+      "repository": "https://github.com/sarah-ek/equator/",
+      "commit": "9d4107bdd6a75598aed4a60fe46200c9e9f4e653",
+      "path_in_vcs": "equator",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-ek/equator/9d4107bdd6a75598aed4a60fe46200c9e9f4e653/LICENSE",
+      "relative_file": "equator-0.2.2/upstream/LICENSE",
+      "sha256": "97d3424e347e8fa236806725ce9837bb453d4dfc9ce1d4733fd6023a8038000a",
+      "git_blob_sha": "fa2abc069f11c0c9d20e8461f549c6e643d4206b"
+    },
+    {
+      "package": "equator-macro-0.2.1",
+      "repository": "https://github.com/sarah-ek/equator/",
+      "commit": "c9061f3da9a7cc53b0d388f26ab6bb95422823c3",
+      "path_in_vcs": "equator-macro",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-ek/equator/c9061f3da9a7cc53b0d388f26ab6bb95422823c3/LICENSE",
+      "relative_file": "equator-macro-0.2.1/upstream/LICENSE",
+      "sha256": "97d3424e347e8fa236806725ce9837bb453d4dfc9ce1d4733fd6023a8038000a",
+      "git_blob_sha": "fa2abc069f11c0c9d20e8461f549c6e643d4206b"
+    },
+    {
+      "package": "faer-0.21.9",
+      "repository": "https://github.com/sarah-quinones/faer-rs/",
+      "commit": "23df390c90650ff31e1cd86c63fa9bde1f5fde3b",
+      "path_in_vcs": "faer",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-quinones/faer-rs/23df390c90650ff31e1cd86c63fa9bde1f5fde3b/LICENSE",
+      "relative_file": "faer-0.21.9/upstream/LICENSE",
+      "sha256": "4263a9907c8e8d799f714d5cf2ec18663772f09e7eef3eeaaab074ea29ee1358",
+      "git_blob_sha": "19f1e9ce5c9dfee7b76baf02403628faef037e90"
+    },
+    {
+      "package": "faer-macros-0.21.0",
+      "repository": "https://github.com/sarah-quinones/faer-rs/",
+      "commit": "83e30d21d61e846a330dac2eea3b04807100938c",
+      "path_in_vcs": "faer-macros",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-quinones/faer-rs/83e30d21d61e846a330dac2eea3b04807100938c/LICENSE",
+      "relative_file": "faer-macros-0.21.0/upstream/LICENSE",
+      "sha256": "4263a9907c8e8d799f714d5cf2ec18663772f09e7eef3eeaaab074ea29ee1358",
+      "git_blob_sha": "19f1e9ce5c9dfee7b76baf02403628faef037e90"
+    },
+    {
+      "package": "faer-traits-0.21.5",
+      "repository": "https://github.com/sarah-quinones/faer-rs/",
+      "commit": "727c92ae82dd0a817d365ee92342b1c7509a7c55",
+      "path_in_vcs": "faer-traits",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-quinones/faer-rs/727c92ae82dd0a817d365ee92342b1c7509a7c55/LICENSE",
+      "relative_file": "faer-traits-0.21.5/upstream/LICENSE",
+      "sha256": "4263a9907c8e8d799f714d5cf2ec18663772f09e7eef3eeaaab074ea29ee1358",
+      "git_blob_sha": "19f1e9ce5c9dfee7b76baf02403628faef037e90"
+    },
+    {
+      "package": "futures-core-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-core",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/LICENSE-APACHE",
+      "relative_file": "futures-core-0.3.34/upstream/LICENSE-APACHE",
+      "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+      "git_blob_sha": "9eb0b097f5d0b5e147323e043b3adf35949b9f5a"
+    },
+    {
+      "package": "futures-core-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-core",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/LICENSE-MIT",
+      "relative_file": "futures-core-0.3.34/upstream/LICENSE-MIT",
+      "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+      "git_blob_sha": "8ad082ec4f93b748959a7634b12d25da2000c59e"
+    },
+    {
+      "package": "futures-core-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-core",
+      "repository_file": "futures-core/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/futures-core/LICENSE-APACHE",
+      "relative_file": "futures-core-0.3.34/upstream/futures-core/LICENSE-APACHE",
+      "sha256": "154397a08d0cb342110281129971868cd562542d0780b0d10722788cd11a1399",
+      "git_blob_sha": "965b606f331b51d566b46025f9ff311a7aad0c12"
+    },
+    {
+      "package": "futures-core-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-core",
+      "repository_file": "futures-core/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/futures-core/LICENSE-MIT",
+      "relative_file": "futures-core-0.3.34/upstream/futures-core/LICENSE-MIT",
+      "sha256": "72af89a828df52a9dcc42512ed64663b3b8d7961dd7a5586d44478eede82bc7a",
+      "git_blob_sha": "76219eb72e8524f15c21ec93b9b2592da49b5460"
+    },
+    {
+      "package": "futures-task-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-task",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/LICENSE-APACHE",
+      "relative_file": "futures-task-0.3.34/upstream/LICENSE-APACHE",
+      "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+      "git_blob_sha": "9eb0b097f5d0b5e147323e043b3adf35949b9f5a"
+    },
+    {
+      "package": "futures-task-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-task",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/LICENSE-MIT",
+      "relative_file": "futures-task-0.3.34/upstream/LICENSE-MIT",
+      "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+      "git_blob_sha": "8ad082ec4f93b748959a7634b12d25da2000c59e"
+    },
+    {
+      "package": "futures-task-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-task",
+      "repository_file": "futures-task/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/futures-task/LICENSE-APACHE",
+      "relative_file": "futures-task-0.3.34/upstream/futures-task/LICENSE-APACHE",
+      "sha256": "154397a08d0cb342110281129971868cd562542d0780b0d10722788cd11a1399",
+      "git_blob_sha": "965b606f331b51d566b46025f9ff311a7aad0c12"
+    },
+    {
+      "package": "futures-task-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-task",
+      "repository_file": "futures-task/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/futures-task/LICENSE-MIT",
+      "relative_file": "futures-task-0.3.34/upstream/futures-task/LICENSE-MIT",
+      "sha256": "72af89a828df52a9dcc42512ed64663b3b8d7961dd7a5586d44478eede82bc7a",
+      "git_blob_sha": "76219eb72e8524f15c21ec93b9b2592da49b5460"
+    },
+    {
+      "package": "futures-util-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-util",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/LICENSE-APACHE",
+      "relative_file": "futures-util-0.3.34/upstream/LICENSE-APACHE",
+      "sha256": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+      "git_blob_sha": "9eb0b097f5d0b5e147323e043b3adf35949b9f5a"
+    },
+    {
+      "package": "futures-util-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-util",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/LICENSE-MIT",
+      "relative_file": "futures-util-0.3.34/upstream/LICENSE-MIT",
+      "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd",
+      "git_blob_sha": "8ad082ec4f93b748959a7634b12d25da2000c59e"
+    },
+    {
+      "package": "futures-util-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-util",
+      "repository_file": "futures-util/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/futures-util/LICENSE-APACHE",
+      "relative_file": "futures-util-0.3.34/upstream/futures-util/LICENSE-APACHE",
+      "sha256": "154397a08d0cb342110281129971868cd562542d0780b0d10722788cd11a1399",
+      "git_blob_sha": "965b606f331b51d566b46025f9ff311a7aad0c12"
+    },
+    {
+      "package": "futures-util-0.3.34",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "commit": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c",
+      "path_in_vcs": "futures-util",
+      "repository_file": "futures-util/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/futures-rs/705e6b5c0f06535b1aac1cb1989a172b3d45be8c/futures-util/LICENSE-MIT",
+      "relative_file": "futures-util-0.3.34/upstream/futures-util/LICENSE-MIT",
+      "sha256": "72af89a828df52a9dcc42512ed64663b3b8d7961dd7a5586d44478eede82bc7a",
+      "git_blob_sha": "76219eb72e8524f15c21ec93b9b2592da49b5460"
+    },
+    {
+      "package": "heck-0.5.0",
+      "repository": "https://github.com/withoutboats/heck",
+      "commit": "070693322aee7c5c7fbee7c9964bf8d7d3a29c96",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/withoutboats/heck/070693322aee7c5c7fbee7c9964bf8d7d3a29c96/LICENSE-APACHE",
+      "relative_file": "heck-0.5.0/upstream/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "git_blob_sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    {
+      "package": "heck-0.5.0",
+      "repository": "https://github.com/withoutboats/heck",
+      "commit": "070693322aee7c5c7fbee7c9964bf8d7d3a29c96",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/withoutboats/heck/070693322aee7c5c7fbee7c9964bf8d7d3a29c96/LICENSE-MIT",
+      "relative_file": "heck-0.5.0/upstream/LICENSE-MIT",
+      "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0",
+      "git_blob_sha": "e69282e381bc07152cc7598f21f3162e4bbb1f22"
+    },
+    {
+      "package": "js-sys-0.3.107",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/js-sys",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-APACHE",
+      "relative_file": "js-sys-0.3.107/upstream/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "git_blob_sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    {
+      "package": "js-sys-0.3.107",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/js-sys",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-MIT",
+      "relative_file": "js-sys-0.3.107/upstream/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "git_blob_sha": "39e0ed6602151f235148e6c08413aa7eda5b9038"
+    },
+    {
+      "package": "js-sys-0.3.107",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/js-sys",
+      "repository_file": "crates/js-sys/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/crates/js-sys/LICENSE-APACHE",
+      "relative_file": "js-sys-0.3.107/upstream/crates/js-sys/LICENSE-APACHE",
+      "sha256": "9cff568488e9d56aae60f162404acdb15d8533a0202cf01f6eb0843b264f20ff",
+      "git_blob_sha": "1cd601d0a3affae83854be02a0afdec3b7a9ec4d"
+    },
+    {
+      "package": "js-sys-0.3.107",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/js-sys",
+      "repository_file": "crates/js-sys/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/crates/js-sys/LICENSE-MIT",
+      "relative_file": "js-sys-0.3.107/upstream/crates/js-sys/LICENSE-MIT",
+      "sha256": "94949dd83279f3ca3d0ce42ce0fc154d0ed817444454ee2925e903eec93949b6",
+      "git_blob_sha": "b2cfbdc7b0b4653afd753a7b07a036dd62e94a67"
+    },
+    {
+      "package": "wasm-bindgen-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-APACHE",
+      "relative_file": "wasm-bindgen-0.2.130/upstream/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "git_blob_sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    {
+      "package": "wasm-bindgen-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-MIT",
+      "relative_file": "wasm-bindgen-0.2.130/upstream/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "git_blob_sha": "39e0ed6602151f235148e6c08413aa7eda5b9038"
+    },
+    {
+      "package": "wasm-bindgen-macro-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/macro",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-APACHE",
+      "relative_file": "wasm-bindgen-macro-0.2.130/upstream/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "git_blob_sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    {
+      "package": "wasm-bindgen-macro-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/macro",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-MIT",
+      "relative_file": "wasm-bindgen-macro-0.2.130/upstream/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "git_blob_sha": "39e0ed6602151f235148e6c08413aa7eda5b9038"
+    },
+    {
+      "package": "wasm-bindgen-macro-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/macro",
+      "repository_file": "crates/macro/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/crates/macro/LICENSE-APACHE",
+      "relative_file": "wasm-bindgen-macro-0.2.130/upstream/crates/macro/LICENSE-APACHE",
+      "sha256": "9cff568488e9d56aae60f162404acdb15d8533a0202cf01f6eb0843b264f20ff",
+      "git_blob_sha": "1cd601d0a3affae83854be02a0afdec3b7a9ec4d"
+    },
+    {
+      "package": "wasm-bindgen-macro-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/macro",
+      "repository_file": "crates/macro/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/crates/macro/LICENSE-MIT",
+      "relative_file": "wasm-bindgen-macro-0.2.130/upstream/crates/macro/LICENSE-MIT",
+      "sha256": "94949dd83279f3ca3d0ce42ce0fc154d0ed817444454ee2925e903eec93949b6",
+      "git_blob_sha": "b2cfbdc7b0b4653afd753a7b07a036dd62e94a67"
+    },
+    {
+      "package": "wasm-bindgen-macro-support-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/macro-support",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-APACHE",
+      "relative_file": "wasm-bindgen-macro-support-0.2.130/upstream/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "git_blob_sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    {
+      "package": "wasm-bindgen-macro-support-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/macro-support",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-MIT",
+      "relative_file": "wasm-bindgen-macro-support-0.2.130/upstream/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "git_blob_sha": "39e0ed6602151f235148e6c08413aa7eda5b9038"
+    },
+    {
+      "package": "wasm-bindgen-macro-support-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/macro-support",
+      "repository_file": "crates/macro-support/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/crates/macro-support/LICENSE-APACHE",
+      "relative_file": "wasm-bindgen-macro-support-0.2.130/upstream/crates/macro-support/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "git_blob_sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    {
+      "package": "wasm-bindgen-macro-support-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/macro-support",
+      "repository_file": "crates/macro-support/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/crates/macro-support/LICENSE-MIT",
+      "relative_file": "wasm-bindgen-macro-support-0.2.130/upstream/crates/macro-support/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "git_blob_sha": "39e0ed6602151f235148e6c08413aa7eda5b9038"
+    },
+    {
+      "package": "wasm-bindgen-shared-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/shared",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-APACHE",
+      "relative_file": "wasm-bindgen-shared-0.2.130/upstream/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "git_blob_sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    {
+      "package": "wasm-bindgen-shared-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/shared",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/LICENSE-MIT",
+      "relative_file": "wasm-bindgen-shared-0.2.130/upstream/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "git_blob_sha": "39e0ed6602151f235148e6c08413aa7eda5b9038"
+    },
+    {
+      "package": "wasm-bindgen-shared-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/shared",
+      "repository_file": "crates/shared/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/crates/shared/LICENSE-APACHE",
+      "relative_file": "wasm-bindgen-shared-0.2.130/upstream/crates/shared/LICENSE-APACHE",
+      "sha256": "9cff568488e9d56aae60f162404acdb15d8533a0202cf01f6eb0843b264f20ff",
+      "git_blob_sha": "1cd601d0a3affae83854be02a0afdec3b7a9ec4d"
+    },
+    {
+      "package": "wasm-bindgen-shared-0.2.130",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+      "commit": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2",
+      "path_in_vcs": "crates/shared",
+      "repository_file": "crates/shared/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/wasm-bindgen/wasm-bindgen/c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2/crates/shared/LICENSE-MIT",
+      "relative_file": "wasm-bindgen-shared-0.2.130/upstream/crates/shared/LICENSE-MIT",
+      "sha256": "94949dd83279f3ca3d0ce42ce0fc154d0ed817444454ee2925e903eec93949b6",
+      "git_blob_sha": "b2cfbdc7b0b4653afd753a7b07a036dd62e94a67"
+    },
+    {
+      "package": "nano-gemm-0.1.3",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "commit": "0beb2d01293b8a9be5f94d65fd86cc6239cc163b",
+      "path_in_vcs": "nano-gemm",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/0beb2d01293b8a9be5f94d65fd86cc6239cc163b/LICENSE",
+      "relative_file": "nano-gemm-0.1.3/upstream/LICENSE",
+      "sha256": "310b7323adcc27fc94c45d1155b6c89c17986576d790f766a04c855662428a7c",
+      "git_blob_sha": "18cea9907764329afdf95fa7393da29924d41592"
+    },
+    {
+      "package": "nano-gemm-c32-0.1.0",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "commit": "3fd0899bcc450daccd9441c93d16213a753bccc2",
+      "path_in_vcs": "nano-gemm-c32",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/3fd0899bcc450daccd9441c93d16213a753bccc2/LICENSE",
+      "relative_file": "nano-gemm-c32-0.1.0/upstream/LICENSE",
+      "sha256": "310b7323adcc27fc94c45d1155b6c89c17986576d790f766a04c855662428a7c",
+      "git_blob_sha": "18cea9907764329afdf95fa7393da29924d41592"
+    },
+    {
+      "package": "nano-gemm-c64-0.1.0",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "commit": "3fd0899bcc450daccd9441c93d16213a753bccc2",
+      "path_in_vcs": "nano-gemm-c64",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/3fd0899bcc450daccd9441c93d16213a753bccc2/LICENSE",
+      "relative_file": "nano-gemm-c64-0.1.0/upstream/LICENSE",
+      "sha256": "310b7323adcc27fc94c45d1155b6c89c17986576d790f766a04c855662428a7c",
+      "git_blob_sha": "18cea9907764329afdf95fa7393da29924d41592"
+    },
+    {
+      "package": "nano-gemm-codegen-0.1.0",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "commit": "d891c53a839db924309765a7c91e6bb6abec0123",
+      "path_in_vcs": "nano-gemm-codegen",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/d891c53a839db924309765a7c91e6bb6abec0123/LICENSE",
+      "relative_file": "nano-gemm-codegen-0.1.0/upstream/LICENSE",
+      "sha256": "310b7323adcc27fc94c45d1155b6c89c17986576d790f766a04c855662428a7c",
+      "git_blob_sha": "18cea9907764329afdf95fa7393da29924d41592"
+    },
+    {
+      "package": "nano-gemm-f32-0.1.0",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "commit": "d891c53a839db924309765a7c91e6bb6abec0123",
+      "path_in_vcs": "nano-gemm-f32",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/d891c53a839db924309765a7c91e6bb6abec0123/LICENSE",
+      "relative_file": "nano-gemm-f32-0.1.0/upstream/LICENSE",
+      "sha256": "310b7323adcc27fc94c45d1155b6c89c17986576d790f766a04c855662428a7c",
+      "git_blob_sha": "18cea9907764329afdf95fa7393da29924d41592"
+    },
+    {
+      "package": "nano-gemm-f64-0.1.0",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "commit": "d891c53a839db924309765a7c91e6bb6abec0123",
+      "path_in_vcs": "nano-gemm-f64",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/d891c53a839db924309765a7c91e6bb6abec0123/LICENSE",
+      "relative_file": "nano-gemm-f64-0.1.0/upstream/LICENSE",
+      "sha256": "310b7323adcc27fc94c45d1155b6c89c17986576d790f766a04c855662428a7c",
+      "git_blob_sha": "18cea9907764329afdf95fa7393da29924d41592"
+    },
+    {
+      "package": "nano-gemm-core-0.1.0",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "commit": "94fdd65f108a9459654b113d6723ad6c64bc9e50",
+      "path_in_vcs": "nano-gemm-core",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/94fdd65f108a9459654b113d6723ad6c64bc9e50/LICENSE",
+      "relative_file": "nano-gemm-core-0.1.0/upstream/LICENSE",
+      "sha256": "310b7323adcc27fc94c45d1155b6c89c17986576d790f766a04c855662428a7c",
+      "git_blob_sha": "18cea9907764329afdf95fa7393da29924d41592"
+    },
+    {
+      "package": "npyz-0.8.4",
+      "error": "no ancestor license files",
+      "tree_url": "https://api.github.com/repos/ExpHP/npyz/git/trees/1cdb39f4d2b167111b65d6f597398177a9a40a47?recursive=1"
+    },
+    {
+      "package": "pin-project-lite-0.2.18",
+      "repository": "https://github.com/taiki-e/pin-project-lite",
+      "commit": "281af7d8b23d1a87c30f32af73b1596703f29d5f",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/taiki-e/pin-project-lite/281af7d8b23d1a87c30f32af73b1596703f29d5f/LICENSE-APACHE",
+      "relative_file": "pin-project-lite-0.2.18/upstream/LICENSE-APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "git_blob_sha": "f433b1a53f5b830a205fd2df78e2b34974656c7b"
+    },
+    {
+      "package": "pin-project-lite-0.2.18",
+      "repository": "https://github.com/taiki-e/pin-project-lite",
+      "commit": "281af7d8b23d1a87c30f32af73b1596703f29d5f",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/taiki-e/pin-project-lite/281af7d8b23d1a87c30f32af73b1596703f29d5f/LICENSE-MIT",
+      "relative_file": "pin-project-lite-0.2.18/upstream/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "git_blob_sha": "31aa79387f27e730e33d871925e152e35e428031"
+    },
+    {
+      "package": "rustversion-1.0.23",
+      "repository": "https://github.com/dtolnay/rustversion",
+      "commit": "3a7c76605450b9a7299c6502a421909de9126a59",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/dtolnay/rustversion/3a7c76605450b9a7299c6502a421909de9126a59/LICENSE-APACHE",
+      "relative_file": "rustversion-1.0.23/upstream/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "git_blob_sha": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d"
+    },
+    {
+      "package": "rustversion-1.0.23",
+      "repository": "https://github.com/dtolnay/rustversion",
+      "commit": "3a7c76605450b9a7299c6502a421909de9126a59",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/dtolnay/rustversion/3a7c76605450b9a7299c6502a421909de9126a59/LICENSE-MIT",
+      "relative_file": "rustversion-1.0.23/upstream/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "git_blob_sha": "31aa79387f27e730e33d871925e152e35e428031"
+    },
+    {
+      "package": "same-file-1.0.6",
+      "repository": "https://github.com/BurntSushi/same-file",
+      "commit": "5799cd323b8eefd17a089c950dac113f66c89c9e",
+      "path_in_vcs": "",
+      "repository_file": "COPYING",
+      "url": "https://raw.githubusercontent.com/BurntSushi/same-file/5799cd323b8eefd17a089c950dac113f66c89c9e/COPYING",
+      "relative_file": "same-file-1.0.6/upstream/COPYING",
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+      "git_blob_sha": "bb9c20a094e41b7632d63bcff20c0b4b95e80777"
+    },
+    {
+      "package": "same-file-1.0.6",
+      "repository": "https://github.com/BurntSushi/same-file",
+      "commit": "5799cd323b8eefd17a089c950dac113f66c89c9e",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/BurntSushi/same-file/5799cd323b8eefd17a089c950dac113f66c89c9e/LICENSE-MIT",
+      "relative_file": "same-file-1.0.6/upstream/LICENSE-MIT",
+      "sha256": "cb3c929a05e6cbc9de9ab06a4c57eeb60ca8c724bef6c138c87d3a577e27aa14",
+      "git_blob_sha": "3303149e523a4cb762a54e2b73b67f2f3c105769"
+    },
+    {
+      "package": "same-file-1.0.6",
+      "repository": "https://github.com/BurntSushi/same-file",
+      "commit": "5799cd323b8eefd17a089c950dac113f66c89c9e",
+      "path_in_vcs": "",
+      "repository_file": "UNLICENSE",
+      "url": "https://raw.githubusercontent.com/BurntSushi/same-file/5799cd323b8eefd17a089c950dac113f66c89c9e/UNLICENSE",
+      "relative_file": "same-file-1.0.6/upstream/UNLICENSE",
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "git_blob_sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec"
+    },
+    {
+      "package": "slab-0.4.12",
+      "repository": "https://github.com/tokio-rs/slab",
+      "commit": "a1e4346070a48c936d808de75191dee5d01e433c",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/tokio-rs/slab/a1e4346070a48c936d808de75191dee5d01e433c/LICENSE",
+      "relative_file": "slab-0.4.12/upstream/LICENSE",
+      "sha256": "8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18",
+      "git_blob_sha": "819ce21187da4043f615b816bbd0114a4d9fd782"
+    },
+    {
+      "package": "sysctl-0.6.0",
+      "repository": "https://github.com/johalun/sysctl-rs",
+      "commit": "c21917246d825b260ca0490e311df9de4252a9a1",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/johalun/sysctl-rs/c21917246d825b260ca0490e311df9de4252a9a1/LICENSE-MIT",
+      "relative_file": "sysctl-0.6.0/upstream/LICENSE-MIT",
+      "sha256": "53c2dcd4a0105784749459719bc59d759bb8dbb28939fd742645ac543416b556",
+      "git_blob_sha": "1c65e93fe0c962f30714b08d843bcbe5d8b867c6"
+    },
+    {
+      "package": "walkdir-2.5.1",
+      "repository": "https://github.com/BurntSushi/walkdir",
+      "commit": "c00aa730c3e58ebe9677052c5f123f80d53fc9ff",
+      "path_in_vcs": "",
+      "repository_file": "COPYING",
+      "url": "https://raw.githubusercontent.com/BurntSushi/walkdir/c00aa730c3e58ebe9677052c5f123f80d53fc9ff/COPYING",
+      "relative_file": "walkdir-2.5.1/upstream/COPYING",
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+      "git_blob_sha": "bb9c20a094e41b7632d63bcff20c0b4b95e80777"
+    },
+    {
+      "package": "walkdir-2.5.1",
+      "repository": "https://github.com/BurntSushi/walkdir",
+      "commit": "c00aa730c3e58ebe9677052c5f123f80d53fc9ff",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/BurntSushi/walkdir/c00aa730c3e58ebe9677052c5f123f80d53fc9ff/LICENSE-MIT",
+      "relative_file": "walkdir-2.5.1/upstream/LICENSE-MIT",
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+      "git_blob_sha": "3b0a5dc09c1e16357459ddc9182a50f360f3cdba"
+    },
+    {
+      "package": "walkdir-2.5.1",
+      "repository": "https://github.com/BurntSushi/walkdir",
+      "commit": "c00aa730c3e58ebe9677052c5f123f80d53fc9ff",
+      "path_in_vcs": "",
+      "repository_file": "UNLICENSE",
+      "url": "https://raw.githubusercontent.com/BurntSushi/walkdir/c00aa730c3e58ebe9677052c5f123f80d53fc9ff/UNLICENSE",
+      "relative_file": "walkdir-2.5.1/upstream/UNLICENSE",
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "git_blob_sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec"
+    },
+    {
+      "package": "wasi-0.11.1+wasi-snapshot-preview1",
+      "repository": "https://github.com/bytecodealliance/wasi",
+      "commit": "f136a81add9706ed0b36ac3c4b0da943de8e690d",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/bytecodealliance/wasi/f136a81add9706ed0b36ac3c4b0da943de8e690d/LICENSE-APACHE",
+      "relative_file": "wasi-0.11.1+wasi-snapshot-preview1/upstream/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "git_blob_sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+    },
+    {
+      "package": "wasi-0.11.1+wasi-snapshot-preview1",
+      "repository": "https://github.com/bytecodealliance/wasi",
+      "commit": "f136a81add9706ed0b36ac3c4b0da943de8e690d",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "url": "https://raw.githubusercontent.com/bytecodealliance/wasi/f136a81add9706ed0b36ac3c4b0da943de8e690d/LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "relative_file": "wasi-0.11.1+wasi-snapshot-preview1/upstream/LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+      "git_blob_sha": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465"
+    },
+    {
+      "package": "wasi-0.11.1+wasi-snapshot-preview1",
+      "repository": "https://github.com/bytecodealliance/wasi",
+      "commit": "f136a81add9706ed0b36ac3c4b0da943de8e690d",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/bytecodealliance/wasi/f136a81add9706ed0b36ac3c4b0da943de8e690d/LICENSE-MIT",
+      "relative_file": "wasi-0.11.1+wasi-snapshot-preview1/upstream/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "git_blob_sha": "31aa79387f27e730e33d871925e152e35e428031"
+    },
+    {
+      "package": "web-time-0.2.4",
+      "repository": "https://github.com/daxpedda/web-time",
+      "commit": "e8f0aac287f80df7d5c0b369a331de191311a48c",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/daxpedda/web-time/e8f0aac287f80df7d5c0b369a331de191311a48c/LICENSE-APACHE",
+      "relative_file": "web-time-0.2.4/upstream/LICENSE-APACHE",
+      "sha256": "54a744942eb3fa63a74d8d359989ed6962c04f3f10ff20cfa08ff8aa7efbe4e6",
+      "git_blob_sha": "b0ac754bd13f78425068d70de67c52b2bd2aca09"
+    },
+    {
+      "package": "web-time-0.2.4",
+      "repository": "https://github.com/daxpedda/web-time",
+      "commit": "e8f0aac287f80df7d5c0b369a331de191311a48c",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/daxpedda/web-time/e8f0aac287f80df7d5c0b369a331de191311a48c/LICENSE-MIT",
+      "relative_file": "web-time-0.2.4/upstream/LICENSE-MIT",
+      "sha256": "f428305bbf2e70fbd807af0f3c7ac1b7acfb95311640f451e9d2e48db6d7e96b",
+      "git_blob_sha": "9471783711da87c60ffe81fae01ba2e1c1161c7a"
+    },
+    {
+      "package": "winapi-util-0.1.11",
+      "repository": "https://github.com/BurntSushi/winapi-util",
+      "commit": "803874c57dc1f10ecd42f7c86d9de72f53818432",
+      "path_in_vcs": "",
+      "repository_file": "COPYING",
+      "url": "https://raw.githubusercontent.com/BurntSushi/winapi-util/803874c57dc1f10ecd42f7c86d9de72f53818432/COPYING",
+      "relative_file": "winapi-util-0.1.11/upstream/COPYING",
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+      "git_blob_sha": "bb9c20a094e41b7632d63bcff20c0b4b95e80777"
+    },
+    {
+      "package": "winapi-util-0.1.11",
+      "repository": "https://github.com/BurntSushi/winapi-util",
+      "commit": "803874c57dc1f10ecd42f7c86d9de72f53818432",
+      "path_in_vcs": "",
+      "repository_file": "LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/BurntSushi/winapi-util/803874c57dc1f10ecd42f7c86d9de72f53818432/LICENSE-MIT",
+      "relative_file": "winapi-util-0.1.11/upstream/LICENSE-MIT",
+      "sha256": "cb3c929a05e6cbc9de9ab06a4c57eeb60ca8c724bef6c138c87d3a577e27aa14",
+      "git_blob_sha": "3303149e523a4cb762a54e2b73b67f2f3c105769"
+    },
+    {
+      "package": "winapi-util-0.1.11",
+      "repository": "https://github.com/BurntSushi/winapi-util",
+      "commit": "803874c57dc1f10ecd42f7c86d9de72f53818432",
+      "path_in_vcs": "",
+      "repository_file": "UNLICENSE",
+      "url": "https://raw.githubusercontent.com/BurntSushi/winapi-util/803874c57dc1f10ecd42f7c86d9de72f53818432/UNLICENSE",
+      "relative_file": "winapi-util-0.1.11/upstream/UNLICENSE",
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "git_blob_sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec"
+    },
+    {
+      "package": "windows-link-0.2.1",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "commit": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238",
+      "path_in_vcs": "crates/libs/link",
+      "repository_file": "crates/libs/link/license-apache-2.0",
+      "url": "https://raw.githubusercontent.com/microsoft/windows-rs/d468916ac27a36fb8a12bafc1bf5c0ec2fe92238/crates/libs/link/license-apache-2.0",
+      "relative_file": "windows-link-0.2.1/upstream/crates/libs/link/license-apache-2.0",
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+      "git_blob_sha": "b5ed4ecec27b39347f6f6c081cf6c512f62bca0a"
+    },
+    {
+      "package": "windows-link-0.2.1",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "commit": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238",
+      "path_in_vcs": "crates/libs/link",
+      "repository_file": "crates/libs/link/license-mit",
+      "url": "https://raw.githubusercontent.com/microsoft/windows-rs/d468916ac27a36fb8a12bafc1bf5c0ec2fe92238/crates/libs/link/license-mit",
+      "relative_file": "windows-link-0.2.1/upstream/crates/libs/link/license-mit",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "git_blob_sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+    },
+    {
+      "package": "windows-link-0.2.1",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "commit": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238",
+      "path_in_vcs": "crates/libs/link",
+      "repository_file": "license-apache-2.0",
+      "url": "https://raw.githubusercontent.com/microsoft/windows-rs/d468916ac27a36fb8a12bafc1bf5c0ec2fe92238/license-apache-2.0",
+      "relative_file": "windows-link-0.2.1/upstream/license-apache-2.0",
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+      "git_blob_sha": "b5ed4ecec27b39347f6f6c081cf6c512f62bca0a"
+    },
+    {
+      "package": "windows-link-0.2.1",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "commit": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238",
+      "path_in_vcs": "crates/libs/link",
+      "repository_file": "license-mit",
+      "url": "https://raw.githubusercontent.com/microsoft/windows-rs/d468916ac27a36fb8a12bafc1bf5c0ec2fe92238/license-mit",
+      "relative_file": "windows-link-0.2.1/upstream/license-mit",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "git_blob_sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+    },
+    {
+      "package": "windows-sys-0.61.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "commit": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "path_in_vcs": "crates/libs/sys",
+      "repository_file": "crates/libs/sys/license-apache-2.0",
+      "url": "https://raw.githubusercontent.com/microsoft/windows-rs/32c3144490c016fe496a0aed769bce60987a2e9d/crates/libs/sys/license-apache-2.0",
+      "relative_file": "windows-sys-0.61.2/upstream/crates/libs/sys/license-apache-2.0",
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+      "git_blob_sha": "b5ed4ecec27b39347f6f6c081cf6c512f62bca0a"
+    },
+    {
+      "package": "windows-sys-0.61.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "commit": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "path_in_vcs": "crates/libs/sys",
+      "repository_file": "crates/libs/sys/license-mit",
+      "url": "https://raw.githubusercontent.com/microsoft/windows-rs/32c3144490c016fe496a0aed769bce60987a2e9d/crates/libs/sys/license-mit",
+      "relative_file": "windows-sys-0.61.2/upstream/crates/libs/sys/license-mit",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "git_blob_sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+    },
+    {
+      "package": "windows-sys-0.61.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "commit": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "path_in_vcs": "crates/libs/sys",
+      "repository_file": "license-apache-2.0",
+      "url": "https://raw.githubusercontent.com/microsoft/windows-rs/32c3144490c016fe496a0aed769bce60987a2e9d/license-apache-2.0",
+      "relative_file": "windows-sys-0.61.2/upstream/license-apache-2.0",
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+      "git_blob_sha": "b5ed4ecec27b39347f6f6c081cf6c512f62bca0a"
+    },
+    {
+      "package": "windows-sys-0.61.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "commit": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "path_in_vcs": "crates/libs/sys",
+      "repository_file": "license-mit",
+      "url": "https://raw.githubusercontent.com/microsoft/windows-rs/32c3144490c016fe496a0aed769bce60987a2e9d/license-mit",
+      "relative_file": "windows-sys-0.61.2/upstream/license-mit",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "git_blob_sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+    }
+  ],
+  "upstream_source_metadata": [
+    {
+      "package": "bumpalo-3.20.4",
+      "registry_checksum": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+      "source": "https://static.crates.io/crates/bumpalo/bumpalo-3.20.4.crate",
+      "repository": "https://github.com/fitzgen/bumpalo",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "9b301879f9c53ea2403d474187668fc1a46f3a1c"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "crunchy-0.2.4",
+      "registry_checksum": "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5",
+      "source": "https://static.crates.io/crates/crunchy/crunchy-0.2.4.crate",
+      "repository": "https://github.com/eira-fransham/crunchy",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "ba7b86cea6ba89ccfc72ccb24cc4a4ac6d9c6272"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "enum-as-inner-0.6.1",
+      "registry_checksum": "a1e6a265c649f3f5979b601d26f1d05ada116434c87741c9493cb56218f76cbc",
+      "source": "https://static.crates.io/crates/enum-as-inner/enum-as-inner-0.6.1.crate",
+      "repository": "https://github.com/bluejekyll/enum-as-inner",
+      "license": "MIT/Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "6f09fca6ece8243a7d002f7f87a015fe9139af17"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "equator-0.2.2",
+      "registry_checksum": "c35da53b5a021d2484a7cc49b2ac7f2d840f8236a286f84202369bd338d761ea",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-ek/equator/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "9d4107bdd6a75598aed4a60fe46200c9e9f4e653"
+        },
+        "path_in_vcs": "equator"
+      }
+    },
+    {
+      "package": "equator-macro-0.2.1",
+      "registry_checksum": "3bf679796c0322556351f287a51b49e48f7c4986e727b5dd78c972d30e2e16cc",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-ek/equator/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "c9061f3da9a7cc53b0d388f26ab6bb95422823c3"
+        },
+        "path_in_vcs": "equator-macro"
+      }
+    },
+    {
+      "package": "faer-0.21.9",
+      "registry_checksum": "ebe9ac2a073e05ca749eeea503fae16a91440b20d2e92b6fc6f6c6919b9964eb",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-quinones/faer-rs/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "23df390c90650ff31e1cd86c63fa9bde1f5fde3b"
+        },
+        "path_in_vcs": "faer"
+      }
+    },
+    {
+      "package": "faer-macros-0.21.0",
+      "registry_checksum": "9d0a255d1442b5825c61812a7eafda9034ec53d969c98555251085e148428e6a",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-quinones/faer-rs/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "83e30d21d61e846a330dac2eea3b04807100938c"
+        },
+        "path_in_vcs": "faer-macros"
+      }
+    },
+    {
+      "package": "faer-traits-0.21.5",
+      "registry_checksum": "1430e111b20872c7eaa82c7ada071bff1c3e3ac09cc6f4df676065fd2d41eb62",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-quinones/faer-rs/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "727c92ae82dd0a817d365ee92342b1c7509a7c55"
+        },
+        "path_in_vcs": "faer-traits"
+      }
+    },
+    {
+      "package": "futures-core-0.3.34",
+      "registry_checksum": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e",
+      "source": "https://static.crates.io/crates/futures-core/futures-core-0.3.34.crate",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c"
+        },
+        "path_in_vcs": "futures-core"
+      }
+    },
+    {
+      "package": "futures-task-0.3.34",
+      "registry_checksum": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd",
+      "source": "https://static.crates.io/crates/futures-task/futures-task-0.3.34.crate",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c"
+        },
+        "path_in_vcs": "futures-task"
+      }
+    },
+    {
+      "package": "futures-util-0.3.34",
+      "registry_checksum": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc",
+      "source": "https://static.crates.io/crates/futures-util/futures-util-0.3.34.crate",
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "705e6b5c0f06535b1aac1cb1989a172b3d45be8c"
+        },
+        "path_in_vcs": "futures-util"
+      }
+    },
+    {
+      "package": "heck-0.5.0",
+      "registry_checksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+      "source": "https://static.crates.io/crates/heck/heck-0.5.0.crate",
+      "repository": "https://github.com/withoutboats/heck",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "070693322aee7c5c7fbee7c9964bf8d7d3a29c96"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "js-sys-0.3.107",
+      "registry_checksum": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+      "source": "https://static.crates.io/crates/js-sys/js-sys-0.3.107.crate",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+        },
+        "path_in_vcs": "crates/js-sys"
+      }
+    },
+    {
+      "package": "nano-gemm-0.1.3",
+      "registry_checksum": "bb5ba2bea1c00e53de11f6ab5bd0761ba87dc0045d63b0c87ee471d2d3061376",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "0beb2d01293b8a9be5f94d65fd86cc6239cc163b"
+        },
+        "path_in_vcs": "nano-gemm"
+      }
+    },
+    {
+      "package": "nano-gemm-c32-0.1.0",
+      "registry_checksum": "a40449e57a5713464c3a1208c4c3301c8d29ee1344711822cf022bc91373a91b",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "3fd0899bcc450daccd9441c93d16213a753bccc2"
+        },
+        "path_in_vcs": "nano-gemm-c32"
+      }
+    },
+    {
+      "package": "nano-gemm-c64-0.1.0",
+      "registry_checksum": "743a6e6211358fba85d1009616751e4107da86f4c95b24e684ce85f25c25b3bf",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "3fd0899bcc450daccd9441c93d16213a753bccc2"
+        },
+        "path_in_vcs": "nano-gemm-c64"
+      }
+    },
+    {
+      "package": "nano-gemm-codegen-0.1.0",
+      "registry_checksum": "963bf7c7110d55430169dc74c67096375491ed580cd2ef84842550ac72e781fa",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "d891c53a839db924309765a7c91e6bb6abec0123"
+        },
+        "path_in_vcs": "nano-gemm-codegen"
+      }
+    },
+    {
+      "package": "nano-gemm-core-0.1.0",
+      "registry_checksum": "fe3fc4f83ae8861bad79dc3c016bd6b0220da5f9de302e07d3112d16efc24aa6",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "94fdd65f108a9459654b113d6723ad6c64bc9e50"
+        },
+        "path_in_vcs": "nano-gemm-core"
+      }
+    },
+    {
+      "package": "nano-gemm-f32-0.1.0",
+      "registry_checksum": "4e3681b7ce35658f79da94b7f62c60a005e29c373c7111ed070e3bf64546a8bb",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "d891c53a839db924309765a7c91e6bb6abec0123"
+        },
+        "path_in_vcs": "nano-gemm-f32"
+      }
+    },
+    {
+      "package": "nano-gemm-f64-0.1.0",
+      "registry_checksum": "bc1e619ed04d801809e1f63e61b669d380c4119e8b0cdd6ed184c6b111f046d8",
+      "source": "local registry",
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "d891c53a839db924309765a7c91e6bb6abec0123"
+        },
+        "path_in_vcs": "nano-gemm-f64"
+      }
+    },
+    {
+      "package": "npyz-0.8.4",
+      "registry_checksum": "9f0e759e014e630f90af745101b614f761306ddc541681e546649068e25ec1b9",
+      "source": "local registry",
+      "repository": "https://github.com/ExpHP/npyz",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "1cdb39f4d2b167111b65d6f597398177a9a40a47"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "pin-project-lite-0.2.18",
+      "registry_checksum": "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752",
+      "source": "https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.18.crate",
+      "repository": "https://github.com/taiki-e/pin-project-lite",
+      "license": "Apache-2.0 OR MIT",
+      "vcs": {
+        "git": {
+          "sha1": "281af7d8b23d1a87c30f32af73b1596703f29d5f"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "rustversion-1.0.23",
+      "registry_checksum": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+      "source": "https://static.crates.io/crates/rustversion/rustversion-1.0.23.crate",
+      "repository": "https://github.com/dtolnay/rustversion",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "3a7c76605450b9a7299c6502a421909de9126a59"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "same-file-1.0.6",
+      "registry_checksum": "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502",
+      "source": "https://static.crates.io/crates/same-file/same-file-1.0.6.crate",
+      "repository": "https://github.com/BurntSushi/same-file",
+      "license": "Unlicense/MIT",
+      "vcs": {
+        "git": {
+          "sha1": "5799cd323b8eefd17a089c950dac113f66c89c9e"
+        }
+      }
+    },
+    {
+      "package": "slab-0.4.12",
+      "registry_checksum": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
+      "source": "https://static.crates.io/crates/slab/slab-0.4.12.crate",
+      "repository": "https://github.com/tokio-rs/slab",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "a1e4346070a48c936d808de75191dee5d01e433c"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "sysctl-0.6.0",
+      "registry_checksum": "01198a2debb237c62b6826ec7081082d951f46dbb64b0e8c7649a452230d1dfc",
+      "source": "https://static.crates.io/crates/sysctl/sysctl-0.6.0.crate",
+      "repository": "https://github.com/johalun/sysctl-rs",
+      "license": "MIT",
+      "vcs": {
+        "git": {
+          "sha1": "c21917246d825b260ca0490e311df9de4252a9a1"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "walkdir-2.5.1",
+      "registry_checksum": "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403",
+      "source": "https://static.crates.io/crates/walkdir/walkdir-2.5.1.crate",
+      "repository": "https://github.com/BurntSushi/walkdir",
+      "license": "Unlicense/MIT",
+      "vcs": {
+        "git": {
+          "sha1": "c00aa730c3e58ebe9677052c5f123f80d53fc9ff"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "wasi-0.11.1+wasi-snapshot-preview1",
+      "registry_checksum": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b",
+      "source": "https://static.crates.io/crates/wasi/wasi-0.11.1+wasi-snapshot-preview1.crate",
+      "repository": "https://github.com/bytecodealliance/wasi",
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "vcs": {
+        "git": {
+          "sha1": "f136a81add9706ed0b36ac3c4b0da943de8e690d"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "wasm-bindgen-0.2.130",
+      "registry_checksum": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+      "source": "https://static.crates.io/crates/wasm-bindgen/wasm-bindgen-0.2.130.crate",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "wasm-bindgen-macro-0.2.130",
+      "registry_checksum": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+      "source": "https://static.crates.io/crates/wasm-bindgen-macro/wasm-bindgen-macro-0.2.130.crate",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+        },
+        "path_in_vcs": "crates/macro"
+      }
+    },
+    {
+      "package": "wasm-bindgen-macro-support-0.2.130",
+      "registry_checksum": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+      "source": "https://static.crates.io/crates/wasm-bindgen-macro-support/wasm-bindgen-macro-support-0.2.130.crate",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+        },
+        "path_in_vcs": "crates/macro-support"
+      }
+    },
+    {
+      "package": "wasm-bindgen-shared-0.2.130",
+      "registry_checksum": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+      "source": "https://static.crates.io/crates/wasm-bindgen-shared/wasm-bindgen-shared-0.2.130.crate",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+        },
+        "path_in_vcs": "crates/shared"
+      }
+    },
+    {
+      "package": "web-time-0.2.4",
+      "registry_checksum": "aa30049b1c872b72c89866d458eae9f20380ab280ffd1b1e18df2d3e2d98cfe0",
+      "source": "https://static.crates.io/crates/web-time/web-time-0.2.4.crate",
+      "repository": "https://github.com/daxpedda/web-time",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "e8f0aac287f80df7d5c0b369a331de191311a48c"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "winapi-util-0.1.11",
+      "registry_checksum": "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22",
+      "source": "https://static.crates.io/crates/winapi-util/winapi-util-0.1.11.crate",
+      "repository": "https://github.com/BurntSushi/winapi-util",
+      "license": "Unlicense OR MIT",
+      "vcs": {
+        "git": {
+          "sha1": "803874c57dc1f10ecd42f7c86d9de72f53818432"
+        },
+        "path_in_vcs": ""
+      }
+    },
+    {
+      "package": "windows-link-0.2.1",
+      "registry_checksum": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+      "source": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238"
+        },
+        "path_in_vcs": "crates/libs/link"
+      }
+    },
+    {
+      "package": "windows-sys-0.61.2",
+      "registry_checksum": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+      "source": "https://static.crates.io/crates/windows-sys/windows-sys-0.61.2.crate",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "license": "MIT OR Apache-2.0",
+      "vcs": {
+        "git": {
+          "sha1": "32c3144490c016fe496a0aed769bce60987a2e9d"
+        },
+        "path_in_vcs": "crates/libs/sys"
+      }
+    }
+  ],
+  "source_review": "Official repository files fetched at exact .cargo_vcs_info commit or crates.io package checksum; no SPDX-substitution."
+}

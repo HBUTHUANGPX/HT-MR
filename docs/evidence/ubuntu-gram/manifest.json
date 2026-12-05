@@ -1,0 +1,224 @@
+{
+  "files": [
+    {
+      "path": "docs/evidence/ubuntu-gram/README.md",
+      "size": 1164,
+      "sha256": "f539e2cd50c64c3d307d40d75d1565132ba2965adb23ead9ee021a51391f2493"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/build-green.log",
+      "size": 733,
+      "sha256": "96dcfcb0266a62fd8959dea1620fcb7d6286a71be0313ad7298ed74388ba6864"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/build-red.log",
+      "size": 1265,
+      "sha256": "1f09012aca487c22ce5d25bc0fb8731ae80f52ab6e7f56612722d3195e600d83"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/cache-probe-pinned.json",
+      "size": 17217,
+      "sha256": "f2dfe1dad25d2b96ac6839a7d62adfedddc70dccf1f07341b0aa182719f3f3a1"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/cache-probe-transpose.json",
+      "size": 17217,
+      "sha256": "f2dfe1dad25d2b96ac6839a7d62adfedddc70dccf1f07341b0aa182719f3f3a1"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/cache-probe.json",
+      "size": 17217,
+      "sha256": "f2dfe1dad25d2b96ac6839a7d62adfedddc70dccf1f07341b0aa182719f3f3a1"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/configure.log",
+      "size": 4816,
+      "sha256": "7ee5e035d8c70c95f68373f02949aadc315ba8abcca3bca25b6123055d2769a3"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/ctest-gram-verbose.log",
+      "size": 1247,
+      "sha256": "20a4d3ecfa8b46dab6511c24c7b6bf99fdd607197e29c98ba41cc92c8b902b6c"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/ctest-green.log",
+      "size": 566,
+      "sha256": "0aad3b9dfb76151e469700d11eb07313c2c788af78747f7303a226e2be71aa60"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/ctest-red.log",
+      "size": 530,
+      "sha256": "d98553cda04d04e43f7f8e02bd1aa2060b99de7730aca20518aa472fb10cd3ca"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/external-artifacts.json",
+      "size": 1603,
+      "sha256": "e0e4caf5915988538546039186125dd67b6a6d6e3a648a9bafaba5a9b4b1eaf8"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/external-oracle-scripts.json",
+      "size": 2449,
+      "sha256": "dc234aee2f320e76d1bf528153ada097b7c78d2769f994a0f6f11e5fb1620120"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/oracle-multi.json",
+      "size": 464,
+      "sha256": "555535b782b163c27b4068621a4f0e01b025b6283ed327caa214ea0881b3c4a7"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/oracle-single.json",
+      "size": 496,
+      "sha256": "21674ad5812897fd1af47d919d91a3825dcd8876c1a2aa0703dcea42b2cd3aaa"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/probe-pinned.cpp",
+      "size": 1527,
+      "sha256": "0830fdd02a89b92aa3dac38b97554a0f5fe862da2cc664b8831b448c4969d7e1"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/probe-thread.cpp",
+      "size": 1713,
+      "sha256": "b53aea07274fc7a01c47354cd180f5ab2f6c0bd6026f25c6bba739a6e2e3f993"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/probe-transpose.cpp",
+      "size": 1518,
+      "sha256": "3450a60d4337af47cf4c42180acdb63cd7b6b84f9cd11a915bc1f6b3306d0cd5"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/probe.cpp",
+      "size": 522,
+      "sha256": "42b88dd030428dcaf2e6a5f9c49a9351e898c20b9261c2e02603997cebcc5784"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-affinity4.json",
+      "size": 6439,
+      "sha256": "de3c3abe03d23b15ae05a04eff7d7fbb7b6ab8df2fd4968a795186cefa2e86d5"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-checks.json",
+      "size": 606,
+      "sha256": "c2f3697c1b562a79a5eeb02dc0e3d5110fb1476bc9448b3aa554143838bdcfdb"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-default.json",
+      "size": 51641,
+      "sha256": "6d232af38fe46badeae656282f876b72a53053a17a0c1274374ee186be4d6c43"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-fallback4.json",
+      "size": 6444,
+      "sha256": "1d566ca11b79e3ac2874b9771271b60aadd531afc1db0f0556c8cf1fee4a8929"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-negative.json",
+      "size": 6439,
+      "sha256": "ee85c4ce96cd685f24b21bd002ebb780b945d3e9734451761df519c4979126e2"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-nproc3.json",
+      "size": 6436,
+      "sha256": "c6adab50f25043febc89472b2359b7c79a625b21ebdad693ae90a0da4e2559eb"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-pjrt1.json",
+      "size": 6435,
+      "sha256": "06fc29eb85698a48d790c8bac54ab9f60891338ffb352e68260fb7f2373eb3ad"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-pjrt2.json",
+      "size": 6435,
+      "sha256": "aed8c3b8b732227e8466f2f5045f9c0d99d907a1f2cdfe364f9e870cc5ee0e6c"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-pjrt32.json",
+      "size": 6437,
+      "sha256": "a2c2c50788b77e93e2024923363b5ef4df1ae86d7eed398cdd80f20412ebeb1d"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-pjrt4.json",
+      "size": 6435,
+      "sha256": "979986744209e9755c0db4af35eb8861d370de4323f7df35b05a3c26951a2103"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-pjrt8.json",
+      "size": 6435,
+      "sha256": "e6f8f8680e80ef132a9756d910efe6ce0a7fa16cc1c939bae13b2c462538fee3"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-precedence.json",
+      "size": 6439,
+      "sha256": "bbdb7b3cd59f2e9cb8e3c64a822211d3d046c85718a21fd5ab2eaf5aaaeaded6"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-probe.cpp",
+      "size": 223,
+      "sha256": "30033c09151387dc9b377c38a656cac7a39e7044d6811aed3f0a4763c3887193"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/production-summary.json",
+      "size": 3909,
+      "sha256": "008329d3c187a267aaa1840ee3a8163e0a7b6a528066c889b178f424a2b1d931"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/runtime-break.gdb",
+      "size": 171,
+      "sha256": "d4733af68eff583ebdf856d0b585e4f1ce613296fc56eaf1e2067103f55814db"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/runtime-cache.log",
+      "size": 335,
+      "sha256": "a65a041ab165e6725352582d0efae4c26b6378a77c71447b764bcc4f0bd731bb"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/runtime-device.log",
+      "size": 1065,
+      "sha256": "4dec5c449d2ada2ff7cd2c398a0d4965ec5540714b61795dc7049c604a935924"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/source-after.json",
+      "size": 155829,
+      "sha256": "1c9e9ea3d4c76a7b86c6b692934a2f1c233d5a645343e49e595f5c0a614fc654"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/source-before.json",
+      "size": 155829,
+      "sha256": "b78f8194c6959aff9cd9584e3ccfe7ca0ddb6934106bb4e1bda56bcc7551955e"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/source-verification.json",
+      "size": 769,
+      "sha256": "130d665abe1490d86ad10546710a5c2776ccfe748a14442fce233a3f5915f441"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/thread-probe.json",
+      "size": 1506,
+      "sha256": "65cd15b0ab0fab8ee68a541a4c001cfca373eda0445349c4d569d42627d0e482"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/xla_gram-before.cpp",
+      "size": 1107,
+      "sha256": "2bb6ccb67ff154ed7754d5a9835d2c46e8cb95da203ef2d9b9e16ea431495e02"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/xla_gram-change.diff",
+      "size": 3900,
+      "sha256": "5c4dd2df977cbc79ad429aa42ee00d0f4d21a905b93deec1548324c696e63043"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/xla_gram.cpp",
+      "size": 3140,
+      "sha256": "50d849888c89325c54829780aeac03b18cca84f15c6b17c4c60a63d1f98466b4"
+    },
+    {
+      "path": "docs/evidence/ubuntu-gram/xla_gram.hpp",
+      "size": 554,
+      "sha256": "ffea36f5aeff37ef8591b4ebce5005a88ffa60b9a76bde08f9d84fcb99985812"
+    }
+  ],
+  "design_document": {
+    "path": "docs/design/ubuntu-gram-runtime-context.md",
+    "sha256": "585950a570836886bd276c5a1c3b6736bc72bacbe49485df6c5519d7e403f2bd"
+  },
+  "source_snapshot_still_matches_all_hashes": true
+}

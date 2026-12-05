@@ -1,6 +1,8 @@
 // Native ATen operation sequence corresponding to the installed SMPL-X loader
 // (use_pca=false, flat_hand_mean=true, 10 shape and expression coefficients).
 #include "umr/smplx.hpp"
+#include "umr/body_reductions.hpp"
+#include "umr/aten_runtime.hpp"
 #include "umr/body_asset.hpp"
 #include "umr/pickle.hpp"
 #include "umr/value.hpp"
@@ -199,6 +201,7 @@ SmplxModel::SmplxModel(const std::filesystem::path &path, at::Device device,
                        std::string gender, std::string model_type,
                        int64_t requested_betas)
     : device_(device), model_type_(std::move(model_type)) {
+  initialize_aten_runtime();
   BodyAsset asset;
   if (model_type_ == "smplx")
     asset = resolve_body_asset(path, gender);
@@ -330,6 +333,8 @@ BodyOutput SmplxModel::forward(at::Tensor betas, at::Tensor pose,
     shapes = shapedirs_;
   }
   auto shaped = template_ + at::einsum("bl,mkl->bmk", {components, shapes});
+  // UMR production follows SMPL-X vertices2joints in the ambient ATen
+  // context. EMR body-only arithmetic profiles must not change this model.
   auto joints = at::einsum("bik,ji->bjk", {shaped, regressor_});
   auto rotations = rodrigues(full.view({-1, 3})).view({batch, -1, 3, 3});
   auto feature = (rotations.slice(1, 1) - at::eye(3, opts)).view({batch, -1});

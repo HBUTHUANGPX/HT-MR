@@ -1,0 +1,141 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-baseline
+Test project /home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-baseline
+      Start  1: repository.no_python
+      Start  2: deployment_trace_filter
+      Start  3: viser-buffer-invariants
+      Start  4: viser-render-requests
+      Start  5: viser-tasks
+      Start  6: gpu_coordinator_host
+      Start  7: elastiqp.solvers
+      Start  8: elastiqp.das
+ 1/53 Test  #3: viser-buffer-invariants ...............   Passed    0.01 sec
+      Start  9: elastiqp.das_alloc
+ 2/53 Test  #4: viser-render-requests .................   Passed    0.01 sec
+      Start 10: elastiqp.pdal
+ 3/53 Test  #5: viser-tasks ...........................   Passed    0.01 sec
+      Start 11: elastiqp.ipm
+ 4/53 Test  #2: deployment_trace_filter ...............   Passed    0.01 sec
+      Start 12: elastiqp.bcl_creep
+ 5/53 Test #11: elastiqp.ipm ..........................   Passed    0.00 sec
+      Start 13: elastiqp.gap_creep
+ 6/53 Test #13: elastiqp.gap_creep ....................   Passed    0.00 sec
+      Start 14: elastiqp.ruiz
+ 7/53 Test  #9: elastiqp.das_alloc ....................   Passed    0.03 sec
+      Start 15: elastiqp.lp
+ 8/53 Test #15: elastiqp.lp ...........................   Passed    0.02 sec
+      Start 16: elastiqp.c_parity
+ 9/53 Test #16: elastiqp.c_parity .....................   Passed    0.01 sec
+      Start 17: emr.primitives
+10/53 Test #17: emr.primitives ........................   Passed    0.00 sec
+      Start 18: emr.primitives_exact_reference
+11/53 Test #18: emr.primitives_exact_reference ........***Failed    0.00 sec
+rotations: values=2112, differing_bytes_values=24, max_abs=2.2204460492503131e-16
+segments: values=256, differing_bytes_values=0, max_abs=0
+
+      Start 19: emr.preprocess
+12/53 Test #19: emr.preprocess ........................   Passed    0.00 sec
+      Start 20: emr.qp_ffi_semantics
+13/53 Test #20: emr.qp_ffi_semantics ..................   Passed    0.00 sec
+      Start 21: emr.qp_jax_reference
+14/53 Test  #1: repository.no_python ..................   Passed    0.08 sec
+      Start 22: emr.diffik_state_machine
+15/53 Test #22: emr.diffik_state_machine ..............   Passed    0.00 sec
+      Start 23: emr.qp_assembly
+16/53 Test #23: emr.qp_assembly .......................   Passed    0.00 sec
+      Start 24: emr.result
+17/53 Test  #6: gpu_coordinator_host ..................   Passed    0.07 sec
+      Start 25: emr.human_body
+18/53 Test #24: emr.result ............................   Passed    0.00 sec
+      Start 26: emr.soma_exact_reference
+19/53 Test #25: emr.human_body ........................   Passed    0.00 sec
+      Start 27: emr.human_poses
+20/53 Test #27: emr.human_poses .......................   Passed    0.00 sec
+      Start 28: emr.soma_matrix_exact_reference
+21/53 Test #21: emr.qp_jax_reference ..................***Failed    0.02 sec
+CMake Error at /home/ubuntu/HPX_LOCO_2/HT-MR/cmake/qp_reference.cmake:7 (message):
+  QP output differs from external JAX fixture
+
+
+
+      Start 29: emr.dexterous_clusters
+22/53 Test #29: emr.dexterous_clusters ................   Passed    0.00 sec
+      Start 30: emr.dexterous_bounds
+23/53 Test #30: emr.dexterous_bounds ..................   Passed    0.00 sec
+      Start 31: emr.dexterous_converge_control
+24/53 Test #31: emr.dexterous_converge_control ........   Passed    0.00 sec
+      Start 32: emr.dexterous_schedule
+25/53 Test #32: emr.dexterous_schedule ................   Passed    0.00 sec
+      Start 33: emr.config
+26/53 Test #33: emr.config ............................   Passed    0.00 sec
+      Start 34: emr.hand_config
+27/53 Test #34: emr.hand_config .......................   Passed    0.00 sec
+      Start 35: emr.joint_limits
+28/53 Test #35: emr.joint_limits ......................   Passed    0.00 sec
+      Start 36: emr.full_dt_substeps
+29/53 Test #36: emr.full_dt_substeps ..................   Passed    0.00 sec
+      Start 37: emr.task_rows
+30/53 Test #37: emr.task_rows .........................   Passed    0.00 sec
+      Start 38: emr.geometry_rows
+31/53 Test #12: elastiqp.bcl_creep ....................   Passed    0.10 sec
+      Start 39: emr.synthetic_5000_frames
+32/53 Test #38: emr.geometry_rows .....................   Passed    0.00 sec
+      Start 40: emr.contact_targets
+33/53 Test #40: emr.contact_targets ...................   Passed    0.00 sec
+      Start 41: emr.pose_smoothing
+34/53 Test #41: emr.pose_smoothing ....................   Passed    0.00 sec
+      Start 42: emr.arm_rest
+35/53 Test #42: emr.arm_rest ..........................   Passed    0.00 sec
+      Start 43: emr.link_floor
+36/53 Test #43: emr.link_floor ........................   Passed    0.00 sec
+      Start 44: emr.target_engine
+37/53 Test #44: emr.target_engine .....................   Passed    0.00 sec
+      Start 45: emr.clip_scaling
+38/53 Test #45: emr.clip_scaling ......................   Passed    0.00 sec
+      Start 46: emr.prepared_frames
+39/53 Test #46: emr.prepared_frames ...................   Passed    0.00 sec
+      Start 47: emr.collision_activity
+40/53 Test #47: emr.collision_activity ................   Passed    0.00 sec
+      Start 48: emr.configure_engine
+41/53 Test #39: emr.synthetic_5000_frames .............   Passed    0.03 sec
+      Start 49: emr.smoothing_exact_reference
+42/53 Test #49: emr.smoothing_exact_reference .........   Passed    0.00 sec
+      Start 50: emr.arms_exact_reference
+43/53 Test #50: emr.arms_exact_reference ..............   Passed    0.00 sec
+      Start 51: emr.targets_exact_reference
+44/53 Test #48: emr.configure_engine ..................   Passed    0.03 sec
+      Start 52: emr.kinematics
+45/53 Test #52: emr.kinematics ........................   Passed    0.00 sec
+      Start 53: emr.kinematics_frax_exact_reference
+46/53 Test  #8: elastiqp.das ..........................   Passed    0.18 sec
+47/53 Test #53: emr.kinematics_frax_exact_reference ...***Failed    0.02 sec
+first mismatch case=0 link=left_hip_pitch_link value=7
+cases=100 compared=655400 byte_mismatches=62281 max_abs=4.44089e-16
+
+48/53 Test #10: elastiqp.pdal .........................   Passed    0.22 sec
+49/53 Test #14: elastiqp.ruiz .........................   Passed    0.57 sec
+50/53 Test #26: emr.soma_exact_reference ..............Subprocess aborted***Exception:   1.12 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  prepared SOMA fixture differs at joint 86
+
+51/53 Test #28: emr.soma_matrix_exact_reference .......Subprocess aborted***Exception:   2.14 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  prepared SOMA fixture differs at joint 86
+
+52/53 Test #51: emr.targets_exact_reference ...........Subprocess aborted***Exception:   3.09 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  target reference mismatch at double 212
+
+53/53 Test  #7: elastiqp.solvers ......................   Passed    6.10 sec
+
+89% tests passed, 6 tests failed out of 53
+
+Total Test time (real) =   6.11 sec
+
+The following tests FAILED:
+	 18 - emr.primitives_exact_reference (Failed)
+	 21 - emr.qp_jax_reference (Failed)
+	 26 - emr.soma_exact_reference (Subprocess aborted)
+	 28 - emr.soma_matrix_exact_reference (Subprocess aborted)
+	 51 - emr.targets_exact_reference (Subprocess aborted)
+	 53 - emr.kinematics_frax_exact_reference (Failed)
+Errors while running CTest

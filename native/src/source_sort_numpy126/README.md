@@ -1,0 +1,1 @@
+UMR source-contact float32 argsort, vendored unchanged from Intel x86-simd-sort commit 0631a88763a4a0a4c9e84d5eeb0ec5d36053730b, the NumPy v1.26.4 submodule. BSD-3-Clause; see LICENSE.md. Kept separate from EMR NumPy sort versions. Only source_contacts.cpp includes this implementation under a guarded AVX512_SKX target; portable hosts retain the original NumPy portable quicksort.

@@ -1,0 +1,47 @@
+{
+  "q": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "different": 48,
+    "max_abs": 3.747002708109903e-15
+  },
+  "fps": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "different": 0,
+    "max_abs": 0.0
+  },
+  "joint_names": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "equal": true
+  },
+  "root_link": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "equal": true
+  },
+  "root_pos": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "different": 4,
+    "max_abs": 2.220446049250313e-16
+  },
+  "root_quat_wxyz": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "different": 2,
+    "max_abs": 5.551115123125783e-17
+  },
+  "dof_pos": {
+    "dtype_equal": true,
+    "shape_equal": true,
+    "different": 42,
+    "max_abs": 3.747002708109903e-15
+  },
+  "meta_json": {
+    "dtype_equal": false,
+    "shape_equal": true,
+    "without_timing_equal": true
+  }
+}

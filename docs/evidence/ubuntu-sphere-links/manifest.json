@@ -1,0 +1,98 @@
+{
+  "rows-tolerance.json": {
+    "size": 12052,
+    "sha256": "8317246057847ea6a6926587b50a3663cb296b64f2e5b5578e2cef866370b3e7"
+  },
+  "rows-exact.json": {
+    "size": 12040,
+    "sha256": "24a5ab7912aa7a1333e0896e9a92e0e48d95045efdd42d8025ac469f447c6a8e"
+  },
+  "strict-configure.log": {
+    "size": 4328,
+    "sha256": "d4dcb6e9d248a873e54e88798a97cdc1c77d7627e399203813e247e49463486f"
+  },
+  "tooling-manifest.json": {
+    "size": 1181,
+    "sha256": "0f9f8466369904ad4b3ebee552f65178c246fe0c4e65755c0f36ab1adcd8bc52"
+  },
+  "source-strict-manifest.json": {
+    "size": 154235,
+    "sha256": "9a754c5634a0ff7c94761f973b7d5b25ee1f503ba60b6da20c3743111f7cbbb9"
+  },
+  "input-8.npz": {
+    "size": 25560,
+    "sha256": "4014f6f65ae4041f47a715caf9858f5afe173f5afc1750b76e292aea2c63fec6"
+  },
+  "snapshot-integrity.json": {
+    "size": 306,
+    "sha256": "e733c0d10574f0f28388e8118da147b7de1a781de9ea22657e78cbc73d3bcf73"
+  },
+  "strict-ctest.log": {
+    "size": 12973,
+    "sha256": "103923008fcd0bbcc9c29869cc231afc2eff2d381b5a83373f3b01d61fe9a7bb"
+  },
+  "links/input-config-manifest.json": {
+    "size": 3292,
+    "sha256": "0ab89dc36e0fe736af3a44975dbdcff4b0dea95593d741de219e16858624ae52"
+  },
+  "links/normalized-original.json": {
+    "size": 10767,
+    "sha256": "f326845ce7f46c4f8414e796cad039c8538148f3e372e85384d4179d5a8c61bd"
+  },
+  "links/branch-activity.json": {
+    "size": 720,
+    "sha256": "3e7f9d94c5437ecdfac00987fb7116343d7b76532268857bfcd64527ebd68360"
+  },
+  "links/native-report.json": {
+    "size": 807,
+    "sha256": "848e581e3829825e292ec6c1e2ec87140c02faa904abcf1c45dfc36e421cea99"
+  },
+  "links/native.npz": {
+    "size": 10062,
+    "sha256": "eca6184b96724734ef1af8f2fe97a1358c3de6cbb79106e2d7698868b31a2814"
+  },
+  "links/original-report.json": {
+    "size": 480,
+    "sha256": "b482bc925ccf42ec5f12762d85613ad5d2444fd68086f2919c81710198a6fe3a"
+  },
+  "links/original-q.npy": {
+    "size": 2432,
+    "sha256": "05e13a07a41d2cc36613b8809985380e324086a801f52e01ec628781b5b4ef1e"
+  },
+  "links/comparison.json": {
+    "size": 1446,
+    "sha256": "229b17a024b3ca542892142718dda511359139abad960f8cb5ba2e3f924b720e"
+  },
+  "spheres/input-config-manifest.json": {
+    "size": 3292,
+    "sha256": "d0e66781fff4ff3a730a97e22f6058463227f026876c3e85833c15335872224c"
+  },
+  "spheres/normalized-original.json": {
+    "size": 10770,
+    "sha256": "9eb5fbf9aa58ed3e2661d144c6e9a493227187ea848a55c84196b17f97f2e365"
+  },
+  "spheres/branch-activity.json": {
+    "size": 724,
+    "sha256": "cf45bb1aede1606403cccd574ee8b3eea5576ae60a44c384bdbf2ae30cec7360"
+  },
+  "spheres/native-report.json": {
+    "size": 812,
+    "sha256": "8d08ea1cff0c89fff403348b6da30b9d8d7711b5667ea2e9fb8d9d8702c859d6"
+  },
+  "spheres/native.npz": {
+    "size": 10062,
+    "sha256": "eca6184b96724734ef1af8f2fe97a1358c3de6cbb79106e2d7698868b31a2814"
+  },
+  "spheres/original-report.json": {
+    "size": 484,
+    "sha256": "bb8156ad90b3b3d48750e2aa46b3f6c2eb4eb2a1777d43ac4864433b237577f6"
+  },
+  "spheres/original-q.npy": {
+    "size": 2432,
+    "sha256": "05e13a07a41d2cc36613b8809985380e324086a801f52e01ec628781b5b4ef1e"
+  },
+  "spheres/comparison.json": {
+    "size": 1450,
+    "sha256": "63edc860ea6d0c57a424272f7f82d2bffa9a34d10a5b5c26d9441973f6fb0740"
+  }
+}

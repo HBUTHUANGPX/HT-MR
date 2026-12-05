@@ -1,3 +1,4 @@
+#include "umr/test_thread_profile.hpp"
 #include "umr/smplx.hpp"
 #include <ATen/Parallel.h>
 #include <iostream>
@@ -5,7 +6,7 @@
 int main(int argc, char **argv) try {
   if (argc != 5 && argc != 6)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   std::map<std::string, umr::Array> a;
   for (auto &[k, v] : umr::load_cache(argv[2]))
     a[k] = v;

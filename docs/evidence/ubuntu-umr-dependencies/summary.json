@@ -1,0 +1,50 @@
+{
+  "scope": "UMR numerical subgraph, no ATen/body model/retarget pipeline",
+  "root_configure": {
+    "success": false,
+    "file": "native/CMakeLists.txt",
+    "line": 637,
+    "reason": "links umr-composite-racket to absent ATen-dependent targets"
+  },
+  "rust": "1.100.1",
+  "cargo": "1.100.1",
+  "llvm": "23.1.5",
+  "build": "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-scoped",
+  "runtime_cargo_tests": 0,
+  "legacy_cargo_tests": 0,
+  "ctest": {
+    "passed": 7,
+    "failed": 0
+  },
+  "matmul": {
+    "cases": 46,
+    "reference": "numpy 1.26.4",
+    "bitwise_exact": true
+  },
+  "sparse": {
+    "cases": 15,
+    "reference": "scipy 1.17.1",
+    "bitwise_exact": true
+  },
+  "solver": {
+    "cases": 5,
+    "reference": "clarabel 0.11.1",
+    "bitwise_exact": true
+  },
+  "legacy_core": {
+    "cases": 10,
+    "reference": "clarabel 0.11.1",
+    "bitwise_exact": true,
+    "cones": [
+      "nonnegative",
+      "second-order"
+    ]
+  },
+  "elf_checks": {
+    "artifacts": 8,
+    "missing_libraries": false,
+    "python_or_torch_libraries": false
+  },
+  "full_trajectory_acceptance": false,
+  "cuda_reference_reproduced": false
+}

@@ -1,0 +1,812 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+      Start 21: emr.qp_jax_reference
+      Start 23: emr.qp_identical_hand_jax_reference
+      Start 22: emr.qp_jax_linux_reference
+      Start 24: emr.qp_hand_full_ffi_reference
+      Start 20: emr.qp_ffi_semantics
+      Start  1: repository.no_python
+      Start  2: deployment_trace_filter
+      Start  3: viser-buffer-invariants
+ 1/90 Test #24: emr.qp_hand_full_ffi_reference .......................   Passed    0.01 sec
+      Start  4: viser-render-requests
+ 2/90 Test #20: emr.qp_ffi_semantics .................................   Passed    0.01 sec
+      Start  5: viser-tasks
+ 3/90 Test  #3: viser-buffer-invariants ..............................   Passed    0.01 sec
+      Start  6: gpu_coordinator_host
+ 4/90 Test  #4: viser-render-requests ................................   Passed    0.00 sec
+      Start  7: elastiqp.solvers
+ 5/90 Test  #5: viser-tasks ..........................................   Passed    0.00 sec
+      Start  8: elastiqp.das
+ 6/90 Test  #2: deployment_trace_filter ..............................   Passed    0.01 sec
+      Start  9: elastiqp.das_alloc
+ 7/90 Test #21: emr.qp_jax_reference .................................***Failed    0.02 sec
+CMake Error at /home/ubuntu/HPX_LOCO_2/HT-MR/cmake/qp_reference.cmake:7 (message):
+  QP output differs from external JAX fixture
+
+
+
+      Start 10: elastiqp.pdal
+ 8/90 Test #23: emr.qp_identical_hand_jax_reference ..................   Passed    0.02 sec
+      Start 11: elastiqp.ipm
+ 9/90 Test #22: emr.qp_jax_linux_reference ...........................   Passed    0.02 sec
+      Start 12: elastiqp.bcl_creep
+10/90 Test #11: elastiqp.ipm .........................................   Passed    0.00 sec
+      Start 13: elastiqp.gap_creep
+11/90 Test #13: elastiqp.gap_creep ...................................   Passed    0.00 sec
+      Start 14: elastiqp.ruiz
+12/90 Test  #9: elastiqp.das_alloc ...................................   Passed    0.03 sec
+      Start 15: elastiqp.lp
+13/90 Test #15: elastiqp.lp ..........................................   Passed    0.02 sec
+      Start 16: elastiqp.c_parity
+14/90 Test #16: elastiqp.c_parity ....................................   Passed    0.01 sec
+      Start 17: emr.primitives
+15/90 Test #17: emr.primitives .......................................   Passed    0.00 sec
+      Start 18: emr.primitives_exact_reference
+16/90 Test #18: emr.primitives_exact_reference .......................***Failed    0.00 sec
+rotations: values=2112, differing_bytes_values=24, max_abs=2.2204460492503131e-16
+segments: values=256, differing_bytes_values=0, max_abs=0
+
+      Start 19: emr.preprocess
+17/90 Test #19: emr.preprocess .......................................   Passed    0.00 sec
+      Start 25: emr.diffik_state_machine
+18/90 Test #25: emr.diffik_state_machine .............................   Passed    0.00 sec
+      Start 26: emr.qp_assembly
+19/90 Test #26: emr.qp_assembly ......................................   Passed    0.00 sec
+      Start 27: emr.qp_weighted_vector_linux_exact_reference
+20/90 Test  #6: gpu_coordinator_host .................................   Passed    0.07 sec
+      Start 28: emr.qp_vector_linux_exact_reference
+21/90 Test #28: emr.qp_vector_linux_exact_reference ..................***Failed    0.00 sec
+case=0 rows=152 col=0 observed=-0x1.97bc8358881b8p+3 expected=-0x1.97bc8358881bdp+3
+case=0 rows=152 col=1 observed=-0x1.a25e28ae76ae4p+2 expected=-0x1.a25e28ae76adcp+2
+case=0 rows=152 col=2 observed=0x1.d1f6c357b179p+3 expected=0x1.d1f6c357b1791p+3
+case=0 rows=152 col=3 observed=-0x1.5e574d25d7447p+3 expected=-0x1.5e574d25d7446p+3
+case=0 rows=152 col=4 observed=-0x1.026357fa51ecbp+3 expected=-0x1.026357fa51eccp+3
+case=0 rows=152 col=5 observed=-0x1.09468c8e3a7p-5 expected=-0x1.09468c8e3a6cp-5
+case=0 rows=152 col=6 observed=-0x1.667f4950742d4p+3 expected=-0x1.667f4950742d9p+3
+case=0 rows=152 col=7 observed=-0x1.c8007c935d74bp+2 expected=-0x1.c8007c935d748p+2
+case=0 rows=152 col=8 observed=-0x1.472406324a265p+2 expected=-0x1.472406324a261p+2
+case=0 rows=152 col=9 observed=-0x1.b7935274f0996p+1 expected=-0x1.b7935274f098ep+1
+case=0 rows=152 col=10 observed=-0x1.4ba6c79b671b9p+3 expected=-0x1.4ba6c79b671bcp+3
+case=0 rows=152 col=11 observed=0x1.1cca493340bd3p+3 expected=0x1.1cca493340bd2p+3
+case=0 rows=152 col=12 observed=0x1.49b632282429ap+3 expected=0x1.49b6322824298p+3
+case=0 rows=152 col=13 observed=0x1.b8accfe743464p+3 expected=0x1.b8accfe743467p+3
+case=0 rows=152 col=14 observed=0x1.394ca9099079cp+3 expected=0x1.394ca90990799p+3
+case=0 rows=152 col=15 observed=0x1.bc0804c8212fap+3 expected=0x1.bc0804c8212fbp+3
+case=0 rows=152 col=17 observed=-0x1.068f439898e8dp+4 expected=-0x1.068f439898e8ep+4
+case=0 rows=152 col=18 observed=-0x1.d0e2cf8f3893ep+2 expected=-0x1.d0e2cf8f38945p+2
+case=0 rows=152 col=19 observed=-0x1.2352dacdddebap+4 expected=-0x1.2352dacdddeb9p+4
+case=0 rows=152 col=21 observed=-0x1.94501397f9a22p+2 expected=-0x1.94501397f9a24p+2
+case=0 rows=152 col=22 observed=0x1.306e396012178p+3 expected=0x1.306e39601217ap+3
+case=0 rows=152 col=23 observed=0x1.1a6f743e575fdp+4 expected=0x1.1a6f743e575fep+4
+case=0 rows=152 col=24 observed=0x1.a1837da7e6f2ap+2 expected=0x1.a1837da7e6f2dp+2
+case=0 rows=152 col=26 observed=0x1.ca4c3707da98fp+2 expected=0x1.ca4c3707da993p+2
+case=0 rows=152 col=27 observed=-0x1.1c323487d343dp+2 expected=-0x1.1c323487d343ap+2
+case=0 rows=152 col=28 observed=-0x1.5be3e97ac92d1p+2 expected=-0x1.5be3e97ac92ccp+2
+case=0 rows=152 col=30 observed=0x1.6e38b0b5f6d2ap+3 expected=0x1.6e38b0b5f6d2cp+3
+case=0 rows=152 col=31 observed=-0x1.22e2721f361fbp+3 expected=-0x1.22e2721f361fcp+3
+case=0 rows=152 col=32 observed=0x1.512be9dd5c2p-4 expected=0x1.512be9dd5c1fp-4
+case=0 rows=152 col=33 observed=-0x1.6f852963e19cep+3 expected=-0x1.6f852963e19cbp+3
+case=0 rows=152 col=34 observed=0x1.643a90bc7b597p+2 expected=0x1.643a90bc7b594p+2
+case=1 rows=90 col=0 observed=-0x1.c7ca81d62f6e9p+2 expected=-0x1.c7ca81d62f6e8p+2
+case=1 rows=90 col=1 observed=-0x1.8f88262485ea4p+1 expected=-0x1.8f88262485ea3p+1
+case=1 rows=90 col=2 observed=-0x1.ba46d747095cbp+2 expected=-0x1.ba46d747095c6p+2
+case=1 rows=90 col=3 observed=-0x1.825718e328e9ep+1 expected=-0x1.825718e328ea1p+1
+case=1 rows=90 col=4 observed=-0x1.737557e138fb3p+2 expected=-0x1.737557e138fb4p+2
+case=1 rows=90 col=6 observed=0x1.794a4d726dcb4p+2 expected=0x1.794a4d726dcb6p+2
+case=1 rows=90 col=7 observed=0x1.4ee04e2dc6a88p-1 expected=0x1.4ee04e2dc6a87p-1
+case=1 rows=90 col=8 observed=0x1.17d1aadacf81p-1 expected=0x1.17d1aadacf807p-1
+case=1 rows=90 col=9 observed=-0x1.07ce8eee76824p+3 expected=-0x1.07ce8eee76825p+3
+case=1 rows=90 col=10 observed=0x1.753a836daeccep+3 expected=0x1.753a836daecdp+3
+case=1 rows=90 col=11 observed=-0x1.0e4c77cd54a28p+3 expected=-0x1.0e4c77cd54a2cp+3
+case=1 rows=90 col=12 observed=-0x1.cc6b692504774p+0 expected=-0x1.cc6b692504786p+0
+case=1 rows=90 col=13 observed=0x1.599df90d788bap+2 expected=0x1.599df90d788bbp+2
+case=1 rows=90 col=14 observed=-0x1.33e127048f0d1p+4 expected=-0x1.33e127048f0d2p+4
+case=1 rows=90 col=16 observed=-0x1.17aafe9e2e4a5p+3 expected=-0x1.17aafe9e2e4a4p+3
+case=1 rows=90 col=17 observed=0x1.3f8ee63b2d1eep+3 expected=0x1.3f8ee63b2d1efp+3
+case=1 rows=90 col=18 observed=0x1.d9b66a585b2c2p+2 expected=0x1.d9b66a585b2bep+2
+case=1 rows=90 col=19 observed=-0x1.1267f98fb38dep+4 expected=-0x1.1267f98fb38ddp+4
+case=1 rows=90 col=20 observed=0x1.8abf20fa4cb1dp+2 expected=0x1.8abf20fa4cb1fp+2
+case=1 rows=90 col=21 observed=0x1.1ab11be3069dep+1 expected=0x1.1ab11be3069d6p+1
+case=1 rows=90 col=22 observed=0x1.33fa824e94299p+3 expected=0x1.33fa824e9429bp+3
+case=1 rows=90 col=23 observed=0x1.0c28ccd9941f7p+3 expected=0x1.0c28ccd9941f8p+3
+case=1 rows=90 col=24 observed=0x1.047178e624e98p+3 expected=0x1.047178e624e99p+3
+case=1 rows=90 col=25 observed=-0x1.e75de749f1be6p+1 expected=-0x1.e75de749f1be4p+1
+case=1 rows=90 col=26 observed=-0x1.24dcdc826f415p+2 expected=-0x1.24dcdc826f412p+2
+case=1 rows=90 col=27 observed=-0x1.639d1d9027396p+3 expected=-0x1.639d1d9027395p+3
+case=1 rows=90 col=28 observed=0x1.1e9fe260969a6p+4 expected=0x1.1e9fe260969a5p+4
+case=1 rows=90 col=29 observed=0x1.7cc51b0fbf8ecp+2 expected=0x1.7cc51b0fbf8edp+2
+case=1 rows=90 col=31 observed=-0x1.b8f52b656dbc2p+1 expected=-0x1.b8f52b656dbbbp+1
+case=1 rows=90 col=32 observed=0x1.0d0f7bf86e596p+2 expected=0x1.0d0f7bf86e599p+2
+case=1 rows=90 col=34 observed=-0x1.c95192fecd7acp+2 expected=-0x1.c95192fecd7adp+2
+case=2 rows=130 col=0 observed=0x1.be75f2f36657cp+1 expected=0x1.be75f2f36656fp+1
+case=2 rows=130 col=1 observed=0x1.8abc61795a5dfp+3 expected=0x1.8abc61795a5dcp+3
+case=2 rows=130 col=2 observed=-0x1.ffabbf0f4c625p+4 expected=-0x1.ffabbf0f4c628p+4
+case=2 rows=130 col=3 observed=0x1.f0d5718fb206cp+3 expected=0x1.f0d5718fb206ap+3
+case=2 rows=130 col=4 observed=0x1.f501440da2248p+1 expected=0x1.f501440da2244p+1
+case=2 rows=130 col=5 observed=0x1.3c5226eb4bd41p+4 expected=0x1.3c5226eb4bd4p+4
+case=2 rows=130 col=6 observed=0x1.a54795795697p-1 expected=0x1.a54795795695fp-1
+case=2 rows=130 col=7 observed=0x1.edca1d26712cp+1 expected=0x1.edca1d26712bdp+1
+case=2 rows=130 col=8 observed=0x1.0a75f55642dd3p+3 expected=0x1.0a75f55642dd2p+3
+case=2 rows=130 col=9 observed=-0x1.a0e56c6ef4d4p-3 expected=-0x1.a0e56c6ef4dddp-3
+case=2 rows=130 col=10 observed=-0x1.0d402430884b4p+1 expected=-0x1.0d402430884bdp+1
+case=2 rows=130 col=11 observed=-0x1.6d454bc8efb08p+1 expected=-0x1.6d454bc8efb03p+1
+case=2 rows=130 col=13 observed=0x1.823b288bab3ecp+3 expected=0x1.823b288bab3edp+3
+case=2 rows=130 col=14 observed=-0x1.686a1c65ee082p-1 expected=-0x1.686a1c65ee088p-1
+case=2 rows=130 col=15 observed=-0x1.6f1bc85eaa91ap+3 expected=-0x1.6f1bc85eaa91dp+3
+case=2 rows=130 col=16 observed=-0x1.b82a1ea6aa734p+4 expected=-0x1.b82a1ea6aa733p+4
+case=2 rows=130 col=17 observed=0x1.1f52016a8facp+4 expected=0x1.1f52016a8fac1p+4
+case=2 rows=130 col=18 observed=-0x1.5394440d1fafap+3 expected=-0x1.5394440d1faf9p+3
+case=2 rows=130 col=19 observed=0x1.d81299e1a7e9cp+2 expected=0x1.d81299e1a7e9fp+2
+case=2 rows=130 col=20 observed=0x1.97a0f742fc7ebp+3 expected=0x1.97a0f742fc7efp+3
+case=2 rows=130 col=21 observed=0x1.3b0541662f344p+0 expected=0x1.3b0541662f327p+0
+case=2 rows=130 col=25 observed=0x1.042c1f188a8cdp+4 expected=0x1.042c1f188a8ccp+4
+case=2 rows=130 col=27 observed=-0x1.b06f8b640c8f4p+3 expected=-0x1.b06f8b640c8f6p+3
+case=2 rows=130 col=28 observed=-0x1.91e82ee1de6dcp+2 expected=-0x1.91e82ee1de6d9p+2
+case=2 rows=130 col=29 observed=0x1.da967370912cp+3 expected=0x1.da967370912bep+3
+case=2 rows=130 col=32 observed=0x1.58d6bfcc06a39p+3 expected=0x1.58d6bfcc06a37p+3
+case=2 rows=130 col=33 observed=-0x1.7ede7268f29bp-1 expected=-0x1.7ede7268f29b2p-1
+case=3 rows=6 col=1 observed=-0x1.a587facf1f7dp-4 expected=-0x1.a587facf1f7cep-4
+case=3 rows=6 col=2 observed=-0x1.9529ca80530dep+0 expected=-0x1.9529ca80530dfp+0
+case=4 rows=99 col=0 observed=0x1.98cf3461b7744p+4 expected=0x1.98cf3461b7747p+4
+case=4 rows=99 col=1 observed=-0x1.5684a8509a2aap+1 expected=-0x1.5684a8509a2a3p+1
+case=4 rows=99 col=2 observed=-0x1.0722e371c2224p+3 expected=-0x1.0722e371c2223p+3
+case=4 rows=99 col=3 observed=0x1.504cc528201a5p+3 expected=0x1.504cc528201a4p+3
+case=4 rows=99 col=4 observed=-0x1.825f6633d8034p+3 expected=-0x1.825f6633d8033p+3
+case=4 rows=99 col=5 observed=-0x1.e690da03a6cb6p-3 expected=-0x1.e690da03a6c92p-3
+case=4 rows=99 col=8 observed=0x1.19f28b2323c9ap-1 expected=0x1.19f28b2323caep-1
+case=4 rows=99 col=9 observed=0x1.19eb3ee776383p+4 expected=0x1.19eb3ee776384p+4
+case=4 rows=99 col=10 observed=-0x1.cc01e0db9f883p+1 expected=-0x1.cc01e0db9f88bp+1
+case=4 rows=99 col=11 observed=-0x1.06186bac94926p+2 expected=-0x1.06186bac94925p+2
+case=4 rows=99 col=12 observed=-0x1.4ce89874ddfa2p+3 expected=-0x1.4ce89874ddfa3p+3
+case=4 rows=99 col=15 observed=-0x1.4b23b796ebbap+2 expected=-0x1.4b23b796ebb9bp+2
+case=4 rows=99 col=17 observed=0x1.72b670dd8c558p+1 expected=0x1.72b670dd8c55fp+1
+case=4 rows=99 col=18 observed=0x1.4448e0d23ab64p+2 expected=0x1.4448e0d23ab66p+2
+case=4 rows=99 col=20 observed=-0x1.bce6914b5a792p+3 expected=-0x1.bce6914b5a794p+3
+case=4 rows=99 col=21 observed=-0x1.435b52f784169p+2 expected=-0x1.435b52f784168p+2
+case=4 rows=99 col=22 observed=-0x1.36e489c258585p+0 expected=-0x1.36e489c25857dp+0
+case=4 rows=99 col=23 observed=0x1.31ea3abd2bd4dp+4 expected=0x1.31ea3abd2bd4bp+4
+case=4 rows=99 col=24 observed=0x1.52fa99ce05de2p+3 expected=0x1.52fa99ce05de6p+3
+case=4 rows=99 col=25 observed=-0x1.862803efe835ep+3 expected=-0x1.862803efe835cp+3
+case=4 rows=99 col=26 observed=-0x1.4b964b196fac1p+3 expected=-0x1.4b964b196fabfp+3
+case=4 rows=99 col=27 observed=-0x1.277b12d5db18p-4 expected=-0x1.277b12d5db2c4p-4
+case=4 rows=99 col=28 observed=0x1.ed183585224a2p+1 expected=0x1.ed1835852249cp+1
+case=4 rows=99 col=29 observed=-0x1.215e06ea4c2dep+2 expected=-0x1.215e06ea4c2dcp+2
+case=4 rows=99 col=30 observed=-0x1.112516c1a6fedp+1 expected=-0x1.112516c1a6fecp+1
+case=4 rows=99 col=31 observed=0x1.40fadec06f309p+2 expected=0x1.40fadec06f30bp+2
+case=4 rows=99 col=32 observed=0x1.581c74353f976p+3 expected=0x1.581c74353f974p+3
+case=4 rows=99 col=33 observed=0x1.576fbe535bbe2p+2 expected=0x1.576fbe535bbe3p+2
+case=4 rows=99 col=35 observed=0x1.defc0951ef365p+3 expected=0x1.defc0951ef366p+3
+case=5 rows=513 col=0 observed=-0x1.27b284f9816a1p+1 expected=-0x1.27b284f9816a5p+1
+case=5 rows=513 col=2 observed=0x1.5887e4a0fc279p+1 expected=0x1.5887e4a0fc281p+1
+case=5 rows=513 col=3 observed=-0x1.a53489457600dp+3 expected=-0x1.a534894576007p+3
+case=5 rows=513 col=4 observed=0x1.0c92db01828bdp+2 expected=0x1.0c92db01828d7p+2
+case=5 rows=513 col=5 observed=-0x1.3fa7f43c3850cp+3 expected=-0x1.3fa7f43c38511p+3
+case=5 rows=513 col=6 observed=0x1.18e901061fc39p+3 expected=0x1.18e901061fc36p+3
+case=5 rows=513 col=7 observed=-0x1.1c32cd423f3a1p+5 expected=-0x1.1c32cd423f3a2p+5
+case=5 rows=513 col=9 observed=-0x1.cfcbb57a20c41p+1 expected=-0x1.cfcbb57a20c49p+1
+case=5 rows=513 col=10 observed=0x1.7f3ba1c9d6921p+3 expected=0x1.7f3ba1c9d6922p+3
+case=5 rows=513 col=11 observed=-0x1.eedf255a4c9b5p+1 expected=-0x1.eedf255a4c985p+1
+case=5 rows=513 col=12 observed=-0x1.bc34ea8ce3723p+4 expected=-0x1.bc34ea8ce3729p+4
+case=5 rows=513 col=13 observed=-0x1.d14ed1c878a7p+3 expected=-0x1.d14ed1c878a6fp+3
+case=5 rows=513 col=14 observed=-0x1.bbfbde128c32fp+5 expected=-0x1.bbfbde128c332p+5
+case=5 rows=513 col=15 observed=0x1.efc0cc9033638p+3 expected=0x1.efc0cc903363cp+3
+case=5 rows=513 col=16 observed=0x1.2ccd69c054637p+3 expected=0x1.2ccd69c054633p+3
+case=5 rows=513 col=18 observed=0x1.6442eeaae8a4dp+4 expected=0x1.6442eeaae8a5bp+4
+case=5 rows=513 col=19 observed=-0x1.b4ba570aade7cp+5 expected=-0x1.b4ba570aade7dp+5
+case=5 rows=513 col=22 observed=0x1.e92fc1bb9ec1dp+2 expected=0x1.e92fc1bb9ec19p+2
+case=5 rows=513 col=23 observed=-0x1.bbf9e5fa0d968p-1 expected=-0x1.bbf9e5fa0d984p-1
+case=5 rows=513 col=24 observed=-0x1.3a052dc0d0161p+3 expected=-0x1.3a052dc0d016p+3
+case=5 rows=513 col=26 observed=0x1.63b3bc4e8df42p+4 expected=0x1.63b3bc4e8df41p+4
+case=5 rows=513 col=27 observed=0x1.81d95d0802b86p+4 expected=0x1.81d95d0802b7ep+4
+case=5 rows=513 col=28 observed=-0x1.1b63b5b582ab6p+2 expected=-0x1.1b63b5b582abbp+2
+case=5 rows=513 col=29 observed=0x1.26e9041e14813p+4 expected=0x1.26e9041e14817p+4
+case=5 rows=513 col=31 observed=0x1.5cad92a64f857p+5 expected=0x1.5cad92a64f854p+5
+case=5 rows=513 col=32 observed=0x1.f31cccd70e23ap+3 expected=0x1.f31cccd70e238p+3
+case=5 rows=513 col=33 observed=0x1.520d58e2dddd8p+3 expected=0x1.520d58e2dddd6p+3
+case=5 rows=513 col=34 observed=-0x1.e0d93197b9641p+4 expected=-0x1.e0d93197b963bp+4
+6 cases, 179 values, 148 different
+
+      Start 29: emr.qp_gram_linux_exact_reference
+22/90 Test #27: emr.qp_weighted_vector_linux_exact_reference .........***Failed    0.01 sec
+case=0 rows=152 col=0 observed=-0x1.f213daad5aabdp+4 expected=-0x1.f213daad5aabcp+4
+case=0 rows=152 col=2 observed=-0x1.0f89198089bd3p+2 expected=-0x1.0f89198089bdcp+2
+case=0 rows=152 col=4 observed=0x1.2bb4b1f62893ap+2 expected=0x1.2bb4b1f62893bp+2
+case=0 rows=152 col=5 observed=0x1.0888d5960cdeap+2 expected=0x1.0888d5960cdf1p+2
+case=0 rows=152 col=6 observed=-0x1.2a0577362aep+1 expected=-0x1.2a0577362adfep+1
+case=0 rows=152 col=7 observed=-0x1.67229bb94fd1ep+5 expected=-0x1.67229bb94fd2p+5
+case=0 rows=152 col=8 observed=0x1.96663947b43ap-4 expected=0x1.96663947b43cp-4
+case=0 rows=152 col=9 observed=-0x1.50870a5b2505dp+4 expected=-0x1.50870a5b2505cp+4
+case=0 rows=152 col=10 observed=-0x1.588b2d2bf4fd1p+3 expected=-0x1.588b2d2bf4fcfp+3
+case=0 rows=152 col=11 observed=-0x1.2957f6021e63bp+4 expected=-0x1.2957f6021e63fp+4
+case=0 rows=152 col=12 observed=0x1.91dc9629f8115p+5 expected=0x1.91dc9629f8113p+5
+case=0 rows=152 col=13 observed=0x1.213a8785f2f86p+4 expected=0x1.213a8785f2f84p+4
+case=0 rows=152 col=14 observed=0x1.0e61b0cd4c616p+1 expected=0x1.0e61b0cd4c60fp+1
+case=0 rows=152 col=15 observed=0x1.a86fef266c26p+4 expected=0x1.a86fef266c262p+4
+case=0 rows=152 col=16 observed=-0x1.5263937a3eb4p+3 expected=-0x1.5263937a3eb41p+3
+case=0 rows=152 col=18 observed=-0x1.588e25e64b5cbp+3 expected=-0x1.588e25e64b5cap+3
+case=0 rows=152 col=19 observed=-0x1.4ac1bdc44c32fp+5 expected=-0x1.4ac1bdc44c33p+5
+case=0 rows=152 col=20 observed=-0x1.42fb207a3d7a8p+4 expected=-0x1.42fb207a3d7aap+4
+case=0 rows=152 col=21 observed=-0x1.3a2f7e98448a9p+3 expected=-0x1.3a2f7e98448a8p+3
+case=0 rows=152 col=22 observed=0x1.4dd098a1ce7ebp+4 expected=0x1.4dd098a1ce7e9p+4
+case=0 rows=152 col=23 observed=0x1.fc3532f6d2ebap+3 expected=0x1.fc3532f6d2eb6p+3
+case=0 rows=152 col=24 observed=-0x1.30a76bb06d65p+4 expected=-0x1.30a76bb06d64ep+4
+case=0 rows=152 col=25 observed=0x1.463fc9782236ep+3 expected=0x1.463fc97822369p+3
+case=0 rows=152 col=26 observed=-0x1.97d3aa399ad5cp+2 expected=-0x1.97d3aa399ad54p+2
+case=0 rows=152 col=27 observed=0x1.1cd46525dc01bp+3 expected=0x1.1cd46525dc018p+3
+case=0 rows=152 col=28 observed=-0x1.cab84e1e8cd38p-2 expected=-0x1.cab84e1e8ce08p-2
+case=0 rows=152 col=29 observed=-0x1.ca72c2a82acacp+3 expected=-0x1.ca72c2a82acadp+3
+case=0 rows=152 col=30 observed=0x1.71e013d00338fp+3 expected=0x1.71e013d00338dp+3
+case=0 rows=152 col=31 observed=-0x1.43f37b745fb35p+4 expected=-0x1.43f37b745fb37p+4
+case=0 rows=152 col=32 observed=-0x1.bfb4aaa86b73ap+1 expected=-0x1.bfb4aaa86b73cp+1
+case=0 rows=152 col=33 observed=0x1.7590272411a9fp+4 expected=0x1.7590272411aap+4
+case=0 rows=152 col=34 observed=0x1.2c66b7b912478p+5 expected=0x1.2c66b7b912477p+5
+case=1 rows=90 col=1 observed=0x1.aa926791456bp+0 expected=0x1.aa926791456b8p+0
+case=1 rows=90 col=3 observed=0x1.a61b82342ee1ap+0 expected=0x1.a61b82342ee1cp+0
+case=1 rows=90 col=4 observed=0x1.611ca83c406bep+1 expected=0x1.611ca83c406bfp+1
+case=1 rows=90 col=5 observed=0x1.6099b37f762bbp+2 expected=0x1.6099b37f762b5p+2
+case=1 rows=90 col=6 observed=-0x1.f2ebbdf9b53a4p+0 expected=-0x1.f2ebbdf9b539bp+0
+case=1 rows=90 col=7 observed=0x1.68635710fb12ap+3 expected=0x1.68635710fb12cp+3
+case=1 rows=90 col=9 observed=0x1.8a729dc399b87p+4 expected=0x1.8a729dc399b86p+4
+case=1 rows=90 col=10 observed=-0x1.30c35facdad2bp+3 expected=-0x1.30c35facdad2ap+3
+case=1 rows=90 col=12 observed=0x1.4fec9bd39bfp-1 expected=0x1.4fec9bd39bf08p-1
+case=1 rows=90 col=13 observed=-0x1.4f1cb3d280248p+4 expected=-0x1.4f1cb3d280249p+4
+case=1 rows=90 col=14 observed=0x1.72cf26835e4dcp+3 expected=0x1.72cf26835e4dep+3
+case=1 rows=90 col=15 observed=-0x1.020bc738e59c3p+4 expected=-0x1.020bc738e59c1p+4
+case=1 rows=90 col=17 observed=0x1.726bc542a6c5ap+3 expected=0x1.726bc542a6c57p+3
+case=1 rows=90 col=18 observed=-0x1.a3587f9718ec4p+3 expected=-0x1.a3587f9718ecap+3
+case=1 rows=90 col=19 observed=-0x1.82b94c15a1ffp+1 expected=-0x1.82b94c15a1feap+1
+case=1 rows=90 col=22 observed=0x1.18e22de828348p+1 expected=0x1.18e22de828351p+1
+case=1 rows=90 col=23 observed=0x1.fe3038a6f57adp+4 expected=0x1.fe3038a6f57b1p+4
+case=1 rows=90 col=24 observed=0x1.56dd5960406fp+4 expected=0x1.56dd5960406f1p+4
+case=1 rows=90 col=25 observed=-0x1.953bb176ad33ap+0 expected=-0x1.953bb176ad341p+0
+case=1 rows=90 col=26 observed=0x1.0f83b4382ccep+3 expected=0x1.0f83b4382ccddp+3
+case=1 rows=90 col=28 observed=-0x1.cfeff23b355cep+2 expected=-0x1.cfeff23b355cbp+2
+case=1 rows=90 col=29 observed=0x1.65aa8909cd7d6p+2 expected=0x1.65aa8909cd7d9p+2
+case=1 rows=90 col=30 observed=-0x1.56044cda7fe6cp+2 expected=-0x1.56044cda7fe71p+2
+case=1 rows=90 col=31 observed=0x1.459ef61c127fp+5 expected=0x1.459ef61c127f2p+5
+case=1 rows=90 col=32 observed=-0x1.5ef44489eafbep+3 expected=-0x1.5ef44489eafbcp+3
+case=1 rows=90 col=33 observed=0x1.23ed11a14b11dp+4 expected=0x1.23ed11a14b11fp+4
+case=1 rows=90 col=34 observed=-0x1.ad5e7f6952c5p+4 expected=-0x1.ad5e7f6952c52p+4
+case=2 rows=130 col=0 observed=0x1.0b3bba8f156bfp+4 expected=0x1.0b3bba8f156bep+4
+case=2 rows=130 col=1 observed=0x1.0f3cc523c7046p+5 expected=0x1.0f3cc523c7045p+5
+case=2 rows=130 col=2 observed=-0x1.7486083e14f2cp+4 expected=-0x1.7486083e14f2ap+4
+case=2 rows=130 col=3 observed=-0x1.1a7f57c9998ap+0 expected=-0x1.1a7f57c99989ap+0
+case=2 rows=130 col=4 observed=-0x1.56961697ffc55p+2 expected=-0x1.56961697ffc54p+2
+case=2 rows=130 col=5 observed=-0x1.6fe73803cb4ccp+1 expected=-0x1.6fe73803cb4cap+1
+case=2 rows=130 col=6 observed=0x1.03c54ea484972p+3 expected=0x1.03c54ea48496ep+3
+case=2 rows=130 col=8 observed=0x1.1c1793f3ae01ap+3 expected=0x1.1c1793f3ae019p+3
+case=2 rows=130 col=9 observed=-0x1.c8e7377d8e3d7p+2 expected=-0x1.c8e7377d8e3d6p+2
+case=2 rows=130 col=10 observed=0x1.fbb77e1266c82p-1 expected=0x1.fbb77e1266c98p-1
+case=2 rows=130 col=11 observed=0x1.0e79f5efa824ap+2 expected=0x1.0e79f5efa8251p+2
+case=2 rows=130 col=12 observed=-0x1.f83d4e1b22abcp+3 expected=-0x1.f83d4e1b22abdp+3
+case=2 rows=130 col=13 observed=-0x1.6535f7ce1ba15p+3 expected=-0x1.6535f7ce1ba18p+3
+case=2 rows=130 col=14 observed=0x1.2ffb085beb518p+3 expected=0x1.2ffb085beb517p+3
+case=2 rows=130 col=15 observed=-0x1.a181869e4085p-1 expected=-0x1.a181869e40863p-1
+case=2 rows=130 col=16 observed=-0x1.57894d617f5bp+0 expected=-0x1.57894d617f5fdp+0
+case=2 rows=130 col=17 observed=-0x1.85bbbe25514ap+0 expected=-0x1.85bbbe255149ap+0
+case=2 rows=130 col=18 observed=-0x1.4c6b585c0bc7cp+4 expected=-0x1.4c6b585c0bc7ep+4
+case=2 rows=130 col=19 observed=-0x1.5ae951e6ad97fp+5 expected=-0x1.5ae951e6ad98p+5
+case=2 rows=130 col=20 observed=0x1.5dc745950c2ffp+3 expected=0x1.5dc745950c3p+3
+case=2 rows=130 col=21 observed=-0x1.31305cde283d5p+3 expected=-0x1.31305cde283d3p+3
+case=2 rows=130 col=22 observed=0x1.bab956eb1e33dp+3 expected=0x1.bab956eb1e33fp+3
+case=2 rows=130 col=23 observed=0x1.3534cc3a863fdp+4 expected=0x1.3534cc3a863fap+4
+case=2 rows=130 col=25 observed=-0x1.2af50a2057fe6p+5 expected=-0x1.2af50a2057fe4p+5
+case=2 rows=130 col=26 observed=-0x1.022da06a9272cp+0 expected=-0x1.022da06a9270ep+0
+case=2 rows=130 col=27 observed=-0x1.f6c3e0847408p+1 expected=-0x1.f6c3e08474084p+1
+case=2 rows=130 col=29 observed=-0x1.054384b899dcp-2 expected=-0x1.054384b899dd1p-2
+case=2 rows=130 col=31 observed=-0x1.40b3c5edf30f9p+2 expected=-0x1.40b3c5edf30fap+2
+case=2 rows=130 col=32 observed=0x1.a6b155ef311dp-1 expected=0x1.a6b155ef311c6p-1
+case=2 rows=130 col=33 observed=0x1.ee15af56025bep+3 expected=0x1.ee15af56025bfp+3
+case=2 rows=130 col=34 observed=-0x1.d214973226609p+2 expected=-0x1.d214973226605p+2
+case=4 rows=99 col=0 observed=0x1.2458845560689p+2 expected=0x1.2458845560685p+2
+case=4 rows=99 col=2 observed=-0x1.b75c814d3e4fp-5 expected=-0x1.b75c814d3e3d4p-5
+case=4 rows=99 col=3 observed=-0x1.807dbf361c802p+4 expected=-0x1.807dbf361c8p+4
+case=4 rows=99 col=4 observed=0x1.66ca54b516edap+2 expected=0x1.66ca54b516ed6p+2
+case=4 rows=99 col=5 observed=-0x1.96653d85c79a8p-1 expected=-0x1.96653d85c79e7p-1
+case=4 rows=99 col=6 observed=-0x1.33168e73f15aep+2 expected=-0x1.33168e73f15aap+2
+case=4 rows=99 col=8 observed=0x1.043a7640cc1f7p+5 expected=0x1.043a7640cc1f6p+5
+case=4 rows=99 col=9 observed=0x1.fd3a84e669c02p+3 expected=0x1.fd3a84e669cp+3
+case=4 rows=99 col=10 observed=-0x1.cf41d1d6c3315p+3 expected=-0x1.cf41d1d6c3317p+3
+case=4 rows=99 col=11 observed=0x1.b2dc88d7255ccp+4 expected=0x1.b2dc88d7255cdp+4
+case=4 rows=99 col=12 observed=-0x1.4e386b3ccc632p+5 expected=-0x1.4e386b3ccc634p+5
+case=4 rows=99 col=14 observed=-0x1.aae4eecff6d11p+3 expected=-0x1.aae4eecff6d12p+3
+case=4 rows=99 col=15 observed=-0x1.0d48915ba1d2bp+3 expected=-0x1.0d48915ba1d2cp+3
+case=4 rows=99 col=16 observed=0x1.64259bc9487cp-3 expected=0x1.64259bc948794p-3
+case=4 rows=99 col=19 observed=-0x1.f7cece1ecc4adp+3 expected=-0x1.f7cece1ecc4acp+3
+case=4 rows=99 col=20 observed=0x1.bd45e2025a3dap+3 expected=0x1.bd45e2025a3d4p+3
+case=4 rows=99 col=21 observed=0x1.6cf9422689ba2p+1 expected=0x1.6cf9422689b9cp+1
+case=4 rows=99 col=23 observed=0x1.8a83fa2a84583p+3 expected=0x1.8a83fa2a84585p+3
+case=4 rows=99 col=24 observed=0x1.458fa41a37227p+4 expected=0x1.458fa41a37225p+4
+case=4 rows=99 col=25 observed=0x1.81e858d3331dbp+4 expected=0x1.81e858d3331ddp+4
+case=4 rows=99 col=26 observed=0x1.907f7c0166e9ap-2 expected=0x1.907f7c0166e8bp-2
+case=4 rows=99 col=27 observed=-0x1.cc958ec466486p+4 expected=-0x1.cc958ec466487p+4
+case=4 rows=99 col=28 observed=-0x1.574db4cb2e46fp+4 expected=-0x1.574db4cb2e46dp+4
+case=4 rows=99 col=29 observed=0x1.fc97d85418308p+3 expected=0x1.fc97d85418309p+3
+case=4 rows=99 col=30 observed=0x1.2704a0d1749fap+5 expected=0x1.2704a0d1749f9p+5
+case=4 rows=99 col=31 observed=0x1.a2aad32c5b0dep+3 expected=0x1.a2aad32c5b0dcp+3
+case=4 rows=99 col=32 observed=0x1.349e8ce2af4c4p+3 expected=0x1.349e8ce2af4bfp+3
+case=4 rows=99 col=33 observed=0x1.398ad1c3d74afp+4 expected=0x1.398ad1c3d74aep+4
+case=4 rows=99 col=34 observed=0x1.f95d1605df3eep+2 expected=0x1.f95d1605df3eap+2
+case=4 rows=99 col=35 observed=0x1.eaffdceea9786p+0 expected=0x1.eaffdceea9794p+0
+case=5 rows=513 col=0 observed=0x1.382c1194d257p+6 expected=0x1.382c1194d2573p+6
+case=5 rows=513 col=1 observed=-0x1.25960fb1c923ep+6 expected=-0x1.25960fb1c923dp+6
+case=5 rows=513 col=2 observed=-0x1.14277c7f9db8fp+3 expected=-0x1.14277c7f9dba7p+3
+case=5 rows=513 col=3 observed=0x1.c47bb637c5df3p+6 expected=0x1.c47bb637c5defp+6
+case=5 rows=513 col=4 observed=0x1.457eaa7e6409fp+4 expected=0x1.457eaa7e64097p+4
+case=5 rows=513 col=5 observed=0x1.59e9f705eb5a4p+0 expected=0x1.59e9f705eb544p+0
+case=5 rows=513 col=6 observed=-0x1.2d2b28549976bp+6 expected=-0x1.2d2b28549976dp+6
+case=5 rows=513 col=7 observed=0x1.2f2f93a07784ap+3 expected=0x1.2f2f93a077846p+3
+case=5 rows=513 col=8 observed=0x1.cbf97591f10ap+0 expected=0x1.cbf97591f0f8p+0
+case=5 rows=513 col=9 observed=0x1.c9641827a05eap+6 expected=0x1.c9641827a05e9p+6
+case=5 rows=513 col=10 observed=-0x1.85d5b4b105dc8p+1 expected=-0x1.85d5b4b105ddcp+1
+case=5 rows=513 col=12 observed=0x1.9e1baca63ccep+5 expected=0x1.9e1baca63ccdbp+5
+case=5 rows=513 col=13 observed=0x1.9062b9387df5cp+2 expected=0x1.9062b9387df58p+2
+case=5 rows=513 col=14 observed=0x1.eac1349fa8c14p+4 expected=0x1.eac1349fa8c1ep+4
+case=5 rows=513 col=15 observed=-0x1.1d530c0e0b854p+6 expected=-0x1.1d530c0e0b853p+6
+case=5 rows=513 col=18 observed=0x1.0848979bbc88cp+2 expected=0x1.0848979bbc883p+2
+case=5 rows=513 col=19 observed=0x1.e11ebc5c4f52cp+2 expected=0x1.e11ebc5c4f51p+2
+case=5 rows=513 col=20 observed=-0x1.113855fa78075p+5 expected=-0x1.113855fa78077p+5
+case=5 rows=513 col=21 observed=0x1.50cc2ad6ada1bp+5 expected=0x1.50cc2ad6ada1cp+5
+case=5 rows=513 col=22 observed=-0x1.54925571f023p+5 expected=-0x1.54925571f0231p+5
+case=5 rows=513 col=23 observed=0x1.092907f9863d3p+3 expected=0x1.092907f9863d7p+3
+case=5 rows=513 col=24 observed=0x1.6e16b23816d65p+3 expected=0x1.6e16b23816d6dp+3
+case=5 rows=513 col=25 observed=-0x1.4a7ad7cfa55bep+3 expected=-0x1.4a7ad7cfa55bcp+3
+case=5 rows=513 col=27 observed=-0x1.1a8da9b785851p+5 expected=-0x1.1a8da9b785852p+5
+case=5 rows=513 col=28 observed=0x1.b4fbb51d4deafp+5 expected=0x1.b4fbb51d4deb1p+5
+case=5 rows=513 col=29 observed=0x1.36743f1e6694fp+4 expected=0x1.36743f1e6694dp+4
+case=5 rows=513 col=30 observed=-0x1.40e7c8cedba3bp+4 expected=-0x1.40e7c8cedba42p+4
+case=5 rows=513 col=32 observed=0x1.fa6f2597d2e84p+4 expected=0x1.fa6f2597d2e81p+4
+case=5 rows=513 col=33 observed=0x1.536963f7b735cp+5 expected=0x1.536963f7b735dp+5
+case=5 rows=513 col=34 observed=-0x1.517e954e4ecabp+2 expected=-0x1.517e954e4ecb3p+2
+case=6 rows=80 col=0 observed=-0x1.89240d2cc6928p+3 expected=-0x1.89240d2cc6926p+3
+case=6 rows=80 col=2 observed=0x1.9688d09c8da76p+1 expected=0x1.9688d09c8da6cp+1
+case=6 rows=80 col=3 observed=0x1.94da2c2860e5fp+3 expected=0x1.94da2c2860e6p+3
+case=6 rows=80 col=5 observed=-0x1.40c3e952dbf44p+1 expected=-0x1.40c3e952dbf3bp+1
+case=6 rows=80 col=11 observed=0x1.f23145d9fb925p+2 expected=0x1.f23145d9fb91cp+2
+case=6 rows=80 col=12 observed=-0x1.da04ca67f9ec8p+0 expected=-0x1.da04ca67f9edp+0
+case=6 rows=80 col=13 observed=-0x1.bb368479794fcp+3 expected=-0x1.bb368479794fdp+3
+case=6 rows=80 col=16 observed=-0x1.7a39f185e2a2ap+3 expected=-0x1.7a39f185e2a26p+3
+case=6 rows=80 col=18 observed=-0x1.fe0a4dc4e854fp+3 expected=-0x1.fe0a4dc4e854dp+3
+case=6 rows=80 col=19 observed=0x1.61b2515c0decep+1 expected=0x1.61b2515c0ded2p+1
+case=6 rows=80 col=20 observed=0x1.ba5b63909dad8p+2 expected=0x1.ba5b63909dad3p+2
+case=6 rows=80 col=21 observed=-0x1.40affe6d37bfcp+3 expected=-0x1.40affe6d37bfbp+3
+case=6 rows=80 col=22 observed=0x1.585c3725a2b88p+1 expected=0x1.585c3725a2b7ep+1
+case=6 rows=80 col=24 observed=0x1.d4cf34882e664p+3 expected=0x1.d4cf34882e666p+3
+case=6 rows=80 col=26 observed=-0x1.cf5c5330bb778p+0 expected=-0x1.cf5c5330bb78p+0
+case=6 rows=80 col=27 observed=0x1.8e34b5e4eb004p+4 expected=0x1.8e34b5e4ebp+4
+case=6 rows=80 col=29 observed=-0x1.885371111badp-2 expected=-0x1.885371111ba9p-2
+case=6 rows=80 col=30 observed=0x1.06288f582f056p+4 expected=0x1.06288f582f054p+4
+case=6 rows=80 col=32 observed=0x1.9af15a11ec3cap+3 expected=0x1.9af15a11ec3c8p+3
+case=6 rows=80 col=33 observed=0x1.3af05129b321ep+5 expected=0x1.3af05129b322p+5
+case=6 rows=80 col=34 observed=-0x1.97d36c22d18b3p+1 expected=-0x1.97d36c22d18b5p+1
+case=7 rows=81 col=0 observed=-0x1.c1534665fea6cp-3 expected=-0x1.c1534665fe9ecp-3
+case=7 rows=81 col=1 observed=-0x1.b36e336d85466p+3 expected=-0x1.b36e336d85468p+3
+case=7 rows=81 col=3 observed=-0x1.43cb9e913f755p+5 expected=-0x1.43cb9e913f757p+5
+case=7 rows=81 col=5 observed=0x1.80f4a7dc7887dp+1 expected=0x1.80f4a7dc78881p+1
+case=7 rows=81 col=6 observed=0x1.8af29ba72fc17p+4 expected=0x1.8af29ba72fc19p+4
+case=7 rows=81 col=8 observed=-0x1.075cb3c008383p+3 expected=-0x1.075cb3c008382p+3
+case=7 rows=81 col=10 observed=-0x1.05e35c0f86653p+4 expected=-0x1.05e35c0f86652p+4
+case=7 rows=81 col=11 observed=-0x1.2481de622fe86p+5 expected=-0x1.2481de622fe88p+5
+case=7 rows=81 col=13 observed=-0x1.9d4b7154b6826p+4 expected=-0x1.9d4b7154b6827p+4
+case=7 rows=81 col=14 observed=-0x1.526bfee1b812ep+3 expected=-0x1.526bfee1b812ap+3
+case=7 rows=81 col=15 observed=0x1.998f4cda84b6fp+4 expected=0x1.998f4cda84b6ep+4
+case=7 rows=81 col=17 observed=0x1.291453af5f9aep+4 expected=0x1.291453af5f9bp+4
+case=7 rows=81 col=19 observed=-0x1.ecf98723b70acp+4 expected=-0x1.ecf98723b70abp+4
+case=7 rows=81 col=20 observed=-0x1.7b140a2b13f3ep+4 expected=-0x1.7b140a2b13f4p+4
+case=7 rows=81 col=21 observed=0x1.b9fe5b1b63328p+4 expected=0x1.b9fe5b1b63329p+4
+case=7 rows=81 col=22 observed=-0x1.d2f42ee02e937p+3 expected=-0x1.d2f42ee02e939p+3
+case=7 rows=81 col=23 observed=0x1.6a26ce27d8755p+3 expected=0x1.6a26ce27d8752p+3
+case=7 rows=81 col=25 observed=-0x1.1bb69e1882a86p+3 expected=-0x1.1bb69e1882a84p+3
+case=7 rows=81 col=26 observed=-0x1.c498444735c9dp+2 expected=-0x1.c498444735c9fp+2
+case=7 rows=81 col=28 observed=-0x1.d7529bd1a6969p+0 expected=-0x1.d7529bd1a6961p+0
+case=7 rows=81 col=30 observed=-0x1.4cbc5c9d3d8f1p+2 expected=-0x1.4cbc5c9d3d8f6p+2
+case=7 rows=81 col=31 observed=-0x1.71121d29efc77p+3 expected=-0x1.71121d29efc7ap+3
+case=7 rows=81 col=32 observed=0x1.af378dfb1edbbp+0 expected=0x1.af378dfb1edc8p+0
+case=7 rows=81 col=33 observed=-0x1.c20a9ff4f83dp+4 expected=-0x1.c20a9ff4f83d3p+4
+case=8 rows=82 col=0 observed=0x1.5bdc291b97561p+3 expected=0x1.5bdc291b9756p+3
+case=8 rows=82 col=1 observed=-0x1.5bd6a178b544ap+3 expected=-0x1.5bd6a178b5448p+3
+case=8 rows=82 col=2 observed=0x1.daaf457f72e2ep+3 expected=0x1.daaf457f72e2cp+3
+case=8 rows=82 col=3 observed=-0x1.c48a720fe9886p+4 expected=-0x1.c48a720fe9885p+4
+case=8 rows=82 col=4 observed=0x1.9e1b85c502a2p+3 expected=0x1.9e1b85c502a21p+3
+case=8 rows=82 col=5 observed=0x1.1ee08504d30cp+1 expected=0x1.1ee08504d30c7p+1
+case=8 rows=82 col=6 observed=-0x1.081d8186a05dp+1 expected=-0x1.081d8186a05dap+1
+case=8 rows=82 col=7 observed=-0x1.5dd0b5fbf7741p+2 expected=-0x1.5dd0b5fbf7749p+2
+case=8 rows=82 col=8 observed=0x1.e051056b5b3dp-2 expected=0x1.e051056b5b3aap-2
+case=8 rows=82 col=9 observed=-0x1.349fa6f86c3acp+1 expected=-0x1.349fa6f86c3adp+1
+case=8 rows=82 col=10 observed=-0x1.dd3d8b4d2a95bp+2 expected=-0x1.dd3d8b4d2a95ap+2
+case=8 rows=82 col=11 observed=-0x1.632ee79c3f126p+3 expected=-0x1.632ee79c3f125p+3
+case=8 rows=82 col=12 observed=-0x1.36be665d7ca43p+4 expected=-0x1.36be665d7ca42p+4
+case=8 rows=82 col=13 observed=-0x1.4c625c4eae53cp+2 expected=-0x1.4c625c4eae53ep+2
+case=8 rows=82 col=14 observed=-0x1.aca90940ba0a9p+1 expected=-0x1.aca90940ba0a4p+1
+case=8 rows=82 col=16 observed=0x1.ee32f3e9158p-2 expected=0x1.ee32f3e91582cp-2
+case=8 rows=82 col=17 observed=-0x1.22980682dd07ap+1 expected=-0x1.22980682dd07cp+1
+case=8 rows=82 col=18 observed=0x1.b44d1dc1c6d98p+1 expected=0x1.b44d1dc1c6d95p+1
+case=8 rows=82 col=19 observed=-0x1.05683c50f34b5p+3 expected=-0x1.05683c50f34b6p+3
+case=8 rows=82 col=20 observed=0x1.9da98a2aba16p+2 expected=0x1.9da98a2aba162p+2
+case=8 rows=82 col=21 observed=-0x1.c54e93d6f4f87p+2 expected=-0x1.c54e93d6f4f88p+2
+case=8 rows=82 col=22 observed=0x1.04439201dbaafp+1 expected=0x1.04439201dbaaep+1
+case=8 rows=82 col=23 observed=0x1.481d82c5c6c81p+4 expected=0x1.481d82c5c6c83p+4
+case=8 rows=82 col=24 observed=-0x1.df6ddf8ac22d1p+3 expected=-0x1.df6ddf8ac22d2p+3
+case=8 rows=82 col=25 observed=0x1.c6fdecf5335adp+1 expected=0x1.c6fdecf5335b1p+1
+case=8 rows=82 col=26 observed=-0x1.a303a38478adcp+1 expected=-0x1.a303a38478addp+1
+case=8 rows=82 col=27 observed=-0x1.451133466c758p+1 expected=-0x1.451133466c74fp+1
+case=8 rows=82 col=28 observed=-0x1.d682e4dbcf37ap+1 expected=-0x1.d682e4dbcf378p+1
+case=8 rows=82 col=29 observed=-0x1.7b743541882c7p+1 expected=-0x1.7b743541882c5p+1
+case=8 rows=82 col=30 observed=-0x1.197e3630c6d2ap+5 expected=-0x1.197e3630c6d28p+5
+case=8 rows=82 col=31 observed=0x1.a33e0acbdf1eep+4 expected=0x1.a33e0acbdf1ecp+4
+case=8 rows=82 col=32 observed=0x1.3b6057519458p+4 expected=0x1.3b6057519457fp+4
+case=8 rows=82 col=33 observed=-0x1.b87d8a83d7c4cp+3 expected=-0x1.b87d8a83d7c4ep+3
+case=8 rows=82 col=34 observed=-0x1.a7d323e14aadp-2 expected=-0x1.a7d323e14aacbp-2
+case=9 rows=83 col=0 observed=0x1.96ce18edc76c1p+4 expected=0x1.96ce18edc76cp+4
+case=9 rows=83 col=2 observed=-0x1.2747191799213p+3 expected=-0x1.2747191799214p+3
+case=9 rows=83 col=4 observed=0x1.9e8ae73bbad54p-1 expected=0x1.9e8ae73bbad36p-1
+case=9 rows=83 col=5 observed=0x1.51ba4a4516c4p-1 expected=0x1.51ba4a4516c4cp-1
+case=9 rows=83 col=6 observed=0x1.01f7bf545051dp+4 expected=0x1.01f7bf545051cp+4
+case=9 rows=83 col=7 observed=-0x1.862128dc34363p+3 expected=-0x1.862128dc34364p+3
+case=9 rows=83 col=8 observed=0x1.020adb7c155ffp+3 expected=0x1.020adb7c15601p+3
+case=9 rows=83 col=9 observed=-0x1.1f98f5f073d55p+4 expected=-0x1.1f98f5f073d53p+4
+case=9 rows=83 col=11 observed=-0x1.196e8785feed9p+0 expected=-0x1.196e8785feed4p+0
+case=9 rows=83 col=12 observed=-0x1.94b7eecd4b72fp+1 expected=-0x1.94b7eecd4b72bp+1
+case=9 rows=83 col=13 observed=-0x1.24e8e64431a1dp+3 expected=-0x1.24e8e64431a1cp+3
+case=9 rows=83 col=15 observed=0x1.29a296805bc44p+1 expected=0x1.29a296805bc48p+1
+case=9 rows=83 col=16 observed=-0x1.4a5deeb3e58cfp+4 expected=-0x1.4a5deeb3e58dp+4
+case=9 rows=83 col=17 observed=-0x1.85c62a65be17cp+3 expected=-0x1.85c62a65be179p+3
+case=9 rows=83 col=18 observed=0x1.a46ea4c96dfb2p+4 expected=0x1.a46ea4c96dfb3p+4
+case=9 rows=83 col=19 observed=-0x1.63ed110bdec3bp+3 expected=-0x1.63ed110bdec3dp+3
+case=9 rows=83 col=20 observed=0x1.7a9f47dc1a7d2p+1 expected=0x1.7a9f47dc1a7d1p+1
+case=9 rows=83 col=21 observed=0x1.d0278d3b9f74ap+3 expected=0x1.d0278d3b9f74bp+3
+case=9 rows=83 col=24 observed=-0x1.02585b01a1801p+1 expected=-0x1.02585b01a1809p+1
+case=9 rows=83 col=25 observed=-0x1.4a2359da1e03p+3 expected=-0x1.4a2359da1e02ep+3
+case=9 rows=83 col=28 observed=0x1.23a59d499aff5p+4 expected=0x1.23a59d499aff7p+4
+case=9 rows=83 col=30 observed=-0x1.2550daf62c72bp+4 expected=-0x1.2550daf62c72cp+4
+case=9 rows=83 col=32 observed=0x1.8d647121f4ap-4 expected=0x1.8d647121f4af3p-4
+case=9 rows=83 col=33 observed=0x1.1a533a43b9a83p+2 expected=0x1.1a533a43b9a84p+2
+case=9 rows=83 col=34 observed=-0x1.51267eca16a62p+0 expected=-0x1.51267eca16a6p+0
+case=10 rows=84 col=2 observed=0x1.f9fdfa9bfe76ap+0 expected=0x1.f9fdfa9bfe76cp+0
+case=10 rows=84 col=3 observed=0x1.7602eacb9768ap+2 expected=0x1.7602eacb9768ep+2
+case=10 rows=84 col=5 observed=-0x1.4d2fc02cc947p+2 expected=-0x1.4d2fc02cc9471p+2
+case=10 rows=84 col=6 observed=0x1.1669d6ec5c212p+3 expected=0x1.1669d6ec5c211p+3
+case=10 rows=84 col=7 observed=-0x1.39a183afe82fp-1 expected=-0x1.39a183afe82fep-1
+case=10 rows=84 col=8 observed=-0x1.23c1a956443ffp+4 expected=-0x1.23c1a956444p+4
+case=10 rows=84 col=10 observed=0x1.24d84230d6d08p+2 expected=0x1.24d84230d6d03p+2
+case=10 rows=84 col=11 observed=-0x1.16bd8d6f9d5a8p+4 expected=-0x1.16bd8d6f9d5a9p+4
+case=10 rows=84 col=12 observed=-0x1.1e7fe326f4abp-2 expected=-0x1.1e7fe326f4ac4p-2
+case=10 rows=84 col=13 observed=0x1.be960fb65a858p+2 expected=0x1.be960fb65a859p+2
+case=10 rows=84 col=15 observed=-0x1.26265e437f10fp+3 expected=-0x1.26265e437f10ep+3
+case=10 rows=84 col=16 observed=0x1.1a59922217849p+3 expected=0x1.1a5992221784bp+3
+case=10 rows=84 col=18 observed=0x1.66ab56b9580f4p+2 expected=0x1.66ab56b9580f6p+2
+case=10 rows=84 col=19 observed=-0x1.7a28d5dae3f1ap+4 expected=-0x1.7a28d5dae3f16p+4
+case=10 rows=84 col=20 observed=0x1.ef75c6b8b9e57p+3 expected=0x1.ef75c6b8b9e59p+3
+case=10 rows=84 col=21 observed=-0x1.e78d5c5b4b641p+1 expected=-0x1.e78d5c5b4b64cp+1
+case=10 rows=84 col=23 observed=0x1.1cd289cce3fe6p+4 expected=0x1.1cd289cce3fe7p+4
+case=10 rows=84 col=24 observed=0x1.954cc709bce19p+3 expected=0x1.954cc709bce1ap+3
+case=10 rows=84 col=25 observed=0x1.3c7ec0bb3e984p+3 expected=0x1.3c7ec0bb3e986p+3
+case=10 rows=84 col=26 observed=-0x1.9226d49a72b24p+1 expected=-0x1.9226d49a72b2p+1
+case=10 rows=84 col=27 observed=0x1.69d4c3d6722dbp+3 expected=0x1.69d4c3d6722dcp+3
+case=10 rows=84 col=28 observed=0x1.0a369feb4fda2p+3 expected=0x1.0a369feb4fda4p+3
+case=10 rows=84 col=29 observed=0x1.0417b1f26126p+3 expected=0x1.0417b1f26125fp+3
+case=10 rows=84 col=30 observed=0x1.22cb93880c31ep+1 expected=0x1.22cb93880c323p+1
+case=10 rows=84 col=31 observed=-0x1.b982c2e079156p+4 expected=-0x1.b982c2e079158p+4
+case=10 rows=84 col=33 observed=-0x1.78be81c4c7b64p+3 expected=-0x1.78be81c4c7b65p+3
+case=10 rows=84 col=34 observed=-0x1.d84d703e86b4ep+3 expected=-0x1.d84d703e86b52p+3
+case=11 rows=85 col=0 observed=-0x1.0ca2ac6393c33p+3 expected=-0x1.0ca2ac6393c32p+3
+case=11 rows=85 col=1 observed=0x1.e48fc8550f0fcp+2 expected=0x1.e48fc8550f0f5p+2
+case=11 rows=85 col=2 observed=-0x1.9ae091f5cbaf3p-2 expected=-0x1.9ae091f5cbaf7p-2
+case=11 rows=85 col=3 observed=0x1.84bfc16342972p+2 expected=0x1.84bfc16342978p+2
+case=11 rows=85 col=4 observed=0x1.10c387d6b98b5p+4 expected=0x1.10c387d6b98b4p+4
+case=11 rows=85 col=6 observed=0x1.00d1f51b9ca71p+3 expected=0x1.00d1f51b9ca73p+3
+case=11 rows=85 col=7 observed=0x1.69224aaa9ba13p-1 expected=0x1.69224aaa9ba21p-1
+case=11 rows=85 col=8 observed=0x1.6420fdaf42c6ep+4 expected=0x1.6420fdaf42c7p+4
+case=11 rows=85 col=10 observed=-0x1.eb1718fce32dcp+4 expected=-0x1.eb1718fce32dbp+4
+case=11 rows=85 col=12 observed=0x1.01f38753f36efp+4 expected=0x1.01f38753f36f1p+4
+case=11 rows=85 col=13 observed=0x1.a19ef3021cf83p+3 expected=0x1.a19ef3021cf84p+3
+case=11 rows=85 col=16 observed=0x1.f077a94670545p+2 expected=0x1.f077a94670543p+2
+case=11 rows=85 col=17 observed=-0x1.ccb5254338cf3p+2 expected=-0x1.ccb5254338cf1p+2
+case=11 rows=85 col=18 observed=-0x1.33055ad214042p+4 expected=-0x1.33055ad214041p+4
+case=11 rows=85 col=20 observed=-0x1.9913d2ba7beaep+3 expected=-0x1.9913d2ba7beafp+3
+case=11 rows=85 col=21 observed=0x1.3f4c39c738bffp+4 expected=0x1.3f4c39c738cp+4
+case=11 rows=85 col=22 observed=-0x1.653ede6c13b1dp+1 expected=-0x1.653ede6c13b18p+1
+case=11 rows=85 col=24 observed=0x1.fe465c661ce25p+2 expected=0x1.fe465c661ce26p+2
+case=11 rows=85 col=25 observed=0x1.40f9a4e989e37p+4 expected=0x1.40f9a4e989e34p+4
+case=11 rows=85 col=26 observed=-0x1.b4caa55b581acp+5 expected=-0x1.b4caa55b581abp+5
+case=11 rows=85 col=27 observed=-0x1.aeaa67513955ep+4 expected=-0x1.aeaa675139562p+4
+case=11 rows=85 col=28 observed=0x1.ebb9a99ac571p+3 expected=0x1.ebb9a99ac5714p+3
+case=11 rows=85 col=30 observed=-0x1.6ba625a4de973p+3 expected=-0x1.6ba625a4de975p+3
+case=11 rows=85 col=31 observed=-0x1.165542556c478p-3 expected=-0x1.165542556c45p-3
+case=11 rows=85 col=33 observed=-0x1.a4b6864d518b9p+4 expected=-0x1.a4b6864d518b8p+4
+case=11 rows=85 col=34 observed=0x1.27adc331fc37ap+3 expected=0x1.27adc331fc37bp+3
+case=12 rows=86 col=3 observed=0x1.055b744bf8b2cp+4 expected=0x1.055b744bf8b2dp+4
+case=12 rows=86 col=4 observed=0x1.138419c6bdap+1 expected=0x1.138419c6bd9fcp+1
+case=12 rows=86 col=5 observed=-0x1.e18b32b589422p+2 expected=-0x1.e18b32b589417p+2
+case=12 rows=86 col=7 observed=0x1.03cccc6c093fp+4 expected=0x1.03cccc6c093eep+4
+case=12 rows=86 col=8 observed=0x1.85163ef4fdf8ep+3 expected=0x1.85163ef4fdf8bp+3
+case=12 rows=86 col=9 observed=0x1.204b5850dfd56p+4 expected=0x1.204b5850dfd53p+4
+case=12 rows=86 col=10 observed=0x1.f287cc335608p+3 expected=0x1.f287cc335607fp+3
+case=12 rows=86 col=11 observed=-0x1.8f013238f0d92p+1 expected=-0x1.8f013238f0d8fp+1
+case=12 rows=86 col=12 observed=0x1.a1692aeced796p+4 expected=0x1.a1692aeced799p+4
+case=12 rows=86 col=13 observed=-0x1.a6a14c32196c8p+0 expected=-0x1.a6a14c32196d1p+0
+case=12 rows=86 col=14 observed=0x1.a87606793d8dp+0 expected=0x1.a87606793d8aap+0
+case=12 rows=86 col=15 observed=-0x1.95cb356b54a3fp+3 expected=-0x1.95cb356b54a3cp+3
+case=12 rows=86 col=16 observed=0x1.6fd10ed45303p+3 expected=0x1.6fd10ed45302fp+3
+case=12 rows=86 col=19 observed=0x1.3880275628866p+2 expected=0x1.3880275628865p+2
+case=12 rows=86 col=20 observed=-0x1.61de40122ab93p+4 expected=-0x1.61de40122ab94p+4
+case=12 rows=86 col=21 observed=-0x1.bf9f5fc4e40bfp+1 expected=-0x1.bf9f5fc4e40bap+1
+case=12 rows=86 col=22 observed=0x1.c75c9a33833adp+3 expected=0x1.c75c9a33833a7p+3
+case=12 rows=86 col=23 observed=0x1.ecaff8bc1dcdp+0 expected=0x1.ecaff8bc1dcc7p+0
+case=12 rows=86 col=24 observed=-0x1.2f7bbfe509d4p+4 expected=-0x1.2f7bbfe509d3fp+4
+case=12 rows=86 col=25 observed=0x1.1e8a9cca039dcp-1 expected=0x1.1e8a9cca039e1p-1
+case=12 rows=86 col=26 observed=-0x1.eb92bde3fddc2p+3 expected=-0x1.eb92bde3fddc5p+3
+case=12 rows=86 col=27 observed=-0x1.6c0e6eebb421p+4 expected=-0x1.6c0e6eebb420dp+4
+case=12 rows=86 col=28 observed=-0x1.4a68f35be9a14p+3 expected=-0x1.4a68f35be9a17p+3
+case=12 rows=86 col=30 observed=0x1.a27667039971cp+3 expected=0x1.a276670399718p+3
+case=12 rows=86 col=31 observed=0x1.b9bd5bb37f4f7p+3 expected=0x1.b9bd5bb37f4f6p+3
+case=12 rows=86 col=32 observed=0x1.8e63ae17533a2p+2 expected=0x1.8e63ae17533a3p+2
+case=12 rows=86 col=33 observed=0x1.75d5846f4db9ep+4 expected=0x1.75d5846f4db9fp+4
+case=12 rows=86 col=34 observed=-0x1.93405db599f2p+4 expected=-0x1.93405db599f1fp+4
+case=13 rows=87 col=1 observed=-0x1.a91c6f51a9099p+3 expected=-0x1.a91c6f51a9094p+3
+case=13 rows=87 col=2 observed=0x1.1b5ba2db6776cp+1 expected=0x1.1b5ba2db6776ep+1
+case=13 rows=87 col=3 observed=-0x1.2ea396b1bf3bcp+1 expected=-0x1.2ea396b1bf3c4p+1
+case=13 rows=87 col=4 observed=0x1.3e097db680c54p+2 expected=0x1.3e097db680c53p+2
+case=13 rows=87 col=6 observed=0x1.0c326abfeb30bp+3 expected=0x1.0c326abfeb309p+3
+case=13 rows=87 col=7 observed=0x1.bb70886ab6555p-1 expected=0x1.bb70886ab6535p-1
+case=13 rows=87 col=8 observed=0x1.adee70158b524p+4 expected=0x1.adee70158b522p+4
+case=13 rows=87 col=11 observed=-0x1.d773a24704878p+0 expected=-0x1.d773a24704874p+0
+case=13 rows=87 col=12 observed=0x1.a4a3a2b3e065dp+2 expected=0x1.a4a3a2b3e065cp+2
+case=13 rows=87 col=13 observed=0x1.baf93983267a1p+2 expected=0x1.baf93983267ap+2
+case=13 rows=87 col=14 observed=-0x1.afb10050704fcp+3 expected=-0x1.afb10050704fdp+3
+case=13 rows=87 col=15 observed=0x1.4f802effeea28p+1 expected=0x1.4f802effeea29p+1
+case=13 rows=87 col=16 observed=-0x1.5022cf7bc8319p+4 expected=-0x1.5022cf7bc8317p+4
+case=13 rows=87 col=17 observed=-0x1.012ee9945b491p+2 expected=-0x1.012ee9945b49p+2
+case=13 rows=87 col=18 observed=-0x1.d97f9529f9a11p-5 expected=-0x1.d97f9529f9a72p-5
+case=13 rows=87 col=19 observed=0x1.ba731f947a1bp+2 expected=0x1.ba731f947a1b1p+2
+case=13 rows=87 col=20 observed=-0x1.1a31265f8e3eap+3 expected=-0x1.1a31265f8e3edp+3
+case=13 rows=87 col=21 observed=-0x1.963fd766d6967p+1 expected=-0x1.963fd766d696dp+1
+case=13 rows=87 col=23 observed=-0x1.6e3f26f1293e3p+2 expected=-0x1.6e3f26f1293e5p+2
+case=13 rows=87 col=25 observed=0x1.5b72f574c393ap+3 expected=0x1.5b72f574c393bp+3
+case=13 rows=87 col=26 observed=-0x1.ce3ab66b9f4dbp+1 expected=-0x1.ce3ab66b9f4d9p+1
+case=13 rows=87 col=28 observed=-0x1.b3d50da195b6ap+3 expected=-0x1.b3d50da195b6bp+3
+case=13 rows=87 col=29 observed=0x1.9e1a07ece3417p+3 expected=0x1.9e1a07ece3415p+3
+case=13 rows=87 col=30 observed=0x1.6dfea840c8614p+1 expected=0x1.6dfea840c860ep+1
+case=13 rows=87 col=31 observed=0x1.8c6c97b981572p+3 expected=0x1.8c6c97b981574p+3
+case=13 rows=87 col=32 observed=-0x1.5b69a2aab9e4dp+3 expected=-0x1.5b69a2aab9e4ep+3
+case=13 rows=87 col=34 observed=-0x1.3d8873eb9d54ep-1 expected=-0x1.3d8873eb9d544p-1
+14 cases, 459 values, 362 different
+
+      Start 30: emr.result
+23/90 Test #29: emr.qp_gram_linux_exact_reference ....................***Failed    0.00 sec
+first mismatch case=0 row=0 col=0
+18 cases, 16876 values, 2409 different
+
+      Start 31: emr.human_body
+24/90 Test #30: emr.result ...........................................   Passed    0.00 sec
+      Start 32: emr.soma_exact_reference
+25/90 Test #31: emr.human_body .......................................   Passed    0.00 sec
+      Start 33: emr.human_poses
+26/90 Test #33: emr.human_poses ......................................   Passed    0.00 sec
+      Start 34: emr.soma_matrix_exact_reference
+27/90 Test #12: elastiqp.bcl_creep ...................................   Passed    0.10 sec
+      Start 35: emr.soma_numeric_inputs
+28/90 Test #35: emr.soma_numeric_inputs ..............................   Passed    0.01 sec
+      Start 36: emr.soma_linux_exact_reference
+29/90 Test #36: emr.soma_linux_exact_reference .......................   Passed    0.00 sec
+      Start 37: emr.soma_matrix_linux_exact_reference
+30/90 Test #37: emr.soma_matrix_linux_exact_reference ................   Passed    0.01 sec
+      Start 38: emr.soma_integer_linux_exact_reference
+31/90 Test #38: emr.soma_integer_linux_exact_reference ...............   Passed    0.00 sec
+      Start 39: emr.matrix_projection_linux_exact_reference
+32/90 Test #39: emr.matrix_projection_linux_exact_reference ..........***Failed    0.00 sec
+nonorthogonal rotation input requires HTMR_EMR_NUMPY_LAPACK_LIBRARY
+
+      Start 40: emr.soma_projection_linux_exact_reference
+33/90 Test  #8: elastiqp.das .........................................   Passed    0.17 sec
+      Start 41: emr.smplx_parameter_inputs
+34/90 Test #41: emr.smplx_parameter_inputs ...........................   Passed    0.00 sec
+      Start 42: emr.dexterous_clusters
+35/90 Test #42: emr.dexterous_clusters ...............................   Passed    0.00 sec
+      Start 43: emr.dexterous_bounds
+36/90 Test #43: emr.dexterous_bounds .................................   Passed    0.00 sec
+      Start 44: emr.dexterous_converge_control
+37/90 Test #44: emr.dexterous_converge_control .......................   Passed    0.00 sec
+      Start 45: emr.dexterous_schedule
+38/90 Test #45: emr.dexterous_schedule ...............................   Passed    0.00 sec
+      Start 46: emr.dexterous_cost_rows_formula
+39/90 Test #46: emr.dexterous_cost_rows_formula ......................   Passed    0.00 sec
+      Start 47: emr.dexterous_cost_rows_geometry
+40/90 Test #47: emr.dexterous_cost_rows_geometry .....................   Passed    0.00 sec
+      Start 48: emr.dexterous_cost_rows_reference
+41/90 Test #48: emr.dexterous_cost_rows_reference ....................   Passed    0.01 sec
+      Start 49: emr.dexterous_cost_rows_byte_exact_reference
+42/90 Test #49: emr.dexterous_cost_rows_byte_exact_reference .........***Failed    0.01 sec
+fixture 0 first byte mismatch [9,0] got=0x400647184be9e493 expected=0x400647184be9e494
+12 reference cases, 11560 values; max abs=2.27374e-12, scaled=6.54649e-14
+0 finite difference cases, 0 derivatives; max abs=0, scaled=0
+byte-exact mode: mismatched_doubles=3029 / 11560
+
+      Start 50: emr.dexterous_prepared_solver
+43/90 Test #50: emr.dexterous_prepared_solver ........................   Passed    0.00 sec
+      Start 51: emr.dexterous_prepared_reference
+44/90 Test #51: emr.dexterous_prepared_reference .....................   Passed    0.01 sec
+      Start 52: emr.dexterous_hand_model
+45/90 Test  #1: repository.no_python .................................***Failed    0.23 sec
+CMake Error at /home/ubuntu/HPX_LOCO_2/HT-MR/cmake/no_python.cmake:3 (message):
+  Python artifacts in native repository:
+  /home/ubuntu/HPX_LOCO_2/HT-MR/docs/evidence/ubuntu-gram/cache_probe.py;/home/ubuntu/HPX_LOCO_2/HT-MR/docs/evidence/ubuntu-gram/cache_probe_pinned.py;/home/ubuntu/HPX_LOCO_2/HT-MR/docs/evidence/ubuntu-gram/cache_probe_transpose.py;/home/ubuntu/HPX_LOCO_2/HT-MR/docs/evidence/ubuntu-gram/oracle_context.py;/home/ubuntu/HPX_LOCO_2/HT-MR/docs/evidence/ubuntu-gram/production_check.py;/home/ubuntu/HPX_LOCO_2/HT-MR/docs/evidence/ubuntu-gram/run_production_checks.py;/home/ubuntu/HPX_LOCO_2/HT-MR/docs/evidence/ubuntu-gram/runtime_cache.py;/home/ubuntu/HPX_LOCO_2/HT-MR/docs/evidence/ubuntu-gram/runtime_device.py;/home/ubuntu/HPX_LOCO_2/HT-MR/docs/evidence/ubuntu-gram/thread_probe.py
+
+
+
+      Start 53: emr.dexterous_hand_chart_conversion
+46/90 Test #52: emr.dexterous_hand_model .............................   Passed    0.00 sec
+      Start 54: emr.dexterous_sharpa_raw_control_flow
+47/90 Test #53: emr.dexterous_hand_chart_conversion ..................   Passed    0.00 sec
+      Start 55: emr.dexterous_sharpa_raw_byte_exact_reference
+48/90 Test #10: elastiqp.pdal ........................................   Passed    0.22 sec
+      Start 56: emr.dexterous_production_geometry
+49/90 Test #56: emr.dexterous_production_geometry ....................   Passed    0.00 sec
+      Start 57: emr.dexterous_geometry_kernel_reference
+50/90 Test #57: emr.dexterous_geometry_kernel_reference ..............***Failed    0.00 sec
+original production kernels values=372 mismatch=8 max_abs=0.00826015
+
+      Start 58: emr.dexterous_geometry_kernel_byte_exact_reference
+51/90 Test #58: emr.dexterous_geometry_kernel_byte_exact_reference ...***Failed    0.00 sec
+original production kernels values=372 mismatch=258 max_abs=0.00826015
+
+      Start 59: emr.dexterous_human_preparation
+52/90 Test #59: emr.dexterous_human_preparation ......................   Passed    0.00 sec
+      Start 60: emr.config
+53/90 Test #60: emr.config ...........................................   Passed    0.00 sec
+      Start 61: emr.hand_config
+54/90 Test #61: emr.hand_config ......................................   Passed    0.00 sec
+      Start 62: emr.joint_limits
+55/90 Test #62: emr.joint_limits .....................................   Passed    0.00 sec
+      Start 63: emr.full_dt_substeps
+56/90 Test #63: emr.full_dt_substeps .................................   Passed    0.00 sec
+      Start 64: emr.task_rows
+57/90 Test #64: emr.task_rows ........................................   Passed    0.00 sec
+      Start 65: emr.point_floor_linux_exact_reference
+58/90 Test #65: emr.point_floor_linux_exact_reference ................   Passed    0.00 sec
+      Start 66: emr.capsule_linux_exact_reference
+59/90 Test #66: emr.capsule_linux_exact_reference ....................***Failed    0.00 sec
+index=530 got=0x0p+0 expected=0x1p-55
+index=583 got=0x1.7888070ef1aeep-58 expected=0x1.9ee6300df2bafp-58
+index=584 got=-0x1.3d2aa304f6ce9p-60 expected=0x1.881130423393cp-63
+index=585 got=-0x1.5744188ce8d2ap-60 expected=-0x1.0f91c8745b971p-59
+index=598 got=-0x1.5744188ce8d2ap-60 expected=-0x1.0f91c8745b971p-59
+index=599 got=0x1.7888070ef1aeep-58 expected=0x1.9ee6300df2bafp-58
+index=600 got=-0x1.e9551827b6748p-63 expected=0x1.881130423393cp-63
+index=610 got=0x1.6598061ee0ea5p-7 expected=0x1.6598061ee0ea3p-7
+index=753 got=-0x0p+0 expected=0x0p+0
+index=894 got=-0x0p+0 expected=0x0p+0
+index=927 got=-0x0p+0 expected=0x0p+0
+index=928 got=-0x0p+0 expected=0x0p+0
+index=1067 got=-0x0p+0 expected=0x0p+0
+index=1068 got=-0x0p+0 expected=0x0p+0
+index=1069 got=-0x0p+0 expected=0x0p+0
+index=1108 got=-0x1.1a158dd0fa93p-61 expected=0x1.0c90991f09b74p-60
+index=1109 got=0x1.0e94bc74ff79cp-57 expected=0x1.5f579de524422p-57
+index=1110 got=-0x1.130d5d87e9bd9p-59 expected=-0x1.c119d6e68333bp-59
+index=1123 got=-0x1.130d5d87e9bd9p-59 expected=-0x1.c119d6e68333bp-59
+1697 values, 53 different, max_abs=8.32667e-16
+
+      Start 67: emr.frame_task_linux_exact_reference
+60/90 Test #67: emr.frame_task_linux_exact_reference .................   Passed    0.00 sec
+      Start 68: emr.geometry_rows
+61/90 Test #68: emr.geometry_rows ....................................   Passed    0.00 sec
+      Start 69: emr.synthetic_5000_frames
+62/90 Test #69: emr.synthetic_5000_frames ............................   Passed    0.03 sec
+      Start 70: emr.contact_targets
+63/90 Test #70: emr.contact_targets ..................................   Passed    0.00 sec
+      Start 71: emr.pose_smoothing
+64/90 Test #71: emr.pose_smoothing ...................................   Passed    0.00 sec
+      Start 72: emr.arm_rest
+65/90 Test #72: emr.arm_rest .........................................   Passed    0.00 sec
+      Start 73: emr.link_floor
+66/90 Test #73: emr.link_floor .......................................   Passed    0.00 sec
+      Start 74: emr.target_engine
+67/90 Test #74: emr.target_engine ....................................   Passed    0.00 sec
+      Start 75: emr.clip_scaling
+68/90 Test #75: emr.clip_scaling .....................................   Passed    0.00 sec
+      Start 76: emr.prepared_frames
+69/90 Test #76: emr.prepared_frames ..................................   Passed    0.00 sec
+      Start 77: emr.collision_activity
+70/90 Test #77: emr.collision_activity ...............................   Passed    0.00 sec
+      Start 78: emr.configure_engine
+71/90 Test #78: emr.configure_engine .................................   Passed    0.03 sec
+      Start 79: emr.smoothing_exact_reference
+72/90 Test #54: emr.dexterous_sharpa_raw_control_flow ................   Passed    0.13 sec
+      Start 80: emr.smoothing_linux_exact_reference
+73/90 Test #55: emr.dexterous_sharpa_raw_byte_exact_reference ........***Failed    0.13 sec
+frame=0 encoded_iters=6008 pose_max_abs=3.97505e-07 merit_delta=0.0550778
+frame=1 encoded_iters=1006 pose_max_abs=2.50449e-07 merit_delta=0.0193202
+frame=2 encoded_iters=4004 pose_max_abs=1.66724e-07 merit_delta=0.00171605
+frame=3 encoded_iters=3008 pose_max_abs=1.62103e-07 merit_delta=0.00236044
+pose mismatched_doubles=108/112 max_abs=3.97505e-07
+selected_local mismatched_doubles=0/204 max_abs=0
+active mismatched_doubles=0/68 max_abs=0
+metrics mismatched_doubles=12/24 max_abs=0.0550778
+
+      Start 81: emr.arms_exact_reference
+74/90 Test #80: emr.smoothing_linux_exact_reference ..................   Passed    0.00 sec
+      Start 82: emr.arms_linux_exact_reference
+75/90 Test #82: emr.arms_linux_exact_reference .......................   Passed    0.00 sec
+      Start 83: emr.targets_exact_reference
+76/90 Test #14: elastiqp.ruiz ........................................   Passed    0.59 sec
+      Start 84: emr.targets_linux_exact_reference
+77/90 Test #32: emr.soma_exact_reference .............................Subprocess aborted***Exception:   1.12 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  prepared SOMA fixture differs at joint 9
+
+      Start 85: emr.sphere_collision_reference
+78/90 Test #85: emr.sphere_collision_reference .......................   Passed    0.66 sec
+      Start 86: emr.targets_retarget_compiled_exact_reference
+79/90 Test #86: emr.targets_retarget_compiled_exact_reference ........   Passed    0.04 sec
+      Start 87: emr.sphere_collision_exact_reference
+80/90 Test #34: emr.soma_matrix_exact_reference ......................Subprocess aborted***Exception:   2.13 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  prepared SOMA fixture differs at joint 1
+
+      Start 88: emr.kinematics
+81/90 Test #88: emr.kinematics .......................................   Passed    0.00 sec
+      Start 89: emr.kinematics_frax_exact_reference
+82/90 Test #89: emr.kinematics_frax_exact_reference ..................***Failed    0.02 sec
+first mismatch case=0 link=left_shoulder_pitch_link value=3391
+cases=100 compared=655400 byte_mismatches=785 max_abs=1.11022e-16
+
+      Start 90: emr.kinematics_linux_exact_reference
+83/90 Test #90: emr.kinematics_linux_exact_reference .................   Passed    0.02 sec
+84/90 Test #87: emr.sphere_collision_exact_reference .................***Failed    0.62 sec
+{"scalars":316716,"bytes":2533728,"different_scalars":8058,"different_bytes":13750,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":3.552713678800501e-15,"first_mismatch":{"location":"small/spheres/case=0/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"mode":"exact","cases":27,"row_max_abs":3.552713678800501e-15,"case_reports":[{"scalars":777,"bytes":6216,"different_scalars":531,"different_bytes":760,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":8.881784197001252e-16,"first_mismatch":{"location":"small/spheres/case=0/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/spheres/case=0"},{"scalars":777,"bytes":6216,"different_scalars":639,"different_bytes":1065,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"small/spheres/case=1/h/0","actual_bits":"0x401537e3e73e9dc6","expected_bits":"0x401537e3e73e9dc8","actual_hexfloat":"0x1.537e3e73e9dc6p+2","expected_hexfloat":"0x1.537e3e73e9dc8p+2"},"case":"small/spheres/case=1"},{"scalars":259,"bytes":2072,"different_scalars":172,"different_bytes":232,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.655881129255542e-18,"first_mismatch":{"location":"small/spheres/case=2/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/spheres/case=2"},{"scalars":259,"bytes":2072,"different_scalars":173,"different_bytes":254,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.440892098500626e-16,"first_mismatch":{"location":"small/spheres/case=3/h/0","actual_bits":"0xbff913b228f65ed9","expected_bits":"0xbff913b228f65edb","actual_hexfloat":"-0x1.913b228f65ed9p+0","expected_hexfloat":"-0x1.913b228f65edbp+0"},"case":"small/spheres/case=3"},{"scalars":296,"bytes":2368,"different_scalars":167,"different_bytes":248,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.3877787807814457e-17,"first_mismatch":{"location":"small/links/case=4/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=4"},{"scalars":296,"bytes":2368,"different_scalars":207,"different_bytes":342,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"small/links/case=5/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=5"},{"scalars":185,"bytes":1480,"different_scalars":102,"different_bytes":142,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.655881129255542e-18,"first_mismatch":{"location":"small/links/case=6/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=6"},{"scalars":185,"bytes":1480,"different_scalars":104,"different_bytes":155,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.718447854656915e-16,"first_mismatch":{"location":"small/links/case=7/h/0","actual_bits":"0x0000000000000000","expected_bits":"0xbcc1000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x1.1p-51"},"case":"small/links/case=7"},{"scalars":444,"bytes":3552,"different_scalars":300,"different_bytes":449,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.3877787807814457e-17,"first_mismatch":{"location":"small/links/case=8/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=8"},{"scalars":444,"bytes":3552,"different_scalars":349,"different_bytes":564,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"small/links/case=9/h/0","actual_bits":"0x0000000000000000","expected_bits":"0xbcc1000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x1.1p-51"},"case":"small/links/case=9"},{"scalars":518,"bytes":4144,"different_scalars":398,"different_bytes":597,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.3903930493641775e-17,"first_mismatch":{"location":"small/links/case=10/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=10"},{"scalars":518,"bytes":4144,"different_scalars":423,"different_bytes":649,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.7763568394002505e-15,"first_mismatch":{"location":"small/links/case=11/h/0","actual_bits":"0xbff913b228f65ed9","expected_bits":"0xbff913b228f65edb","actual_hexfloat":"-0x1.913b228f65ed9p+0","expected_hexfloat":"-0x1.913b228f65edbp+0"},"case":"small/links/case=11"},{"scalars":296,"bytes":2368,"different_scalars":167,"different_bytes":248,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.3877787807814457e-17,"first_mismatch":{"location":"small/links/case=12/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=12"},{"scalars":296,"bytes":2368,"different_scalars":207,"different_bytes":342,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"small/links/case=13/h/0","actual_bits":"0xbff913b228f65ed9","expected_bits":"0xbff913b228f65edb","actual_hexfloat":"-0x1.913b228f65ed9p+0","expected_hexfloat":"-0x1.913b228f65edbp+0"},"case":"small/links/case=13"},{"scalars":51222,"bytes":409776,"different_scalars":264,"different_bytes":583,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":7.337459912304089e-17,"first_mismatch":{"location":"g1/spheres/case=14/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/spheres/case=14"},{"scalars":51222,"bytes":409776,"different_scalars":250,"different_bytes":562,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.346921010144755e-16,"first_mismatch":{"location":"g1/spheres/case=15/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/spheres/case=15"},{"scalars":51222,"bytes":409776,"different_scalars":255,"different_bytes":644,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":5.551055992626134e-17,"first_mismatch":{"location":"g1/links/case=16/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/links/case=16"},{"scalars":51222,"bytes":409776,"different_scalars":210,"different_bytes":562,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.429174755935112e-16,"first_mismatch":{"location":"g1/links/case=17/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/links/case=17"},{"scalars":51518,"bytes":412144,"different_scalars":521,"different_bytes":1235,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":5.551055992626134e-17,"first_mismatch":{"location":"g1/links/case=18/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/links/case=18"},{"scalars":51518,"bytes":412144,"different_scalars":475,"different_bytes":1102,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.429174755935112e-16,"first_mismatch":{"location":"g1/links/case=19/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/links/case=19"},{"scalars":1187,"bytes":9496,"different_scalars":839,"different_bytes":1178,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":3.552713678800501e-15,"first_mismatch":{"location":"fixed/spheres/case=20/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"fixed/spheres/case=20"},{"scalars":1187,"bytes":9496,"different_scalars":954,"different_bytes":1345,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"fixed/spheres/case=21/h/0","actual_bits":"0x401537e3e73e9dc6","expected_bits":"0x401537e3e73e9dc8","actual_hexfloat":"0x1.537e3e73e9dc6p+2","expected_hexfloat":"0x1.537e3e73e9dc8p+2"},"case":"fixed/spheres/case=21"},{"scalars":299,"bytes":2392,"different_scalars":172,"different_bytes":232,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.655881129255542e-18,"first_mismatch":{"location":"fixed/spheres/case=22/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"fixed/spheres/case=22"},{"scalars":299,"bytes":2392,"different_scalars":173,"different_bytes":254,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.440892098500626e-16,"first_mismatch":{"location":"fixed/spheres/case=23/h/0","actual_bits":"0xbff913b228f65ed9","expected_bits":"0xbff913b228f65edb","actual_hexfloat":"-0x1.913b228f65ed9p+0","expected_hexfloat":"-0x1.913b228f65edbp+0"},"case":"fixed/spheres/case=23"},{"scalars":53,"bytes":424,"different_scalars":1,"different_bytes":1,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":{"location":"dense/links/case=24/G/0,4","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"dense/links/case=24"},{"scalars":127,"bytes":1016,"different_scalars":3,"different_bytes":3,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":{"location":"dense/links/case=25/G/0,4","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"dense/links/case=25"},{"scalars":90,"bytes":720,"different_scalars":2,"different_bytes":2,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":{"location":"dense/spheres/case=26/G/0,4","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"dense/spheres/case=26"}],"fields":{"G":{"scalars":9100,"bytes":72800,"different_scalars":8029,"different_bytes":13719,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.623083081094414e-16,"first_mismatch":{"location":"small/spheres/case=0/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"}},"h":{"scalars":260,"bytes":2080,"different_scalars":29,"different_bytes":31,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":3.552713678800501e-15,"first_mismatch":{"location":"small/spheres/case=0/h/13","actual_bits":"0x40083fbc7a27e7bb","expected_bits":"0x40083fbc7a27e7b9","actual_hexfloat":"0x1.83fbc7a27e7bbp+1","expected_hexfloat":"0x1.83fbc7a27e7b9p+1"}},"pair_margin":{"scalars":150190,"bytes":1201520,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null},"pair_tolerance":{"scalars":150190,"bytes":1201520,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null},"penalty":{"scalars":260,"bytes":2080,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null},"sphere_center":{"scalars":5037,"bytes":40296,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null},"sphere_radius":{"scalars":1679,"bytes":13432,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null}},"passed":false}
+
+85/90 Test #40: emr.soma_projection_linux_exact_reference ............Subprocess aborted***Exception:   3.11 sec
+terminate called after throwing an instance of 'std::invalid_argument'
+  what():  nonorthogonal rotation input requires HTMR_EMR_NUMPY_LAPACK_LIBRARY
+
+86/90 Test #79: emr.smoothing_exact_reference ........................Subprocess aborted***Exception:   3.93 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  smoothing strict reference
+
+87/90 Test #81: emr.arms_exact_reference .............................Subprocess aborted***Exception:   4.93 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  arm exact reference
+
+88/90 Test  #7: elastiqp.solvers .....................................   Passed    5.69 sec
+89/90 Test #83: emr.targets_exact_reference ..........................Subprocess aborted***Exception:   5.95 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  target reference mismatch at double 27
+
+90/90 Test #84: emr.targets_linux_exact_reference ....................Subprocess aborted***Exception:   6.73 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  target reference mismatch at double 2
+
+
+77% tests passed, 21 tests failed out of 90
+
+Label Time Summary:
+acceptance    =   0.62 sec*proc (1 test)
+exact         =   0.62 sec*proc (1 test)
+
+Total Test time (real) =   7.35 sec
+
+The following tests FAILED:
+	  1 - repository.no_python (Failed)
+	 18 - emr.primitives_exact_reference (Failed)
+	 21 - emr.qp_jax_reference (Failed)
+	 27 - emr.qp_weighted_vector_linux_exact_reference (Failed)
+	 28 - emr.qp_vector_linux_exact_reference (Failed)
+	 29 - emr.qp_gram_linux_exact_reference (Failed)
+	 32 - emr.soma_exact_reference (Subprocess aborted)
+	 34 - emr.soma_matrix_exact_reference (Subprocess aborted)
+	 39 - emr.matrix_projection_linux_exact_reference (Failed)
+	 40 - emr.soma_projection_linux_exact_reference (Subprocess aborted)
+	 49 - emr.dexterous_cost_rows_byte_exact_reference (Failed)
+	 55 - emr.dexterous_sharpa_raw_byte_exact_reference (Failed)
+	 57 - emr.dexterous_geometry_kernel_reference (Failed)
+	 58 - emr.dexterous_geometry_kernel_byte_exact_reference (Failed)
+	 66 - emr.capsule_linux_exact_reference (Failed)
+	 79 - emr.smoothing_exact_reference (Subprocess aborted)
+	 81 - emr.arms_exact_reference (Subprocess aborted)
+	 83 - emr.targets_exact_reference (Subprocess aborted)
+	 84 - emr.targets_linux_exact_reference (Subprocess aborted)
+	 87 - emr.sphere_collision_exact_reference (Failed)
+	 89 - emr.kinematics_frax_exact_reference (Failed)
+Errors while running CTest

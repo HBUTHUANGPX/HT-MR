@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "fixture": {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-activity/activity.bin",
+    "bytes": 15055,
+    "sha256": "3be6d610f77a8aa3d2eaabebdf90d62f5d31c336b1a21e001afb28566396f36c"
+  },
+  "format": "little endian: magic HTACT001; u32 version,ncaps,npairs,nq,nv,ncases; f64 near,decay; capsules [u32 name_length,UTF8 original joint name,f64 p0[3],p1[3],radius]; pairs [u32 a,b,f64 margin]; cases [u32 frame,f64 q[nq],previous_activity[nv],expected_whole[nv],expected_legacy[nv]]",
+  "whole_oracle": "Frozen original module_0213.jit_batched object kernels via replay.Eval, activity multiply_maximum_fusion. No native expected values used for WholeOffline.",
+  "legacy_oracle": "Unmodified pre-fix CLI wrapper capture; regression compatibility reference, NOT original whole-object expected output.",
+  "scope": "Recorded G1 36 capsules/545 pairs/35 velocity coordinates at frames273-275; pipeline callback isolation, not full trajectory.",
+  "cases": [
+    {
+      "frame": 273,
+      "whole_vs_legacy": {
+        "values": 35,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "frame": 274,
+      "whole_vs_legacy": {
+        "values": 35,
+        "scalar_mismatch": 6,
+        "byte_mismatch": 6,
+        "first": {
+          "index": 18,
+          "actual": 0.5695102542156929,
+          "reference": 0.5695102542156901,
+          "actual_bits": "0x3fe2396d9192fa3e",
+          "reference_bits": "0x3fe2396d9192fa25"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 2.7755575615628914e-15
+      }
+    },
+    {
+      "frame": 275,
+      "whole_vs_legacy": {
+        "values": 35,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/freeze_activity_fixture.py",
+      "bytes": 2826,
+      "sha256": "eb4f8d742320f56839cbd689ff3d6388744a2649c77ddb012bbb33e027660361"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native.npz",
+      "bytes": 7787642,
+      "sha256": "33a07082632b7ce98f8e93e908aaa3d80fb43f964512f191114f8f846e7695aa"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/scan-trace.bin",
+      "bytes": 7640512,
+      "sha256": "0dd06f44ff3c152752d4f228cb8f4760b5bf92f88c783edf31d6e1af395e1c83"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/wrap.cpp",
+      "bytes": 3085,
+      "sha256": "32e7e76a234329e1bbe87e0164080791120c65c270efc28c2b03d091b5a2ff1e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/wrapped-scan-cli",
+      "bytes": 4897112,
+      "sha256": "87081238759a243eed5013ee3ace0c52a69d4b7bd48bdcc1d11d3cb3f25bec50"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-dance3945.bin",
+      "bytes": 55210091,
+      "sha256": "a47af6b7eba52c40d3e44ab14378a50a82616a09200778730944dc2a00b4b334"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/replay.py",
+      "bytes": 7104,
+      "sha256": "0b9dd4107e3f5dbbab5695843845bacafe375707d0f0961a65bd30a3dfe2bdc8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/original-objects.so",
+      "bytes": 517480,
+      "sha256": "81c980c7c20e825933af63a58db38d4cb2438c89e84638bab97df17249a53bea"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-3968.hlo",
+      "bytes": 3359711,
+      "sha256": "db4980c1ea87e70fd5fa96ce1ede32f910f5b132c2b03c0988c1aa60e5b4f272"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/full-constants.hlo",
+      "bytes": 4329197,
+      "sha256": "94390897a3ffd65bf653f780908e686a6a1d65d14b96f0159c90d2231faef856"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures/joint_order.txt",
+      "bytes": 622,
+      "sha256": "99867c13b111801bdca97e29d3a7215aaab35d5f9a5aa59454ba96563c279772"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf",
+      "bytes": 36051,
+      "sha256": "4da84b77066e49e925bdfa9e616a2abd64696778d40f46ad65309b24213265fd"
+    }
+  ],
+  "generate_command": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/freeze_activity_fixture.py"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "4 uint64 little-endian: cases,nq,nv,noutputs; then case-major doubles: q[nq],v[nv],dt,expected_stored_q[nq],expected_fk_normalized_quaternion[4]",
+  "cases": 1043,
+  "groups": [
+    {
+      "first": 0,
+      "count": 1000,
+      "source": "original 1000-case integration probe inputs"
+    },
+    {
+      "first": 1000,
+      "count": 43,
+      "source": "native convergence captured q/v/dt inputs"
+    }
+  ],
+  "expected_source": "Unchanged actual Offline initialization object files module_0213.jit_batched. Output stored q and FK quaternion replayed from original kernels, not native. FK quaternion must enter matrix conversion without another normalization.",
+  "sha256": "75b2797cfb54ea9a07864408f697ddea3b06f70593d0a5649826eaf4a3d9131f",
+  "bytes": 934560,
+  "emr_commit": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "frax_commit": "f5e87ab59a0b82ba43095e882c1b88c9b0dacf07",
+  "generator": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/freeze_actual_init_context.py"
+}

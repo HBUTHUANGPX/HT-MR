@@ -1,0 +1,588 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+        Start   7: elastiqp.solvers
+        Start 111: emr.sphere_collision_reference
+  1/116 Test #111: emr.sphere_collision_reference ...........................   Passed    0.51 sec
+        Start  14: elastiqp.ruiz
+  2/116 Test  #14: elastiqp.ruiz ............................................   Passed    0.58 sec
+        Start   1: repository.no_python
+  3/116 Test   #1: repository.no_python .....................................   Passed    0.31 sec
+        Start  10: elastiqp.pdal
+  4/116 Test  #10: elastiqp.pdal ............................................   Passed    0.22 sec
+        Start   8: elastiqp.das
+  5/116 Test   #8: elastiqp.das .............................................   Passed    0.17 sec
+        Start  65: emr.dexterous_sharpa_raw_control_flow
+  6/116 Test  #65: emr.dexterous_sharpa_raw_control_flow ....................   Passed    0.13 sec
+        Start  12: elastiqp.bcl_creep
+  7/116 Test  #12: elastiqp.bcl_creep .......................................   Passed    0.10 sec
+        Start   6: gpu_coordinator_host
+  8/116 Test   #6: gpu_coordinator_host .....................................   Passed    0.07 sec
+        Start  26: emr.qp_g1_full_ffi_reference
+  9/116 Test  #26: emr.qp_g1_full_ffi_reference .............................   Passed    0.12 sec
+        Start 112: emr.targets_retarget_compiled_exact_reference
+ 10/116 Test #112: emr.targets_retarget_compiled_exact_reference ............   Passed    0.03 sec
+        Start 104: emr.configure_engine
+ 11/116 Test #104: emr.configure_engine .....................................   Passed    0.03 sec
+        Start  94: emr.synthetic_5000_frames
+ 12/116 Test  #94: emr.synthetic_5000_frames ................................   Passed    0.03 sec
+        Start   9: elastiqp.das_alloc
+ 13/116 Test   #9: elastiqp.das_alloc .......................................   Passed    0.03 sec
+        Start 116: emr.kinematics_linux_exact_reference
+ 14/116 Test #116: emr.kinematics_linux_exact_reference .....................   Passed    0.02 sec
+        Start  15: elastiqp.lp
+ 15/116 Test  #15: elastiqp.lp ..............................................   Passed    0.02 sec
+        Start  46: emr.soma_numeric_inputs
+ 16/116 Test  #46: emr.soma_numeric_inputs ..................................   Passed    0.01 sec
+        Start   2: deployment_trace_filter
+ 17/116 Test   #2: deployment_trace_filter ..................................   Passed    0.02 sec
+        Start  62: emr.dexterous_prepared_reference
+ 18/116 Test  #62: emr.dexterous_prepared_reference .........................   Passed    0.01 sec
+        Start  59: emr.dexterous_cost_rows_reference
+ 19/116 Test  #59: emr.dexterous_cost_rows_reference ........................   Passed    0.01 sec
+        Start  52: emr.smplx_parameter_inputs
+ 20/116 Test  #52: emr.smplx_parameter_inputs ...............................   Passed    0.01 sec
+        Start  16: elastiqp.c_parity
+ 21/116 Test  #16: elastiqp.c_parity ........................................   Passed    0.01 sec
+        Start  48: emr.soma_matrix_linux_exact_reference
+ 22/116 Test  #48: emr.soma_matrix_linux_exact_reference ....................   Passed    0.01 sec
+        Start   5: viser-tasks
+ 23/116 Test   #5: viser-tasks ..............................................   Passed    0.00 sec
+        Start  11: elastiqp.ipm
+ 24/116 Test  #11: elastiqp.ipm .............................................   Passed    0.00 sec
+        Start   4: viser-render-requests
+ 25/116 Test   #4: viser-render-requests ....................................   Passed    0.00 sec
+        Start  27: emr.diffik_state_machine
+ 26/116 Test  #27: emr.diffik_state_machine .................................   Passed    0.00 sec
+        Start  41: emr.result
+ 27/116 Test  #41: emr.result ...............................................   Passed    0.00 sec
+        Start  84: emr.capsule_linux_exact_reference
+ 28/116 Test  #84: emr.capsule_linux_exact_reference ........................   Passed    0.00 sec
+        Start  47: emr.soma_linux_exact_reference
+ 29/116 Test  #47: emr.soma_linux_exact_reference ...........................   Passed    0.00 sec
+        Start  95: emr.contact_targets
+ 30/116 Test  #95: emr.contact_targets ......................................   Passed    0.00 sec
+        Start  99: emr.target_engine
+ 31/116 Test  #99: emr.target_engine ........................................   Passed    0.01 sec
+        Start  83: emr.point_floor_linux_exact_reference
+ 32/116 Test  #83: emr.point_floor_linux_exact_reference ....................   Passed    0.00 sec
+        Start  72: emr.hand_config
+ 33/116 Test  #72: emr.hand_config ..........................................   Passed    0.00 sec
+        Start  53: emr.dexterous_clusters
+ 34/116 Test  #53: emr.dexterous_clusters ...................................   Passed    0.00 sec
+        Start  44: emr.human_poses
+ 35/116 Test  #44: emr.human_poses ..........................................   Passed    0.00 sec
+        Start  61: emr.dexterous_prepared_solver
+ 36/116 Test  #61: emr.dexterous_prepared_solver ............................   Passed    0.00 sec
+        Start  28: emr.qp_assembly
+ 37/116 Test  #28: emr.qp_assembly ..........................................   Passed    0.00 sec
+        Start  55: emr.dexterous_converge_control
+ 38/116 Test  #55: emr.dexterous_converge_control ...........................   Passed    0.00 sec
+        Start   3: viser-buffer-invariants
+ 39/116 Test   #3: viser-buffer-invariants ..................................   Passed    0.00 sec
+        Start  13: elastiqp.gap_creep
+ 40/116 Test  #13: elastiqp.gap_creep .......................................   Passed    0.00 sec
+        Start 102: emr.collision_activity
+ 41/116 Test #102: emr.collision_activity ...................................   Passed    0.00 sec
+        Start  79: emr.joint_limits
+ 42/116 Test  #79: emr.joint_limits .........................................   Passed    0.00 sec
+        Start  58: emr.dexterous_cost_rows_geometry
+ 43/116 Test  #58: emr.dexterous_cost_rows_geometry .........................   Passed    0.00 sec
+        Start  54: emr.dexterous_bounds
+ 44/116 Test  #54: emr.dexterous_bounds .....................................   Passed    0.00 sec
+        Start  92: emr.frame_task_linux_exact_reference
+ 45/116 Test  #92: emr.frame_task_linux_exact_reference .....................   Passed    0.00 sec
+        Start  93: emr.geometry_rows
+ 46/116 Test  #93: emr.geometry_rows ........................................   Passed    0.00 sec
+        Start  80: emr.full_dt_substeps
+ 47/116 Test  #80: emr.full_dt_substeps .....................................   Passed    0.00 sec
+        Start  70: emr.dexterous_human_preparation
+ 48/116 Test  #70: emr.dexterous_human_preparation ..........................   Passed    0.00 sec
+        Start 100: emr.clip_scaling
+ 49/116 Test #100: emr.clip_scaling .........................................   Passed    0.00 sec
+        Start  67: emr.dexterous_production_geometry
+ 50/116 Test  #67: emr.dexterous_production_geometry ........................   Passed    0.00 sec
+        Start  57: emr.dexterous_cost_rows_formula
+ 51/116 Test  #57: emr.dexterous_cost_rows_formula ..........................   Passed    0.00 sec
+        Start  17: emr.primitives
+ 52/116 Test  #17: emr.primitives ...........................................   Passed    0.00 sec
+        Start  24: emr.qp_identical_hand_jax_reference
+ 53/116 Test  #24: emr.qp_identical_hand_jax_reference ......................   Passed    0.02 sec
+        Start  64: emr.dexterous_hand_chart_conversion
+ 54/116 Test  #64: emr.dexterous_hand_chart_conversion ......................   Passed    0.00 sec
+        Start  56: emr.dexterous_schedule
+ 55/116 Test  #56: emr.dexterous_schedule ...................................   Passed    0.00 sec
+        Start  97: emr.arm_rest
+ 56/116 Test  #97: emr.arm_rest .............................................   Passed    0.00 sec
+        Start  42: emr.human_body
+ 57/116 Test  #42: emr.human_body ...........................................   Passed    0.00 sec
+        Start  71: emr.config
+ 58/116 Test  #71: emr.config ...............................................   Passed    0.00 sec
+        Start  98: emr.link_floor
+ 59/116 Test  #98: emr.link_floor ...........................................   Passed    0.00 sec
+        Start 106: emr.smoothing_linux_exact_reference
+ 60/116 Test #106: emr.smoothing_linux_exact_reference ......................   Passed    0.00 sec
+        Start  49: emr.soma_integer_linux_exact_reference
+ 61/116 Test  #49: emr.soma_integer_linux_exact_reference ...................   Passed    0.00 sec
+        Start 101: emr.prepared_frames
+ 62/116 Test #101: emr.prepared_frames ......................................   Passed    0.00 sec
+        Start 114: emr.kinematics
+ 63/116 Test #114: emr.kinematics ...........................................   Passed    0.00 sec
+        Start  96: emr.pose_smoothing
+ 64/116 Test  #96: emr.pose_smoothing .......................................   Passed    0.00 sec
+        Start 108: emr.arms_linux_exact_reference
+ 65/116 Test #108: emr.arms_linux_exact_reference ...........................   Passed    0.00 sec
+        Start  23: emr.qp_jax_linux_reference
+ 66/116 Test  #23: emr.qp_jax_linux_reference ...............................   Passed    0.02 sec
+        Start  20: emr.preprocess
+ 67/116 Test  #20: emr.preprocess ...........................................   Passed    0.00 sec
+        Start  81: emr.task_rows
+ 68/116 Test  #81: emr.task_rows ............................................   Passed    0.00 sec
+        Start  63: emr.dexterous_hand_model
+ 69/116 Test  #63: emr.dexterous_hand_model .................................   Passed    0.00 sec
+        Start  33: emr.qp_gram_linux_exact_reference
+ 70/116 Test  #33: emr.qp_gram_linux_exact_reference ........................   Passed    0.01 sec
+        Start  31: emr.qp_weighted_vector_linux_exact_reference
+ 71/116 Test  #31: emr.qp_weighted_vector_linux_exact_reference .............   Passed    0.01 sec
+        Start  30: emr.qp_cost_linux_exact_reference
+ 72/116 Test  #30: emr.qp_cost_linux_exact_reference ........................   Passed    0.00 sec
+        Start  25: emr.qp_hand_full_ffi_reference
+ 73/116 Test  #25: emr.qp_hand_full_ffi_reference ...........................   Passed    0.00 sec
+        Start  21: emr.qp_ffi_semantics
+ 74/116 Test  #21: emr.qp_ffi_semantics .....................................   Passed    0.00 sec
+        Start  18: emr.xla_exp_linux_exact_reference
+ 75/116 Test  #18: emr.xla_exp_linux_exact_reference ........................   Passed    0.00 sec
+        Start  19: emr.primitives_exact_reference
+ 76/116 Test  #19: emr.primitives_exact_reference ...........................***Failed    0.00 sec
+rotations: values=2112, differing_bytes_values=24, max_abs=2.2204460492503131e-16
+segments: values=256, differing_bytes_values=0, max_abs=0
+
+        Start  22: emr.qp_jax_reference
+ 77/116 Test  #22: emr.qp_jax_reference .....................................***Failed    0.02 sec
+CMake Error at /home/ubuntu/HPX_LOCO_2/HT-MR/cmake/qp_reference.cmake:7 (message):
+  QP output differs from external JAX fixture
+
+
+
+        Start  29: emr.integration_linux_exact_reference
+ 78/116 Test  #29: emr.integration_linux_exact_reference ....................   Passed    0.00 sec
+        Start  32: emr.qp_vector_linux_exact_reference
+ 79/116 Test  #32: emr.qp_vector_linux_exact_reference ......................   Passed    0.01 sec
+        Start  34: emr.qp_small_original_exact_reference
+ 80/116 Test  #34: emr.qp_small_original_exact_reference ....................   Passed    0.01 sec
+        Start  35: emr.qp_small_original-fresh_exact_reference
+ 81/116 Test  #35: emr.qp_small_original-fresh_exact_reference ..............   Passed    0.02 sec
+        Start  36: emr.qp_small_original-broad_exact_reference
+ 82/116 Test  #36: emr.qp_small_original-broad_exact_reference ..............   Passed    0.03 sec
+        Start  37: emr.qp_small_original-narrow_exact_reference
+ 83/116 Test  #37: emr.qp_small_original-narrow_exact_reference .............   Passed    0.04 sec
+        Start  38: emr.qp_small_original-edge_exact_reference
+ 84/116 Test  #38: emr.qp_small_original-edge_exact_reference ...............   Passed    0.01 sec
+        Start  39: emr.qp_short_weighted_vector_exact_reference
+ 85/116 Test  #39: emr.qp_short_weighted_vector_exact_reference .............   Passed    0.01 sec
+        Start  40: emr.integration_context_linux_exact_reference
+Could not find executable /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-integration-context-reference
+Looked in the following places:
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Release/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Release/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Debug/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Debug/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/MinSizeRel/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/MinSizeRel/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/RelWithDebInfo/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/RelWithDebInfo/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Deployment/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Deployment/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Development/htmr-test-emr-integration-context-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Development/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Release/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Release/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Debug/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Debug/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/MinSizeRel/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/MinSizeRel/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/RelWithDebInfo/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/RelWithDebInfo/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Deployment/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Deployment/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Development/htmr-test-emr-integration-context-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/Development/htmr-test-emr-integration-context-reference
+Unable to find executable: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-integration-context-reference
+ 86/116 Test  #40: emr.integration_context_linux_exact_reference ............***Not Run   0.00 sec
+        Start  43: emr.soma_exact_reference
+ 87/116 Test  #43: emr.soma_exact_reference .................................Subprocess aborted***Exception:   1.10 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  prepared SOMA fixture differs at joint 9
+
+        Start  45: emr.soma_matrix_exact_reference
+ 88/116 Test  #45: emr.soma_matrix_exact_reference ..........................Subprocess aborted***Exception:   1.10 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  prepared SOMA fixture differs at joint 1
+
+        Start  50: emr.matrix_projection_linux_exact_reference
+ 89/116 Test  #50: emr.matrix_projection_linux_exact_reference ..............***Failed    0.00 sec
+nonorthogonal rotation input requires HTMR_EMR_NUMPY_LAPACK_LIBRARY
+
+        Start  51: emr.soma_projection_linux_exact_reference
+ 90/116 Test   #7: elastiqp.solvers .........................................   Passed    5.45 sec
+        Start  60: emr.dexterous_cost_rows_byte_exact_reference
+ 91/116 Test  #60: emr.dexterous_cost_rows_byte_exact_reference .............***Failed    0.01 sec
+fixture 0 first byte mismatch [9,0] got=0x400647184be9e493 expected=0x400647184be9e494
+12 reference cases, 11560 values; max abs=2.27374e-12, scaled=6.54649e-14
+0 finite difference cases, 0 derivatives; max abs=0, scaled=0
+byte-exact mode: mismatched_doubles=3029 / 11560
+
+        Start  66: emr.dexterous_sharpa_raw_byte_exact_reference
+ 92/116 Test  #66: emr.dexterous_sharpa_raw_byte_exact_reference ............***Failed    0.13 sec
+frame=0 encoded_iters=6008 pose_max_abs=3.97505e-07 merit_delta=0.0550778
+frame=1 encoded_iters=1006 pose_max_abs=2.50449e-07 merit_delta=0.0193202
+frame=2 encoded_iters=4004 pose_max_abs=1.66724e-07 merit_delta=0.00171605
+frame=3 encoded_iters=3008 pose_max_abs=1.62103e-07 merit_delta=0.00236044
+pose mismatched_doubles=108/112 max_abs=3.97505e-07
+selected_local mismatched_doubles=0/204 max_abs=0
+active mismatched_doubles=0/68 max_abs=0
+metrics mismatched_doubles=12/24 max_abs=0.0550778
+
+        Start  68: emr.dexterous_geometry_kernel_reference
+ 93/116 Test  #68: emr.dexterous_geometry_kernel_reference ..................***Failed    0.00 sec
+samples mismatch=0
+normals mismatch=0
+shape first difference got=-0x1.0eab2c413fbc4p-8 expected=0x1.0eab2c413fe68p-8
+shape mismatch=8
+original production kernels values=372 mismatch=8 max_abs=0.00826015
+
+        Start  69: emr.dexterous_geometry_kernel_byte_exact_reference
+ 94/116 Test  #69: emr.dexterous_geometry_kernel_byte_exact_reference .......***Failed    0.00 sec
+samples mismatch=0
+normals mismatch=0
+shape first difference got=0x1.05b3b42c2dda8p-8 expected=0x1.05b3b42c2da17p-8
+shape mismatch=238
+original production kernels values=372 mismatch=238 max_abs=0.00826015
+
+        Start  73: emr.runner_metadata_reference
+Could not find executable /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-runner
+Looked in the following places:
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-runner
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-runner
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-runner
+Unable to find executable: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-runner
+ 95/116 Test  #73: emr.runner_metadata_reference ............................***Not Run   0.00 sec
+        Start  74: emr.batch_contract
+Could not find executable /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-batch
+Looked in the following places:
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-batch
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-batch
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-batch
+Unable to find executable: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-batch
+ 96/116 Test  #74: emr.batch_contract .......................................***Not Run   0.00 sec
+        Start  75: emr.sanity_linux_exact_reference
+Could not find executable /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-sanity
+Looked in the following places:
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-sanity
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-sanity
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-sanity
+Unable to find executable: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-sanity
+ 97/116 Test  #75: emr.sanity_linux_exact_reference .........................***Not Run   0.00 sec
+        Start  76: emr.cli_options
+Could not find executable /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-cli-options
+Looked in the following places:
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-cli-options
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-cli-options
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-cli-options
+Unable to find executable: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-cli-options
+ 98/116 Test  #76: emr.cli_options ..........................................***Not Run   0.00 sec
+        Start  77: emr.cli_help
+Could not find executable /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-emr-retarget
+Looked in the following places:
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-emr-retarget
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-emr-retarget
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-emr-retarget
+Unable to find executable: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-emr-retarget
+ 99/116 Test  #77: emr.cli_help .............................................***Not Run   0.00 sec
+        Start  78: emr.cli_prepared_soma_pipeline
+100/116 Test  #78: emr.cli_prepared_soma_pipeline ...........................***Failed    0.02 sec
+CMake Error at /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/test_cli_run.cmake:9 (message):
+  native CLI failed:
+
+  No such file or directory
+
+
+
+
+        Start  82: emr.velocity_reference_linux_exact_reference
+Could not find executable /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-velocity-reference
+Looked in the following places:
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-velocity-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-velocity-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-velocity-reference
+Unable to find executable: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-velocity-reference
+101/116 Test  #82: emr.velocity_reference_linux_exact_reference .............***Not Run   0.00 sec
+        Start  85: emr.no_slip_linux_exact_reference
+Could not find executable /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-no-slip-reference
+Looked in the following places:
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-no-slip-reference
+/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Release/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Debug/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/MinSizeRel/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/RelWithDebInfo/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Deployment/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-no-slip-reference
+home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/Development/htmr-test-emr-no-slip-reference
+Unable to find executable: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/locomotion/htmr-test-emr-no-slip-reference
+102/116 Test  #85: emr.no_slip_linux_exact_reference ........................***Not Run   0.00 sec
+        Start  86: emr.capsule_g1-100_linux_exact_reference
+103/116 Test  #86: emr.capsule_g1-100_linux_exact_reference .................   Passed    0.02 sec
+        Start  87: emr.capsule_dance-100_linux_exact_reference
+104/116 Test  #87: emr.capsule_dance-100_linux_exact_reference ..............   Passed    0.03 sec
+        Start  88: emr.capsule_capsule-shape-all-1_linux_exact_reference
+105/116 Test  #88: emr.capsule_capsule-shape-all-1_linux_exact_reference ....   Passed    0.01 sec
+        Start  89: emr.capsule_capsule-shape-all-5_linux_exact_reference
+106/116 Test  #89: emr.capsule_capsule-shape-all-5_linux_exact_reference ....   Passed    0.01 sec
+        Start  90: emr.capsule_capsule-shape-all-31_linux_exact_reference
+107/116 Test  #90: emr.capsule_capsule-shape-all-31_linux_exact_reference ...   Passed    0.02 sec
+        Start  91: emr.capsule_capsule-keep-1_linux_exact_reference
+108/116 Test  #91: emr.capsule_capsule-keep-1_linux_exact_reference .........   Passed    0.01 sec
+        Start 103: emr.collision_activity_linux_exact_reference
+109/116 Test #103: emr.collision_activity_linux_exact_reference .............   Passed    0.00 sec
+        Start 105: emr.smoothing_exact_reference
+110/116 Test  #51: emr.soma_projection_linux_exact_reference ................Subprocess aborted***Exception:   1.10 sec
+terminate called after throwing an instance of 'std::invalid_argument'
+  what():  nonorthogonal rotation input requires HTMR_EMR_NUMPY_LAPACK_LIBRARY
+
+        Start 107: emr.arms_exact_reference
+111/116 Test #105: emr.smoothing_exact_reference ............................Subprocess aborted***Exception:   1.38 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  smoothing strict reference
+
+        Start 109: emr.targets_exact_reference
+112/116 Test #107: emr.arms_exact_reference .................................Subprocess aborted***Exception:   2.04 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  arm exact reference
+
+        Start 110: emr.targets_linux_exact_reference
+113/116 Test #109: emr.targets_exact_reference ..............................Subprocess aborted***Exception:   2.04 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  target reference mismatch at double 27
+
+        Start 113: emr.sphere_collision_exact_reference
+114/116 Test #113: emr.sphere_collision_exact_reference .....................***Failed    0.58 sec
+{"scalars":316716,"bytes":2533728,"different_scalars":8058,"different_bytes":13750,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":3.552713678800501e-15,"first_mismatch":{"location":"small/spheres/case=0/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"mode":"exact","cases":27,"row_max_abs":3.552713678800501e-15,"case_reports":[{"scalars":777,"bytes":6216,"different_scalars":531,"different_bytes":760,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":8.881784197001252e-16,"first_mismatch":{"location":"small/spheres/case=0/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/spheres/case=0"},{"scalars":777,"bytes":6216,"different_scalars":639,"different_bytes":1065,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"small/spheres/case=1/h/0","actual_bits":"0x401537e3e73e9dc6","expected_bits":"0x401537e3e73e9dc8","actual_hexfloat":"0x1.537e3e73e9dc6p+2","expected_hexfloat":"0x1.537e3e73e9dc8p+2"},"case":"small/spheres/case=1"},{"scalars":259,"bytes":2072,"different_scalars":172,"different_bytes":232,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.655881129255542e-18,"first_mismatch":{"location":"small/spheres/case=2/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/spheres/case=2"},{"scalars":259,"bytes":2072,"different_scalars":173,"different_bytes":254,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.440892098500626e-16,"first_mismatch":{"location":"small/spheres/case=3/h/0","actual_bits":"0xbff913b228f65ed9","expected_bits":"0xbff913b228f65edb","actual_hexfloat":"-0x1.913b228f65ed9p+0","expected_hexfloat":"-0x1.913b228f65edbp+0"},"case":"small/spheres/case=3"},{"scalars":296,"bytes":2368,"different_scalars":167,"different_bytes":248,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.3877787807814457e-17,"first_mismatch":{"location":"small/links/case=4/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=4"},{"scalars":296,"bytes":2368,"different_scalars":207,"different_bytes":342,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"small/links/case=5/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=5"},{"scalars":185,"bytes":1480,"different_scalars":102,"different_bytes":142,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.655881129255542e-18,"first_mismatch":{"location":"small/links/case=6/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=6"},{"scalars":185,"bytes":1480,"different_scalars":104,"different_bytes":155,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.718447854656915e-16,"first_mismatch":{"location":"small/links/case=7/h/0","actual_bits":"0x0000000000000000","expected_bits":"0xbcc1000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x1.1p-51"},"case":"small/links/case=7"},{"scalars":444,"bytes":3552,"different_scalars":300,"different_bytes":449,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.3877787807814457e-17,"first_mismatch":{"location":"small/links/case=8/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=8"},{"scalars":444,"bytes":3552,"different_scalars":349,"different_bytes":564,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"small/links/case=9/h/0","actual_bits":"0x0000000000000000","expected_bits":"0xbcc1000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x1.1p-51"},"case":"small/links/case=9"},{"scalars":518,"bytes":4144,"different_scalars":398,"different_bytes":597,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.3903930493641775e-17,"first_mismatch":{"location":"small/links/case=10/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=10"},{"scalars":518,"bytes":4144,"different_scalars":423,"different_bytes":649,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.7763568394002505e-15,"first_mismatch":{"location":"small/links/case=11/h/0","actual_bits":"0xbff913b228f65ed9","expected_bits":"0xbff913b228f65edb","actual_hexfloat":"-0x1.913b228f65ed9p+0","expected_hexfloat":"-0x1.913b228f65edbp+0"},"case":"small/links/case=11"},{"scalars":296,"bytes":2368,"different_scalars":167,"different_bytes":248,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.3877787807814457e-17,"first_mismatch":{"location":"small/links/case=12/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"small/links/case=12"},{"scalars":296,"bytes":2368,"different_scalars":207,"different_bytes":342,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"small/links/case=13/h/0","actual_bits":"0xbff913b228f65ed9","expected_bits":"0xbff913b228f65edb","actual_hexfloat":"-0x1.913b228f65ed9p+0","expected_hexfloat":"-0x1.913b228f65edbp+0"},"case":"small/links/case=13"},{"scalars":51222,"bytes":409776,"different_scalars":264,"different_bytes":583,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":7.337459912304089e-17,"first_mismatch":{"location":"g1/spheres/case=14/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/spheres/case=14"},{"scalars":51222,"bytes":409776,"different_scalars":250,"different_bytes":562,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.346921010144755e-16,"first_mismatch":{"location":"g1/spheres/case=15/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/spheres/case=15"},{"scalars":51222,"bytes":409776,"different_scalars":255,"different_bytes":644,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":5.551055992626134e-17,"first_mismatch":{"location":"g1/links/case=16/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/links/case=16"},{"scalars":51222,"bytes":409776,"different_scalars":210,"different_bytes":562,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.429174755935112e-16,"first_mismatch":{"location":"g1/links/case=17/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/links/case=17"},{"scalars":51518,"bytes":412144,"different_scalars":521,"different_bytes":1235,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":5.551055992626134e-17,"first_mismatch":{"location":"g1/links/case=18/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/links/case=18"},{"scalars":51518,"bytes":412144,"different_scalars":475,"different_bytes":1102,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.429174755935112e-16,"first_mismatch":{"location":"g1/links/case=19/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"g1/links/case=19"},{"scalars":1187,"bytes":9496,"different_scalars":839,"different_bytes":1178,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":3.552713678800501e-15,"first_mismatch":{"location":"fixed/spheres/case=20/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"fixed/spheres/case=20"},{"scalars":1187,"bytes":9496,"different_scalars":954,"different_bytes":1345,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":2.6645352591003757e-15,"first_mismatch":{"location":"fixed/spheres/case=21/h/0","actual_bits":"0x401537e3e73e9dc6","expected_bits":"0x401537e3e73e9dc8","actual_hexfloat":"0x1.537e3e73e9dc6p+2","expected_hexfloat":"0x1.537e3e73e9dc8p+2"},"case":"fixed/spheres/case=21"},{"scalars":299,"bytes":2392,"different_scalars":172,"different_bytes":232,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.655881129255542e-18,"first_mismatch":{"location":"fixed/spheres/case=22/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"fixed/spheres/case=22"},{"scalars":299,"bytes":2392,"different_scalars":173,"different_bytes":254,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":4.440892098500626e-16,"first_mismatch":{"location":"fixed/spheres/case=23/h/0","actual_bits":"0xbff913b228f65ed9","expected_bits":"0xbff913b228f65edb","actual_hexfloat":"-0x1.913b228f65ed9p+0","expected_hexfloat":"-0x1.913b228f65edbp+0"},"case":"fixed/spheres/case=23"},{"scalars":53,"bytes":424,"different_scalars":1,"different_bytes":1,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":{"location":"dense/links/case=24/G/0,4","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"dense/links/case=24"},{"scalars":127,"bytes":1016,"different_scalars":3,"different_bytes":3,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":{"location":"dense/links/case=25/G/0,4","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"dense/links/case=25"},{"scalars":90,"bytes":720,"different_scalars":2,"different_bytes":2,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":{"location":"dense/spheres/case=26/G/0,4","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"},"case":"dense/spheres/case=26"}],"fields":{"G":{"scalars":9100,"bytes":72800,"different_scalars":8029,"different_bytes":13719,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":1.623083081094414e-16,"first_mismatch":{"location":"small/spheres/case=0/G/0,0","actual_bits":"0x0000000000000000","expected_bits":"0x8000000000000000","actual_hexfloat":"0x0p+0","expected_hexfloat":"-0x0p+0"}},"h":{"scalars":260,"bytes":2080,"different_scalars":29,"different_bytes":31,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":3.552713678800501e-15,"first_mismatch":{"location":"small/spheres/case=0/h/13","actual_bits":"0x40083fbc7a27e7bb","expected_bits":"0x40083fbc7a27e7b9","actual_hexfloat":"0x1.83fbc7a27e7bbp+1","expected_hexfloat":"0x1.83fbc7a27e7b9p+1"}},"pair_margin":{"scalars":150190,"bytes":1201520,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null},"pair_tolerance":{"scalars":150190,"bytes":1201520,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null},"penalty":{"scalars":260,"bytes":2080,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null},"sphere_center":{"scalars":5037,"bytes":40296,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null},"sphere_radius":{"scalars":1679,"bytes":13432,"different_scalars":0,"different_bytes":0,"nonfinite_actual":0,"nonfinite_expected":0,"max_abs":0.0,"first_mismatch":null}},"passed":false}
+
+        Start 115: emr.kinematics_frax_exact_reference
+115/116 Test #115: emr.kinematics_frax_exact_reference ......................***Failed    0.02 sec
+first mismatch case=0 link=left_shoulder_pitch_link value=3391
+cases=100 compared=655400 byte_mismatches=785 max_abs=1.11022e-16
+
+116/116 Test #110: emr.targets_linux_exact_reference ........................Subprocess aborted***Exception:   2.04 sec
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  target reference mismatch at double 2
+
+
+78% tests passed, 25 tests failed out of 116
+
+Label Time Summary:
+acceptance    =   0.58 sec*proc (1 test)
+exact         =   0.58 sec*proc (1 test)
+
+Total Test time (real) =  10.16 sec
+
+The following tests FAILED:
+	 19 - emr.primitives_exact_reference (Failed)
+	 22 - emr.qp_jax_reference (Failed)
+	 40 - emr.integration_context_linux_exact_reference (Not Run)
+	 43 - emr.soma_exact_reference (Subprocess aborted)
+	 45 - emr.soma_matrix_exact_reference (Subprocess aborted)
+	 50 - emr.matrix_projection_linux_exact_reference (Failed)
+	 51 - emr.soma_projection_linux_exact_reference (Subprocess aborted)
+	 60 - emr.dexterous_cost_rows_byte_exact_reference (Failed)
+	 66 - emr.dexterous_sharpa_raw_byte_exact_reference (Failed)
+	 68 - emr.dexterous_geometry_kernel_reference (Failed)
+	 69 - emr.dexterous_geometry_kernel_byte_exact_reference (Failed)
+	 73 - emr.runner_metadata_reference (Not Run)
+	 74 - emr.batch_contract (Not Run)
+	 75 - emr.sanity_linux_exact_reference (Not Run)
+	 76 - emr.cli_options (Not Run)
+	 77 - emr.cli_help (Not Run)
+	 78 - emr.cli_prepared_soma_pipeline (Failed)
+	 82 - emr.velocity_reference_linux_exact_reference (Not Run)
+	 85 - emr.no_slip_linux_exact_reference (Not Run)
+	105 - emr.smoothing_exact_reference (Subprocess aborted)
+	107 - emr.arms_exact_reference (Subprocess aborted)
+	109 - emr.targets_exact_reference (Subprocess aborted)
+	110 - emr.targets_linux_exact_reference (Subprocess aborted)
+	113 - emr.sphere_collision_exact_reference (Failed)
+	115 - emr.kinematics_frax_exact_reference (Failed)
+Errors while running CTest

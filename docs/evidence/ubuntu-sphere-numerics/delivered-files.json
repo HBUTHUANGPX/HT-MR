@@ -1,0 +1,5 @@
+{
+  "native/emr/locomotion/sphere_collision.cpp": "1c39c47602181bdce83bd1cfc0554f4db6a8e2ee2e0475c7be17009083bdeac6",
+  "native/emr/locomotion/test_sphere_collision.cpp": "db9fffbbbd675dc45027aed3c85fb46eab16881a0f18ef8c576ea7a62cf6f4b6",
+  "native/emr/locomotion/fixtures/sphere-collision-compiled-rows.json": "6d2940adce6afa76388544d369105eee2b239a1ad701c280dc8e931f03874d71"
+}

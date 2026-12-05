@@ -1,0 +1,40 @@
+30 16 P=0 c=7 cost=0
+31 16 P=0 c=7 cost=0
+32 16 P=0 c=5 cost=0
+33 16 P=0 c=5 cost=0
+34 16 P=0 c=10 cost=0
+35 16 P=0 c=5 cost=0
+36 16 P=0 c=7 cost=0
+37 16 P=0 c=10 cost=0
+38 16 P=0 c=8 cost=0
+39 16 P=0 c=5 cost=0
+40 16 P=0 c=13 cost=0
+41 16 P=0 c=7 cost=0
+42 16 P=0 c=9 cost=0
+43 16 P=0 c=10 cost=0
+44 16 P=0 c=5 cost=0
+45 16 P=0 c=9 cost=0
+46 16 P=0 c=8 cost=0
+47 16 P=0 c=7 cost=0
+48 16 P=0 c=11 cost=0
+49 16 P=0 c=10 cost=0
+50 16 P=0 c=11 cost=0
+51 16 P=0 c=10 cost=0
+52 16 P=0 c=13 cost=0
+53 16 P=0 c=10 cost=0
+54 16 P=0 c=8 cost=0
+55 16 P=0 c=10 cost=0
+56 16 P=0 c=9 cost=0
+57 16 P=0 c=8 cost=0
+58 16 P=0 c=10 cost=0
+59 16 P=0 c=10 cost=0
+60 16 P=0 c=6 cost=0
+61 16 P=0 c=10 cost=0
+62 16 P=0 c=7 cost=0
+63 16 P=0 c=11 cost=0
+64 16 P=0 c=11 cost=0
+65 16 P=0 c=8 cost=0
+79 16 P=0 c=6 cost=0
+part=0 values=252544 different=0
+part=1 values=7680 different=316
+part=2 values=256 different=0

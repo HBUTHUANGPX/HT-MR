@@ -1,0 +1,15 @@
+{
+  "source": "/home/ubuntu/anaconda3/envs/gmr/lib/python3.10/site-packages/smplx",
+  "frozen_copy": "/home/ubuntu/HPX_LOCO_2/htmr-deps/lafan-smplx-gmr",
+  "reported_version": "0.1.28",
+  "reason": "Unmodified GMR-installed package has SMPLH num_betas=16 default required by pinned converter; PyPI-style main CPU package uses inherited 10 and fails 26-vs-20 einsum. No package source edited.",
+  "sha256": {
+    "lbs.py": "022db086f3eaf7e09226b6e7f6a78dcb97ed20bfa4b806b53e60a9656f4ae251",
+    "body_models.py": "1f394b22bd7da6bc7dd2abb2186884d4c233299532aeb0693ab5f9ff40563f8d",
+    "__init__.py": "c45c111b7736fe9f00b6b6ec7d1ced44ccd0ad2838cc57012d80d8b7080a9786",
+    "joint_names.py": "1515994aaf8fb2539f8c1059bfd7c08e623d5d4f6921223ce3d6c2a482bcbb8c",
+    "vertex_joint_selector.py": "eaaece55db32a0c415aaa1ff7b4c13da751fe265c513a2e945cee2279f55178e",
+    "utils.py": "310cb0da8a5e886af1d8f69b163fe2440134acb318ab287a4f13c96c06c96b39",
+    "vertex_ids.py": "1fa22bcbdb89eec7640224b70140a1e9404baf078fa8667f9e0118026b4276be"
+  }
+}

@@ -1,0 +1,1602 @@
+[
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/body.npz",
+    "bytes": 378900,
+    "sha256": "316acefefae4d1b041153c3745299a20dbfb1d96ccc8447a4a7e33f7cfef8582"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/native-cold.strace",
+    "bytes": 79132,
+    "sha256": "44a0d961a4c7548a22cc5ffb600600bacb3bed01bab1b691526c3c29e8000c42"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/output/dataset.npz",
+    "bytes": 3316340,
+    "sha256": "0e6b00dc805ff4aedaf3af37ac130109b4b6bffa1595a960c794a9d81cc11fa8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/output/motion.npz",
+    "bytes": 5131,
+    "sha256": "6d43ed959a2195376b08c25043e07fe75cb5d5f05b02f3d2bbee2eccad9a545b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/output/result.npz",
+    "bytes": 4587,
+    "sha256": "5804310d77fc32376a90d30070412faba0cadbdb53ef076cb0faf9e2bb33902e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/output/track.npz",
+    "bytes": 1091,
+    "sha256": "329b7905d8cc7b75ee594b62ead4d759a08ee6400e1a8a3e8247bdcdcbff5d26"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/output/train/checkpoint-final.pt",
+    "bytes": 1526308,
+    "sha256": "d22b92bc42f18ab170e46b60ea267432e24d231a3f1e13d3720d04ee017d6e3f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/output/train/checkpoint-latest.pt",
+    "bytes": 1526494,
+    "sha256": "63595044f80fcdcf57ce76ff1f4db746bd15832ce7827e180bcf96e63959b3e0"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/output/train/correspondence_slots_final.npz",
+    "bytes": 60000,
+    "sha256": "e054130940036fbe835f99491ff365e7596247e261fc6269bcd82f22f5255ff2"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/output/train/correspondence_slots_latest.npz",
+    "bytes": 59800,
+    "sha256": "a31691ebebabf7d3f763b24e422de67e8b2f6514a0c14b30e39e071f260f138c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/output/viewer/racket_correspondence_analysis.npz",
+    "bytes": 4986,
+    "sha256": "fd352df37223b4e7e4847d8c6dfac318ef001c197e5efda2b2193424c6158ee8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/racket.npz",
+    "bytes": 1386,
+    "sha256": "0fdf431837a3ca66738cc499fbe33cf43af595b5c2db211415ce19959cb6b2d8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/raw.npz",
+    "bytes": 10092,
+    "sha256": "003945dbfd625b0cafbe5e15f1d704f4b53bed5d6dac10588614469b1216452f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/reference/dataset.npz",
+    "bytes": 3316377,
+    "sha256": "0462add3a2a32a028f591ac3c16a0e0548a6e33f8ed31b1ab108aae291358bc4"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/reference/motion.npz",
+    "bytes": 5131,
+    "sha256": "42e0e40b0cd527725d82a71d7990c0b772029cb9c72837fc9c95443cda406a27"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/reference/result.npz",
+    "bytes": 4666,
+    "sha256": "0ba0e960e83c317c19502cb5f58b56815c08d89fa6f0c46e5979c19c1f7f483a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/reference/track.npz",
+    "bytes": 1091,
+    "sha256": "f16dd1aa75ae22da318ef6ef534c4e44928ae30a75a4d58302a4ec3adf0bdbc4"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/reference/train/checkpoint-final.pt",
+    "bytes": 1534709,
+    "sha256": "e5c35d5322a287b1a94d71d8f4a2b0fcb45a95964c99eafd22098667d0cb733a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/reference/train/checkpoint-latest.pt",
+    "bytes": 1534805,
+    "sha256": "020e948ad5cf1bb7a92f7e17ce8b848eec61da817c4588cd11f5ce0036b44960"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/reference/train/correspondence_slots_final.npz",
+    "bytes": 60000,
+    "sha256": "a7261b3f8af22771208f8181d91195fcc3670b5a94b4396c0b81c70dbba7c778"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/reference/train/correspondence_slots_latest.npz",
+    "bytes": 59800,
+    "sha256": "f822d2078e50484b3a3321a522f946c0550494cd1334f6873f30ae364cad6492"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/reference/viewer/racket_correspondence_analysis.npz",
+    "bytes": 4986,
+    "sha256": "510ac0538ddbdc26c6b2525dc3a4e2fe412bb3eb7d310f2af6559f96f4ec33de"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/track.npz",
+    "bytes": 1654,
+    "sha256": "10941d5ce3106651c3fc6a6f7de9e9b45d5a831f367a65087fd7a68a3c59137c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/0/body.npz",
+    "bytes": 23354,
+    "sha256": "4d99ecfa56c0cb472410f2a41441404ea46b44d62a271b88f8571959bd30d663"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/0/expected_body.npz",
+    "bytes": 12266,
+    "sha256": "f6f5b233c3fe695e8449c083a62acd366f60fe0cc65b34fe8876e86da56ac050"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/0/expected_racket.npz",
+    "bytes": 2328,
+    "sha256": "fe4886f047b2e4509bcc279fd91e8ddaa4895d2ae3fc1048ee1b2fda0ec5ee70"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/0/racket.npz",
+    "bytes": 3250,
+    "sha256": "827e8af122824abd97ef29f0f6de0a7a5b986ae9b6d211383f9959d8727c1677"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/1/body.npz",
+    "bytes": 23944,
+    "sha256": "58af34b7d6ecc638dcae47f7d4f5dccdabaf3013fbdb7c0446df5456e1cfc658"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/1/expected_body.npz",
+    "bytes": 7284,
+    "sha256": "e758ffae455cb4479b447ac96e8e3ff855fe4075527f03e2bf4b213d2e70f623"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/1/expected_racket.npz",
+    "bytes": 1822,
+    "sha256": "974ff69a99b8b38f7382734b4ada0fd700238426e6c1b09e8611a8e680f74a33"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/1/racket.npz",
+    "bytes": 3250,
+    "sha256": "ea9daa7f68201fae858ede1f6fa77c367b84a0e77f2c3b28915f783a9dace224"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/2/body.npz",
+    "bytes": 23354,
+    "sha256": "3b9b932f59178b66d74edb5efccf110b25a0b3a99c1ffa56a2e7c40a65c41727"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/2/expected_body.npz",
+    "bytes": 4763,
+    "sha256": "35ca5be68c7bb6edfe34c0e316291ed3659ce633c89709945ea02c41f13e3370"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/2/expected_racket.npz",
+    "bytes": 1565,
+    "sha256": "1150b5277289d3887a10624e3009d2135c277abbdffbce9dc94661807fee7b13"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/2/racket.npz",
+    "bytes": 3250,
+    "sha256": "1fc9a421320b5649d93df378add5c658c216d138eacd34f60a55db3f5f2348b6"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/3/body.npz",
+    "bytes": 23944,
+    "sha256": "1300d69b1b473c24ff38ffd949efc26522d9d5573132c3962cdd4233f71cc816"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/3/expected_body.npz",
+    "bytes": 5427,
+    "sha256": "4ad176700d8933edc15b0a7c7a9fd07b578dba00da9ae9fbd53444602f48bafd"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/3/expected_racket.npz",
+    "bytes": 1634,
+    "sha256": "70373bd282372f95aa3e732242a9e4be372496692b7570f8238eb2059864cf16"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/3/racket.npz",
+    "bytes": 3250,
+    "sha256": "6755b3570b0373851711ac14df03986a7cadf3a67f10a6be7113e6744dd40c25"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/4/body.npz",
+    "bytes": 23354,
+    "sha256": "907cbfb762d98fc162bf82f241d5694408e7cdfd72c08d65e0e59afbf0be53c8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/4/expected_body.npz",
+    "bytes": 7246,
+    "sha256": "e8b205655e8e6a6ce25f0860cf019902a15b2de1764e2c80afb1ddc4966d027d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/4/expected_racket.npz",
+    "bytes": 1824,
+    "sha256": "8bd399b39a4092151370612de7427686e0545ed5588981dbaa0e0f5fcfedc260"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/4/racket.npz",
+    "bytes": 3250,
+    "sha256": "e5126a24c6edbad69951085b432fb6edcf158f6a4ac6d6d1e36201bc5915d8a7"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/5/body.npz",
+    "bytes": 23944,
+    "sha256": "1082c49536f12f6711ae107387ce05d69a2ab51656fef20f1300f469e82d6568"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/5/racket.npz",
+    "bytes": 3250,
+    "sha256": "ccbcc96e814d803b6dd83e8d83de5f427bbbe4b5583ac762507c768ac8acbd74"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/6/body.npz",
+    "bytes": 23761,
+    "sha256": "a414878281dcb7b73ab85545bcf5085343a53b7dacf64edec4faf1429ceffacf"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/6/expected_body.npz",
+    "bytes": 7261,
+    "sha256": "982ad761874222e42c513d78005d423acfb4d8cba73fb1a3e6fb598490bf4c26"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/6/expected_racket.npz",
+    "bytes": 1828,
+    "sha256": "d5e0b467fd1d492cdf79fea7a55968c4f330605d659b6300bd7f17a2b225810e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/6/racket.npz",
+    "bytes": 3250,
+    "sha256": "8e8e38b5defff48df7aa597d2c9cc43d4eefdd7676054b428cc24425873e0dc3"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/7/body.npz",
+    "bytes": 23922,
+    "sha256": "70bc6a16f1d65ca0670114495d5e31ac9409b94e1922c0e637f122fb16530109"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/7/expected_body.npz",
+    "bytes": 7287,
+    "sha256": "ee876ac1667176441b5d1b212480999b6f3a9789916f47140d4dee3805d155e1"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/7/expected_racket.npz",
+    "bytes": 1824,
+    "sha256": "bc58a5d065d31cfe41ebfc0e9bbd413beaa500e0ce2b2335fff09bc562f4356c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/7/racket.npz",
+    "bytes": 3250,
+    "sha256": "0b81557e712f66a51e88812c64c88a1b6d2126878a90d7d3a23716c001a34d04"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/8/body.npz",
+    "bytes": 23602,
+    "sha256": "e8b8404672f74780388dbdad341bf40c7078c9f54e9be767413832b0594955f0"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/8/expected_body.npz",
+    "bytes": 7243,
+    "sha256": "89d8471d782d9355025a83590e710b0002497d29304bc540fb3f999b84dac3d3"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/8/expected_racket.npz",
+    "bytes": 1827,
+    "sha256": "86d8728e9447ff6448daeb8e0362d5228e9ce91737132908189caa1f171a23da"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/8/racket.npz",
+    "bytes": 3250,
+    "sha256": "f791d467779f76cfa54f4f58c771e8abcb7db73d67d3f02261214485758c2a1b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/9/body.npz",
+    "bytes": 23944,
+    "sha256": "739a5561b466f0e3a3a753775ab2935deb42bf003a05acfa57f8205e51567105"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/9/expected_body.npz",
+    "bytes": 7308,
+    "sha256": "86b52bca0d0ddd197d048803ece088c0cbbd5acb25ca48521f6f49b54153ed4b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/9/expected_racket.npz",
+    "bytes": 1831,
+    "sha256": "88bc1f1a4f975d295330c6d5d24274706b24afcd76cedc6b0744515b9591dd70"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-prepare/9/racket.npz",
+    "bytes": 3250,
+    "sha256": "d921debaa9a28a28c96fa2a1fe77c23090d75bc92e3d1ab7df6afc80f4200196"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smpl_0.npz",
+    "bytes": 144894,
+    "sha256": "128f5d63ddd48c4b76edd48da232f3a38214dddc8c6e3b0687c4d75a1fa829be"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smpl_0_expected.npz",
+    "bytes": 144924,
+    "sha256": "2710892f555827432f211acff17b6475a353b856804bcd13e2132f60a5666050"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smpl_1.npz",
+    "bytes": 144955,
+    "sha256": "0c4cd7f5b0d3ab500152968134e6c8f9dd0d79b8645128a40acd518b4a85e624"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smpl_1_expected.npz",
+    "bytes": 144985,
+    "sha256": "cae72c77b4d9c9e65abdac18dd9c2de78e26daed576b6adedc94845090fbcfd4"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smpl_2.npz",
+    "bytes": 144705,
+    "sha256": "ace31bcc62a06b3a67b7d4b735f39dfce0b101defb59ccc620173cd733b0a2dd"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smpl_2_expected.npz",
+    "bytes": 144735,
+    "sha256": "0635f98f0a429f6c4ffe3179083cadddeb1ce8d2d2ca977f533ffca864ca3406"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smpl_3.npz",
+    "bytes": 144845,
+    "sha256": "490f75e1f0501ad0fae15f5512aa8a58a0789bd4f7a039ff5c156ec4cdfefd93"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smpl_3_expected.npz",
+    "bytes": 144875,
+    "sha256": "03ebfb6c83cbf698c124200fcea5c2f411fe7ea3d9aa0ab4746fb07dca448239"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smplx_0.npz",
+    "bytes": 241651,
+    "sha256": "4911579c953dc339d85888610c0ad462401f1a403be1ebfe5c33b4347baf975a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smplx_0_expected.npz",
+    "bytes": 241681,
+    "sha256": "2d077fac3cfa862805212645697bad997dfa745a430d98e1575adac6b4debb22"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smplx_1.npz",
+    "bytes": 241245,
+    "sha256": "008e7f0497d443a641b7299897c866731febb577908b21b652feb7379465d297"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smplx_1_expected.npz",
+    "bytes": 241275,
+    "sha256": "191a035d2ada5128d1c5c69796633f252ae75d23abd500e2d224b0bb16a745d6"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smplx_2.npz",
+    "bytes": 241005,
+    "sha256": "fb1ee44973375fd41a0b33ca745ce92b047684b425265edff6f333c0b88b3f62"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smplx_2_expected.npz",
+    "bytes": 241035,
+    "sha256": "0debec5918c27c21001c1a7c745ad03ad57f8ce85f1b129e7b39faf51f2c86d3"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smplx_3.npz",
+    "bytes": 240742,
+    "sha256": "7aff1b5a065a56d8ff0a94d36e7b2fc02c4150277d4ea8d57d1e912f76709c93"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-dataset/smplx_3_expected.npz",
+    "bytes": 240772,
+    "sha256": "6d0c2ad14ad65e49779bdd4c8107a6d9fd4cea3aa6c686e6e1833eefa9f0f276"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-fk/smplx_1_False_input.npz",
+    "bytes": 1062,
+    "sha256": "edefdfcea315580f71a47baa0b00fc859b3e3d4ae50148131f80291590384336"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-fk/smplx_1_False_native.npz",
+    "bytes": 127738,
+    "sha256": "5093b863d5eb44d635893b3eecb261f45a7e082f23430ef80922ffe05f687563"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-fk/smplx_1_True_input.npz",
+    "bytes": 1062,
+    "sha256": "3fda5e74fcc8bc77e827910a17688c26810461d36c2461b465bb5e37fa10988f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-fk/smplx_1_True_native.npz",
+    "bytes": 127738,
+    "sha256": "e772739e534484259316fa7fd4ee5aeb2d3131727130adc5aab50b091f493a58"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-family-fk/smplx_3_False_input.npz",
+    "bytes": 1694,
+    "sha256": "a01d0974c674146e4138d813f2c85f120dca9c243037c2a0629f06dd537fb909"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-g1/cpp_core_native.npz",
+    "bytes": 538639,
+    "sha256": "b97e4cf93113001c82d2b453e8fdee1865184eecefcf75562e667d4706122dbe"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-g1/cpp_core_reference.npz",
+    "bytes": 538721,
+    "sha256": "4182ec1afe0a3eaa7ad296e11e22dda1cd5922b68aa357a005756ef3e694c76d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-g1/cpp_native.npz",
+    "bytes": 538639,
+    "sha256": "b97e4cf93113001c82d2b453e8fdee1865184eecefcf75562e667d4706122dbe"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-g1/cpp_reference.npz",
+    "bytes": 538721,
+    "sha256": "4182ec1afe0a3eaa7ad296e11e22dda1cd5922b68aa357a005756ef3e694c76d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-g1/result.npz",
+    "bytes": 538639,
+    "sha256": "b97e4cf93113001c82d2b453e8fdee1865184eecefcf75562e667d4706122dbe"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/audit_cpp_core_native/mapping.npz",
+    "bytes": 382143,
+    "sha256": "2a0611b1ed50060a0c24cd4da26a34f99c699c6dccb2d6e1e89ac2378aec5d51"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/audit_cpp_core_reference/mapping.npz",
+    "bytes": 382173,
+    "sha256": "bf6e7cab180265a878a7827d73f3b39ab0cd1d602d4750c9583cce4fb0d267e4"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/audit_cpp_native/mapping.npz",
+    "bytes": 382143,
+    "sha256": "2a0611b1ed50060a0c24cd4da26a34f99c699c6dccb2d6e1e89ac2378aec5d51"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/audit_cpp_reference/mapping.npz",
+    "bytes": 382173,
+    "sha256": "bf6e7cab180265a878a7827d73f3b39ab0cd1d602d4750c9583cce4fb0d267e4"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/cpp_core_native.npz",
+    "bytes": 633623,
+    "sha256": "ac2868e3ca34e05737d96bdd5172d4e1a35ab0b7617c1e3a549579e6b8a62512"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/cpp_core_reference.npz",
+    "bytes": 633699,
+    "sha256": "a8f234e8e85d6618ee678531744b5f3ad4fb2b379cb838b1fa0852b9f426e55a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/cpp_native.npz",
+    "bytes": 633623,
+    "sha256": "ac2868e3ca34e05737d96bdd5172d4e1a35ab0b7617c1e3a549579e6b8a62512"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/cpp_reference.npz",
+    "bytes": 633699,
+    "sha256": "a8f234e8e85d6618ee678531744b5f3ad4fb2b379cb838b1fa0852b9f426e55a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/result.npz",
+    "bytes": 633623,
+    "sha256": "ac2868e3ca34e05737d96bdd5172d4e1a35ab0b7617c1e3a549579e6b8a62512"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/inputs/first.npz",
+    "bytes": 9420,
+    "sha256": "b41b1c6448ec9a731e4ef345656f9c70b7cd14c891db590808f6301a6708740a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/inputs/second.npz",
+    "bytes": 6060,
+    "sha256": "23ecb418b0566c7bf5ec1fe7a2da80766ac372089161d370c24007b3af1551e8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/output/unitree_g1/first_unitree_g1.npz",
+    "bytes": 4666,
+    "sha256": "7031150daa27fa15d41608542aa53062ba3bc987c15ede65dfa69e42d3739cdf"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/output/unitree_g1/second_unitree_g1.npz",
+    "bytes": 3995,
+    "sha256": "a4c0575a7bd7d96b1c7d1236067bdc3873f048abd2fcd6e32e9802f35fb390b0"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/reference/unitree_g1/first_unitree_g1.npz",
+    "bytes": 4748,
+    "sha256": "a2239ff056e2e97989b5aa731e2f1bca7399ff141952c339e869cc4fe8b42631"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/reference/unitree_g1/second_unitree_g1.npz",
+    "bytes": 4077,
+    "sha256": "5c3f7e6a085bd2223b8dcae3421f2c06b4ef0552e7bc2a309027421720886a3d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/inputs/first.npz",
+    "bytes": 9420,
+    "sha256": "b41b1c6448ec9a731e4ef345656f9c70b7cd14c891db590808f6301a6708740a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/inputs/fourth.npz",
+    "bytes": 4716,
+    "sha256": "775b4f134f4adcc5d44763a3afdec8b9c7ca026ad3c955a668534c8ce5204252"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/inputs/second.npz",
+    "bytes": 6060,
+    "sha256": "23ecb418b0566c7bf5ec1fe7a2da80766ac372089161d370c24007b3af1551e8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/inputs/third.npz",
+    "bytes": 7404,
+    "sha256": "6178c040379ff5f9cdc8a8aa4c994c1fa48c64be47fc45696c9012f3dbe77603"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/output/unitree_g1/first_unitree_g1.npz",
+    "bytes": 4665,
+    "sha256": "85e1737e20a80935d5f4f6774571acdd8ffe3dff68a67ac3a3695c0727b41efc"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/output/unitree_g1/fourth_unitree_g1.npz",
+    "bytes": 3729,
+    "sha256": "a41c4c14d1d2b08518171bea9c609b6cf1944e56e5863dcaced05270ae46111b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/output/unitree_g1/second_unitree_g1.npz",
+    "bytes": 3995,
+    "sha256": "66f66becd2a0bb384da05e35d1f37d00a4a015a94bd0d0d37a92b2d87326a203"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/output/unitree_g1/third_unitree_g1.npz",
+    "bytes": 4260,
+    "sha256": "d52afc823e4b25c3606e98b0a149b68a3c850ed18946dbee2f5a01f9ff3299db"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/reference/unitree_g1/first_unitree_g1.npz",
+    "bytes": 4747,
+    "sha256": "aa8df7f1156b1bc77b04ae1ff5a42851e6ccebc05956af08265f13ccecd8151b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/reference/unitree_g1/fourth_unitree_g1.npz",
+    "bytes": 3811,
+    "sha256": "b3f093e1f5f048d11e6839e3e39856fca5558809dc1d01477197565ea7c851fa"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/reference/unitree_g1/second_unitree_g1.npz",
+    "bytes": 4077,
+    "sha256": "635b7e4254b3421b01c46cac16e6cab1f419903c77263095378f94cc97a3280e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/reference/unitree_g1/third_unitree_g1.npz",
+    "bytes": 4342,
+    "sha256": "1bd286f6015e9dcf8364e6e6d45e23efa8351a6478b1d32d8eec9b6a2906119f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-dry-2/inputs/first.npz",
+    "bytes": 9420,
+    "sha256": "b41b1c6448ec9a731e4ef345656f9c70b7cd14c891db590808f6301a6708740a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-dry-2/inputs/second.npz",
+    "bytes": 6060,
+    "sha256": "23ecb418b0566c7bf5ec1fe7a2da80766ac372089161d370c24007b3af1551e8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke/output/dataset.npz",
+    "bytes": 3478676,
+    "sha256": "c59c2e16d545c140bf59fdb3c0f498725ae19fb5697536236f8e8edcef04d119"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke/output/train/checkpoint-final.pt",
+    "bytes": 21573301,
+    "sha256": "3e4782d51bebdbd6b4ed37953c70eeea7228f684ec6c9873585470bbefef77eb"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke/output/train/checkpoint-latest.pt",
+    "bytes": 21573397,
+    "sha256": "ea70fb6c60a03b6c601b038cb5e98b919d73cb17cd70f68af5bd3354c9da0309"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke/output/train/correspondence_slots_final.npz",
+    "bytes": 66341,
+    "sha256": "95611988c7680ae3f1410aca7e4fd1f2ae0982fc583542c4ab3346668d7dac08"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke/output/train/correspondence_slots_latest.npz",
+    "bytes": 66341,
+    "sha256": "95611988c7680ae3f1410aca7e4fd1f2ae0982fc583542c4ab3346668d7dac08"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/output/dataset.npz",
+    "bytes": 3478676,
+    "sha256": "49629894c91fdc8c187dc3b1189728376e9ee6ccfd6d095fa48bbdf15de6d57a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/output/result.npz",
+    "bytes": 12932,
+    "sha256": "55b5604829ffdba23d10d0ae3592bf524abae2efb52abf7bfd0ac6eb0e378596"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/output/train/checkpoint-final.pt",
+    "bytes": 21563351,
+    "sha256": "8f24d3bfdbe6c616a17807690b337af1463d91cd961fe96c18c8abd45a6f00a4"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/output/train/checkpoint-latest.pt",
+    "bytes": 21563537,
+    "sha256": "e980f4a2bd247f10d250339e15b610954766f95a9ede050219dcdc9830b0dac3"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/output/train/correspondence_slots_final.npz",
+    "bytes": 66341,
+    "sha256": "8d0be95a5fc78926d9fc768dee35c63d430fc22d08c35ba1d14160e8148e63da"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/output/train/correspondence_slots_latest.npz",
+    "bytes": 66341,
+    "sha256": "8d0be95a5fc78926d9fc768dee35c63d430fc22d08c35ba1d14160e8148e63da"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/reference/dataset.npz",
+    "bytes": 3478676,
+    "sha256": "c59c2e16d545c140bf59fdb3c0f498725ae19fb5697536236f8e8edcef04d119"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/reference/result.npz",
+    "bytes": 13014,
+    "sha256": "5311de7255b2643ac988647262db61b191b0017ec0aedff12b102656786e8d19"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/reference/train/checkpoint-final.pt",
+    "bytes": 21573301,
+    "sha256": "873e33f31cdb906ff4135d5bb5eabd0ce7bc828f62c5feb834f1914124484593"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/reference/train/checkpoint-latest.pt",
+    "bytes": 21573397,
+    "sha256": "ec8fe432b8e10ad5ed0b745ff1ccb52b2d2438d422b160e1e7a82a0a8e9c071c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/reference/train/correspondence_slots_final.npz",
+    "bytes": 66341,
+    "sha256": "95611988c7680ae3f1410aca7e4fd1f2ae0982fc583542c4ab3346668d7dac08"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-cold-smoke-with-tqdm/reference/train/correspondence_slots_latest.npz",
+    "bytes": 66341,
+    "sha256": "95611988c7680ae3f1410aca7e4fd1f2ae0982fc583542c4ab3346668d7dac08"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/0.npz",
+    "bytes": 12390,
+    "sha256": "2a3051bf6f07b508da08666a5830fb249586662e0a129023849419425219766e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/1.npz",
+    "bytes": 12294,
+    "sha256": "ca8bde29002463b0f3521981677189fe9fdd4f21a3be8a43aff94e4432467cce"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/11.npz",
+    "bytes": 264,
+    "sha256": "e3218a36f69a4ad507db651693367cc76d1d9a0a8447e27e3f7b7a1e8b6566c6"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/12.npz",
+    "bytes": 264,
+    "sha256": "e3218a36f69a4ad507db651693367cc76d1d9a0a8447e27e3f7b7a1e8b6566c6"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/13.npz",
+    "bytes": 264,
+    "sha256": "e3218a36f69a4ad507db651693367cc76d1d9a0a8447e27e3f7b7a1e8b6566c6"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/14.npz",
+    "bytes": 264,
+    "sha256": "e3218a36f69a4ad507db651693367cc76d1d9a0a8447e27e3f7b7a1e8b6566c6"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/2.npz",
+    "bytes": 12278,
+    "sha256": "89cd78ca113c7d586e1244617fb1b138b32751123d883ddcfda19d2e9cbfb912"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/3.npz",
+    "bytes": 12334,
+    "sha256": "b6403624c1a8a9bae8328696e6ff63f2e5f7014b6cc4a308bb4fa32e755872b8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/6.npz",
+    "bytes": 12390,
+    "sha256": "2a3051bf6f07b508da08666a5830fb249586662e0a129023849419425219766e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-collection/7.npz",
+    "bytes": 12390,
+    "sha256": "2a3051bf6f07b508da08666a5830fb249586662e0a129023849419425219766e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-joint-branches/all_joints.npz",
+    "bytes": 18282,
+    "sha256": "1627fdcc4d6247232726992f81967e923d124765f2ab931de08623e43549f34e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-joint-branches/explicit_types.npz",
+    "bytes": 18282,
+    "sha256": "1627fdcc4d6247232726992f81967e923d124765f2ab931de08623e43549f34e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-joint-branches/zero_axis.npz",
+    "bytes": 18282,
+    "sha256": "97a09208d3df43ae8cb963e7302cab5f2958e9819b041bb37c1b7e0b889779f8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-joint-branches/zero_quat.npz",
+    "bytes": 18282,
+    "sha256": "fdbee012d06a9b95e4697954cffd793aea39bccd42dfaf07507c18ad0568bb33"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/chunk1/result.npz",
+    "bytes": 12932,
+    "sha256": "55b5604829ffdba23d10d0ae3592bf524abae2efb52abf7bfd0ac6eb0e378596"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/chunk17/result.npz",
+    "bytes": 12932,
+    "sha256": "55b5604829ffdba23d10d0ae3592bf524abae2efb52abf7bfd0ac6eb0e378596"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/contacts/result.npz",
+    "bytes": 12932,
+    "sha256": "a38fc8fe80fa804868a33673669f252a26dda8a8d249e4eac1a02c172a929a0e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/default/result.npz",
+    "bytes": 12932,
+    "sha256": "55b5604829ffdba23d10d0ae3592bf524abae2efb52abf7bfd0ac6eb0e378596"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/direct_normals/result.npz",
+    "bytes": 10427,
+    "sha256": "b70ab5b5e9320e08951b0689e1cf2588d8abe5daf7fe53111c4c97a83ca2312e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/explicit_heights/result.npz",
+    "bytes": 12815,
+    "sha256": "4678592ef5d34ab5b1d8b8e164d17ce743bffebea3e244624ba907b550591a55"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/floating_disabled/result.npz",
+    "bytes": 12928,
+    "sha256": "c98bd6125df5f2c42c0e49d0a223f1b5be59cab5b82d1d1f2f41cb451c8ae501"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/no_ground/result.npz",
+    "bytes": 12921,
+    "sha256": "4682ca8423226e2033a8cf8cf84fe717a85de080f2ee22c1d509d2317f980e5d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/no_projection/result.npz",
+    "bytes": 12878,
+    "sha256": "1e4b26ab28d45f301b23ec1f6c885ad86e8bad097823768523e955a3ef671a74"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-retarget-branches/slice/result.npz",
+    "bytes": 7421,
+    "sha256": "d62752a91c3a557501270f6e9fad7d09cfabf1c5316a35750ff3ad471d6267b3"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-surface/0/input.npz",
+    "bytes": 2262,
+    "sha256": "5378a4c5dda7a37d5c765f89e52ae70154abf93a9ffd4dc1f234327729842597"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-surface/0/native.npz",
+    "bytes": 1407890,
+    "sha256": "e42013ad1d8df71e229c884038702287473c347195dd666e889379783e17dabf"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-surface/0/reference.npz",
+    "bytes": 1184270,
+    "sha256": "6f128f824653421094d49792f03decfb2111e9a241b00499ed413c37b2bbca2b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-surface/1/input.npz",
+    "bytes": 2262,
+    "sha256": "b3ec3402a879ee49ea7f9974ec35d878ddb68adf53534b142a0ac9df1ac88bb6"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-surface/1/native.npz",
+    "bytes": 1407890,
+    "sha256": "41d8e9ec7488b2dd0ffdcc618f93ebf2f76aff4b4af39817a963633385afb933"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/character-surface/1/reference.npz",
+    "bytes": 1184270,
+    "sha256": "11df6f0d803463b525b49e46f30ce16f8d20e9f310a41fd2275bdfa3194e919b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/data/clip_a/motion_actor_smplx.npz",
+    "bytes": 10869,
+    "sha256": "b099c3877ba9132075c45ac7ca43a7d24fdb7c250359ad91606d01726fdf2f38"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/data/clip_b/motion_actor_smplx.npz",
+    "bytes": 7261,
+    "sha256": "2e2d07fc833bab478a7cab832a8a188d30d80930d9d9eecd80d769b62e14e4f2"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/out/unitree_g1/clip_a_hsi_hoi_unitree_g1.npz",
+    "bytes": 9431,
+    "sha256": "e50b2cb42447e21fcb08dd99711057101d004ed67c901629cb41985a2b4919c2"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/out/unitree_g1/clip_b_hsi_hoi_unitree_g1.npz",
+    "bytes": 7536,
+    "sha256": "edb283f0efc10fb9efd04c2465057ce13bc50b7f113e13d1fb329884b7a95a24"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/reference/unitree_g1/clip_a_hsi_hoi_unitree_g1.npz",
+    "bytes": 9513,
+    "sha256": "64a835b424caee31beb88e94f5365173df3012bab1589f1abaebeb839d897e3b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hiphi-batch-cpu/reference/unitree_g1/clip_b_hsi_hoi_unitree_g1.npz",
+    "bytes": 7618,
+    "sha256": "3a079b276e637f948f296b6d47526a82ce3558893bf98abaf97c2c5b4b79b1df"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hsi-flat-cpu/reference.npz",
+    "bytes": 9484,
+    "sha256": "8cbb9eba3554decb8d0afed8b2e86c0c77a32891e7e8784cf9afc7f6eed10e6a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hsi-flat-cpu/result.npz",
+    "bytes": 9402,
+    "sha256": "d607e7db1f63195a1f75d030c086aec4cb0eb48fed21df791398373f42f866e4"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hsi-flat-cpu/work/motion/actor.npz",
+    "bytes": 22895,
+    "sha256": "152a3c96c67ae150b4adaf51c89ff0c556d429bf6d2b1e658ec5af5aa3458f86"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hsi-object-cpu/work/motion/actor.npz",
+    "bytes": 23119,
+    "sha256": "d36b301634ee27d206b71863e14641130c60f861060b4286e7218b19499b8827"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hsi-object-with-obj2mjcf/reference.npz",
+    "bytes": 9508,
+    "sha256": "3b4e65751d198c559a7c2d152dd029b63392f40bf72e94d7436f9ff7144b9454"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hsi-object-with-obj2mjcf/result.npz",
+    "bytes": 9426,
+    "sha256": "19306b0b68817d24d21cf391b0cbb4656c4a9117f6a01920ebd98c986c7cbda9"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/hsi-object-with-obj2mjcf/work/motion/actor.npz",
+    "bytes": 23142,
+    "sha256": "473f8dc312b769ae31b3a68715b147b3237a63f2a1bd456f3bc95bdffcb77f97"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/0.npz",
+    "bytes": 12060,
+    "sha256": "05db12ff13e0b9b00b9573d5eb081a3b33b40394ff7c6b9beef79f2c072ee332"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/0.npz.poses.npz",
+    "bytes": 2380,
+    "sha256": "1354f9e6b2ebba7210fde95ec5afa2c81ed2e81c218bcda81307b32625b841fd"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/1.npz",
+    "bytes": 12060,
+    "sha256": "176eaac1ebdb4c30c820ec5d9b75cf0b472edbcfa20c7a4014e0ffcb90b700bc"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/1.npz.poses.npz",
+    "bytes": 2380,
+    "sha256": "c996c00dc158c263f93bbfa1f7f284d17e8268a1f3f227e3113721ef7886f15f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/2.npz",
+    "bytes": 12060,
+    "sha256": "a99a9a06d845fe83659399c62addd34d84909921711abce32c6e433e71227896"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/2.npz.poses.npz",
+    "bytes": 2380,
+    "sha256": "f64af66964c13d64abc1202d32720f6f17bc54b3e33a38d4f2008893b006ef08"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/3.npz",
+    "bytes": 12060,
+    "sha256": "d6cc33ca7c0669f188fc6bbb667b5233f5cc93710d3b217302086ecef18ecc96"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/3.npz.poses.npz",
+    "bytes": 2380,
+    "sha256": "20fd65f9649424869710d74e39b90dacde162a7a978e8416f7c3c43718cbd667"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/4.npz",
+    "bytes": 12060,
+    "sha256": "b9f9c306041df49fda3f10f6e2a8a2b5f1c6a9bede7c149b29383491a78a1233"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/4.npz.poses.npz",
+    "bytes": 2380,
+    "sha256": "bde6f3d8e9cd960283e60643f8dd1c6e9971643eb3c5050188cdd237c4b5f7fb"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/5.npz",
+    "bytes": 12060,
+    "sha256": "bd258a79bb222c3657760815a53da7b345ddfa1af69359878a3dd227c44a3596"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/5.npz.poses.npz",
+    "bytes": 2380,
+    "sha256": "6a7bd4ef8ce2d27b3773b29d721c6a622ca5f3bcfe4d4bbdb43107ad14584de0"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/6.npz",
+    "bytes": 12060,
+    "sha256": "03511352ecc898e1ffe697926b385bf47d9aef8b300d4bd37e4edca64dcfea6b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/6.npz.poses.npz",
+    "bytes": 2380,
+    "sha256": "8a7f7bc02cbed28f7ddb2543c126d44b716a2d0e26da486a040a34d809c67814"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan-source/nan_rotation.npz",
+    "bytes": 7132,
+    "sha256": "799960078a429df891f00fd3f34b89670cd18e9e011be9a92699dfa8c31d0c9d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/dance1_subject2/native-motion.npz",
+    "bytes": 2652396,
+    "sha256": "7841bbfdcd8074a58656be18b33af43b9f2c04b29e51828e0d28ee8a5f37b4e7"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/dance1_subject2/reference-motion.npz",
+    "bytes": 2652396,
+    "sha256": "37548cff9a664cb6c6239e2b58a4059cc62b43aaad687fbbaace3025938b3750"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/dance1_subject2/retarget/native_native.npz",
+    "bytes": 538307,
+    "sha256": "e0817e08c756d0dacbfe93035d1b0b90a44e91722b0e234a69b47dc8acedb61e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/dance1_subject2/retarget/native_reference.npz",
+    "bytes": 538389,
+    "sha256": "0d0c963437a30f4566c2a981c7f3df981bb5c40ef7ddbd3c3753300a239ae0e7"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/dance1_subject2/retarget/result.npz",
+    "bytes": 538307,
+    "sha256": "e0817e08c756d0dacbfe93035d1b0b90a44e91722b0e234a69b47dc8acedb61e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/fallAndGetUp3_subject1/native-motion.npz",
+    "bytes": 2061708,
+    "sha256": "c007c86170cb16e20ce7ca94ceec9250cc1eaae4628df86196ea9ce8606167bb"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/fallAndGetUp3_subject1/reference-motion.npz",
+    "bytes": 2061708,
+    "sha256": "9af1068f0a89de2967c6dba1a54be9831fa8f57d27241d9b575e71b2ec82eb32"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/fallAndGetUp3_subject1/retarget/native_native.npz",
+    "bytes": 415654,
+    "sha256": "496efd50948377ea54634165953ec239a3238551e1edc1c8b5644669bab57ab2"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/fallAndGetUp3_subject1/retarget/native_reference.npz",
+    "bytes": 415736,
+    "sha256": "31fa127b42df2a1178075d96dfd4eae387fe9dd294d4144d6a56aec1865ffd0c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/fallAndGetUp3_subject1/retarget/result.npz",
+    "bytes": 415654,
+    "sha256": "496efd50948377ea54634165953ec239a3238551e1edc1c8b5644669bab57ab2"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/ground1_subject1/native-motion.npz",
+    "bytes": 3187980,
+    "sha256": "c310cdb4b77ff22d20d252640954cef9202a614bb71e894618a58b1383763e79"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/ground1_subject1/reference-motion.npz",
+    "bytes": 3187980,
+    "sha256": "fec648d47ab2825503303d253d65b807b78507a3fb93b581c38796b2cbbcde9d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/ground1_subject1/retarget/native_native.npz",
+    "bytes": 642623,
+    "sha256": "0960d94a94a58e9668d5e85e8f92a1b9177b50b816a696292ecc9c9e52140eba"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/ground1_subject1/retarget/native_reference.npz",
+    "bytes": 642705,
+    "sha256": "f67de0029189dbc03d52752d12fc75bc0786198701fb601f7133e613dc32e824"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/ground1_subject1/retarget/result.npz",
+    "bytes": 642623,
+    "sha256": "0960d94a94a58e9668d5e85e8f92a1b9177b50b816a696292ecc9c9e52140eba"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/jumps1_subject2/native-motion.npz",
+    "bytes": 4929804,
+    "sha256": "2f16c1210b98e65714bd58c2b088fd1a6e168157d2756ac829e6e8fbaffe508d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/jumps1_subject2/reference-motion.npz",
+    "bytes": 4929804,
+    "sha256": "919b72aeda1765c0cdfa4279e1dfc8878edaaaa67b5fb1d523b634bbf7a51549"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/jumps1_subject2/retarget/native_native.npz",
+    "bytes": 994421,
+    "sha256": "9555a839089c5b5bb93398957e3103f5febcf7413da90565a5a70520da256a0f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/jumps1_subject2/retarget/native_reference.npz",
+    "bytes": 994503,
+    "sha256": "d617de2b22258d49c56bf1021df7cf5dcebfc2a943c6a84e0c26e1ee595daf65"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/jumps1_subject2/retarget/result.npz",
+    "bytes": 994421,
+    "sha256": "9555a839089c5b5bb93398957e3103f5febcf7413da90565a5a70520da256a0f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/multipleActions1_subject4/native-motion.npz",
+    "bytes": 3083820,
+    "sha256": "32ef15bd64eea11270963905dd54f4378ac1bc44584b4bee2bbe79c62212e262"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/multipleActions1_subject4/reference-motion.npz",
+    "bytes": 3083820,
+    "sha256": "14cb748d1d513399ff798b8c092d3f9f50d127f19ff466039516324dcdf3ff68"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/multipleActions1_subject4/retarget/native_native.npz",
+    "bytes": 619848,
+    "sha256": "21893de3f2491b6363e61274c1f3bd8fef667d3efc509a4c24cb02840292ea30"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/multipleActions1_subject4/retarget/native_reference.npz",
+    "bytes": 619930,
+    "sha256": "b10aca9f02d1561e20838c72b0bfb722f474a16df032de6d6696074dc6f9f0c6"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/multipleActions1_subject4/retarget/result.npz",
+    "bytes": 619848,
+    "sha256": "21893de3f2491b6363e61274c1f3bd8fef667d3efc509a4c24cb02840292ea30"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/push1_subject2/native-motion.npz",
+    "bytes": 2061708,
+    "sha256": "cda0930e7f761c1d1fb267336d9acb25cc28e1927ce9ac3de5ecade9612dbc26"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/push1_subject2/reference-motion.npz",
+    "bytes": 2061708,
+    "sha256": "e50ff256540232fd734564dcdb22d2c74a31a1821151e997434d5a6ee62093e5"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/push1_subject2/retarget/native_native.npz",
+    "bytes": 414855,
+    "sha256": "f3718db5fe57c0a57cfbeb1e7a5e2405239ba6fe12e494a0f4372969f71432c8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/push1_subject2/retarget/native_reference.npz",
+    "bytes": 414937,
+    "sha256": "199ab011853e4a4d335b55e30ac199f4a33120e403e13432dfffbfb5fa9cec79"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/push1_subject2/retarget/result.npz",
+    "bytes": 414855,
+    "sha256": "f3718db5fe57c0a57cfbeb1e7a5e2405239ba6fe12e494a0f4372969f71432c8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/run1_subject2/native-motion.npz",
+    "bytes": 4796076,
+    "sha256": "4f13b89360f17dacb07f659c8f8fc379eb008ace87c12ffc90bcaebd43a46216"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/run1_subject2/reference-motion.npz",
+    "bytes": 4796076,
+    "sha256": "113f3eea413c555823ada1da7982bfe43fa3e5d9771df8446cd140b8f26357cb"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/run1_subject2/retarget/native_native.npz",
+    "bytes": 972758,
+    "sha256": "890c530e27efbbcc4cd1e4413265674d3e6629ac2a35d1c2e5a5b7a0d1a99d05"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/run1_subject2/retarget/native_reference.npz",
+    "bytes": 972840,
+    "sha256": "c34fc2044be48409ceaef7dfbe72a2bfc53678e7bbb894cd457ded8eec8b2782"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/run1_subject2/retarget/result.npz",
+    "bytes": 972758,
+    "sha256": "890c530e27efbbcc4cd1e4413265674d3e6629ac2a35d1c2e5a5b7a0d1a99d05"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/walk4_subject1/native-motion.npz",
+    "bytes": 3306252,
+    "sha256": "ab3336639eb986e4fcd8e51ea0e0691ea0962bbff7433ad655191636048c6ddb"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/walk4_subject1/reference-motion.npz",
+    "bytes": 3306252,
+    "sha256": "ccfe5421a7f3d4c97e185e2f2ddd02fcbce08d155cb9a95e2546c7b0b383692c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/walk4_subject1/retarget/native_native.npz",
+    "bytes": 647344,
+    "sha256": "dede5fe25299c90eabde6aed8657d6e32d3b5ed3e7945036cb1a5e9a431d5817"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/walk4_subject1/retarget/native_reference.npz",
+    "bytes": 647426,
+    "sha256": "1fb7ba0c8ee3bb3915bbab2cc94e44357e47e253129077f711b03b92c07d5854"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/walk4_subject1/retarget/result.npz",
+    "bytes": 647344,
+    "sha256": "dede5fe25299c90eabde6aed8657d6e32d3b5ed3e7945036cb1a5e9a431d5817"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu/output/dataset.npz",
+    "bytes": 3740984,
+    "sha256": "59a330bb95d20280b3c69469b05216a1b169d18a0f11e696946aa2d8b307f9bb"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/native-cold.strace",
+    "bytes": 73986,
+    "sha256": "773d7d3d6a620bd7e4acc2301cba08e35e8d93d182162be7f9eff06a1031702c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/output/dataset.npz",
+    "bytes": 3740927,
+    "sha256": "5d6f2076bb207b8e42fca69e177852a7fe43c229c20d903776b4d0f685e74cae"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/output/result.npz",
+    "bytes": 4741,
+    "sha256": "4c0877119b16a518f55b08adf9f2c591049e3f6c898b1c4607ce72b3d1e1635f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/output/train/checkpoint-final.pt",
+    "bytes": 1343514,
+    "sha256": "12507b9944d8183354bbc4174c3e5f282993efdb3ea1468e05e9559676e7ad43"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/output/train/checkpoint-latest.pt",
+    "bytes": 1343700,
+    "sha256": "031c9303b341a96e376912f80ca5112a88eb473f35fa3b5b8e30fa1ccc2b7abb"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/output/train/correspondence_slots_final.npz",
+    "bytes": 32460,
+    "sha256": "32725bc72cb8a03327a741094c58780ca81e6ba76d23b0b627048de1c2e8d466"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/output/train/correspondence_slots_latest.npz",
+    "bytes": 32393,
+    "sha256": "33f6aa3487f123bfc87d2e7f4230595cadcc25e24e0e36eaa234e8bd7f3bc916"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/reference/dataset.npz",
+    "bytes": 3740964,
+    "sha256": "03ab7c89718e48584a340156b2421f2cdf62c56bc67f53c5fceb80badf2e3346"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/reference/result.npz",
+    "bytes": 4823,
+    "sha256": "498cdf375644b0dbd5a292636a457c6cd6dc665eaf3ffd92f8297eab7838a671"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/reference/train/checkpoint-final.pt",
+    "bytes": 1343605,
+    "sha256": "708fcddb2e9bec176175aa4c765801f1e3281ec5eba7f455a8e7efc362f7bed1"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/reference/train/checkpoint-latest.pt",
+    "bytes": 1343701,
+    "sha256": "ebc00d639b146f365b0dc87cf32bb4f0a3639746cb4e822a28b1a225a0fb6389"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/reference/train/correspondence_slots_final.npz",
+    "bytes": 32460,
+    "sha256": "c4b7086fe3fbe07f0745121c9de01b31ba7cf7942d2648bced749591a4016b35"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/reference/train/correspondence_slots_latest.npz",
+    "bytes": 32393,
+    "sha256": "2ec7fe08d050a5b3338d866d096ef9f5b75285d92257f4d1fbf110a7b6bbdf03"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-fbx/actual.npz",
+    "bytes": 1083976,
+    "sha256": "dc3eff0f76caf6452ff3e42566f554ff1e2076909a5373a6bf1d22182e41319e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-fbx/expected.npz",
+    "bytes": 1084254,
+    "sha256": "e26cfd69798ecd2fa6d70a94b65d348cb96097af7e848a6df01026f716d339e5"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-full/native_native.npz",
+    "bytes": 611135,
+    "sha256": "992bcbb3a1b7d0e03f7d2c67559381f86a888c13007b724b5437ac925ca6632c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-full/native_reference.npz",
+    "bytes": 611217,
+    "sha256": "05fcd492d596346294f57e048eb937171680bbac148ffcf6852fc92cb526fdda"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-full/result.npz",
+    "bytes": 611135,
+    "sha256": "992bcbb3a1b7d0e03f7d2c67559381f86a888c13007b724b5437ac925ca6632c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/0/actual.npz",
+    "bytes": 11038,
+    "sha256": "b20b058665ee2ff75eaad98374f880c5d0fd2961a2c5638ab83b5d5584601679"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/0/asset.npz",
+    "bytes": 7446,
+    "sha256": "c63a4453f9a4c8d6078847ad72e45f196b866ad342b32c7cd94f6a902b0fa196"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/1/actual.npz",
+    "bytes": 11038,
+    "sha256": "17aea46817cebc23c913997cea3695548b6b115724304db06a874def07c82ffa"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/1/asset.npz",
+    "bytes": 7446,
+    "sha256": "e143739dc26db085ff3b3d4ef56878f8bd7d2595ebc9ee13b4a12864315483f1"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/2/actual.npz",
+    "bytes": 11038,
+    "sha256": "85e3e3ffda59d92f9c0bca0f0ec2795dbbc0ba5f66579e4dd6faf2a620cbaf64"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/2/asset.npz",
+    "bytes": 7446,
+    "sha256": "ab8fccf0f80725805ada008fbe0a9688237d0fc827570ee2e432cd74f528b22a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/3/actual.npz",
+    "bytes": 11038,
+    "sha256": "4637d22aca60312eccd08fa5e2dd228afdf02c193fbc7255f92b72badaacd396"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/3/asset.npz",
+    "bytes": 7446,
+    "sha256": "1e82b07097189fde029266f09b6e916ce7cd53598e42e6ceecf4a90777eab1f3"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/4/actual.npz",
+    "bytes": 10926,
+    "sha256": "866778e0a6e5e84564ffa0721f482d82cc92a1d00725026eb49ec17b88e75afd"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/4/asset.npz",
+    "bytes": 7446,
+    "sha256": "62742cedff4eaf1339ad711906c9c560b6e032db6167717b92e0ae1698f0c283"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/5/actual.npz",
+    "bytes": 10982,
+    "sha256": "e59f479e761954f5ec0396c926246a91dcfe9e52c05582e9db41bf4b2cce4857"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/5/asset.npz",
+    "bytes": 7446,
+    "sha256": "477404d08100c59a45883d2cce9894aade53f162652f1288d56e08974cd9ab2a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/6/actual.npz",
+    "bytes": 10870,
+    "sha256": "7da3e9567bfb5c67137a98520f1dbc8cb855382b8bcee8b92113cf5c44ae3d5d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-source/6/asset.npz",
+    "bytes": 7446,
+    "sha256": "5df2865a17a17a6d8e7c399c4524b58dd76681c439e6882ed3bdac70a5f4e0c3"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/native/dataset.npz",
+    "bytes": 3740817,
+    "sha256": "0799035dc46eca9bfe0f3d3e8d43a29422b6294c9559db1d7da068cbd9dac17b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/native/result.npz",
+    "bytes": 4750,
+    "sha256": "05e52be5c196921753cd292ab8f0ee48d7a0ba76dc9aebaee830d13419d4cc0d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/native/train/checkpoint-final.pt",
+    "bytes": 1343584,
+    "sha256": "04139e8811ba6d0de1d9d69feabe23cc7eacc6a2d2f7273a5c5bd7486dc7001f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/native/train/checkpoint-latest.pt",
+    "bytes": 1343770,
+    "sha256": "98231abf5c3afb3dd7688492ee3b0af7e945ea4fddfb39a08a7550ae5d9a8941"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/native/train/correspondence_slots_final.npz",
+    "bytes": 32422,
+    "sha256": "edfaa3e847d13147f29d25b59c478534d2e021fe857c1306dd1cb318b848aeb3"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/native/train/correspondence_slots_latest.npz",
+    "bytes": 32379,
+    "sha256": "c07825af85fdaf2039dc307551f9aa5d610e2a37e7d6c2ebc642714b3ee4d95b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/reference/dataset.npz",
+    "bytes": 3740854,
+    "sha256": "9d31f4651b4562d11d1cbfe18d70ba161e195ba464294f65e4425adc27a00ff4"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/reference/result.npz",
+    "bytes": 4832,
+    "sha256": "304b6b1d6f7c7f8bb4bf8c675cb54fb33b48ad75761d1618780b1c31dbef0750"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/reference/train/checkpoint-final.pt",
+    "bytes": 1343733,
+    "sha256": "84480fa58767a8ff9589f6bed782189014e42ec8e81ab1101730c76acdf0900f"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/reference/train/checkpoint-latest.pt",
+    "bytes": 1343829,
+    "sha256": "a4ab6631b5442f7f1e6260bb14217e7da6f497632d7e057d58739618d9a4d081"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/reference/train/correspondence_slots_final.npz",
+    "bytes": 32422,
+    "sha256": "86fb21d15b15742f8512023ad1219a001f8393401760046420638182af6e59bf"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/reference/train/correspondence_slots_latest.npz",
+    "bytes": 32379,
+    "sha256": "ef20f9e68bbb5b2eaeb21a0ea5b47abf53b5adc27dd0adc89174732d07bf3d9e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-wrapper-cpu/result.npz",
+    "bytes": 4832,
+    "sha256": "782ec553b5470a142d49b973205873b6e59b19316edaaf3f964cebfaff2b97e5"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/object-terms/contact/reference.npz",
+    "bytes": 8090,
+    "sha256": "8ff660ce8f5f17d17850cde5256a2b6025766534dec2c63efd7f9ab657d9061d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/object-terms/contact/result.npz",
+    "bytes": 8008,
+    "sha256": "27e45de67cf8600c74aaafd27ced629c1e85dd77ad98aa5ffa63adb67fce9dc8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/object-terms/hard/reference.npz",
+    "bytes": 8090,
+    "sha256": "8ff660ce8f5f17d17850cde5256a2b6025766534dec2c63efd7f9ab657d9061d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/object-terms/hard/result.npz",
+    "bytes": 8008,
+    "sha256": "27e45de67cf8600c74aaafd27ced629c1e85dd77ad98aa5ffa63adb67fce9dc8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/object-terms/soft/reference.npz",
+    "bytes": 8090,
+    "sha256": "8ff660ce8f5f17d17850cde5256a2b6025766534dec2c63efd7f9ab657d9061d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/object-terms/soft/result.npz",
+    "bytes": 8008,
+    "sha256": "27e45de67cf8600c74aaafd27ced629c1e85dd77ad98aa5ffa63adb67fce9dc8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/output/dataset.npz",
+    "bytes": 3646698,
+    "sha256": "2063afa0169f6150cd4884e471176d92730d025d1500f916d9aaee25d9211ac7"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/output/result.npz",
+    "bytes": 4646,
+    "sha256": "b4837986f59d17e49f211ff20db2d71f431ac54b80424f54027165d36cacada2"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/output/train/checkpoint-final.pt",
+    "bytes": 1526331,
+    "sha256": "567b87c5d0cbdab8e97899593783d39fb2fbee55bfde9d3a60b20cdffd79d045"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/output/train/checkpoint-latest.pt",
+    "bytes": 1526517,
+    "sha256": "6a5561485aece90d35501da0e0e6c6717d6585b696da4c15c5c8d902545727c5"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/output/train/correspondence_slots_final.npz",
+    "bytes": 59610,
+    "sha256": "b57c0eb5e4d61a15f6181013148332c0e3bf128fd1610adb9d1f3a1d95616c1d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/output/train/correspondence_slots_latest.npz",
+    "bytes": 59732,
+    "sha256": "beb70a846afcbf2912f26ca16f22fcb09e17e8096e060899559159801eec04ec"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/reference/dataset.npz",
+    "bytes": 3646735,
+    "sha256": "82381b196dd30a0edf9f08f7582f1b73b38733ee532f3e74bbd5b292379d7451"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/reference/result.npz",
+    "bytes": 4728,
+    "sha256": "85d3a173f5547efc5d27fa9ae4fa3c7845ae544d71115dfc6b40c93b8ca19a8b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/reference/train/checkpoint-final.pt",
+    "bytes": 1534773,
+    "sha256": "2dd43204ca45a47b29d1c61c0e58d403370258a8ec3a6cb834f05fc9e7edf127"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/reference/train/checkpoint-latest.pt",
+    "bytes": 1534869,
+    "sha256": "ecf2744017bef069d6c2ca669d7e7a401a23df4625be39b248ef63472b475e5c"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/reference/train/correspondence_slots_final.npz",
+    "bytes": 59610,
+    "sha256": "324d76f04ef10e609713cfe772273034e47e213ed68da762f95fdaa414ea0b99"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/pipeline-cold-cpu/reference/train/correspondence_slots_latest.npz",
+    "bytes": 59732,
+    "sha256": "fa52a4a5e206f838495d92f24b2f24f285e966dd71d952c577974de93cbd23f9"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/piplus-mapping-relocated.npz",
+    "bytes": 993362,
+    "sha256": "47879dd08dc24a94ea1213e06be557e5673d3f0534958fd0ce8b33c93971d39d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-prepare-failures/negative_oob.npz",
+    "bytes": 993362,
+    "sha256": "cba89575ce57d5377e3a8224560716090e86f1858f95baf774a4fd52e5f7844a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-prepare-failures/negative_valid.npz",
+    "bytes": 993362,
+    "sha256": "d6fe89fc0febdb310bd218e32e1bc29d9a4df678299408ea171a4cf8671c62e0"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-prepare-failures/points_columns.npz",
+    "bytes": 960594,
+    "sha256": "03e150c0d4573945369f05ef6383d9a1251bd6db6ae4b2ed080d4fbbf696f76e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-prepare-failures/positive_oob.npz",
+    "bytes": 993362,
+    "sha256": "794938de5cd2032b24d78ef08442d8d2a9472c36a04c2a0a26f427563293f060"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-prepare-failures/short_geoms.npz",
+    "bytes": 976994,
+    "sha256": "ca9cc860d00cf6cea88b043d5a5e8d2678a6385444f534e5f34f9003b6de0bc8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-prepare-failures/short_parts.npz",
+    "bytes": 976994,
+    "sha256": "2dd186df142646c0dc179234b9aa9af710a1d1d1e550ede2f5c0157492026286"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-reprepare/native/constrained_slots.npz",
+    "bytes": 184355,
+    "sha256": "cbd7648d3d534d62b5177ea232a40e2e153deb65f5918ed4fb6d90cbddf86f85"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-reprepare/native/regions.npz",
+    "bytes": 224834,
+    "sha256": "d074dc206c8fbc6f48003ff19ff25971d64ab473f1297c2edde5e4f5946222e8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-reprepare/reference/constrained_slots.npz",
+    "bytes": 184355,
+    "sha256": "e30096aac39c31b14f87c3a77cb23d4ad1b10e327d2b90131433afb01766e7d8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/region-reprepare/reference/regions.npz",
+    "bytes": 224834,
+    "sha256": "53cc86095954b91231e8ad761d39dab812ae11cf0af6ffafc1c2a6772d4fc809"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/smpl-only-fk/smpl_1_False_input.npz",
+    "bytes": 1086,
+    "sha256": "d52005741156272d65d1b735338db4cc6ed5f15d6408ed27b9fc8b86f317fdce"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/smpl-only-fk/smpl_1_False_native.npz",
+    "bytes": 83734,
+    "sha256": "39f84303dd41059001730754eaa43f5e4b113b061aa5ae559b7560a6b69b7b73"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/smpl-only-fk/smpl_1_True_input.npz",
+    "bytes": 1086,
+    "sha256": "c8662e49e6a986609e7b72fcc52b07d99aefc3241c761b346ed411450d7717b8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/smpl-only-fk/smpl_1_True_native.npz",
+    "bytes": 83734,
+    "sha256": "37650ff6c3626f4f658c54867194f733123cabbad37e894ff04c1b3aeede3d04"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/smpl-only-fk/smpl_3_False_input.npz",
+    "bytes": 1766,
+    "sha256": "29f2d6a5e2040093720441b080d3213e4f2d3e1907d653d9ddc64eee4f07c666"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/smpl-only-fk/smpl_3_False_native.npz",
+    "bytes": 250174,
+    "sha256": "3c1a99832dee3b47787b9e084e5d14e110b2dcd01083c986a991e119e1db7857"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/smpl-only-fk/smpl_3_True_input.npz",
+    "bytes": 1766,
+    "sha256": "ac68afbfc25b518a1218398bd4d165ae6ccfca376a1c9df7332bcc041ff510ab"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/smpl-only-fk/smpl_3_True_native.npz",
+    "bytes": 250174,
+    "sha256": "f23e1cfe92bdfac9c701bf2e8ddd0859b7be91b6ee7e296890d2574b964d4788"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/template-type-dispatch/smpl/native.npz",
+    "bytes": 4772,
+    "sha256": "156072ce2f6ed12e4d2dab086b571c1effc675ed92ff423d6a520b423f32cb8a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/template-type-dispatch/smpl/reference.npz",
+    "bytes": 4854,
+    "sha256": "c3d6896b3488d2393e7f3e1f365643bbf8a6af174fc3eeb52095fa849d107749"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/template-type-dispatch/smpl/result.npz",
+    "bytes": 4772,
+    "sha256": "156072ce2f6ed12e4d2dab086b571c1effc675ed92ff423d6a520b423f32cb8a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/template-type-dispatch/smplh/native.npz",
+    "bytes": 4772,
+    "sha256": "156072ce2f6ed12e4d2dab086b571c1effc675ed92ff423d6a520b423f32cb8a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/template-type-dispatch/smplh/reference.npz",
+    "bytes": 4854,
+    "sha256": "c3d6896b3488d2393e7f3e1f365643bbf8a6af174fc3eeb52095fa849d107749"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/template-type-dispatch/smplh/result.npz",
+    "bytes": 4772,
+    "sha256": "156072ce2f6ed12e4d2dab086b571c1effc675ed92ff423d6a520b423f32cb8a"
+  }
+]

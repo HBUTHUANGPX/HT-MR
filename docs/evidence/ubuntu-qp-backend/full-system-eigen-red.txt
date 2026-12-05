@@ -1,0 +1,1 @@
+1294 doubles checked, 419 bitwise mismatches

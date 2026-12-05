@@ -1,0 +1,32 @@
+[
+  {
+    "name": "batch-legacy-direct-1",
+    "exit_code": 0,
+    "elapsed_seconds": 30.320534778991714,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-legacy-direct-2",
+    "exit_code": 0,
+    "elapsed_seconds": 15.976268393918872,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-legacy-direct-4",
+    "exit_code": 0,
+    "elapsed_seconds": 16.748773393104784,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-legacy-direct-8",
+    "exit_code": 0,
+    "elapsed_seconds": 16.349261449999176,
+    "timing_claim": false
+  },
+  {
+    "name": "batch-legacy-dry-2",
+    "exit_code": 0,
+    "elapsed_seconds": 1.0031402339227498,
+    "timing_claim": false
+  }
+]

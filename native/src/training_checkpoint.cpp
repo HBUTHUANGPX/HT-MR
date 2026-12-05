@@ -2,7 +2,7 @@
 #include "umr/smplx.hpp"
 #include <bit>
 #include <cstring>
-#include <minizip/zip.h>
+#include <zip.h>
 namespace umr {
 namespace {
 struct Record {

@@ -1,0 +1,119 @@
+[
+  {
+    "case": "batch-dry-2",
+    "full_summary_exact": false,
+    "original_summary_fields_exact_after_timing_exclusion": true,
+    "native_extra_summary_fields": {
+      "source_batch_audit": [],
+      "source_executor": "process",
+      "source_in_parent_process": false,
+      "cpu_executor": "process",
+      "reference_source_cache": false
+    },
+    "missing_summary_fields": [],
+    "outputs": [],
+    "warm_native_reuse_files_unchanged": true,
+    "reuse_command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+      "batch",
+      "--root",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+      "--config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-dry-2/config.json",
+      "--batch-config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-dry-2/batch.json",
+      "--dry-run"
+    ],
+    "scope": "Diagnostic-key extension retained as strict schema incompatibility; not a blanket batch pass"
+  },
+  {
+    "case": "batch-direct-2",
+    "full_summary_exact": false,
+    "original_summary_fields_exact_after_timing_exclusion": true,
+    "native_extra_summary_fields": {
+      "source_batch_audit": [],
+      "source_executor": "process",
+      "source_in_parent_process": false,
+      "cpu_executor": "process",
+      "reference_source_cache": false
+    },
+    "missing_summary_fields": [],
+    "outputs": [
+      {
+        "name": "second_unitree_g1.npz",
+        "frames": 7,
+        "fields": 12,
+        "exact": true
+      },
+      {
+        "name": "first_unitree_g1.npz",
+        "frames": 12,
+        "fields": 12,
+        "exact": true
+      }
+    ],
+    "warm_native_reuse_files_unchanged": true,
+    "reuse_command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+      "batch",
+      "--root",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+      "--config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/config.json",
+      "--batch-config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/batch.json"
+    ],
+    "scope": "Diagnostic-key extension retained as strict schema incompatibility; not a blanket batch pass"
+  },
+  {
+    "case": "batch-direct-4",
+    "full_summary_exact": false,
+    "original_summary_fields_exact_after_timing_exclusion": true,
+    "native_extra_summary_fields": {
+      "source_batch_audit": [],
+      "source_executor": "process",
+      "source_in_parent_process": false,
+      "cpu_executor": "process",
+      "reference_source_cache": false
+    },
+    "missing_summary_fields": [],
+    "outputs": [
+      {
+        "name": "fourth_unitree_g1.npz",
+        "frames": 5,
+        "fields": 12,
+        "exact": true
+      },
+      {
+        "name": "third_unitree_g1.npz",
+        "frames": 9,
+        "fields": 12,
+        "exact": true
+      },
+      {
+        "name": "second_unitree_g1.npz",
+        "frames": 7,
+        "fields": 12,
+        "exact": true
+      },
+      {
+        "name": "first_unitree_g1.npz",
+        "frames": 12,
+        "fields": 12,
+        "exact": true
+      }
+    ],
+    "warm_native_reuse_files_unchanged": true,
+    "reuse_command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+      "batch",
+      "--root",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+      "--config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/config.json",
+      "--batch-config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-4/batch.json"
+    ],
+    "scope": "Diagnostic-key extension retained as strict schema incompatibility; not a blanket batch pass"
+  }
+]

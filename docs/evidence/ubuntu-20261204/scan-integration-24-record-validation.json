@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-04",
+  "scope": "24-record integration kernel only; no new full trajectory run",
+  "fixture": {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/whole-scan/integration.bin",
+    "size": 22688,
+    "sha256": "041a316339ec3603a3507b2e4785db047d09dce188af4957cdb8d3e6acc3fdf4",
+    "record_count": 24
+  },
+  "executable": {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-emr-body/native/emr/diffik/htmr-test-emr-scan-integration-reference",
+    "sha256": "61f70a1955aa43fe4507872f266fcb6d8e7a47e32a5f9f4836ed7096bfa1c25a"
+  },
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-emr-body/native/emr/diffik/htmr-test-emr-scan-integration-reference",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/whole-scan/integration.bin"
+  ],
+  "exit_code": 0,
+  "stdout": "scan values=912 different=0 initialization_counterexamples=4\n",
+  "stderr": ""
+}

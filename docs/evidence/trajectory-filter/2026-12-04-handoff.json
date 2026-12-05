@@ -1,0 +1,40 @@
+{
+  "directory": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-rotations-20261204/filter-handoff-0bjmhy5p",
+  "before": {
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/trajectory_filter.cpp": "47e43afe46cae1e4acd8f19fbe1681f0e2534189057bf594a7b707b631a6edb7",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/trajectory_filter.hpp": "a40da91920e24c2c0e3a3fc394038dbf77b5f30ce6b015353a37471fb2c0716f",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_trajectory_filter.cpp": "414371cafc7d1c9c91191a6f8bc95d985085268268b55f6055f8a52c5d949a15",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/poses.cpp": "673a7015ec64d1bd79cd2252b1726407eb5bd92fe90c099f6899be698008205c",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/scipy_math.hpp": "2fa71b43122f517c5534b8cdb424c0df9f8ff0fb5f00586273324b84dee31b03",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/matrix_projection.cpp": "47e03690ec5510ec5b53e0b078d4f68b87291774507bc9225df8989bfef721ee",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/filter/savgol-trajectory-original-linux.bin": "da7d7ee0d8297b81753a37131e5a36401718f0aeb49540a347e405dd070b75ca"
+  },
+  "compile_command": "c++ -O2 -std=c++20 -ffp-contract=off -fno-fast-math -ffunction-sections -fdata-sections -I /home/ubuntu/HPX_LOCO_2/HT-MR/native/include -I /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/include -I /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3 /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_trajectory_filter.cpp /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/trajectory_filter.cpp /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/poses.cpp /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/matrix_projection.cpp -Wl,--gc-sections -ldl -o /home/ubuntu/HPX_LOCO_2/htmr-regression/emr-rotations-20261204/filter-handoff-0bjmhy5p/trajectory-test",
+  "test_command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-rotations-20261204/filter-handoff-0bjmhy5p/trajectory-test",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/filter/savgol-trajectory-original-linux.bin"
+  ],
+  "test_exit": 0,
+  "test_output": "10 original-oracle trajectory cases; 1295 exact float64 outputs\n",
+  "raw_compile_command": "c++ -O2 -std=c++20 -ffp-contract=off -fno-fast-math -ffunction-sections -fdata-sections -I /home/ubuntu/HPX_LOCO_2/HT-MR/native/include -I /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/include -I /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3 /home/ubuntu/HPX_LOCO_2/htmr-regression/emr-rotations-20261204/filter-standalone/filter_probe.cpp /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/trajectory_filter.cpp /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/poses.cpp /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/matrix_projection.cpp -Wl,--gc-sections -ldl -o /home/ubuntu/HPX_LOCO_2/htmr-regression/emr-rotations-20261204/filter-handoff-0bjmhy5p/raw-probe-fixed -I /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous",
+  "raw_oracle_command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+    "-B",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-rotations-20261204/filter-handoff-0bjmhy5p/raw-oracle.py"
+  ],
+  "raw_cases": 75,
+  "raw_failures": 0,
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "UMR_SCIPY_BLAS_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so"
+  },
+  "after": {
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/trajectory_filter.cpp": "47e43afe46cae1e4acd8f19fbe1681f0e2534189057bf594a7b707b631a6edb7",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/trajectory_filter.hpp": "a40da91920e24c2c0e3a3fc394038dbf77b5f30ce6b015353a37471fb2c0716f",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_trajectory_filter.cpp": "414371cafc7d1c9c91191a6f8bc95d985085268268b55f6055f8a52c5d949a15",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/poses.cpp": "673a7015ec64d1bd79cd2252b1726407eb5bd92fe90c099f6899be698008205c",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/scipy_math.hpp": "2fa71b43122f517c5534b8cdb424c0df9f8ff0fb5f00586273324b84dee31b03",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/matrix_projection.cpp": "47e03690ec5510ec5b53e0b078d4f68b87291774507bc9225df8989bfef721ee",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/filter/savgol-trajectory-original-linux.bin": "da7d7ee0d8297b81753a37131e5a36401718f0aeb49540a347e405dd070b75ca"
+  }
+}

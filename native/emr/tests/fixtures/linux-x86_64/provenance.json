@@ -1,0 +1,40 @@
+{
+  "platform": "Linux x86_64",
+  "emr_commit": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "frax_commit": "f5e87ab59a0b82ba43095e882c1b88c9b0dacf07",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "jax": "0.9.1",
+  "files": {
+    "arms-expected.bin": {
+      "bytes": 14400,
+      "sha256": "3405bf83503d96785e4b3b64b491d8394b5979835172c775fe835ef39ac1ea36"
+    },
+    "smooth-input.bin": {
+      "bytes": 28000,
+      "sha256": "99b4bd92f1f4c658e848a64f39af893f827f190694906e9ef821ca0298c61499"
+    },
+    "targets-expected.bin": {
+      "bytes": 138400,
+      "sha256": "c31fd06fe5bc9a8ccf0e979dc7b9edc3dd9d8bfe230db47798eb3f57990c6dae"
+    },
+    "arms-input.bin": {
+      "bytes": 21600,
+      "sha256": "aad4058f0166af37737f96b7c53d7814c5037c18eae2e93f50f2a686fc673a48"
+    },
+    "smooth-expected.bin": {
+      "bytes": 28000,
+      "sha256": "49f345bfe6c58a3d556cde8fe5a90200de5b8799b31adbef1d74042f1b28bdc8"
+    },
+    "qp-expected.txt": {
+      "bytes": 3509,
+      "sha256": "ae90a14588b5618360b8753b9745c3894311b3f89f75f2a39859724ca4c88f85"
+    },
+    "targets-compiled-expected.bin": {
+      "bytes": 103200,
+      "sha256": "c77c8da93629324b0e9dacf5719876af0d77dc7c0228a2d5e2cef00d8fafdf1a",
+      "context": "actual unchanged init/scan compiled object kernels, see docs/design/ubuntu-emr-xla-context.md",
+      "values": 12900
+    }
+  }
+}

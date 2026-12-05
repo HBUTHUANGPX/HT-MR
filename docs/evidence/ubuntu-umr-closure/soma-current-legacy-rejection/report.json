@@ -1,0 +1,25 @@
+{
+  "asset": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+  "reference": {
+    "accepted": false,
+    "exception": "KeyError",
+    "message": "'bind_shape is not a file in the archive'"
+  },
+  "native_exit_code": 1,
+  "native_message": "map::at\n",
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-soma-body",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+    "mid",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/soma-current-legacy-rejection/native.npz",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/soma-current-legacy-rejection/native.json"
+  ],
+  "missing_legacy_fields": [
+    "bind_shape",
+    "bind_pose_world",
+    "t_pose_world",
+    "joint_names"
+  ],
+  "both_rejected": true,
+  "scope": "Public current asset is not the historical enriched bind/T-pose NPZ; MHR/public-rig path assessed separately"
+}

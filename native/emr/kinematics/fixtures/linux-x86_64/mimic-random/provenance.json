@@ -1,0 +1,18 @@
+{
+  "source": "unchanged original Frax expanded FK jit, separate Jacobian jit; independent JAX affine projection; original does not support reduced mimic ordering",
+  "seed": 202612056,
+  "frames": 34,
+  "links": 7,
+  "values": 15232,
+  "features": [
+    "chain",
+    "negative multiplier",
+    "zero multiplier",
+    "nonzero offset",
+    "default copy",
+    "random xyz",
+    "random nonunit wxyz",
+    "lower/upper feasible endpoints"
+  ],
+  "sha256": "34b901330f1229f7f39e4bc4ca028d472ee125dc736984ebd40edeb63ed2b3d1"
+}

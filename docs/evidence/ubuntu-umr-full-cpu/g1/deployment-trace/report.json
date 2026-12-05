@@ -1,0 +1,25 @@
+{
+  "scope": "native full-trajectory syscall trace; offline Python controller outside trace",
+  "returncode": 0,
+  "forbidden_python_events": [],
+  "exec_events": [
+    "3692748 execve(\"/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native\", [\"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"retarget-accelerated\", \"--root\", \"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"--backend\", \"native\", \"--\", \"--config\", \"/home/ubuntu/HPX_LOCO_2/htmr-reg\"..., \"--out\", \"/home/ubuntu/HPX_LOCO_2/htmr-reg\"..., \"--slots\", \"/home/ubuntu/HPX_LOCO_2/htmr-reg\"...], 0x7ffd74127828 /* 154 vars */) = 0"
+  ],
+  "trace_sha256": "84d0394983f1983b6b1c0aa50217b9114cfc3a0c16c3095ae7d130fc46ef4edf",
+  "native_command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+    "retarget-accelerated",
+    "--root",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+    "--backend",
+    "native",
+    "--",
+    "--config",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/config.json",
+    "--out",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/deployment-trace/result.npz",
+    "--slots",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/g1/correspondence_slots_final.npz"
+  ],
+  "matches_untraced_native_all_fields": true
+}

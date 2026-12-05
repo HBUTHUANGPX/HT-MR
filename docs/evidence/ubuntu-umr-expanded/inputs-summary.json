@@ -1,0 +1,50 @@
+[
+  {
+    "name": "check_arguments",
+    "exit_code": 0,
+    "elapsed_seconds": 5.047292261035182,
+    "timing_claim": false
+  },
+  {
+    "name": "check_help",
+    "exit_code": 0,
+    "elapsed_seconds": 45.3909153980203,
+    "timing_claim": false
+  },
+  {
+    "name": "check_motion_dtypes",
+    "exit_code": 0,
+    "elapsed_seconds": 10.710688941995613,
+    "timing_claim": false
+  },
+  {
+    "name": "check_motion_collection",
+    "exit_code": 0,
+    "elapsed_seconds": 16.123454457963817,
+    "timing_claim": false
+  },
+  {
+    "name": "check_motion_metadata",
+    "exit_code": 0,
+    "elapsed_seconds": 12.169237341964617,
+    "timing_claim": false
+  },
+  {
+    "name": "check_hsi_motion",
+    "exit_code": 0,
+    "elapsed_seconds": 3.0631140070036054,
+    "timing_claim": false
+  },
+  {
+    "name": "check_object_motion",
+    "exit_code": 0,
+    "elapsed_seconds": 2.9380869229789823,
+    "timing_claim": false
+  },
+  {
+    "name": "check_legacy_backend_cli",
+    "exit_code": 0,
+    "elapsed_seconds": 9.217644474003464,
+    "timing_claim": false
+  }
+]

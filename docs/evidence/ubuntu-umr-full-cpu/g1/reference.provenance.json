@@ -1,0 +1,30 @@
+{
+  "case": "g1",
+  "phase": "reference",
+  "scope": "cpu-same-host",
+  "command": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+    "-B",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/retarget_accelerated.py",
+    "--backend",
+    "native",
+    "--",
+    "--config",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/config.json",
+    "--slots",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/g1/correspondence_slots_final.npz",
+    "--out",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/result.npz"
+  ],
+  "executable_sha256": "5476d1ed41cbe1890054d655290449af7a7b7ea885da96495c3ee56e29e20e07",
+  "config_sha256": "648d98bb8ece9da993bbf0f039500cea605cc851755067937bbea8b2a7b4843b",
+  "environment": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "",
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+    "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu"
+  }
+}

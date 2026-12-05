@@ -1,0 +1,33 @@
+{
+  "cache_budget_bytes": 0,
+  "cache_reservation_bytes": 0,
+  "decoupled_source_preprocess": false,
+  "event_log": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-failures/compact_False_tail_3/output/unitree_g1/batch_events.1de1e1b95225418bae3170d9ade2531e.jsonl",
+  "max_inflight_tasks": null,
+  "motion_folder": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-failures/inputs",
+  "patterns": [
+    "clip_a.npz"
+  ],
+  "persistent_workers": false,
+  "results": [
+    {
+      "cache_bytes": null,
+      "code": 1,
+      "motion": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/clip_a.npz",
+      "out": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-failures/compact_False_tail_3/output/unitree_g1/clip_a_unitree_g1.npz",
+      "profile": null,
+      "queue_seconds": 0.0,
+      "source_profile": null,
+      "status": "failed",
+      "wall_seconds": 7.375857061939314
+    }
+  ],
+  "retarget_cpu_threads": 1,
+  "retarget_gpus": [],
+  "robot": "unitree_g1",
+  "source_feature_cache_format": "npz",
+  "source_feature_feeders": 0,
+  "source_feature_workers_per_gpu": 2,
+  "stream_chunk_frames": 0,
+  "workers": 1
+}

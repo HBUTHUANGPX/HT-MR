@@ -1,0 +1,14 @@
+from pathlib import Path
+import sys,os,json,subprocess,hashlib,re
+w=Path('/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204');p=w/sys.argv[1];out=p/'deployment-trace';out.mkdir(exist_ok=True)
+prov=json.loads((p/'native.provenance.json').read_text());env=dict(os.environ,**prov['environment']);cmd=prov['command'];cmd[cmd.index('--out')+1]=str(out/'result.npz')
+if '--local-region-audit-dir' in cmd:cmd[cmd.index('--local-region-audit-dir')+1]=str(out/'audit')
+trace=out/'trace.log'
+with (out/'run.log').open('w') as f:r=subprocess.run(['strace','-f','-e','trace=execve,openat,openat2','-o',str(trace),*cmd],env=env,stdout=f,stderr=subprocess.STDOUT)
+lines=trace.read_text().splitlines();bad=[s for s in lines if re.search(r'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+',s)];execs=[s for s in lines if 'execve(' in s]
+report={'scope':'native full-trajectory syscall trace; offline Python controller outside trace','returncode':r.returncode,'forbidden_python_events':bad,'exec_events':execs,'trace_sha256':hashlib.sha256(trace.read_bytes()).hexdigest(),'native_command':cmd}
+(out/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));assert r.returncode==0 and not bad
+import numpy as np
+a=np.load(p/'native.npz',allow_pickle=True);b=np.load(out/'result.npz',allow_pickle=True);assert a.files==b.files
+for k in a.files:assert np.array_equal(a[k],b[k]) if a[k].dtype.hasobject else a[k].tobytes()==b[k].tobytes(),k
+report['matches_untraced_native_all_fields']=True;(out/'report.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -1,0 +1,7 @@
+{
+  "oracle": "jax.jit(jax.numpy.exp), float64",
+  "jax": "0.9.1",
+  "values": 10015,
+  "seed": 773,
+  "sha256": "287d665fe23823a622d81d5bdfa0b1f457207996ca96728c034134566bc6c639"
+}

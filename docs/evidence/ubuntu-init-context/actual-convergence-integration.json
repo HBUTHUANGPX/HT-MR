@@ -1,0 +1,84 @@
+{
+  "actual_stored_q_vs_native": {
+    "values": 1548,
+    "different": 0,
+    "max_abs": 0.0,
+    "by_column": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "first": []
+  },
+  "actual_FK_quaternion_vs_staged_normalization": {
+    "values": 172,
+    "different": 6,
+    "max_abs": 1.1102230246251565e-16,
+    "by_column": [
+      0,
+      0,
+      3,
+      3
+    ],
+    "first": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        22,
+        3
+      ]
+    ]
+  },
+  "scope": "43 integration inputs from native convergence; actual original whole-init object kernels replayed without changes"
+}

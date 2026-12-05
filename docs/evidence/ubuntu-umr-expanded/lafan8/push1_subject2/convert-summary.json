@@ -1,0 +1,10 @@
+{
+  "id": "push1_subject2",
+  "frames": 3066,
+  "stage": "convert",
+  "exact": true,
+  "fields": 5,
+  "raw_sha256": "c41a108f028ba09ace1d7ba677d11ba57f0ad4bd567ecb023b1db913afeea19c",
+  "native_motion_file_sha256": "cda0930e7f761c1d1fb267336d9acb25cc28e1927ce9ac3de5ecade9612dbc26",
+  "historical_motion_file_sha256": "3b0c76b5d90f5df22151bb6c02ee85ad2f0b7a549f51c9e7a1b16be26f284893"
+}

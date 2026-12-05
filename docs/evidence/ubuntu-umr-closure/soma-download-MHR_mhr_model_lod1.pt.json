@@ -1,0 +1,8 @@
+{
+  "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/mhr_model_lod1.pt",
+  "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/mhr_model_lod1.pt?download=true",
+  "expected_bytes": 696110248,
+  "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+  "verified": false,
+  "error": "AssertionError: ('MHR/mhr_model_lod1.pt', 113739495, 696110248)"
+}

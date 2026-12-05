@@ -1,0 +1,50 @@
+[
+  {
+    "name": "check_character_retarget_branches",
+    "exit_code": 0,
+    "elapsed_seconds": 88.53355124394875,
+    "timing_claim": false
+  },
+  {
+    "name": "check_character_joint_branches",
+    "exit_code": 0,
+    "elapsed_seconds": 3.1596249329159036,
+    "timing_claim": false
+  },
+  {
+    "name": "check_hsi_config",
+    "exit_code": 0,
+    "elapsed_seconds": 1.7128160640131682,
+    "timing_claim": false
+  },
+  {
+    "name": "check_nr_config",
+    "exit_code": 0,
+    "elapsed_seconds": 2.7099214809713885,
+    "timing_claim": false
+  },
+  {
+    "name": "check_nr_selection",
+    "exit_code": 0,
+    "elapsed_seconds": 1.0908839359181002,
+    "timing_claim": false
+  },
+  {
+    "name": "check_adapt_prepare",
+    "exit_code": 0,
+    "elapsed_seconds": 8.016016640001908,
+    "timing_claim": false
+  },
+  {
+    "name": "check_grail_motion",
+    "exit_code": 0,
+    "elapsed_seconds": 1.5868898009648547,
+    "timing_claim": false
+  },
+  {
+    "name": "check_pipeline_defaults",
+    "exit_code": 0,
+    "elapsed_seconds": 1.8504194030538201,
+    "timing_claim": false
+  }
+]

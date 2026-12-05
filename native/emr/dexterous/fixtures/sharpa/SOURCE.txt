@@ -1,0 +1,4 @@
+Source: github.com/sharpa-robotics/sharpa-urdf-usd-xml (wave_01/right_sharpa_wave, wave_01/left_sharpa_wave)
+Commit: 0d19cac602f46456b819e4b6a2c09a74982c9a3e
+License: Apache-2.0 (see LICENSE.txt, NOTICE.txt)
+Only the meshes referenced by right_sharpa_wave.urdf and left_sharpa_wave.urdf are kept.

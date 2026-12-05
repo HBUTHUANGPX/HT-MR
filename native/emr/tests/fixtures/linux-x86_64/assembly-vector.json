@@ -1,0 +1,32 @@
+{
+  "seed": 42917,
+  "cases": [
+    [
+      152,
+      35
+    ],
+    [
+      90,
+      35
+    ],
+    [
+      130,
+      35
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      99,
+      36
+    ],
+    [
+      513,
+      35
+    ]
+  ],
+  "oracle": "jax.jit(lambda a,v,w:-(w*v)@(w[:,None]*a)), dynamic unit weights, JAX0.9.1 CPU single-thread",
+  "sha256": "62985610e24abc6cab28c6b57d7b640f4eab6dbb8cea409079ebb226b0024fb2",
+  "correction": "Original naked-dot diagnostic retained as assembly-unweighted-vector.bin; assembly always evaluates dynamic weights, even when their values equal one."
+}

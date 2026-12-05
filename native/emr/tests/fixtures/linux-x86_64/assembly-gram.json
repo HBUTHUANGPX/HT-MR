@@ -1,0 +1,82 @@
+{
+  "seed": 28148,
+  "cases": [
+    [
+      129,
+      4
+    ],
+    [
+      129,
+      5
+    ],
+    [
+      129,
+      8
+    ],
+    [
+      129,
+      16
+    ],
+    [
+      129,
+      28
+    ],
+    [
+      129,
+      29
+    ],
+    [
+      129,
+      32
+    ],
+    [
+      129,
+      33
+    ],
+    [
+      129,
+      35
+    ],
+    [
+      129,
+      36
+    ],
+    [
+      129,
+      41
+    ],
+    [
+      4,
+      35
+    ],
+    [
+      16,
+      35
+    ],
+    [
+      90,
+      35
+    ],
+    [
+      128,
+      35
+    ],
+    [
+      152,
+      35
+    ],
+    [
+      257,
+      35
+    ],
+    [
+      513,
+      35
+    ]
+  ],
+  "jax": "0.9.1",
+  "xla_commit": "3cc8846c10052cc1c32c4db87866eac4e4cdbccd",
+  "profile": "JAX0.9.1 CPU with legacy single-thread flags; observed DotThunk ThreadPoolDevice concurrency32. Replay frozenfixture with PJRT_NPROC=32.",
+  "sha256": "4bfe326ff2b6180f6a79c166f3ff50c89b5747e6db218b705aed98fdfe85e328",
+  "runtime_evidence": "docs/design/ubuntu-gram-runtime-context.md"
+}

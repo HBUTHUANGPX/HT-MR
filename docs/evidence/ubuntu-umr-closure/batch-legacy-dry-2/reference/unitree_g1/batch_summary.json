@@ -1,0 +1,35 @@
+{
+  "cache_budget_bytes": 0,
+  "cache_reservation_bytes": 0,
+  "decoupled_source_preprocess": false,
+  "event_log": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-dry-2/output/unitree_g1/batch_events.934fb02e6dc249e7a44566c33cc93281.jsonl",
+  "max_inflight_tasks": null,
+  "motion_folder": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-dry-2/inputs",
+  "patterns": [
+    "*.npz",
+    "*.bvh"
+  ],
+  "persistent_workers": false,
+  "results": [
+    {
+      "motion": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-dry-2/inputs/first.npz",
+      "out": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-dry-2/output/unitree_g1/first_unitree_g1.npz",
+      "queue_seconds": 0.0,
+      "status": "dry_run"
+    },
+    {
+      "motion": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-dry-2/inputs/second.npz",
+      "out": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-dry-2/output/unitree_g1/second_unitree_g1.npz",
+      "queue_seconds": 0.0,
+      "status": "dry_run"
+    }
+  ],
+  "retarget_cpu_threads": 1,
+  "retarget_gpus": [],
+  "robot": "unitree_g1",
+  "source_feature_cache_format": "npz",
+  "source_feature_feeders": 0,
+  "source_feature_workers_per_gpu": 1,
+  "stream_chunk_frames": 5,
+  "workers": 2
+}

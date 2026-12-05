@@ -1,0 +1,110 @@
+--- before/sphere_collision.cpp
++++ after/sphere_collision.cpp
+@@ -8,6 +8,24 @@
+ namespace htmr::emr {
+ namespace {
+ using Points=std::vector<Eigen::Vector3d>;
++// Pinned Linux XLA contiguous [N,1,3] reduction: four interleaved rows
++// multiply before shuffling (unfused); scalar lanes contract x*x+y*y then z*z.
++// LLVM's remainder-loop profitability threshold is 16 rows. Multiples of four
++// need no epilogue. Verified independently at lengths 1..64 and 95..257; see
++// docs/design/ubuntu-sphere-numerics.md. Indexed/fused gathers use scalar_norm
++// for every lane because coordinate products no longer cross a shuffle.
++double scalar_norm(const Eigen::Vector3d&d){
++ return std::sqrt(std::fma(d[2],d[2],std::fma(d[0],d[0],d[1]*d[1])));
++}
++double row_norm(const Eigen::Vector3d&d,int row,int count){
++#if defined(__linux__) && defined(__x86_64__)
++ if((count%4==0||count>=16)&&row<(count/4)*4)
++  return std::sqrt((d[0]*d[0]+d[1]*d[1])+d[2]*d[2]);
++ return scalar_norm(d);
++#else
++ return d.norm();
++#endif
++}
+ Eigen::Matrix4d transform(const RobotKinematics&r,const RobotPose&p,const CollisionSphere&s){
+  if(s.frame>=6)return r.frame(p,s.link);
+  Eigen::Matrix4d t=Eigen::Matrix4d::Identity();t.topRightCorner<3,1>()=p.root_position;
+@@ -16,7 +34,15 @@
+ }
+ Points positions(const RobotKinematics&r,const RobotPose&p,const SphereCollisionGeometry&g){
+  Points out;out.reserve(g.spheres.size());
+- for(const auto&s:g.spheres){if(s.fixed_world)out.push_back(s.center);else{auto t=transform(r,p,s);out.push_back(t.topRightCorner<3,1>()+t.topLeftCorner<3,3>()*s.center);}}
++ for(const auto&s:g.spheres){
++  if(s.fixed_world){out.push_back(s.center);continue;}
++  // transform_points uses homogeneous [local,1] dot; the final *1 add
++  // equals point_position's three-coordinate dot followed by translation.
++  if(s.frame>=3){out.push_back(r.point_position(p,s.frame<6?r.root_link():s.link,s.center));continue;}
++  auto t=transform(r,p,s);Eigen::Vector3d pos;
++  for(int k=0;k<3;++k){double value=0.;for(int a=0;a<3;++a)value=std::fma(t(k,a),s.center[a],value);pos[k]=value+t(k,3);}
++  out.push_back(pos);
++ }
+  return out;
+ }
+ double clearance(const Points&pos,const SphereCollisionGeometry&g,int i){
+@@ -24,6 +50,18 @@
+  // Preserve frax's successive subtractions, not a combined radius/margin.
+  return (((pos.at(pair.b)-pos.at(pair.a)).norm()-g.spheres.at(pair.a).radius)
+          -g.spheres.at(pair.b).radius)-pair.tolerance-pair.margin;
++}
++double sphere_row_clearance(const Points&pos,const SphereCollisionGeometry&g,int i,bool selected){
++#if defined(__linux__) && defined(__x86_64__)
++ const auto&pair=g.pairs.at(i);const Eigen::Vector3d diff=pos.at(pair.b)-pos.at(pair.a);
++ // In spheres rows all radii/tolerances have static indices. XLA folds their
++ // successive negatives before adding them to the norm. Margin remains separate.
++ const double offset=(-g.spheres.at(pair.a).radius-g.spheres.at(pair.b).radius)-pair.tolerance;
++ const double distance=selected?scalar_norm(diff):row_norm(diff,i,g.pairs.size());
++ return (distance+offset)-pair.margin;
++#else
++ return clearance(pos,g,i);
++#endif
+ }
+ std::vector<int> closest(const std::vector<double>&h,int count){
+  if(count<0||count>static_cast<int>(h.size()))throw std::invalid_argument("sphere collision top_k exceeds dense block");
+@@ -33,10 +71,13 @@
+ Eigen::MatrixXd jacobian(const RobotKinematics&r,const RobotPose&p,const CollisionSphere&s,const Eigen::Vector3d&world){
+  Eigen::MatrixXd j=Eigen::MatrixXd::Zero(3,r.nv());if(s.fixed_world)return j;
+  Eigen::MatrixXd origin;
+- if(s.frame<6){origin=Eigen::MatrixXd::Zero(6,r.nv());origin.topLeftCorner<3,3>().setIdentity();if(s.frame>=3)origin.block<3,3>(3,3)=p.root_rotation;}
++ if(s.frame>=3&&s.frame<6)origin=r.jacobian(p,r.root_link());
++ else if(s.frame<3){origin=Eigen::MatrixXd::Zero(6,r.nv());origin.topLeftCorner<3,3>().setIdentity();}
+  else origin=r.jacobian(p,s.link);
+- j=origin.topRows(3);const auto t=transform(r,p,s);Eigen::Vector3d offset=world-t.topRightCorner<3,1>();
+- for(int col=0;col<r.nv();++col){Eigen::Vector3d w=origin.block<3,1>(3,col);j.col(col)+=w.cross(offset);}return j;
++ j=origin.topRows(3);const auto t=transform(r,p,s);
++ // Frax rotates the local center directly; subtracting world-origin loses bits.
++ Eigen::Vector3d offset;for(int k=0;k<3;++k)offset[k]=std::fma(t(k,2),s.center[2],std::fma(t(k,1),s.center[1],std::fma(t(k,0),s.center[0],0.)));
++ for(int col=0;col<r.nv();++col){Eigen::Vector3d w=origin.block<3,1>(3,col);for(int k=0;k<3;++k){int a=(k+1)%3,b=(k+2)%3;j(k,col)+=std::fma(w[a],offset[b],-w[b]*offset[a]);}}return j;
+ }
+ }
+ void prepare_sphere_collision_blocks(SphereCollisionGeometry&g){
+@@ -62,7 +103,7 @@
+  const auto pos=positions(r,p,g);SphereCollisionRows out;
+  if(!links){
+   out.selected.resize(g.pairs.size());std::iota(out.selected.begin(),out.selected.end(),0);
+-  if(max_rows>=0&&max_rows<static_cast<int>(g.pairs.size())){std::vector<double>h;for(std::size_t i=0;i<g.pairs.size();++i)h.push_back(clearance(pos,g,i));out.selected=closest(h,max_rows);}
++  if(max_rows>=0&&max_rows<static_cast<int>(g.pairs.size())){std::vector<double>h;for(std::size_t i=0;i<g.pairs.size();++i)h.push_back(sphere_row_clearance(pos,g,i,true));out.selected=closest(h,max_rows);}
+  }else{
+   for(const auto&s:g.spheres)if(s.fixed_world)throw std::invalid_argument("LinkPairSelfCollision: spheres fixed to the root are not supported");
+   if(g.blocks.empty()||g.width<=0)throw std::invalid_argument("link collision dense blocks are not prepared");
+@@ -86,9 +127,17 @@
+   if(ppl>1)for(int j=0;j<multi;++j){int i=chosen[j];auto extra=closest(hblock[i],ppl);for(int x=1;x<ppl;++x)out.selected.push_back(g.blocks[i].pair_index[extra[x]]);}
+  }
+  const int n=out.selected.size();out.clearance.resize(n);out.rows={Eigen::MatrixXd(n,r.nv()),Eigen::VectorXd(n),Eigen::VectorXd::Constant(n,penalty)};
+- for(int row=0;row<n;++row){const int i=out.selected[row];const auto&pair=g.pairs[i];Eigen::Vector3d diff=pos[pair.b]-pos[pair.a];Eigen::Vector3d normal=diff/diff.norm();
+-  out.rows.G.row(row)=-normal.transpose()*(jacobian(r,p,g.spheres[pair.b],pos[pair.b])-jacobian(r,p,g.spheres[pair.a],pos[pair.a]));
+-  out.clearance[row]=clearance(pos,g,i);out.rows.h[row]=gain*out.clearance[row];
++ for(int row=0;row<n;++row){const int i=out.selected[row];const auto&pair=g.pairs[i];Eigen::Vector3d diff=pos[pair.b]-pos[pair.a];Eigen::Vector3d normal=diff/row_norm(diff,row,n);
++  const Eigen::MatrixXd relative=jacobian(r,p,g.spheres[pair.b],pos[pair.b])-jacobian(r,p,g.spheres[pair.a],pos[pair.a]);
++  // XLA AVX dot starts vector columns with FMA(...,+0), but starts the
++  // scalar column remainder with multiply. Negation occurs after the dot.
++  for(int col=0;col<r.nv();++col){double dot=col<(r.nv()/4)*4 ? std::fma(normal[0],relative(0,col),0.) : normal[0]*relative(0,col);for(int k=1;k<3;++k)dot=std::fma(normal[k],relative(k,col),dot);out.rows.G(row,col)=-dot;}
++  if(links){
++   // Dynamic selected sphere indices prevent radius folding. The original
++   // tolerance+margin table is constant, and h is recomputed from direct distance.
++   out.clearance[row]=((row_norm(diff,row,n)-g.spheres[pair.a].radius)-g.spheres[pair.b].radius)-(pair.tolerance+pair.margin);
++  }else out.clearance[row]=sphere_row_clearance(pos,g,i,max_rows>=0&&max_rows<static_cast<int>(g.pairs.size()));
++  out.rows.h[row]=gain*out.clearance[row];
+  }return out;
+ }
+ }

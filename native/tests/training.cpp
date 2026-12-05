@@ -2,13 +2,13 @@
 #include "umr/arguments.hpp"
 #include "umr/smplx.hpp"
 #include "umr/training_checkpoint.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 #include <map>
 #include <torch/utils.h>
 int main(int argc, char **argv) {
   if (argc != 7)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   std::map<std::string, at::Tensor> input;
   for (auto &[k, a] : umr::load_cache(argv[1]))
     input[k] = umr::array_tensor(a);

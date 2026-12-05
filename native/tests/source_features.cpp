@@ -1,7 +1,7 @@
 #include "umr/source_features.hpp"
 #include "umr/segments.hpp"
 #include "umr/slots.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 #include <cstring>
 #include <fstream>
 #include <map>
@@ -13,7 +13,7 @@ template <class T> std::vector<T> values(const umr::Array &a) {
 int main(int argc, char **argv) {
   if (argc != 7)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   auto motion = umr::load_smpl_motion(argv[2]);
   std::ifstream input(argv[4]);
   std::string text{std::istreambuf_iterator<char>(input), {}};

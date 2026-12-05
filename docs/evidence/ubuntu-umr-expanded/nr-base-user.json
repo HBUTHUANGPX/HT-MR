@@ -1,0 +1,73 @@
+{
+  "robot": {
+    "frame_transform": {
+      "smpl_to_robot_root_matrix": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    "joint_limits": {
+      "left_elbow_joint": [
+        "-inf",
+        1.57079632679
+      ],
+      "left_knee_joint": [
+        0.1,
+        "inf"
+      ],
+      "left_shoulder_pitch_joint": [
+        -3.0,
+        1.4
+      ],
+      "left_wrist_pitch_joint": [
+        -0.3,
+        0.8
+      ],
+      "right_elbow_joint": [
+        "-inf",
+        1.57079632679
+      ],
+      "right_knee_joint": [
+        0.1,
+        "inf"
+      ],
+      "right_shoulder_pitch_joint": [
+        -3.0,
+        1.4
+      ],
+      "right_wrist_pitch_joint": [
+        -0.3,
+        0.8
+      ]
+    },
+    "name": "unitree_g1",
+    "point_cloud_center": "body:waist_yaw_link",
+    "sample_pose": "tpose",
+    "to_smpl_frame": true,
+    "tpose_qpos": {
+      "left_elbow_joint": 1.57079632679,
+      "left_shoulder_roll_joint": 1.57079632679,
+      "right_elbow_joint": 1.57079632679,
+      "right_shoulder_roll_joint": -1.57079632679
+    },
+    "visual_geom_policy": "auto",
+    "xml": "/home/ubuntu/HPX_LOCO_2/GMR/assets/unitree_g1/g1_mocap_29dof.xml"
+  },
+  "motion": {
+    "data": "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/nr/xuzeyan_seat09",
+    "seq_key": ""
+  }
+}

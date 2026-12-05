@@ -1,0 +1,59 @@
+from pathlib import Path
+import json,hashlib,importlib.metadata as md,subprocess
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';r=base/'HT-MR';w=base/'htmr-regression/cpu-expanded-20261204';ref=d/'umr-reference-449a344'
+def save(name,v):(w/name).write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
+# Inventory only paths and content hashes; no credential or environment dumps.
+artifacts=[]
+for p in sorted(w.rglob('*')):
+ if p.is_file() and p.suffix in ['.npz','.pt','.strace']:
+  artifacts.append({'path':str(p),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+save('artifact-manifest.json',artifacts)
+packages={}
+for name in ['numpy','scipy','torch','mujoco','clarabel','smplx','trimesh','embreex','rtree','coacd','obj2mjcf','tqdm','mink','rich','loop-rate-limiters','joblib','tyro']:
+ try:packages[name]=md.version(name)
+ except md.PackageNotFoundError:packages[name]=None
+save('expanded-oracle-package-versions.json',{'packages':packages,'warning':'SMPLX version label is insufficient: converter fork has separately recorded source hashes; native and original retarget use explicit 10 beta standard package.'})
+adaptations=[]
+for name in ['check_nr_pipeline','check_smplx','check_motion','check_adapt_pipeline','check_pipeline_execution','check_batch_execution','check_nr_wrapper','check_hiphi_batch']:
+ src=ref/'scripts/benchmarks/native_workflow'/(name+'.py');dst=d/'reference-checks'/(name+'_cpu.py')
+ diff=subprocess.run(['diff','-u',str(src),str(dst)],capture_output=True,text=True)
+ adaptations.append({'source':str(src),'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'adapted':str(dst),'adapted_sha256':hashlib.sha256(dst.read_bytes()).hexdigest(),'unified_diff':diff.stdout})
+save('all-cpu-harness-adaptations.json',adaptations)
+contract=json.loads((r/'native/feature_contract.json').read_text());records=[]
+covered={
+'build_adapt_correspondence_dataset.py':['adapt-cold-cpu/parity.json'],
+'build_correspondence_ae_dataset.py':['pipeline-cold-cpu/parity.json','character-cold-smoke-with-tqdm/report.json','jobs/nr-wrapper-cpu/run.log'],
+'export_adapt_correspondence_viewer.py':['adapt-cold-cpu/parity.json','adapt-trace-artifact-semantics.json'],
+'humanoid_retarget_pipeline.py':['pipeline-cold-cpu/parity.json','jobs/nr-cold-cpu-valid-template/run.log'],
+'humanoid_retarget_pipeline_adapt.py':['adapt-cold-cpu/parity.json'],
+'humanoid_retarget_pipeline_batch.py':['batch-extension-analysis.json'],
+'humanoid_retarget_pipeline_character.py':['character-cold-smoke-with-tqdm/report.json'],
+'humanoid_retarget_pipeline_hiphi.py':['jobs/hiphi-batch-cpu/run.log'],
+'humanoid_retarget_pipeline_hiphi_batch.py':['jobs/hiphi-batch-cpu/run.log'],
+'humanoid_retarget_pipeline_hsi_hoi.py':['jobs/hsi-flat-cpu/run.log','jobs/hsi-object-with-obj2mjcf/run.log'],
+'humanoid_retarget_pipeline_nr.py':['jobs/nr-wrapper-cpu/run.log','jobs/check_nr_config/run.log'],
+'retarget_accelerated.py':['backends-g1/report.json','backends-piplus/report.json'],
+'retarget_body_segment_surface.py':['lafan8-retarget.log','nr-full/report.json'],
+'retarget_body_segment_surface_adapt.py':['adapt-cold-cpu/parity.json'],
+'retarget_body_segment_surface_character.py':['character-retarget-branches/report.json'],
+'retarget_body_segment_surface_hoi_hsi.py':['jobs/check_object_retarget/run.log'],
+'retarget_character_to_humanoid_surface_vector.py':['character-retarget-branches/report.json','character-cold-smoke-with-tqdm/report.json'],
+'retarget_composite_racket.py':['adapt-cold-cpu/parity.json'],
+'retarget_smpl_to_humanoid_surface_vector.py':['lafan8-retarget.log','nr-full/report.json','jobs/check_object_retarget/run.log'],
+'retarget_smpl_to_humanoid_surface_vector_batch.py':['batch-extension-analysis.json'],
+ 'train_correspondence_template_residual_ae.py':['pipeline-cold-cpu/parity.json','adapt-cold-cpu/parity.json','character-cold-smoke-with-tqdm/report.json'],
+'visualize_robot_retarget_result.py':['jobs/check_help/run.log']}
+for e in contract['entrypoints']:
+ name=Path(e['source']).name;records.append({'source':e['source'],'declared_options':len(e['options']),'native_owner':e['native_owner'],'evidence':covered[name],'full_entrypoint_acceptance':False,'scope':'help declarations only, no GUI runtime' if name=='visualize_robot_retarget_result.py' else 'integrated scoped fixture; not every option/combination','direct_hiphi_alias_executed':False} if name=='humanoid_retarget_pipeline_hiphi.py' else {'source':e['source'],'declared_options':len(e['options']),'native_owner':e['native_owner'],'evidence':covered[name],'full_entrypoint_acceptance':False,'scope':'help declarations only, no GUI runtime' if name=='visualize_robot_retarget_result.py' else 'integrated scoped fixture; not every option/combination'})
+save('entrypoint-coverage.json',{'kind':'execution evidence attribution, not blanket acceptance','entrypoint_count':len(records),'entries':records})
+save('remaining-acceptance.json',{'historical_cuda_exact':False,'frozen_historical_golden_npz_available':False,'full_input_branch_acceptance':False,'open':[
+ {'area':'batch summary schema','status':'confirmed difference','detail':'native adds source_batch_audit, source_executor, source_in_parent_process, cpu_executor, reference_source_cache; strict original comparison failed in direct 2/4-worker and dry-run. NPZ fields and original summary fields exact.'},
+ {'area':'AdaPT viewer manifest serialization','status':'confirmed byte difference','detail':'Parsed JSON exact under original AdaPT comparator; generic byte comparator fails on compact vs pretty JSON. All numeric/checkpoint/viewer buffers remain exact.'},
+ {'area':'GPU','status':'unvalidated','detail':'CPU torch 2.15.0+cpu; no CUDA exact or GPU scheduling/decoupled GPU cache acceptance; driver mismatch recorded in dependency audit.'},
+ {'area':'SOMA/BONES-SEED/MHR and SMPLH trajectory','status':'not exercised in this expanded UMR trajectory run','detail':'Real SMPL FK (4 cases) and SMPL/SMPL-X template dataset (8 cases) now validated separately. Still no full SOMA/BONES-SEED/MHR or real SMPLH model trajectory; do not borrow EMR evidence or substitute template-label dispatch for SMPLH FK.'},
+ {'area':'default training','status':'unvalidated','detail':'Current cold suites use 128/256 points, 2/3 epochs. Historical 4096-point/500-epoch full training is not established.'},
+ {'area':'physical scenes and racket','status':'limited fixture','detail':'HSI/object terms use synthetic boxes, AdaPT synthetic racket trajectory, HiPHI batch two short sequences; not full real multi-object/racket trajectory acceptance.'},
+ {'area':'viewer and all option combinations','status':'unvalidated','detail':'22 entrypoint mapping is scoped. Interactive GLFW/Viser/EGL, source-specific view behavior, GUI captures and failure combinations are not implied by help or numeric tests.'},
+ {'area':'original SMPL-family FK harness','status':'original-side failure retained','detail':'Standard SMPL-X default batch=1 cannot concatenate implicit hand tensors with batch=3 in this frozen harness. Explicit-batch SMPL-X cases and isolated SMPL cases pass; this mixed harness is not marked passed.'},
+ {'area':'timing','status':'not claimed','detail':'Tests were concurrent; elapsed times are operational logs, not clean speed comparison.'}]})
+print(json.dumps({'artifacts':len(artifacts),'entrypoints':len(records),'adapted_harnesses':len(adaptations)}))

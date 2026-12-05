@@ -1,0 +1,144 @@
+{
+  "capsule_dot": [
+    {
+      "whole": "divide_bitcast_fusion.3",
+      "standalone": "broadcast_divide_fusion",
+      "values": 96,
+      "scalar_mismatch": 5,
+      "byte_mismatch": 5,
+      "first": {
+        "index": 51,
+        "actual": 0.3741758949816409,
+        "reference": 0.374175894981641,
+        "actual_bits": "0x3fd7f27f73f9738f",
+        "reference_bits": "0x3fd7f27f73f97391"
+      },
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 2.220446049250313e-16
+    },
+    {
+      "whole": "subtract_bitcast_fusion.5",
+      "standalone": "add_subtract_fusion",
+      "values": 3360,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    }
+  ],
+  "capsule_jac": [
+    {
+      "whole": "bitcast_gather_fusion.25",
+      "standalone": "concatenate_gather_fusion",
+      "values": 96,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    {
+      "whole": "bitcast_pad_fusion.9",
+      "standalone": "bitcast_gather_fusion",
+      "values": 32,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    {
+      "whole": "bitcast_gather_fusion.27",
+      "standalone": "concatenate_gather_fusion.1",
+      "values": 96,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    {
+      "whole": "bitcast_pad_fusion.10",
+      "standalone": "bitcast_gather_fusion.1",
+      "values": 32,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    {
+      "whole": "bitcast_gather_fusion.30",
+      "standalone": "bitcast_gather_fusion.3",
+      "values": 96,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    {
+      "whole": "bitcast_gather_fusion.31",
+      "standalone": "bitcast_gather_fusion.4",
+      "values": 96,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    {
+      "whole": "dot.109",
+      "standalone": "dot_general.196",
+      "values": 105,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    {
+      "whole": "constant.2306",
+      "standalone": "constant.77",
+      "values": 35,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    {
+      "whole": "constant.2305",
+      "standalone": "constant.76",
+      "values": 1225,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    {
+      "whole": "bitcast_concatenate_fusion.48",
+      "standalone": "bitcast_concatenate_fusion.5",
+      "values": 3675,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    }
+  ]
+}

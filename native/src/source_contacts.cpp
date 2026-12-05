@@ -4,6 +4,7 @@
 #include <cmath>
 #include <set>
 #include <stdexcept>
+#include "source_sort_numpy126.hpp"
 namespace umr {
 GroundContact source_ground_contacts(const std::vector<Float3> &points,
                                      size_t slots, double threshold) {
@@ -58,10 +59,10 @@ std::pair<SourceContact, SourceContact> evaluate_contacts(
     const std::map<std::pair<int, int>, std::vector<size_t>> &groups,
     const SourceContactOptions &options) {
   auto ordered = [&](const std::vector<size_t> &ids) {
-    std::vector<double> values;
+    std::vector<float> values;
     for (auto id : ids)
       values.push_back(distances.at(id));
-    auto order = argsort(values);
+    auto order = source_numpy126_argsort(values);
     std::vector<size_t> result;
     for (auto index : order)
       result.push_back(ids[index]);
@@ -97,9 +98,9 @@ std::pair<SourceContact, SourceContact> evaluate_contacts(
   }
   clearance.weights.assign(clearance.distances.size(), 1.f);
   if (clearance.distances.size() > 1) {
-    std::vector<double> values(clearance.distances.begin(),
+    std::vector<float> values(clearance.distances.begin(),
                                clearance.distances.end());
-    auto order = argsort(values);
+    auto order = source_numpy126_argsort(values);
     double step = (.1 - 1.) / double(order.size() - 1);
     for (size_t i = 0; i < order.size(); ++i)
       clearance.weights[order[i]] = static_cast<float>(

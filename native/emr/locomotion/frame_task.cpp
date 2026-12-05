@@ -15,7 +15,17 @@ TaskRows frame_task(const std::vector<TrackedFrame>&frames){
  for(std::size_t i=0;i<frames.size();++i){const auto&f=frames[i];if(f.Jv.rows()!=3||f.Jw.rows()!=3||f.Jv.cols()!=nv||f.Jw.cols()!=nv)throw std::invalid_argument("frame Jacobian dimensions");
  const auto row=i*6;t.J.middleRows(row,3)=f.Jv;t.J.middleRows(row+3,3)=f.Jw;
  t.desired.segment(row,3)=-f.gain_position*(f.position-f.target);
- const auto q=frax_matrix_quaternion(f.rotation*f.target_rotation.transpose());
+ Eigen::Matrix3d error_rotation;
+#if defined(__linux__) && defined(__x86_64__)
+ // The compiled FrameTask's batched three-term dot contracts in index order.
+ for(int a=0;a<3;++a)for(int b=0;b<3;++b){
+   double value=0.;for(int k=0;k<3;++k)value=std::fma(f.rotation(a,k),f.target_rotation(b,k),value);
+   error_rotation(a,b)=value;
+ }
+#else
+ error_rotation=f.rotation*f.target_rotation.transpose();
+#endif
+ const auto q=frax_matrix_quaternion(error_rotation);
  t.desired.segment(row+3,3)=-f.gain_rotation*(2.*(q[0]<0.?-1.:1.)*q.tail(3));
  t.weight.segment(row,3).setConstant(f.weight_position);t.weight.segment(row+3,3).setConstant(f.weight_rotation);
  }return t;

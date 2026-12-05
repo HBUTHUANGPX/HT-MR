@@ -1,0 +1,4243 @@
+{
+  "initial_main_trace": {
+    "q": {
+      "values": 36,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    "P": {
+      "values": 1225,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    "c": {
+      "values": 35,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    "G": {
+      "values": 13020,
+      "scalar_mismatch": 12,
+      "byte_mismatch": 49,
+      "first": {
+        "index": 12498,
+        "actual": -1.9171162636040856e-17,
+        "reference": -1.2904924647757013e-17,
+        "actual_bits": "0xbc761a54180b3a32",
+        "reference_bits": "0xbc6dc1b9136b5a80"
+      },
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 1.1010892082131621e-17
+    },
+    "h": {
+      "values": 372,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    "cost": {
+      "values": 1,
+      "scalar_mismatch": 1,
+      "byte_mismatch": 1,
+      "first": {
+        "index": 0,
+        "actual": 250461420.27507353,
+        "reference": 250461420.2750735,
+        "actual_bits": "0x41addb79d88cd670",
+        "reference_bits": "0x41addb79d88cd66f"
+      },
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 2.9802322387695312e-08
+    }
+  },
+  "initial_old_trace": {
+    "q": {
+      "values": 36,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    "P": {
+      "values": 1225,
+      "scalar_mismatch": 28,
+      "byte_mismatch": 40,
+      "first": {
+        "index": 138,
+        "actual": 0.6646647962309711,
+        "reference": 0.6646647962309707,
+        "actual_bits": "0x3fe544ef1b53aa30",
+        "reference_bits": "0x3fe544ef1b53aa2d"
+      },
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 1.4210854715202004e-14
+    },
+    "c": {
+      "values": 35,
+      "scalar_mismatch": 23,
+      "byte_mismatch": 23,
+      "first": {
+        "index": 0,
+        "actual": 11253.829817373451,
+        "reference": 11253.829817373453,
+        "actual_bits": "0x40c5faea3774a850",
+        "reference_bits": "0x40c5faea3774a851"
+      },
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 1.8189894035458565e-11
+    },
+    "G": {
+      "values": 13020,
+      "scalar_mismatch": 12,
+      "byte_mismatch": 49,
+      "first": {
+        "index": 12498,
+        "actual": -1.9171162636040856e-17,
+        "reference": -1.2904924647757013e-17,
+        "actual_bits": "0xbc761a54180b3a32",
+        "reference_bits": "0xbc6dc1b9136b5a80"
+      },
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 1.1010892082131621e-17
+    },
+    "h": {
+      "values": 372,
+      "scalar_mismatch": 0,
+      "byte_mismatch": 0,
+      "first": null,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0
+    },
+    "cost": {
+      "values": 1,
+      "scalar_mismatch": 1,
+      "byte_mismatch": 1,
+      "first": {
+        "index": 0,
+        "actual": 250461420.27507353,
+        "reference": 250461420.27507356,
+        "actual_bits": "0x41addb79d88cd670",
+        "reference_bits": "0x41addb79d88cd671"
+      },
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 2.9802322387695312e-08
+    }
+  },
+  "body_old_trace": [
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 16,
+        "byte_mismatch": 18,
+        "first": {
+          "index": 137,
+          "actual": 97.41749683292353,
+          "reference": 97.41749683292352,
+          "actual_bits": "0x40585ab844a2e5c5",
+          "reference_bits": "0x40585ab844a2e5c4"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 24,
+        "byte_mismatch": 25,
+        "first": {
+          "index": 0,
+          "actual": 1999.645584315273,
+          "reference": 1999.6455843152728,
+          "actual_bits": "0x409f3e95140e03a2",
+          "reference_bits": "0x409f3e95140e03a1"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 2.0463630789890885e-11
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 19,
+        "byte_mismatch": 72,
+        "first": {
+          "index": 12183,
+          "actual": -6.776423628407235e-18,
+          "reference": -8.511147104384042e-18,
+          "actual_bits": "0xbc5f40305f4c3cc0",
+          "reference_bits": "0xbc63a0182fa61e60"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 6215734.840452021,
+          "reference": 6215734.840452019,
+          "actual_bits": "0x4157b60db5c9f746",
+          "reference_bits": "0x4157b60db5c9f744"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.862645149230957e-09
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 19,
+        "byte_mismatch": 19,
+        "first": {
+          "index": 137,
+          "actual": 87.15134107342438,
+          "reference": 87.15134107342439,
+          "actual_bits": "0x4055c9af9278398d",
+          "reference_bits": "0x4055c9af9278398e"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 2.842170943040401e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 20,
+        "byte_mismatch": 20,
+        "first": {
+          "index": 1,
+          "actual": -4359.2175106430805,
+          "reference": -4359.217510643081,
+          "actual_bits": "0xc0b10737aec70a90",
+          "reference_bits": "0xc0b10737aec70a91"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 8.981260180007666e-12
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 33,
+        "byte_mismatch": 118,
+        "first": {
+          "index": 11938,
+          "actual": 5.456586967277071e-18,
+          "reference": 5.430123092348694e-18,
+          "actual_bits": "0x3c592a0037ca2941",
+          "reference_bits": "0x3c590ac200a443f7"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 19,
+        "byte_mismatch": 21,
+        "first": {
+          "index": 138,
+          "actual": 18.406262410946574,
+          "reference": 18.406262410946578,
+          "actual_bits": "0x40326800d0389c12",
+          "reference_bits": "0x40326800d0389c13"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 20,
+        "byte_mismatch": 21,
+        "first": {
+          "index": 0,
+          "actual": -174.25212236751395,
+          "reference": -174.25212236751383,
+          "actual_bits": "0xc065c81162ed6200",
+          "reference_bits": "0xc065c81162ed61fc"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 7.275957614183426e-12
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 56,
+        "byte_mismatch": 229,
+        "first": {
+          "index": 11903,
+          "actual": 2.0419576241568707e-19,
+          "reference": 2.3014806378670317e-19,
+          "actual_bits": "0x3c0e224c3c4b2740",
+          "reference_bits": "0x3c10fb5fbf202510"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 1720359.0901858597,
+          "reference": 1720359.09018586,
+          "actual_bits": "0x413a402717166ba6",
+          "reference_bits": "0x413a402717166ba7"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 2.3283064365386963e-10
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 482,
+        "byte_mismatch": 514,
+        "first": {
+          "index": 0,
+          "actual": 30349.3202250021,
+          "reference": 30349.320225002102,
+          "actual_bits": "0x40dda3547e9101d8",
+          "reference_bits": "0x40dda3547e9101d9"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 7.275957614183426e-12
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 34,
+        "byte_mismatch": 45,
+        "first": {
+          "index": 0,
+          "actual": -94.17307860693177,
+          "reference": -94.17307860693073,
+          "actual_bits": "0xc0578b13b84b1a30",
+          "reference_bits": "0xc0578b13b84b19e7"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.5361048250924796e-10
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 2457,
+        "byte_mismatch": 3616,
+        "first": {
+          "index": 2033,
+          "actual": -0.06205386638671642,
+          "reference": -0.062053866386716436,
+          "actual_bits": "0xbfafc5863d714e54",
+          "reference_bits": "0xbfafc5863d714e56"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.440892098500626e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 106,
+        "byte_mismatch": 133,
+        "first": {
+          "index": 58,
+          "actual": 0.21854680386416298,
+          "reference": 0.21854680386415964,
+          "actual_bits": "0x3fcbf957779ef6ca",
+          "reference_bits": "0x3fcbf957779ef652"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 8.881784197001252e-15
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 17,
+        "byte_mismatch": 17,
+        "first": {
+          "index": 137,
+          "actual": 60.456745682182245,
+          "reference": 60.45674568218225,
+          "actual_bits": "0x404e3a76a47bc7ee",
+          "reference_bits": "0x404e3a76a47bc7ef"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 23,
+        "byte_mismatch": 24,
+        "first": {
+          "index": 0,
+          "actual": -48.75325280271454,
+          "reference": -48.753252802714385,
+          "actual_bits": "0xc048606a967ca3c0",
+          "reference_bits": "0xc048606a967ca3aa"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 2.2168933355715126e-12
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 46,
+        "byte_mismatch": 211,
+        "first": {
+          "index": 11903,
+          "actual": 2.5403927041403317e-19,
+          "reference": -1.636183604164678e-19,
+          "actual_bits": "0x3c12beaa88657900",
+          "reference_bits": "0xbc082553af0b25a8"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 5.551115123125783e-17
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 83984.77335409354,
+          "reference": 83984.77335409352,
+          "actual_bits": "0x40f4810c5fa88ac0",
+          "reference_bits": "0x40f4810c5fa88abe"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 2.9103830456733704e-11
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 13,
+        "byte_mismatch": 13,
+        "first": {
+          "index": 138,
+          "actual": 11.774600559934793,
+          "reference": 11.774600559934791,
+          "actual_bits": "0x40278c9871d0c436",
+          "reference_bits": "0x40278c9871d0c435"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 24,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 0,
+          "actual": -27.255003753253845,
+          "reference": -27.255003753253753,
+          "actual_bits": "0xc03b4147ed0c9520",
+          "reference_bits": "0xc03b4147ed0c9506"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 10,
+        "byte_mismatch": 45,
+        "first": {
+          "index": 12393,
+          "actual": 3.33246850807214e-17,
+          "reference": 3.3079083945705197e-17,
+          "actual_bits": "0x3c8335db01cc009a",
+          "reference_bits": "0x3c83119c755e8a97"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.734723475976807e-18
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 505,
+        "byte_mismatch": 541,
+        "first": {
+          "index": 4,
+          "actual": 3284.2128304835483,
+          "reference": 3284.212830483541,
+          "actual_bits": "0x40a9a86cf81dfcdd",
+          "reference_bits": "0x40a9a86cf81dfccd"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 2.9103830456733704e-11
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 35,
+        "byte_mismatch": 53,
+        "first": {
+          "index": 0,
+          "actual": -19.902848905031988,
+          "reference": -19.902848905031355,
+          "actual_bits": "0xc033e7211b185780",
+          "reference_bits": "0xc033e7211b1856ce"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.622311422508574e-10
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 2368,
+        "byte_mismatch": 3489,
+        "first": {
+          "index": 2033,
+          "actual": -0.06174238285805313,
+          "reference": -0.061742382858053134,
+          "actual_bits": "0xbfaf9cb2964e0dd2",
+          "reference_bits": "0xbfaf9cb2964e0dd3"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4710455076283324e-15
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 13,
+        "byte_mismatch": 13,
+        "first": {
+          "index": 342,
+          "actual": 1.7285232027449233,
+          "reference": 1.7285232027449204,
+          "actual_bits": "0x3ffba807f222aa7d",
+          "reference_bits": "0x3ffba807f222aa70"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.021405182655144e-14
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 15,
+        "byte_mismatch": 15,
+        "first": {
+          "index": 138,
+          "actual": 13.554188656156771,
+          "reference": 13.55418865615677,
+          "actual_bits": "0x402b1bbe9d9403da",
+          "reference_bits": "0x402b1bbe9d9403d9"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 24,
+        "byte_mismatch": 27,
+        "first": {
+          "index": 0,
+          "actual": -13.263011944332675,
+          "reference": -13.26301194433276,
+          "actual_bits": "0xc02a86a98066bb80",
+          "reference_bits": "0xc02a86a98066bbb0"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 6.3860028376439e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 32,
+        "byte_mismatch": 119,
+        "first": {
+          "index": 11903,
+          "actual": -7.087693110797308e-19,
+          "reference": -1.1582223731360066e-18,
+          "actual_bits": "0xbc2a26230a66b238",
+          "reference_bits": "0xbc355d8cee8679f8"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 5.551115123125783e-17
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 18368.57050283576,
+          "reference": 18368.570502835762,
+          "actual_bits": "0x40d1f024831e5377",
+          "reference_bits": "0x40d1f024831e5378"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.637978807091713e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 19,
+        "byte_mismatch": 19,
+        "first": {
+          "index": 137,
+          "actual": 53.77745279234669,
+          "reference": 53.777452792346686,
+          "actual_bits": "0x404ae38392b6a80e",
+          "reference_bits": "0x404ae38392b6a80d"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 21,
+        "byte_mismatch": 25,
+        "first": {
+          "index": 0,
+          "actual": -11.177702933222236,
+          "reference": -11.177702933222122,
+          "actual_bits": "0xc0265afbe0fd2f80",
+          "reference_bits": "0xc0265afbe0fd2f40"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 76,
+        "byte_mismatch": 309,
+        "first": {
+          "index": 12043,
+          "actual": -3.2223247408950454e-17,
+          "reference": -3.078767515514934e-17,
+          "actual_bits": "0xbc82934fde46ad64",
+          "reference_bits": "0xbc81bf757b5e2467"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 16140.023957026162,
+          "reference": 16140.023957026156,
+          "actual_bits": "0x40cf8603110619f0",
+          "reference_bits": "0x40cf8603110619ed"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 5.4569682106375694e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 25,
+        "first": {
+          "index": 137,
+          "actual": 53.45806424447332,
+          "reference": 53.45806424447333,
+          "actual_bits": "0x404abaa1d962bd6c",
+          "reference_bits": "0x404abaa1d962bd6d"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 27,
+        "byte_mismatch": 31,
+        "first": {
+          "index": 0,
+          "actual": -7.746023611609644,
+          "reference": -7.746023611609665,
+          "actual_bits": "0xc01efbed9d17a100",
+          "reference_bits": "0xc01efbed9d17a118"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 48,
+        "byte_mismatch": 219,
+        "first": {
+          "index": 11973,
+          "actual": -1.3976640156086843e-17,
+          "reference": -1.564371381062807e-17,
+          "actual_bits": "0xbc701d2d127f9d76",
+          "reference_bits": "0xbc72093598a53151"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 14929.489040621589,
+          "reference": 14929.489040621593,
+          "actual_bits": "0x40cd28be98e21212",
+          "reference_bits": "0x40cd28be98e21214"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.637978807091713e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 15,
+        "byte_mismatch": 15,
+        "first": {
+          "index": 172,
+          "actual": -80.54076889211063,
+          "reference": -80.54076889211062,
+          "actual_bits": "0xc054229bf52093cc",
+          "reference_bits": "0xc054229bf52093cb"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 27,
+        "byte_mismatch": 31,
+        "first": {
+          "index": 0,
+          "actual": -3.3494134790238377,
+          "reference": -3.3494134790238306,
+          "actual_bits": "0xc00acb994b498300",
+          "reference_bits": "0xc00acb994b4982f0"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 23,
+        "byte_mismatch": 120,
+        "first": {
+          "index": 11903,
+          "actual": 4.143468232677383e-19,
+          "reference": 3.9828073993698493e-19,
+          "actual_bits": "0x3c1e92ca4aac808c",
+          "reference_bits": "0x3c1d634f7ad81d96"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 2.3539018723530315e-17
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 14255.522140098457,
+          "reference": 14255.522140098456,
+          "actual_bits": "0x40cbd7c2d57c9b67",
+          "reference_bits": "0x40cbd7c2d57c9b66"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 16,
+        "byte_mismatch": 16,
+        "first": {
+          "index": 138,
+          "actual": 14.646185146888195,
+          "reference": 14.646185146888197,
+          "actual_bits": "0x402d4ad8c792176d",
+          "reference_bits": "0x402d4ad8c792176e"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 24,
+        "byte_mismatch": 27,
+        "first": {
+          "index": 0,
+          "actual": -5.2073588410426055,
+          "reference": -5.20735884104262,
+          "actual_bits": "0xc014d455e0434200",
+          "reference_bits": "0xc014d455e0434210"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 2.2737367544323206e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 31,
+        "byte_mismatch": 83,
+        "first": {
+          "index": 12218,
+          "actual": -1.742380011478767e-17,
+          "reference": -1.1549383333572626e-17,
+          "actual_bits": "0xbc7416991d5a6748",
+          "reference_bits": "0xbc6aa18d76cd7a7f"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13878.269112084521,
+          "reference": 13878.26911208452,
+          "actual_bits": "0x40cb1b227243c8fd",
+          "reference_bits": "0x40cb1b227243c8fc"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 21,
+        "byte_mismatch": 21,
+        "first": {
+          "index": 208,
+          "actual": -98.67170495540473,
+          "reference": -98.67170495540475,
+          "actual_bits": "0xc058aafd36c80191",
+          "reference_bits": "0xc058aafd36c80192"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 29,
+        "first": {
+          "index": 0,
+          "actual": -2.448426873586186,
+          "reference": -2.4484268735862074,
+          "actual_bits": "0xc0039660d4259a00",
+          "reference_bits": "0xc0039660d4259a30"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 43,
+        "byte_mismatch": 191,
+        "first": {
+          "index": 11938,
+          "actual": 2.4874079183758478e-17,
+          "reference": 3.005198792368191e-17,
+          "actual_bits": "0x3c7cad884907b7f1",
+          "reference_bits": "0x3c8152e4010db170"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 12,
+        "byte_mismatch": 12,
+        "first": {
+          "index": 139,
+          "actual": 85.69348316982843,
+          "reference": 85.69348316982841,
+          "actual_bits": "0x40556c62073baf54",
+          "reference_bits": "0x40556c62073baf53"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 23,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 0,
+          "actual": -1.1026571036740052,
+          "reference": -1.102657103673934,
+          "actual_bits": "0xbff1a47bc66fb600",
+          "reference_bits": "0xbff1a47bc66fb4c0"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 65,
+        "byte_mismatch": 295,
+        "first": {
+          "index": 11938,
+          "actual": -1.1399798213108778e-17,
+          "reference": -1.657679498269498e-17,
+          "actual_bits": "0xbc6a4940ccbe4014",
+          "reference_bits": "0xbc731c9b37606998"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13538.463331601326,
+          "reference": 13538.463331601322,
+          "actual_bits": "0x40ca713b4e732d73",
+          "reference_bits": "0x40ca713b4e732d71"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.637978807091713e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 16,
+        "byte_mismatch": 16,
+        "first": {
+          "index": 139,
+          "actual": 85.66684524894922,
+          "reference": 85.6668452489492,
+          "actual_bits": "0x40556aad97b1eeb6",
+          "reference_bits": "0x40556aad97b1eeb5"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 32,
+        "first": {
+          "index": 0,
+          "actual": -0.06652292342187138,
+          "reference": -0.06652292342180743,
+          "actual_bits": "0xbfb107a574880000",
+          "reference_bits": "0xbfb107a57487ee00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 6.252776074688882e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 33,
+        "byte_mismatch": 162,
+        "first": {
+          "index": 12008,
+          "actual": -5.187677399514085e-17,
+          "reference": -4.809552773779782e-17,
+          "actual_bits": "0xbc8de7a91c2b1640",
+          "reference_bits": "0xbc8bb9a5aa525c6e"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.781246257343032e-18
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13465.446937138579,
+          "reference": 13465.446937138584,
+          "actual_bits": "0x40ca4cb9353c74c8",
+          "reference_bits": "0x40ca4cb9353c74cb"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 5.4569682106375694e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 12,
+        "byte_mismatch": 12,
+        "first": {
+          "index": 172,
+          "actual": -80.70526777878368,
+          "reference": -80.70526777878366,
+          "actual_bits": "0xc0542d231b77331a",
+          "reference_bits": "0xc0542d231b773319"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 22,
+        "byte_mismatch": 26,
+        "first": {
+          "index": 0,
+          "actual": 0.21927162431245506,
+          "reference": 0.21927162431242664,
+          "actual_bits": "0x3fcc1117b3ae7000",
+          "reference_bits": "0x3fcc1117b3ae6c00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 46,
+        "byte_mismatch": 165,
+        "first": {
+          "index": 12148,
+          "actual": -2.7794448752941537e-19,
+          "reference": 8.834493188929337e-18,
+          "actual_bits": "0xbc14823911cfb2a0",
+          "reference_bits": "0x3c645ef6dd6af4f5"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13422.057472582313,
+          "reference": 13422.057472582315,
+          "actual_bits": "0x40ca37075b42f6ba",
+          "reference_bits": "0x40ca37075b42f6bb"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 19,
+        "byte_mismatch": 19,
+        "first": {
+          "index": 174,
+          "actual": 51.63396638121181,
+          "reference": 51.633966381211806,
+          "actual_bits": "0x4049d125cf7508bb",
+          "reference_bits": "0x4049d125cf7508ba"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 30,
+        "first": {
+          "index": 0,
+          "actual": 0.32078957439921396,
+          "reference": 0.32078957439917133,
+          "actual_bits": "0x3fd487d0febc5000",
+          "reference_bits": "0x3fd487d0febc4d00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 18,
+        "byte_mismatch": 62,
+        "first": {
+          "index": 12253,
+          "actual": 2.0991856016235036e-18,
+          "reference": 2.207605818872054e-18,
+          "actual_bits": "0x3c435c8fd64483ee",
+          "reference_bits": "0x3c445c8fd64483ee"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.289772985928619e-18
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 22,
+        "byte_mismatch": 22,
+        "first": {
+          "index": 137,
+          "actual": 52.752528341621826,
+          "reference": 52.75252834162182,
+          "actual_bits": "0x404a6052d9444a18",
+          "reference_bits": "0x404a6052d9444a17"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 26,
+        "byte_mismatch": 33,
+        "first": {
+          "index": 0,
+          "actual": 0.3557792687732899,
+          "reference": 0.35577926877309096,
+          "actual_bits": "0x3fd6c51668fe7800",
+          "reference_bits": "0x3fd6c51668fe6a00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 29,
+        "byte_mismatch": 124,
+        "first": {
+          "index": 12078,
+          "actual": -1.876216355395906e-17,
+          "reference": -2.4065499012655582e-17,
+          "actual_bits": "0xbc75a19cff3c446a",
+          "reference_bits": "0xbc7bbee1b1e498b6"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 12,
+        "byte_mismatch": 12,
+        "first": {
+          "index": 138,
+          "actual": 14.907181834589329,
+          "reference": 14.90718183458933,
+          "actual_bits": "0x402dd07a232e2c43",
+          "reference_bits": "0x402dd07a232e2c44"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 0,
+          "actual": 0.35972396442366517,
+          "reference": 0.3597239644237078,
+          "actual_bits": "0x3fd705b7a9b26000",
+          "reference_bits": "0x3fd705b7a9b26300"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 55,
+        "first": {
+          "index": 12358,
+          "actual": -5.5136715611819115e-17,
+          "reference": -5.51575786143465e-17,
+          "actual_bits": "0xbc8fc8be38e51fd8",
+          "reference_bits": "0xbc8fcbd26779760c"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13369.245567538803,
+          "reference": 13369.245567538797,
+          "actual_bits": "0x40ca1c9f6ec1d20f",
+          "reference_bits": "0x40ca1c9f6ec1d20c"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 5.4569682106375694e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 13,
+        "byte_mismatch": 13,
+        "first": {
+          "index": 138,
+          "actual": 14.91447807832796,
+          "reference": 14.914478078327958,
+          "actual_bits": "0x402dd436787ea7b0",
+          "reference_bits": "0x402dd436787ea7af"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 24,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 1,
+          "actual": 2.7781311702965468,
+          "reference": 2.778131170296536,
+          "actual_bits": "0x4006399cd5c36000",
+          "reference_bits": "0x4006399cd5c35fe8"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 34,
+        "byte_mismatch": 93,
+        "first": {
+          "index": 12463,
+          "actual": -6.623235905590246e-17,
+          "reference": -6.626179948628113e-17,
+          "actual_bits": "0xbc931715e3d3a097",
+          "reference_bits": "0xbc93194201032ab7"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13362.560583945258,
+          "reference": 13362.560583945256,
+          "actual_bits": "0x40ca1947c136f7c6",
+          "reference_bits": "0x40ca1947c136f7c5"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 14,
+        "byte_mismatch": 14,
+        "first": {
+          "index": 209,
+          "actual": 0.5338257232829566,
+          "reference": 0.5338257232829567,
+          "actual_bits": "0x3fe11519aee8716a",
+          "reference_bits": "0x3fe11519aee8716b"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 28,
+        "byte_mismatch": 30,
+        "first": {
+          "index": 0,
+          "actual": 0.32547823139157117,
+          "reference": 0.32547823139165644,
+          "actual_bits": "0x3fd4d4a2a5d8c000",
+          "reference_bits": "0x3fd4d4a2a5d8c600"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.410605131648481e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 58,
+        "byte_mismatch": 246,
+        "first": {
+          "index": 11973,
+          "actual": -4.051709553256469e-17,
+          "reference": -4.3986542484518304e-17,
+          "actual_bits": "0xbc875b449766a012",
+          "reference_bits": "0xbc895b449766a012"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.581021624278208e-17
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13358.102707525004,
+          "reference": 13358.102707525002,
+          "actual_bits": "0x40ca170d25852a79",
+          "reference_bits": "0x40ca170d25852a78"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 17,
+        "byte_mismatch": 17,
+        "first": {
+          "index": 137,
+          "actual": 52.720402444915614,
+          "reference": 52.72040244491562,
+          "actual_bits": "0x404a5c3625b66f7d",
+          "reference_bits": "0x404a5c3625b66f7e"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 27,
+        "byte_mismatch": 32,
+        "first": {
+          "index": 0,
+          "actual": 0.2990560852839508,
+          "reference": 0.2990560852839579,
+          "actual_bits": "0x3fd323bc227db800",
+          "reference_bits": "0x3fd323bc227db880"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.979039320256561e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 32,
+        "byte_mismatch": 101,
+        "first": {
+          "index": 12358,
+          "actual": 3.7760830405546576e-17,
+          "reference": 3.7673278613938515e-17,
+          "actual_bits": "0x3c85c483d6c761bf",
+          "reference_bits": "0x3c85b79839ceb23d"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13355.051873743496,
+          "reference": 13355.051873743498,
+          "actual_bits": "0x40ca1586a3cc7feb",
+          "reference_bits": "0x40ca1586a3cc7fec"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 537,
+        "byte_mismatch": 590,
+        "first": {
+          "index": 3,
+          "actual": 20120.277441187507,
+          "reference": 20120.2774411875,
+          "actual_bits": "0x40d3a611c198aeba",
+          "reference_bits": "0x40d3a611c198aeb8"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.3655745685100555e-11
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 35,
+        "byte_mismatch": 76,
+        "first": {
+          "index": 0,
+          "actual": 0.27066782538224743,
+          "reference": 0.2706678253149164,
+          "actual_bits": "0x3fd1529f24862800",
+          "reference_bits": "0x3fd1529f2473a600"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.403641895578403e-10
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 2578,
+        "byte_mismatch": 3813,
+        "first": {
+          "index": 2033,
+          "actual": -0.06180141346631631,
+          "reference": -0.061801413466316325,
+          "actual_bits": "0xbfafa46f535e6a03",
+          "reference_bits": "0xbfafa46f535e6a05"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4363510381087963e-15
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 15,
+        "byte_mismatch": 15,
+        "first": {
+          "index": 342,
+          "actual": 1.7319986134545151,
+          "reference": 1.73199861345452,
+          "actual_bits": "0x3ffbb6442d981262",
+          "reference_bits": "0x3ffbb6442d981278"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1546319456101628e-14
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13352.911901795813,
+          "reference": 13352.91190179583,
+          "actual_bits": "0x40ca1474b932b317",
+          "reference_bits": "0x40ca1474b932b320"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.6370904631912708e-11
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 21,
+        "byte_mismatch": 21,
+        "first": {
+          "index": 137,
+          "actual": 52.71683439776829,
+          "reference": 52.716834397768295,
+          "actual_bits": "0x404a5bc13ac38805",
+          "reference_bits": "0x404a5bc13ac38806"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 30,
+        "byte_mismatch": 34,
+        "first": {
+          "index": 0,
+          "actual": 0.24211486201147636,
+          "reference": 0.24211486201144083,
+          "actual_bits": "0x3fcefd9eab1b8000",
+          "reference_bits": "0x3fcefd9eab1b7b00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 51,
+        "byte_mismatch": 183,
+        "first": {
+          "index": 12183,
+          "actual": 2.572780082895917e-17,
+          "reference": 2.5743532679041408e-17,
+          "actual_bits": "0x3c7da981ab43b66e",
+          "reference_bits": "0x3c7dae26558025e1"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 16,
+        "byte_mismatch": 16,
+        "first": {
+          "index": 137,
+          "actual": 52.71630943338238,
+          "reference": 52.71630943338237,
+          "actual_bits": "0x404a5bb0070b18c8",
+          "reference_bits": "0x404a5bb0070b18c7"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 33,
+        "byte_mismatch": 35,
+        "first": {
+          "index": 0,
+          "actual": 0.21454599522166973,
+          "reference": 0.2145459952216484,
+          "actual_bits": "0x3fcb763e407b8000",
+          "reference_bits": "0x3fcb763e407b7d00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 34,
+        "byte_mismatch": 170,
+        "first": {
+          "index": 12078,
+          "actual": 6.563163953713593e-17,
+          "reference": 6.644987929027327e-17,
+          "actual_bits": "0x3c92eac29e7af74a",
+          "reference_bits": "0x3c932722bb231c13"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4322065376800883e-17
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13350.253084640157,
+          "reference": 13350.253084640155,
+          "actual_bits": "0x40ca13206513d64c",
+          "reference_bits": "0x40ca13206513d64b"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 14,
+        "byte_mismatch": 14,
+        "first": {
+          "index": 139,
+          "actual": 85.60990017497522,
+          "reference": 85.60990017497521,
+          "actual_bits": "0x405567089abe55f8",
+          "reference_bits": "0x405567089abe55f7"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 0,
+          "actual": 0.18865875480491923,
+          "reference": 0.1886587548050045,
+          "actual_bits": "0x3fc825f856fee000",
+          "reference_bits": "0x3fc825f856feec00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.979039320256561e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 51,
+        "byte_mismatch": 214,
+        "first": {
+          "index": 12043,
+          "actual": -3.704989797995259e-17,
+          "reference": -3.777186677883791e-17,
+          "actual_bits": "0xbc855b999241a4c8",
+          "reference_bits": "0xbc85c624c808274c"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 19,
+        "byte_mismatch": 19,
+        "first": {
+          "index": 137,
+          "actual": 52.71657180607839,
+          "reference": 52.7165718060784,
+          "actual_bits": "0x404a5bb89ffc2bd2",
+          "reference_bits": "0x404a5bb89ffc2bd3"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 24,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 0,
+          "actual": 0.16483708818304876,
+          "reference": 0.16483708818298481,
+          "actual_bits": "0x3fc51961b7750000",
+          "reference_bits": "0x3fc51961b774f700"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 65,
+        "byte_mismatch": 195,
+        "first": {
+          "index": 12008,
+          "actual": -2.194608320082231e-17,
+          "reference": -2.5106297553472882e-17,
+          "actual_bits": "0xbc794d5729ef2510",
+          "reference_bits": "0xbc7cf212358ea06d"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 18,
+        "byte_mismatch": 18,
+        "first": {
+          "index": 137,
+          "actual": 52.71707102716689,
+          "reference": 52.71707102716688,
+          "actual_bits": "0x404a5bc8fbc14ba3",
+          "reference_bits": "0x404a5bc8fbc14ba2"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 27,
+        "byte_mismatch": 31,
+        "first": {
+          "index": 0,
+          "actual": 0.14324938423817457,
+          "reference": 0.14324938423818168,
+          "actual_bits": "0x3fc255feee3cd000",
+          "reference_bits": "0x3fc255feee3cd100"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 55,
+        "byte_mismatch": 241,
+        "first": {
+          "index": 12603,
+          "actual": -2.1641465522123562e-17,
+          "reference": -7.763677714309105e-18,
+          "actual_bits": "0xbc78f36ee71a9a77",
+          "reference_bits": "0xbc61e6ddce3534ee"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 10,
+        "byte_mismatch": 10,
+        "first": {
+          "index": 137,
+          "actual": 52.717691429744,
+          "reference": 52.71769142974401,
+          "actual_bits": "0x404a5bdd5011af5b",
+          "reference_bits": "0x404a5bdd5011af5c"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 26,
+        "byte_mismatch": 29,
+        "first": {
+          "index": 0,
+          "actual": 0.12391909631833187,
+          "reference": 0.12391909631826081,
+          "actual_bits": "0x3fbfb92972098000",
+          "reference_bits": "0x3fbfb92972096c00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 43,
+        "byte_mismatch": 195,
+        "first": {
+          "index": 12603,
+          "actual": -3.651304688540257e-17,
+          "reference": -4.035116583941576e-17,
+          "actual_bits": "0xbc850c5fe90f7d06",
+          "reference_bits": "0xbc8742c7f1e0ea1b"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13347.929260534554,
+          "reference": 13347.929260534556,
+          "actual_bits": "0x40ca11f6f2025ab0",
+          "reference_bits": "0x40ca11f6f2025ab1"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 11,
+        "byte_mismatch": 11,
+        "first": {
+          "index": 172,
+          "actual": -80.73220893166915,
+          "reference": -80.73220893166913,
+          "actual_bits": "0xc0542edc82d9d6eb",
+          "reference_bits": "0xc0542edc82d9d6ea"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 26,
+        "byte_mismatch": 30,
+        "first": {
+          "index": 0,
+          "actual": 0.10677554925575805,
+          "reference": 0.1067755492556941,
+          "actual_bits": "0x3fbb55a47410e000",
+          "reference_bits": "0x3fbb55a47410ce00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 38,
+        "byte_mismatch": 100,
+        "first": {
+          "index": 12148,
+          "actual": -1.8572158245282434e-18,
+          "reference": -4.239112485523812e-18,
+          "actual_bits": "0xbc41213a14d8e4c0",
+          "reference_bits": "0xbc538ca9224dd4f8"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13347.639283283077,
+          "reference": 13347.639283283079,
+          "actual_bits": "0x40ca11d1d408dcd9",
+          "reference_bits": "0x40ca11d1d408dcda"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 12,
+        "byte_mismatch": 12,
+        "first": {
+          "index": 138,
+          "actual": 14.926569284630393,
+          "reference": 14.926569284630391,
+          "actual_bits": "0x402dda674a0dee6a",
+          "reference_bits": "0x402dda674a0dee69"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 27,
+        "byte_mismatch": 29,
+        "first": {
+          "index": 0,
+          "actual": 0.09169018421948749,
+          "reference": 0.09169018421948039,
+          "actual_bits": "0x3fb7790206964000",
+          "reference_bits": "0x3fb7790206963e00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 40,
+        "byte_mismatch": 172,
+        "first": {
+          "index": 12393,
+          "actual": 7.423491782232961e-18,
+          "reference": 7.354654922105825e-18,
+          "actual_bits": "0x3c611e0e5c6441e2",
+          "reference_bits": "0x3c60f56c07599de7"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13347.41220022906,
+          "reference": 13347.412200229064,
+          "actual_bits": "0x40ca11b4c2fa239c",
+          "reference_bits": "0x40ca11b4c2fa239e"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.637978807091713e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 17,
+        "byte_mismatch": 17,
+        "first": {
+          "index": 137,
+          "actual": 52.719778579865014,
+          "reference": 52.71977857986501,
+          "actual_bits": "0x404a5c21b45a70d7",
+          "reference_bits": "0x404a5c21b45a70d6"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 29,
+        "first": {
+          "index": 1,
+          "actual": 0.28845894674361716,
+          "reference": 0.2884589467435923,
+          "actual_bits": "0x3fd2761c83a02800",
+          "reference_bits": "0x3fd2761c83a02640"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 45,
+        "byte_mismatch": 196,
+        "first": {
+          "index": 11903,
+          "actual": 6.135691362996642e-19,
+          "reference": -5.2003122466821656e-21,
+          "actual_bits": "0x3c26a2ff2458f924",
+          "reference_bits": "0xbbb88ecaafce1800"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 6.93959260818737e-18
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 16,
+        "byte_mismatch": 16,
+        "first": {
+          "index": 137,
+          "actual": 52.72045515875174,
+          "reference": 52.72045515875175,
+          "actual_bits": "0x404a5c37dfe8895f",
+          "reference_bits": "0x404a5c37dfe88960"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 30,
+        "byte_mismatch": 33,
+        "first": {
+          "index": 0,
+          "actual": 0.06703563722248873,
+          "reference": 0.06703563722249584,
+          "actual_bits": "0x3fb1293f5d898000",
+          "reference_bits": "0x3fb1293f5d898200"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 45,
+        "byte_mismatch": 198,
+        "first": {
+          "index": 11973,
+          "actual": 2.5522484574188034e-17,
+          "reference": 2.715270424541711e-17,
+          "actual_bits": "0x3c7d6ce86951b930",
+          "reference_bits": "0x3c7f4e1053c11a98"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1811340207809077e-17
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13347.092055252018,
+          "reference": 13347.092055252015,
+          "actual_bits": "0x40ca118bc8776c6c",
+          "reference_bits": "0x40ca118bc8776c6a"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.637978807091713e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 10,
+        "byte_mismatch": 10,
+        "first": {
+          "index": 137,
+          "actual": 52.72109768148818,
+          "reference": 52.721097681488175,
+          "actual_bits": "0x404a5c4cedc79b49",
+          "reference_bits": "0x404a5c4cedc79b48"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 29,
+        "byte_mismatch": 32,
+        "first": {
+          "index": 0,
+          "actual": 0.05711243844382352,
+          "reference": 0.057112438443787994,
+          "actual_bits": "0x3fad3dd76e9f4000",
+          "reference_bits": "0x3fad3dd76e9f2c00"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 27,
+        "byte_mismatch": 137,
+        "first": {
+          "index": 12008,
+          "actual": 2.0088119582984826e-17,
+          "reference": 2.3248255474768548e-17,
+          "actual_bits": "0x3c7728f766e6eb2a",
+          "reference_bits": "0x3c7acdac84df0192"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.2544869239087031e-17
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 17,
+        "byte_mismatch": 17,
+        "first": {
+          "index": 138,
+          "actual": 14.925032998520777,
+          "reference": 14.925032998520779,
+          "actual_bits": "0x402dd99decd8bc30",
+          "reference_bits": "0x402dd99decd8bc31"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 0,
+          "actual": 0.04855908250942775,
+          "reference": 0.0485590825093567,
+          "actual_bits": "0x3fa8dcbc6e9a8000",
+          "reference_bits": "0x3fa8dcbc6e9a5800"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 32,
+        "byte_mismatch": 141,
+        "first": {
+          "index": 12113,
+          "actual": 2.964285078519019e-18,
+          "reference": 4.059841905236739e-18,
+          "actual_bits": "0x3c4b57386251c1c0",
+          "reference_bits": "0x3c52b903ecfa9448"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13346.89056574648,
+          "reference": 13346.890565746482,
+          "actual_bits": "0x40ca1171fe0ef209",
+          "reference_bits": "0x40ca1171fe0ef20a"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 14,
+        "byte_mismatch": 14,
+        "first": {
+          "index": 137,
+          "actual": 52.72225846096212,
+          "reference": 52.722258460962124,
+          "actual_bits": "0x404a5c72f71a8bb9",
+          "reference_bits": "0x404a5c72f71a8bba"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 28,
+        "byte_mismatch": 34,
+        "first": {
+          "index": 0,
+          "actual": 0.04121196438813968,
+          "reference": 0.0412119643880402,
+          "actual_bits": "0x3fa519bc0e808000",
+          "reference_bits": "0x3fa519bc0e804800"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 9.094947017729282e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 18,
+        "byte_mismatch": 35,
+        "first": {
+          "index": 12673,
+          "actual": 1.1551372279614676e-16,
+          "reference": 1.119071343041044e-16,
+          "actual_bits": "0x3ca0a5b444042198",
+          "reference_bits": "0x3ca020a5001e5e61"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13346.819301199394,
+          "reference": 13346.819301199397,
+          "actual_bits": "0x40ca1168dedc987c",
+          "reference_bits": "0x40ca1168dedc987e"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.637978807091713e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 18,
+        "byte_mismatch": 18,
+        "first": {
+          "index": 137,
+          "actual": 52.722772851473394,
+          "reference": 52.7227728514734,
+          "actual_bits": "0x404a5c83d21fc1e8",
+          "reference_bits": "0x404a5c83d21fc1e9"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 24,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 0,
+          "actual": 0.03492000323217326,
+          "reference": 0.03492000323224431,
+          "actual_bits": "0x3fa1e108dfb78000",
+          "reference_bits": "0x3fa1e108dfb7a800"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.7053025658242404e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 39,
+        "byte_mismatch": 159,
+        "first": {
+          "index": 12043,
+          "actual": -7.286795288228548e-18,
+          "reference": -6.564808549835302e-18,
+          "actual_bits": "0xbc60cd5d5eeafe4e",
+          "reference_bits": "0xbc5e465ba3a15888"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 18,
+        "byte_mismatch": 18,
+        "first": {
+          "index": 172,
+          "actual": -80.73086672595038,
+          "reference": -80.73086672595036,
+          "actual_bits": "0xc0542ec6853b6c41",
+          "reference_bits": "0xc0542ec6853b6c40"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 27,
+        "byte_mismatch": 33,
+        "first": {
+          "index": 0,
+          "actual": 0.029545914977234133,
+          "reference": 0.02954591497726966,
+          "actual_bits": "0x3f9e4148ca3b0000",
+          "reference_bits": "0x3f9e4148ca3b2800"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 23,
+        "byte_mismatch": 75,
+        "first": {
+          "index": 12358,
+          "actual": -4.856512641943657e-17,
+          "reference": -4.8477581157465684e-17,
+          "actual_bits": "0xbc8bfef29a17274e",
+          "reference_bits": "0xbc8bf2073c45110a"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 13,
+        "byte_mismatch": 13,
+        "first": {
+          "index": 173,
+          "actual": -23.699870161368118,
+          "reference": -23.69987016136812,
+          "actual_bits": "0xc037b32ab0de85b6",
+          "reference_bits": "0xc037b32ab0de85b7"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 26,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 0,
+          "actual": 0.02496650764021524,
+          "reference": 0.02496650764022945,
+          "actual_bits": "0x3f9990d1f73d8000",
+          "reference_bits": "0x3f9990d1f73d9000"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 84,
+        "byte_mismatch": 410,
+        "first": {
+          "index": 11973,
+          "actual": -3.415018231230104e-18,
+          "reference": -1.7847346180032333e-18,
+          "actual_bits": "0xbc4f7f7bdb6a8980",
+          "reference_bits": "0xbc407615e163ff30"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13346.679996249684,
+          "reference": 13346.679996249686,
+          "actual_bits": "0x40ca11570a1dfae6",
+          "reference_bits": "0x40ca11570a1dfae7"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.8189894035458565e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 14,
+        "byte_mismatch": 14,
+        "first": {
+          "index": 138,
+          "actual": 14.923545756215635,
+          "reference": 14.923545756215637,
+          "actual_bits": "0x402dd8dafd469c8a",
+          "reference_bits": "0x402dd8dafd469c8b"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 26,
+        "byte_mismatch": 31,
+        "first": {
+          "index": 0,
+          "actual": 0.021072336044426265,
+          "reference": 0.021072336044397844,
+          "actual_bits": "0x3f9593fc88a50000",
+          "reference_bits": "0x3f9593fc88a4e000"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1368683772161603e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 51,
+        "byte_mismatch": 248,
+        "first": {
+          "index": 11903,
+          "actual": -8.066448493132081e-19,
+          "reference": -3.8883968367462587e-19,
+          "actual_bits": "0xbc2dc28b92395cbc",
+          "reference_bits": "0xbc1cb0f95548ac70"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.0838896954179477e-17
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 14,
+        "byte_mismatch": 14,
+        "first": {
+          "index": 172,
+          "actual": -80.73055100960097,
+          "reference": -80.73055100960099,
+          "actual_bits": "0xc0542ec1590592f1",
+          "reference_bits": "0xc0542ec1590592f2"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 27,
+        "byte_mismatch": 32,
+        "first": {
+          "index": 0,
+          "actual": 0.017766954122862444,
+          "reference": 0.01776695412285534,
+          "actual_bits": "0x3f9231801ba10000",
+          "reference_bits": "0x3f9231801ba0f800"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 9,
+        "byte_mismatch": 50,
+        "first": {
+          "index": 12848,
+          "actual": 4.0979211678536296e-17,
+          "reference": 3.9297291384471134e-17,
+          "actual_bits": "0x3c879f76d8866c1a",
+          "reference_bits": "0x3c86a741b1909a3b"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 5.167182209387041e-18
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 1,
+        "byte_mismatch": 1,
+        "first": {
+          "index": 0,
+          "actual": 13346.62684920894,
+          "reference": 13346.626849208937,
+          "actual_bits": "0x40ca11503c9849f6",
+          "reference_bits": "0x40ca11503c9849f4"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 3.637978807091713e-12
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 14,
+        "byte_mismatch": 14,
+        "first": {
+          "index": 698,
+          "actual": 14.315326228467919,
+          "reference": 14.31532622846792,
+          "actual_bits": "0x402ca172707dae75",
+          "reference_bits": "0x402ca172707dae76"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 24,
+        "byte_mismatch": 28,
+        "first": {
+          "index": 0,
+          "actual": 0.014965944543064325,
+          "reference": 0.01496594454299327,
+          "actual_bits": "0x3f8ea67712ee0000",
+          "reference_bits": "0x3f8ea67712ed6000"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 54,
+        "byte_mismatch": 254,
+        "first": {
+          "index": 11973,
+          "actual": 7.728395747636813e-18,
+          "reference": 6.098089336944501e-18,
+          "actual_bits": "0x3c61d20a253b8a34",
+          "reference_bits": "0x3c5c1f5a69957c40"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.1102230246251565e-16
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "P": {
+        "values": 1225,
+        "scalar_mismatch": 11,
+        "byte_mismatch": 11,
+        "first": {
+          "index": 174,
+          "actual": 51.679260653923734,
+          "reference": 51.67926065392374,
+          "actual_bits": "0x4049d6f2035b07f0",
+          "reference_bits": "0x4049d6f2035b07f1"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.4210854715202004e-14
+      },
+      "c": {
+        "values": 35,
+        "scalar_mismatch": 25,
+        "byte_mismatch": 29,
+        "first": {
+          "index": 0,
+          "actual": 0.012595833814657453,
+          "reference": 0.01259583381467877,
+          "actual_bits": "0x3f89cbd832660000",
+          "reference_bits": "0x3f89cbd832663000"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 4.547473508864641e-13
+      },
+      "G": {
+        "values": 13020,
+        "scalar_mismatch": 43,
+        "byte_mismatch": 208,
+        "first": {
+          "index": 11973,
+          "actual": -2.7026660881156382e-17,
+          "reference": -2.539634821588849e-17,
+          "actual_bits": "0xbc7f28dcc283e2b2",
+          "reference_bits": "0xbc7d47add150542b"
+        },
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 1.3877787807814457e-17
+      },
+      "h": {
+        "values": 372,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      },
+      "cost": {
+        "values": 1,
+        "scalar_mismatch": 0,
+        "byte_mismatch": 0,
+        "first": null,
+        "nonfinite_actual": 0,
+        "nonfinite_reference": 0,
+        "max_abs": 0.0
+      }
+    }
+  ],
+  "objects_used": [
+    "add_bitcast_fusion",
+    "add_bitcast_fusion.1",
+    "add_bitcast_fusion.19",
+    "add_bitcast_fusion.2",
+    "add_bitcast_fusion.20",
+    "add_bitcast_fusion.3",
+    "add_bitcast_fusion.4",
+    "add_bitcast_fusion.5",
+    "add_gather_fusion",
+    "add_gather_fusion.1",
+    "add_gather_fusion.10",
+    "add_gather_fusion.2",
+    "add_gather_fusion.9",
+    "bitcast.10",
+    "bitcast.154",
+    "bitcast.157",
+    "bitcast.2795",
+    "bitcast.2798",
+    "bitcast.2819",
+    "bitcast.2845",
+    "bitcast.2985",
+    "bitcast.671",
+    "bitcast.834",
+    "bitcast_add_fusion",
+    "bitcast_add_fusion.1",
+    "bitcast_add_fusion.4",
+    "bitcast_add_fusion.5",
+    "bitcast_compare_fusion",
+    "bitcast_concatenate_fusion",
+    "bitcast_concatenate_fusion.1",
+    "bitcast_concatenate_fusion.10",
+    "bitcast_concatenate_fusion.11",
+    "bitcast_concatenate_fusion.12",
+    "bitcast_concatenate_fusion.2",
+    "bitcast_concatenate_fusion.3",
+    "bitcast_concatenate_fusion.4",
+    "bitcast_concatenate_fusion.41",
+    "bitcast_concatenate_fusion.42",
+    "bitcast_concatenate_fusion.43",
+    "bitcast_concatenate_fusion.44",
+    "bitcast_concatenate_fusion.45",
+    "bitcast_concatenate_fusion.46",
+    "bitcast_concatenate_fusion.47",
+    "bitcast_concatenate_fusion.48",
+    "bitcast_concatenate_fusion.49",
+    "bitcast_concatenate_fusion.5",
+    "bitcast_concatenate_fusion.50",
+    "bitcast_concatenate_fusion.51",
+    "bitcast_concatenate_fusion.52",
+    "bitcast_concatenate_fusion.6",
+    "bitcast_concatenate_fusion.7",
+    "bitcast_concatenate_fusion.8",
+    "bitcast_concatenate_fusion.9",
+    "bitcast_copy_fusion",
+    "bitcast_copy_fusion.1",
+    "bitcast_divide_fusion",
+    "bitcast_divide_fusion.3",
+    "bitcast_dot_fusion",
+    "bitcast_dot_fusion.1",
+    "bitcast_dot_fusion.10",
+    "bitcast_dot_fusion.2",
+    "bitcast_dot_fusion.8",
+    "bitcast_dot_fusion.9",
+    "bitcast_dynamic-update-slice_fusion",
+    "bitcast_dynamic-update-slice_fusion.1",
+    "bitcast_dynamic-update-slice_fusion.10",
+    "bitcast_dynamic-update-slice_fusion.100",
+    "bitcast_dynamic-update-slice_fusion.101",
+    "bitcast_dynamic-update-slice_fusion.102",
+    "bitcast_dynamic-update-slice_fusion.103",
+    "bitcast_dynamic-update-slice_fusion.104",
+    "bitcast_dynamic-update-slice_fusion.105",
+    "bitcast_dynamic-update-slice_fusion.106",
+    "bitcast_dynamic-update-slice_fusion.107",
+    "bitcast_dynamic-update-slice_fusion.108",
+    "bitcast_dynamic-update-slice_fusion.109",
+    "bitcast_dynamic-update-slice_fusion.11",
+    "bitcast_dynamic-update-slice_fusion.110",
+    "bitcast_dynamic-update-slice_fusion.111",
+    "bitcast_dynamic-update-slice_fusion.112",
+    "bitcast_dynamic-update-slice_fusion.113",
+    "bitcast_dynamic-update-slice_fusion.114",
+    "bitcast_dynamic-update-slice_fusion.115",
+    "bitcast_dynamic-update-slice_fusion.116",
+    "bitcast_dynamic-update-slice_fusion.117",
+    "bitcast_dynamic-update-slice_fusion.118",
+    "bitcast_dynamic-update-slice_fusion.119",
+    "bitcast_dynamic-update-slice_fusion.12",
+    "bitcast_dynamic-update-slice_fusion.120",
+    "bitcast_dynamic-update-slice_fusion.121",
+    "bitcast_dynamic-update-slice_fusion.122",
+    "bitcast_dynamic-update-slice_fusion.123",
+    "bitcast_dynamic-update-slice_fusion.124",
+    "bitcast_dynamic-update-slice_fusion.125",
+    "bitcast_dynamic-update-slice_fusion.126",
+    "bitcast_dynamic-update-slice_fusion.127",
+    "bitcast_dynamic-update-slice_fusion.128",
+    "bitcast_dynamic-update-slice_fusion.129",
+    "bitcast_dynamic-update-slice_fusion.13",
+    "bitcast_dynamic-update-slice_fusion.130",
+    "bitcast_dynamic-update-slice_fusion.131",
+    "bitcast_dynamic-update-slice_fusion.132",
+    "bitcast_dynamic-update-slice_fusion.133",
+    "bitcast_dynamic-update-slice_fusion.134",
+    "bitcast_dynamic-update-slice_fusion.135",
+    "bitcast_dynamic-update-slice_fusion.136",
+    "bitcast_dynamic-update-slice_fusion.137",
+    "bitcast_dynamic-update-slice_fusion.138",
+    "bitcast_dynamic-update-slice_fusion.139",
+    "bitcast_dynamic-update-slice_fusion.14",
+    "bitcast_dynamic-update-slice_fusion.140",
+    "bitcast_dynamic-update-slice_fusion.141",
+    "bitcast_dynamic-update-slice_fusion.142",
+    "bitcast_dynamic-update-slice_fusion.143",
+    "bitcast_dynamic-update-slice_fusion.144",
+    "bitcast_dynamic-update-slice_fusion.15",
+    "bitcast_dynamic-update-slice_fusion.16",
+    "bitcast_dynamic-update-slice_fusion.17",
+    "bitcast_dynamic-update-slice_fusion.18",
+    "bitcast_dynamic-update-slice_fusion.19",
+    "bitcast_dynamic-update-slice_fusion.2",
+    "bitcast_dynamic-update-slice_fusion.20",
+    "bitcast_dynamic-update-slice_fusion.21",
+    "bitcast_dynamic-update-slice_fusion.22",
+    "bitcast_dynamic-update-slice_fusion.23",
+    "bitcast_dynamic-update-slice_fusion.24",
+    "bitcast_dynamic-update-slice_fusion.25",
+    "bitcast_dynamic-update-slice_fusion.26",
+    "bitcast_dynamic-update-slice_fusion.27",
+    "bitcast_dynamic-update-slice_fusion.28",
+    "bitcast_dynamic-update-slice_fusion.29",
+    "bitcast_dynamic-update-slice_fusion.3",
+    "bitcast_dynamic-update-slice_fusion.30",
+    "bitcast_dynamic-update-slice_fusion.31",
+    "bitcast_dynamic-update-slice_fusion.32",
+    "bitcast_dynamic-update-slice_fusion.33",
+    "bitcast_dynamic-update-slice_fusion.34",
+    "bitcast_dynamic-update-slice_fusion.35",
+    "bitcast_dynamic-update-slice_fusion.36",
+    "bitcast_dynamic-update-slice_fusion.37",
+    "bitcast_dynamic-update-slice_fusion.38",
+    "bitcast_dynamic-update-slice_fusion.39",
+    "bitcast_dynamic-update-slice_fusion.4",
+    "bitcast_dynamic-update-slice_fusion.40",
+    "bitcast_dynamic-update-slice_fusion.41",
+    "bitcast_dynamic-update-slice_fusion.42",
+    "bitcast_dynamic-update-slice_fusion.43",
+    "bitcast_dynamic-update-slice_fusion.44",
+    "bitcast_dynamic-update-slice_fusion.45",
+    "bitcast_dynamic-update-slice_fusion.46",
+    "bitcast_dynamic-update-slice_fusion.465",
+    "bitcast_dynamic-update-slice_fusion.466",
+    "bitcast_dynamic-update-slice_fusion.467",
+    "bitcast_dynamic-update-slice_fusion.468",
+    "bitcast_dynamic-update-slice_fusion.469",
+    "bitcast_dynamic-update-slice_fusion.47",
+    "bitcast_dynamic-update-slice_fusion.470",
+    "bitcast_dynamic-update-slice_fusion.471",
+    "bitcast_dynamic-update-slice_fusion.472",
+    "bitcast_dynamic-update-slice_fusion.473",
+    "bitcast_dynamic-update-slice_fusion.474",
+    "bitcast_dynamic-update-slice_fusion.475",
+    "bitcast_dynamic-update-slice_fusion.476",
+    "bitcast_dynamic-update-slice_fusion.477",
+    "bitcast_dynamic-update-slice_fusion.478",
+    "bitcast_dynamic-update-slice_fusion.479",
+    "bitcast_dynamic-update-slice_fusion.48",
+    "bitcast_dynamic-update-slice_fusion.480",
+    "bitcast_dynamic-update-slice_fusion.481",
+    "bitcast_dynamic-update-slice_fusion.482",
+    "bitcast_dynamic-update-slice_fusion.483",
+    "bitcast_dynamic-update-slice_fusion.484",
+    "bitcast_dynamic-update-slice_fusion.485",
+    "bitcast_dynamic-update-slice_fusion.486",
+    "bitcast_dynamic-update-slice_fusion.487",
+    "bitcast_dynamic-update-slice_fusion.488",
+    "bitcast_dynamic-update-slice_fusion.489",
+    "bitcast_dynamic-update-slice_fusion.49",
+    "bitcast_dynamic-update-slice_fusion.490",
+    "bitcast_dynamic-update-slice_fusion.491",
+    "bitcast_dynamic-update-slice_fusion.492",
+    "bitcast_dynamic-update-slice_fusion.493",
+    "bitcast_dynamic-update-slice_fusion.494",
+    "bitcast_dynamic-update-slice_fusion.495",
+    "bitcast_dynamic-update-slice_fusion.5",
+    "bitcast_dynamic-update-slice_fusion.50",
+    "bitcast_dynamic-update-slice_fusion.51",
+    "bitcast_dynamic-update-slice_fusion.52",
+    "bitcast_dynamic-update-slice_fusion.53",
+    "bitcast_dynamic-update-slice_fusion.54",
+    "bitcast_dynamic-update-slice_fusion.55",
+    "bitcast_dynamic-update-slice_fusion.56",
+    "bitcast_dynamic-update-slice_fusion.57",
+    "bitcast_dynamic-update-slice_fusion.58",
+    "bitcast_dynamic-update-slice_fusion.59",
+    "bitcast_dynamic-update-slice_fusion.6",
+    "bitcast_dynamic-update-slice_fusion.60",
+    "bitcast_dynamic-update-slice_fusion.61",
+    "bitcast_dynamic-update-slice_fusion.62",
+    "bitcast_dynamic-update-slice_fusion.63",
+    "bitcast_dynamic-update-slice_fusion.64",
+    "bitcast_dynamic-update-slice_fusion.65",
+    "bitcast_dynamic-update-slice_fusion.66",
+    "bitcast_dynamic-update-slice_fusion.67",
+    "bitcast_dynamic-update-slice_fusion.68",
+    "bitcast_dynamic-update-slice_fusion.69",
+    "bitcast_dynamic-update-slice_fusion.7",
+    "bitcast_dynamic-update-slice_fusion.70",
+    "bitcast_dynamic-update-slice_fusion.71",
+    "bitcast_dynamic-update-slice_fusion.72",
+    "bitcast_dynamic-update-slice_fusion.73",
+    "bitcast_dynamic-update-slice_fusion.74",
+    "bitcast_dynamic-update-slice_fusion.75",
+    "bitcast_dynamic-update-slice_fusion.76",
+    "bitcast_dynamic-update-slice_fusion.77",
+    "bitcast_dynamic-update-slice_fusion.78",
+    "bitcast_dynamic-update-slice_fusion.79",
+    "bitcast_dynamic-update-slice_fusion.8",
+    "bitcast_dynamic-update-slice_fusion.80",
+    "bitcast_dynamic-update-slice_fusion.81",
+    "bitcast_dynamic-update-slice_fusion.82",
+    "bitcast_dynamic-update-slice_fusion.83",
+    "bitcast_dynamic-update-slice_fusion.84",
+    "bitcast_dynamic-update-slice_fusion.85",
+    "bitcast_dynamic-update-slice_fusion.86",
+    "bitcast_dynamic-update-slice_fusion.87",
+    "bitcast_dynamic-update-slice_fusion.88",
+    "bitcast_dynamic-update-slice_fusion.89",
+    "bitcast_dynamic-update-slice_fusion.9",
+    "bitcast_dynamic-update-slice_fusion.90",
+    "bitcast_dynamic-update-slice_fusion.91",
+    "bitcast_dynamic-update-slice_fusion.92",
+    "bitcast_dynamic-update-slice_fusion.93",
+    "bitcast_dynamic-update-slice_fusion.94",
+    "bitcast_dynamic-update-slice_fusion.95",
+    "bitcast_dynamic-update-slice_fusion.96",
+    "bitcast_dynamic-update-slice_fusion.97",
+    "bitcast_dynamic-update-slice_fusion.98",
+    "bitcast_dynamic-update-slice_fusion.99",
+    "bitcast_gather_fusion",
+    "bitcast_gather_fusion.1",
+    "bitcast_gather_fusion.2",
+    "bitcast_gather_fusion.25",
+    "bitcast_gather_fusion.26",
+    "bitcast_gather_fusion.27",
+    "bitcast_gather_fusion.28",
+    "bitcast_gather_fusion.29",
+    "bitcast_gather_fusion.3",
+    "bitcast_gather_fusion.30",
+    "bitcast_gather_fusion.31",
+    "bitcast_gather_fusion.32",
+    "bitcast_gather_fusion.33",
+    "bitcast_gather_fusion.4",
+    "bitcast_gather_fusion.5",
+    "bitcast_gather_fusion.6",
+    "bitcast_gather_fusion.7",
+    "bitcast_pad_fusion",
+    "bitcast_pad_fusion.1",
+    "bitcast_pad_fusion.10",
+    "bitcast_pad_fusion.11",
+    "bitcast_pad_fusion.2",
+    "bitcast_pad_fusion.9",
+    "bitcast_subtract_fusion",
+    "bitcast_subtract_fusion.1",
+    "bitcast_subtract_fusion.8",
+    "bitcast_subtract_fusion.9",
+    "broadcast_bitcast_fusion",
+    "broadcast_bitcast_fusion.2",
+    "broadcast_divide_fusion",
+    "broadcast_divide_fusion.1",
+    "broadcast_divide_fusion.10",
+    "broadcast_divide_fusion.11",
+    "broadcast_divide_fusion.2",
+    "broadcast_divide_fusion.9",
+    "broadcast_multiply_fusion",
+    "broadcast_multiply_fusion.1",
+    "broadcast_multiply_fusion.10",
+    "broadcast_multiply_fusion.2",
+    "broadcast_multiply_fusion.7",
+    "broadcast_multiply_fusion.8",
+    "broadcast_multiply_fusion.9",
+    "broadcast_select_fusion",
+    "broadcast_select_fusion.3",
+    "broadcast_subtract_fusion",
+    "compare_convert_fusion",
+    "compare_reduce_fusion.1",
+    "compare_reduce_fusion.2",
+    "compare_reduce_fusion.3",
+    "compare_select_fusion",
+    "compare_select_fusion.1",
+    "compare_select_fusion.6",
+    "compare_select_fusion.7",
+    "concatenate.1054",
+    "concatenate.3284",
+    "concatenate.3307",
+    "concatenate.3361",
+    "concatenate.948",
+    "concatenate.980",
+    "concatenate_bitcast_fusion",
+    "concatenate_bitcast_fusion.1",
+    "concatenate_bitcast_fusion.10",
+    "concatenate_bitcast_fusion.11",
+    "concatenate_bitcast_fusion.12",
+    "concatenate_bitcast_fusion.13",
+    "concatenate_bitcast_fusion.2",
+    "concatenate_concatenate_fusion",
+    "concatenate_concatenate_fusion.1",
+    "concatenate_concatenate_fusion.6",
+    "concatenate_pad_fusion",
+    "concatenate_pad_fusion.1",
+    "concatenate_pad_fusion.16",
+    "concatenate_pad_fusion.2",
+    "concatenate_pad_fusion.3",
+    "concatenate_pad_fusion.4",
+    "constant.1000",
+    "constant.1005",
+    "constant.1012",
+    "constant.1043",
+    "constant.1044",
+    "constant.1045",
+    "constant.1054",
+    "constant.1055",
+    "constant.1069",
+    "constant.1071",
+    "constant.1075",
+    "constant.1076",
+    "constant.1080",
+    "constant.1081",
+    "constant.1083",
+    "constant.1084",
+    "constant.1103",
+    "constant.1104",
+    "constant.1105",
+    "constant.1106",
+    "constant.1108",
+    "constant.1114",
+    "constant.1115",
+    "constant.1122",
+    "constant.1138",
+    "constant.2267",
+    "constant.2280",
+    "constant.2283",
+    "constant.2291",
+    "constant.2300",
+    "constant.2305",
+    "constant.2306",
+    "constant.2438",
+    "constant.2439",
+    "constant.2478",
+    "constant.2490",
+    "constant.34951",
+    "constant.3808",
+    "constant.3809",
+    "constant.5447",
+    "constant.5448",
+    "constant.5449",
+    "constant.5456",
+    "constant.5464",
+    "constant.5469",
+    "constant.5499",
+    "constant.5500",
+    "constant.5501",
+    "constant.5506",
+    "constant.5515",
+    "constant.5520",
+    "constant.5521",
+    "constant.5524",
+    "constant.5525",
+    "constant.5543",
+    "constant.5544",
+    "constant.5545",
+    "constant.5546",
+    "constant.5548",
+    "constant.5555",
+    "constant.5558",
+    "constant.5563",
+    "constant.5565",
+    "constant.5566",
+    "constant.5567",
+    "constant.5576",
+    "constant.5577",
+    "constant.5594",
+    "constant.5597",
+    "constant.5607",
+    "constant.5612",
+    "constant.5617",
+    "constant.5618",
+    "constant.5637",
+    "constant.5638",
+    "constant.978",
+    "constant.980",
+    "constant.981",
+    "constant.983",
+    "constant.986",
+    "constant.987",
+    "constant.988",
+    "constant.998",
+    "copy.391",
+    "copy.504",
+    "copy.505",
+    "copy.507",
+    "copy.508",
+    "copy.509",
+    "copy.510",
+    "copy.871",
+    "copy.872",
+    "copy.873",
+    "copy.884",
+    "copy.888",
+    "copy.920",
+    "copy_bitcast_fusion",
+    "copy_bitcast_fusion.1",
+    "copy_bitcast_fusion.5",
+    "copy_bitcast_fusion.6",
+    "copy_gather_fusion",
+    "copy_gather_fusion.3",
+    "divide_bitcast_fusion",
+    "divide_bitcast_fusion.3",
+    "dot.104",
+    "dot.106",
+    "dot.107",
+    "dot.109",
+    "dot.115",
+    "dot.118",
+    "dot.120",
+    "dot.121",
+    "dot.4020",
+    "dot.4021",
+    "dot.4022",
+    "dot.4023",
+    "dot.4024",
+    "dot.4025",
+    "dot.4026",
+    "dot.4027",
+    "dot.4028",
+    "dot.4029",
+    "dot.4030",
+    "dot.4031",
+    "dot.4032",
+    "dot.4033",
+    "dot.4034",
+    "dot.4035",
+    "dot.4036",
+    "dot.4037",
+    "dot.4038",
+    "dot.4039",
+    "dot.4040",
+    "dot.4041",
+    "dot.4042",
+    "dot.4043",
+    "dot.4044",
+    "dot.4045",
+    "dot.4046",
+    "dot.4047",
+    "dot.4048",
+    "dot.4049",
+    "dot.4050",
+    "dot.4051",
+    "dot.4052",
+    "dot.4053",
+    "dot.4054",
+    "dot.4055",
+    "dot.4056",
+    "dot.4057",
+    "dot.4058",
+    "dot.4059",
+    "dot.4060",
+    "dot.4061",
+    "dot.4062",
+    "dot.4063",
+    "dot.4064",
+    "dot.4065",
+    "dot.4066",
+    "dot.4067",
+    "dot.4068",
+    "dot.4069",
+    "dot.4070",
+    "dot.4071",
+    "dot.4072",
+    "dot.4073",
+    "dot.4074",
+    "dot.4075",
+    "dot.4076",
+    "dot.4077",
+    "dot.4078",
+    "dot.4079",
+    "dot.4080",
+    "dot.4081",
+    "dot.4082",
+    "dot.4083",
+    "dot.4084",
+    "dot.4085",
+    "dot.4086",
+    "dot.4087",
+    "dot.4088",
+    "dot.4089",
+    "dot.4090",
+    "dot.4091",
+    "dot.4092",
+    "dot.4093",
+    "dot.4094",
+    "dot.4095",
+    "dot.4096",
+    "dot.4097",
+    "dot.4098",
+    "dot.4099",
+    "dot.4100",
+    "dot.4101",
+    "dot.4102",
+    "dot.4103",
+    "dot.4104",
+    "dot.4105",
+    "dot.4106",
+    "dot.4107",
+    "dot.4108",
+    "dot.4109",
+    "dot.4110",
+    "dot.4111",
+    "dot.4112",
+    "dot.4113",
+    "dot.4114",
+    "dot.4115",
+    "dot.4116",
+    "dot.4117",
+    "dot.4118",
+    "dot.4119",
+    "dot.4120",
+    "dot.4121",
+    "dot.4122",
+    "dot.4123",
+    "dot.4124",
+    "dot.4125",
+    "dot.4126",
+    "dot.4127",
+    "dot.4128",
+    "dot.4129",
+    "dot.4130",
+    "dot.4131",
+    "dot.4132",
+    "dot.4133",
+    "dot.4134",
+    "dot.4135",
+    "dot.4136",
+    "dot.4137",
+    "dot.4138",
+    "dot.4139",
+    "dot.4140",
+    "dot.4141",
+    "dot.4142",
+    "dot.4143",
+    "dot.4144",
+    "dot.4145",
+    "dot.4146",
+    "dot.4147",
+    "dot.4148",
+    "dot.4149",
+    "dot.4150",
+    "dot.4151",
+    "dot.4152",
+    "dot.4153",
+    "dot.4154",
+    "dot.4155",
+    "dot.4156",
+    "dot.4157",
+    "dot.4158",
+    "dot.4159",
+    "dot.4160",
+    "dot.4161",
+    "dot.4162",
+    "dot.4163",
+    "dot.4164",
+    "dot.4165",
+    "dot.4166",
+    "dot.4167",
+    "dot.4168",
+    "dot.4169",
+    "dot.4170",
+    "dot.4171",
+    "dot.4172",
+    "dot.4173",
+    "dot.4174",
+    "dot.4175",
+    "dot.4177",
+    "dot.4178",
+    "dot.4179",
+    "dot.4181",
+    "dot.4182",
+    "dot.4183",
+    "dot.4184",
+    "dot.4185",
+    "dot.605",
+    "dot.606",
+    "dot.607",
+    "dot.608",
+    "dot.609",
+    "dot.610",
+    "dot.611",
+    "dot.612",
+    "dot.613",
+    "dot.614",
+    "dot.615",
+    "dot.616",
+    "dot.617",
+    "dot.618",
+    "dot.619",
+    "dot.620",
+    "dot.621",
+    "dot.622",
+    "dot.623",
+    "dot.624",
+    "dot.625",
+    "dot.626",
+    "dot.627",
+    "dot.628",
+    "dot.629",
+    "dot.630",
+    "dot.631",
+    "dot.632",
+    "dot.633",
+    "dot.663",
+    "dot.664",
+    "dot.724",
+    "dot.754",
+    "dynamic-update-slice_gather_fusion",
+    "dynamic-update-slice_gather_fusion.1",
+    "dynamic-update-slice_gather_fusion.16",
+    "dynamic-update-slice_gather_fusion.17",
+    "dynamic-update-slice_gather_fusion.18",
+    "dynamic-update-slice_gather_fusion.19",
+    "dynamic-update-slice_gather_fusion.2",
+    "dynamic-update-slice_gather_fusion.20",
+    "dynamic-update-slice_gather_fusion.3",
+    "dynamic-update-slice_gather_fusion.4",
+    "gather_bitcast_fusion",
+    "gather_bitcast_fusion.3",
+    "gather_multiply_fusion.1",
+    "gather_reduce_fusion.1",
+    "get-tuple-element.18981",
+    "get-tuple-element.18982",
+    "get-tuple-element.18986",
+    "get-tuple-element.19018",
+    "get-tuple-element.19019",
+    "get-tuple-element.19020",
+    "get-tuple-element.19021",
+    "get-tuple-element.19022",
+    "get-tuple-element.19023",
+    "get-tuple-element.19024",
+    "get-tuple-element.19025",
+    "get-tuple-element.19026",
+    "get-tuple-element.19027",
+    "get-tuple-element.19028",
+    "get-tuple-element.19029",
+    "get-tuple-element.19030",
+    "get-tuple-element.19031",
+    "get-tuple-element.19032",
+    "get-tuple-element.19033",
+    "get-tuple-element.19034",
+    "get-tuple-element.19035",
+    "get-tuple-element.19036",
+    "get-tuple-element.19037",
+    "get-tuple-element.19038",
+    "get-tuple-element.20",
+    "get-tuple-element.2536",
+    "iota_compare_fusion",
+    "iota_reduce_fusion",
+    "iota_reduce_fusion.1",
+    "iota_reduce_fusion.12",
+    "iota_reduce_fusion.13",
+    "iota_reduce_fusion.14",
+    "iota_reduce_fusion.15",
+    "iota_reduce_fusion.2",
+    "iota_reduce_fusion.3",
+    "maximum_bitcast_fusion",
+    "maximum_sqrt_fusion",
+    "maximum_sqrt_fusion.5",
+    "maximum_sqrt_fusion.6",
+    "minimum_bitcast_fusion",
+    "minimum_bitcast_fusion.3",
+    "multiply_add_fusion",
+    "multiply_add_fusion.1",
+    "multiply_add_fusion.8",
+    "multiply_add_fusion.9",
+    "multiply_bitcast_fusion",
+    "multiply_bitcast_fusion.1",
+    "multiply_bitcast_fusion.11",
+    "multiply_bitcast_fusion.12",
+    "multiply_bitcast_fusion.13",
+    "multiply_bitcast_fusion.2",
+    "multiply_exponential_fusion",
+    "multiply_exponential_fusion.1",
+    "multiply_exponential_fusion.6",
+    "multiply_exponential_fusion.7",
+    "multiply_multiply_fusion",
+    "multiply_multiply_fusion.3",
+    "multiply_reduce_fusion",
+    "multiply_reduce_fusion.1",
+    "multiply_reduce_fusion.2",
+    "multiply_reduce_fusion.20",
+    "multiply_reduce_fusion.21",
+    "multiply_reduce_fusion.22",
+    "multiply_reduce_fusion.23",
+    "multiply_reduce_fusion.24",
+    "multiply_reduce_fusion.3",
+    "multiply_reduce_fusion.4",
+    "negate_bitcast_fusion",
+    "negate_bitcast_fusion.3",
+    "reduce.161",
+    "reduce.163",
+    "reduce.165",
+    "reduce.167",
+    "reduce.331",
+    "reduce.333",
+    "reduce.335",
+    "reduce.337",
+    "reduce_sqrt_fusion",
+    "reduce_sqrt_fusion.1",
+    "reduce_sqrt_fusion.10",
+    "reduce_sqrt_fusion.11",
+    "reduce_sqrt_fusion.12",
+    "reduce_sqrt_fusion.13",
+    "reduce_sqrt_fusion.2",
+    "select_bitcast_fusion",
+    "select_bitcast_fusion.3",
+    "select_divide_fusion",
+    "select_divide_fusion.1",
+    "select_divide_fusion.12",
+    "select_divide_fusion.13",
+    "select_divide_fusion.14",
+    "select_divide_fusion.2",
+    "select_dynamic-update-slice_fusion",
+    "select_pad_fusion.1",
+    "select_sqrt_fusion",
+    "sine_divide_fusion",
+    "slice_bitcast_fusion",
+    "slice_bitcast_fusion.1",
+    "slice_bitcast_fusion.10",
+    "slice_bitcast_fusion.100",
+    "slice_bitcast_fusion.1000",
+    "slice_bitcast_fusion.1001",
+    "slice_bitcast_fusion.1002",
+    "slice_bitcast_fusion.1003",
+    "slice_bitcast_fusion.1004",
+    "slice_bitcast_fusion.1005",
+    "slice_bitcast_fusion.1006",
+    "slice_bitcast_fusion.1007",
+    "slice_bitcast_fusion.1008",
+    "slice_bitcast_fusion.1009",
+    "slice_bitcast_fusion.101",
+    "slice_bitcast_fusion.102",
+    "slice_bitcast_fusion.103",
+    "slice_bitcast_fusion.104",
+    "slice_bitcast_fusion.105",
+    "slice_bitcast_fusion.106",
+    "slice_bitcast_fusion.107",
+    "slice_bitcast_fusion.108",
+    "slice_bitcast_fusion.109",
+    "slice_bitcast_fusion.11",
+    "slice_bitcast_fusion.110",
+    "slice_bitcast_fusion.111",
+    "slice_bitcast_fusion.112",
+    "slice_bitcast_fusion.113",
+    "slice_bitcast_fusion.114",
+    "slice_bitcast_fusion.115",
+    "slice_bitcast_fusion.116",
+    "slice_bitcast_fusion.117",
+    "slice_bitcast_fusion.118",
+    "slice_bitcast_fusion.119",
+    "slice_bitcast_fusion.12",
+    "slice_bitcast_fusion.120",
+    "slice_bitcast_fusion.121",
+    "slice_bitcast_fusion.122",
+    "slice_bitcast_fusion.123",
+    "slice_bitcast_fusion.124",
+    "slice_bitcast_fusion.125",
+    "slice_bitcast_fusion.126",
+    "slice_bitcast_fusion.127",
+    "slice_bitcast_fusion.128",
+    "slice_bitcast_fusion.129",
+    "slice_bitcast_fusion.13",
+    "slice_bitcast_fusion.130",
+    "slice_bitcast_fusion.131",
+    "slice_bitcast_fusion.132",
+    "slice_bitcast_fusion.133",
+    "slice_bitcast_fusion.134",
+    "slice_bitcast_fusion.135",
+    "slice_bitcast_fusion.136",
+    "slice_bitcast_fusion.137",
+    "slice_bitcast_fusion.138",
+    "slice_bitcast_fusion.139",
+    "slice_bitcast_fusion.14",
+    "slice_bitcast_fusion.140",
+    "slice_bitcast_fusion.141",
+    "slice_bitcast_fusion.142",
+    "slice_bitcast_fusion.143",
+    "slice_bitcast_fusion.144",
+    "slice_bitcast_fusion.145",
+    "slice_bitcast_fusion.146",
+    "slice_bitcast_fusion.147",
+    "slice_bitcast_fusion.148",
+    "slice_bitcast_fusion.149",
+    "slice_bitcast_fusion.15",
+    "slice_bitcast_fusion.150",
+    "slice_bitcast_fusion.151",
+    "slice_bitcast_fusion.152",
+    "slice_bitcast_fusion.153",
+    "slice_bitcast_fusion.154",
+    "slice_bitcast_fusion.155",
+    "slice_bitcast_fusion.156",
+    "slice_bitcast_fusion.157",
+    "slice_bitcast_fusion.158",
+    "slice_bitcast_fusion.159",
+    "slice_bitcast_fusion.16",
+    "slice_bitcast_fusion.160",
+    "slice_bitcast_fusion.161",
+    "slice_bitcast_fusion.162",
+    "slice_bitcast_fusion.163",
+    "slice_bitcast_fusion.164",
+    "slice_bitcast_fusion.165",
+    "slice_bitcast_fusion.166",
+    "slice_bitcast_fusion.167",
+    "slice_bitcast_fusion.168",
+    "slice_bitcast_fusion.169",
+    "slice_bitcast_fusion.17",
+    "slice_bitcast_fusion.170",
+    "slice_bitcast_fusion.171",
+    "slice_bitcast_fusion.172",
+    "slice_bitcast_fusion.173",
+    "slice_bitcast_fusion.174",
+    "slice_bitcast_fusion.175",
+    "slice_bitcast_fusion.176",
+    "slice_bitcast_fusion.177",
+    "slice_bitcast_fusion.178",
+    "slice_bitcast_fusion.179",
+    "slice_bitcast_fusion.18",
+    "slice_bitcast_fusion.180",
+    "slice_bitcast_fusion.181",
+    "slice_bitcast_fusion.182",
+    "slice_bitcast_fusion.183",
+    "slice_bitcast_fusion.184",
+    "slice_bitcast_fusion.185",
+    "slice_bitcast_fusion.186",
+    "slice_bitcast_fusion.187",
+    "slice_bitcast_fusion.188",
+    "slice_bitcast_fusion.189",
+    "slice_bitcast_fusion.19",
+    "slice_bitcast_fusion.190",
+    "slice_bitcast_fusion.191",
+    "slice_bitcast_fusion.192",
+    "slice_bitcast_fusion.193",
+    "slice_bitcast_fusion.194",
+    "slice_bitcast_fusion.195",
+    "slice_bitcast_fusion.196",
+    "slice_bitcast_fusion.197",
+    "slice_bitcast_fusion.198",
+    "slice_bitcast_fusion.199",
+    "slice_bitcast_fusion.2",
+    "slice_bitcast_fusion.20",
+    "slice_bitcast_fusion.200",
+    "slice_bitcast_fusion.201",
+    "slice_bitcast_fusion.202",
+    "slice_bitcast_fusion.203",
+    "slice_bitcast_fusion.204",
+    "slice_bitcast_fusion.205",
+    "slice_bitcast_fusion.206",
+    "slice_bitcast_fusion.207",
+    "slice_bitcast_fusion.208",
+    "slice_bitcast_fusion.209",
+    "slice_bitcast_fusion.21",
+    "slice_bitcast_fusion.210",
+    "slice_bitcast_fusion.211",
+    "slice_bitcast_fusion.212",
+    "slice_bitcast_fusion.213",
+    "slice_bitcast_fusion.214",
+    "slice_bitcast_fusion.215",
+    "slice_bitcast_fusion.216",
+    "slice_bitcast_fusion.217",
+    "slice_bitcast_fusion.218",
+    "slice_bitcast_fusion.219",
+    "slice_bitcast_fusion.22",
+    "slice_bitcast_fusion.220",
+    "slice_bitcast_fusion.221",
+    "slice_bitcast_fusion.222",
+    "slice_bitcast_fusion.223",
+    "slice_bitcast_fusion.224",
+    "slice_bitcast_fusion.225",
+    "slice_bitcast_fusion.226",
+    "slice_bitcast_fusion.227",
+    "slice_bitcast_fusion.228",
+    "slice_bitcast_fusion.229",
+    "slice_bitcast_fusion.23",
+    "slice_bitcast_fusion.230",
+    "slice_bitcast_fusion.231",
+    "slice_bitcast_fusion.232",
+    "slice_bitcast_fusion.233",
+    "slice_bitcast_fusion.234",
+    "slice_bitcast_fusion.235",
+    "slice_bitcast_fusion.236",
+    "slice_bitcast_fusion.237",
+    "slice_bitcast_fusion.238",
+    "slice_bitcast_fusion.239",
+    "slice_bitcast_fusion.24",
+    "slice_bitcast_fusion.240",
+    "slice_bitcast_fusion.241",
+    "slice_bitcast_fusion.242",
+    "slice_bitcast_fusion.243",
+    "slice_bitcast_fusion.244",
+    "slice_bitcast_fusion.245",
+    "slice_bitcast_fusion.246",
+    "slice_bitcast_fusion.247",
+    "slice_bitcast_fusion.248",
+    "slice_bitcast_fusion.249",
+    "slice_bitcast_fusion.25",
+    "slice_bitcast_fusion.250",
+    "slice_bitcast_fusion.251",
+    "slice_bitcast_fusion.252",
+    "slice_bitcast_fusion.253",
+    "slice_bitcast_fusion.254",
+    "slice_bitcast_fusion.255",
+    "slice_bitcast_fusion.256",
+    "slice_bitcast_fusion.257",
+    "slice_bitcast_fusion.258",
+    "slice_bitcast_fusion.259",
+    "slice_bitcast_fusion.26",
+    "slice_bitcast_fusion.260",
+    "slice_bitcast_fusion.261",
+    "slice_bitcast_fusion.262",
+    "slice_bitcast_fusion.263",
+    "slice_bitcast_fusion.264",
+    "slice_bitcast_fusion.265",
+    "slice_bitcast_fusion.266",
+    "slice_bitcast_fusion.267",
+    "slice_bitcast_fusion.268",
+    "slice_bitcast_fusion.269",
+    "slice_bitcast_fusion.27",
+    "slice_bitcast_fusion.270",
+    "slice_bitcast_fusion.271",
+    "slice_bitcast_fusion.272",
+    "slice_bitcast_fusion.273",
+    "slice_bitcast_fusion.274",
+    "slice_bitcast_fusion.275",
+    "slice_bitcast_fusion.276",
+    "slice_bitcast_fusion.277",
+    "slice_bitcast_fusion.278",
+    "slice_bitcast_fusion.279",
+    "slice_bitcast_fusion.28",
+    "slice_bitcast_fusion.280",
+    "slice_bitcast_fusion.281",
+    "slice_bitcast_fusion.282",
+    "slice_bitcast_fusion.283",
+    "slice_bitcast_fusion.284",
+    "slice_bitcast_fusion.285",
+    "slice_bitcast_fusion.286",
+    "slice_bitcast_fusion.287",
+    "slice_bitcast_fusion.288",
+    "slice_bitcast_fusion.289",
+    "slice_bitcast_fusion.29",
+    "slice_bitcast_fusion.290",
+    "slice_bitcast_fusion.291",
+    "slice_bitcast_fusion.292",
+    "slice_bitcast_fusion.293",
+    "slice_bitcast_fusion.294",
+    "slice_bitcast_fusion.3",
+    "slice_bitcast_fusion.30",
+    "slice_bitcast_fusion.31",
+    "slice_bitcast_fusion.32",
+    "slice_bitcast_fusion.33",
+    "slice_bitcast_fusion.34",
+    "slice_bitcast_fusion.35",
+    "slice_bitcast_fusion.36",
+    "slice_bitcast_fusion.37",
+    "slice_bitcast_fusion.38",
+    "slice_bitcast_fusion.39",
+    "slice_bitcast_fusion.4",
+    "slice_bitcast_fusion.40",
+    "slice_bitcast_fusion.41",
+    "slice_bitcast_fusion.42",
+    "slice_bitcast_fusion.43",
+    "slice_bitcast_fusion.44",
+    "slice_bitcast_fusion.45",
+    "slice_bitcast_fusion.46",
+    "slice_bitcast_fusion.47",
+    "slice_bitcast_fusion.48",
+    "slice_bitcast_fusion.49",
+    "slice_bitcast_fusion.5",
+    "slice_bitcast_fusion.50",
+    "slice_bitcast_fusion.51",
+    "slice_bitcast_fusion.52",
+    "slice_bitcast_fusion.53",
+    "slice_bitcast_fusion.54",
+    "slice_bitcast_fusion.55",
+    "slice_bitcast_fusion.56",
+    "slice_bitcast_fusion.57",
+    "slice_bitcast_fusion.58",
+    "slice_bitcast_fusion.59",
+    "slice_bitcast_fusion.6",
+    "slice_bitcast_fusion.60",
+    "slice_bitcast_fusion.61",
+    "slice_bitcast_fusion.62",
+    "slice_bitcast_fusion.63",
+    "slice_bitcast_fusion.64",
+    "slice_bitcast_fusion.65",
+    "slice_bitcast_fusion.66",
+    "slice_bitcast_fusion.67",
+    "slice_bitcast_fusion.68",
+    "slice_bitcast_fusion.69",
+    "slice_bitcast_fusion.7",
+    "slice_bitcast_fusion.70",
+    "slice_bitcast_fusion.71",
+    "slice_bitcast_fusion.72",
+    "slice_bitcast_fusion.73",
+    "slice_bitcast_fusion.74",
+    "slice_bitcast_fusion.75",
+    "slice_bitcast_fusion.76",
+    "slice_bitcast_fusion.77",
+    "slice_bitcast_fusion.78",
+    "slice_bitcast_fusion.79",
+    "slice_bitcast_fusion.8",
+    "slice_bitcast_fusion.80",
+    "slice_bitcast_fusion.81",
+    "slice_bitcast_fusion.82",
+    "slice_bitcast_fusion.83",
+    "slice_bitcast_fusion.84",
+    "slice_bitcast_fusion.85",
+    "slice_bitcast_fusion.86",
+    "slice_bitcast_fusion.87",
+    "slice_bitcast_fusion.88",
+    "slice_bitcast_fusion.89",
+    "slice_bitcast_fusion.9",
+    "slice_bitcast_fusion.90",
+    "slice_bitcast_fusion.91",
+    "slice_bitcast_fusion.92",
+    "slice_bitcast_fusion.93",
+    "slice_bitcast_fusion.94",
+    "slice_bitcast_fusion.947",
+    "slice_bitcast_fusion.948",
+    "slice_bitcast_fusion.949",
+    "slice_bitcast_fusion.95",
+    "slice_bitcast_fusion.950",
+    "slice_bitcast_fusion.951",
+    "slice_bitcast_fusion.952",
+    "slice_bitcast_fusion.953",
+    "slice_bitcast_fusion.954",
+    "slice_bitcast_fusion.955",
+    "slice_bitcast_fusion.956",
+    "slice_bitcast_fusion.957",
+    "slice_bitcast_fusion.958",
+    "slice_bitcast_fusion.959",
+    "slice_bitcast_fusion.96",
+    "slice_bitcast_fusion.960",
+    "slice_bitcast_fusion.961",
+    "slice_bitcast_fusion.962",
+    "slice_bitcast_fusion.963",
+    "slice_bitcast_fusion.964",
+    "slice_bitcast_fusion.965",
+    "slice_bitcast_fusion.966",
+    "slice_bitcast_fusion.967",
+    "slice_bitcast_fusion.968",
+    "slice_bitcast_fusion.969",
+    "slice_bitcast_fusion.97",
+    "slice_bitcast_fusion.970",
+    "slice_bitcast_fusion.971",
+    "slice_bitcast_fusion.972",
+    "slice_bitcast_fusion.973",
+    "slice_bitcast_fusion.974",
+    "slice_bitcast_fusion.975",
+    "slice_bitcast_fusion.976",
+    "slice_bitcast_fusion.977",
+    "slice_bitcast_fusion.978",
+    "slice_bitcast_fusion.979",
+    "slice_bitcast_fusion.98",
+    "slice_bitcast_fusion.980",
+    "slice_bitcast_fusion.981",
+    "slice_bitcast_fusion.982",
+    "slice_bitcast_fusion.983",
+    "slice_bitcast_fusion.984",
+    "slice_bitcast_fusion.985",
+    "slice_bitcast_fusion.986",
+    "slice_bitcast_fusion.987",
+    "slice_bitcast_fusion.988",
+    "slice_bitcast_fusion.989",
+    "slice_bitcast_fusion.99",
+    "slice_bitcast_fusion.990",
+    "slice_bitcast_fusion.991",
+    "slice_bitcast_fusion.992",
+    "slice_bitcast_fusion.993",
+    "slice_bitcast_fusion.994",
+    "slice_bitcast_fusion.995",
+    "slice_bitcast_fusion.996",
+    "slice_bitcast_fusion.997",
+    "slice_bitcast_fusion.998",
+    "slice_bitcast_fusion.999",
+    "slice_gather_fusion",
+    "sort.25",
+    "sort.6",
+    "sqrt_add_fusion",
+    "sqrt_add_fusion.3",
+    "subtract_bitcast_fusion",
+    "subtract_bitcast_fusion.5",
+    "subtract_divide_fusion",
+    "subtract_divide_fusion.4",
+    "wrapped_broadcast",
+    "wrapped_broadcast.1",
+    "wrapped_broadcast.10",
+    "wrapped_broadcast.2",
+    "wrapped_broadcast.3",
+    "wrapped_broadcast.6",
+    "wrapped_broadcast.7",
+    "wrapped_broadcast.8",
+    "wrapped_broadcast.9",
+    "wrapped_iota",
+    "wrapped_iota.1",
+    "wrapped_negate",
+    "wrapped_negate.1",
+    "wrapped_reduce",
+    "wrapped_reduce-window",
+    "wrapped_reduce-window.2",
+    "wrapped_reduce.1",
+    "wrapped_scatter",
+    "wrapped_scatter.1",
+    "wrapped_scatter.2",
+    "wrapped_scatter.3",
+    "wrapped_scatter.4",
+    "wrapped_scatter.5",
+    "wrapped_scatter.6",
+    "wrapped_scatter.7",
+    "wrapped_scatter.8"
+  ]
+}

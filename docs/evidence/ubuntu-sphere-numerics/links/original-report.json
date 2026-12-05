@@ -1,0 +1,19 @@
+{
+  "selection": "links",
+  "frames": 8,
+  "shape": [
+    8,
+    36
+  ],
+  "seconds": 11.734776947996579,
+  "bucket": 1024,
+  "nonfinite": 0,
+  "q_bytes_sha256": "b38a2983f95ff3e422d24908cfa32d3e626572f65cb26845ab887deff34dc701",
+  "jax": "0.9.1",
+  "engine": "original public LocomotionRetargeter.retarget",
+  "config_override": {
+    "selection": "links",
+    "zero_pose_clearance": true
+  },
+  "source": "first 8 frames of synthetic SOMA random fixture; not recorded motion"
+}

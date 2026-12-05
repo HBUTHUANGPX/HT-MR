@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-04",
+  "source_commit": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "build": "/tmp/htmr-hoi-assets-build",
+  "svd_profile": "oracle-numpy-2.5.5",
+  "elementary_math": "NumPy v2.5.5 pinned SVML AVX512 exp8_ha/acos8_ha",
+  "ctest": {
+    "total": 22,
+    "passed": 21,
+    "hoi_total": 19,
+    "hoi_passed": 19,
+    "unchanged_failure": "emr.kinematics_frax_exact_reference (785 values differ)",
+    "log": "/tmp/hoi-delivery-ctest.log"
+  },
+  "sanitizers": {
+    "passed": 5,
+    "failed": 0,
+    "ASAN_OPTIONS": "detect_leaks=1",
+    "UBSAN_OPTIONS": "halt_on_error=1",
+    "log": "/tmp/hoi-delivery-asan.log"
+  },
+  "exact": {
+    "core": {
+      "compared": 15018,
+      "differing_values": 0,
+      "differing_bytes": 0,
+      "max_abs": 0
+    },
+    "object_small": {
+      "compared": 26794,
+      "differing_values": 0,
+      "differing_bytes": 0,
+      "max_abs": 0
+    },
+    "object_3945": {
+      "compared": 1077045,
+      "differing_values": 0,
+      "differing_bytes": 0,
+      "max_abs": 0
+    },
+    "feedback_chain": {
+      "compared": 46406,
+      "differing_values": 0,
+      "differing_bytes": 0,
+      "max_abs": 0
+    },
+    "human_smplx_5": {
+      "compared": 1786,
+      "differing_values": 0,
+      "differing_bytes": 0,
+      "max_abs": 0
+    },
+    "human_smplx_3945": {
+      "compared": 1368981,
+      "differing_values": 0,
+      "differing_bytes": 0,
+      "max_abs": 0
+    },
+    "neutral_head": {
+      "compared": 472,
+      "differing_values": 0,
+      "differing_bytes": 0,
+      "max_abs": 0
+    }
+  },
+  "sha256": {
+    "fixtures/reference.json": "a613addf8727063a07ec1a86d36491b888b08d60c5ffe551733d6fa883dcbbbe",
+    "fixtures/object_trajectory_reference.json": "a9302195b74aaf3d0c8fbffa0290c84e419a8af1f69b01c5d2eae8ef961e658a",
+    "fixtures/object_feedback_reference.json": "23549350d657449b43911cb710678faf54ff2fcbc12c4fe47a8109cd1042a888",
+    "fixtures/human_object_reference.json": "ffb812fae6a85db9b589802e6b8e8b6c2d2747c716fbc46a465f28b097fbb02f",
+    "vendor/svml/svml_z0_exp_d_ha.s": "e20fb34870d3779a40b3ab976cec84e0a6a5f2ac05b32acc9c9a82a371688c95",
+    "vendor/svml/svml_z0_acos_d_ha.s": "e6a039bc26bb736a02014daea98d51edbb096b561367b9949e4f6e8e38669a08"
+  },
+  "scope": "Object kernels, actual native HumanMotion loading/FK to scene/arm/head/floating-palm/object targets. Mesh/contact/floating inputs are constructed; not actual HOI capture or complete body/hand cascade."
+}

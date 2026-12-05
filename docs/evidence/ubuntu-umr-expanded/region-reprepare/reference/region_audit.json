@@ -1,0 +1,306 @@
+{
+  "method": "custom inference-time domain restriction; official source labels, slots and quotas unchanged; region-wise affine placement preserves learned intra-region ordering",
+  "regions": {
+    "rightHand": {
+      "slots": 84,
+      "allowed_bodies": [
+        "r_wrist_link"
+      ],
+      "bounds": [
+        [
+          -0.029713101816612277,
+          -0.41287662528999514,
+          0.47228690036000615
+        ],
+        [
+          0.029713112754073626,
+          -0.3578,
+          0.5317131138307374
+        ]
+      ],
+      "mean_adjustment_mm": 42.67271273055297,
+      "max_projection_mm": 8.724012892662634
+    },
+    "rightUpLeg": {
+      "slots": 378,
+      "allowed_bodies": [
+        "r_hip_pitch_link",
+        "r_hip_roll_link",
+        "r_thigh_link"
+      ],
+      "bounds": [
+        [
+          -0.044347522710436134,
+          -0.1254975334733867,
+          0.19909999902483466
+        ],
+        [
+          0.04364751405196386,
+          -0.0375024602972679,
+          0.3415000009894155
+        ]
+      ],
+      "mean_adjustment_mm": 34.015000347840015,
+      "max_projection_mm": 22.674048456512544
+    },
+    "leftArm": {
+      "slots": 110,
+      "allowed_bodies": [
+        "l_shoulder_roll_link",
+        "l_upper_arm_link"
+      ],
+      "bounds": [
+        [
+          -0.03710798023485295,
+          0.14639999962429887,
+          0.4615244045490468
+        ],
+        [
+          0.036784729943939845,
+          0.2568000005790713,
+          0.5424756039823897
+        ]
+      ],
+      "mean_adjustment_mm": 66.20400458143247,
+      "max_projection_mm": 19.44780635122845
+    },
+    "leftLeg": {
+      "slots": 280,
+      "allowed_bodies": [
+        "l_calf_link"
+      ],
+      "bounds": [
+        [
+          -0.038930451741488466,
+          0.054099999128144026,
+          0.10151300087844943
+        ],
+        [
+          0.038228000547085986,
+          0.1090000007622682,
+          0.19910000097453223
+        ]
+      ],
+      "mean_adjustment_mm": 27.71571803690073,
+      "max_projection_mm": 33.58137866512984
+    },
+    "leftFoot": {
+      "slots": 122,
+      "allowed_bodies": [
+        "l_ankle_pitch_link",
+        "l_ankle_roll_link",
+        "l_calf_link"
+      ],
+      "bounds": [
+        [
+          -0.06140000736686905,
+          0.04499999862866211,
+          0.009099987935780408
+        ],
+        [
+          0.11055735757548901,
+          0.11750239544382514,
+          0.10151300087844944
+        ]
+      ],
+      "mean_adjustment_mm": 4.35421690915059,
+      "max_projection_mm": 10.240574184417445
+    },
+    "rightFoot": {
+      "slots": 120,
+      "allowed_bodies": [
+        "r_ankle_pitch_link",
+        "r_ankle_roll_link",
+        "r_calf_link"
+      ],
+      "bounds": [
+        [
+          -0.061400007123387244,
+          -0.11750040250449073,
+          0.009099987397499152
+        ],
+        [
+          0.11055735503680444,
+          -0.044999998659227394,
+          0.10151300192889608
+        ]
+      ],
+      "mean_adjustment_mm": 4.137395055731339,
+      "max_projection_mm": 10.247353798197446
+    },
+    "rightArm": {
+      "slots": 102,
+      "allowed_bodies": [
+        "r_shoulder_roll_link",
+        "r_upper_arm_link"
+      ],
+      "bounds": [
+        [
+          -0.03710797996134885,
+          -0.25680000047942675,
+          0.4615244031594126
+        ],
+        [
+          0.03678473239924272,
+          -0.14639999952512628,
+          0.5424756038194052
+        ]
+      ],
+      "mean_adjustment_mm": 64.40041520932947,
+      "max_projection_mm": 23.77361054726325
+    },
+    "leftHand": {
+      "slots": 92,
+      "allowed_bodies": [
+        "l_wrist_link"
+      ],
+      "bounds": [
+        [
+          -0.029713101816612273,
+          0.3578,
+          0.4722868861669407
+        ],
+        [
+          0.029713112754073612,
+          0.4128766252899887,
+          0.531713099637672
+        ]
+      ],
+      "mean_adjustment_mm": 39.37960006538068,
+      "max_projection_mm": 7.637452651598792
+    },
+    "rightLeg": {
+      "slots": 307,
+      "allowed_bodies": [
+        "r_calf_link"
+      ],
+      "bounds": [
+        [
+          -0.0389304558981532,
+          -0.1090000007777016,
+          0.10151300192889608
+        ],
+        [
+          0.038227977355544625,
+          -0.05409999909795653,
+          0.19910000099380715
+        ]
+      ],
+      "mean_adjustment_mm": 28.822553288553134,
+      "max_projection_mm": 33.580456066903025
+    },
+    "leftForeArm": {
+      "slots": 133,
+      "allowed_bodies": [
+        "l_elbow_link",
+        "l_wrist_link"
+      ],
+      "bounds": [
+        [
+          -0.031272054147369055,
+          0.25679999979993695,
+          0.4712574882010405
+        ],
+        [
+          0.03127203488614926,
+          0.3578,
+          0.5327425099458137
+        ]
+      ],
+      "mean_adjustment_mm": 72.22611760681632,
+      "max_projection_mm": 7.781900485936473
+    },
+    "rightForeArm": {
+      "slots": 135,
+      "allowed_bodies": [
+        "r_elbow_link",
+        "r_wrist_link"
+      ],
+      "bounds": [
+        [
+          -0.03127205414736905,
+          -0.3578,
+          0.47125749005282114
+        ],
+        [
+          0.031272034886149255,
+          -0.25679999954881855,
+          0.5327425117975942
+        ]
+      ],
+      "mean_adjustment_mm": 71.52473302109922,
+      "max_projection_mm": 7.5727551182838315
+    },
+    "leftUpLeg": {
+      "slots": 396,
+      "allowed_bodies": [
+        "l_hip_pitch_link",
+        "l_hip_roll_link",
+        "l_thigh_link"
+      ],
+      "bounds": [
+        [
+          -0.04434752225829329,
+          0.03750245911681462,
+          0.1990999990382097
+        ],
+        [
+          0.04364752294456729,
+          0.12549753390768095,
+          0.3415000009975621
+        ]
+      ],
+      "mean_adjustment_mm": 35.274134741738024,
+      "max_projection_mm": 24.902019637768056
+    },
+    "leftUpperArm": {
+      "slots": 51,
+      "allowed_bodies": [
+        "l_shoulder_pitch_link",
+        "l_shoulder_roll_link"
+      ],
+      "bounds": [
+        [
+          -0.03860401362034193,
+          0.08899999949222562,
+          0.46699999924645746
+        ],
+        [
+          0.03860475992585545,
+          0.14640000061319836,
+          0.5369999933154407
+        ]
+      ],
+      "mean_adjustment_mm": 50.39269698727547,
+      "max_projection_mm": 7.493159113683816
+    },
+    "rightUpperArm": {
+      "slots": 58,
+      "allowed_bodies": [
+        "r_shoulder_pitch_link",
+        "r_shoulder_roll_link"
+      ],
+      "bounds": [
+        [
+          -0.038604014154652234,
+          -0.14640000043284318,
+          0.46700000057208957
+        ],
+        [
+          0.038604760500396365,
+          -0.08899999962903177,
+          0.5369999935168325
+        ]
+      ],
+      "mean_adjustment_mm": 48.66292886404485,
+      "max_projection_mm": 7.161146480721299
+    }
+  },
+  "unrestricted": [
+    "head",
+    "hips",
+    "torso",
+    "leftShoulder",
+    "rightShoulder"
+  ]
+}

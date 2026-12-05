@@ -1,0 +1,6 @@
+{
+  "oracle": "JAX0.9.1 original first-frame weighted task vectors + constraint rows; task sum and scalar penalty dot, corroborated by complete DiffIK._qp cost checkpoint",
+  "rows": 152,
+  "constraints": 372,
+  "sha256": "7df6c8b2cde6dab7b0f850cdc58e0afab3703b17a6aed5f846250f29df213a5c"
+}

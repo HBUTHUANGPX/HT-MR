@@ -1,0 +1,4 @@
+1 2 P=0 c=2 cost=0
+part=0 values=8740 different=0
+part=1 values=328 different=2
+part=2 values=26 different=0

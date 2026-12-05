@@ -28,7 +28,7 @@ for lib in "${drivers[@]}"; do args+=(--ro-bind "$lib" "/runtime/lib/$(basename 
 args+=(--ro-bind "$source_root/robot_configs" "$source_root/robot_configs")
 args+=(--ro-bind "$source_root/assets/smplx_parts_segm.pkl" "$source_root/assets/smplx_parts_segm.pkl")
 for file in "$config" "$batch_config" "$slots" "$model_dir/SMPLX_NEUTRAL.npz" "$inputs"; do args+=(--ro-bind "$file" "$file"); done
-args+=(--bind "$output/robot_assets" "$robot_assets" --bind "$output" /output --chdir "$source_root" --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 --setenv HOME /output --setenv UMR_BATCH_PROFILE 1)
+args+=(--bind "$output/robot_assets" "$robot_assets" --bind "$output" /output --chdir "$source_root" --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv HOME /output --setenv UMR_BATCH_PROFILE 1)
 bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o /output/batch.trace /bin/umr-native batch --root "$source_root" --config "$config" --batch-config "$batch_config" --motion-folder "$inputs" --output-root /output/results --temp-config-root /output/configs --retarget-gpus 0 > "$output/batch.log" 2>&1
 if grep -E 'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+' "$output/batch.trace"; then
   echo 'Unexpected Python access' >&2; exit 1

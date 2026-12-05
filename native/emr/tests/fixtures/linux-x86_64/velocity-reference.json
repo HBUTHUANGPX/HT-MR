@@ -1,0 +1,7 @@
+{
+  "oracle": "JAX jit original AccelSmoothSolver._qp velocity penalty expressions",
+  "seed": 853,
+  "cases": 100,
+  "nv": 35,
+  "sha256": "6063b46b275778e092363cb61f9934ccb792e864b61a2dd62d924334ab86a303"
+}

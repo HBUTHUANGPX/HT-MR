@@ -3,6 +3,7 @@
 #include "umr/hsi_source.hpp"
 #include "umr/unicode.hpp"
 #include <algorithm>
+#include <cstring>
 #include <set>
 namespace umr {
 namespace fs = std::filesystem;
@@ -57,6 +58,7 @@ void patch_hsi_result(const fs::path &file, const Value &config,
   auto objects = object_dir.empty() ? source : object_dir;
   discover_hsi_objects(objects);
   auto cache = load_cache(file);
+  const auto original = cache;
   std::erase_if(cache, [](auto &v) { return !fields.contains(v.first); });
   for (auto &[k, v] : std::vector<std::pair<std::string, std::string>>{
            {"source_data", fs::weakly_canonical(source).string()},
@@ -76,7 +78,21 @@ void patch_hsi_result(const fs::path &file, const Value &config,
     set(cache, std::string("noitom_") + k,
         tensor_array(
             at::tensor({float(number(get(object, k, Value::floating(0.))))})));
-  save_result_npz(file, cache, true);
+  // Reused results already carry this metadata. Do not replace their ZIP
+  // container (or timestamps) when the complete retained payload is identical.
+  // Compare bytes, including signed zero/NaN payloads, rather than numeric ==.
+  const bool unchanged = cache.size() == original.size() &&
+      std::all_of(cache.begin(), cache.end(), [&](const auto &entry) {
+        const auto old = std::find_if(original.begin(), original.end(),
+            [&](const auto &item) { return item.first == entry.first; });
+        if (old == original.end()) return false;
+        const auto &a = entry.second, &b = old->second;
+        return a.dtype == b.dtype && a.shape == b.shape &&
+               a.fortran == b.fortran && a.nbytes == b.nbytes &&
+               (a.nbytes == 0 || std::memcmp(a.data, b.data, a.nbytes) == 0);
+      });
+  if (!unchanged)
+    save_result_npz(file, cache, true);
 }
 bool hsi_result_compatible(const fs::path &file, const Value &config,
                            const fs::path &motion_file, const std::string &key,

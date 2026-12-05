@@ -1,0 +1,111 @@
+{
+  "overall_acceptance": false,
+  "emr": {
+    "build_exit": 0,
+    "ctest_exit": 8,
+    "passed": 181,
+    "total": 185,
+    "threads": 1,
+    "failed": [
+      "emr.dexterous_cost_rows_byte_exact_reference",
+      "emr.dexterous_sharpa_raw_byte_exact_reference",
+      "emr.targets_linux_exact_reference",
+      "emr.sphere_collision_exact_reference"
+    ]
+  },
+  "umr_cpu": {
+    "build_exit": 0,
+    "ctest_exit": 0,
+    "passed": 21,
+    "total": 21,
+    "threads": 1,
+    "OPENBLAS_CORETYPE": "Haswell",
+    "final_ctest_log": "round2-umr-final-ctest.log"
+  },
+  "cli": {
+    "binary_sha256": "5a7875f3e531cef18eff80bfb1fe98dcdacb2037c57e6c7fd8df555d2d2edbc1",
+    "reference_sha256": "ebc7c773705f8cb53d0a031cd104b7202112b50b16fcebd15c85a86cf82e466c",
+    "cases": [
+      {
+        "case": "explicit-relative",
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-audit-response/build-emr/native/emr/locomotion/htmr-emr-retarget",
+          "--motion",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+          "--body-models",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "--config",
+          "locomotion/smplx_to_unitree_g1.json",
+          "--out-dir",
+          "/home/ubuntu/HPX_LOCO_2/htmr-audit-response/round2-final-explicit-relative"
+        ],
+        "environment": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "PJRT_NPROC": "32"
+        },
+        "assets_env": null,
+        "exit": 0,
+        "shape": [
+          3945,
+          36
+        ],
+        "diff_scalars": 0,
+        "diff_frames": 0,
+        "max_abs": 0.0,
+        "nonfinite": 0,
+        "output_sha256": "cedf4a205f1250aa6c98b2ac6e6299cb18c10fbe0054d90081423cf66099dce4",
+        "log_sha256": "1207f997395720d29e80a01865ee98ad7580b4fcf5c90b529445c507090b623f"
+      },
+      {
+        "case": "explicit-absolute-relocated-assets",
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-audit-response/build-emr/native/emr/locomotion/htmr-emr-retarget",
+          "--motion",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+          "--body-models",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "--config",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/locomotion/smplx_to_unitree_g1.json",
+          "--out-dir",
+          "/home/ubuntu/HPX_LOCO_2/htmr-audit-response/round2-final-explicit-absolute-relocated-assets"
+        ],
+        "environment": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "PJRT_NPROC": "32"
+        },
+        "assets_env": "/home/ubuntu/HPX_LOCO_2/htmr-audit-response/round2-relocated-assets",
+        "exit": 0,
+        "shape": [
+          3945,
+          36
+        ],
+        "diff_scalars": 0,
+        "diff_frames": 0,
+        "max_abs": 0.0,
+        "nonfinite": 0,
+        "output_sha256": "a9a9556b872b32c6d3ada9dd628f2c14831598cbe2cb9ead01a45914d721c8ad",
+        "log_sha256": "561889676cd5e06bc74736b8c5b9be78c15a3342d2c55b14fc11b21f0600beb4"
+      }
+    ],
+    "timing_claim": false
+  },
+  "timing_claim": false,
+  "remaining": [
+    "complete hand/HOI pipelines and trajectories",
+    "four existing strict EMR failures",
+    "ATen 16-thread cold-start behavior",
+    "general input/robot/CUDA coverage",
+    "relocatable deployment and dependency closure"
+  ],
+  "viewer": {
+    "main_ctest_registered": true,
+    "source_object_included": true,
+    "standalone_with_video_checks": 60,
+    "main_without_video_checks": 59,
+    "limitations": "No OBJ/HiPHI/multibody/existing-object-freejoint or rendered pixel oracle"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "frames": 8,
+  "shape": [
+    8,
+    36
+  ],
+  "scalars": 288,
+  "different_scalars": 243,
+  "different_bytes": 266,
+  "nonfinite_native": 0,
+  "nonfinite_original": 0,
+  "max_abs": 5.08759701034478e-14,
+  "per_frame_max_abs": [
+    1.099120794378905e-14,
+    3.9968028886505635e-15,
+    5.842548667089886e-15,
+    2.4424906541753444e-15,
+    2.220446049250313e-14,
+    5.08759701034478e-14,
+    7.799316747991725e-15,
+    3.552713678800501e-15
+  ],
+  "per_frame_different_scalars": [
+    31,
+    29,
+    29,
+    31,
+    32,
+    30,
+    32,
+    29
+  ],
+  "first_mismatch": {
+    "frame": 0,
+    "column": 0,
+    "native": 0.22413371189220715,
+    "original": 0.2241337118922087,
+    "native_hexfloat": "0x1.cb069d94109f2p-3",
+    "original_hexfloat": "0x1.cb069d9410a2ap-3"
+  },
+  "byte_exact": false,
+  "accepted": false,
+  "files": {
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory/spheres/original-q.npy": {
+      "size": 2432,
+      "sha256": "05e13a07a41d2cc36613b8809985380e324086a801f52e01ec628781b5b4ef1e"
+    },
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory/spheres/native.npz": {
+      "size": 10062,
+      "sha256": "eca6184b96724734ef1af8f2fe97a1358c3de6cbb79106e2d7698868b31a2814"
+    },
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle/sphere-collision/trajectory/input-8.npz": {
+      "size": 25560,
+      "sha256": "4014f6f65ae4041f47a715caf9858f5afe173f5afc1750b76e292aea2c63fec6"
+    }
+  }
+}

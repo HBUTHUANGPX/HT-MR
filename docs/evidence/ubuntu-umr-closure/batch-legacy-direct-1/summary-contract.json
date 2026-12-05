@@ -1,0 +1,12 @@
+{
+  "original_fields_exact": true,
+  "known_additive_fields_exact": {
+    "cpu_executor": "process",
+    "source_executor": "process",
+    "source_in_parent_process": false,
+    "source_batch_audit": [],
+    "reference_source_cache": false
+  },
+  "full_original_schema_equal": false,
+  "contract": "docs/source_thread_execution_notes.md: New summary fields are additive"
+}

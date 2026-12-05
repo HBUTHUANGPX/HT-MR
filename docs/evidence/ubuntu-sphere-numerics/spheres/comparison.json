@@ -1,0 +1,30 @@
+{
+  "mode": "spheres",
+  "shape": [
+    8,
+    36
+  ],
+  "different_scalars": 230,
+  "different_bytes": 245,
+  "max_abs": 7.729927808952652e-15,
+  "first_mismatch": {
+    "index": [
+      0,
+      0
+    ],
+    "native": "0x1.cb069d9410a0bp-3",
+    "oracle": "0x1.cb069d9410a2ap-3"
+  },
+  "nonfinite_native": 0,
+  "nonfinite_oracle": 0,
+  "per_frame_different": [
+    29,
+    30,
+    30,
+    29,
+    28,
+    25,
+    32,
+    27
+  ]
+}

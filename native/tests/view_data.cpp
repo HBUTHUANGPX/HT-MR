@@ -1,12 +1,12 @@
 #include "umr/view_data.hpp"
 #include "umr/smplx.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 #include <fstream>
 #include <iostream>
 int main(int argc, char **argv) try {
   if (argc != 5)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   auto fields = umr::load_cache(argv[1]);
   std::ifstream in(argv[2]);
   std::string text{std::istreambuf_iterator<char>(in), {}};

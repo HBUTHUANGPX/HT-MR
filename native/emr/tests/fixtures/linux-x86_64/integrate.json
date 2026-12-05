@@ -1,0 +1,11 @@
+{
+  "oracle": "jax.jit(Robot.integrate) from frax f5e87ab",
+  "jax": "0.9.1",
+  "seed": 541,
+  "cases": 1000,
+  "nq": 36,
+  "nv": 35,
+  "output_values": 36000,
+  "row_order": "q, v, dt, expected",
+  "sha256": "4243bd38b76d0ebf1dc09dc708cad0c9937af22c129f5c195737dca486561da4"
+}

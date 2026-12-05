@@ -1,0 +1,82 @@
+[
+  {
+    "name": "torch",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch"
+  },
+  {
+    "name": "torchgen",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torchgen"
+  },
+  {
+    "name": "functorch",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/functorch"
+  },
+  {
+    "name": "smplx",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/smplx"
+  },
+  {
+    "name": "trimesh",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/trimesh"
+  },
+  {
+    "name": "rtree",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/rtree"
+  },
+  {
+    "name": "rtree.libs",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/rtree.libs"
+  },
+  {
+    "name": "sympy",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/sympy"
+  },
+  {
+    "name": "mpmath",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/mpmath"
+  },
+  {
+    "name": "networkx",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/networkx"
+  },
+  {
+    "name": "typing_extensions.py",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/typing_extensions.py"
+  },
+  {
+    "name": "filelock",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/filelock"
+  },
+  {
+    "name": "jinja2",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/jinja2"
+  },
+  {
+    "name": "markupsafe",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/markupsafe"
+  },
+  {
+    "name": "fsspec",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/fsspec"
+  },
+  {
+    "name": "packaging",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/packaging"
+  },
+  {
+    "name": "yaml",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/yaml"
+  },
+  {
+    "name": "PIL",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/PIL"
+  },
+  {
+    "name": "six.py",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/six.py"
+  },
+  {
+    "name": "opt_einsum",
+    "source": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/opt_einsum"
+  }
+]

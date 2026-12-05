@@ -1,0 +1,121 @@
+{
+  "scope": "standalone original NoSlipTask.linearize; native reconstructs geometry from q",
+  "contact_shape": [
+    3945,
+    2
+  ],
+  "contact_values": [
+    0.0,
+    0.09549150281252627,
+    0.09549150281252633,
+    0.3454915028125263,
+    0.34549150281252633,
+    0.6545084971874737,
+    0.9045084971874737,
+    1.0
+  ],
+  "per_foot_zero_frames": [
+    1267,
+    905
+  ],
+  "per_foot_full_frames": [
+    1780,
+    2034
+  ],
+  "per_foot_transition_frames": [
+    898,
+    1006
+  ],
+  "inputs": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/dance3945-original-q.npy",
+      "bytes": 1136288,
+      "sha256": "ebc7c773705f8cb53d0a031cd104b7202112b50b16fcebd15c85a86cf82e466c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/frames.npz",
+      "bytes": 3346362,
+      "sha256": "039387d4073b29980ad2bea22efb6912c65059c278097339d569aba4904432e4"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/no-slip-trajectory/dance3945.bin",
+      "bytes": 80607740,
+      "sha256": "a1d22daf1dfe0eed719a57b846b32cdabe0b5ce91472f71a8a2025571a7c38e7"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/no-slip/dance100.bin",
+      "bytes": 2046700,
+      "sha256": "ec86f7389f6d3d9997827137ee65fcdea1cbec5a71bd39ee9a42e559a9d8281a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/freeze_no_slip_trajectory.py",
+      "bytes": 2375,
+      "sha256": "c19492e6ea55d50d6e0c9da6290ae3de93150c5eabc2ea3374710e5da2ecf276"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/no_slip.cpp",
+      "bytes": 2022,
+      "sha256": "f5bc6f81d9f053958ae00e9da3dd09dd5c83dc34ce6acb46f5cd289dc82d6a74"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/robot.cpp",
+      "bytes": 10447,
+      "sha256": "dbe27c50d96bcc5eddbe9a72825b1391e6ceeabc10b79743599c58a5b7b7ff45"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/src/math.cpp",
+      "bytes": 1877,
+      "sha256": "75f9a0a474b835aa4a3ab84f4d681f3d2211ffade17560a6a58d1cb781c46b2e"
+    }
+  ],
+  "runner": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/htmr-test-emr-no-slip-trajectory-reference",
+    "bytes": 817632,
+    "sha256": "446a4ed752e829871711de05e4d6109ab21299f2826f324936457c7745d17ad0"
+  },
+  "sample_contact_coverage": {
+    "unique_values": [
+      0.0,
+      0.09549150281252627,
+      0.09549150281252633,
+      0.3454915028125263,
+      0.34549150281252633,
+      0.6545084971874737,
+      0.9045084971874737,
+      1.0
+    ],
+    "covers_all_full_clip_values": true,
+    "zero_per_foot": [
+      32,
+      23
+    ],
+    "full_per_foot": [
+      46,
+      54
+    ],
+    "transition_per_foot": [
+      22,
+      23
+    ]
+  },
+  "results": {
+    "full": {
+      "frames": 3945,
+      "J": 9389100,
+      "desired": 268260,
+      "weight": 268260,
+      "different": 0
+    },
+    "sample": {
+      "frames": 100,
+      "J": 238000,
+      "desired": 6800,
+      "weight": 6800,
+      "different": 0
+    }
+  },
+  "commands": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/htmr-test-emr-no-slip-trajectory-reference /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures /home/ubuntu/HPX_LOCO_2/htmr-oracle/no-slip-trajectory/dance3945.bin",
+    "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-targets-exact/htmr-test-emr-no-slip-trajectory-reference /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/no-slip/dance100.bin"
+  ]
+}

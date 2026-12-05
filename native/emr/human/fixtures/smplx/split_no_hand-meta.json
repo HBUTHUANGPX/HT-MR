@@ -1,0 +1,7 @@
+{
+  "format": "amass_npz",
+  "ground": "data",
+  "ground_offset_z": 0.0,
+  "source": "split_no_hand.npz",
+  "source_root": "unknown"
+}

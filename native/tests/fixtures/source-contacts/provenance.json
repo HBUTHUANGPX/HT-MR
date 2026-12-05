@@ -1,0 +1,10 @@
+{
+  "fixture_sha256": "988a327c2745d637f958dfe81eed23676ba756f3e50c1f63de142dbf902f9c8f",
+  "source_original_input": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/g1-frame1234/pinned/1234/input.npz",
+  "source_original_sha256": "bef4f7269c5c66b757bfa68edce0f3c180b8c844b151af53b2dd02035df794cb",
+  "source_points": "Complete 16-thread original/native feature audit exact before fixture freeze",
+  "original": "umr-reference-449a344 NumPy1.26.4 AVX512_SKX, 16 OMP/MKL/OpenBLAS threads",
+  "capture_driver": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/g1-frame1234/capture.py",
+  "frame": 1234,
+  "note": "No oracle/tolerance changes; expected pair IDs, float32 distances/weights copied from independently executed original solve input. Test returns77 on other CPU contexts, does not change production dispatch."
+}

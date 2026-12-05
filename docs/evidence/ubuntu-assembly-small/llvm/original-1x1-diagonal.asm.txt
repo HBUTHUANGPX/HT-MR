@@ -1,0 +1,29 @@
+
+/home/ubuntu/HPX_LOCO_2/htmr-oracle/assembly-small/dump/module_0001.jit_original.obj-file.__compute_module_bitcast_add_fusion.o:     file format elf64-x86-64
+
+
+Disassembly of section .ltext:
+
+0000000000000000 <bitcast_add_fusion>:
+   0:	mov    0x8(%rdi),%rax
+   4:	cmpq   $0x0,(%rax)
+   8:	jle    d <bitcast_add_fusion+0xd>
+   a:	xor    %eax,%eax
+   c:	ret
+   d:	mov    0x18(%rdi),%rax
+  11:	mov    0x50(%rax),%rcx
+  15:	mov    0x40(%rax),%rdx
+  19:	mov    0x30(%rax),%rsi
+  1d:	mov    0x20(%rax),%rdi
+  21:	mov    (%rax),%r8
+  24:	mov    0x10(%rax),%rax
+  28:	vmovsd (%rdi),%xmm0
+  2c:	vmovsd (%rax),%xmm1
+  30:	vmulsd (%rsi),%xmm0,%xmm2
+  34:	vmulsd (%rdx),%xmm0,%xmm0
+  38:	vmulsd %xmm2,%xmm2,%xmm2
+  3c:	vfmadd213sd (%r8),%xmm1,%xmm2
+  41:	vfmadd231sd %xmm0,%xmm0,%xmm2
+  46:	vmovsd %xmm2,(%rcx)
+  4a:	xor    %eax,%eax
+  4c:	ret

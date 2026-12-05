@@ -1,0 +1,29 @@
+
+/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.broadcast_divide_fusion.2_kernel_module.o:     file format elf64-x86-64
+
+
+Disassembly of section .ltext:
+
+0000000000000000 <broadcast_divide_fusion.2>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 8b 47 18          	mov    0x18(%rdi),%rax
+   8:	48 8b 08             	mov    (%rax),%rcx
+   b:	48 8b 50 10          	mov    0x10(%rax),%rdx
+   f:	48 8b 40 20          	mov    0x20(%rax),%rax
+  13:	c5 fb 10 02          	vmovsd (%rdx),%xmm0
+  17:	c5 fb 10 09          	vmovsd (%rcx),%xmm1
+  1b:	c5 fb 10 51 08       	vmovsd 0x8(%rcx),%xmm2
+  20:	c5 f3 5e c8          	vdivsd %xmm0,%xmm1,%xmm1
+  24:	c5 fb 11 08          	vmovsd %xmm1,(%rax)
+  28:	c5 eb 5e c8          	vdivsd %xmm0,%xmm2,%xmm1
+  2c:	c5 fb 11 48 08       	vmovsd %xmm1,0x8(%rax)
+  31:	c5 fb 10 49 10       	vmovsd 0x10(%rcx),%xmm1
+  36:	c5 f3 5e c8          	vdivsd %xmm0,%xmm1,%xmm1
+  3a:	c5 fb 11 48 10       	vmovsd %xmm1,0x10(%rax)
+  3f:	c5 fb 10 49 18       	vmovsd 0x18(%rcx),%xmm1
+  44:	c5 f3 5e c0          	vdivsd %xmm0,%xmm1,%xmm0
+  48:	c5 fb 11 40 18       	vmovsd %xmm0,0x18(%rax)
+  4d:	31 c0                	xor    %eax,%eax
+  4f:	5d                   	pop    %rbp
+  50:	c3                   	ret

@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-04",
+  "scope": "Only anchor_preparation.cpp changed by this task. No golden changes, main build, cost_rows, filter or CMake edits.",
+  "cause": "Eigen transpose-matrix vector reduction differed from original NumPy einsum tvc,tcd->tvd and tcd,tc->td. Explicit sequential 0,1,2 reduction restores world-to-chart; reverse chart-to-world retains its independently proven 0,2,1 context.",
+  "baseline_note": "Requested 70 differs from the supplied 129 log and independent current baseline, both of which have 52 differences (video14,pressure19,proximity19), all anchor c.",
+  "results": [
+    {
+      "target": "htmr-test-emr-hand-contact-pipeline",
+      "variant": "baseline",
+      "exit": 1,
+      "output": "upstream normals mismatch=0 max_abs=0\nupstream axes mismatch=0 max_abs=0\nupstream palmar_dirs mismatch=0 max_abs=0\nvideo before_snap=21 max=2.7755575615628914e-17\nvideo centroid=169 max=3.4694469519536142e-18\nvideo smoothed=124 max=3.4694469519536142e-18\nvideo_c first=222 got=0x1.c0469fbd9cbf6p-4 ref=0x1.c0469fbd9cbf5p-4\nvideo mismatch=14 max_abs=2.7755575615628914e-17\nc=14 \npressure before_snap=25 max=2.7755575615628914e-17\npressure centroid=135 max=3.4694469519536142e-18\npressure smoothed=107 max=2.7755575615628914e-17\npressure_c first=403 got=0x1.6165d20b9be44p-10 ref=0x1.6165d20b9be46p-10\npressure mismatch=19 max_abs=2.7755575615628914e-17\nc=19 \nproximity before_snap=25 max=2.7755575615628914e-17\nproximity centroid=135 max=3.4694469519536142e-18\nproximity smoothed=107 max=2.7755575615628914e-17\nproximity_c first=403 got=0x1.6165d20b9be44p-10 ref=0x1.6165d20b9be46p-10\nproximity mismatch=19 max_abs=2.7755575615628914e-17\nc=19 \nsource pipeline values=13392 mismatch=52 max_abs=2.7755575615628914e-17\n"
+    },
+    {
+      "target": "htmr-test-emr-hand-contact-pipeline",
+      "variant": "green",
+      "exit": 0,
+      "output": "upstream normals mismatch=0 max_abs=0\nupstream axes mismatch=0 max_abs=0\nupstream palmar_dirs mismatch=0 max_abs=0\nvideo before_snap=0 max=0\nvideo centroid=0 max=0\nvideo smoothed=0 max=0\nvideo mismatch=0 max_abs=0\n\npressure before_snap=0 max=0\npressure centroid=0 max=0\npressure smoothed=0 max=0\npressure mismatch=0 max_abs=0\n\nproximity before_snap=0 max=0\nproximity centroid=0 max=0\nproximity smoothed=0 max=0\nproximity mismatch=0 max_abs=0\n\nsource pipeline values=13392 mismatch=0 max_abs=0\n"
+    },
+    {
+      "target": "htmr-test-emr-hand-contact",
+      "variant": "baseline",
+      "exit": 0,
+      "output": "contact preparation values=3906 mismatch=0 max_abs=0\n"
+    },
+    {
+      "target": "htmr-test-emr-hand-contact",
+      "variant": "green",
+      "exit": 0,
+      "output": "contact preparation values=3906 mismatch=0 max_abs=0\n"
+    },
+    {
+      "target": "htmr-test-emr-hand-human-reference",
+      "variant": "baseline",
+      "exit": 1,
+      "output": "anchor_active mismatches=0 max_abs=0\nanchor_c mismatches=2 max_abs=1.3877787807814457e-17\nanchor_d mismatches=0 max_abs=0\nanchor_force mismatches=0 max_abs=0\napex mismatches=0 max_abs=0\naxes mismatches=0 max_abs=0\nbones mismatches=0 max_abs=0\ninitializer mismatches=35 max_abs=3.3306690738754696e-16\nnormal mismatches=0 max_abs=0\npad_targets mismatches=18 max_abs=1.3877787807814457e-17\npalm mismatches=0 max_abs=0\npalmar mismatches=0 max_abs=0\nstyle_targets mismatches=0 max_abs=0\nhuman preparation original values=4326 mismatch=55 max_abs=3.3306690738754696e-16\n"
+    },
+    {
+      "target": "htmr-test-emr-hand-human-reference",
+      "variant": "green",
+      "exit": 1,
+      "output": "anchor_active mismatches=0 max_abs=0\nanchor_c mismatches=0 max_abs=0\nanchor_d mismatches=0 max_abs=0\nanchor_force mismatches=0 max_abs=0\napex mismatches=0 max_abs=0\naxes mismatches=0 max_abs=0\nbones mismatches=0 max_abs=0\ninitializer mismatches=35 max_abs=3.3306690738754696e-16\nnormal mismatches=0 max_abs=0\npad_targets mismatches=15 max_abs=1.3010426069826053e-17\npalm mismatches=0 max_abs=0\npalmar mismatches=0 max_abs=0\nstyle_targets mismatches=0 max_abs=0\nhuman preparation original values=4326 mismatch=50 max_abs=3.3306690738754696e-16\n"
+    }
+  ],
+  "limitations": "31-frame original synthetic oracle (2144 vertices,4115 faces), no real hand trajectory acceptance. Other human-preparation initializer/pad-target differences remain outside scope (55 -> 50 total, all anchor fields exact after fix).",
+  "build": "Standalone compile/link under htmr-oracle/hand-contact-exact with private copies of dependency archives; no cmake --build or writes in ubuntu-dexterous.",
+  "commands": [
+    "python /home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/build.py baseline",
+    "python /home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/build.py green",
+    "python /home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/regress.py",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/test-green /tmp/htmr-hand-contact/pipeline.npz --byte-exact"
+  ],
+  "sources": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/anchor-before.cpp",
+      "bytes": 7370,
+      "sha256": "87b76519ad0c957b6912c1490ae5fa9aa2d6854fd5001a6e3afa0d5b0a03601a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/anchor_preparation.cpp",
+      "bytes": 7766,
+      "sha256": "0fbf397a7a77dfe683ce3e1a82de9c5e4e994c41179a232da0c89109042d629a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/build.py",
+      "bytes": 1968,
+      "sha256": "6284af610f26b84032a7bd38201d015ebcdaebe947224a1858523fe59713e652"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/regress.py",
+      "bytes": 2001,
+      "sha256": "90c39d454ae385da0cb69ab3575177d186decd08f8ea128183a32f4c16776f12"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/link.json",
+      "bytes": 3555,
+      "sha256": "ec8838fc023749a6c109fbb854dab81f538a70a36f9172a26e2cfb2d1e939fa3"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/flags.json",
+      "bytes": 709,
+      "sha256": "7d242ffcfa1523cd60f7dd103df40a66e9f2ca57ea106b508e4611e0682f63bd"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/regression.json",
+      "bytes": 3492,
+      "sha256": "66c44d22c5e52cf355bde18843b9d98a2753f31eb1761b44b104210b0ceee93b"
+    },
+    {
+      "path": "/tmp/htmr-hand-pipeline-oracle.py",
+      "bytes": 2244,
+      "sha256": "ac15d95fac7f18d975d05c43b97ed9e3335429be90ae75eb0af56937abfffe53"
+    },
+    {
+      "path": "/tmp/htmr-hand-einsum-probe.py",
+      "bytes": 1274,
+      "sha256": "d648eb22e2ca50ee7de9288229f2d1af1cdc3794925a57537f2ed749a63ad4b6"
+    },
+    {
+      "path": "/tmp/htmr-hand-contact/pipeline.npz",
+      "bytes": 4106350,
+      "sha256": "96410c7e047e08e48d9503f1246824f725fd13c7ca5c739ce4bc887abefcd9be"
+    },
+    {
+      "path": "/tmp/htmr-hand-contact/reference.npz",
+      "bytes": 50922,
+      "sha256": "a242b0c90871195a5b3219d0c35f3f6cee83b5dd5bce656aca2672a3d718972c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_contact_pipeline.cpp",
+      "bytes": 6222,
+      "sha256": "7e716dc3e5ffaee409b0bea210dc511be3f8ead466c9b285ba8cd053798ae9e8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/contact/anchors.py",
+      "bytes": 18677,
+      "sha256": "ab79ee497d1257dd141cae73427440757d09c204cf95885f9c7e2a6fb3e2b41b"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-contact.a",
+      "bytes": 209370,
+      "sha256": "4c166e5a062e5d1888b592ca5d2db1c93a9316c4fcb8bb84bcf2b44639741735"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-controller.a",
+      "bytes": 34454,
+      "sha256": "1b322f161cfda43bf33fbf003d3e60d1ba11d9c737730d7e867c7de2d2c93d61"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-cost-rows.a",
+      "bytes": 71646,
+      "sha256": "08d44edb10682be2a490c96b705033e1dd35634853dbdfcb77278e33871b3a5f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-geometry.a",
+      "bytes": 54306,
+      "sha256": "43c45dccbef709bcea3c313fa21955942c5a4d9ca61b2cc764cc8d3edd19db4c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-hand-mapping.a",
+      "bytes": 94082,
+      "sha256": "e6eb71df5b8639bdb3b468aa6658d21683d1881861f9c2fe8223bc4082142484"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-hand-model.a",
+      "bytes": 175530,
+      "sha256": "6106908c807e384015d8570b64bf1d8fd3e69959476c9b7bf4bd8a88e3bd19d4"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-human-preparation.a",
+      "bytes": 236430,
+      "sha256": "e3ffc3f4b773e711a5217b14da25ecead740beee64e585377f315c7fb7a72ae2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-prepared-solver.a",
+      "bytes": 105448,
+      "sha256": "330f7fca42c15fc5efc4e6df8ba4de7f6c31bcb14d9cc93300f0ae6003219d2e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-production.a",
+      "bytes": 231052,
+      "sha256": "9255d7e52a65df800a8100310ba5fbcc6dc5048bbdd72764937edfce00a2e8ad"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-dexterous-robot-production.a",
+      "bytes": 421294,
+      "sha256": "3cdfd1140ddf6fb9284b5790724b768618eeb6c292f28be9135aeda3dd791339"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-human.a",
+      "bytes": 578966,
+      "sha256": "60531c224495754b6ba40fce8cbbc9fd53fdb3fae19a2215503f1dc5a47388c9"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-kinematics.a",
+      "bytes": 284910,
+      "sha256": "9988f79fb5c7431d87cb9ef89825caeeec23fd974d3200f384cafbda6d3c671f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libhtmr-emr-qp.a",
+      "bytes": 262438,
+      "sha256": "6f7385a573b562c42673d61fa5d923811a6822e2492528876d0c19a790be2202"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libumr-body-model.a",
+      "bytes": 826942,
+      "sha256": "a8f9d9e6a6d0bfed31e30cb4883c24de732757841a01bf92f99cf7b32bd7aa6c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libumr-config.a",
+      "bytes": 842734,
+      "sha256": "ba8281ec6468735e9c0bb81cce36194d0b8e266ccf5ec2cb257cfff9b9b812e3"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libumr-scipy-blas-runtime.a",
+      "bytes": 23816,
+      "sha256": "5170f95ae2f2b29627f44e27af553ca62a766c10e00f7d2418bc7fed70eaddd1"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libumr-soma-reader.a",
+      "bytes": 452214,
+      "sha256": "a68b324cf5255e5858497e2992f24cb8e1c0bd093de168e3e5ba8942e2a953cb"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libumr-sparse.a",
+      "bytes": 23724,
+      "sha256": "ad91ed48e1ff8cc7f8475993e311a4f01f8eff802105a4e759ddf05280d818fd"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libumr-storage.a",
+      "bytes": 1026404,
+      "sha256": "0cdc77274861dffb70181b9459206556563e864772ef6d13070e2c91b57f5fd2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/hand-contact-exact/deps/libumr-superlu.a",
+      "bytes": 1092944,
+      "sha256": "3e21742a05cca567077b8b803417feb67d96fe6cfc93ef4ec0d79a0c9afea426"
+    }
+  ]
+}

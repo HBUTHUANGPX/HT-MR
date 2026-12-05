@@ -1,0 +1,32 @@
+{
+  "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1",
+  "cases": [
+    {
+      "case": 8,
+      "shape": [
+        129,
+        35
+      ],
+      "different_frozen": 0,
+      "max_abs": 0.0
+    },
+    {
+      "case": 16,
+      "shape": [
+        257,
+        35
+      ],
+      "different_frozen": 0,
+      "max_abs": 0.0
+    },
+    {
+      "case": 17,
+      "shape": [
+        513,
+        35
+      ],
+      "different_frozen": 0,
+      "max_abs": 0.0
+    }
+  ]
+}

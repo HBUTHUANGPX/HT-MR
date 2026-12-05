@@ -1,0 +1,25 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+    Start 20: emr.qp_ffi_semantics
+1/5 Test #20: emr.qp_ffi_semantics ..................   Passed    0.00 sec
+    Start 21: emr.qp_jax_reference
+2/5 Test #21: emr.qp_jax_reference ..................***Failed    0.02 sec
+CMake Error at /home/ubuntu/HPX_LOCO_2/HT-MR/cmake/qp_reference.cmake:7 (message):
+  QP output differs from external JAX fixture
+
+
+
+    Start 22: emr.qp_jax_linux_reference
+3/5 Test #22: emr.qp_jax_linux_reference ............   Passed    0.02 sec
+    Start 23: emr.qp_identical_hand_jax_reference
+4/5 Test #23: emr.qp_identical_hand_jax_reference ...   Passed    0.02 sec
+    Start 24: emr.qp_hand_full_ffi_reference
+5/5 Test #24: emr.qp_hand_full_ffi_reference ........   Passed    0.00 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =   0.07 sec
+
+The following tests FAILED:
+	 21 - emr.qp_jax_reference (Failed)
+Errors while running CTest

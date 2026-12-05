@@ -1,0 +1,628 @@
+{
+  "soma3": {
+    "original_fields": [
+      "q",
+      "fps",
+      "joint_names",
+      "root_link",
+      "root_pos",
+      "root_quat_wxyz",
+      "dof_pos",
+      "meta_json"
+    ],
+    "native_fields": [
+      "q",
+      "fps",
+      "joint_names",
+      "root_link",
+      "root_pos",
+      "root_quat_wxyz",
+      "dof_pos",
+      "meta_json"
+    ],
+    "fields": {
+      "dof_pos": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 18,
+        "max_abs": 2.220446049250313e-16,
+        "bytes_equal": false
+      },
+      "fps": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 0,
+        "max_abs": 0.0,
+        "bytes_equal": true
+      },
+      "joint_names": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "equal": true
+      },
+      "meta_json": {
+        "shape_equal": true,
+        "dtype_equal": false,
+        "metadata_without_timing_equal": false,
+        "original": {
+          "clip_params": {
+            "floor_dz": 0.20412204686626653,
+            "human_ankle_height": 1.3267070442231685,
+            "human_leg": 3.9294881510098283,
+            "human_upper": 4.078795991663117,
+            "leg_scale": 0.1802372633110428,
+            "upper_scale": 0.1802372633110428
+          },
+          "config": "locomotion/soma_to_unitree_g1.json",
+          "floor_body_point_links": [
+            "pelvis",
+            "left_hip_pitch_link",
+            "left_hip_roll_link",
+            "left_hip_yaw_link",
+            "left_knee_link",
+            "left_ankle_pitch_link",
+            "right_hip_pitch_link",
+            "right_hip_roll_link",
+            "right_hip_yaw_link",
+            "right_knee_link",
+            "right_ankle_pitch_link",
+            "waist_yaw_link",
+            "waist_roll_link",
+            "torso_link",
+            "left_shoulder_pitch_link",
+            "left_shoulder_roll_link",
+            "left_shoulder_yaw_link",
+            "left_elbow_link",
+            "left_wrist_roll_link",
+            "left_wrist_pitch_link",
+            "left_wrist_yaw_link",
+            "right_shoulder_pitch_link",
+            "right_shoulder_roll_link",
+            "right_shoulder_yaw_link",
+            "right_elbow_link",
+            "right_wrist_roll_link",
+            "right_wrist_pitch_link",
+            "right_wrist_yaw_link"
+          ],
+          "floor_constraint": true,
+          "floor_point_links": [
+            "left_ankle_roll_link",
+            "right_ankle_roll_link"
+          ],
+          "human_meta": {
+            "format": "soma_npz",
+            "frames": [
+              0,
+              3,
+              1
+            ],
+            "ground": "data",
+            "identity_model_type": "test",
+            "source": "native/emr/human/fixtures/soma-random.npz",
+            "source_root": "data"
+          },
+          "human_model": "soma",
+          "robot": "unitree_g1",
+          "robot_config": "robots/unitree_g1.json",
+          "root_link": "pelvis",
+          "self_collision": true,
+          "spheres": "fitted"
+        },
+        "native": {
+          "clip_params": {
+            "floor_dz": 0.20412204686626653,
+            "human_ankle_height": 1.3267070442231685,
+            "human_leg": 3.9294881510098283,
+            "human_upper": 4.078795991663117,
+            "leg_scale": 0.1802372633110428,
+            "upper_scale": 0.1802372633110428
+          },
+          "config": "locomotion/soma_to_unitree_g1.json",
+          "floor_body_point_links": [
+            "pelvis",
+            "left_hip_pitch_link",
+            "left_hip_roll_link",
+            "left_hip_yaw_link",
+            "left_knee_link",
+            "left_ankle_pitch_link",
+            "right_hip_pitch_link",
+            "right_hip_roll_link",
+            "right_hip_yaw_link",
+            "right_knee_link",
+            "right_ankle_pitch_link",
+            "waist_yaw_link",
+            "waist_roll_link",
+            "torso_link",
+            "left_shoulder_pitch_link",
+            "left_shoulder_roll_link",
+            "left_shoulder_yaw_link",
+            "left_elbow_link",
+            "left_wrist_roll_link",
+            "left_wrist_pitch_link",
+            "left_wrist_yaw_link",
+            "right_shoulder_pitch_link",
+            "right_shoulder_roll_link",
+            "right_shoulder_yaw_link",
+            "right_elbow_link",
+            "right_wrist_roll_link",
+            "right_wrist_pitch_link",
+            "right_wrist_yaw_link"
+          ],
+          "floor_constraint": true,
+          "floor_point_links": [
+            "left_ankle_roll_link",
+            "right_ankle_roll_link"
+          ],
+          "human_meta": {
+            "format": "soma_npz",
+            "frames": [
+              0,
+              3,
+              1
+            ],
+            "ground": "data",
+            "identity_model_type": "test",
+            "source": "native/emr/human/fixtures/soma-random.npz",
+            "source_root": "repo"
+          },
+          "human_model": "soma",
+          "robot": "unitree_g1",
+          "robot_config": "robots/unitree_g1.json",
+          "root_link": "pelvis",
+          "self_collision": true,
+          "spheres": "fitted"
+        }
+      },
+      "q": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 22,
+        "max_abs": 2.220446049250313e-16,
+        "bytes_equal": false
+      },
+      "root_link": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "equal": true
+      },
+      "root_pos": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 1,
+        "max_abs": 1.1102230246251565e-16,
+        "bytes_equal": false
+      },
+      "root_quat_wxyz": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 3,
+        "max_abs": 1.1102230246251565e-16,
+        "bytes_equal": false
+      }
+    }
+  },
+  "smplx3": {
+    "original_fields": [
+      "q",
+      "fps",
+      "joint_names",
+      "root_link",
+      "root_pos",
+      "root_quat_wxyz",
+      "dof_pos",
+      "meta_json"
+    ],
+    "native_fields": [
+      "q",
+      "fps",
+      "joint_names",
+      "root_link",
+      "root_pos",
+      "root_quat_wxyz",
+      "dof_pos",
+      "meta_json"
+    ],
+    "fields": {
+      "dof_pos": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 58,
+        "max_abs": 3.3306690738754696e-16,
+        "bytes_equal": false
+      },
+      "fps": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 0,
+        "max_abs": 0.0,
+        "bytes_equal": true
+      },
+      "joint_names": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "equal": true
+      },
+      "meta_json": {
+        "shape_equal": true,
+        "dtype_equal": false,
+        "metadata_without_timing_equal": false,
+        "original": {
+          "clip_params": {
+            "floor_dz": 0.023255284828434017,
+            "human_ankle_height": 0.0817278940624595,
+            "human_leg": 0.8601401470418022,
+            "human_upper": 1.1648319199162587,
+            "leg_scale": 0.7127956188851894,
+            "upper_scale": 0.7127956188851894
+          },
+          "config": "locomotion/smplx_to_unitree_g1.json",
+          "floor_body_point_links": [
+            "pelvis",
+            "left_hip_pitch_link",
+            "left_hip_roll_link",
+            "left_hip_yaw_link",
+            "left_knee_link",
+            "left_ankle_pitch_link",
+            "right_hip_pitch_link",
+            "right_hip_roll_link",
+            "right_hip_yaw_link",
+            "right_knee_link",
+            "right_ankle_pitch_link",
+            "waist_yaw_link",
+            "waist_roll_link",
+            "torso_link",
+            "left_shoulder_pitch_link",
+            "left_shoulder_roll_link",
+            "left_shoulder_yaw_link",
+            "left_elbow_link",
+            "left_wrist_roll_link",
+            "left_wrist_pitch_link",
+            "left_wrist_yaw_link",
+            "right_shoulder_pitch_link",
+            "right_shoulder_roll_link",
+            "right_shoulder_yaw_link",
+            "right_elbow_link",
+            "right_wrist_roll_link",
+            "right_wrist_pitch_link",
+            "right_wrist_yaw_link"
+          ],
+          "floor_constraint": false,
+          "floor_point_links": [
+            "left_ankle_roll_link",
+            "right_ankle_roll_link"
+          ],
+          "human_meta": {
+            "flat_hand_mean": false,
+            "format": "amass_npz",
+            "frames": [
+              0,
+              3,
+              1
+            ],
+            "gender": "neutral",
+            "ground": "data",
+            "ground_offset_z": 0.0,
+            "num_betas": 16,
+            "source": "sample_data/lafan1_smplx/dance1_subject2.npz",
+            "source_root": "data",
+            "subject_template": false
+          },
+          "human_model": "smplx",
+          "robot": "unitree_g1",
+          "robot_config": "robots/unitree_g1.json",
+          "root_link": "pelvis",
+          "self_collision": false,
+          "spheres": "fitted"
+        },
+        "native": {
+          "clip_params": {
+            "floor_dz": 0.023255284828434017,
+            "human_ankle_height": 0.0817278940624595,
+            "human_leg": 0.8601401470418022,
+            "human_upper": 1.1648319199162587,
+            "leg_scale": 0.7127956188851894,
+            "upper_scale": 0.7127956188851894
+          },
+          "config": "locomotion/smplx_to_unitree_g1.json",
+          "floor_body_point_links": [
+            "pelvis",
+            "left_hip_pitch_link",
+            "left_hip_roll_link",
+            "left_hip_yaw_link",
+            "left_knee_link",
+            "left_ankle_pitch_link",
+            "right_hip_pitch_link",
+            "right_hip_roll_link",
+            "right_hip_yaw_link",
+            "right_knee_link",
+            "right_ankle_pitch_link",
+            "waist_yaw_link",
+            "waist_roll_link",
+            "torso_link",
+            "left_shoulder_pitch_link",
+            "left_shoulder_roll_link",
+            "left_shoulder_yaw_link",
+            "left_elbow_link",
+            "left_wrist_roll_link",
+            "left_wrist_pitch_link",
+            "left_wrist_yaw_link",
+            "right_shoulder_pitch_link",
+            "right_shoulder_roll_link",
+            "right_shoulder_yaw_link",
+            "right_elbow_link",
+            "right_wrist_roll_link",
+            "right_wrist_pitch_link",
+            "right_wrist_yaw_link"
+          ],
+          "floor_constraint": false,
+          "floor_point_links": [
+            "left_ankle_roll_link",
+            "right_ankle_roll_link"
+          ],
+          "human_meta": {
+            "flat_hand_mean": false,
+            "format": "amass_npz",
+            "frames": [
+              0,
+              3,
+              1
+            ],
+            "gender": "neutral",
+            "ground": "data",
+            "ground_offset_z": 0.0,
+            "num_betas": 16,
+            "source": "sample_data/lafan1_smplx/dance1_subject2.npz",
+            "source_root": "repo",
+            "subject_template": false
+          },
+          "human_model": "smplx",
+          "robot": "unitree_g1",
+          "robot_config": "robots/unitree_g1.json",
+          "root_link": "pelvis",
+          "self_collision": false,
+          "spheres": "fitted"
+        }
+      },
+      "q": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 65,
+        "max_abs": 3.3306690738754696e-16,
+        "bytes_equal": false
+      },
+      "root_link": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "equal": true
+      },
+      "root_pos": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 0,
+        "max_abs": 0.0,
+        "bytes_equal": true
+      },
+      "root_quat_wxyz": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 7,
+        "max_abs": 2.220446049250313e-16,
+        "bytes_equal": false
+      }
+    }
+  },
+  "h2-smplx3": {
+    "original_fields": [
+      "q",
+      "fps",
+      "joint_names",
+      "root_link",
+      "root_pos",
+      "root_quat_wxyz",
+      "dof_pos",
+      "meta_json"
+    ],
+    "native_fields": [
+      "q",
+      "fps",
+      "joint_names",
+      "root_link",
+      "root_pos",
+      "root_quat_wxyz",
+      "dof_pos",
+      "meta_json"
+    ],
+    "fields": {
+      "dof_pos": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 46,
+        "max_abs": 4.85722573273506e-16,
+        "bytes_equal": false
+      },
+      "fps": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 0,
+        "max_abs": 0.0,
+        "bytes_equal": true
+      },
+      "joint_names": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "equal": true
+      },
+      "meta_json": {
+        "shape_equal": true,
+        "dtype_equal": false,
+        "metadata_without_timing_equal": false,
+        "original": {
+          "clip_params": {
+            "floor_dz": 0.024600076412344143,
+            "human_ankle_height": 0.0817278940624595,
+            "human_leg": 0.8601401470418022,
+            "human_upper": 1.1648319199162587,
+            "leg_scale": 0.9653996021486344,
+            "upper_scale": 0.9653996021486344
+          },
+          "config": "locomotion/smplx_to_unitree_h2.json",
+          "floor_body_point_links": [
+            "pelvis",
+            "left_hip_pitch_link",
+            "left_hip_roll_link",
+            "left_hip_yaw_link",
+            "left_knee_link",
+            "left_ankle_roll_link",
+            "right_hip_pitch_link",
+            "right_hip_roll_link",
+            "right_hip_yaw_link",
+            "right_knee_link",
+            "right_ankle_roll_link",
+            "waist_yaw_link",
+            "waist_roll_link",
+            "torso_link",
+            "head_pitch_link",
+            "head_yaw_link",
+            "left_shoulder_pitch_link",
+            "left_shoulder_roll_link",
+            "left_shoulder_yaw_link",
+            "left_elbow_link",
+            "left_wrist_roll_link",
+            "left_wrist_pitch_link",
+            "left_wrist_yaw_link",
+            "right_shoulder_pitch_link",
+            "right_shoulder_roll_link",
+            "right_shoulder_yaw_link",
+            "right_elbow_link",
+            "right_wrist_roll_link",
+            "right_wrist_pitch_link",
+            "right_wrist_yaw_link"
+          ],
+          "floor_constraint": true,
+          "floor_point_links": [
+            "left_ankle_pitch_link",
+            "right_ankle_pitch_link"
+          ],
+          "human_meta": {
+            "flat_hand_mean": false,
+            "format": "amass_npz",
+            "frames": [
+              0,
+              3,
+              1
+            ],
+            "gender": "neutral",
+            "ground": "data",
+            "ground_offset_z": 0.0,
+            "num_betas": 16,
+            "source": "sample_data/lafan1_smplx/dance1_subject2.npz",
+            "source_root": "data",
+            "subject_template": false
+          },
+          "human_model": "smplx",
+          "robot": "unitree_h2",
+          "robot_config": "robots/unitree_h2.json",
+          "root_link": "pelvis",
+          "self_collision": true,
+          "spheres": "fitted"
+        },
+        "native": {
+          "clip_params": {
+            "floor_dz": 0.024600076412344143,
+            "human_ankle_height": 0.0817278940624595,
+            "human_leg": 0.8601401470418022,
+            "human_upper": 1.1648319199162587,
+            "leg_scale": 0.9653996021486344,
+            "upper_scale": 0.9653996021486344
+          },
+          "config": "locomotion/smplx_to_unitree_h2.json",
+          "floor_body_point_links": [
+            "pelvis",
+            "left_hip_pitch_link",
+            "left_hip_roll_link",
+            "left_hip_yaw_link",
+            "left_knee_link",
+            "left_ankle_roll_link",
+            "right_hip_pitch_link",
+            "right_hip_roll_link",
+            "right_hip_yaw_link",
+            "right_knee_link",
+            "right_ankle_roll_link",
+            "waist_yaw_link",
+            "waist_roll_link",
+            "torso_link",
+            "head_pitch_link",
+            "head_yaw_link",
+            "left_shoulder_pitch_link",
+            "left_shoulder_roll_link",
+            "left_shoulder_yaw_link",
+            "left_elbow_link",
+            "left_wrist_roll_link",
+            "left_wrist_pitch_link",
+            "left_wrist_yaw_link",
+            "right_shoulder_pitch_link",
+            "right_shoulder_roll_link",
+            "right_shoulder_yaw_link",
+            "right_elbow_link",
+            "right_wrist_roll_link",
+            "right_wrist_pitch_link",
+            "right_wrist_yaw_link"
+          ],
+          "floor_constraint": true,
+          "floor_point_links": [
+            "left_ankle_pitch_link",
+            "right_ankle_pitch_link"
+          ],
+          "human_meta": {
+            "flat_hand_mean": false,
+            "format": "amass_npz",
+            "frames": [
+              0,
+              3,
+              1
+            ],
+            "gender": "neutral",
+            "ground": "data",
+            "ground_offset_z": 0.0,
+            "num_betas": 16,
+            "source": "sample_data/lafan1_smplx/dance1_subject2.npz",
+            "source_root": "repo",
+            "subject_template": false
+          },
+          "human_model": "smplx",
+          "robot": "unitree_h2",
+          "robot_config": "robots/unitree_h2.json",
+          "root_link": "pelvis",
+          "self_collision": true,
+          "spheres": "fitted"
+        }
+      },
+      "q": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 50,
+        "max_abs": 4.85722573273506e-16,
+        "bytes_equal": false
+      },
+      "root_link": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "equal": true
+      },
+      "root_pos": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 0,
+        "max_abs": 0.0,
+        "bytes_equal": true
+      },
+      "root_quat_wxyz": {
+        "shape_equal": true,
+        "dtype_equal": true,
+        "different": 4,
+        "max_abs": 2.6020852139652106e-18,
+        "bytes_equal": false
+      }
+    }
+  }
+}

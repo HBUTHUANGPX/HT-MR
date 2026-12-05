@@ -1,0 +1,8 @@
+{
+  "ldd_exit": 0,
+  "missing_libraries": false,
+  "libpython_linked": false,
+  "libtorch_cuda_linked": false,
+  "libtorch_cpu_linked": true,
+  "libc10_linked": true
+}

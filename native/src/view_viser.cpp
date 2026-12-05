@@ -1,5 +1,6 @@
 #include "umr/view_viser.hpp"
 #include "umr/process.hpp"
+#include "umr/runtime_library.hpp"
 #include "umr/smplx.hpp"
 #include "umr/video_writer.hpp"
 #include "umr/viser_bootstrap.hpp"
@@ -1100,6 +1101,10 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
   if (!std::filesystem::is_regular_file(asset / "index.html"))
     throw Error("FileNotFoundError",
                 "Missing bundled Viser client: " + asset.string());
+  // Overrides and project-root discovery change location, not sealed bytes.
+  // A developer manifest has no Viser identities and keeps the source lookup.
+  if (htmr::runtime::configured("resource/viser/index.html"))
+    htmr::runtime::verify_prefix_at("resource/viser/", asset);
   ViserTransport transport(options.find("viser_host")->text,
                            int(number(options, "viser_port")), asset,
                            callbacks);

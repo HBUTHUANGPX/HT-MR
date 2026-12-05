@@ -1,0 +1,240 @@
+{
+  "kind": "execution evidence attribution, not blanket acceptance",
+  "entrypoint_count": 22,
+  "entries": [
+    {
+      "source": "scripts/build_adapt_correspondence_dataset.py",
+      "declared_options": 2,
+      "native_owner": "native/src/correspondence_dataset.cpp",
+      "evidence": [
+        "adapt-cold-cpu/parity.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/build_correspondence_ae_dataset.py",
+      "declared_options": 33,
+      "native_owner": "native/src/correspondence_dataset.cpp",
+      "evidence": [
+        "pipeline-cold-cpu/parity.json",
+        "character-cold-smoke-with-tqdm/report.json",
+        "jobs/nr-wrapper-cpu/run.log"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/export_adapt_correspondence_viewer.py",
+      "declared_options": 3,
+      "native_owner": "native/src/adapt_viewer.cpp",
+      "evidence": [
+        "adapt-cold-cpu/parity.json",
+        "adapt-trace-artifact-semantics.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline.py",
+      "declared_options": 8,
+      "native_owner": "native/src/pipeline.cpp",
+      "evidence": [
+        "pipeline-cold-cpu/parity.json",
+        "jobs/nr-cold-cpu-valid-template/run.log"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_adapt.py",
+      "declared_options": 8,
+      "native_owner": "native/src/pipeline.cpp",
+      "evidence": [
+        "adapt-cold-cpu/parity.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_batch.py",
+      "declared_options": 27,
+      "native_owner": "native/src/batch.cpp",
+      "evidence": [
+        "batch-extension-analysis.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_character.py",
+      "declared_options": 7,
+      "native_owner": "native/src/character_pipeline.cpp",
+      "evidence": [
+        "character-cold-smoke-with-tqdm/report.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_hiphi.py",
+      "declared_options": 0,
+      "native_owner": "native/src/hsi_pipeline.cpp",
+      "evidence": [
+        "jobs/hiphi-batch-cpu/run.log"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination",
+      "direct_hiphi_alias_executed": false
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_hiphi_batch.py",
+      "declared_options": 25,
+      "native_owner": "native/src/hiphi_batch.cpp",
+      "evidence": [
+        "jobs/hiphi-batch-cpu/run.log"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_hsi_hoi.py",
+      "declared_options": 17,
+      "native_owner": "native/src/hsi_pipeline.cpp",
+      "evidence": [
+        "jobs/hsi-flat-cpu/run.log",
+        "jobs/hsi-object-with-obj2mjcf/run.log"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/humanoid_retarget_pipeline_nr.py",
+      "declared_options": 15,
+      "native_owner": "native/src/nr_pipeline.cpp",
+      "evidence": [
+        "jobs/nr-wrapper-cpu/run.log",
+        "jobs/check_nr_config/run.log"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/retarget_accelerated.py",
+      "declared_options": 2,
+      "native_owner": "native/src/main.cpp",
+      "evidence": [
+        "backends-g1/report.json",
+        "backends-piplus/report.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/retarget_body_segment_surface.py",
+      "declared_options": 0,
+      "native_owner": "native/src/segments.cpp",
+      "evidence": [
+        "lafan8-retarget.log",
+        "nr-full/report.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/retarget_body_segment_surface_adapt.py",
+      "declared_options": 0,
+      "native_owner": "native/src/segments.cpp",
+      "evidence": [
+        "adapt-cold-cpu/parity.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/retarget_body_segment_surface_character.py",
+      "declared_options": 0,
+      "native_owner": "native/src/character_segments.cpp",
+      "evidence": [
+        "character-retarget-branches/report.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/retarget_body_segment_surface_hoi_hsi.py",
+      "declared_options": 0,
+      "native_owner": "native/src/segments.cpp",
+      "evidence": [
+        "jobs/check_object_retarget/run.log"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/retarget_character_to_humanoid_surface_vector.py",
+      "declared_options": 42,
+      "native_owner": "native/src/character_retarget.cpp",
+      "evidence": [
+        "character-retarget-branches/report.json",
+        "character-cold-smoke-with-tqdm/report.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/retarget_composite_racket.py",
+      "declared_options": 0,
+      "native_owner": "native/src/composite_racket.cpp",
+      "evidence": [
+        "adapt-cold-cpu/parity.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/retarget_smpl_to_humanoid_surface_vector.py",
+      "declared_options": 92,
+      "native_owner": "native/src/retarget.cpp",
+      "evidence": [
+        "lafan8-retarget.log",
+        "nr-full/report.json",
+        "jobs/check_object_retarget/run.log"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/retarget_smpl_to_humanoid_surface_vector_batch.py",
+      "declared_options": 95,
+      "native_owner": "native/src/retarget.cpp",
+      "evidence": [
+        "batch-extension-analysis.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/train_correspondence_template_residual_ae.py",
+      "declared_options": 34,
+      "native_owner": "native/src/training_workflow.cpp",
+      "evidence": [
+        "pipeline-cold-cpu/parity.json",
+        "adapt-cold-cpu/parity.json",
+        "character-cold-smoke-with-tqdm/report.json"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "integrated scoped fixture; not every option/combination"
+    },
+    {
+      "source": "scripts/visualize_robot_retarget_result.py",
+      "declared_options": 84,
+      "native_owner": "native/src/view_workflow.cpp",
+      "evidence": [
+        "jobs/check_help/run.log"
+      ],
+      "full_entrypoint_acceptance": false,
+      "scope": "help declarations only, no GUI runtime"
+    }
+  ]
+}

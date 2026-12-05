@@ -1,0 +1,11 @@
+[
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-lafan/bin/python",
+  "-B",
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/lafan-converter/lafan_to_smplx.py",
+  "--bvh_file",
+  "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/raw/multipleActions1_subject4.bvh",
+  "--smplx_model_path",
+  "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+  "--output_file",
+  "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/multipleActions1_subject4/reference-motion.npz"
+]

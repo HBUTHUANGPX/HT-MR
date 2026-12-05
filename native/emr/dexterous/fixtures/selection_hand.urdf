@@ -1,0 +1,2 @@
+<robot name="selection_test"><link name="root"/><link name="finger"/>
+<joint name="slide" type="prismatic"><parent link="root"/><child link="finger"/><axis xyz="1 0 0"/><limit lower="-1" upper="1" velocity="1" effort="1"/></joint></robot>

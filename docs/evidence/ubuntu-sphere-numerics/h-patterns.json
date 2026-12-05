@@ -1,0 +1,245 @@
+[
+  {
+    "case": 0,
+    "mode": "spheres",
+    "rows": 19,
+    "direct": 10,
+    "fold_radii": 0,
+    "fold_tolmargin": 10,
+    "fold_all": 7
+  },
+  {
+    "case": 1,
+    "mode": "spheres",
+    "rows": 19,
+    "direct": 9,
+    "fold_radii": 0,
+    "fold_tolmargin": 9,
+    "fold_all": 7
+  },
+  {
+    "case": 2,
+    "mode": "spheres",
+    "rows": 5,
+    "direct": 3,
+    "fold_radii": 0,
+    "fold_tolmargin": 3,
+    "fold_all": 5
+  },
+  {
+    "case": 3,
+    "mode": "spheres",
+    "rows": 5,
+    "direct": 3,
+    "fold_radii": 1,
+    "fold_tolmargin": 3,
+    "fold_all": 5
+  },
+  {
+    "case": 4,
+    "mode": "links",
+    "rows": 6,
+    "direct": 0,
+    "fold_radii": 4,
+    "fold_tolmargin": 0,
+    "fold_all": 5
+  },
+  {
+    "case": 5,
+    "mode": "links",
+    "rows": 6,
+    "direct": 0,
+    "fold_radii": 3,
+    "fold_tolmargin": 0,
+    "fold_all": 4
+  },
+  {
+    "case": 6,
+    "mode": "links",
+    "rows": 3,
+    "direct": 0,
+    "fold_radii": 2,
+    "fold_tolmargin": 0,
+    "fold_all": 2
+  },
+  {
+    "case": 7,
+    "mode": "links",
+    "rows": 3,
+    "direct": 0,
+    "fold_radii": 2,
+    "fold_tolmargin": 0,
+    "fold_all": 2
+  },
+  {
+    "case": 8,
+    "mode": "links",
+    "rows": 10,
+    "direct": 0,
+    "fold_radii": 7,
+    "fold_tolmargin": 0,
+    "fold_all": 7
+  },
+  {
+    "case": 9,
+    "mode": "links",
+    "rows": 10,
+    "direct": 0,
+    "fold_radii": 7,
+    "fold_tolmargin": 0,
+    "fold_all": 7
+  },
+  {
+    "case": 10,
+    "mode": "links",
+    "rows": 12,
+    "direct": 0,
+    "fold_radii": 9,
+    "fold_tolmargin": 0,
+    "fold_all": 12
+  },
+  {
+    "case": 11,
+    "mode": "links",
+    "rows": 12,
+    "direct": 0,
+    "fold_radii": 10,
+    "fold_tolmargin": 0,
+    "fold_all": 12
+  },
+  {
+    "case": 12,
+    "mode": "links",
+    "rows": 6,
+    "direct": 0,
+    "fold_radii": 4,
+    "fold_tolmargin": 0,
+    "fold_all": 5
+  },
+  {
+    "case": 13,
+    "mode": "links",
+    "rows": 6,
+    "direct": 0,
+    "fold_radii": 3,
+    "fold_tolmargin": 0,
+    "fold_all": 4
+  },
+  {
+    "case": 14,
+    "mode": "spheres",
+    "rows": 8,
+    "direct": 0,
+    "fold_radii": 0,
+    "fold_tolmargin": 0,
+    "fold_all": 2
+  },
+  {
+    "case": 15,
+    "mode": "spheres",
+    "rows": 8,
+    "direct": 3,
+    "fold_radii": 0,
+    "fold_tolmargin": 3,
+    "fold_all": 2
+  },
+  {
+    "case": 16,
+    "mode": "links",
+    "rows": 8,
+    "direct": 0,
+    "fold_radii": 1,
+    "fold_tolmargin": 0,
+    "fold_all": 1
+  },
+  {
+    "case": 17,
+    "mode": "links",
+    "rows": 8,
+    "direct": 0,
+    "fold_radii": 2,
+    "fold_tolmargin": 0,
+    "fold_all": 3
+  },
+  {
+    "case": 18,
+    "mode": "links",
+    "rows": 16,
+    "direct": 0,
+    "fold_radii": 3,
+    "fold_tolmargin": 0,
+    "fold_all": 6
+  },
+  {
+    "case": 19,
+    "mode": "links",
+    "rows": 16,
+    "direct": 0,
+    "fold_radii": 3,
+    "fold_tolmargin": 0,
+    "fold_all": 5
+  },
+  {
+    "case": 20,
+    "mode": "spheres",
+    "rows": 29,
+    "direct": 12,
+    "fold_radii": 0,
+    "fold_tolmargin": 12,
+    "fold_all": 13
+  },
+  {
+    "case": 21,
+    "mode": "spheres",
+    "rows": 29,
+    "direct": 11,
+    "fold_radii": 0,
+    "fold_tolmargin": 11,
+    "fold_all": 14
+  },
+  {
+    "case": 22,
+    "mode": "spheres",
+    "rows": 5,
+    "direct": 3,
+    "fold_radii": 0,
+    "fold_tolmargin": 3,
+    "fold_all": 5
+  },
+  {
+    "case": 23,
+    "mode": "spheres",
+    "rows": 5,
+    "direct": 3,
+    "fold_radii": 1,
+    "fold_tolmargin": 3,
+    "fold_all": 5
+  },
+  {
+    "case": 24,
+    "mode": "links",
+    "rows": 1,
+    "direct": 0,
+    "fold_radii": 0,
+    "fold_tolmargin": 0,
+    "fold_all": 0
+  },
+  {
+    "case": 25,
+    "mode": "links",
+    "rows": 3,
+    "direct": 0,
+    "fold_radii": 0,
+    "fold_tolmargin": 0,
+    "fold_all": 0
+  },
+  {
+    "case": 26,
+    "mode": "spheres",
+    "rows": 2,
+    "direct": 0,
+    "fold_radii": 0,
+    "fold_tolmargin": 0,
+    "fold_all": 0
+  }
+]

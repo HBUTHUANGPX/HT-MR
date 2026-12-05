@@ -1,0 +1,45 @@
+{
+  "J0": {
+    "exact": true,
+    "shape": [
+      2556,
+      35
+    ],
+    "max_abs": 0.0
+  },
+  "r0": {
+    "exact": true,
+    "shape": [
+      2556
+    ],
+    "max_abs": 0.0
+  },
+  "dq0": {
+    "exact": true,
+    "shape": [
+      35
+    ],
+    "max_abs": 0.0
+  },
+  "qpos0": {
+    "exact": true,
+    "shape": [
+      36
+    ],
+    "max_abs": 0.0
+  },
+  "qpos": {
+    "exact": true,
+    "shape": [
+      36
+    ],
+    "max_abs": 0.0
+  },
+  "cost": {
+    "exact": true,
+    "shape": [
+      1
+    ],
+    "max_abs": 0.0
+  }
+}

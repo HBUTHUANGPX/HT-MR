@@ -1,3 +1,4 @@
+#include "umr/runtime_library.hpp"
 #include "umr/coacd.hpp"
 #include "umr/value.hpp"
 #include <cstdlib>
@@ -24,12 +25,7 @@ struct Library {
   Run run;
   void (*free_array)(MeshArrayABI);
   Library() {
-    std::filesystem::path path;
-    if (auto p = std::getenv("UMR_COACD_LIBRARY"))
-      path = p;
-    else
-      path = std::filesystem::canonical("/proc/self/exe").parent_path() /
-             "../lib/lib_coacd.so";
+    const auto path=htmr::runtime::library("coacd","UMR_COACD_LIBRARY");
     handle = dlopen(path.c_str(), RTLD_NOW | RTLD_LOCAL);
     if (!handle)
       throw Error("OSError", std::string("Cannot load native CoACD library: ") +

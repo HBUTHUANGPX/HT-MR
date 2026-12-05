@@ -43,11 +43,21 @@ SmplMotion load_smpl_motion(const std::filesystem::path &path) {
         a[key] = read_npy(path / (std::string(key) + ".npy"));
   } else
     for (auto &[key, value] : load_cache_fields(
-             path, {"poses", "pose_aa", "root_orient", "pose_body", "trans",
-                    "trans_orig", "betas", "beta", "gender", "mocap_frame_rate",
+             path, {"poses", "trans", "trans_orig", "betas", "beta", "gender", "mocap_frame_rate",
                     "mocap_framerate", "fps", "samp_output_up", "output_up",
                     "human_scale", "human_scale_mode"}))
       a[key] = value;
+  // Match NpzFile's lazy pose branch selection. Lower-priority representations
+  // can contain unreadable data even when the selected poses member is valid.
+  // A malformed selected representation still throws; it must not fall back.
+  if (!flat && !a.contains("poses")) {
+    for (auto &[key, value] : load_cache_fields(path, {"pose_aa"}))
+      a[key] = value;
+    if (!a.contains("pose_aa"))
+      for (auto &[key, value] :
+           load_cache_fields(path, {"root_orient", "pose_body"}))
+        a[key] = value;
+  }
   auto tensor = [&](const char *key) {
     return array_tensor(a.at(key)).to(at::kFloat);
   };

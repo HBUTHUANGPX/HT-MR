@@ -267,6 +267,8 @@ Value parse_batch_arguments(const std::vector<std::string> &argv,
 #include "umr/batch_argument_schema.inc"
       ;
   auto spec = parse_json(schema);
+  spec.find("flags")->items.push_back(parse_json(
+      R"({"flags":["--extended-summary"],"dest":"extended_summary","type":"str","action":"store_true","default":false,"choices":null,"required":false})"));
   for (auto &flag : spec.find("flags")->items)
     if (text(flag, "dest") == "batch_config")
       flag.set("default",
@@ -1960,16 +1962,19 @@ int run_batch(Value args, const fs::path &root) {
       source_audit.items.push_back(std::move(audit));
     }
   }
-  summary.set("source_batch_audit", std::move(source_audit));
-  summary.set("source_executor", Value::string(source_executor));
-  summary.set("source_in_parent_process", Value::logical(source_threaded));
-  summary.set("cpu_executor", Value::string(threaded ? "thread" : "process"));
+  if (get(args, "extended_summary").truth()) {
+    summary.set("source_batch_audit", std::move(source_audit));
+    summary.set("source_executor", Value::string(source_executor));
+    summary.set("source_in_parent_process", Value::logical(source_threaded));
+    summary.set("cpu_executor", Value::string(threaded ? "thread" : "process"));
+    summary.set("reference_source_cache", Value::logical(reference_cache));
+  }
   summary.set("retarget_cpu_threads", *plan.find("retarget_cpu_threads"));
   summary.set("retarget_gpus", *plan.find("retarget_gpus"));
   summary.set("decoupled_source_preprocess", Value::logical(decoupled));
-  summary.set("reference_source_cache", Value::logical(reference_cache));
 #ifdef UMR_GPU_BATCH
-  if (const auto *gpu = dynamic_cast<const GpuNormalCoordinator *>(normal_backend.get())) {
+  if (const auto *gpu = dynamic_cast<const GpuNormalCoordinator *>(normal_backend.get());
+      gpu && get(args, "extended_summary").truth()) {
     const auto stats = gpu->stats();
     auto usage = Value::object();
     usage.set("requests", Value::integer(std::to_string(stats.requests)));

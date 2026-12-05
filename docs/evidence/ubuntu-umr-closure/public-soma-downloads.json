@@ -1,0 +1,60 @@
+[
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/SOMA_wrap_lod1.obj",
+    "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/SOMA_wrap_lod1.obj?download=true",
+    "expected_bytes": 1816801,
+    "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+    "verified": true,
+    "bytes": 1816801,
+    "sha256": "9ab7a2328d5b026c17ef1d09ed692ffeb68f96d3fc74970cba72e667dbe0f728",
+    "git_blob_sha1": "1a6d0ddabfec15b7a525b3e87dc8a21b7d7896d8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/base_body_lod1.obj",
+    "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/base_body_lod1.obj?download=true",
+    "expected_bytes": 2277452,
+    "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+    "verified": true,
+    "bytes": 2277452,
+    "sha256": "e8bbb3f3681d76737635c10a9e6f6a058ad3d9be5a75547f84a578cea572e916",
+    "git_blob_sha1": "7c0cc19ef4497f5cdba12c80ac1fd41902dbad04"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/mhr_model_lod1.pt",
+    "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/mhr_model_lod1.pt?download=true",
+    "expected_bytes": 696110248,
+    "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+    "verified": false,
+    "error": "AssertionError: ('MHR/mhr_model_lod1.pt', 113739495, 696110248)"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz",
+    "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz?download=true",
+    "expected_bytes": 26608121,
+    "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+    "verified": true,
+    "bytes": 26608121,
+    "sha256": "5829af4a5333abdba5ad449360b868faacee99d395971e62f35c0e7169432b63",
+    "git_blob_sha1": "8992f88fe50e353398d8244ff517f227e27d3c23"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_procedural_transforms.json",
+    "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_procedural_transforms.json?download=true",
+    "expected_bytes": 20045,
+    "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+    "verified": true,
+    "bytes": 20045,
+    "sha256": "9853e19ab51625ffaa7d9e7ccf0e443272c2740837604e6bacd66604e8edf509",
+    "git_blob_sha1": "ab4d75f7e22d51c333cf1d108b50e46239f208f2"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_template_rig.usda",
+    "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_template_rig.usda?download=true",
+    "expected_bytes": 28306038,
+    "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+    "verified": true,
+    "bytes": 28306038,
+    "sha256": "a952cb7bdf4ccd801e355d53122d395b985b69d0d9181439edad5081bb171856",
+    "git_blob_sha1": "a01c29f98702fdf0ac535eec731334799966cd56"
+  }
+]

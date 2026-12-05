@@ -4,6 +4,7 @@
 #include "umr/proximity.hpp"
 #include "umr/value.hpp"
 #include <ATen/TensorIndexing.h>
+#include "umr/numpy_lapack_symbols.hpp"
 extern "C" void dgesv_64_(const int64_t *, const int64_t *, double *,
                           const int64_t *, int64_t *, double *, const int64_t *,
                           int64_t *);

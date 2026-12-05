@@ -1,0 +1,26 @@
+from pathlib import Path
+import os,sys,subprocess,json,hashlib,shutil,time
+r=Path('/home/ubuntu/HPX_LOCO_2/HT-MR');d=r.parent/'htmr-deps';ref=d/'umr-reference-449a344';base=r.parent/'htmr-regression';work=base/'cpu-full-20261204';assets=base/'umr_assets'
+case,phase=sys.argv[1:];out=work/case;result=out/'result.npz';config=out/'config.json';native=d/'build-umr-cpu/native/umr-native'
+env=dict(os.environ,OPENBLAS_CORETYPE='Haswell',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',BLIS_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1',PYTHONUNBUFFERED='1',CUDA_VISIBLE_DEVICES='',NPY_DISABLE_CPU_FEATURES='AVX512F')
+env['LD_LIBRARY_PATH']='/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:'+str(d/'sysroot/usr/lib/x86_64-linux-gnu')
+if phase=='reference':
+ if case=='g1':cmd=[sys.executable,'-B',str(ref/'scripts/retarget_accelerated.py'),'--backend','native','--','--config',str(config),'--slots',str(assets/'g1/correspondence_slots_final.npz'),'--out',str(result)]
+ else:cmd=[sys.executable,'-B',str(ref/'scripts/local_regions/retarget.py'),'--config',str(config),'--prepared',str(assets/'piplus_prepared'),'--audit-dir',str(out/'reference_audit'),'--backend','native']
+else:
+ assert phase=='native'
+ cmd=[str(native),'retarget-accelerated','--root',str(ref),'--backend','native','--','--config',str(config),'--out',str(result)]
+ if case=='g1':cmd+=['--slots',str(assets/'g1/correspondence_slots_final.npz')]
+ else:cmd+=['--local-region-prepared',str(assets/'piplus_prepared'),'--local-region-audit-dir',str(out/'native_audit')]
+def sha(p):
+ with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+provenance={'case':case,'phase':phase,'scope':'cpu-same-host','command':cmd,'executable_sha256':sha(cmd[0]),'config_sha256':sha(config),'environment':{k:env[k] for k in ['OPENBLAS_CORETYPE','OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','CUDA_VISIBLE_DEVICES','NPY_DISABLE_CPU_FEATURES','LD_LIBRARY_PATH']}}
+(out/(phase+'.provenance.json')).write_text(json.dumps(provenance,indent=2)+'\n')
+result.unlink(missing_ok=True);start=time.monotonic()
+with (out/(phase+'.log')).open('w') as log:p=subprocess.run(cmd,env=env,cwd=ref,stdout=log,stderr=subprocess.STDOUT)
+status={'exit_code':p.returncode,'elapsed_seconds':time.monotonic()-start,'timing_claim':False}
+if p.returncode==0:
+ assert result.is_file();shutil.copy2(result,out/(phase+'.npz'));status['result_sha256']=sha(result)
+ import numpy as np
+ with np.load(result,allow_pickle=True) as z:status.update(frames=len(z['qpos']),fields=len(z.files))
+(out/(phase+'.status.json')).write_text(json.dumps(status,indent=2)+'\n');print(json.dumps(status));sys.exit(p.returncode)

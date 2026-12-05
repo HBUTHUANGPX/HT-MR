@@ -1,0 +1,22 @@
+[
+  {
+    "case": "smpl_1_False",
+    "device": "cpu",
+    "exact": true
+  },
+  {
+    "case": "smpl_1_True",
+    "device": "cpu",
+    "exact": true
+  },
+  {
+    "case": "smpl_3_False",
+    "device": "cpu",
+    "exact": true
+  },
+  {
+    "case": "smpl_3_True",
+    "device": "cpu",
+    "exact": true
+  }
+]

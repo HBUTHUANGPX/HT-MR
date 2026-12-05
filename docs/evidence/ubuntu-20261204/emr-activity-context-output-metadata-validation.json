@@ -1,0 +1,342 @@
+{
+  "field_semantics": {
+    "npz_field_count": 8,
+    "summary_count": 1,
+    "total_output_items": 9
+  },
+  "fields": {
+    "dof_pos": {
+      "dtype": "float64",
+      "exact": true,
+      "shape": [
+        3945,
+        29
+      ]
+    },
+    "fps": {
+      "dtype": "float64",
+      "exact": true,
+      "shape": []
+    },
+    "joint_names": {
+      "dtype": "<U26",
+      "exact": true,
+      "shape": [
+        29
+      ]
+    },
+    "meta_json": {
+      "exact": true,
+      "meaning": "All metadata fields match after normalizing source_root, whose expected value differs because the Python and native repository roots differ; source path itself matches.",
+      "native": {
+        "clip_params": {
+          "floor_dz": 0.023255284828434017,
+          "human_ankle_height": 0.0817278940624595,
+          "human_leg": 0.8601401470418022,
+          "human_upper": 1.1648319199162587,
+          "leg_scale": 0.7127956188851894,
+          "upper_scale": 0.7127956188851894
+        },
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "floor_body_point_links": [
+          "pelvis",
+          "left_hip_pitch_link",
+          "left_hip_roll_link",
+          "left_hip_yaw_link",
+          "left_knee_link",
+          "left_ankle_pitch_link",
+          "right_hip_pitch_link",
+          "right_hip_roll_link",
+          "right_hip_yaw_link",
+          "right_knee_link",
+          "right_ankle_pitch_link",
+          "waist_yaw_link",
+          "waist_roll_link",
+          "torso_link",
+          "left_shoulder_pitch_link",
+          "left_shoulder_roll_link",
+          "left_shoulder_yaw_link",
+          "left_elbow_link",
+          "left_wrist_roll_link",
+          "left_wrist_pitch_link",
+          "left_wrist_yaw_link",
+          "right_shoulder_pitch_link",
+          "right_shoulder_roll_link",
+          "right_shoulder_yaw_link",
+          "right_elbow_link",
+          "right_wrist_roll_link",
+          "right_wrist_pitch_link",
+          "right_wrist_yaw_link"
+        ],
+        "floor_constraint": true,
+        "floor_point_links": [
+          "left_ankle_roll_link",
+          "right_ankle_roll_link"
+        ],
+        "human_meta": {
+          "flat_hand_mean": false,
+          "format": "amass_npz",
+          "gender": "neutral",
+          "ground": "data",
+          "ground_offset_z": 0.0,
+          "num_betas": 16,
+          "source": "sample_data/lafan1_smplx/dance1_subject2.npz",
+          "subject_template": false
+        },
+        "human_model": "smplx",
+        "robot": "unitree_g1",
+        "robot_config": "robots/unitree_g1.json",
+        "root_link": "pelvis",
+        "self_collision": true,
+        "spheres": "fitted"
+      },
+      "provenance_root_comparison": {
+        "equal": false,
+        "native_source_root": "repo",
+        "reason": "The frozen original Python package resolves REPO_ROOT to htmr-reference-emr while the replay input is in HT-MR; absolute source identity/path is preserved, but root classification follows each checkout.",
+        "reference_source_root": "data"
+      },
+      "reference": {
+        "clip_params": {
+          "floor_dz": 0.023255284828434017,
+          "human_ankle_height": 0.0817278940624595,
+          "human_leg": 0.8601401470418022,
+          "human_upper": 1.1648319199162587,
+          "leg_scale": 0.7127956188851894,
+          "upper_scale": 0.7127956188851894
+        },
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "floor_body_point_links": [
+          "pelvis",
+          "left_hip_pitch_link",
+          "left_hip_roll_link",
+          "left_hip_yaw_link",
+          "left_knee_link",
+          "left_ankle_pitch_link",
+          "right_hip_pitch_link",
+          "right_hip_roll_link",
+          "right_hip_yaw_link",
+          "right_knee_link",
+          "right_ankle_pitch_link",
+          "waist_yaw_link",
+          "waist_roll_link",
+          "torso_link",
+          "left_shoulder_pitch_link",
+          "left_shoulder_roll_link",
+          "left_shoulder_yaw_link",
+          "left_elbow_link",
+          "left_wrist_roll_link",
+          "left_wrist_pitch_link",
+          "left_wrist_yaw_link",
+          "right_shoulder_pitch_link",
+          "right_shoulder_roll_link",
+          "right_shoulder_yaw_link",
+          "right_elbow_link",
+          "right_wrist_roll_link",
+          "right_wrist_pitch_link",
+          "right_wrist_yaw_link"
+        ],
+        "floor_constraint": true,
+        "floor_point_links": [
+          "left_ankle_roll_link",
+          "right_ankle_roll_link"
+        ],
+        "human_meta": {
+          "flat_hand_mean": false,
+          "format": "amass_npz",
+          "gender": "neutral",
+          "ground": "data",
+          "ground_offset_z": 0.0,
+          "num_betas": 16,
+          "source": "sample_data/lafan1_smplx/dance1_subject2.npz",
+          "subject_template": false
+        },
+        "human_model": "smplx",
+        "robot": "unitree_g1",
+        "robot_config": "robots/unitree_g1.json",
+        "root_link": "pelvis",
+        "self_collision": true,
+        "spheres": "fitted"
+      },
+      "semantic_metadata_exact_ignoring_path_root": true
+    },
+    "q": {
+      "dtype": "float64",
+      "exact": true,
+      "shape": [
+        3945,
+        36
+      ]
+    },
+    "root_link": {
+      "dtype": "<U6",
+      "exact": true,
+      "shape": []
+    },
+    "root_pos": {
+      "dtype": "float64",
+      "exact": true,
+      "shape": [
+        3945,
+        3
+      ]
+    },
+    "root_quat_wxyz": {
+      "dtype": "float64",
+      "exact": true,
+      "shape": [
+        3945,
+        4
+      ]
+    },
+    "summary_non_timing": {
+      "exact": true,
+      "native": {
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            }
+          }
+        },
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "spheres": "fitted"
+      },
+      "reference": {
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            }
+          }
+        },
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "spheres": "fitted"
+      }
+    },
+    "summary_sanity": {
+      "exact": true,
+      "native": {
+        "foot_ee_z_median": 0.007589284197894033,
+        "foot_ee_z_min": 0.005636215577939158,
+        "foot_ee_z_p5": 0.005643355519435632,
+        "frames": 3945.0,
+        "frames_below_floor": 0.0,
+        "frames_self_collision": 0.012420785804816223,
+        "limit_violation_config": 0.0,
+        "limit_violation_robot": 0.0,
+        "nonfinite": 0.0,
+        "root_z_max": 0.8656157073065837,
+        "root_z_median": 0.7231492243512652,
+        "root_z_min": 0.3770208602480483,
+        "self_collision_min_dist": -0.0008307173437054616,
+        "sphere_bottom_min": 0.0007441552115713332
+      },
+      "reference": {
+        "foot_ee_z_median": 0.007589284197894033,
+        "foot_ee_z_min": 0.005636215577939158,
+        "foot_ee_z_p5": 0.005643355519435632,
+        "frames": 3945.0,
+        "frames_below_floor": 0.0,
+        "frames_self_collision": 0.012420785804816223,
+        "limit_violation_config": 0.0,
+        "limit_violation_robot": 0.0,
+        "nonfinite": 0.0,
+        "root_z_max": 0.8656157073065837,
+        "root_z_median": 0.7231492243512652,
+        "root_z_min": 0.3770208602480483,
+        "self_collision_min_dist": -0.0008307173437054616,
+        "sphere_bottom_min": 0.0007441552115713332
+      }
+    }
+  },
+  "input": {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+    "sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3"
+  },
+  "native": {
+    "npz": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli/dance1_subject2.npz",
+    "npz_sha256": "e45692b0981e57ec30864140838933568ae6e122230cb8ecb886fe50cd054202",
+    "summary": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli/summary.json",
+    "summary_sha256": "e3e51bcd4a6410a1733a7bafe4bc4e7fe8681fa3128927ec7ea91999446e4378"
+  },
+  "reference_impl": {
+    "git_commit": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+    "repo": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr"
+  },
+  "reference_q": {
+    "dtype": "float64",
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/dance3945-original-q.npy",
+    "sha256": "ebc7c773705f8cb53d0a031cd104b7202112b50b16fcebd15c85a86cf82e466c",
+    "shape": [
+      3945,
+      36
+    ]
+  },
+  "scope": "Original-format save_result and full summary/sanity reconstructed using frozen original q; original solver not rerun. Non-timing output compared with native CLI. Source-root classification is separately disclosed; no historical original full-run metadata/timing output was found.",
+  "source_root_rule": {
+    "classification_is_environment_dependent": true,
+    "native_repo_root": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+    "native_source_root": "repo",
+    "original_python_repo_root": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+    "original_source_root": "data",
+    "source": "sample_data/lafan1_smplx/dance1_subject2.npz"
+  },
+  "timing_note": "Native timings are run-specific and excluded. No historical original full-run timings were retained; reconstructed reference summary omits timing keys."
+}

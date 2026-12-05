@@ -1,0 +1,56 @@
+[
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/cache_probe.py",
+    "size": 1481,
+    "sha256": "0bef31a4c81f5f1be7f5536e24e9b37220eec019dcb36e389fd74a409cc76bec",
+    "removed_checkout_copy": "docs/evidence/ubuntu-gram/cache_probe.py"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/cache_probe_pinned.py",
+    "size": 1495,
+    "sha256": "a0860298df46512efdbc13c938369f7d12c6e2421bf37f9af60a7bcf63400108",
+    "removed_checkout_copy": "docs/evidence/ubuntu-gram/cache_probe_pinned.py"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/cache_probe_transpose.py",
+    "size": 1501,
+    "sha256": "9dcd0f91ff5cddb83224dbcd68c52248e74406266e0638fb2deada5f5d96e703",
+    "removed_checkout_copy": "docs/evidence/ubuntu-gram/cache_probe_transpose.py"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/oracle_context.py",
+    "size": 1239,
+    "sha256": "98ce84c4c4d91dc0231f0069eb73b13d743a8b61ba3eb36e67a536b28517f292",
+    "removed_checkout_copy": "docs/evidence/ubuntu-gram/oracle_context.py"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/production_check.py",
+    "size": 2921,
+    "sha256": "6969d6dc7b36c294e40265c6bcd9709c1d21fcacc772d3e96ea801524cf8b91f",
+    "removed_checkout_copy": "docs/evidence/ubuntu-gram/production_check.py"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/run_production_checks.py",
+    "size": 1089,
+    "sha256": "c563cbdfb3709e8993094042ab984ff5cd215c42197ed1024d5569209864be32",
+    "removed_checkout_copy": "docs/evidence/ubuntu-gram/run_production_checks.py"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/runtime_cache.py",
+    "size": 890,
+    "sha256": "d768b1506e9ade3d474e04083a2fc0ad32c6d014e073929538b6fee50e69bbe5",
+    "removed_checkout_copy": "docs/evidence/ubuntu-gram/runtime_cache.py"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/runtime_device.py",
+    "size": 779,
+    "sha256": "58af124c5d92a8bc72c5f176a0d51a325e5ed13d5ce31f444f7afc109eb2aeb7",
+    "removed_checkout_copy": "docs/evidence/ubuntu-gram/runtime_device.py"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/gram-diagnostic/thread_probe.py",
+    "size": 505,
+    "sha256": "144f4a101ad68c7a4dd14c4208e008510381cf5769baab0c316fc52dd78d15c9",
+    "removed_checkout_copy": "docs/evidence/ubuntu-gram/thread_probe.py"
+  }
+]

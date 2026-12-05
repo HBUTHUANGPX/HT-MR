@@ -1,9 +1,9 @@
 #include "umr/body_runtime.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 int main(int argc, char **argv) {
   if (argc != 6 && argc != 7)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   auto motion = umr::load_smpl_motion(argv[1]);
   umr::BodyBatchOptions options;
   options.device = argv[4];

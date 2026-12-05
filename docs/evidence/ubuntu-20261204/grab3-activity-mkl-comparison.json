@@ -1,0 +1,43 @@
+{
+  "native": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-cli/grab3-activity-mkl/grab_s1_all.npz",
+  "reference": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-cli/original/grab3.npz",
+  "native_sha256": "6fab677aac490b5ffaf96d1c24f2c1238b4f9cc1b33f6eafad66125c81787b2c",
+  "reference_sha256": "ded8fc99f4c3a3b1b20aaed8833489eb663801db70924af7be7b6b163b2e06bc",
+  "fields": {
+    "q": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "different_values": 0,
+      "max_abs": 0.0
+    },
+    "root_pos": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "different_values": 0,
+      "max_abs": 0.0
+    },
+    "root_quat_wxyz": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "different_values": 0,
+      "max_abs": 0.0
+    },
+    "dof_pos": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "different_values": 0,
+      "max_abs": 0.0
+    },
+    "fps": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true,
+      "different_values": 0,
+      "max_abs": 0.0
+    }
+  }
+}

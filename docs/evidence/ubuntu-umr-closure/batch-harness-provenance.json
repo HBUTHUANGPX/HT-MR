@@ -1,0 +1,12 @@
+{
+  "original": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_batch_execution.py",
+  "original_sha256": "5082ce62c3d255b90ca2eb2935f84b9d2aa36763c778fbb2ec3fb71b5ae95b78",
+  "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_batch_execution_contract.py",
+  "adapted_sha256": "5c9c7bf57fdc19c04884c293f44b78400b18a9657f9e5a41ef8758248565e040",
+  "changes": [
+    "CPU device selection",
+    "optional native thread executor (original ignores native extension)",
+    "validate exactly five documented additive summary fields before comparing every original field"
+  ],
+  "strict_failure_evidence_preserved": "../cpu-expanded-20261204/batch-direct-2, batch-direct-4, batch-dry-2"
+}

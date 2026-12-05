@@ -1,0 +1,23 @@
+{
+  "batch": {
+    "motion_folder": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/batch-legacy-direct-4/inputs",
+    "output_root": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/thread-4/output",
+    "temp_config_root": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/independent-matrix/thread-4/configs",
+    "workers": 4,
+    "retarget_cpu_threads": 1,
+    "retarget_gpus": "cpu",
+    "progress_bars": false,
+    "execution_architecture": "independent",
+    "cpu_executor": "thread",
+    "reference_source_cache": false,
+    "skip_existing": false,
+    "normal_jacobian_backend": "cpu"
+  },
+  "retarget": {
+    "decoupled_source_preprocess": false,
+    "stream_chunk_frames": 5
+  },
+  "motion": {
+    "max_frames": 0
+  }
+}

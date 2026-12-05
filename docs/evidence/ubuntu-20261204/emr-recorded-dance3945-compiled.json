@@ -1,0 +1,8 @@
+{
+  "frames": 3945,
+  "different": 105057,
+  "different_frames": 3945,
+  "max_abs": 5.10702591327572e-14,
+  "context": "native actual-context target FMA correction vs original recorded full retarget",
+  "accepted": false
+}

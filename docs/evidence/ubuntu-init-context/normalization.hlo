@@ -1,0 +1,34 @@
+%fused_computation.549 (param_0.1204: f64[1,4], param_1.963: f64[1], param_2.986: f64[1]) -> f64[1,4] {
+  %param_0.1204 = f64[1,4]{1,0} parameter(0)
+  %param_2.986 = f64[1]{0} parameter(2)
+  %bitcast.4049 = f64[] bitcast(%param_2.986), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/jit(norm)/sqrt"}
+  %param_1.963 = f64[1]{0} parameter(1)
+  %bitcast.4048 = f64[] bitcast(%param_1.963), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/jit(norm)/sqrt"}
+  %multiply.903 = f64[] multiply(%bitcast.4049, %bitcast.4048)
+  %broadcast.14856 = f64[1,4]{1,0} broadcast(%multiply.903), dimensions={}, metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/div" stack_frame_id=142}
+  ROOT %div.1671 = f64[1,4]{1,0} divide(%param_0.1204, %broadcast.14856), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/div" stack_frame_id=381}
+}
+
+%fused_computation.550 (param_0.1208: f64[1,4]) -> f64[1] {
+  %param_0.1208 = f64[1,4]{1,0} parameter(0)
+  %mul.22600 = f64[1,4]{1,0} multiply(%param_0.1208, %param_0.1208), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/jit(norm)/mul"}
+  %constant.35403 = f64[] constant(0), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))"}
+  %reduce_sum.1212 = f64[1]{0} reduce(%mul.22600, %constant.35403), dimensions={1}, to_apply=%region_184.215.clone.1, metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/jit(norm)/reduce_sum"}
+  ROOT %sqrt.671 = f64[1]{0} sqrt(%reduce_sum.1212), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/jit(norm)/sqrt"}
+}
+
+%fused_computation.551 (param_0.1209: f64[1,4], param_1.968: f64[1]) -> f64[1,4] {
+  %param_0.1209 = f64[1,4]{1,0} parameter(0)
+  %param_1.968 = f64[1]{0} parameter(1)
+  %bitcast.4050 = f64[] bitcast(%param_1.968), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/jit(norm)/sqrt"}
+  %div.1673 = f64[1,4]{1,0} broadcast(%bitcast.4050), dimensions={}, metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/div" stack_frame_id=142}
+  ROOT %div.1672 = f64[1,4]{1,0} divide(%param_0.1209, %div.1673), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/div" stack_frame_id=142}
+}
+
+%fused_computation.552 (param_0.1212: f64[1,4]) -> f64[1] {
+  %param_0.1212 = f64[1,4]{1,0} parameter(0)
+  %mul.22601 = f64[1,4]{1,0} multiply(%param_0.1212, %param_0.1212), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/jit(norm)/mul"}
+  %constant.35404 = f64[] constant(0), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))"}
+  %reduce_sum.1213 = f64[1]{0} reduce(%mul.22601, %constant.35404), dimensions={1}, to_apply=%region_184.215, metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/jit(norm)/reduce_sum"}
+  ROOT %sqrt.672 = f64[1]{0} sqrt(%reduce_sum.1213), metadata={op_name="jit(batched)/vmap(jit(retarget_clip))/while/body/jit(norm)/sqrt"}
+}

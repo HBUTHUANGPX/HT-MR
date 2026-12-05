@@ -1,0 +1,10 @@
+{
+  "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/base_body_lod1.obj",
+  "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/base_body_lod1.obj?download=true",
+  "expected_bytes": 2277452,
+  "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+  "verified": true,
+  "bytes": 2277452,
+  "sha256": "e8bbb3f3681d76737635c10a9e6f6a058ad3d9be5a75547f84a578cea572e916",
+  "git_blob_sha1": "7c0cc19ef4497f5cdba12c80ac1fd41902dbad04"
+}

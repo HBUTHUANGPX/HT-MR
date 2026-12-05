@@ -10,6 +10,6 @@ ConstraintRows joint_limits(const Eigen::VectorXd&q,const Eigen::VectorXd&lo,con
  const auto rows=up.size()+down.size();if(!rows)throw std::invalid_argument("JointLimits requires rows");
  ConstraintRows r{Eigen::MatrixXd::Zero(rows,n+floating),Eigen::VectorXd(rows),Eigen::VectorXd::Constant(rows,penalty)};int i=0;
  for(auto j:up){r.G(i,j+floating)=1.;r.h[i++]=std::min(vmax[j],gain*(hi[j]-q[j]));}
- for(auto j:down){r.G(i,j+floating)=-1.;r.h[i++]=-std::max(vmin[j],gain*(lo[j]-q[j]));}return r;
+ for(auto j:down){r.G.row(i).tail(n).setConstant(-0.);r.G(i,j+floating)=-1.;r.h[i++]=-std::max(vmin[j],gain*(lo[j]-q[j]));}return r;
 }
 }

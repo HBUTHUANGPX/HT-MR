@@ -1,0 +1,8 @@
+Portions of native/emr/src/math.cpp (xla_exp) are derived from OpenXLA:
+Copyright 2025 The OpenXLA Authors.
+https://github.com/openxla/xla/blob/3cc8846c10052cc1c32c4db87866eac4e4cdbccd/xla/codegen/intrinsic/exp.cc
+https://github.com/openxla/xla/blob/3cc8846c10052cc1c32c4db87866eac4e4cdbccd/xla/codegen/intrinsic/ldexp.cc
+Licensed under the Apache License, Version 2.0; see OpenXLA-LICENSE.txt.
+Modified for HT-MR: scalar C++ implementation with explicit std::fma, bit-built
+power-of-two factors, and explicit exceptional-value handling, matching the
+Linux x86-64 JAX 0.9.1 emitted arithmetic used by the regression oracle.

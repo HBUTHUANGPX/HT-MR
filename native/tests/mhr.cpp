@@ -1,12 +1,12 @@
 #include "umr/mhr.hpp"
 #include "umr/smplx.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 #include <fstream>
 #include <torch/csrc/jit/runtime/graph_executor.h>
 int main(int argc, char **argv) {
   if (argc != 5)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   if (std::getenv("UMR_MHR_DIAGNOSTIC_DETERMINISTIC"))
     at::globalContext().setDeterministicAlgorithms(true, false);
   umr::MhrModel model(argv[1], at::Device(argv[2]));

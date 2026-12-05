@@ -1,0 +1,10 @@
+{
+  "id": "multipleActions1_subject4",
+  "frames": 4587,
+  "stage": "convert",
+  "exact": true,
+  "fields": 5,
+  "raw_sha256": "f73d503584c1ba1566d85d2ca91f854d9278e9c4865fe697e69d0def3db223cb",
+  "native_motion_file_sha256": "32ef15bd64eea11270963905dd54f4378ac1bc44584b4bee2bbe79c62212e262",
+  "historical_motion_file_sha256": "6d6b3a131ba98a555a61ff7f2055ba0ea6a0f29a9e1ee1da953adc7a92f328e0"
+}

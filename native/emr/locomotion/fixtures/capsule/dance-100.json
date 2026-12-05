@@ -1,0 +1,8 @@
+{
+  "source": "100 uniformly sampled original dance3945 q",
+  "poses": 100,
+  "values_per_pose": 1697,
+  "oracle": "EMR 67ad41c; Frax f5e87ab; JAX 0.9.1; original jit distances(tf), original jit rows(q,{}) unchanged outputs",
+  "sha256": "d20555fe7505bc16d7d101f94987a878d08bfe7914b829a02bd3a1fb2f69e2ff",
+  "bytes": 1410851
+}

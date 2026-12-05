@@ -1,0 +1,10 @@
+{
+  "id": "ground1_subject1",
+  "frames": 4742,
+  "stage": "convert",
+  "exact": true,
+  "fields": 5,
+  "raw_sha256": "74125060069440a0c038a1404ca685ace42735c77dfd31526b556f4a3c3ded4e",
+  "native_motion_file_sha256": "c310cdb4b77ff22d20d252640954cef9202a614bb71e894618a58b1383763e79",
+  "historical_motion_file_sha256": "ad584b62df87fb93b98f2d710c5e5fff9238e34801f1f659148a23f99b10d232"
+}

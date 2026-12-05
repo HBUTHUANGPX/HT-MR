@@ -1,0 +1,37 @@
+[
+  {
+    "original": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_soma_procedural.py",
+    "original_sha256": "f1eed60f6ddc32fedf84fc5ae46e1300f72005598bc03eb9b8ca54ae3d4c014b",
+    "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_soma_procedural_cpu.py",
+    "adapted_sha256": "1af5481373cef97bb2794100519c4470286e03dc6b8b5f41fc277454b239e711",
+    "change": "CPU device loop only; no deterministic override"
+  },
+  {
+    "original": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_soma_skinning.py",
+    "original_sha256": "458f4ec7a9350ff7fdedac624c372ccfc7c52d969d099fcda2f7854de7ecb95a",
+    "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_soma_skinning_cpu.py",
+    "adapted_sha256": "6bbf6662cf659e7560cf457d56555d548cf3720433f75693b3540b68bd45e3a5",
+    "change": "CPU device loop only; no deterministic override"
+  },
+  {
+    "original": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_soma_regressor.py",
+    "original_sha256": "1c14b1f71c9508fecaa7b3dbedcc0581e5b214fae7c237b1d6393e8a5d2e08d8",
+    "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_soma_regressor_cpu.py",
+    "adapted_sha256": "1b2468c4fb09640ec179d4e90b24feef183d54e3b2974e2a81009dd00eb0de46",
+    "change": "CPU device loop only; no deterministic override"
+  },
+  {
+    "original": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_mhr_model.py",
+    "original_sha256": "14ac7b80c3463e81d66a1e49a46f41f3bca7d2fd976504fa64deed9c7820d2f6",
+    "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_mhr_model_cpu.py",
+    "adapted_sha256": "debe773511efbf3381db952e255a5abd42616d35252cca163a91a9e3227b0481",
+    "change": "CPU device loop only; no deterministic override"
+  },
+  {
+    "original": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_mhr_identity.py",
+    "original_sha256": "c045b4103ad17f2b44ecfe28f48845e8c9504baf8eb8af4570d28c9b9671a737",
+    "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_mhr_identity_cpu.py",
+    "adapted_sha256": "df076a633437acaefec4475d9de5e0f6dc676506020d50ac18ac25c2f325cfa8",
+    "change": "CPU device loop only; no deterministic override"
+  }
+]

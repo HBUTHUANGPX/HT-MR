@@ -1,0 +1,90 @@
+[
+  {
+    "backend": "cpp",
+    "label": "reference",
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/legacy_oracle.py",
+      "--run",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/local_regions/retarget.py",
+      "--config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/config.json",
+      "--prepared",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/piplus_prepared",
+      "--audit-dir",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/audit_cpp_reference",
+      "--backend",
+      "cpp"
+    ],
+    "executable": "/home/ubuntu/anaconda3/bin/python3.12",
+    "executable_sha256": "5476d1ed41cbe1890054d655290449af7a7b7ea885da96495c3ee56e29e20e07"
+  },
+  {
+    "backend": "cpp",
+    "label": "native",
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+      "retarget-accelerated",
+      "--root",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+      "--backend",
+      "cpp",
+      "--",
+      "--config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/config.json",
+      "--out",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/result.npz",
+      "--local-region-prepared",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/piplus_prepared",
+      "--local-region-audit-dir",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/audit_cpp_native"
+    ],
+    "executable": "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+    "executable_sha256": "17679c6983247aa4e72434852e1646db98bc40d2538c20d1c863bacf0934797a"
+  },
+  {
+    "backend": "cpp_core",
+    "label": "reference",
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/legacy_oracle.py",
+      "--run",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/local_regions/retarget.py",
+      "--config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/config.json",
+      "--prepared",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/piplus_prepared",
+      "--audit-dir",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/audit_cpp_core_reference",
+      "--backend",
+      "cpp_core"
+    ],
+    "executable": "/home/ubuntu/anaconda3/bin/python3.12",
+    "executable_sha256": "5476d1ed41cbe1890054d655290449af7a7b7ea885da96495c3ee56e29e20e07"
+  },
+  {
+    "backend": "cpp_core",
+    "label": "native",
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+      "retarget-accelerated",
+      "--root",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+      "--backend",
+      "cpp_core",
+      "--",
+      "--config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/config.json",
+      "--out",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/result.npz",
+      "--local-region-prepared",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/piplus_prepared",
+      "--local-region-audit-dir",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/backends-piplus/audit_cpp_core_native"
+    ],
+    "executable": "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+    "executable_sha256": "17679c6983247aa4e72434852e1646db98bc40d2538c20d1c863bacf0934797a"
+  }
+]

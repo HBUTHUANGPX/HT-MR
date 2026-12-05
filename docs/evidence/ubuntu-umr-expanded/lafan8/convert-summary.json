@@ -1,0 +1,72 @@
+[
+  {
+    "id": "push1_subject2",
+    "frames": 3066,
+    "stage": "convert",
+    "exact": true,
+    "fields": 5,
+    "raw_sha256": "c41a108f028ba09ace1d7ba677d11ba57f0ad4bd567ecb023b1db913afeea19c",
+    "native_motion_file_sha256": "cda0930e7f761c1d1fb267336d9acb25cc28e1927ce9ac3de5ecade9612dbc26",
+    "historical_motion_file_sha256": "3b0c76b5d90f5df22151bb6c02ee85ad2f0b7a549f51c9e7a1b16be26f284893"
+  },
+  {
+    "id": "fallAndGetUp3_subject1",
+    "frames": 3066,
+    "stage": "convert",
+    "exact": true,
+    "fields": 5,
+    "raw_sha256": "4a67afdd0ae0aaa1034a59b327fe558a6c8381939a7ac4afca324f4913ba0128",
+    "native_motion_file_sha256": "c007c86170cb16e20ce7ca94ceec9250cc1eaae4628df86196ea9ce8606167bb",
+    "historical_motion_file_sha256": "7ff477c34b719c4fab6d3ecf8de52af10fab322d674ff754454a8901270fefaa"
+  },
+  {
+    "id": "multipleActions1_subject4",
+    "frames": 4587,
+    "stage": "convert",
+    "exact": true,
+    "fields": 5,
+    "raw_sha256": "f73d503584c1ba1566d85d2ca91f854d9278e9c4865fe697e69d0def3db223cb",
+    "native_motion_file_sha256": "32ef15bd64eea11270963905dd54f4378ac1bc44584b4bee2bbe79c62212e262",
+    "historical_motion_file_sha256": "6d6b3a131ba98a555a61ff7f2055ba0ea6a0f29a9e1ee1da953adc7a92f328e0"
+  },
+  {
+    "id": "ground1_subject1",
+    "frames": 4742,
+    "stage": "convert",
+    "exact": true,
+    "fields": 5,
+    "raw_sha256": "74125060069440a0c038a1404ca685ace42735c77dfd31526b556f4a3c3ded4e",
+    "native_motion_file_sha256": "c310cdb4b77ff22d20d252640954cef9202a614bb71e894618a58b1383763e79",
+    "historical_motion_file_sha256": "ad584b62df87fb93b98f2d710c5e5fff9238e34801f1f659148a23f99b10d232"
+  },
+  {
+    "id": "walk4_subject1",
+    "frames": 4918,
+    "stage": "convert",
+    "exact": true,
+    "fields": 5,
+    "raw_sha256": "900a3b7806b6436d99b7725cef095c82418ee8521c7f1893530d173e21ab9900",
+    "native_motion_file_sha256": "ab3336639eb986e4fcd8e51ea0e0691ea0962bbff7433ad655191636048c6ddb",
+    "historical_motion_file_sha256": "da77ba4d025138ef873fc7ee146c92a9e19945972a8f1ba2edbc76ec72ca0f7d"
+  },
+  {
+    "id": "run1_subject2",
+    "frames": 7135,
+    "stage": "convert",
+    "exact": true,
+    "fields": 5,
+    "raw_sha256": "823dbe4f386a8c4a471999381a16cd0bc4d93a39907098442ccda886dcec9c95",
+    "native_motion_file_sha256": "4f13b89360f17dacb07f659c8f8fc379eb008ace87c12ffc90bcaebd43a46216",
+    "historical_motion_file_sha256": "a23ae43b75aa92cfcc16a4af470e720ca7d98de065bbbf53abd4b75c81ce079d"
+  },
+  {
+    "id": "jumps1_subject2",
+    "frames": 7334,
+    "stage": "convert",
+    "exact": true,
+    "fields": 5,
+    "raw_sha256": "e059d1449b83de0897c7379237bb5f92d67ce4f74fa39dcd56929547b4d49ea0",
+    "native_motion_file_sha256": "2f16c1210b98e65714bd58c2b088fd1a6e168157d2756ac829e6e8fbaffe508d",
+    "historical_motion_file_sha256": "13558516a73cdd76314b3751d6573707ccd5c534fbe390fa5cff657670120a73"
+  }
+]

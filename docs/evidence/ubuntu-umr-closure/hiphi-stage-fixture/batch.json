@@ -1,0 +1,1 @@
+{"batch": {"data_root": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/hiphi-stage-fixture", "output_root": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/hiphi-stage-fixture/out", "workers": 2, "object_workers": 2, "retarget_gpus": "cpu", "progress_bars": false}, "retarget": {"stream_chunk_frames": 7}}

@@ -2,6 +2,7 @@
 #define _GNU_SOURCE
 #endif
 #include "umr/process.hpp"
+#include "umr/runtime_library.hpp"
 #include "umr/value.hpp"
 #include <array>
 #include <cerrno>
@@ -20,8 +21,9 @@
 extern char **environ;
 namespace umr {
 std::filesystem::path native_ffmpeg() {
-  if (auto configured = std::getenv("IMAGEIO_FFMPEG_EXE");
-      configured && *configured)
+  if (htmr::runtime::configured("executable/ffmpeg"))
+    return htmr::runtime::library("executable/ffmpeg", "IMAGEIO_FFMPEG_EXE");
+  if (auto configured = std::getenv("IMAGEIO_FFMPEG_EXE"); configured && *configured)
     return configured;
   auto bundled =
       std::filesystem::path(native_executable()).parent_path() / "ffmpeg";

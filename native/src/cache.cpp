@@ -9,8 +9,8 @@
 #include <iomanip>
 #include <limits>
 #include <map>
-#include <minizip/unzip.h>
-#include <minizip/zip.h>
+#include <unzip.h>
+#include <zip.h>
 #include <regex>
 #include <sstream>
 #include <sys/random.h>

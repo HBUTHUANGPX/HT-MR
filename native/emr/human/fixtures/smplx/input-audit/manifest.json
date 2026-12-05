@@ -1,0 +1,1983 @@
+[
+  {
+    "name": "dtype_u1",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_u1.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_u2",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_u2.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_beu2",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_beu2.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_u4",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_u4.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_beu4",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_beu4.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_u8",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_u8.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_beu8",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_beu8.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_i1",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_i1.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_bei2",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_bei2.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_bei4",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_bei4.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_bei8",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_bei8.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_f2",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_f2.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_bef2",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_bef2.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_f4",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_f4.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_bef4",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_bef4.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_bef8",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_bef8.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "dtype_bool",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "dtype_bool.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "uint64_round",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "uint64_round.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fortran",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fortran.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "flat55",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "flat55.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "odd55",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "odd55.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "flat52",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "flat52.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "full52",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "full52.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "split_True",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "split_True.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "split_False",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "split_False.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "root_vector",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "root_vector.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "root_column",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "root_column.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "root_rank3",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "could not broadcast input array from shape (2,1,3) into shape (2,3)"
+  },
+  {
+    "name": "root_badvector",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "could not broadcast input array from shape (2,) into shape (2,3)"
+  },
+  {
+    "name": "betas_empty",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "betas_empty.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "betas_scalar",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "betas_scalar.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "betas_matrix",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "betas_matrix.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "betas_long",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "betas_long.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_bytes",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_bytes.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_one",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_one.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_multi",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_multi.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_empty",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_empty.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_bool",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_bool.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_integer",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_integer.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "output_up_bytes",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "output_up_bytes.npz: up axis \"np.bytes_(b'z')\"; only z-up files are supported"
+  },
+  {
+    "name": "output_up_one",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "output_up_one.npz: up axis \"['z']\"; only z-up files are supported"
+  },
+  {
+    "name": "output_up_multi",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "output_up_multi.npz: up axis \"['MALE' 'Female']\"; only z-up files are supported"
+  },
+  {
+    "name": "output_up_empty",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "output_up_empty.npz: up axis '[]'; only z-up files are supported"
+  },
+  {
+    "name": "output_up_bool",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "output_up_bool.npz: up axis 'True'; only z-up files are supported"
+  },
+  {
+    "name": "output_up_integer",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "output_up_integer.npz: up axis '7'; only z-up files are supported"
+  },
+  {
+    "name": "source_file_bytes",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "source_file_bytes.npz",
+      "source_root": "unknown",
+      "converted_from": "np.bytes_(b'a.bvh')"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "source_file_one",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "source_file_one.npz",
+      "source_root": "unknown",
+      "converted_from": "['MALE']"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "source_file_multi",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "source_file_multi.npz",
+      "source_root": "unknown",
+      "converted_from": "['MALE' 'Female']"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "source_file_empty",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "source_file_empty.npz",
+      "source_root": "unknown",
+      "converted_from": "[]"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "source_file_bool",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "source_file_bool.npz",
+      "source_root": "unknown",
+      "converted_from": "True"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "source_file_integer",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "source_file_integer.npz",
+      "source_root": "unknown",
+      "converted_from": "7"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "converter_bytes",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "converter_bytes.npz",
+      "source_root": "unknown",
+      "converter": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "converter_one",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "converter_one.npz",
+      "source_root": "unknown",
+      "converter": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "converter_multi",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "converter_multi.npz",
+      "source_root": "unknown",
+      "converter": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "converter_empty",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "AttributeError",
+    "message": "'list' object has no attribute 'get'"
+  },
+  {
+    "name": "converter_bool",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "converter_bool.npz",
+      "source_root": "unknown",
+      "converter": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "converter_integer",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "AttributeError",
+    "message": "'int' object has no attribute 'get'"
+  },
+  {
+    "name": "gender_upper",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_upper.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_be_unicode",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_be_unicode.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "source_quotes",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "source_quotes.npz",
+      "source_root": "unknown",
+      "converted_from": "np.bytes_(b'a\\'\"\\\\\\n\\xff')"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_string",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_string.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_bytes",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_bytes.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_bool",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_bool.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_one",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "TypeError",
+    "message": "only 0-dimensional arrays can be converted to Python scalars"
+  },
+  {
+    "name": "fps_matrix",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "TypeError",
+    "message": "only 0-dimensional arrays can be converted to Python scalars"
+  },
+  {
+    "name": "fps_empty",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "TypeError",
+    "message": "only 0-dimensional arrays can be converted to Python scalars"
+  },
+  {
+    "name": "fps_multi",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "TypeError",
+    "message": "only 0-dimensional arrays can be converted to Python scalars"
+  },
+  {
+    "name": "fps_bad",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "could not convert string to float: 'false'"
+  },
+  {
+    "name": "fps_nan",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_nan.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_infinity",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_infinity.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_negative",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_negative.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_zero",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_zero.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_precedence",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_precedence.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "mocap",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "mocap.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "hand_true_string",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "hand_true_string.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "hand_empty_string",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "hand_empty_string.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "hand_bytes",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "hand_bytes.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "hand_empty_bytes",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "hand_empty_bytes.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "hand_one",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "hand_one.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "hand_matrix",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "hand_matrix.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "hand_empty",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "The truth value of an empty array is ambiguous. Use `array.size > 0` to check that an array is not empty."
+  },
+  {
+    "name": "hand_multi",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+  },
+  {
+    "name": "hand_nan",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "hand_nan.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "override_invalid_hand",
+    "override": false,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "override_invalid_hand.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "override_true",
+    "override": true,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "override_true.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "ground_string",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.25,
+      "source": "ground_string.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "ground_one",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "TypeError",
+    "message": "only 0-dimensional arrays can be converted to Python scalars"
+  },
+  {
+    "name": "ground_multi",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "TypeError",
+    "message": "only 0-dimensional arrays can be converted to Python scalars"
+  },
+  {
+    "name": "converter_json_object",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "converter_json_object.npz",
+      "source_root": "unknown",
+      "converter": {
+        "name": "x",
+        "v": [
+          1,
+          true
+        ]
+      }
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "converter_json_missing",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "converter_json_missing.npz",
+      "source_root": "unknown",
+      "converter": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "converter_json_null",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "AttributeError",
+    "message": "'NoneType' object has no attribute 'get'"
+  },
+  {
+    "name": "converter_json_array",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "AttributeError",
+    "message": "'list' object has no attribute 'get'"
+  },
+  {
+    "name": "converter_json_number",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "AttributeError",
+    "message": "'int' object has no attribute 'get'"
+  },
+  {
+    "name": "converter_json_string",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "AttributeError",
+    "message": "'str' object has no attribute 'get'"
+  },
+  {
+    "name": "converter_json_bad",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "converter_json_bad.npz",
+      "source_root": "unknown",
+      "converter": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "poses_badjoints",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "poses_badjoints.npz: 54 pose joints, expected 55 (SMPL-X) or 52 (SMPL-H)"
+  },
+  {
+    "name": "poses_zero",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "cannot reshape array of size 0 into shape (0,newaxis,3)"
+  },
+  {
+    "name": "poses_scalar",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "TypeError",
+    "message": "len() of unsized object"
+  },
+  {
+    "name": "poses_badtotal",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "cannot reshape array of size 328 into shape (2,newaxis,3)"
+  },
+  {
+    "name": "missing_pose",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "KeyError",
+    "message": "\"missing_pose.npz: neither 'poses' nor 'root_orient' + 'pose_body'\""
+  },
+  {
+    "name": "missing_trans",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "KeyError",
+    "message": "'trans'"
+  },
+  {
+    "name": "bad_trans",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "trans has 3 frames, poses 2"
+  },
+  {
+    "name": "trans_flat",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "trans_flat.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "trans_transposed_shape",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "trans_transposed_shape.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "empty_split",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "empty_split.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "ignored_template_expression",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "ignored_template_expression.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "source_data_root",
+    "override": null,
+    "data_root": true,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "source_data_root.npz",
+      "source_root": "data"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "unsupported_complex",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": true,
+    "native_rejection": "ValueError",
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "unsupported_complex.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "unsupported_numeric_strings",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": true,
+    "native_rejection": "ValueError",
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "unsupported_numeric_strings.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_extra_hex",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "could not convert string to float: '0x1p2'"
+  },
+  {
+    "name": "fps_extra_underscore",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_extra_underscore.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_extra_badunderscore",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "could not convert string to float: '6__0'"
+  },
+  {
+    "name": "fps_extra_space",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fps_extra_space.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fps_extra_trail",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "could not convert string to float: '60fps'"
+  },
+  {
+    "name": "gender_scalar_million",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_scalar_million.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_scalar_tiny",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_scalar_tiny.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_scalar_tinier",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_scalar_tinier.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_scalar_large",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_scalar_large.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_scalar_negative_zero",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_scalar_negative_zero.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_scalar_f32",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_scalar_f32.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "gender_scalar_u64",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "gender_scalar_u64.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "precedence_up_trans",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "precedence_up_trans.npz: up axis 'y'; only z-up files are supported"
+  },
+  {
+    "name": "precedence_fps_trans",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "TypeError",
+    "message": "only 0-dimensional arrays can be converted to Python scalars"
+  },
+  {
+    "name": "precedence_converter_trans_shape",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "AttributeError",
+    "message": "'NoneType' object has no attribute 'get'"
+  },
+  {
+    "name": "precedence_offset_hand",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "TypeError",
+    "message": "only 0-dimensional arrays can be converted to Python scalars"
+  },
+  {
+    "name": "precedence_root_body_missing",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "KeyError",
+    "message": "\"precedence_root_body_missing.npz: neither 'poses' nor 'root_orient' + 'pose_body'\""
+  },
+  {
+    "name": "hand_multi_unicode",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+  },
+  {
+    "name": "hand_one_unicode",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "hand_one_unicode.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "ignored_template_zero_expression",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "ignored_template_zero_expression.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "ignored_template_wrong_rank_expression",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "ignored_template_wrong_rank_expression.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "unsigned_split",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "unsigned_split.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "fortran_split",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "fortran_split.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "one_frame_broadcast",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "one_frame_broadcast.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "bad_hand_shape",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "cannot reshape array of size 178 into shape (2,30,3)"
+  },
+  {
+    "name": "bad_body_shape",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "reject",
+    "category": "ValueError",
+    "message": "cannot reshape array of size 124 into shape (2,21,3)"
+  },
+  {
+    "name": "poses_precedence",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": false,
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "poses_precedence.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "unsupported_numeric_metadata_array",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": true,
+    "native_rejection": "NotImplementedError",
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "unsupported_numeric_metadata_array.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "unsupported_half_metadata",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": true,
+    "native_rejection": "NotImplementedError",
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "unsupported_half_metadata.npz",
+      "source_root": "unknown"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "unsupported_wrapped_metadata",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": true,
+    "native_rejection": "NotImplementedError",
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "unsupported_wrapped_metadata.npz",
+      "source_root": "unknown",
+      "converted_from": "['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'\n 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb']"
+    },
+    "template": false,
+    "expression": false
+  },
+  {
+    "name": "unsupported_matrix_metadata",
+    "override": null,
+    "data_root": false,
+    "strict_unsupported": true,
+    "native_rejection": "NotImplementedError",
+    "outcome": "accept",
+    "meta": {
+      "format": "amass_npz",
+      "ground": "data",
+      "ground_offset_z": 0.0,
+      "source": "unsupported_matrix_metadata.npz",
+      "source_root": "unknown",
+      "converted_from": "[['a']]"
+    },
+    "template": false,
+    "expression": false
+  }
+]

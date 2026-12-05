@@ -1,0 +1,116 @@
+{
+  "P": {
+    "values": 1225,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "c": {
+    "values": 35,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "G": {
+    "values": 13020,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "h": {
+    "values": 372,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "cost": {
+    "values": 1,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "FrameTask.J": {
+    "values": 2940,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "FrameTask.desired": {
+    "values": 84,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "FrameTask.weight": {
+    "values": 84,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "NoSlipTask.J": {
+    "values": 2380,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "NoSlipTask.desired": {
+    "values": 68,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "NoSlipTask.weight": {
+    "values": 68,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "preprocess_first_jit.frame_pos": {
+    "values": 42,
+    "different": 1,
+    "numeric_different": 1,
+    "max_abs": 1.1102230246251565e-16,
+    "first": [
+      2
+    ]
+  },
+  "preprocess_first_jit.frame_rmat": {
+    "values": 126,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "preprocess_first_jit.contact": {
+    "values": 2,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "preprocess_first_jit.root_vel": {
+    "values": 3,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  },
+  "clip_params": {
+    "values": 6,
+    "different": 0,
+    "numeric_different": 0,
+    "max_abs": 0.0,
+    "first": []
+  }
+}

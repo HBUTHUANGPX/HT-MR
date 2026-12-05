@@ -1,0 +1,481 @@
+[  0%] Built target common
+[  1%] Built target umr-pillow-zlib
+[  2%] Built target umr-view-scene
+[  3%] Built target umr-three-math
+[  4%] Built target elastiqp_c
+[  5%] Built target umr-test-gpu-coordinator-host
+[  6%] Built target umr-viser-tasks
+[  7%] Built target umr-config
+[  7%] Built target mkalias
+[  8%] Built target mkdisp
+[  8%] Built target mkrename
+[  9%] Built target mkrename_gnuabi
+[ 10%] Built target arraymap
+[ 10%] Built target addSuffix
+[ 10%] Built target mkmasked_gnuabi
+[ 10%] Built target htmr-emr-qp-eigen334
+[ 10%] Built target umr-coacd
+[ 10%] Built target umr-test-view-scene
+[ 10%] Built target umr-robot-xml
+[ 11%] Built target htmr-emr-config
+[ 12%] Built target htmr-emr-dexterous-geometry
+[ 12%] Built target htmr-emr-kinematics
+[ 14%] Built target umr-storage
+[ 14%] Built target umr-process
+[ 15%] Built target umr-view-workflow
+[ 15%] Built target umr-view-ui-state
+[ 16%] Built target umr-test-view-source-path
+[ 17%] Built target umr-test-view-object-xml
+[ 17%] Built target umr-test-view-all-scene
+[ 17%] Built target umr-view-ui-panel
+[ 18%] Built target umr-viser-wire
+[ 18%] Built target umr-viser-capsule
+[ 18%] Built target umr-viser-playback
+[ 18%] Built target umr-viser-bootstrap
+[ 18%] Built target umr-viser-image
+[ 18%] Built target umr-viser-gui
+[ 18%] Built target umr-viser-result-scan
+[ 19%] Built target umr-test-viser-tasks
+[ 20%] Built target umr-viser-network
+[ 21%] Built target umr-character-arguments
+[ 21%] Built target elastiqp-test-solvers
+[ 22%] Built target elastiqp-test-das
+[ 22%] Built target elastiqp-test-ipm
+[ 22%] Built target elastiqp-test-das_alloc
+[ 23%] Built target elastiqp-test-pdal
+[ 23%] Built target elastiqp-test-bcl_creep
+[ 24%] Built target elastiqp-test-gap_creep
+[ 24%] Built target elastiqp-test-ruiz
+[ 25%] Built target renameAVX512FNOFMA.h_generated
+[ 30%] Built target headers
+[ 30%] Built target alias_avx512f.h_generated
+[ 30%] Built target renameAVX512F.h_generated
+[ 30%] Built target elastiqp-test-c_parity
+[ 30%] Built target elastiqp-test-lp
+[ 30%] Built target renameAVX2.h_generated
+[ 30%] Built target renameAVX2128.h_generated
+[ 30%] Built target renameFMA4.h_generated
+[ 30%] Built target renameAVX.h_generated
+[ 30%] Built target renameSSE4.h_generated
+[ 31%] Built target renameSSE2.h_generated
+[ 31%] Built target renamePUREC_SCALAR.h_generated
+[ 31%] Built target renamePURECFMA_SCALAR.h_generated
+[ 31%] Built target renamedspscalar.h_generated
+[ 31%] Built target dispscalar.c_generated
+[ 31%] Built target renamedsp128.h_generated
+[ 31%] Built target dispsse.c_generated
+[ 31%] Built target renamedsp256.h_generated
+[ 31%] Built target dispavx.c_generated
+[ 31%] Built target htmr-emr-qp
+[ 31%] Built target htmr-emr-result
+[ 31%] Built target htmr-test-emr-clusters
+[ 32%] Built target htmr-emr-human
+[ 33%] Built target htmr-test-emr-bounds
+[ 33%] Built target htmr-test-emr-dexterous-schedule
+[ 33%] Built target htmr-emr-clusters-replay
+[ 33%] Built target htmr-emr-schedule-replay
+[ 33%] Built target htmr-emr-config-replay
+[ 33%] Built target htmr-emr-dexterous-cost-rows
+[ 34%] Built target htmr-test-emr-config
+[ 34%] Building CXX object native/emr/config/CMakeFiles/htmr-test-emr-hand-config.dir/test_hand.cpp.o
+[ 34%] Building CXX object native/emr/kinematics/CMakeFiles/htmr-test-emr-kinematics.dir/test_robot.cpp.o
+[ 34%] Building CXX object native/emr/kinematics/CMakeFiles/htmr-emr-kinematics-replay.dir/replay.cpp.o
+[ 35%] Building CXX object native/emr/kinematics/CMakeFiles/htmr-test-emr-kinematics-reference.dir/test_reference.cpp.o
+[ 35%] Building CXX object native/CMakeFiles/umr-native.dir/src/main.cpp.o
+[ 35%] Building CXX object native/CMakeFiles/umr-test-python-string.dir/tests/python_string.cpp.o
+[ 35%] Building CXX object native/CMakeFiles/umr-test-storage-generate.dir/tests/storage_generate.cpp.o
+[ 35%] Building CXX object native/CMakeFiles/umr-test-chunks.dir/tests/chunk_store.cpp.o
+[ 35%] Linking CXX executable htmr-test-emr-hand-config
+[ 35%] Built target htmr-test-emr-hand-config
+[ 35%] Building CXX object native/CMakeFiles/umr-test-unicode-scalars.dir/tests/unicode_scalars.cpp.o
+[ 36%] Linking CXX executable umr-test-storage-generate
+[ 36%] Built target umr-test-storage-generate
+[ 36%] Building CXX object native/CMakeFiles/umr-test-pickle.dir/tests/pickle.cpp.o
+[ 37%] Linking CXX executable umr-test-chunks
+[ 37%] Linking CXX executable umr-test-python-string
+[ 37%] Built target umr-test-chunks
+[ 37%] Built target umr-test-python-string
+[ 38%] Building CXX object native/CMakeFiles/umr-test-robot-xml.dir/tests/robot_xml.cpp.o
+[ 39%] Building CXX object native/CMakeFiles/umr-test-object-array.dir/tests/object_array.cpp.o
+[ 39%] Linking CXX executable umr-native
+[ 39%] Linking CXX executable htmr-emr-kinematics-replay
+[ 39%] Built target umr-native
+[ 39%] Building CXX object native/CMakeFiles/umr-test-atomic-result.dir/tests/atomic_result.cpp.o
+[ 39%] Built target htmr-emr-kinematics-replay
+[ 40%] Building CXX object native/CMakeFiles/umr-soma-reader.dir/src/soma_reader.cpp.o
+[ 40%] Linking CXX executable umr-test-unicode-scalars
+[ 40%] Linking CXX executable htmr-test-emr-kinematics-reference
+[ 40%] Built target umr-test-unicode-scalars
+[ 40%] Building CXX object native/CMakeFiles/umr-test-coacd.dir/tests/coacd.cpp.o
+[ 40%] Built target htmr-test-emr-kinematics-reference
+[ 40%] Building CXX object native/CMakeFiles/umr-fbx-document.dir/src/fbx_document.cpp.o
+[ 40%] Linking CXX executable umr-test-pickle
+[ 40%] Linking CXX executable umr-test-robot-xml
+[ 40%] Built target umr-test-pickle
+[ 40%] Building CXX object native/CMakeFiles/umr-test-three-math.dir/tests/three_math.cpp.o
+[ 40%] Built target umr-test-robot-xml
+[ 40%] Building CXX object native/CMakeFiles/umr-video.dir/src/video_writer.cpp.o
+[ 40%] Linking CXX executable umr-test-object-array
+[ 40%] Built target umr-test-object-array
+[ 40%] Building CXX object native/CMakeFiles/umr-test-view-arguments.dir/tests/view_arguments.cpp.o
+[ 40%] Linking CXX executable htmr-test-emr-kinematics
+[ 40%] Built target htmr-test-emr-kinematics
+[ 40%] Building CXX object native/CMakeFiles/umr-test-view-ui-state.dir/tests/view_ui_state.cpp.o
+[ 40%] Linking CXX executable umr-test-atomic-result
+[ 40%] Built target umr-test-atomic-result
+[ 41%] Building CXX object native/CMakeFiles/umr-test-view-ui-tick.dir/tests/view_ui_tick.cpp.o
+[ 41%] Linking CXX executable umr-test-coacd
+[ 41%] Built target umr-test-coacd
+[ 41%] Building CXX object native/CMakeFiles/umr-test-view-ui-panel.dir/tests/view_ui_panel.cpp.o
+[ 41%] Linking CXX executable umr-test-view-arguments
+[ 41%] Built target umr-test-view-arguments
+[ 41%] Linking CXX executable umr-test-view-ui-state
+[ 41%] Building CXX object native/CMakeFiles/umr-test-viser-wire.dir/tests/viser_wire.cpp.o
+[ 41%] Linking CXX executable umr-test-three-math
+[ 41%] Built target umr-test-view-ui-state
+[ 41%] Building CXX object native/CMakeFiles/umr-viser-transport.dir/src/viser_transport.cpp.o
+[ 41%] Built target umr-test-three-math
+[ 41%] Building CXX object native/CMakeFiles/umr-test-viser-capsule.dir/tests/viser_capsule.cpp.o
+[ 41%] Linking CXX executable umr-test-view-ui-panel
+[ 41%] Linking CXX executable umr-test-view-ui-tick
+[ 41%] Built target umr-test-view-ui-panel
+[ 41%] Building CXX object native/CMakeFiles/umr-test-viser-playback.dir/tests/viser_playback.cpp.o
+[ 41%] Built target umr-test-view-ui-tick
+[ 41%] Building CXX object native/CMakeFiles/umr-viser-buffer.dir/src/viser_buffer.cpp.o
+[ 42%] Linking CXX static library libumr-fbx-document.a
+[ 42%] Linking CXX executable umr-test-viser-capsule
+[ 42%] Built target umr-fbx-document
+[ 42%] Building CXX object native/CMakeFiles/umr-test-viser-bootstrap.dir/tests/viser_bootstrap.cpp.o
+[ 42%] Linking CXX executable umr-test-viser-wire
+[ 42%] Built target umr-test-viser-capsule
+[ 42%] Building CXX object native/CMakeFiles/umr-test-viser-image.dir/tests/viser_image.cpp.o
+[ 42%] Built target umr-test-viser-wire
+[ 42%] Building CXX object native/CMakeFiles/umr-viser-png.dir/src/viser_png.cpp.o
+[ 42%] Linking CXX executable umr-test-viser-playback
+[ 42%] Built target umr-test-viser-playback
+[ 42%] Built target umr-viser-capture-protocol
+[ 42%] Built target umr-viser-render-requests
+[ 42%] Building CXX object native/CMakeFiles/umr-test-viser-result-scan.dir/tests/viser_result_scan.cpp.o
+[ 42%] Linking CXX executable umr-test-viser-bootstrap
+[ 42%] Built target umr-test-viser-bootstrap
+[ 43%] Building CXX object native/CMakeFiles/umr-test-viser-network.dir/tests/viser_network.cpp.o
+[ 44%] Linking CXX static library libumr-viser-png.a
+[ 44%] Linking CXX executable umr-test-viser-network
+[ 44%] Linking CXX executable umr-test-viser-result-scan
+[ 44%] Built target umr-viser-png
+[ 44%] Linking CXX executable umr-test-viser-image
+[ 44%] Building CXX object native/CMakeFiles/umr-test-character-arguments.dir/tests/character_arguments.cpp.o
+[ 44%] Built target umr-test-viser-network
+[ 44%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleefavx512fnofma.dir/sleefsimdsp.c.o
+[ 44%] Built target umr-test-viser-result-scan
+[ 45%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleefdetavx512fnofma.dir/sleefsimdsp.c.o
+[ 45%] Built target umr-test-viser-image
+[ 45%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleefdetavx512fnofma.dir/sleefsimddp.c.o
+[ 45%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleefavx512f.dir/sleefsimdsp.c.o
+[ 45%] Linking CXX executable umr-test-character-arguments
+[ 45%] Built target umr-test-character-arguments
+[ 45%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleefavx512fnofma.dir/sleefsimddp.c.o
+[ 46%] Linking CXX static library libumr-viser-buffer.a
+[ 46%] Built target sleefdetavx512fnofma
+[ 46%] Built target umr-viser-buffer
+[ 46%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleefdetavx512f.dir/sleefsimdsp.c.o
+[ 46%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleefdetavx512f.dir/sleefsimddp.c.o
+[ 46%] Linking CXX static library libumr-video.a
+[ 46%] Built target umr-video
+[ 46%] Built target sleefavx2
+[ 46%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleefavx512f.dir/sleefsimddp.c.o
+[ 47%] Built target sleefdetavx2
+[ 48%] Built target sleefavx2128
+[ 49%] Built target sleefdetavx2128
+[ 49%] Built target sleeffma4
+[ 49%] Built target sleefdetfma4
+[ 50%] Built target sleefavx
+[ 50%] Built target sleefdetavx
+[ 50%] Built target sleefsse4
+[ 51%] Built target sleefdetsse4
+[ 52%] Built target sleefsse2
+[ 53%] Built target sleefdetsse2
+[ 54%] Built target sleefpurec_scalar
+[ 55%] Built target sleefdetpurec_scalar
+[ 55%] Built target sleefdetavx512f
+[ 55%] Built target sleefpurecfma_scalar
+[ 55%] Built target sleefdetpurecfma_scalar
+[ 55%] Building C object native/emr/sleef/src/libm/CMakeFiles/dispscalar_obj.dir/dispscalar.c.o
+[ 56%] Built target dispsse_obj
+[ 57%] Built target dispavx_obj
+[ 57%] Built target htmr-test-emr-qp
+[ 57%] Building CXX object native/emr/solver/CMakeFiles/htmr-test-emr-qp-hand-profile.dir/test_hand_profile.cpp.o
+[ 58%] Built target htmr-emr-qp-replay
+[ 58%] Built target htmr-emr-diffik
+[ 58%] Building CXX object native/emr/io/CMakeFiles/htmr-test-emr-result.dir/test_result.cpp.o
+[ 58%] Building CXX object native/emr/io/CMakeFiles/htmr-emr-result-replay.dir/result_replay.cpp.o
+[ 59%] Built target sleefavx512fnofma
+[ 59%] Building CXX object native/emr/human/CMakeFiles/htmr-test-emr-human.dir/test_body.cpp.o
+[ 60%] Built target dispscalar_obj
+[ 61%] Building CXX object native/emr/human/CMakeFiles/htmr-emr-soma-replay.dir/soma_replay.cpp.o
+[ 61%] Built target sleefavx512f
+[ 61%] Building CXX object native/emr/human/CMakeFiles/htmr-test-emr-soma-reference.dir/test_soma_reference.cpp.o
+[ 61%] Linking CXX static library libumr-soma-reader.a
+[ 61%] Built target umr-soma-reader
+[ 61%] Building CXX object native/emr/human/CMakeFiles/htmr-test-emr-human-poses.dir/test_poses.cpp.o
+[ 62%] Linking CXX executable htmr-emr-result-replay
+[ 62%] Built target htmr-emr-result-replay
+[ 62%] Building CXX object native/emr/human/CMakeFiles/htmr-test-emr-soma-numeric.dir/test_soma_numeric.cpp.o
+[ 62%] Linking CXX executable htmr-test-emr-result
+[ 62%] Built target htmr-test-emr-result
+[ 63%] Building CXX object native/emr/human/CMakeFiles/htmr-test-emr-projection.dir/test_projection.cpp.o
+[ 64%] Linking CXX executable htmr-test-emr-human
+[ 64%] Built target htmr-test-emr-human
+[ 65%] Building CXX object native/emr/human/CMakeFiles/htmr-test-emr-smplx-params.dir/test_smplx_params.cpp.o
+[ 65%] Linking CXX executable htmr-emr-soma-replay
+[ 65%] Built target htmr-emr-soma-replay
+[ 65%] Building CXX object native/emr/human/CMakeFiles/htmr-emr-motion.dir/motion.cpp.o
+[ 66%] Linking CXX executable htmr-test-emr-soma-reference
+[ 66%] Built target htmr-test-emr-soma-reference
+[ 67%] Built target htmr-emr-dexterous-controller
+[ 67%] Built target htmr-test-emr-dexterous-cost-rows
+[ 67%] Built target htmr-test-emr-dexterous-cost-geometry
+[ 68%] Built target htmr-test-emr-dexterous-cost-reference
+[ 68%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-emr-dexterous-prepared-solver.dir/prepared_solver.cpp.o
+[ 68%] Linking CXX executable htmr-test-emr-human-poses
+[ 68%] Linking CXX executable htmr-test-emr-projection
+[ 68%] Built target htmr-test-emr-human-poses
+[ 68%] Building CXX object native/CMakeFiles/umr-test-soma-reader.dir/tests/soma_reader.cpp.o
+[ 68%] Built target htmr-test-emr-projection
+[ 68%] Building CXX object native/CMakeFiles/umr-test-fbx-document.dir/tests/fbx_document.cpp.o
+[ 68%] Linking CXX executable htmr-test-emr-soma-numeric
+[ 68%] Linking CXX static library libhtmr-emr-motion.a
+[ 68%] Built target htmr-test-emr-soma-numeric
+[ 68%] Building CXX object native/CMakeFiles/umr-nr-fbx.dir/src/nr_fbx.cpp.o
+[ 68%] Built target htmr-emr-motion
+[ 68%] Building CXX object native/CMakeFiles/umr-nr-fbx.dir/src/earcut.cpp.o
+[ 68%] Linking CXX executable umr-test-soma-reader
+[ 68%] Built target umr-test-soma-reader
+[ 69%] Building CXX object native/CMakeFiles/umr-test-video.dir/tests/video.cpp.o
+[ 69%] Linking CXX executable htmr-test-emr-smplx-params
+[ 69%] Linking CXX executable umr-test-fbx-document
+[ 69%] Built target htmr-test-emr-smplx-params
+[ 69%] Building CXX object native/CMakeFiles/umr-test-viser-buffer.dir/tests/viser_buffer.cpp.o
+[ 69%] Built target umr-test-fbx-document
+[ 69%] Building CXX object native/CMakeFiles/umr-test-viser-gui.dir/tests/viser_gui.cpp.o
+[ 69%] Building CXX object native/CMakeFiles/umr-test-viser-png.dir/tests/viser_png.cpp.o
+[ 69%] Linking CXX executable umr-test-video
+[ 69%] Built target umr-test-video
+[ 69%] Building CXX object native/CMakeFiles/umr-test-viser-capture-protocol.dir/tests/viser_capture_protocol.cpp.o
+[ 70%] Linking CXX executable umr-test-viser-png
+[ 70%] Built target umr-test-viser-png
+[ 70%] Building CXX object native/CMakeFiles/umr-test-viser-render-requests.dir/tests/viser_render_requests.cpp.o
+[ 70%] Linking CXX executable umr-test-viser-gui
+[ 70%] Built target umr-test-viser-gui
+[ 71%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleef.dir/rempitab.c.o
+[ 71%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleef.dir/sleefld.c.o
+[ 71%] Building C object native/emr/sleef/src/libm/CMakeFiles/sleef.dir/sleefqp.c.o
+[ 72%] Linking CXX executable umr-test-viser-buffer
+[ 72%] Linking CXX executable umr-test-viser-capture-protocol
+[ 72%] Built target umr-test-viser-buffer
+[ 72%] Built target umr-test-viser-capture-protocol
+[ 72%] Linking C static library ../../lib/libsleef.a
+[ 72%] Building CXX object native/emr/diffik/CMakeFiles/htmr-test-emr-assembly.dir/test_assembly.cpp.o
+[ 72%] Building CXX object native/emr/diffik/CMakeFiles/htmr-test-emr-step.dir/test_step.cpp.o
+[ 72%] Built target sleef
+[ 72%] Building CXX object native/emr/diffik/CMakeFiles/htmr-emr-assembly-replay.dir/assembly_replay.cpp.o
+[ 72%] Linking CXX executable umr-test-viser-render-requests
+[ 72%] Built target umr-test-viser-render-requests
+[ 73%] Building CXX object native/emr/diffik/CMakeFiles/htmr-emr-integrate-replay.dir/integrate_replay.cpp.o
+[ 74%] Linking CXX static library libumr-nr-fbx.a
+[ 74%] Built target umr-nr-fbx
+[ 75%] Building CXX object native/emr/diffik/CMakeFiles/htmr-test-emr-gram-reference.dir/test_gram_reference.cpp.o
+[ 76%] Linking CXX executable htmr-test-emr-qp-hand-profile
+[ 76%] Built target htmr-test-emr-qp-hand-profile
+[ 77%] Building CXX object native/emr/diffik/CMakeFiles/htmr-test-emr-vector-reference.dir/test_vector_reference.cpp.o
+[ 77%] Linking CXX static library libhtmr-emr-dexterous-prepared-solver.a
+[ 77%] Built target htmr-emr-dexterous-prepared-solver
+[ 77%] Linking CXX executable htmr-test-emr-dexterous-converge
+[ 78%] Built target htmr-test-emr-dexterous-converge
+[ 79%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-test-emr-dexterous-prepared-solver.dir/test_prepared_solver.cpp.o
+[ 79%] Linking CXX executable htmr-emr-assembly-replay
+[ 79%] Built target htmr-emr-assembly-replay
+[ 79%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-test-emr-dexterous-prepared-reference.dir/test_prepared_reference.cpp.o
+[ 79%] Linking CXX executable htmr-test-emr-assembly
+[ 79%] Built target htmr-test-emr-assembly
+[ 79%] Linking CXX executable htmr-emr-integrate-replay
+[ 79%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-emr-dexterous-hand-model.dir/hand_model.cpp.o
+[ 79%] Built target htmr-emr-integrate-replay
+[ 79%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-emr-dexterous-hand-model.dir/hand_sequence.cpp.o
+[ 79%] Linking CXX executable htmr-test-emr-step
+[ 79%] Built target htmr-test-emr-step
+[ 79%] Building CXX object native/CMakeFiles/umr-test-nr-fbx.dir/tests/nr_fbx.cpp.o
+[ 79%] Linking CXX executable umr-test-nr-fbx
+[ 79%] Built target umr-test-nr-fbx
+[ 80%] Building CXX object native/emr/CMakeFiles/htmr-emr-math.dir/src/math.cpp.o
+[ 80%] Linking CXX executable htmr-test-emr-gram-reference
+[ 80%] Built target htmr-test-emr-gram-reference
+[ 80%] Linking CXX static library libhtmr-emr-math.a
+[ 80%] Built target htmr-emr-math
+[ 80%] Building CXX object native/emr/CMakeFiles/htmr-test-emr-primitives.dir/tests/primitives.cpp.o
+[ 80%] Building CXX object native/emr/CMakeFiles/htmr-test-emr-primitives-reference.dir/tests/primitives_reference.cpp.o
+[ 80%] Linking CXX static library libumr-viser-transport.a
+[ 80%] Built target umr-viser-transport
+[ 80%] Building CXX object native/emr/CMakeFiles/htmr-emr-preprocess.dir/src/preprocess.cpp.o
+[ 80%] Linking CXX executable htmr-test-emr-primitives-reference
+[ 80%] Built target htmr-test-emr-primitives-reference
+[ 80%] Building CXX object native/CMakeFiles/umr-test-viser-transport.dir/tests/viser_transport.cpp.o
+[ 80%] Linking CXX executable htmr-test-emr-primitives
+[ 80%] Built target htmr-test-emr-primitives
+[ 81%] Building CXX object native/CMakeFiles/umr-viser-delivery.dir/src/viser_delivery.cpp.o
+[ 81%] Linking CXX static library libhtmr-emr-preprocess.a
+[ 81%] Built target htmr-emr-preprocess
+[ 81%] Building CXX object native/emr/CMakeFiles/htmr-test-emr-preprocess.dir/tests/preprocess.cpp.o
+[ 82%] Linking CXX executable htmr-test-emr-preprocess
+[ 82%] Built target htmr-test-emr-preprocess
+[ 82%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/joint_limits.cpp.o
+[ 82%] Linking CXX executable umr-test-viser-transport
+[ 82%] Built target umr-test-viser-transport
+[ 82%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/frame_task.cpp.o
+[ 82%] Linking CXX static library libumr-viser-delivery.a
+[ 82%] Built target umr-viser-delivery
+[ 82%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/smooth_step.cpp.o
+[ 82%] Linking CXX executable htmr-test-emr-vector-reference
+[ 82%] Built target htmr-test-emr-vector-reference
+[ 83%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/no_slip.cpp.o
+[ 83%] Building CXX object native/CMakeFiles/umr-test-viser-delivery.dir/tests/viser_delivery.cpp.o
+[ 84%] Linking CXX executable umr-test-viser-delivery
+[ 84%] Built target umr-test-viser-delivery
+[ 84%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/point_floor.cpp.o
+[ 84%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/targets.cpp.o
+[ 84%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/pipeline.cpp.o
+[ 84%] Linking CXX executable htmr-test-emr-dexterous-prepared-solver
+[ 84%] Built target htmr-test-emr-dexterous-prepared-solver
+[ 84%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/motion_setup.cpp.o
+[ 85%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/geometry_assets.cpp.o
+[ 85%] Linking CXX executable htmr-test-emr-dexterous-prepared-reference
+[ 85%] Built target htmr-test-emr-dexterous-prepared-reference
+[ 85%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/human_frames.cpp.o
+[ 85%] Linking CXX static library libhtmr-emr-dexterous-hand-model.a
+[ 85%] Built target htmr-emr-dexterous-hand-model
+[ 85%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/configure.cpp.o
+[ 85%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/activity.cpp.o
+[ 85%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/prepared_frames.cpp.o
+[ 85%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/scaling.cpp.o
+[ 86%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/sphere_floor.cpp.o
+[ 86%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/engine.cpp.o
+[ 86%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/link_floor.cpp.o
+[ 86%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-test-emr-dexterous-hand-model.dir/test_hand_model.cpp.o
+[ 86%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-test-emr-dexterous-hand-sequence.dir/test_hand_sequence.cpp.o
+[ 86%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-emr-hand-replay.dir/hand_replay.cpp.o
+[ 86%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/trajectory.cpp.o
+[ 86%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/contacts.cpp.o
+[ 87%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/smoothing.cpp.o
+[ 87%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/capsules.cpp.o
+[ 87%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/arms.cpp.o
+[ 87%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-locomotion-rows.dir/sphere_collision.cpp.o
+[ 88%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-test-emr-dexterous-hand-reference.dir/test_hand_reference.cpp.o
+[ 88%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-emr-dexterous-production.dir/geometry_kernels.cpp.o
+[ 89%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-emr-dexterous-production.dir/__/__/src/random.cpp.o
+[ 89%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-emr-dexterous-production.dir/__/__/src/sort.cpp.o
+[ 89%] Linking CXX executable htmr-test-emr-dexterous-hand-model
+[ 89%] Built target htmr-test-emr-dexterous-hand-model
+[ 89%] Linking CXX executable htmr-test-emr-dexterous-hand-sequence
+[ 89%] Built target htmr-test-emr-dexterous-hand-sequence
+[ 89%] Linking CXX static library libhtmr-emr-locomotion-rows.a
+[ 89%] Built target htmr-emr-locomotion-rows
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-tasks.dir/test_tasks.cpp.o
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-smooth.dir/test_smooth.cpp.o
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-frame-task-reference.dir/test_frame_task_reference.cpp.o
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-limits.dir/test_joint_limits.cpp.o
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-point-floor-reference.dir/test_point_floor_reference.cpp.o
+[ 89%] Linking CXX executable htmr-emr-hand-replay
+[ 89%] Built target htmr-emr-hand-replay
+[ 89%] Linking CXX executable htmr-test-emr-limits
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-capsule-reference.dir/test_capsule_reference.cpp.o
+[ 89%] Built target htmr-test-emr-limits
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-geometry.dir/test_geometry.cpp.o
+[ 89%] Linking CXX executable htmr-test-emr-point-floor-reference
+[ 89%] Built target htmr-test-emr-point-floor-reference
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-trajectory.dir/test_trajectory.cpp.o
+[ 89%] Linking CXX executable htmr-test-emr-geometry
+[ 89%] Built target htmr-test-emr-geometry
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-contacts.dir/test_contacts.cpp.o
+[ 89%] Linking CXX executable htmr-test-emr-capsule-reference
+[ 89%] Built target htmr-test-emr-capsule-reference
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-smoothing.dir/test_smoothing.cpp.o
+[ 89%] Linking CXX executable htmr-test-emr-contacts
+[ 89%] Built target htmr-test-emr-contacts
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-arms.dir/test_arms.cpp.o
+[ 89%] Linking CXX executable htmr-test-emr-smoothing
+[ 89%] Built target htmr-test-emr-smoothing
+[ 89%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-link-floor.dir/test_link_floor.cpp.o
+[ 89%] Linking CXX executable htmr-test-emr-arms
+[ 89%] Built target htmr-test-emr-arms
+[ 90%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-link-floor-replay.dir/link_floor_replay.cpp.o
+[ 91%] Linking CXX executable htmr-test-emr-link-floor
+[ 91%] Built target htmr-test-emr-link-floor
+[ 91%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-engine.dir/test_engine.cpp.o
+[ 91%] Linking CXX executable htmr-emr-link-floor-replay
+[ 91%] Built target htmr-emr-link-floor-replay
+[ 91%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-scaling.dir/test_scaling.cpp.o
+[ 91%] Linking CXX executable htmr-test-emr-dexterous-hand-reference
+[ 91%] Built target htmr-test-emr-dexterous-hand-reference
+[ 91%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-prepared-frames.dir/test_prepared_frames.cpp.o
+[ 91%] Linking CXX executable htmr-test-emr-scaling
+[ 91%] Built target htmr-test-emr-scaling
+[ 91%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-activity.dir/test_activity.cpp.o
+[ 91%] Linking CXX executable htmr-test-emr-activity
+[ 91%] Built target htmr-test-emr-activity
+[ 91%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-configure.dir/test_configure.cpp.o
+[ 91%] Linking CXX static library libhtmr-emr-dexterous-production.a
+[ 91%] Built target htmr-emr-dexterous-production
+[ 91%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-pipeline-replay.dir/pipeline_replay.cpp.o
+[ 92%] Linking CXX executable htmr-test-emr-smooth
+[ 92%] Linking CXX executable htmr-test-emr-frame-task-reference
+[ 92%] Built target htmr-test-emr-smooth
+[ 92%] Linking CXX executable htmr-test-emr-tasks
+[ 93%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-geometry-replay.dir/geometry_replay.cpp.o
+[ 93%] Built target htmr-test-emr-frame-task-reference
+[ 94%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-checkpoint-replay.dir/checkpoint_replay.cpp.o
+[ 94%] Built target htmr-test-emr-tasks
+[ 94%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-smoothing-replay.dir/smoothing_replay.cpp.o
+[ 94%] Linking CXX executable htmr-emr-smoothing-replay
+[ 94%] Built target htmr-emr-smoothing-replay
+[ 94%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-smoothing-reference.dir/test_smoothing_reference.cpp.o
+[ 94%] Linking CXX executable htmr-test-emr-trajectory
+[ 94%] Built target htmr-test-emr-trajectory
+[ 94%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-emr-arms-replay.dir/arms_replay.cpp.o
+[ 94%] Linking CXX executable htmr-test-emr-smoothing-reference
+[ 94%] Built target htmr-test-emr-smoothing-reference
+[ 95%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-arms-reference.dir/test_arms_reference.cpp.o
+[ 95%] Linking CXX executable htmr-emr-arms-replay
+[ 95%] Built target htmr-emr-arms-replay
+[ 95%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-targets-reference.dir/test_targets_reference.cpp.o
+[ 95%] Linking CXX executable htmr-test-emr-arms-reference
+[ 95%] Built target htmr-test-emr-arms-reference
+[ 95%] Building CXX object native/emr/locomotion/CMakeFiles/htmr-test-emr-sphere-collision.dir/test_sphere_collision.cpp.o
+[ 96%] Linking CXX executable htmr-test-emr-engine
+[ 96%] Built target htmr-test-emr-engine
+[ 96%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-test-emr-hand-production-geometry.dir/test_production_geometry.cpp.o
+[ 96%] Linking CXX executable htmr-test-emr-prepared-frames
+[ 96%] Built target htmr-test-emr-prepared-frames
+[ 96%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-test-emr-hand-geometry-reference.dir/test_geometry_reference.cpp.o
+[ 96%] Linking CXX executable htmr-test-emr-configure
+[ 96%] Built target htmr-test-emr-configure
+[ 96%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-emr-dexterous-human-preparation.dir/human_preparation.cpp.o
+[ 97%] Linking CXX executable htmr-emr-pipeline-replay
+[ 97%] Built target htmr-emr-pipeline-replay
+[ 98%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-emr-dexterous-human-preparation.dir/anchor_preparation.cpp.o
+[ 98%] Linking CXX executable htmr-emr-geometry-replay
+[ 98%] Built target htmr-emr-geometry-replay
+[ 98%] Linking CXX executable htmr-emr-checkpoint-replay
+[ 98%] Built target htmr-emr-checkpoint-replay
+[ 99%] Linking CXX executable htmr-test-emr-targets-reference
+[ 99%] Built target htmr-test-emr-targets-reference
+[ 99%] Linking CXX executable htmr-test-emr-sphere-collision
+[ 99%] Built target htmr-test-emr-sphere-collision
+[ 99%] Linking CXX executable htmr-test-emr-hand-production-geometry
+[ 99%] Built target htmr-test-emr-hand-production-geometry
+[ 99%] Linking CXX executable htmr-test-emr-hand-geometry-reference
+[ 99%] Built target htmr-test-emr-hand-geometry-reference
+[ 99%] Linking CXX static library libhtmr-emr-dexterous-human-preparation.a
+[ 99%] Built target htmr-emr-dexterous-human-preparation
+[100%] Building CXX object native/emr/dexterous/CMakeFiles/htmr-test-emr-hand-human-preparation.dir/test_human_preparation.cpp.o
+[100%] Linking CXX executable htmr-test-emr-hand-human-preparation
+[100%] Built target htmr-test-emr-hand-human-preparation

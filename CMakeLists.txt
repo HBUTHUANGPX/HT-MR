@@ -26,3 +26,5 @@ function(htmr_enable_test_assertions directory)
   endforeach()
 endfunction()
 htmr_enable_test_assertions(${CMAKE_CURRENT_SOURCE_DIR})
+
+include(native/packaging/finalize_runtime.cmake)

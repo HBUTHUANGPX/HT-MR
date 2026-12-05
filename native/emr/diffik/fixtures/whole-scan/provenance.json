@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "oracle": "Frozen module_0213.jit_batched original CPU objects via replay.Eval; no native output supplies expected data",
+  "environment": {
+    "platform": "Linux x86_64",
+    "dt": "0x1.1111111111111p-5",
+    "jax": "0.9.1"
+  },
+  "fixture": {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/whole-scan/integration.bin",
+    "size": 22688,
+    "sha256": "041a316339ec3603a3507b2e4785db047d09dce188af4957cdb8d3e6acc3fdf4"
+  },
+  "source_inputs": "Frames 1\u20135 are original boundary probes from the initial strict reproduction. Frame 274 comes from a freshly wrapped scan-context CLI run, whose complete q output was checked bitwise against the saved scan-context-cli run. Each expected output is independently replayed through original frozen HLO objects.",
+  "record_bytes": 944,
+  "header_bytes": 32,
+  "contexts": {
+    "1": "First scan integration plus immediate collapsed FK consumer, replayed for every input",
+    "2": "Second scan integration plus frame materialization; no immediate collapsed FK consumer exists here; flags exclude FK and four reserved FK doubles are +0"
+  },
+  "cases": [
+    {
+      "frame": 1,
+      "source_substep": 0,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 1,
+      "source_substep": 0,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 1,
+      "source_substep": 1,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 1,
+      "source_substep": 1,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 2,
+      "source_substep": 0,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 2,
+      "source_substep": 0,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 2,
+      "source_substep": 1,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 2,
+      "source_substep": 1,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 3,
+      "source_substep": 0,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 3,
+      "source_substep": 0,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 3,
+      "source_substep": 1,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 3,
+      "source_substep": 1,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 4,
+      "source_substep": 0,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 1,
+      "fk_vs_recorded_native_mismatches": 1
+    },
+    {
+      "frame": 4,
+      "source_substep": 0,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 1,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 4,
+      "source_substep": 1,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 4,
+      "source_substep": 1,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 5,
+      "source_substep": 0,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 1,
+      "fk_vs_recorded_native_mismatches": 1
+    },
+    {
+      "frame": 5,
+      "source_substep": 0,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 1,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 5,
+      "source_substep": 1,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 5,
+      "source_substep": 1,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 274,
+      "source_substep": 0,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "original_stored_vs_saved_frame274_mismatches": 36,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 274,
+      "source_substep": 0,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "original_stored_vs_saved_frame274_mismatches": 36,
+      "fk_vs_recorded_native_mismatches": null
+    },
+    {
+      "frame": 274,
+      "source_substep": 1,
+      "kernel_context": 1,
+      "flags": 3,
+      "stored_vs_recorded_native_mismatches": 0,
+      "original_stored_vs_saved_frame274_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": 0
+    },
+    {
+      "frame": 274,
+      "source_substep": 1,
+      "kernel_context": 2,
+      "flags": 1,
+      "stored_vs_recorded_native_mismatches": 0,
+      "original_stored_vs_saved_frame274_mismatches": 0,
+      "fk_vs_recorded_native_mismatches": null
+    }
+  ],
+  "kernels": [
+    {
+      "hlo": "add_concatenate_fusion",
+      "symbol": "add_concatenate_fusion",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.add_concatenate_fusion_kernel_module.o"
+      ],
+      "node": "f64[1,36]{1,0} fusion(%multiply_add_fusion.4, %bitcast_concatenate_fusion.14, %reduce_sqrt_fusion.3, %multiply_add_fusion.5, %closed_call.69), kind=kLoop, calls=%fused_computation.561, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/concatenate\" stack_frame_id=2149}"
+    },
+    {
+      "hlo": "bitcast_compare_fusion.1",
+      "symbol": "bitcast_compare_fusion",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.__compute_module_bitcast_compare_fusion.o"
+      ],
+      "node": "pred[1]{0} fusion(%bitcast_dot_fusion.3), kind=kLoop, calls=%fused_computation.566, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/lt\" stack_frame_id=2111}"
+    },
+    {
+      "hlo": "bitcast_compare_fusion.2",
+      "symbol": "bitcast_compare_fusion",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.__compute_module_bitcast_compare_fusion.o"
+      ],
+      "node": "pred[1]{0} fusion(%bitcast_dot_fusion.5), kind=kLoop, calls=%fused_computation.1108, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/lt\" stack_frame_id=2111}"
+    },
+    {
+      "hlo": "bitcast_concatenate_fusion.14",
+      "symbol": "bitcast_concatenate_fusion.14",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.bitcast_concatenate_fusion.14_kernel_module.o"
+      ],
+      "node": "f64[1,4]{1,0} fusion(%broadcast_divide_fusion.5, %bitcast_compare_fusion.1, %sine_divide_fusion.1, %constant.34505, %bitcast.2596, /*index=5*/%select_sqrt_fusion.1, %closed_call.69), kind=kLoop, calls=%fused_computation.563, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/concatenate\" stack_frame_id=2144}"
+    },
+    {
+      "hlo": "bitcast_concatenate_fusion.27",
+      "symbol": "bitcast_concatenate_fusion.27",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.bitcast_concatenate_fusion.27_kernel_module.o"
+      ],
+      "node": "f64[1,4]{1,0} fusion(%get-tuple-element.19152, %bitcast_compare_fusion.2, %sine_divide_fusion.2, %constant.34505, %bitcast.1792, /*index=5*/%select_sqrt_fusion.2, %closed_call.67), kind=kLoop, calls=%fused_computation.1105, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/concatenate\" stack_frame_id=2144}"
+    },
+    {
+      "hlo": "bitcast_dot_fusion.3",
+      "symbol": "bitcast_dot_fusion.3",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.part_07.o"
+      ],
+      "node": "f64[] fusion(%closed_call.69), kind=kLoop, calls=%fused_computation.567"
+    },
+    {
+      "hlo": "bitcast_dot_fusion.5",
+      "symbol": "bitcast_dot_fusion.5",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.part_05.o"
+      ],
+      "node": "f64[] fusion(%closed_call.67), kind=kLoop, calls=%fused_computation.1109"
+    },
+    {
+      "hlo": "broadcast_divide_fusion.4",
+      "symbol": "broadcast_divide_fusion.1",
+      "alias": 0,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.broadcast_divide_fusion.1_kernel_module.o"
+      ],
+      "node": "f64[1,4]{1,0} fusion(%bitcast_concatenate_fusion.27, %reduce_sqrt_fusion.5, %reduce_sqrt_fusion.6), kind=kLoop, calls=%fused_computation.1101, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/div\" stack_frame_id=1495}"
+    },
+    {
+      "hlo": "broadcast_divide_fusion.5",
+      "symbol": "broadcast_divide_fusion.2",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.broadcast_divide_fusion.2_kernel_module.o"
+      ],
+      "node": "f64[1,4]{1,0} fusion(%bitcast_concatenate_fusion.27, %reduce_sqrt_fusion.6), kind=kLoop, calls=%fused_computation.1103, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/div\" stack_frame_id=2146}"
+    },
+    {
+      "hlo": "multiply_add_fusion.4",
+      "symbol": "multiply_add_fusion.4",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.multiply_add_fusion.4_kernel_module.o"
+      ],
+      "node": "f64[1,29]{1,0} fusion(%closed_call.67, %get-tuple-element.19152), kind=kLoop, calls=%fused_computation.1092, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/add\" stack_frame_id=2147}"
+    },
+    {
+      "hlo": "multiply_add_fusion.5",
+      "symbol": "multiply_add_fusion.5",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.multiply_add_fusion.5_kernel_module.o"
+      ],
+      "node": "f64[1,3]{1,0} fusion(%closed_call.67, %get-tuple-element.19152), kind=kLoop, calls=%fused_computation.1110, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/add\" stack_frame_id=2105}"
+    },
+    {
+      "hlo": "reduce_sqrt_fusion.3",
+      "symbol": "reduce_sqrt_fusion.2",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.reduce_sqrt_fusion.2_kernel_module.o"
+      ],
+      "node": "f64[1]{0} fusion(%bitcast_concatenate_fusion.14), kind=kLoop, calls=%fused_computation.562, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/jit(norm)/sqrt\"}"
+    },
+    {
+      "hlo": "reduce_sqrt_fusion.5",
+      "symbol": "reduce_sqrt_fusion.2",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.reduce_sqrt_fusion.2_kernel_module.o"
+      ],
+      "node": "f64[1]{0} fusion(%broadcast_divide_fusion.5), kind=kLoop, calls=%fused_computation.1102, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/jit(norm)/sqrt\"}"
+    },
+    {
+      "hlo": "reduce_sqrt_fusion.6",
+      "symbol": "reduce_sqrt_fusion.2",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.reduce_sqrt_fusion.2_kernel_module.o"
+      ],
+      "node": "f64[1]{0} fusion(%bitcast_concatenate_fusion.27), kind=kLoop, calls=%fused_computation.1104, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/jit(norm)/sqrt\"}"
+    },
+    {
+      "hlo": "select_sqrt_fusion.1",
+      "symbol": "select_sqrt_fusion",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.__compute_module_select_sqrt_fusion.o"
+      ],
+      "node": "f64[1]{0} fusion(%bitcast_dot_fusion.3), kind=kLoop, calls=%fused_computation.565, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/sqrt\" stack_frame_id=2113}"
+    },
+    {
+      "hlo": "select_sqrt_fusion.2",
+      "symbol": "select_sqrt_fusion",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.__compute_module_select_sqrt_fusion.o"
+      ],
+      "node": "f64[1]{0} fusion(%bitcast_dot_fusion.5), kind=kLoop, calls=%fused_computation.1107, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/sqrt\" stack_frame_id=2113}"
+    },
+    {
+      "hlo": "sine_divide_fusion.1",
+      "symbol": "sine_divide_fusion",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.__compute_module_sine_divide_fusion.o"
+      ],
+      "node": "f64[1]{0} fusion(%select_sqrt_fusion.1), kind=kLoop, calls=%fused_computation.564, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/div\" stack_frame_id=2122}"
+    },
+    {
+      "hlo": "sine_divide_fusion.2",
+      "symbol": "sine_divide_fusion",
+      "alias": null,
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "objects": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.__compute_module_sine_divide_fusion.o"
+      ],
+      "node": "f64[1]{0} fusion(%select_sqrt_fusion.2), kind=kLoop, calls=%fused_computation.1106, metadata={op_name=\"jit(batched)/vmap(jit(retarget_clip))/while/body/closed_call/div\" stack_frame_id=2122}"
+    }
+  ],
+  "sources": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/freeze_whole_scan.py",
+      "size": 5235,
+      "sha256": "3a8347e4908903ad11e8c1cc0df0c6b08988cc650167ac5165762338214a7d1e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/native.npz",
+      "size": 7075982,
+      "sha256": "9cb84063670c5f21f51c211944f090763779dd286b2b4059cb14642b9c2c2b9e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/trace.bin",
+      "size": 6911152,
+      "sha256": "bff143947274df543327a688ca2b368d909259ef1b343e46cdd7c4f9dab5ed57"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/wrap.cpp",
+      "size": 3085,
+      "sha256": "32e7e76a234329e1bbe87e0164080791120c65c270efc28c2b03d091b5a2ff1e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/wrapped-cli",
+      "size": 4877256,
+      "sha256": "57a767fa23400313c8c111d2dbbf424af0871b4927221d0775a741fe57867326"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-3968.hlo",
+      "size": 3359711,
+      "sha256": "db4980c1ea87e70fd5fa96ce1ede32f910f5b132c2b03c0988c1aa60e5b4f272"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.__compute_module_bitcast_compare_fusion-pre-optimization.mlir",
+      "size": 901,
+      "sha256": "f2f19912e07ab10ac25522c3a1118386c18b5a57677748b7e30723479aada20f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.__compute_module_bitcast_compare_fusion.ir-no-opt.ll",
+      "size": 3356,
+      "sha256": "9873bfae2c69e746a8ef74a45cf983b476954c4ab7eeb5ce947d0dfcd36903f8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.__compute_module_bitcast_compare_fusion.ir-with-opt.ll",
+      "size": 1765,
+      "sha256": "1872530f9c5232d77567a8ed7765af140e49cc4e29503a290b0e66624710a093"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.__compute_module_select_sqrt_fusion-pre-optimization.mlir",
+      "size": 1148,
+      "sha256": "ba0c1cfcb775b9c489cd8651b19f645154d010fe213f3695b90972100a5a945e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.__compute_module_select_sqrt_fusion.ir-no-opt.ll",
+      "size": 3585,
+      "sha256": "e671290f3c4d7399514c29dc6f498fb4ef74fee94d5189300b8b51d2aef92d8a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.__compute_module_select_sqrt_fusion.ir-with-opt.ll",
+      "size": 2130,
+      "sha256": "fac3c900aeb1839de0694f01045cca4318be6dd278028ee614653e7aefa94d3f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.__compute_module_sine_divide_fusion-pre-optimization.mlir",
+      "size": 913,
+      "sha256": "f652ecae5ca419b23ae350554d68a608e6cd848b89b2cef8b46b0e1aecaf8623"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.__compute_module_sine_divide_fusion.ir-no-opt.ll",
+      "size": 3538,
+      "sha256": "71e0637875ba79d32ee10af3287867cf6a31700c4128b2c395cdb7a9f4725456"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.__compute_module_sine_divide_fusion.ir-with-opt.ll",
+      "size": 2098,
+      "sha256": "cbdbdea78fa334d7770f78336211aa297bf9504412124d2ea6ba918ac8f961ab"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.add_concatenate_fusion_kernel_module-pre-optimization.mlir",
+      "size": 9152,
+      "sha256": "36eb445209e145078d91978d16a4cac3e35d513e93690847ee7712e0e6b2816d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.add_concatenate_fusion_kernel_module.ir-no-opt.ll",
+      "size": 5370,
+      "sha256": "6debfb4f04acf78358bd8af91e4b0316fd43beebc13903f481a5f3f4669db6a6"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.add_concatenate_fusion_kernel_module.ir-with-opt.ll",
+      "size": 20315,
+      "sha256": "a5d85c3cf9d5b2e238f5f6b04ca586a8c8f239f28225b72ccf7b968b12287add"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.bitcast_concatenate_fusion.14_kernel_module-pre-optimization.mlir",
+      "size": 29822,
+      "sha256": "db066453938de09567df5a9f91eb8e2e72fa87cdd91d0e9f256fb7500f2070ff"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.bitcast_concatenate_fusion.14_kernel_module.ir-no-opt.ll",
+      "size": 7829,
+      "sha256": "cd40507c25dd8a53e026cc63e886f6baa00212b6300a7d243dd3c96f10bf47c1"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.bitcast_concatenate_fusion.14_kernel_module.ir-with-opt.ll",
+      "size": 6987,
+      "sha256": "e9a93ab7488efcd747a13c9dec95159914ffd1211c4d21a1c1d2075846bcad29"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.bitcast_concatenate_fusion.27_kernel_module-pre-optimization.mlir",
+      "size": 30088,
+      "sha256": "046f97eb0177bff8660346b052caafb1eebddf4160f736ea7c5853995abede23"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.bitcast_concatenate_fusion.27_kernel_module.ir-no-opt.ll",
+      "size": 7856,
+      "sha256": "7078ed7d75e02836a4b15421b84582deebbf5c4cf5e1c4c2b61113cc5cf61191"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.bitcast_concatenate_fusion.27_kernel_module.ir-with-opt.ll",
+      "size": 7069,
+      "sha256": "f53c8a22499d70358bc568faa7b47d0c21a499c7458ddfa67e57d18aa5e35b22"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.broadcast_divide_fusion.1_kernel_module-pre-optimization.mlir",
+      "size": 2651,
+      "sha256": "8cddcb6b46d55c622d3eae1e3ad75a211f86ec6565f5096f060bd5f6b1ac37a1"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.broadcast_divide_fusion.1_kernel_module.ir-no-opt.ll",
+      "size": 3308,
+      "sha256": "c352238d3ac9577461bb0ece9a603a0de0b5288eaf371b8b8102fe36c7a9f780"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.broadcast_divide_fusion.1_kernel_module.ir-with-opt.ll",
+      "size": 3386,
+      "sha256": "49b7e69a02defbbc14c45270fb12059f88864032aaf5988c1ece6a991fc8f85c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.broadcast_divide_fusion.2_kernel_module-pre-optimization.mlir",
+      "size": 2334,
+      "sha256": "09c2e50ddf7205d5919751add6a22fa9e14500b86750d2746a39f458adf407ef"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.broadcast_divide_fusion.2_kernel_module.ir-no-opt.ll",
+      "size": 3038,
+      "sha256": "fc5b15493465e0dc6f7e56346d5db9c9b2b4ebb8f20914ca657de97d0fad598f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.broadcast_divide_fusion.2_kernel_module.ir-with-opt.ll",
+      "size": 3510,
+      "sha256": "332414ca8a7d2a852db595271d0186044ae9bcfc1b447f6bfc70872dac088d32"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.multiply_add_fusion.4_kernel_module-pre-optimization.mlir",
+      "size": 2744,
+      "sha256": "c9daef1f0c41285f39448befd377b4a7c626a2e0736f0ee0aee08c9ed5bcd14e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.multiply_add_fusion.4_kernel_module.ir-no-opt.ll",
+      "size": 3141,
+      "sha256": "6985954f26d3411c73de2955b6b15732ccfab38bccf41547c38de73aca71cd8c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.multiply_add_fusion.4_kernel_module.ir-with-opt.ll",
+      "size": 16578,
+      "sha256": "8f37533b5a9d4d078d398bae9202dfb495a0cb7a8eb0d5a52016f7db3bd20ab9"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.multiply_add_fusion.5_kernel_module-pre-optimization.mlir",
+      "size": 2495,
+      "sha256": "548428b533440701dbee6aea476c3f7c8db82d29e662c8bc3765f5d65d00cca4"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.multiply_add_fusion.5_kernel_module.ir-no-opt.ll",
+      "size": 3083,
+      "sha256": "ce22db1efd1f4a6103fbba3d8d5ebfd6f1bebcfa34aa71af5393bf6488ed10ae"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.multiply_add_fusion.5_kernel_module.ir-with-opt.ll",
+      "size": 3626,
+      "sha256": "604bad2148712de154b49a748be5f11014d05203082b4cb88f0342e0ca2f0c3e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.__compute_module_bitcast_compare_fusion.o",
+      "size": 888,
+      "sha256": "5039992f0f79e7477d0a1f99bf4b061205c2db9ca24d833415b995832ad815e2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.__compute_module_select_sqrt_fusion.o",
+      "size": 928,
+      "sha256": "9defeca908643f423135beb6bceb06abfa20f197d536cddbf5daf5c47b3853dd"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.__compute_module_sine_divide_fusion.o",
+      "size": 976,
+      "sha256": "79348ded67614bb58b0fce9792764071f69438dc7f731ff9d5ac9ce1f2a9017f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.add_concatenate_fusion_kernel_module.o",
+      "size": 1888,
+      "sha256": "1322ce797fd4e84edefcf23d477581195b3bc7573bdc72e611e8bc95c7682af6"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.bitcast_concatenate_fusion.14_kernel_module.o",
+      "size": 1624,
+      "sha256": "53256cb0432b7dbda1b45ad8c06ce4e1880c85d7d5f679621ee2f20f8e71570b"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.bitcast_concatenate_fusion.27_kernel_module.o",
+      "size": 1624,
+      "sha256": "4e400f0ef72600ae3064e8d89745b449a611cb480fa94120c618bc42eddfa89f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.broadcast_divide_fusion.1_kernel_module.o",
+      "size": 992,
+      "sha256": "b7e9b68de091680384f61f3ee413056c5ba08df10d9a2fdd79c4680c55419710"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.broadcast_divide_fusion.2_kernel_module.o",
+      "size": 992,
+      "sha256": "0df8fd646f6ecd7e7e8da6354b475cbc45c11944bb4abbc8428bbf5080c87094"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.multiply_add_fusion.4_kernel_module.o",
+      "size": 1768,
+      "sha256": "b0a828cb75e1668c7c88e00e8cd1d90449feace8cb4544f593ca123b9d934f2e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.multiply_add_fusion.5_kernel_module.o",
+      "size": 1200,
+      "sha256": "3eac936a836132643612962c6dda111207911aa03a0b239f78f34e4d96294b7d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.part_05.o",
+      "size": 1144,
+      "sha256": "20d0e416552c10cb5ed052115360d21486fb35ebc60b863b73b9728089d11da9"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.part_07.o",
+      "size": 1144,
+      "sha256": "5fbcb8b8188e1d667a177445c2b6773f172a565bb0b4f0515d27cd279797d05d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.obj-file.reduce_sqrt_fusion.2_kernel_module.o",
+      "size": 968,
+      "sha256": "715cf1ec79a07424403621bd45c15b64926315c0fc7ae947ec46302256ee56d5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.part_05.ir-no-opt.ll",
+      "size": 4592,
+      "sha256": "60d5321f2a8ed54aec15fcbe4ca5f3351b43d1c55614756f86339bf1afa6112d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.part_05.ir-with-opt.ll",
+      "size": 2299,
+      "sha256": "90b6d52d1feae5e4ee1d6c32a0b9e89f16984cb896663283d6c6e20c07b6d6c2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.part_07.ir-no-opt.ll",
+      "size": 4592,
+      "sha256": "ab7130951983f6b47fc8c43455e939e6352cb76238322a3b72dc83418941e9ea"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.part_07.ir-with-opt.ll",
+      "size": 2299,
+      "sha256": "f82daf92e8a0e54ea2a272179a5a32b325d0e9285a00346ad63617de7711df25"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.reduce_sqrt_fusion.2_kernel_module-pre-optimization.mlir",
+      "size": 2777,
+      "sha256": "85dbdc4ca74f55b4eedd99bc1697a20f3ae16958fbd3a2aca2f4bce1d91c485c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.reduce_sqrt_fusion.2_kernel_module.ir-no-opt.ll",
+      "size": 3082,
+      "sha256": "9d0911b38f51e4c3ca281cf92917d4ab3340ed4013aa921ca769028a1a02d23f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/dump/module_0213.jit_batched.reduce_sqrt_fusion.2_kernel_module.ir-with-opt.ll",
+      "size": 3127,
+      "sha256": "21842c370c9dadb425dee7fee931d99a2cd82cc9b98675cd03a751d25e1ab147"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/full-constants.hlo",
+      "size": 4329197,
+      "sha256": "94390897a3ffd65bf653f780908e686a6a1d65d14b96f0159c90d2231faef856"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/original-objects.so",
+      "size": 517480,
+      "sha256": "81c980c7c20e825933af63a58db38d4cb2438c89e84638bab97df17249a53bea"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/replay.py",
+      "size": 7104,
+      "sha256": "0b9dd4107e3f5dbbab5695843845bacafe375707d0f0961a65bd30a3dfe2bdc8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/scan-trace.bin",
+      "size": 7640512,
+      "sha256": "0dd06f44ff3c152752d4f228cb8f4760b5bf92f88c783edf31d6e1af395e1c83"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/scan-output/dance1_subject2.npz",
+      "size": 2283950,
+      "sha256": "d6cad2ad4437ecf9bccea2cd3b96b1a05f84dfa153544181ca79f21fcd2acf40"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/build_scan_wrap.py",
+      "size": 3268,
+      "sha256": "802a76927b28e73b337de86c9631399f6e82916d418f52f42be5b4564dc30d05"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/extract_frame274.py",
+      "size": 5492,
+      "sha256": "0d867448d85d4574603a42f80a7df010c0b814683353460bd345eb12e5832ed4"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/scan-context-cli/dance1_subject2.npz",
+      "size": 2283950,
+      "sha256": "ee32b8358553dd023c1734e713cf8ad42c10cc13d284a13fdc7dd536421b7d39"
+    }
+  ],
+  "wrapped_run": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/scan-output/dance1_subject2.npz",
+    "saved_run_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/scan-context-cli/dance1_subject2.npz",
+    "q_shape": [
+      3945,
+      36
+    ],
+    "q_mismatches": 0,
+    "first_saved_run_difference": [
+      274,
+      4
+    ],
+    "sha256": "d6cad2ad4437ecf9bccea2cd3b96b1a05f84dfa153544181ca79f21fcd2acf40"
+  },
+  "fixture_readme": {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/whole-scan/README.md",
+    "size": 3632,
+    "sha256": "62df49e723561833014e61cb3b0fd89e85ca8061dd67a42bcc4f36efaff6c7a4"
+  },
+  "verification": {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/whole-scan/verification.json",
+    "size": 490,
+    "sha256": "1eb6c1b05818b432dd506e8edac45bd3b69f0e4eac55637d5b123fb8e9821a3d"
+  }
+}

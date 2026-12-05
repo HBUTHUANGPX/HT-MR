@@ -1,0 +1,57 @@
+[
+  {
+    "case": "nr-cold-cpu-valid-template",
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+      "pipeline",
+      "--root",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+      "--config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/config.json",
+      "--stage",
+      "all",
+      "--skip-view",
+      "--force-build",
+      "--force-train",
+      "--force-retarget"
+    ],
+    "trace_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/nr-cold-cpu-valid-template/native-cold.strace",
+    "trace_sha256": "773d7d3d6a620bd7e4acc2301cba08e35e8d93d182162be7f9eff06a1031702c",
+    "exit_code": 0,
+    "artifact_comparison_exit_code": 0,
+    "execve_lines": [
+      "3744130 execve(\"/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native\", [\"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"pipeline\", \"--root\", \"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"--config\", \"/home/ubuntu/HPX_LOCO_2/htmr-reg\"..., \"--stage\", \"all\", \"--skip-view\", \"--force-build\", \"--force-train\", \"--force-retarget\"], 0x7ffe3a4d6180 /* 155 vars */) = 0"
+    ],
+    "python_or_node_runtime_access": [],
+    "exact_artifacts": true,
+    "native_closure_pass": true
+  },
+  {
+    "case": "adapt-cold-cpu",
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+      "adapt-pipeline",
+      "--root",
+      "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+      "--config",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/config.json",
+      "--stage",
+      "all",
+      "--skip-view",
+      "--force-build",
+      "--force-train",
+      "--force-retarget",
+      "--force-prepare"
+    ],
+    "trace_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/adapt-cold-cpu/native-cold.strace",
+    "trace_sha256": "44a0d961a4c7548a22cc5ffb600600bacb3bed01bab1b691526c3c29e8000c42",
+    "exit_code": 0,
+    "artifact_comparison_exit_code": 1,
+    "execve_lines": [
+      "3744291 execve(\"/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native\", [\"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"adapt-pipeline\", \"--root\", \"/home/ubuntu/HPX_LOCO_2/htmr-dep\"..., \"--config\", \"/home/ubuntu/HPX_LOCO_2/htmr-reg\"..., \"--stage\", \"all\", \"--skip-view\", \"--force-build\", \"--force-train\", \"--force-retarget\", \"--force-prepare\"], 0x7ffc7c3f39b8 /* 155 vars */) = 0"
+    ],
+    "python_or_node_runtime_access": [],
+    "exact_artifacts": false,
+    "native_closure_pass": true
+  }
+]

@@ -1,6 +1,6 @@
 #include "umr/viser_result_scan.hpp"
 #include <algorithm>
-#include <minizip/unzip.h>
+#include <unzip.h>
 #include <pwd.h>
 #include <set>
 #include <unistd.h>

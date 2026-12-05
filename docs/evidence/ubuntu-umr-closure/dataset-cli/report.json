@@ -1,0 +1,107 @@
+[
+  {
+    "fixture": "empty",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": "RuntimeError",
+    "both_rejected": true
+  },
+  {
+    "fixture": "g1",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "human_g1",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "piplus",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "mixed",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "unitree_h2",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "engineai_t800",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "agibot_a2",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": "FileNotFoundError",
+    "both_rejected": true
+  },
+  {
+    "fixture": "fourier_n1",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": "FileNotFoundError",
+    "both_rejected": true
+  },
+  {
+    "fixture": "booster_k1",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "pnd_adam_lite",
+    "requested_path": "dataset.npz",
+    "actual_path": "dataset.npz",
+    "reference_error": "FileNotFoundError",
+    "both_rejected": true
+  },
+  {
+    "fixture": "out_no_suffix",
+    "requested_path": "foo",
+    "actual_path": "foo.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "out_uppercase_suffix",
+    "requested_path": "foo.NPZ",
+    "actual_path": "foo.NPZ.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "out_npz_suffix",
+    "requested_path": "foo.npz",
+    "actual_path": "foo.npz",
+    "reference_error": null,
+    "exact": true
+  },
+  {
+    "fixture": "out_space_directory",
+    "requested_path": "space directory/output file",
+    "actual_path": "space directory/output file.npz",
+    "reference_error": null,
+    "exact": true
+  }
+]

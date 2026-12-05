@@ -1,0 +1,14 @@
+[
+  {
+    "name": "soma-rig-correct-target",
+    "exit_code": 0,
+    "elapsed_seconds": 4.3776712629478425,
+    "timing_claim": false
+  },
+  {
+    "name": "soma-rig-edges-correct-target",
+    "exit_code": 0,
+    "elapsed_seconds": 3.396237406996079,
+    "timing_claim": false
+  }
+]

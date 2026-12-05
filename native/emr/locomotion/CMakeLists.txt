@@ -1,9 +1,58 @@
 add_library(htmr-emr-locomotion-rows
   joint_limits.cpp frame_task.cpp smooth_step.cpp no_slip.cpp point_floor.cpp
   targets.cpp pipeline.cpp motion_setup.cpp geometry_assets.cpp human_frames.cpp configure.cpp activity.cpp prepared_frames.cpp scaling.cpp sphere_floor.cpp engine.cpp link_floor.cpp trajectory.cpp contacts.cpp smoothing.cpp capsules.cpp arms.cpp)
+# NumPy-compatible stance ramp power; standalone native assembly, no Python runtime.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  enable_language(ASM)
+  target_sources(htmr-emr-locomotion-rows PRIVATE numpy_power.S)
+endif()
 target_include_directories(htmr-emr-locomotion-rows PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(htmr-emr-locomotion-rows PUBLIC
   Eigen3::Eigen htmr-emr-config htmr-emr-human htmr-emr-diffik htmr-emr-preprocess htmr-emr-kinematics)
+if(HTMR_EMR_XLA_AVX_GEMM)
+  target_compile_definitions(htmr-emr-locomotion-rows PRIVATE HTMR_EMR_XLA_AVX_GEMM=1)
+  add_executable(htmr-test-emr-whole-offline-capsule test_whole_offline_capsule.cpp)
+  target_link_libraries(htmr-test-emr-whole-offline-capsule PRIVATE htmr-emr-locomotion-rows)
+  add_executable(htmr-test-emr-whole-offline-kernels test_whole_offline_kernels.cpp)
+  target_link_libraries(htmr-test-emr-whole-offline-kernels PRIVATE htmr-emr-locomotion-rows htmr-emr-diffik)
+  add_test(NAME emr.whole_offline_capsule_exact_reference
+    COMMAND htmr-test-emr-whole-offline-capsule ${CMAKE_CURRENT_SOURCE_DIR}/../kinematics/fixtures
+      ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/whole-offline/capsule-initial.bin)
+  add_test(NAME emr.whole_offline_kernels_exact_reference
+    COMMAND htmr-test-emr-whole-offline-kernels ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/whole-offline/kernels.bin)
+endif()
+add_executable(htmr-test-emr-runner test_runner.cpp)
+add_library(htmr-emr-runner runner.cpp batch.cpp sanity.cpp cli_options.cpp)
+if(HTMR_EMR_XLA_AVX_GEMM)
+  find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+  target_link_libraries(htmr-emr-runner PRIVATE OpenSSL::Crypto)
+  target_compile_definitions(htmr-emr-runner PRIVATE HTMR_EMR_XLA_AVX_GEMM=1)
+  target_compile_definitions(htmr-test-emr-runner PRIVATE HTMR_EMR_XLA_AVX_GEMM=1)
+endif()
+find_package(Threads REQUIRED)
+target_link_libraries(htmr-emr-runner PUBLIC htmr-emr-locomotion-rows htmr-emr-result Threads::Threads)
+target_link_libraries(htmr-test-emr-runner PRIVATE htmr-emr-runner)
+add_test(NAME emr.runner_metadata_reference COMMAND htmr-test-emr-runner ${PROJECT_SOURCE_DIR})
+add_executable(htmr-test-emr-batch test_batch.cpp)
+target_link_libraries(htmr-test-emr-batch PRIVATE htmr-emr-runner)
+add_test(NAME emr.batch_contract COMMAND htmr-test-emr-batch ${PROJECT_SOURCE_DIR})
+add_executable(htmr-test-emr-sanity test_sanity.cpp)
+target_link_libraries(htmr-test-emr-sanity PRIVATE htmr-emr-runner)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.sanity_linux_exact_reference COMMAND htmr-test-emr-sanity ${PROJECT_SOURCE_DIR})
+endif()
+add_executable(htmr-test-emr-cli-options test_cli_options.cpp)
+target_link_libraries(htmr-test-emr-cli-options PRIVATE htmr-emr-runner)
+add_test(NAME emr.cli_options COMMAND htmr-test-emr-cli-options)
+add_executable(htmr-emr-retarget retarget_cli.cpp)
+target_link_libraries(htmr-emr-retarget PRIVATE htmr-emr-runner htmr-emr-motion)
+add_test(NAME emr.cli_help COMMAND htmr-emr-retarget --help)
+add_executable(htmr-test-emr-cli-result test_cli_result.cpp)
+target_link_libraries(htmr-test-emr-cli-result PRIVATE htmr-emr-result)
+add_test(NAME emr.cli_prepared_soma_pipeline COMMAND ${CMAKE_COMMAND}
+  -DCLI=$<TARGET_FILE:htmr-emr-retarget> -DCHECK=$<TARGET_FILE:htmr-test-emr-cli-result>
+  -DROOT=${PROJECT_SOURCE_DIR} -DOUT=${CMAKE_CURRENT_BINARY_DIR}/emr-cli-smoke
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/test_cli_run.cmake)
 function(emr_locomotion_test name source test_name)
   add_executable(htmr-test-emr-${name} ${source})
   target_link_libraries(htmr-test-emr-${name} PRIVATE htmr-emr-locomotion-rows)
@@ -12,9 +61,36 @@ endfunction()
 emr_locomotion_test(limits test_joint_limits.cpp joint_limits)
 emr_locomotion_test(smooth test_smooth.cpp full_dt_substeps)
 emr_locomotion_test(tasks test_tasks.cpp task_rows)
+add_executable(htmr-test-emr-frame-task-reference test_frame_task_reference.cpp)
+add_executable(htmr-test-emr-point-floor-reference test_point_floor_reference.cpp)
+add_executable(htmr-test-emr-capsule-reference test_capsule_reference.cpp)
+add_executable(htmr-test-emr-no-slip-reference test_no_slip_reference.cpp)
+add_executable(htmr-test-emr-velocity-reference test_velocity_reference.cpp)
+target_link_libraries(htmr-test-emr-velocity-reference PRIVATE htmr-emr-locomotion-rows)
+target_link_libraries(htmr-test-emr-no-slip-reference PRIVATE htmr-emr-locomotion-rows)
+target_link_libraries(htmr-test-emr-capsule-reference PRIVATE htmr-emr-locomotion-rows)
+target_link_libraries(htmr-test-emr-point-floor-reference PRIVATE htmr-emr-locomotion-rows)
+target_link_libraries(htmr-test-emr-frame-task-reference PRIVATE htmr-emr-locomotion-rows)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.velocity_reference_linux_exact_reference COMMAND htmr-test-emr-velocity-reference ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64/velocity-reference.bin)
+  add_test(NAME emr.point_floor_linux_exact_reference COMMAND htmr-test-emr-point-floor-reference ${CMAKE_CURRENT_SOURCE_DIR}/../kinematics/fixtures ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64/point-floor.bin)
+  add_test(NAME emr.capsule_linux_exact_reference COMMAND htmr-test-emr-capsule-reference ${CMAKE_CURRENT_SOURCE_DIR}/../kinematics/fixtures ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64/capsule.bin)
+  add_test(NAME emr.no_slip_linux_exact_reference COMMAND htmr-test-emr-no-slip-reference ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64/no-slip.bin)
+  foreach(fixture IN ITEMS g1-100 dance-100 capsule-shape-all-1 capsule-shape-all-5 capsule-shape-all-31 capsule-keep-1)
+    add_test(NAME emr.capsule_${fixture}_linux_exact_reference COMMAND htmr-test-emr-capsule-reference ${CMAKE_CURRENT_SOURCE_DIR}/../kinematics/fixtures ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/capsule/${fixture}.bin)
+  endforeach()
+  add_test(NAME emr.frame_task_linux_exact_reference COMMAND htmr-test-emr-frame-task-reference ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64/frame-task.bin)
+endif()
 emr_locomotion_test(geometry test_geometry.cpp geometry_rows)
 emr_locomotion_test(trajectory test_trajectory.cpp synthetic_5000_frames)
 emr_locomotion_test(contacts test_contacts.cpp contact_targets)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_executable(htmr-test-emr-stance-reference test_stance_reference.cpp)
+  target_link_libraries(htmr-test-emr-stance-reference PRIVATE htmr-emr-locomotion-rows)
+  add_test(NAME emr.stance_linux_exact_reference COMMAND htmr-test-emr-stance-reference
+    ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/targets/stance-reference.bin)
+  set_tests_properties(emr.stance_linux_exact_reference PROPERTIES LABELS "exact;acceptance")
+endif()
 emr_locomotion_test(smoothing test_smoothing.cpp pose_smoothing)
 emr_locomotion_test(arms test_arms.cpp arm_rest)
 emr_locomotion_test(link-floor test_link_floor.cpp link_floor)
@@ -26,25 +102,126 @@ add_test(NAME emr.target_engine COMMAND htmr-test-emr-engine ${CMAKE_CURRENT_SOU
 emr_locomotion_test(scaling test_scaling.cpp clip_scaling)
 emr_locomotion_test(prepared-frames test_prepared_frames.cpp prepared_frames)
 emr_locomotion_test(activity test_activity.cpp collision_activity)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.collision_activity_linux_exact_reference COMMAND htmr-test-emr-activity ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64/activity.bin)
+  add_executable(htmr-test-emr-pipeline-activity test_pipeline_activity.cpp)
+  target_link_libraries(htmr-test-emr-pipeline-activity PRIVATE htmr-emr-locomotion-rows)
+  target_link_options(htmr-test-emr-pipeline-activity PRIVATE
+    "-Wl,--wrap=_ZN4htmr3emr22retarget_target_framesERKNS0_15RobotKinematicsERKN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEERKSt6vectorINS0_11EngineFrameESaISA_EERKNS0_14EngineSettingsERKSt8functionIFS6_S8_S8_EE")
+  add_test(NAME emr.pipeline_activity_context_exact COMMAND htmr-test-emr-pipeline-activity
+    ${CMAKE_CURRENT_SOURCE_DIR}/../kinematics/fixtures
+    ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/whole-activity/activity.bin)
+  set_tests_properties(emr.pipeline_activity_context_exact PROPERTIES LABELS "exact;acceptance;compiled-context")
+endif()
 add_executable(htmr-test-emr-configure test_configure.cpp)
 target_link_libraries(htmr-test-emr-configure PRIVATE htmr-emr-locomotion-rows)
 add_test(NAME emr.configure_engine COMMAND htmr-test-emr-configure ${PROJECT_SOURCE_DIR})
 add_executable(htmr-emr-pipeline-replay pipeline_replay.cpp)
-target_link_libraries(htmr-emr-pipeline-replay PRIVATE htmr-emr-locomotion-rows htmr-emr-result)
+target_link_libraries(htmr-emr-pipeline-replay PRIVATE htmr-emr-locomotion-rows htmr-emr-result htmr-emr-motion)
 add_executable(htmr-emr-geometry-replay geometry_replay.cpp)
 target_link_libraries(htmr-emr-geometry-replay PRIVATE htmr-emr-locomotion-rows)
 add_executable(htmr-emr-checkpoint-replay checkpoint_replay.cpp)
-target_link_libraries(htmr-emr-checkpoint-replay PRIVATE htmr-emr-locomotion-rows)
+target_link_libraries(htmr-emr-checkpoint-replay PRIVATE htmr-emr-locomotion-rows htmr-emr-motion)
 add_executable(htmr-emr-smoothing-replay smoothing_replay.cpp)
 target_link_libraries(htmr-emr-smoothing-replay PRIVATE htmr-emr-locomotion-rows)
 add_executable(htmr-test-emr-smoothing-reference test_smoothing_reference.cpp)
 target_link_libraries(htmr-test-emr-smoothing-reference PRIVATE htmr-emr-locomotion-rows)
-add_test(NAME emr.smoothing_exact_reference COMMAND htmr-test-emr-smoothing-reference ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures)
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.smoothing_exact_reference COMMAND htmr-test-emr-smoothing-reference ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures)
+endif()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.smoothing_linux_exact_reference COMMAND htmr-test-emr-smoothing-reference ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64)
+endif()
 add_executable(htmr-emr-arms-replay arms_replay.cpp)
 target_link_libraries(htmr-emr-arms-replay PRIVATE htmr-emr-locomotion-rows)
 add_executable(htmr-test-emr-arms-reference test_arms_reference.cpp)
 target_link_libraries(htmr-test-emr-arms-reference PRIVATE htmr-emr-locomotion-rows)
-add_test(NAME emr.arms_exact_reference COMMAND htmr-test-emr-arms-reference ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures)
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.arms_exact_reference COMMAND htmr-test-emr-arms-reference ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures)
+endif()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.arms_linux_exact_reference COMMAND htmr-test-emr-arms-reference ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64)
+endif()
 add_executable(htmr-test-emr-targets-reference test_targets_reference.cpp)
 target_link_libraries(htmr-test-emr-targets-reference PRIVATE htmr-emr-locomotion-rows)
-add_test(NAME emr.targets_exact_reference COMMAND htmr-test-emr-targets-reference ${PROJECT_SOURCE_DIR})
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.targets_exact_reference COMMAND htmr-test-emr-targets-reference ${PROJECT_SOURCE_DIR})
+endif()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.targets_linux_exact_reference COMMAND htmr-test-emr-targets-reference ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64/targets-expected.bin)
+  # Independent vmap compilation is retained as a strict diagnostic, separately
+  # from OfflineRetargeter's compiled preprocessing context below.
+  set_tests_properties(emr.targets_linux_exact_reference PROPERTIES LABELS "exact;diagnostic;standalone-vmap")
+endif()
+
+add_executable(htmr-test-emr-sphere-collision test_sphere_collision.cpp)
+target_link_libraries(htmr-test-emr-sphere-collision PRIVATE htmr-emr-locomotion-rows)
+add_test(NAME emr.sphere_collision_reference COMMAND htmr-test-emr-sphere-collision ${PROJECT_SOURCE_DIR})
+target_sources(htmr-emr-locomotion-rows PRIVATE sphere_collision.cpp)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.targets_retarget_compiled_exact_reference COMMAND htmr-test-emr-targets-reference ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/../tests/fixtures/linux-x86_64/targets-compiled-expected.bin compiled)
+  set_tests_properties(emr.targets_retarget_compiled_exact_reference PROPERTIES LABELS "exact;acceptance;compiled-context")
+endif()
+add_test(NAME emr.sphere_collision_exact_reference COMMAND htmr-test-emr-sphere-collision ${PROJECT_SOURCE_DIR} --exact)
+set_tests_properties(emr.sphere_collision_exact_reference PROPERTIES LABELS "exact;acceptance;diagnostic;eager-context")
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_test(NAME emr.sphere_collision_compiled_exact_reference COMMAND htmr-test-emr-sphere-collision ${PROJECT_SOURCE_DIR} --exact --compiled)
+  set_tests_properties(emr.sphere_collision_compiled_exact_reference PROPERTIES LABELS "exact;acceptance" ENVIRONMENT "PJRT_NPROC=32")
+endif()
+
+# Keep the recorded-motion gates in the main build, not only external probes.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$" AND HTMR_EMR_XLA_AVX_GEMM)
+  add_executable(htmr-test-emr-soma-trajectory test_soma_trajectory.cpp)
+  target_link_libraries(htmr-test-emr-soma-trajectory PRIVATE htmr-emr-runner htmr-emr-motion)
+  add_test(NAME emr.soma3_trajectory_exact COMMAND htmr-test-emr-soma-trajectory
+    ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/whole-activity/soma3-q.npy)
+  set_tests_properties(emr.soma3_trajectory_exact PROPERTIES
+    LABELS "exact;acceptance;synthetic-soma;short-trajectory"
+    ENVIRONMENT "OMP_NUM_THREADS=16;MKL_NUM_THREADS=16;OPENBLAS_NUM_THREADS=16;PJRT_NPROC=32")
+  add_test(NAME emr.soma100_trajectory_exact COMMAND htmr-test-emr-soma-trajectory
+    ${PROJECT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/whole-activity/soma100-q.npy)
+  set_tests_properties(emr.soma100_trajectory_exact PROPERTIES
+    LABELS "exact;acceptance;synthetic-soma"
+    ENVIRONMENT "OMP_NUM_THREADS=16;MKL_NUM_THREADS=16;OPENBLAS_NUM_THREADS=16;PJRT_NPROC=32")
+endif()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+  add_executable(htmr-test-emr-no-slip-trajectory-reference test_no_slip_trajectory_reference.cpp)
+  target_link_libraries(htmr-test-emr-no-slip-trajectory-reference PRIVATE htmr-emr-locomotion-rows)
+  add_test(NAME emr.no_slip_dance100_exact_reference
+    COMMAND htmr-test-emr-no-slip-trajectory-reference
+      ${CMAKE_CURRENT_SOURCE_DIR}/../kinematics/fixtures
+      ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/no-slip/dance100.bin)
+  if(TARGET htmr-emr-smplx AND HTMR_EMR_SMPLX_MODEL_ROOT)
+    set(HTMR_EMR_DANCE3945_REFERENCE "" CACHE FILEPATH "Frozen original complete dance3945 q NPY")
+    if(HTMR_EMR_XLA_AVX_GEMM AND HTMR_EMR_DANCE3945_REFERENCE)
+      file(SHA256 "${HTMR_EMR_DANCE3945_REFERENCE}" dance3945_reference_sha)
+      if(NOT dance3945_reference_sha STREQUAL "ebc7c773705f8cb53d0a031cd104b7202112b50b16fcebd15c85a86cf82e466c")
+        message(FATAL_ERROR "Unexpected original dance3945 trajectory reference")
+      endif()
+      add_executable(htmr-test-emr-recorded-trajectory test_recorded_trajectory.cpp)
+      target_link_libraries(htmr-test-emr-recorded-trajectory PRIVATE htmr-emr-runner htmr-emr-motion)
+      add_test(NAME emr.recorded_dance3945_trajectory_exact
+        COMMAND htmr-test-emr-recorded-trajectory ${PROJECT_SOURCE_DIR}
+          ${PROJECT_SOURCE_DIR}/sample_data/lafan1_smplx/dance1_subject2.npz
+          ${HTMR_EMR_SMPLX_MODEL_ROOT} ${HTMR_EMR_DANCE3945_REFERENCE})
+      add_test(NAME emr.recorded_dance3945_explicit_config_exact
+        COMMAND htmr-test-emr-recorded-trajectory ${PROJECT_SOURCE_DIR}
+          ${PROJECT_SOURCE_DIR}/sample_data/lafan1_smplx/dance1_subject2.npz
+          ${HTMR_EMR_SMPLX_MODEL_ROOT} ${HTMR_EMR_DANCE3945_REFERENCE}
+          locomotion/smplx_to_unitree_g1.json)
+      set_tests_properties(emr.recorded_dance3945_trajectory_exact
+        emr.recorded_dance3945_explicit_config_exact PROPERTIES
+        LABELS "exact;acceptance;real-model;full-trajectory"
+        ENVIRONMENT "OMP_NUM_THREADS=16;MKL_NUM_THREADS=16;OPENBLAS_NUM_THREADS=16;PJRT_NPROC=32")
+    endif()
+    add_executable(htmr-test-emr-prepared-targets-reference test_prepared_targets_reference.cpp)
+    target_link_libraries(htmr-test-emr-prepared-targets-reference PRIVATE htmr-emr-locomotion-rows htmr-emr-motion)
+    add_test(NAME emr.prepared_dance3945_exact_reference
+      COMMAND htmr-test-emr-prepared-targets-reference ${PROJECT_SOURCE_DIR}
+        ${PROJECT_SOURCE_DIR}/sample_data/lafan1_smplx/dance1_subject2.npz
+        ${HTMR_EMR_SMPLX_MODEL_ROOT}
+        ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/targets/dance3945-compiled.bin)
+    set_tests_properties(emr.prepared_dance3945_exact_reference PROPERTIES
+      LABELS "exact;real-model;smplx" ENVIRONMENT "OMP_NUM_THREADS=16;MKL_NUM_THREADS=16;OPENBLAS_NUM_THREADS=16")
+  endif()
+endif()

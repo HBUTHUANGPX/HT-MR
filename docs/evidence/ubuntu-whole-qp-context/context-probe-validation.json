@@ -1,0 +1,24 @@
+{
+  "cases": 556,
+  "recorded_cases": 44,
+  "random_cases": 512,
+  "seed": 42197,
+  "normal": {
+    "values": 17792,
+    "scalar_mismatch": 0,
+    "byte_mismatch": 0,
+    "first": null,
+    "nonfinite_actual": 0,
+    "nonfinite_reference": 0,
+    "max_abs": 0.0
+  },
+  "violation": {
+    "values": 556,
+    "scalar_mismatch": 0,
+    "byte_mismatch": 0,
+    "first": null,
+    "nonfinite_actual": 0,
+    "nonfinite_reference": 0,
+    "max_abs": 0.0
+  }
+}

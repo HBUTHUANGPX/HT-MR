@@ -1,0 +1,31 @@
+{
+  "fixtures": [
+    {
+      "file": "pair-distance-original-20261205.bin",
+      "bytes": 484236,
+      "sha256": "b2bc648dc7763ed49876837544de5d2947837fbcbf10dee22bb913ed19d1fefd"
+    },
+    {
+      "file": "integration-monotone-original-20261205.bin",
+      "bytes": 33036,
+      "sha256": "339a3115b8b2298b6ef8829b6ad6edd10fb6ff3bb8f73ac3f8d143639eeb8502"
+    }
+  ],
+  "source_reference": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/tasks/dexterous/surface_polish.py",
+  "sources": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/surface-polish/polish-scan-pairs-original.npz",
+      "sha256": "a7b20d05dcdfee9a0c793421bbe2cbcac98291e860b512728d53406735f1f470"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/surface-polish/trajectory-case-1-pairs-original-20261205.npz",
+      "sha256": "4700dda8a7446cff94f50b139ce1cf45201442be7a007c638f2001229e1f9db5"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/surface-polish/trajectory-case-1-scan-original-20261205.npz",
+      "sha256": "55618069d79ac3783fdd50f28344ff66355b2541a8495f28a79c892ea5540be1"
+    }
+  ],
+  "generation": "Original make_polish instrumented only to return scan intermediate values outside repo; arithmetic unchanged. Case1 instrumented final raw q byte-exact against immutable polish-original.bin. Pair fixture preserves all 96 lanes/iterations and 8640 distances; monotone integration preserves all 48 lanes/iterations and 1392 configuration values.",
+  "oracle_tolerance": 0
+}

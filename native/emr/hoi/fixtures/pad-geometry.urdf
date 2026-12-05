@@ -1,0 +1,5 @@
+<robot name="pads">
+<link name="root"/><link name="right"/><link name="left"/>
+<joint name="r" type="revolute"><parent link="root"/><child link="right"/><origin xyz="0.2 0 0"/><axis xyz="0 1 0"/><limit lower="-2" upper="2" effort="1" velocity="1"/></joint>
+<joint name="l" type="revolute"><parent link="root"/><child link="left"/><origin xyz="-0.2 0 0"/><axis xyz="0 1 0"/><limit lower="-2" upper="2" effort="1" velocity="1"/></joint>
+</robot>

@@ -1,0 +1,20 @@
+from pathlib import Path
+import json,hashlib
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';w=base/'htmr-regression/cpu-closure-20261204';src=d/'umr-reference-449a344/scripts/benchmarks/native_workflow/check_batch_execution.py';s=src.read_text();s=s.replace("'retarget_gpus':'0'","'retarget_gpus':'cpu'")
+s=s.replace("batchfile=w/'batch.json';", "mode=os.environ.get('UMR_CLOSURE_EXECUTOR','legacy')\nif mode=='thread':batch['batch']['cpu_executor']='thread'\nbatchfile=w/'batch.json';")
+old="assert stable_summary(w/'reference'/robot/'batch_summary.json')==stable_summary(w/'output'/robot/'batch_summary.json'),'summary semantic fields'"
+new="""reference_summary=stable_summary(w/'reference'/robot/'batch_summary.json')
+native_summary=stable_summary(w/'output'/robot/'batch_summary.json')
+expected_extensions={'cpu_executor':'thread' if mode=='thread' else 'process','source_executor':'process','source_in_parent_process':False,'source_batch_audit':[],'reference_source_cache':False}
+assert set(native_summary)-set(reference_summary)==set(expected_extensions),'unknown or missing extension fields'
+for key,value in expected_extensions.items():assert type(native_summary[key]) is type(value) and native_summary[key]==value,(key,native_summary[key],value)
+assert {k:v for k,v in native_summary.items() if k not in expected_extensions}==reference_summary,'original summary semantic fields'
+(w/'summary-contract.json').write_text(json.dumps({'original_fields_exact':True,'known_additive_fields_exact':expected_extensions,'full_original_schema_equal':False,'contract':'docs/source_thread_execution_notes.md: New summary fields are additive'},indent=2)+'\\n')"""
+assert old in s;s=s.replace(old,new);s=s.replace("scope='mixed 12/7 frame integration fixtures, not full trajectory speed'", "scope='mixed short integration fixtures, not full trajectory speed',cpu_executor=mode,additive_summary_contract=True")
+dst=d/'reference-checks/check_batch_execution_contract.py';dst.write_text(s)
+(w/'batch-harness-provenance.json').write_text(json.dumps({'original':str(src),'original_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'adapted':str(dst),'adapted_sha256':hashlib.sha256(dst.read_bytes()).hexdigest(),'changes':['CPU device selection','optional native thread executor (original ignores native extension)','validate exactly five documented additive summary fields before comparing every original field'],'strict_failure_evidence_preserved':'../cpu-expanded-20261204/batch-direct-2, batch-direct-4, batch-dry-2'},indent=2)+'\n')
+p=d/'reference-checks/run_closure_jobs.py';s=p.read_text();s=s.replace("'UMR_COACD_LIBRARY']", "'UMR_COACD_LIBRARY','UMR_CLOSURE_EXECUTOR']")
+s=s.replace('else:raise ValueError(group)',"""elif group in ['batch-legacy','batch-thread']:
+ env['UMR_CLOSURE_EXECUTOR']=group.removeprefix('batch-')
+ jobs=[(group+'-'+kind+'-'+workers,[py,'-B',d/'reference-checks/check_batch_execution_contract.py',b/'umr-native',ref/'scripts',prev/'batch-base.json',w/(group+'-'+kind+'-'+workers),kind,workers]) for kind,workers in [('direct','1'),('direct','2'),('direct','4'),('direct','8'),('dry','2')]]
+else:raise ValueError(group)""");p.write_text(s)

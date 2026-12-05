@@ -1,0 +1,18 @@
+{
+  "g1": {
+    "field_order_equal": true,
+    "qpos_shape": [
+      3945,
+      36
+    ],
+    "dtypes_equal": true
+  },
+  "piplus": {
+    "field_order_equal": true,
+    "qpos_shape": [
+      5771,
+      29
+    ],
+    "dtypes_equal": true
+  }
+}

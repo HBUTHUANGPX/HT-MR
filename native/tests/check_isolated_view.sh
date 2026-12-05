@@ -33,7 +33,7 @@ args+=(--ro-bind /usr/share/glvnd/egl_vendor.d /usr/share/glvnd/egl_vendor.d)
 for device in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/nvidia-uvm-tools; do
  [[ ! -e "$device" ]] || args+=(--dev-bind "$device" "$device")
 done
-args+=(--ro-bind "$input" /input.npz --ro-bind "$assets" "$assets" --bind "$output" /output --chdir /output --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 --setenv IMAGEIO_FFMPEG_EXE /bin/ffmpeg --setenv HOME /output)
+args+=(--ro-bind "$input" /input.npz --ro-bind "$assets" "$assets" --bind "$output" /output --chdir /output --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv IMAGEIO_FFMPEG_EXE /bin/ffmpeg --setenv HOME /output)
 bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o /output/view.trace /bin/umr-native view --root /output --result /input.npz --robot-xml "$xml" --record-video /output/native.mp4 --record-width 320 --record-height 240 --end 4 > "$output/view.log" 2>&1
 if grep -E 'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+' "$output/view.trace"; then
  echo 'Unexpected Python access' >&2; exit 1

@@ -1,0 +1,46 @@
+[
+  {
+    "profile": "default",
+    "returncode": 0
+  },
+  {
+    "profile": "pjrt1",
+    "returncode": 0
+  },
+  {
+    "profile": "pjrt2",
+    "returncode": 0
+  },
+  {
+    "profile": "pjrt4",
+    "returncode": 0
+  },
+  {
+    "profile": "pjrt8",
+    "returncode": 0
+  },
+  {
+    "profile": "pjrt32",
+    "returncode": 0
+  },
+  {
+    "profile": "nproc3",
+    "returncode": 0
+  },
+  {
+    "profile": "fallback4",
+    "returncode": 0
+  },
+  {
+    "profile": "negative",
+    "returncode": 0
+  },
+  {
+    "profile": "precedence",
+    "returncode": 0
+  },
+  {
+    "profile": "affinity4",
+    "returncode": 0
+  }
+]

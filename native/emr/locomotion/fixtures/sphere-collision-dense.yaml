@@ -1,0 +1,18 @@
+collision_spheres:
+  pelvis:
+  - center:
+    - 10000.0
+    - 0
+    - 0
+    radius: 0.01
+  roll_link:
+  - center:
+    - 10000.001
+    - 0
+    - 0
+    radius: 0.02
+  - center:
+    - 10000.002
+    - 0
+    - 0
+    radius: 0.02

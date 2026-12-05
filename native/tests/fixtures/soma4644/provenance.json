@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "scope": "complete raw AMASS SOMA-subset pose156 input to SMPL-X UMR qpos/fps/frame_ids regression; not dedicated SOMA bind_shape model coverage or whole corpus acceptance",
+  "source_frames": 4644,
+  "original_case_failure": "qpos1808different first[906,20]",
+  "original_reference_unchanged": true,
+  "files": {
+    "config.json": "ced5018a8fb9e914f41e954a9b0072a78678be7b4700f0e89c004323ced2ff49",
+    "reference.npz": "a0796e980c22bd27d02eb3e033c6fa6987522133c15dd901a84a60f1d3bb6e4e",
+    "/home/ubuntu/Code/H2O/data/AMASS/AMASS_Complete3/SOMA/soma_subject1/random_003_stageii.npz": "009926878a415c254cf1ed8ce24f57eb1cc08b4bdd805d2bcc59d86263511605",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/g1/correspondence_slots_final.npz": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e",
+    "/home/ubuntu/HPX_LOCO_2/GMR/assets/unitree_g1/g1_mocap_29dof.xml": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8",
+    "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/models/SMPLX_FEMALE.npz": "b2a3686c9d6d218ff6822fba411c607a3c8125a70af340f384ce68bebecabe0e",
+    "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/models/SMPLX_MALE.npz": "ab318e3f37d2bfaae26abf4e6fab445c2a610e1d63714794d60379cc263bc2a5",
+    "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/umr-full-solver-16/models/SMPLX_NEUTRAL.npz": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+  },
+  "input_schema": "umr_pose_156"
+}

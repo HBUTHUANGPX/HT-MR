@@ -1,11 +1,11 @@
 #include "umr/motion.hpp"
 #include "umr/value.hpp"
-#include <ATen/Parallel.h>
+#include "umr/test_thread_profile.hpp"
 #include <fstream>
 int main(int argc, char **argv) {
   if (argc != 5 && argc != 7)
     return 2;
-  at::set_num_threads(1);
+  umr::test::require_ambient16(__FILE__);
   auto chosen =
       argc == 7 ? umr::select_smpl_motion(argv[1], argv[5], std::stoll(argv[6]))
                 : std::pair<std::string, umr::SmplMotion>{

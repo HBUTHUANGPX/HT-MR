@@ -1,0 +1,53 @@
+{
+  "reference_kind": "previous native WholeOffline run with known q differences, not original oracle metadata",
+  "compared": [
+    "clip_params",
+    "frames",
+    "fps",
+    "sanity"
+  ],
+  "differences": {
+    "sanity": {
+      "previous": {
+        "foot_ee_z_median": 0.007589284197893859,
+        "foot_ee_z_min": 0.005636215577939065,
+        "foot_ee_z_p5": 0.00564335551943556,
+        "frames": 3945.0,
+        "frames_below_floor": 0.0,
+        "frames_self_collision": 0.012420785804816223,
+        "limit_violation_config": 0.0,
+        "limit_violation_robot": 0.0,
+        "nonfinite": 0.0,
+        "root_z_max": 0.8656157073065837,
+        "root_z_median": 0.7231492243512653,
+        "root_z_min": 0.3770208602480483,
+        "self_collision_min_dist": -0.0008307173437054616,
+        "sphere_bottom_min": 0.0007441552115711805
+      },
+      "activity": {
+        "foot_ee_z_median": 0.007589284197894033,
+        "foot_ee_z_min": 0.005636215577939158,
+        "foot_ee_z_p5": 0.005643355519435632,
+        "frames": 3945.0,
+        "frames_below_floor": 0.0,
+        "frames_self_collision": 0.012420785804816223,
+        "limit_violation_config": 0.0,
+        "limit_violation_robot": 0.0,
+        "nonfinite": 0.0,
+        "root_z_max": 0.8656157073065837,
+        "root_z_median": 0.7231492243512652,
+        "root_z_min": 0.3770208602480483,
+        "self_collision_min_dist": -0.0008307173437054616,
+        "sphere_bottom_min": 0.0007441552115713332
+      }
+    }
+  },
+  "summary_json_sha256": {
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/whole-context-cli/summary.json": "ec6ab78a79362441be08e6acbf1e4e193a9d7fce638c90cd6eb6165ba5a4f4b8",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli/summary.json": "e3e51bcd4a6410a1733a7bafe4bc4e7fe8681fa3128927ec7ea91999446e4378"
+  },
+  "npz_sha256": {
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/whole-context-cli/dance1_subject2.npz": "9db1192accda70f4251b448d3b7bb5a548a84b469554bf8cc79e53052e70de3f",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli/dance1_subject2.npz": "e45692b0981e57ec30864140838933568ae6e122230cb8ecb886fe50cd054202"
+  }
+}

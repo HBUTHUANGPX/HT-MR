@@ -1,0 +1,17 @@
+{
+  "oracle": "htmr-reference-emr 67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "freeze_command": "cd /home/ubuntu/HPX_LOCO_2/htmr-reference-emr && PYTHONPATH=/home/ubuntu/HPX_LOCO_2/htmr-reference-emr OPENBLAS_NUM_THREADS=1 /home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python -B /home/ubuntu/HPX_LOCO_2/htmr-regression/emr-rotations-20261204/filter-oracle-20261204/freeze-isolated.py",
+  "compile_command": "c++ -O2 -std=c++20 -ffp-contract=off -fno-fast-math -ffunction-sections -fdata-sections -I /home/ubuntu/HPX_LOCO_2/HT-MR/native/include -I /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/include -I /home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3 /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_trajectory_filter.cpp /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/trajectory_filter.cpp /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/poses.cpp /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/matrix_projection.cpp -Wl,--gc-sections -ldl -o trajectory-test-fixed",
+  "test_command": "UMR_SCIPY_BLAS_LIBRARY=/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so OPENBLAS_NUM_THREADS=1 ./trajectory-test-fixed frozen/savgol-trajectory-original-linux.bin",
+  "result": "PASS scoped standalone validation: 10/10 cases, 1295 bitwise exact float64 outputs; raw 75/75 cases exact",
+  "fixture_sha256": "da7d7ee0d8297b81753a37131e5a36401718f0aeb49540a347e405dd070b75ca",
+  "diagnosis": "SciPy as_rotvec angle/sin(angle/2) versus angle/norm; einsum expression-specific reduction: matrix and forward position 012; reverse position 021. No FMA.",
+  "sha256": {
+    "trajectory-test-fixed": "7f3478fe53bdde78e42cbff2421c65261265cf66b30cfffe98f9e7dfa5ea706c",
+    "test-fixed.log": "8d592cb00189ef06285bcb84ea36a7597286837a4753b6d3b14df118be3846e1",
+    "raw-report-fixed.json": "0a1283bf5ffcbdcfb68b0a4b80ee6b849b637adf00f5171381f45a21278d0a58",
+    "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/trajectory_filter.cpp": "47e43afe46cae1e4acd8f19fbe1681f0e2534189057bf594a7b707b631a6edb7",
+    "trajectory_filter.cpp": "47e43afe46cae1e4acd8f19fbe1681f0e2534189057bf594a7b707b631a6edb7"
+  },
+  "raw_report_absolute_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-rotations-20261204/filter-oracle-20261204/raw-report-fixed.json"
+}

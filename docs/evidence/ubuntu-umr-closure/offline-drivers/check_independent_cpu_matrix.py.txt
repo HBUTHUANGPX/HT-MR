@@ -1,0 +1,22 @@
+from pathlib import Path
+import json,sys,subprocess,numpy as np,hashlib
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';w=base/'htmr-regression/cpu-closure-20261204';ref=d/'umr-reference-449a344';sys.path.insert(0,str(ref/'scripts/benchmarks/native_workflow'))
+from measure_independent_pipelines import independent_config,audit_ownership
+fixture=w/'batch-legacy-direct-4';root=w/'independent-matrix';root.mkdir(exist_ok=False);motions=sorted(str(p.resolve()) for p in (fixture/'inputs').glob('*.npz'));reports=[]
+for mode in ['process','thread']:
+ for workers in [1,2,4,8]:
+  case={'name':f'{mode}-{workers}','executor':mode,'workers':workers};p=root/case['name'];p.mkdir();cfg=independent_config(json.loads((fixture/'batch.json').read_text()),case);cfg['batch'].update(output_root=str(p/'output'),temp_config_root=str(p/'configs'));path=p/'batch.json';path.write_text(json.dumps(cfg,indent=2)+'\n')
+  cmd=[str(d/'build-umr-cpu/native/umr-native'),'batch','--root',str(ref),'--config',str(fixture/'config.json'),'--batch-config',str(path)]
+  with (p/'run.log').open('w') as f:run=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT)
+  report={**case,'command':cmd,'exit_code':run.returncode};reports.append(report)
+  (root/'report.json').write_text(json.dumps(reports,indent=2)+'\n');assert run.returncode==0,(case,(p/'run.log').read_text()[-2000:])
+  results=[]
+  for golden in sorted((fixture/'reference/unitree_g1').glob('*.npz')):
+   target=p/'output/unitree_g1'/golden.name
+   with np.load(golden,allow_pickle=True) as a,np.load(target,allow_pickle=True) as b:
+    assert a.files==b.files
+    for k in a.files:assert a[k].dtype==b[k].dtype and a[k].shape==b[k].shape and (a[k].tolist()==b[k].tolist() if a[k].dtype.hasobject else a[k].tobytes()==b[k].tobytes()),(case,k)
+    results.append({'name':golden.name,'frames':len(a['qpos']),'fields':len(a.files),'exact':True,'reference_sha256':hashlib.sha256(golden.read_bytes()).hexdigest(),'native_sha256':hashlib.sha256(target.read_bytes()).hexdigest()})
+  summary=json.loads((p/'output/unitree_g1/batch_summary.json').read_text());audit=audit_ownership(summary,case,motions);assert audit['exact'],audit
+  report.update(outputs=results,ownership_audit=audit,exact=True,scope='CPU independent source+solve per task; original short-trajectory outputs; not CUDA or speed')
+  (root/'report.json').write_text(json.dumps(reports,indent=2)+'\n');print(json.dumps({'case':case['name'],'exact':True,'outputs':len(results),'ownership_exact':True}),flush=True)

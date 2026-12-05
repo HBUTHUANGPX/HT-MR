@@ -1,0 +1,41 @@
+{
+  "trans": {
+    "exact": true,
+    "shape": [
+      7334,
+      3
+    ],
+    "reference_sha256": "298340eee24f5bf7618810052a01b4c2e39d0870dca156343a2c24819342bebe",
+    "native_sha256": "298340eee24f5bf7618810052a01b4c2e39d0870dca156343a2c24819342bebe"
+  },
+  "gender": {
+    "exact": true,
+    "shape": [],
+    "reference_sha256": "957b6847e8aeaaa21d367f3c04ef49ddaabcfa26ba05621a755ec7955d553301",
+    "native_sha256": "957b6847e8aeaaa21d367f3c04ef49ddaabcfa26ba05621a755ec7955d553301"
+  },
+  "mocap_frame_rate": {
+    "exact": true,
+    "shape": [],
+    "reference_sha256": "74b4dda3624aed85d808e91d84b08aad88563b02fe290e0d327865c33d2bafbd",
+    "native_sha256": "74b4dda3624aed85d808e91d84b08aad88563b02fe290e0d327865c33d2bafbd"
+  },
+  "betas": {
+    "exact": true,
+    "shape": [
+      16
+    ],
+    "reference_sha256": "b257bda37c5e54922feeb35919cf55fe8f34fe7541e3fa3e5586b3770c4c3472",
+    "native_sha256": "b257bda37c5e54922feeb35919cf55fe8f34fe7541e3fa3e5586b3770c4c3472"
+  },
+  "poses": {
+    "exact": true,
+    "shape": [
+      7334,
+      55,
+      3
+    ],
+    "reference_sha256": "b361678c4e064385e4171fa8f5f71b703f84e0a1c2ccb42b8351c8b969309aa0",
+    "native_sha256": "b361678c4e064385e4171fa8f5f71b703f84e0a1c2ccb42b8351c8b969309aa0"
+  }
+}

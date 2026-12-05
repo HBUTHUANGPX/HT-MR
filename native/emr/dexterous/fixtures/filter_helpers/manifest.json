@@ -1,0 +1,1061 @@
+{
+  "cases": [
+    {
+      "name": "blend1",
+      "op": 0,
+      "outputs": [
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "contact1w1",
+      "op": 1,
+      "outputs": [
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "contact1w4",
+      "op": 1,
+      "outputs": [
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "contact1w9",
+      "op": 1,
+      "outputs": [
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "smooth1refFalse",
+      "op": 2,
+      "outputs": [
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "smooth1refTrue",
+      "op": 2,
+      "outputs": [
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "follow1e1",
+      "op": 3,
+      "outputs": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "follow1e4",
+      "op": 3,
+      "outputs": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "follow1e9",
+      "op": 3,
+      "outputs": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "blend4",
+      "op": 0,
+      "outputs": [
+        [
+          4,
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "contact4w1",
+      "op": 1,
+      "outputs": [
+        [
+          4,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "contact4w4",
+      "op": 1,
+      "outputs": [
+        [
+          4,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "contact4w9",
+      "op": 1,
+      "outputs": [
+        [
+          4,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "smooth4refFalse",
+      "op": 2,
+      "outputs": [
+        [
+          4,
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "smooth4refTrue",
+      "op": 2,
+      "outputs": [
+        [
+          4,
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "follow4e1",
+      "op": 3,
+      "outputs": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "name": "follow4e4",
+      "op": 3,
+      "outputs": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "name": "follow4e9",
+      "op": 3,
+      "outputs": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "name": "blend31",
+      "op": 0,
+      "outputs": [
+        [
+          31,
+          3,
+          3
+        ],
+        [
+          31,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "contact31w1",
+      "op": 1,
+      "outputs": [
+        [
+          31,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "contact31w4",
+      "op": 1,
+      "outputs": [
+        [
+          31,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "contact31w9",
+      "op": 1,
+      "outputs": [
+        [
+          31,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "smooth31refFalse",
+      "op": 2,
+      "outputs": [
+        [
+          31,
+          3,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "smooth31refTrue",
+      "op": 2,
+      "outputs": [
+        [
+          31,
+          3,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "follow31e1",
+      "op": 3,
+      "outputs": [
+        [
+          31
+        ]
+      ]
+    },
+    {
+      "name": "follow31e4",
+      "op": 3,
+      "outputs": [
+        [
+          31
+        ]
+      ]
+    },
+    {
+      "name": "follow31e9",
+      "op": 3,
+      "outputs": [
+        [
+          31
+        ]
+      ]
+    },
+    {
+      "name": "follow_nonzero1",
+      "op": 3,
+      "outputs": [
+        [
+          41
+        ]
+      ]
+    },
+    {
+      "name": "follow_nonzero4",
+      "op": 3,
+      "outputs": [
+        [
+          41
+        ]
+      ]
+    },
+    {
+      "name": "follow_nonzero9",
+      "op": 3,
+      "outputs": [
+        [
+          41
+        ]
+      ]
+    },
+    {
+      "name": "edge_smooth5w4rFalse",
+      "op": 2,
+      "outputs": [
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth5w4rTrue",
+      "op": 2,
+      "outputs": [
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth5w8rFalse",
+      "op": 2,
+      "outputs": [
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth5w8rTrue",
+      "op": 2,
+      "outputs": [
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth5w50rFalse",
+      "op": 2,
+      "outputs": [
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth5w50rTrue",
+      "op": 2,
+      "outputs": [
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_contact5w2",
+      "op": 1,
+      "outputs": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact5w8",
+      "op": 1,
+      "outputs": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact5w50",
+      "op": 1,
+      "outputs": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact5w2",
+      "op": 1,
+      "outputs": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact5w8",
+      "op": 1,
+      "outputs": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact5w50",
+      "op": 1,
+      "outputs": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact5w2",
+      "op": 1,
+      "outputs": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact5w8",
+      "op": 1,
+      "outputs": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact5w50",
+      "op": 1,
+      "outputs": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_blend5",
+      "op": 0,
+      "outputs": [
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "edge_smooth12w4rFalse",
+      "op": 2,
+      "outputs": [
+        [
+          12,
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth12w4rTrue",
+      "op": 2,
+      "outputs": [
+        [
+          12,
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth12w8rFalse",
+      "op": 2,
+      "outputs": [
+        [
+          12,
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth12w8rTrue",
+      "op": 2,
+      "outputs": [
+        [
+          12,
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth12w50rFalse",
+      "op": 2,
+      "outputs": [
+        [
+          12,
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth12w50rTrue",
+      "op": 2,
+      "outputs": [
+        [
+          12,
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_contact12w2",
+      "op": 1,
+      "outputs": [
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact12w8",
+      "op": 1,
+      "outputs": [
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact12w50",
+      "op": 1,
+      "outputs": [
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact12w2",
+      "op": 1,
+      "outputs": [
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact12w8",
+      "op": 1,
+      "outputs": [
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact12w50",
+      "op": 1,
+      "outputs": [
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact12w2",
+      "op": 1,
+      "outputs": [
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact12w8",
+      "op": 1,
+      "outputs": [
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact12w50",
+      "op": 1,
+      "outputs": [
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_blend12",
+      "op": 0,
+      "outputs": [
+        [
+          12,
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "edge_smooth29w4rFalse",
+      "op": 2,
+      "outputs": [
+        [
+          29,
+          3,
+          3
+        ],
+        [
+          29,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth29w4rTrue",
+      "op": 2,
+      "outputs": [
+        [
+          29,
+          3,
+          3
+        ],
+        [
+          29,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth29w8rFalse",
+      "op": 2,
+      "outputs": [
+        [
+          29,
+          3,
+          3
+        ],
+        [
+          29,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth29w8rTrue",
+      "op": 2,
+      "outputs": [
+        [
+          29,
+          3,
+          3
+        ],
+        [
+          29,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth29w50rFalse",
+      "op": 2,
+      "outputs": [
+        [
+          29,
+          3,
+          3
+        ],
+        [
+          29,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_smooth29w50rTrue",
+      "op": 2,
+      "outputs": [
+        [
+          29,
+          3,
+          3
+        ],
+        [
+          29,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "name": "edge_contact29w2",
+      "op": 1,
+      "outputs": [
+        [
+          29,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact29w8",
+      "op": 1,
+      "outputs": [
+        [
+          29,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact29w50",
+      "op": 1,
+      "outputs": [
+        [
+          29,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact29w2",
+      "op": 1,
+      "outputs": [
+        [
+          29,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact29w8",
+      "op": 1,
+      "outputs": [
+        [
+          29,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact29w50",
+      "op": 1,
+      "outputs": [
+        [
+          29,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact29w2",
+      "op": 1,
+      "outputs": [
+        [
+          29,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact29w8",
+      "op": 1,
+      "outputs": [
+        [
+          29,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_contact29w50",
+      "op": 1,
+      "outputs": [
+        [
+          29,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "edge_blend29",
+      "op": 0,
+      "outputs": [
+        [
+          29,
+          3,
+          3
+        ],
+        [
+          29,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow0e1",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow0e4",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow0e9",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow1e1",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow1e4",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow1e9",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow2e1",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow2e4",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow2e9",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow3e1",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow3e4",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    },
+    {
+      "name": "fractional_rotating_follow3e9",
+      "op": 3,
+      "outputs": [
+        [
+          37
+        ]
+      ]
+    }
+  ],
+  "sha256": "71d589b82faf108c5e5a4bb831fccda9a2a5b4d2ee577f8f42b8022537148935",
+  "bytes": 735596,
+  "indices": [
+    0,
+    5,
+    17
+  ]
+}

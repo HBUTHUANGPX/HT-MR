@@ -1,0 +1,1 @@
+1294 doubles checked, 0 bitwise mismatches

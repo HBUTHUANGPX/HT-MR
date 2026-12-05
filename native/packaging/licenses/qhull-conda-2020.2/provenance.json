@@ -1,0 +1,42 @@
+{
+  "provider": "qhull-conda-2020.2",
+  "binary": {
+    "path": "htmr-deps/hoi-libs/qhull-2020.2/lib/libqhull_r.so.8.0",
+    "sha256": "278bf5e6c3496513b35f46b304cd1bc41a97e6bdd2de34ea8716cb972f9109ce",
+    "bytes": 523016
+  },
+  "source_identity": {
+    "package": "qhull",
+    "version": "2020.2",
+    "build": "h434a139_5",
+    "channel": "conda-forge",
+    "source_sha256": "59356b229b768e6e2b09a701448bfa222c37b797a84f87f864f97462d8dbc7c5",
+    "binary_byte_match": "anaconda3/pkgs/.../lib/libqhull_r.so.8.0"
+  },
+  "licenses": [
+    {
+      "relative_file": "COPYING.txt",
+      "source": "/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/qhull-2020.2/COPYING.txt",
+      "sha256": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d",
+      "bytes": 1720
+    },
+    {
+      "relative_file": "README.txt",
+      "source": "/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/qhull-2020.2/README.txt",
+      "sha256": "46ca729250fbac2d529d007b76f3d23ffc44cd07bc70b3cc00a4aee37971d034",
+      "bytes": 551
+    },
+    {
+      "relative_file": "conda-about.json",
+      "source": "/home/ubuntu/anaconda3/pkgs/qhull-2020.2-h434a139_5/info/about.json",
+      "sha256": "754ab5b7350452fc25221f9265c16ecf661ae147115777ca174b833ee380d347",
+      "bytes": 6187
+    },
+    {
+      "relative_file": "conda-index.json",
+      "source": "/home/ubuntu/anaconda3/pkgs/qhull-2020.2-h434a139_5/info/index.json",
+      "sha256": "56870971d60514cc0742d908fdfc5e897128b31afc50bed7e6607cb9be446560",
+      "bytes": 316
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "source": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures/linux-x86_64/g1_frax_100.bin",
+  "poses": 100,
+  "values_per_pose": 1697,
+  "oracle": "EMR 67ad41c; Frax f5e87ab; JAX 0.9.1; original jit distances(tf), original jit rows(q,{}) unchanged outputs",
+  "sha256": "378977a1d5c5f062b5fd5826fda0170bbf30060bd5bd28be5f5319600566efd2",
+  "bytes": 1410851
+}

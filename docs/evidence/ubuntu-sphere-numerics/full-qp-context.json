@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "spheres",
+    "class": "SelfCollisionConstraint",
+    "start_row": 340,
+    "rows": 32,
+    "frames": 8,
+    "standalone_full_G_differences": 0,
+    "standalone_full_h_differences": 0
+  },
+  {
+    "mode": "links",
+    "class": "LinkPairSelfCollision",
+    "start_row": 340,
+    "rows": 32,
+    "frames": 8,
+    "standalone_full_G_differences": 0,
+    "standalone_full_h_differences": 0
+  }
+]

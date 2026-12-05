@@ -1,0 +1,43 @@
+{
+  "cache_budget_bytes": 0,
+  "cache_reservation_bytes": 0,
+  "decoupled_source_preprocess": false,
+  "event_log": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/output/unitree_g1/batch_events.31cc602d468840549f7f0de806bd8d84.jsonl",
+  "max_inflight_tasks": null,
+  "motion_folder": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/inputs",
+  "patterns": [
+    "*.npz",
+    "*.bvh"
+  ],
+  "persistent_workers": false,
+  "results": [
+    {
+      "cache_bytes": null,
+      "motion": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/inputs/first.npz",
+      "out": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/output/unitree_g1/first_unitree_g1.npz",
+      "profile": null,
+      "queue_seconds": 0.0,
+      "source_profile": null,
+      "status": "ok",
+      "wall_seconds": 10.607952596968971
+    },
+    {
+      "cache_bytes": null,
+      "motion": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/inputs/second.npz",
+      "out": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/batch-direct-2/output/unitree_g1/second_unitree_g1.npz",
+      "profile": null,
+      "queue_seconds": 0.0,
+      "source_profile": null,
+      "status": "ok",
+      "wall_seconds": 9.736210173927248
+    }
+  ],
+  "retarget_cpu_threads": 1,
+  "retarget_gpus": [],
+  "robot": "unitree_g1",
+  "source_feature_cache_format": "npz",
+  "source_feature_feeders": 0,
+  "source_feature_workers_per_gpu": 1,
+  "stream_chunk_frames": 5,
+  "workers": 2
+}

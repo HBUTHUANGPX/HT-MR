@@ -1,0 +1,7 @@
+HiGHS 1.12.0
+Source repository: https://github.com/ERGO-Code/HiGHS
+Source commit: 755a8e027a99a8d4ecf153a8dde4b2a767cdf384
+Unmodified source notices:
+LICENSE.txt SHA256 10b39dba7b7731175f0705398b6db4320b64add1bd2ed9f9ec5b512a9ef1bd95
+extern/filereaderlp/LICENSE SHA256 4374bb8064e5302f5ac6b82fd3e153a36670f04d0a6ee1bc55b3dc3faee923cc
+The artifact mapping is specific to the audited binary, not every libhighs build.

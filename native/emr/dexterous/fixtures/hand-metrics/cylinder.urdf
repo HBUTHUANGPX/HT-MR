@@ -1,0 +1,1 @@
+<robot name="primitive"><link name="palm"><visual><geometry><cylinder radius=".023" length=".071"/></geometry></visual></link><link name="index"/><joint name="hinge" type="revolute"><parent link="palm"/><child link="index"/><axis xyz="0 0 1"/><limit lower="-1" upper="1" effort="1" velocity="1"/></joint></robot>

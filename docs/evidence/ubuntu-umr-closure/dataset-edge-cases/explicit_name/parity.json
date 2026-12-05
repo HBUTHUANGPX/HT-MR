@@ -1,0 +1,13 @@
+{
+  "exact": true,
+  "fields": 31,
+  "names": [
+    "custom_template",
+    "unitree_g1"
+  ],
+  "points": [
+    2,
+    32,
+    3
+  ]
+}

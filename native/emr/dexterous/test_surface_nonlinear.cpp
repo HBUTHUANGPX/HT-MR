@@ -1,0 +1,5 @@
+#include "surface_nonlinear.hpp"
+#include "surface_numeric_evidence.hpp"
+#include <fstream>
+using namespace htmr::emr;
+int main(int argc,char**argv){try{if(argc!=2)throw std::runtime_error("usage: nonlinear reference");std::ifstream f(argv[1],std::ios::binary);char magic[8];f.read(magic,8);if(std::string(magic,8)!="HTSN0001")throw std::runtime_error("nonlinear magic");uint32_t n;f.read(reinterpret_cast<char*>(&n),4);surface_test::NumericEvidence evidence;for(uint32_t i=0;i<n;++i){double x[3];f.read(reinterpret_cast<char*>(x),sizeof x);if(!f)throw std::runtime_error("truncated nonlinear fixture");evidence.add("softplus",surface_detail::softplus(x[0]),x[1]);evidence.add("sigmoid",surface_detail::sigmoid(x[0]),x[2]);if(surface_detail::sigmoid(x[0])!=x[2])std::cerr<<std::setprecision(17)<<"sigmoid input="<<x[0]<<" actual="<<surface_detail::sigmoid(x[0])<<" expected="<<x[2]<<"\n";}evidence.print();return evidence.mismatches()?1:0;}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 2;}}

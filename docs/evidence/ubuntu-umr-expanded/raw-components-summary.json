@@ -1,0 +1,20 @@
+[
+  {
+    "name": "check_pickle",
+    "exit_code": 0,
+    "elapsed_seconds": 0.1515225920593366,
+    "timing_claim": false
+  },
+  {
+    "name": "check_character_collection",
+    "exit_code": 0,
+    "elapsed_seconds": 5.38665299594868,
+    "timing_claim": false
+  },
+  {
+    "name": "check_nr_fbx",
+    "exit_code": 0,
+    "elapsed_seconds": 1.5690406661015004,
+    "timing_claim": false
+  }
+]

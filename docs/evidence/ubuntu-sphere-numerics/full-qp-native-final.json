@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "spheres",
+    "frames": 8,
+    "G": {
+      "values": 8960,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "nonfinite_native": 0,
+      "nonfinite_oracle": 0,
+      "max_abs": 0.0
+    },
+    "h": {
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "nonfinite_native": 0,
+      "nonfinite_oracle": 0,
+      "max_abs": 0.0
+    }
+  },
+  {
+    "mode": "links",
+    "frames": 8,
+    "G": {
+      "values": 8960,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "nonfinite_native": 0,
+      "nonfinite_oracle": 0,
+      "max_abs": 0.0
+    },
+    "h": {
+      "values": 256,
+      "different_scalars": 0,
+      "different_bytes": 0,
+      "nonfinite_native": 0,
+      "nonfinite_oracle": 0,
+      "max_abs": 0.0
+    }
+  }
+]

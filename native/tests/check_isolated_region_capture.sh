@@ -13,7 +13,7 @@ for lib in "${libs[@]}"; do
 done
 for file in "$config" "$defaults" "$motion" "$slots" "$model" "$root/robot_configs" "$root/assets/smplx_parts_segm.pkl"; do args+=(--ro-bind "$file" "$file"); done
 args+=(--bind "$output/robot_assets" "$assets")
-args+=(--bind "$output" "$output" --chdir "$output" --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 --setenv HOME "$output")
+args+=(--bind "$output" "$output" --chdir "$output" --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv HOME "$output")
 bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o "$output/capture.trace" /bin/umr-native capture-regions --root "$root" --config "$config" --slots "$slots" --out "$output/captured" >"$output/capture.log" 2>&1
 if grep -E 'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+' "$output/capture.trace"; then exit 1; fi
 printf '%s\n' 'Native PiPlus mapping capture completed without Python'

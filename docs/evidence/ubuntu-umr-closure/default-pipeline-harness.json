@@ -1,0 +1,7 @@
+{
+  "source": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_pipeline_execution.py",
+  "source_sha256": "fac881e713a25133c4a7140ce72301e960d393dc72077944979c000a5307522a",
+  "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_pipeline_defaults_full_cpu.py",
+  "adapted_sha256": "abfbc09171510977b016433456e0d8a39caf9013cd4b4093c012b12ac7c92e85",
+  "changes": "Remove smoke point/epoch/model-width/frame caps; use original configuration defaults, relocate artifact paths, device CPU only"
+}

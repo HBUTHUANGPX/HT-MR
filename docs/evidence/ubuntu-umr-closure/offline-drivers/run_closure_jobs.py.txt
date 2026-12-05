@@ -1,0 +1,44 @@
+from pathlib import Path
+import os,sys,json,subprocess,time,hashlib
+from concurrent.futures import ThreadPoolExecutor
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';r=base/'HT-MR';ref=d/'umr-reference-449a344';scripts=ref/'scripts/benchmarks/native_workflow';b=d/'build-umr-cpu/native';w=base/'htmr-regression/cpu-closure-20261204';prev=base/'htmr-regression/cpu-expanded-20261204';old=base/'htmr-regression/cpu-full-20261204';py=d/'oracle-umr/bin/python';w.mkdir(exist_ok=True)
+env=dict(os.environ,**json.loads((old/'g1/reference.provenance.json').read_text())['environment'],PYTHONDONTWRITEBYTECODE='1',PYTHONUNBUFFERED='1',UMR_LEGACY_ORACLE_BUILD=str(d/'legacy-oracle'),UMR_COACD_LIBRARY=str(d/'oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so'))
+def run(job):
+ name,cmd=job;cmd=list(map(str,cmd));p=w/'jobs'/name;p.mkdir(parents=True,exist_ok=False);record={'command':cmd,'scope':'CPU portable NumPy; offline original oracle','environment':{k:env[k] for k in ['OPENBLAS_CORETYPE','NPY_DISABLE_CPU_FEATURES','OMP_NUM_THREADS','LD_LIBRARY_PATH','UMR_LEGACY_ORACLE_BUILD','UMR_COACD_LIBRARY','UMR_CLOSURE_EXECUTOR','UMR_DYNAMIC_SURFACE'] if k in env},'script_sha256':hashlib.sha256(Path(cmd[2]).read_bytes()).hexdigest() if len(cmd)>2 and Path(cmd[2]).is_file() else None};(p/'provenance.json').write_text(json.dumps(record,indent=2)+'\n');start=time.monotonic()
+ with (p/'run.log').open('w') as f:res=subprocess.run(cmd,env=env,cwd=ref,stdout=f,stderr=subprocess.STDOUT)
+ result={'name':name,'exit_code':res.returncode,'elapsed_seconds':time.monotonic()-start,'timing_claim':False};(p/'status.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result),flush=True);return result
+def check(name,*args):return (name,[py,'-B',scripts/(name+'.py'),*args])
+group=sys.argv[1]
+if group=='character-defaults':jobs=[check('check_character_pipeline',ref,b/'umr-native',old/'g1/config.json',w/'character-defaults','--full')]
+elif group=='adapt-dataset':jobs=[check('check_adapt_dataset',b/'umr-native',ref,w/'adapt-dataset')]
+elif group=='adapt-viewer':jobs=[check('check_adapt_viewer',b/'umr-native',ref,w/'adapt-dataset',w/'adapt-viewer')]
+elif group in ['batch-legacy','batch-thread']:
+ env['UMR_CLOSURE_EXECUTOR','UMR_DYNAMIC_SURFACE']=group.removeprefix('batch-')
+ jobs=[(group+'-'+kind+'-'+workers,[py,'-B',d/'reference-checks/check_batch_execution_contract.py',b/'umr-native',ref/'scripts',prev/'batch-base.json',w/(group+'-'+kind+'-'+workers),kind,workers]) for kind,workers in [('direct','1'),('direct','2'),('direct','4'),('direct','8'),('dry','2')]]
+elif group=='base-defaults':jobs=[('base-defaults-full-cpu',[py,'-B',d/'reference-checks/check_pipeline_defaults_full_cpu.py',b/'umr-native',ref/'scripts',old/'g1/config.json',w/'base-defaults-full-cpu'])]
+elif group=='input-combinations':
+ jobs=[check('check_dataset_edge_cases',b/'umr-native',ref/'scripts',old/'g1/config.json',w/'dataset-edge-cases'),check('check_dataset_cli',ref,b/'umr-native',old/'g1/config.json',w/'dataset-cli'),check('check_training_arguments',b/'umr-native',ref/'scripts'),check('check_pipeline_reuse_names',b/'umr-native',ref/'scripts',old/'g1/config.json'),check('check_character_arguments',ref,b/'umr-test-character-arguments',w/'character-arguments'),check('check_source_cache',b/'umr-test-source-cache',ref/'scripts'),check('check_training_schedule',b/'umr-test-training-schedule')]
+elif group=='hsi-preparation-order':
+ jobs=[check('check_hsi_reuse_preparation','--root',ref,'--native',b/'umr-native','--config',prev/'hsi-flat-cpu/config.json','--defaults',prev/'hsi-flat-cpu/defaults.json','--result',prev/'hsi-flat-cpu/result.npz','--out',w/'hsi-preparation-order')]
+elif group=='independent-matrix':jobs=[('independent-matrix',[py,'-B',d/'reference-checks/check_independent_cpu_matrix.py'])]
+elif group=='batch-failures':jobs=[check('check_batch_failure_logging','--root',ref,'--native',b/'umr-native','--config',prev/'batch-base.json','--slots',base/'htmr-regression/umr_assets/g1/correspondence_slots_final.npz','--out',w/'batch-failures')]
+elif group=='training-combinations':jobs=[('training-combinations',[py,'-B',d/'reference-checks/check_training_workflow_cpu.py',b/'umr-native',ref/'scripts',w/'training-combinations.json'])]
+elif group=='training-resample':
+ env['UMR_DYNAMIC_SURFACE']='1'
+ jobs=[('training-resample',[py,'-B',d/'reference-checks/check_training_workflow_cpu.py',b/'umr-native',ref/'scripts',w/'training-resample.json'])]
+elif group=='nr-stage-fixture':jobs=[('nr-stage-fixture',[py,'-B',d/'reference-checks/check_nr_wrapper_cpu.py',b/'umr-native',ref,prev/'nr-base-valid-template.json',w/'nr-stage-fixture'])]
+elif group=='nr-stages':jobs=[check('check_nr_stages',b/'umr-native',ref,w/'nr-stage-fixture',w/'nr-stages')]
+elif group=='hiphi-modes':jobs=[check('check_hiphi_batch_modes',b/'umr-native',ref,w/'hiphi-stage-fixture')]
+elif group=='soma-current-legacy':jobs=[('soma-current-legacy',[py,'-B',d/'reference-checks/check_current_soma_legacy_asset.py'])]
+elif group=='storage-inputs':
+ jobs=[check('check_joblib',b/'umr-test-pickle'),check('check_npz_members',b/'umr-native',w/'npz-members'),check('check_storage',b/'umr-native'),check('check_unicode_scalars',b/'umr-test-unicode-scalars',w/'unicode-scalars'),check('check_object_storage',b/'umr-native'),check('check_hsi_result',b/'umr-test-hsi-result',ref)]
+elif group=='soma-rig':
+ a=base/'htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42'
+ env.update(HF_HUB_OFFLINE='1',HF_HUB_DISABLE_IMPLICIT_TOKEN='1',HF_HOME=str(d/'hf-public'))
+ jobs=[check('check_soma_rig',b/'umr-test-soma-public-rig',a),check('check_soma_rig_edges',b/'umr-test-soma-rig',a/'SOMA_template_rig.usda'),('soma-procedural-cpu',[py,'-B',d/'reference-checks/check_soma_procedural_cpu.py',b/'umr-test-soma-procedural',a]),('soma-skinning-cpu',[py,'-B',d/'reference-checks/check_soma_skinning_cpu.py',b/'umr-test-soma-skinning',a/'SOMA_template_rig.usda']),('soma-regressor-cpu',[py,'-B',d/'reference-checks/check_soma_regressor_cpu.py',b/'umr-test-soma-regressor',a])]
+elif group=='soma-rig-correct-targets':
+ a=base/'htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42'
+ jobs=[('soma-rig-correct-target',[py,'-B',scripts/'check_soma_rig.py',b/'umr-test-soma-rig',a]),('soma-rig-edges-correct-target',[py,'-B',scripts/'check_soma_rig_edges.py',b/'umr-test-soma-public-rig',a/'SOMA_template_rig.usda'])]
+else:raise ValueError(group)
+with ThreadPoolExecutor(max_workers=2) as pool:results=list(pool.map(run,jobs))
+(w/(group+'-summary.json')).write_text(json.dumps(results,indent=2)+'\n')

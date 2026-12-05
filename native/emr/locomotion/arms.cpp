@@ -1,5 +1,6 @@
 // EMR locomotion/arms.py. Numerical-byte validation remains pending.
 #include "arms.hpp"
+#include "../human/scipy_math.hpp"
 #include <Eigen/Geometry>
 #include <algorithm>
 #include <cmath>
@@ -7,9 +8,19 @@
 #include <stdexcept>
 namespace htmr::emr {
 namespace {
-Eigen::Vector3d einsum(const Eigen::Matrix3d&R,const Eigen::Vector3d&v){Eigen::Vector3d out;for(int i=0;i<3;++i)out[i]=std::fma(R(i,2),v[2],R(i,0)*v[0])+R(i,1)*v[1];return out;}
-Eigen::Vector3d einsum_transposed(const Eigen::Matrix3d&R,const Eigen::Vector3d&v){Eigen::Vector3d out;for(int i=0;i<3;++i)out[i]=std::fma(R(2,i),v[2],std::fma(R(1,i),v[1],R(0,i)*v[0]));return out;}
-Eigen::Matrix3d mm(const Eigen::Matrix3d&a,const Eigen::Matrix3d&b){Eigen::Matrix3d out;for(int i=0;i<3;++i)for(int j=0;j<3;++j){double sum=a(i,0)*b(0,j);if(i<2){sum=std::fma(a(i,1),b(1,j),sum);sum=std::fma(a(i,2),b(2,j),sum);}else{sum+=a(i,1)*b(1,j);sum+=a(i,2)*b(2,j);}out(i,j)=sum;}return out;}
+Eigen::Vector3d einsum(const Eigen::Matrix3d&R,const Eigen::Vector3d&v){Eigen::Vector3d out;for(int i=0;i<3;++i)out[i]=detail::numpy_einsum3(R(i,0),R(i,1),R(i,2),v[0],v[1],v[2]);return out;}
+Eigen::Vector3d einsum_transposed(const Eigen::Matrix3d&R,const Eigen::Vector3d&v){Eigen::Vector3d out;for(int i=0;i<3;++i){
+#if defined(__linux__) && defined(__x86_64__)
+out[i]=(R(0,i)*v[0]+R(1,i)*v[1])+R(2,i)*v[2];
+#else
+out[i]=std::fma(R(2,i),v[2],std::fma(R(1,i),v[1],R(0,i)*v[0]));
+#endif
+}return out;}
+Eigen::Matrix3d mm(const Eigen::Matrix3d&a,const Eigen::Matrix3d&b){Eigen::Matrix3d out;for(int i=0;i<3;++i)for(int j=0;j<3;++j){double sum=a(i,0)*b(0,j);bool fused=i<2;
+#if defined(__linux__) && defined(__x86_64__)
+fused=true;
+#endif
+if(fused){sum=std::fma(a(i,1),b(1,j),sum);sum=std::fma(a(i,2),b(2,j),sum);}else{sum+=a(i,1)*b(1,j);sum+=a(i,2)*b(2,j);}out(i,j)=sum;}return out;}
 
 double npdot(const Eigen::Vector3d&a,const Eigen::Vector3d&b){return (a[0]*b[0]+a[1]*b[1])+a[2]*b[2];}
 double npnorm(const Eigen::Vector3d&a){return std::sqrt(npdot(a,a));}

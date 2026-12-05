@@ -1,0 +1,74 @@
+[
+  {
+    "case": "smpl_0",
+    "fields": 31,
+    "exact": true,
+    "names": [
+      "smpl_neutral",
+      "test_robot"
+    ]
+  },
+  {
+    "case": "smpl_1",
+    "fields": 31,
+    "exact": true,
+    "names": [
+      "smpl_neutral",
+      "test_robot"
+    ]
+  },
+  {
+    "case": "smpl_2",
+    "fields": 31,
+    "exact": true,
+    "names": [
+      "smpl_neutral",
+      "test_robot"
+    ]
+  },
+  {
+    "case": "smpl_3",
+    "fields": 31,
+    "exact": true,
+    "names": [
+      "smpl_neutral",
+      "test_robot"
+    ]
+  },
+  {
+    "case": "smplx_0",
+    "fields": 31,
+    "exact": true,
+    "names": [
+      "smplx_neutral",
+      "test_robot"
+    ]
+  },
+  {
+    "case": "smplx_1",
+    "fields": 31,
+    "exact": true,
+    "names": [
+      "smplx_neutral",
+      "test_robot"
+    ]
+  },
+  {
+    "case": "smplx_2",
+    "fields": 31,
+    "exact": true,
+    "names": [
+      "smplx_neutral",
+      "test_robot"
+    ]
+  },
+  {
+    "case": "smplx_3",
+    "fields": 31,
+    "exact": true,
+    "names": [
+      "smplx_neutral",
+      "test_robot"
+    ]
+  }
+]

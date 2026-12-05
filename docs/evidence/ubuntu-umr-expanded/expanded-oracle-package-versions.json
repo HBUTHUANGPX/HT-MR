@@ -1,0 +1,22 @@
+{
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "torch": "2.15.0+cpu",
+    "mujoco": "3.3.7",
+    "clarabel": "0.11.1",
+    "smplx": "0.1.28",
+    "trimesh": "5.2.2",
+    "embreex": "4.4.0.post1",
+    "rtree": "1.4.1",
+    "coacd": "1.0.5",
+    "obj2mjcf": "0.0.25",
+    "tqdm": "4.67.1",
+    "mink": "0.0.13",
+    "rich": "14.2.0",
+    "loop-rate-limiters": "1.2.0",
+    "joblib": "1.5.3",
+    "tyro": "1.0.17"
+  },
+  "warning": "SMPLX version label is insufficient: converter fork has separately recorded source hashes; native and original retarget use explicit 10 beta standard package."
+}

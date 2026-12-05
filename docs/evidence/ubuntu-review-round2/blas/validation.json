@@ -1,0 +1,92 @@
+{
+  "scope": "P0-5 EMR information smoother / UMR SciPy profile decoupling",
+  "changed_files": {
+    "native/emr/dexterous/CMakeLists.txt": "159eb55239dac891f3760a7101bdee4d21354fe58e5307a7719ba8853e86a624",
+    "native/emr/dexterous/surface_information.cpp": "856fb90321b2531f4d921da62ea6c5b6792a1e329fe5bf583745abd26b42d953",
+    "native/emr/dexterous/test_surface_information.cpp": "bf81f8d9b1accd49368b75527f70019a825ab9e7025ce8c524fb1f0413261c1e",
+    "native/src/emr_scipy_blas_runtime.cpp": "e970d82306f62347063939286da9eeaf61f4d472cae3d77deacf9765a23fa180"
+  },
+  "providers": {
+    "UMR": {
+      "path": "/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "sha256": "8fb864c29cac4b25f6e2c139491ea96f2724dde42d51394f84e9c4a622e34790",
+      "runtime": "unchanged RTLD_LOCAL|RTLD_DEEPBIND"
+    },
+    "EMR": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+      "sha256": "2a5b4c1a6311873c59132b2ceaaf3c26258a17350b7cd27ea8782a47e3322981",
+      "runtime": "dlmopen(LM_ID_NEWLM), no UMR environment override"
+    }
+  },
+  "fixtures": {
+    "surface-information.bin": "b13180f8ce184993c3738c4ba81aadd1f705c18cbea8463af53a4af1b12f3ed9",
+    "surface-information-extended.bin": "f93a52e4ccf51c8ec7f4d25480336350a99cf0d354b1d6c0c43112f2b37b6a29"
+  },
+  "commands": [
+    [
+      "cmake",
+      "-S",
+      "/home/ubuntu/HPX_LOCO_2/HT-MR",
+      "-B",
+      "/home/ubuntu/HPX_LOCO_2/htmr-oracle/p0-5-mixed-blas/build",
+      "-C",
+      "/home/ubuntu/HPX_LOCO_2/htmr-audit-response/emr-seed.cmake",
+      "-DUMR_SCIPY_BLAS_LIBRARY=/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so"
+    ],
+    [
+      "cmake",
+      "--build",
+      "/home/ubuntu/HPX_LOCO_2/htmr-oracle/p0-5-mixed-blas/build",
+      "--target",
+      "htmr-test-emr-surface-information",
+      "htmr-test-emr-information-umr-coexist",
+      "-j4"
+    ],
+    [
+      "ctest",
+      "--test-dir",
+      "/home/ubuntu/HPX_LOCO_2/htmr-oracle/p0-5-mixed-blas/build",
+      "-R",
+      "surface_information|information_umr_coexist",
+      "--output-on-failure"
+    ]
+  ],
+  "results": {
+    "original_configure": {
+      "exit": 1,
+      "log": "red-configure.log",
+      "reason": "Information smoothing requires the same pinned SciPy BLAS profile"
+    },
+    "mixed_configure": {
+      "exit": 0,
+      "log": "green-configure.log"
+    },
+    "mixed_tests": {
+      "exit": 0,
+      "passed": 5,
+      "log": "ctest.log"
+    },
+    "emr_only": {
+      "configure_exit": 0,
+      "build_exit": 0,
+      "ctest_exit": 0,
+      "passed": 3,
+      "log": "emr-only-ctest.log"
+    },
+    "wrong_emr_hash": {
+      "exit": 1,
+      "log": "reject-wrong-emr.log"
+    },
+    "original_emr_values": 909,
+    "strict_differences": 0,
+    "loader": "loader.log confirms UMR namespace [0], EMR namespace [1]",
+    "shared_build_used": false
+  },
+  "limitations": [
+    "Linux x86_64 glibc dlmopen profile; not a portable non-glibc backend.",
+    "OPENBLAS_CORETYPE is process-wide. Forcing Haswell changes EMR extended fixture (375/435 differences); this change does not isolate process environment or promise cross-CPU bitwise identity.",
+    "Provider path is absolute and SHA256 checked during CMake configure; relocation and post-configure replacement are not addressed.",
+    "UMR runtime/profile selection remains unchanged; no new UMR hash guard is claimed.",
+    "No main build, full trajectory, or full suite run by this task."
+  ]
+}

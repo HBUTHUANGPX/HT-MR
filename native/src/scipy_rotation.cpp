@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include "umr/numpy_lapack_symbols.hpp"
 extern "C" {
 void dgetrf_64_(const int64_t *, const int64_t *, double *, const int64_t *,
                 int64_t *, int64_t *);

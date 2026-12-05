@@ -1,0 +1,329 @@
+{
+  "scope": "capsule standalone distances and rows contexts; not whole-retarget acceptance",
+  "runs": [
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/tests/fixtures/linux-x86_64/capsule.bin",
+      "sha256": "5940fc34a742c3d90fea4abcc03d2a86f8f4a4ccb499ddda5bfd7ca3be0f9c23",
+      "bytes": 25639,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/tests/fixtures/linux-x86_64/capsule.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "1 poses, 1697 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 1,
+      "values": 1697,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/capsule/g1-100.bin",
+      "sha256": "378977a1d5c5f062b5fd5826fda0170bbf30060bd5bd28be5f5319600566efd2",
+      "bytes": 1410851,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/capsule/g1-100.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 169700 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 169700,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/capsule/dance-100.bin",
+      "sha256": "d20555fe7505bc16d7d101f94987a878d08bfe7914b829a02bd3a1fb2f69e2ff",
+      "bytes": 1410851,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/capsule/dance-100.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 169700 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 169700,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-dance3945.bin",
+      "sha256": "a47af6b7eba52c40d3e44ab14378a50a82616a09200778730944dc2a00b4b334",
+      "bytes": 55210091,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-dance3945.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "3945 poses, 6694665 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 3945,
+      "values": 6694665,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-1.bin",
+      "sha256": "7dd345fa3d174ec2314f6848b12b3c8cb9250e35cf52f755e365b2a76b002207",
+      "bytes": 61747,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 3700 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 3700,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-3.bin",
+      "sha256": "e8547c503f54b34f5ab61d7157113fca393ade73bec772dd61cb136d28a56f2b",
+      "bytes": 121779,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-3.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 11100 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 11100,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-4.bin",
+      "sha256": "7be930874e23fafce7cac66d06484f620b5a78506ebfd55e13bf63074f85e001",
+      "bytes": 151795,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-4.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 14800 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 14800,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-5.bin",
+      "sha256": "22cd4659c3149e7f9805463ab40932baf9beac3fbf3b7e035e5b7cb17f887e3b",
+      "bytes": 181811,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-5.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 18500 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 18500,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-31.bin",
+      "sha256": "07bc3c9ec390ff55abd40fe01c0aabe34fc5b69c26944724f96db4f290ecd30a",
+      "bytes": 962227,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-31.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 114700 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 114700,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-32.bin",
+      "sha256": "e5593cc55b0cfbc657cc6b361139afbcc9865c3bc2e8c0e149e74fb26e2d1573",
+      "bytes": 992243,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-32.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 118400 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 118400,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-33.bin",
+      "sha256": "aab75e339c01edfcec3901a41fa8ead5f296e755d02c431db03cef711c9bad43",
+      "bytes": 1022259,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-33.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 122100 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 122100,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-544.bin",
+      "sha256": "9e836df03190c7c9b03cf8649964019d1c67d38008d8afbc07376309ebebfe56",
+      "bytes": 16360435,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-544.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 2012800 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 2012800,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-545.bin",
+      "sha256": "4a7d31cda5a662e861d20f1984188972e0659b298b1cafe50f82c4132908b880",
+      "bytes": 16390451,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-shape-all-545.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 2016500 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 2016500,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-1.bin",
+      "sha256": "ad80d62d95bbe7ea03c8d44fb5660ff94a571247ab3c96790439828d9058833f",
+      "bytes": 505651,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-1.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 58100 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 58100,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-3.bin",
+      "sha256": "1521e4964fa6f6784b5b2c527daaa3f146e31a3ae3ebba99608a813c4a857077",
+      "bytes": 564051,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-3.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 65300 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 65300,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-4.bin",
+      "sha256": "c4b945bf6d258d0f72ee99c3a6b053b345e5b989d295c7444ca637d596008877",
+      "bytes": 593251,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-4.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 68900 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 68900,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-5.bin",
+      "sha256": "230a874cfbc22083758b5e1dace411041ac224f634113e9f1a4c555f79a67123",
+      "bytes": 622451,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-5.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 72500 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 72500,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-31.bin",
+      "sha256": "faf366ddb96de3b311a17c248ee629905c8f8eb88f920861220939982922676b",
+      "bytes": 1381651,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-31.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 166100 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 166100,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-33.bin",
+      "sha256": "26e48607b1a76f5a4fdca8782aa63ad08f0bac1f30efb5bf31b170003240ae7f",
+      "bytes": 1440051,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-33.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 173300 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 173300,
+      "different": 0
+    },
+    {
+      "fixture": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-544.bin",
+      "sha256": "5f6067e565c1f3cb3dc5b0b1cf3055e8b025fa8f941367957d8d4bf8a89a3c8f",
+      "bytes": 16361251,
+      "command": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-capsule-exact/native/emr/locomotion/htmr-test-emr-capsule-reference",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle/capsule-keep-544.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "100 poses, 2012900 values, 0 different, max_abs=0\n",
+      "stderr": "",
+      "poses": 100,
+      "values": 2012900,
+      "different": 0
+    }
+  ],
+  "total_values": 14085462,
+  "total_different": 0,
+  "all_pass": true,
+  "ctest_exit_code": 0
+}

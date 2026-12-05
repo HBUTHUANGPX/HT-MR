@@ -1,0 +1,19 @@
+import sys,inspect,json
+from pathlib import Path
+import numpy as np
+scripts,config,slots,output=sys.argv[1:]
+p=Path(output);p.mkdir(parents=True,exist_ok=True);sys.path.insert(0,scripts)
+import retarget_smpl_to_humanoid_surface_vector as rt
+orig=rt.solve_frame_body_segment_qp;qs=[];cs=[];fs=[];rs=[]
+def capture(*a,**kw):
+ v=inspect.currentframe().f_back.f_locals
+ q,c=orig(*a,**kw);qs.append(q.copy());cs.append(c);fs.append(v['out_idx']);rs.append('backward' in v['desc']);return q,c
+rt.solve_frame_body_segment_qp=capture
+origfilter=rt.common.lqr_smooth_qpos_sequence
+def filt(*a,**kw):
+ np.savez(p/'prefilter.npz',qpos=a[1] if len(a)>1 else kw['qpos_seq'])
+ return origfilter(*a,**kw)
+rt.common.lqr_smooth_qpos_sequence=filt
+sys.argv=['retarget','--config',config,'--slots',slots,'--out',str(p/'result.npz')]
+try:rt.main()
+finally:np.savez(p/'trace.npz',qpos=np.array(qs),cost=np.array(cs),out_idx=np.array(fs,np.int32),reverse=np.array(rs,bool))

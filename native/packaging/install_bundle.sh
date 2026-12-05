@@ -1,73 +1,110 @@
 #!/usr/bin/env bash
-# Developer packaging only. The installed entrypoint is an ELF executable.
-# Usage: install_bundle.sh BINARY NATIVE_SOURCE WARP_ROOT COACD_SO USD_PREFIX FFMPEG DEST
+# Assemble a sealed native distribution from a configured build. No Python.
+# Usage: install_bundle.sh BUILD DEST [--include-tests]
 set -euo pipefail
-[[ $# == 7 ]] || { echo 'Expected BINARY NATIVE_SOURCE WARP_ROOT COACD_SO USD_PREFIX FFMPEG DEST' >&2; exit 2; }
-binary=$(realpath "$1"); source=$(realpath "$2"); warp=$(realpath "$3")
-coacd=$(realpath "$4"); usd=$(realpath "$5"); ffmpeg=$(realpath "$6"); dest=$(realpath -m "$7")
-patch=${PATCHELF:-patchelf}
-command -v "$patch" >/dev/null
-[[ ! -e "$dest" ]] || { echo "Refusing to overwrite existing bundle: $dest" >&2; exit 1; }
-mkdir -p "$dest/bin" "$dest/lib" "$dest/share/umr" "$dest/audit"
-cp -L "$binary" "$dest/bin/umr-native"
-cp -L "$ffmpeg" "$dest/bin/ffmpeg"
-cp -a "$source/assets/viser-1.1.1" "$dest/share/umr/"
-cp -a "$source/reference/soma_warp" "$dest/share/umr/"
-mkdir -p "$dest/share/umr/warp/bin"
-cp -L "$warp/bin/warp.so" "$warp/bin/warp-clang.so" "$dest/share/umr/warp/bin/"
-cp -a "$warp/native" "$dest/share/umr/warp/"
-mkdir -p "$dest/lib/usd"
-# USD schema code-generation templates are build tooling, not runtime plugins.
-rsync -a --exclude=codegenTemplates "$usd/lib/usd/" "$dest/lib/usd/"
-# Only native binaries/resources are packaged; no vendor Python package trees.
-if find "$dest" -type f \( -name '*.py' -o -name '*.pyc' -o -name 'libpython*' \) | grep -q .; then
- echo 'Python file in native bundle' >&2; exit 1
-fi
-declare -A copied
-copy_library() {
- local lib=$1 base
- base=$(basename "$lib")
- case "$base" in libpython*|*_C.cpython*|*.cpython-*) echo "Python module dependency: $lib" >&2; exit 1;; esac
- readelf -h "$lib" >/dev/null
- if [[ -n ${copied[$base]:-} ]]; then
-  cmp -s "$lib" "${copied[$base]}" || { echo "Conflicting native libraries named $base" >&2; exit 1; }
-  return
- fi
- copied[$base]=$lib
- cp -L "$lib" "$dest/lib/$base"
- printf '%s\t%s\t%s\n' "$base" "$(sha256sum "$lib" | cut -d' ' -f1)" "$lib" >> "$dest/audit/library-sources.tsv"
+[[ $# == 2 || ( $# == 3 && $3 == --include-tests ) ]] || { echo 'Usage: install_bundle.sh BUILD DEST [--include-tests]' >&2; exit 2; }
+build=$(realpath "$1"); dest=$(realpath -m "$2"); tooling=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+[[ ! -e $dest ]] || { echo "Refusing to overwrite $dest" >&2; exit 1; }
+[[ -f $build/runtime-inputs.tsv && -f $build/runtime-executables.txt ]] || { echo 'Configure with unified runtime CMake first' >&2; exit 1; }
+patch=${PATCHELF:-patchelf}; command -v "$patch" >/dev/null
+mkdir -p "$dest"/{bin,lib,share/licenses,audit}
+source_root=$(sed -n 's/^CMAKE_HOME_DIRECTORY:INTERNAL=//p' "$build/CMakeCache.txt")
+declare -A copied origins
+roots=(); root_rels=(); executables=()
+copy_file(){
+ local src=$1 rel=$2
+ [[ -f $src ]] || { echo "Missing runtime: $src" >&2; exit 1; }
+ if [[ -n ${origins[$rel]:-} ]]; then cmp -s "$src" "${origins[$rel]}" || { echo "Conflicting runtime $rel" >&2; exit 1; }; return; fi
+ mkdir -p "$(dirname "$dest/$rel")"; cp -L "$src" "$dest/$rel"; origins[$rel]=$src
+ printf '%s\t%s\t%s\n' "$rel" "$(sha256sum "$src" | cut -d' ' -f1)" "$src" >> "$dest/audit/source-identity.tsv"
+ if readelf -h "$src" >/dev/null 2>&1; then roots+=("$src"); root_rels+=("$rel"); fi
 }
-roots=("$binary" "$ffmpeg" "$coacd" "$warp/bin/warp.so" "$warp/bin/warp-clang.so")
-# cuDNN and NVRTC components are loaded dynamically, outside DT_NEEDED.
-cudnn=$(ldd "$binary" | awk '/libcudnn.so/ {print $3; exit}')
-nvrtc=$(ldd "$binary" | awk '/libnvrtc.so/ {print $3; exit}')
-if [[ -n $cudnn ]]; then
- for lib in "$(dirname "$cudnn")"/libcudnn*.so*; do roots+=("$lib"); done
-fi
-if [[ -n $nvrtc ]]; then
- for lib in "$(dirname "$nvrtc")"/libnvrtc-builtins*.so*; do roots+=("$lib"); done
-fi
-copy_library "$coacd"
-for lib in "${roots[@]}"; do
- [[ $lib == "$binary" || $lib == "$ffmpeg" || $lib == "$warp/bin/warp.so" || $lib == "$warp/bin/warp-clang.so" ]] || copy_library "$lib"
- ldd "$lib" > "$dest/audit/ldd-current.txt" 2>&1 || true
+while IFS= read -r exe; do
+ name=$(basename "$exe")
+ if [[ $name == *test* || $name == *probe* ]]; then [[ ${3:-} == --include-tests ]] || continue; fi
+ [[ -x $exe ]] || { echo "Configured executable is not built: $exe" >&2; exit 1; }
+ copy_file "$exe" "bin/$name"; executables+=("$dest/bin/$name")
+done < "${HTMR_BUNDLE_EXECUTABLE_LIST:-$build/runtime-production-executables.txt}"
+((${#executables[@]})) || { echo 'No production executables found' >&2; exit 1; }
+while IFS=$'\t' read -r id expected path; do
+ [[ $expected == BUILD || $(sha256sum "$path" | cut -d' ' -f1) == "$expected" ]] || { echo "Configured provider changed: $id" >&2; exit 1; }
+ case $id in
+  libmkl*|*mkl-bridge|*filter-torch-bridge) rel="lib/htmr/mkl/$(basename "$path")";;
+  warp.so|warp-clang.so) rel="share/umr/warp/bin/$id";;
+  warp-kernel/*) rel="share/umr/soma_warp/${id#warp-kernel/}";;
+  warp-source/*) rel="share/umr/warp/native/${id#warp-source/}";;
+  openusd-resource/*) rel="lib/usd/${id#openusd-resource/}";;
+  *) rel="lib/$(basename "$path")";;
+ esac
+ copy_file "$path" "$rel"
+ printf '%s\tBUILD\t%s\n' "$id" "$dest/$rel" >> "$dest/audit/final-inputs.tsv"
+done < "$build/runtime-inputs.tsv"
+# Configuration defaults are discovered relative to the installed executable.
+mkdir -p "$dest/share/htmr/configs"
+while IFS= read -r -d '' resource; do
+ rel="share/htmr/configs/${resource#"$source_root/configs/"}"
+ copy_file "$resource" "$rel"
+ printf 'resource/config/%s\tBUILD\t%s\n' "${resource#"$source_root/configs/"}" "$dest/$rel" >> "$dest/audit/final-inputs.tsv"
+done < <(find "$source_root/configs/emr" -type f -print0)
+# Native resources are data, not Python vendor packages.
+for resource in viser-1.1.1 soma_warp; do
+ root="$source_root/native/assets/$resource"; [[ $resource == soma_warp ]] && root="$source_root/native/reference/$resource"
+ if [[ -d $root ]]; then mkdir -p "$dest/share/umr/$resource"; cp -a "$root/." "$dest/share/umr/$resource/"; fi
+done
+while IFS= read -r -d '' resource; do
+ rel="share/umr/viser-1.1.1/${resource#"$source_root/native/assets/viser-1.1.1/"}"
+ copy_file "$resource" "$rel"
+ printf 'resource/viser/%s\tBUILD\t%s\n' "${resource#"$source_root/native/assets/viser-1.1.1/"}" "$dest/$rel" >> "$dest/audit/final-inputs.tsv"
+done < <(find "$source_root/native/assets/viser-1.1.1" -type f -print0)
+ffmpeg=${HTMR_FFMPEG:-$(command -v ffmpeg || true)}
+[[ -n $ffmpeg ]] || { echo "Set HTMR_FFMPEG to a native FFmpeg executable" >&2; exit 1; }
+copy_file "$ffmpeg" bin/ffmpeg
+printf 'executable/ffmpeg\tBUILD\t%s\n' "$dest/bin/ffmpeg" >> "$dest/audit/final-inputs.tsv"
+# ldd resolves the transitive closure in each original root's loader context.
+# Do not re-root discovered dependencies: doing so changes inherited RPATH
+# and can select a different provider than the consuming executable uses.
+root_count=${#roots[@]}
+for ((i=0;i<root_count;++i)); do
+ root=${roots[$i]}; root_rel=${root_rels[$i]}; dependency_dir=lib
+ # FFmpeg is a separate process. Preserve its own ELF closure, including
+ # system OpenMP, without replacing the numerical process's Torch provider.
+ if [[ $root_rel == bin/ffmpeg || $root_rel == lib/ffmpeg/* ]]; then dependency_dir=lib/ffmpeg; fi
+ closure_key="$dependency_dir/$root"
+ [[ -z ${copied[$closure_key]:-} ]] || continue; copied[$closure_key]=1
+ LD_LIBRARY_PATH="$(dirname "$root")" ldd "$root" > "$dest/audit/ldd-current.txt" 2>&1 || true
  if grep -q 'not found' "$dest/audit/ldd-current.txt"; then cat "$dest/audit/ldd-current.txt" >&2; exit 1; fi
- while IFS= read -r dependency; do copy_library "$dependency"; done < <(awk '/=> \/.* \(/ {print $3} /^[[:space:]]*\/.* \(/ {print $1}' "$dest/audit/ldd-current.txt")
+ while IFS= read -r lib; do
+  name=$(basename "$lib")
+  case $name in libpython*|*.cpython-*) echo "Forbidden Python dependency $lib" >&2; exit 1;; libmkl*) continue;; esac
+  # Leave kernel/driver interfaces host-owned; ordinary ELF libraries are bundled.
+  case $name in libcuda.so*|libnvidia-*) continue;; esac
+  copy_file "$lib" "$dependency_dir/$name"
+ done < <(awk '/=> \/.* \(/ {print $3} /^[[:space:]]*\/.* \(/ {print $1}' "$dest/audit/ldd-current.txt")
 done
-rm "$dest/audit/ldd-current.txt"
-# Remove development absolute RPATHs, including transitive vendor locations.
-for lib in "$dest"/lib/*.so*; do
- # The ELF interpreter has no dependencies; rewriting it breaks self-relocation.
- [[ $(basename "$lib") == ld-linux* ]] && continue
- "$patch" --force-rpath --set-rpath '$ORIGIN' "$lib"
+rm -f "$dest/audit/ldd-current.txt"
+# Capture licenses before provenance paths are removed from the installed tree.
+bash "$tooling/collect_licenses.sh" "$dest" "$source_root"
+while IFS= read -r -d '' file; do
+ readelf -h "$file" >/dev/null 2>&1 || continue
+ [[ $(basename "$file") != ld-linux* ]] || continue
+ if readelf -d "$file" | grep -q '(NEEDED)'; then
+  library_dir="$dest/lib"
+  if [[ $file == "$dest/bin/ffmpeg" || $file == "$dest/lib/ffmpeg/"* ]]; then library_dir="$dest/lib/ffmpeg"; fi
+  rel=$(realpath --relative-to="$(dirname "$file")" "$library_dir")
+  "$patch" --force-rpath --set-rpath "\$ORIGIN:\$ORIGIN/$rel" "$file"
+ fi
+done < <(find "$dest/bin" "$dest/lib" "$dest/share" -type f -print0)
+# Include transitive providers in the trusted manifest as well.
+for rel in "${!origins[@]}"; do
+ [[ $rel != lib/* ]] || printf 'closure/%s\tBUILD\t%s\n' "$rel" "$dest/$rel" >> "$dest/audit/final-inputs.tsv"
 done
-for lib in "$dest"/share/umr/warp/bin/*.so; do "$patch" --force-rpath --set-rpath '$ORIGIN/../../../../lib' "$lib"; done
-"$patch" --force-rpath --set-rpath '$ORIGIN/../lib' "$dest/bin/umr-native"
-# The pinned imageio FFmpeg is static; patch only if it has a dynamic section.
-if readelf -d "$dest/bin/ffmpeg" | grep -q '(NEEDED)'; then "$patch" --force-rpath --set-rpath '$ORIGIN/../lib' "$dest/bin/ffmpeg"; fi
-ldd "$dest/bin/umr-native" > "$dest/audit/installed-ldd.txt"
-if grep -E 'not found|/\.venv/|site-packages|libpython' "$dest/audit/installed-ldd.txt"; then echo 'Invalid runtime closure' >&2; exit 1; fi
-printf '%s\n' "$("$patch" --version)" > "$dest/audit/patchelf-version.txt"
+for exe in "${executables[@]}"; do
+ cmake "-DBINARY=$exe" "-DINPUT=$dest/audit/final-inputs.tsv" "-DOBJCOPY=$(command -v objcopy)" -P "$tooling/seal_runtime.cmake"
+done
+# Evidence with developer source paths stays outside the distribution.
+mv "$dest/audit/source-identity.tsv" "$dest.source-identity.tsv"
+mv "$dest/audit/final-inputs.tsv" "$dest.final-inputs.tsv"
+bash "$tooling/audit_bundle.sh" "$dest"
 (cd "$dest" && find bin lib share -type f -print0 | sort -z | xargs -0 sha256sum > audit/SHA256SUMS)
-printf '%s\n' 'native dependency closure assembled; workflow acceptance is separate' > "$dest/READY"
-printf '%s\n' "Native bundle: $dest" 'Model/robot/input assets are supplied separately; NVIDIA kernel driver stays host-owned.'
+printf '%s\n' 'Assembly and loader audit only. Full production trajectory acceptance is recorded separately.' > "$dest/ASSEMBLED"
+echo "Native distribution: $dest"

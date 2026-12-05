@@ -1,0 +1,254 @@
+{
+  "before_vs_actual_scan": {
+    "frame_pos": {
+      "values": 165690,
+      "different": 6968,
+      "max_abs": 2.220446049250313e-15,
+      "first": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          1,
+          6,
+          1
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          6,
+          0
+        ]
+      ]
+    },
+    "frame_rmat": {
+      "values": 497070,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "contact": {
+      "values": 7890,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "root_vel": {
+      "values": 11835,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    }
+  },
+  "after_vs_actual_scan": {
+    "frame_pos": {
+      "values": 165690,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "frame_rmat": {
+      "values": 497070,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "contact": {
+      "values": 7890,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "root_vel": {
+      "values": 11835,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    }
+  },
+  "after_vs_actual_init": {
+    "frame_pos": {
+      "values": 165690,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "frame_rmat": {
+      "values": 497070,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "contact": {
+      "values": 7890,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "root_vel": {
+      "values": 11835,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    }
+  },
+  "actual_init_vs_scan": {
+    "frame_pos": {
+      "values": 165690,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "frame_rmat": {
+      "values": 497070,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "contact": {
+      "values": 7890,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "root_vel": {
+      "values": 11835,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    }
+  },
+  "after_vs_scalar_diagnostic": {
+    "frame_pos": {
+      "values": 165690,
+      "different": 2859,
+      "max_abs": 8.881784197001252e-16,
+      "first": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          8,
+          0,
+          1
+        ],
+        [
+          8,
+          0,
+          2
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          2
+        ],
+        [
+          12,
+          0,
+          1
+        ],
+        [
+          12,
+          0,
+          2
+        ]
+      ]
+    },
+    "frame_rmat": {
+      "values": 497070,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "contact": {
+      "values": 7890,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "root_vel": {
+      "values": 11835,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    }
+  },
+  "native_preparation_stages": {
+    "armed": {
+      "values": 386610,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "smoothed": {
+      "values": 386610,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    },
+    "locked": {
+      "values": 386610,
+      "different": 0,
+      "max_abs": 0.0,
+      "first": []
+    }
+  }
+}

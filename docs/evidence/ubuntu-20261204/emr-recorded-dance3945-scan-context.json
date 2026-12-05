@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "scan_fixture": {
+    "path": "native/emr/diffik/fixtures/whole-scan/integration.bin",
+    "sha256": "1d99866ba8dc4c7d1722db3a3395e1c60333e1b2da9997489309e4d734310a65",
+    "record_count": 20,
+    "original_object_stored_mismatches": 0,
+    "original_object_fk_mismatches": 0,
+    "note": "It covers scan transitions 1..5; transitions 4 and 5 retain one difference against the pre-fix native trajectory at their first integration."
+  },
+  "full_replay": {
+    "motion": "sample_data/lafan1_smplx/dance1_subject2.npz",
+    "motion_frames": 3945,
+    "reference": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/dance3945-original-q.npy",
+    "reference_sha256": "ebc7c773705f8cb53d0a031cd104b7202112b50b16fcebd15c85a86cf82e466c",
+    "native": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/scan-context-cli/dance1_subject2.npz",
+    "native_sha256": "ee32b8358553dd023c1734e713cf8ad42c10cc13d284a13fdc7dd536421b7d39",
+    "shape": [3945, 36],
+    "differing_values": 92372,
+    "differing_frames": 3671,
+    "max_abs": 3.141931159689193e-14,
+    "first_difference_zero_based": [274, 4],
+    "nonfinite_values": 0,
+    "exact": false
+  },
+  "validation": "Full motion replay, not yet accepted. The earlier frame4 discrepancy was removed by the scan-association correction, but a later mismatch remains."
+}

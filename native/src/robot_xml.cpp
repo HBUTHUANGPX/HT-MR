@@ -1,5 +1,8 @@
 #include "umr/robot_xml.hpp"
 #include <algorithm>
+#include <cerrno>
+#include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <libxml/parser.h>
 #include <libxml/tree.h>
@@ -141,9 +144,13 @@ std::filesystem::path prepare_robot_xml(const Value &args,
     auto *p = policy->find(key);
     return p ? p->text : fallback;
   };
-  fs::path output = args.find("out")->text;
-  output.replace_extension(".floating_mjcf.xml");
-  output = source.parent_path() / output.filename();
+  fs::path result_output = args.find("out")->text;
+  result_output.replace_extension(".floating_mjcf.xml");
+  fs::path output = source.parent_path() / result_output.filename();
+  const char *generated = std::getenv("UMR_GENERATED_MJCF_DIR");
+  const bool explicit_directory = generated && *generated;
+  if (explicit_directory)
+    output = fs::path(generated) / result_output.filename();
   std::unique_ptr<xmlDoc, decltype(&xmlFreeDoc)> doc(
       xmlReadFile(source.c_str(), nullptr, XML_PARSE_NONET), xmlFreeDoc);
   if (!doc)
@@ -228,12 +235,55 @@ std::filesystem::path prepare_robot_xml(const Value &args,
     xmlUnsetProp(compiler, BAD_CAST "meshdir");
     xmlUnsetProp(compiler, BAD_CAST "texturedir");
   }
-  if (!output.parent_path().empty())
-    fs::create_directories(output.parent_path());
+  auto make_parent = [&] {
+    std::error_code ec;
+    if (!output.parent_path().empty())
+      fs::create_directories(output.parent_path(), ec);
+    if (ec)
+      throw Error("OSError", "Cannot create MJCF directory " +
+                                  output.parent_path().string() + ": " + ec.message());
+  };
+  if (explicit_directory)
+    make_parent();
+  errno = 0;
   std::ofstream file(output);
+  int write_error = errno;
+  // Preserve the original beside-source contract wherever it is writable.
+  // Read-only deployments may generate beside the requested result instead.
+  if (!file && !explicit_directory &&
+      (write_error == EROFS || write_error == EACCES || write_error == EPERM) &&
+      fs::absolute(output).lexically_normal() !=
+          fs::absolute(result_output).lexically_normal()) {
+    output = result_output;
+    make_parent();
+    file.clear();
+    errno = 0;
+    file.open(output);
+    write_error = errno;
+  }
   if (!file)
-    throw Error("OSError", "Cannot write MJCF");
+    throw Error("OSError", "Cannot write MJCF " + output.string() + ": " +
+                               std::strerror(write_error));
+  if (fs::absolute(output).parent_path().lexically_normal() !=
+      fs::absolute(source).parent_path().lexically_normal()) {
+    // Includes are resolved relative to the generated XML. Keep their original
+    // base when the generated file moves, without altering writable defaults.
+    auto relocate_includes = [&](auto &&self, xmlNode *node) -> void {
+      if (node->type == XML_ELEMENT_NODE && tag(node) == "include") {
+        fs::path path = prop(node, "file");
+        if (!path.empty() && path.is_relative())
+          attr(node, "file", fs::absolute(source.parent_path() / path)
+                                 .lexically_normal().string());
+      }
+      for (auto *c = node->children; c; c = c->next)
+        self(self, c);
+    };
+    relocate_includes(relocate_includes, xml);
+  }
   serialize(xml, file);
+  file.close();
+  if (!file)
+    throw Error("OSError", "Cannot finish writing MJCF " + output.string());
   return output;
 }
 } // namespace umr

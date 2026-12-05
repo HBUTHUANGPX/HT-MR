@@ -1,0 +1,10 @@
+from pathlib import Path
+import numpy as np,json,hashlib
+base=Path('/home/ubuntu/HPX_LOCO_2');w=base/'htmr-regression/cpu-expanded-20261204';src=base/'htmr-regression/umr_assets/history/piplus_mapping.npz';dst=w/'piplus-mapping-relocated.npz'
+with np.load(src,allow_pickle=True) as f:values=dict(f)
+old=str(values['robot_xml']);values['robot_xml']=np.array(str(base/'HT-MR/assets/piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml'));np.savez(dst,**values)
+(w/'region-recheck-provenance.json').write_text(json.dumps({'source_mapping':str(src),'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'mapping':str(dst),'mapping_sha256':hashlib.sha256(dst.read_bytes()).hexdigest(),'only_changed_field':'robot_xml','original_xml':old,'relocated_xml':str(values['robot_xml']),'slots_fixture':str(base/'htmr-regression/umr_assets/piplus_prepared/constrained_slots.npz'),'scope':'re-preparation with verified constrained slots as explicit input; NOT original missing untrained/trained slot provenance'},indent=2)+'\n')
+p=base/'htmr-deps/reference-checks/run_expanded_jobs.py';s=p.read_text();s=s.replace('else:raise ValueError(group)',"""elif group=='region-recheck':
+ args=[b/'umr-native',ref,w/'piplus-mapping-relocated.npz',assets/'history/piplus_mapping.json',assets/'piplus_prepared/constrained_slots.npz',r/'robot_configs/local_regions/piplus_40v_0908.json']
+ jobs=[check('check_region_prepare',*args,w/'region-reprepare'),check('check_region_prepare_failures',*args,w/'region-prepare-failures'),check('check_region_cli',b/'umr-native',ref)]
+else:raise ValueError(group)""");p.write_text(s)

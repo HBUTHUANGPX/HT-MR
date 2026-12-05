@@ -1,0 +1,516 @@
+{
+  "scope": "audit of existing reports; not a rerun or end-to-end acceptance",
+  "reports": [
+    {
+      "name": "check_grail_usd",
+      "status": {
+        "name": "check_grail_usd",
+        "exit_code": 0,
+        "elapsed_seconds": 2.2313336599618196,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_grail_usd.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-test-grail-usd",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "86482eabe65afd408bd4e9b73ccc6017cea4867a32a6432d7b5c5acce3f8110f"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/check_grail_usd/run.log",
+      "log_sha256": "1c268015a14d4000fe940436358ebe6e04a63b29b7b1fe998c0a2071733fba06",
+      "log_tail": [
+        "{\"exact\": true, \"case\": 3, \"binary_usd\": true}",
+        "{\"exact\": true, \"case\": 4, \"binary_usd\": false}",
+        "{\"exact\": true, \"case\": 5, \"binary_usd\": true}",
+        "{\"missing_st_rejected\": true}"
+      ]
+    },
+    {
+      "name": "check_grail_assets",
+      "status": {
+        "name": "check_grail_assets",
+        "exit_code": 0,
+        "elapsed_seconds": 5.21273203403689,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_grail_assets.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-test-grail-assets",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "ae173c9bb08adfd8c98be3a33f939aa25209da9dd24910df3e09af2fe270dea3"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/check_grail_assets/run.log",
+      "log_sha256": "73d5442d469ed3b9ed7082593248f3a783e4e3ec2f250231d9f5bec6c1de2a65",
+      "log_tail": [
+        "[GRAILMJCF] complete indexed=1 failed=0 output=/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets/3/object_mjcf",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets/3/object_mjcf/actor",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets/3/object_mjcf/actor",
+        "{\"exact\": true, \"case\": 3, \"warm_reuse\": true}"
+      ]
+    },
+    {
+      "name": "grail-cli-numpy-isolated",
+      "status": {
+        "name": "grail-cli-numpy-isolated",
+        "exit_code": 0,
+        "elapsed_seconds": 4.878108166041784,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_grail_asset_cli.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-native",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets/0",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-cli-numpy-isolated"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "c987a36ce7ddcd5edc979f9ab61dc19c49b47a2f3770cc34021d477e24bec74d"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/grail-cli-numpy-isolated/run.log",
+      "log_sha256": "12b8932c3ae972c0673a2a13445b879603b1fb2d19e0b0d3b1d1ed996816176e",
+      "log_tail": [
+        "[GRAILMJCF] 2/3 reused actor_b method=exact_convex_components parts=1",
+        "[GRAILMJCF] 3/3 reused actor method=exact_convex_components parts=1",
+        "[GRAILMJCF] complete indexed=3 failed=0 output=/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-cli-numpy-isolated/4/object_mjcf",
+        "{\"workers\": 4, \"trajectories\": 3, \"exact\": true, \"reuse\": true}"
+      ]
+    },
+    {
+      "name": "grail-real-full",
+      "status": {
+        "name": "grail-real-full",
+        "exit_code": 1,
+        "elapsed_seconds": 2.954735614010133,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_grail_real_pipeline_cpu.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-native",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241/base.json",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "f37100d32120442908ddfd2cb14090098be5aba0a9e750ab77caef67ceec4342"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/grail-real-full/run.log",
+      "log_sha256": "f185f34268f02f8c70153eb5b8350fbfcbf51d30de42a0b722f72acff87a2514",
+      "log_tail": [
+        "                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/home/ubuntu/anaconda3/lib/python3.12/subprocess.py\", line 571, in run",
+        "    raise CalledProcessError(retcode, process.args,",
+        "subprocess.CalledProcessError: Command '['/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python', '/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/humanoid_retarget_pipeline_hsi_hoi.py', '--config', '/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241/config.json', '--defaults', '/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241/defaults.json', '--stage', 'all', '--skip-view', '--work-dir', '/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241/output/work']' returned non-zero exit status 1."
+      ]
+    },
+    {
+      "name": "grail-real-shared",
+      "status": {
+        "name": "grail-real-shared",
+        "exit_code": 1,
+        "elapsed_seconds": 3.2647739230887964,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_grail_real_pipeline_cpu.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-native",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-shared/base.json",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-shared"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "f37100d32120442908ddfd2cb14090098be5aba0a9e750ab77caef67ceec4342"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/grail-real-shared/run.log",
+      "log_sha256": "5f0f126f2b3a9f21fa562c4be0c1fcbb1de1de0156b8e17b78fac7ea45df04ad",
+      "log_tail": [
+        "                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/home/ubuntu/anaconda3/lib/python3.12/subprocess.py\", line 571, in run",
+        "    raise CalledProcessError(retcode, process.args,",
+        "subprocess.CalledProcessError: Command '['/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python', '/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/humanoid_retarget_pipeline_hsi_hoi.py', '--config', '/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-shared/config.json', '--defaults', '/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-shared/defaults.json', '--stage', 'all', '--skip-view', '--work-dir', '/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-shared/output/work']' returned non-zero exit status 1."
+      ]
+    },
+    {
+      "name": "grail-real-cold",
+      "status": {
+        "name": "grail-real-cold",
+        "exit_code": 1,
+        "elapsed_seconds": 23.606655932962894,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_grail_real_shared_pipeline_cpu.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-native",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-cold/base.json",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-cold"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "613b7cd7bad083e505905677a1beb51f47b502e646acfe0b42ad300491d643f4"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/grail-real-cold/run.log",
+      "log_sha256": "202caf1f353f550afdd5f1c4c8b4cb6b7896551cbce432e3bd8d4c28c831dd6e",
+      "log_tail": [
+        "                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/home/ubuntu/anaconda3/lib/python3.12/subprocess.py\", line 571, in run",
+        "    raise CalledProcessError(retcode, process.args,",
+        "subprocess.CalledProcessError: Command '['/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu-usd/native/umr-native', 'hsi-pipeline', '--root', '/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344', '--config', '/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-cold/config.json', '--defaults', '/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-cold/defaults.json', '--stage', 'all', '--skip-view', '--work-dir', '/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-cold/output/work']' returned non-zero exit status 1."
+      ]
+    },
+    {
+      "name": "mhr-model-cpu",
+      "status": {
+        "name": "mhr-model-cpu",
+        "exit_code": 1,
+        "elapsed_seconds": 1.5939513130579144,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_mhr_model_cpu.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-mhr-model",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/mhr_model_lod1.pt"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "debe773511efbf3381db952e255a5abd42616d35252cca163a91a9e3227b0481"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/mhr-model-cpu/run.log",
+      "log_sha256": "fa7bb444fe62739404eef799d3a47c891f8cf92ccd60fae4c81d8f4fa791dd78",
+      "log_tail": [
+        "    self._execute_child(args, executable, preexec_fn, close_fds,",
+        "  File \"/home/ubuntu/anaconda3/lib/python3.12/subprocess.py\", line 1955, in _execute_child",
+        "    raise child_exception_type(errno_num, err_msg, err_filename)",
+        "FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-mhr-model'"
+      ]
+    },
+    {
+      "name": "mhr-model-correct-target",
+      "status": {
+        "name": "mhr-model-correct-target",
+        "exit_code": 0,
+        "elapsed_seconds": 3.5697688630316406,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_mhr_model_cpu.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-mhr",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/MHR/mhr_model_lod1.pt"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "debe773511efbf3381db952e255a5abd42616d35252cca163a91a9e3227b0481"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/mhr-model-correct-target/run.log",
+      "log_sha256": "ea0b75907ae176f9902875b0d37421db813118f25c8f390da2370decda4b2fd1",
+      "log_tail": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.",
+        "  warnings.warn(",
+        "{\"exact\": true, \"cases\": 2, \"diagnostic_deterministic\": false}"
+      ]
+    },
+    {
+      "name": "mhr-identity-cpu",
+      "status": {
+        "name": "mhr-identity-cpu",
+        "exit_code": 0,
+        "elapsed_seconds": 6.519749375060201,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_mhr_identity_cpu.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-mhr-identity",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+          "mid"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "df076a633437acaefec4475d9de5e0f6dc676506020d50ac18ac25c2f325cfa8"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/mhr-identity-cpu/run.log",
+      "log_sha256": "993428535b468aada80bc4868226cf1fc9814c40ffde2acfc8b06b5f3f63a42b",
+      "log_tail": [
+        "  return L.to_sparse_csr()",
+        "[W1204 13:08:04.181839031 SparseCsrTensorImpl.cpp:49] Warning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (function operator())",
+        "[W1204 13:08:06.473167230 SparseCsrTensorImpl.cpp:49] Warning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (function operator())",
+        "{\"exact\": true, \"lod\": \"mid\", \"cases\": 2, \"diagnostic_deterministic\": false}"
+      ]
+    },
+    {
+      "name": "check_soma_mhr_body",
+      "status": {
+        "name": "check_soma_mhr_body",
+        "exit_code": 0,
+        "elapsed_seconds": 34.76072373101488,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_soma_mhr_body.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-soma-mhr-body",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+          "mid",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/warp",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/reference/soma_warp",
+          "--cpu-only"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "86d202396a84ebd2abc8a0736063d5983373021e82b3ccdf0a192eb35360f727"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/check_soma_mhr_body/run.log",
+      "log_sha256": "2e259cd6979fdaf58e70321b48c2e12eacdef9fcad04db5733cb00c83c516665",
+      "log_tail": [
+        "[W1204 13:08:29.607074413 SparseCsrTensorImpl.cpp:49] Warning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (function operator())",
+        "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)",
+        "[W1204 13:08:34.070535007 SparseCsrTensorImpl.cpp:49] Warning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (function operator())",
+        "{\"exact\": true, \"lod\": \"mid\", \"cases\": [{\"device\": \"cpu\", \"identities\": 1, \"poses\": 3, \"shared_fit_diagnostic\": false, \"fields\": 10}, {\"device\": \"cpu\", \"identities\": 3, \"poses\": 1, \"shared_fit_diagnostic\": false, \"fields\": 10}]}"
+      ]
+    },
+    {
+      "name": "soma-mhr-source-1-0",
+      "status": {
+        "name": "soma-mhr-source-1-0",
+        "exit_code": 0,
+        "elapsed_seconds": 34.57044105196837,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_soma_mhr_source.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-soma-mhr-source",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/synthetic-soma-input/synthetic.bvh",
+          "mid",
+          "1",
+          "0"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "9e4b4e6fd639dcb204a64398ae97fe763607302ae08359c5077bb97d8db1c686"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/soma-mhr-source-1-0/run.log",
+      "log_sha256": "15d5542213a8f31f8abb81568f4a6cc3847d2478d31c826a228db92c175e7acc",
+      "log_tail": [
+        "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)",
+        "[W1204 13:10:27.864490343 SparseCsrTensorImpl.cpp:49] Warning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (function operator())",
+        "[SOMA] BoneSeed SOMA layer device=cpu lod=mid",
+        "{\"exact\": true, \"device\": \"cpu\", \"lod\": \"mid\", \"frames\": 37, \"batch_size\": 1, \"zero_fingers\": false, \"fields\": 6}"
+      ]
+    },
+    {
+      "name": "soma-mhr-source-8-0",
+      "status": {
+        "name": "soma-mhr-source-8-0",
+        "exit_code": 0,
+        "elapsed_seconds": 32.49057223298587,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_soma_mhr_source.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-soma-mhr-source",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/synthetic-soma-input/synthetic.bvh",
+          "mid",
+          "8",
+          "0"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "9e4b4e6fd639dcb204a64398ae97fe763607302ae08359c5077bb97d8db1c686"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/soma-mhr-source-8-0/run.log",
+      "log_sha256": "5f362f598185ed13c8da39ba6f54278a6ca6d3c7ca4839d84913a9b5cd5c40ef",
+      "log_tail": [
+        "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)",
+        "[W1204 13:10:27.961549705 SparseCsrTensorImpl.cpp:49] Warning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (function operator())",
+        "[SOMA] BoneSeed SOMA layer device=cpu lod=mid",
+        "{\"exact\": true, \"device\": \"cpu\", \"lod\": \"mid\", \"frames\": 37, \"batch_size\": 8, \"zero_fingers\": false, \"fields\": 6}"
+      ]
+    },
+    {
+      "name": "soma-mhr-source-64-1",
+      "status": {
+        "name": "soma-mhr-source-64-1",
+        "exit_code": 0,
+        "elapsed_seconds": 19.669479246018454,
+        "timing_claim": false
+      },
+      "provenance": {
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+          "-B",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_soma_mhr_source.py",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-test-soma-mhr-source",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+          "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/synthetic-soma-input/synthetic.bvh",
+          "mid",
+          "64",
+          "1"
+        ],
+        "scope": "CPU portable NumPy; offline original oracle",
+        "environment": {
+          "OPENBLAS_CORETYPE": "Haswell",
+          "NPY_DISABLE_CPU_FEATURES": "AVX512F",
+          "OMP_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/ubuntu/anaconda3/envs/hsde-lab/lib/python3.11/site-packages/numpy.libs:/home/ubuntu/anaconda3/envs/mujoco_3x/lib/python3.11/site-packages/scipy.libs:/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/torch/lib:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "UMR_LEGACY_ORACLE_BUILD": "/home/ubuntu/HPX_LOCO_2/htmr-deps/legacy-oracle",
+          "UMR_COACD_LIBRARY": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so"
+        },
+        "script_sha256": "9e4b4e6fd639dcb204a64398ae97fe763607302ae08359c5077bb97d8db1c686"
+      },
+      "log_path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/jobs/soma-mhr-source-64-1/run.log",
+      "log_sha256": "604fb7c00eb274b60c995139c822f9d526ae4cf3c04d1831cfc999a5f728fdbf",
+      "log_tail": [
+        "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)",
+        "[W1204 13:10:46.361598681 SparseCsrTensorImpl.cpp:49] Warning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (function operator())",
+        "[SOMA] BoneSeed SOMA layer device=cpu lod=mid",
+        "{\"exact\": true, \"device\": \"cpu\", \"lod\": \"mid\", \"frames\": 37, \"batch_size\": 64, \"zero_fingers\": true, \"fields\": 6}"
+      ]
+    },
+    {
+      "failure_log": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241/oracle.log",
+      "sha256": "8e2ddb0611639f3962dc9301b8e5511afbbeb496ceca6628de6c05fc987e53c5",
+      "last_line": "ValueError: Shared SMPL-X correspondence keeps smpl_template.source=motion so scale and centering come from each sequence"
+    },
+    {
+      "failure_log": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-shared/oracle.log",
+      "sha256": "c7625844c39fa082cc2f3d5d905e29109adf352df7b88a1deb36326c5ec99bfe",
+      "last_line": "ValueError: HiPHI shared correspondence is missing correspondence.shared_config"
+    },
+    {
+      "failure_log": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-cold/native.log",
+      "sha256": "d5d48a79f3d6e01c22adcc4e4153600b7e5673e249c1f2c28a050d6b9bdee900",
+      "last_line": "{\"error\":\"FileNotFoundError\",\"message\":\"No .npz or .bvh motion files found in /home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-real-241-cold/source.\"}"
+    }
+  ]
+}

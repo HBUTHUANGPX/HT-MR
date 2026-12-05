@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/ubuntu/anaconda3/envs/mujoco_3x/bin/python",
+    "-B",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/compare_xml_semantics.tmp.py",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/reference-object-assets/terrain_slopes__slope_003__000/grail_object.xml",
+    "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-closure-20261204/grail-assets-cold-20261204-153446/source/object_mjcf/terrain_slopes__slope_003__000/grail_object.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"topology\": {\"nq\": 7, \"nv\": 6, \"nbody\": 2, \"njnt\": 1, \"ngeom\": 6, \"nmesh\": 6, \"nconmax\": -1}, \"arrays_exact\": {\"body_pos\": [2, 3], \"body_quat\": [2, 4], \"jnt_pos\": [1, 3], \"jnt_axis\": [1, 3], \"geom_pos\": [6, 3], \"geom_quat\": [6, 4], \"geom_size\": [6, 3], \"geom_contype\": [6], \"geom_conaffinity\": [6], \"mesh_vert\": [160, 3], \"mesh_face\": [120, 3]}}\n",
+  "stderr": ""
+}

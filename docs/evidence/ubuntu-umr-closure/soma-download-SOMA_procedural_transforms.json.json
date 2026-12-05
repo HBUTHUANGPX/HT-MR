@@ -1,0 +1,10 @@
+{
+  "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/public-soma-assets/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_procedural_transforms.json",
+  "url": "https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_procedural_transforms.json?download=true",
+  "expected_bytes": 20045,
+  "revision": "75acbe89a5082d2d36f1150bde8fb7d7b8d77f42",
+  "verified": true,
+  "bytes": 20045,
+  "sha256": "9853e19ab51625ffaa7d9e7ccf0e443272c2740837604e6bacd66604e8edf509",
+  "git_blob_sha1": "ab4d75f7e22d51c333cf1d108b50e46239f208f2"
+}

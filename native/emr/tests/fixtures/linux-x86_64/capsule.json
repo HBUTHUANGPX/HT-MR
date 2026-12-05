@@ -1,0 +1,7 @@
+{
+  "oracle": "EMR67ad41c CapsuleSelfCollision.rows/distances jit; JAX0.9.1 CPU single-thread",
+  "capsules": 36,
+  "pairs": 545,
+  "rows": 32,
+  "sha256": "5940fc34a742c3d90fea4abcc03d2a86f8f4a4ccb499ddda5bfd7ca3be0f9c23"
+}

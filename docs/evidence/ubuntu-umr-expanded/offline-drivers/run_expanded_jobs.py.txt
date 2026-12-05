@@ -1,0 +1,69 @@
+from pathlib import Path
+import os,sys,json,subprocess,time,hashlib
+from concurrent.futures import ThreadPoolExecutor
+base=Path('/home/ubuntu/HPX_LOCO_2');d=base/'htmr-deps';r=base/'HT-MR';ref=d/'umr-reference-449a344';scripts=ref/'scripts/benchmarks/native_workflow';b=d/'build-umr-cpu/native';w=base/'htmr-regression/cpu-expanded-20261204';old=base/'htmr-regression/cpu-full-20261204';py=d/'oracle-umr/bin/python';assets=base/'htmr-regression/umr_assets'
+env=dict(os.environ,**json.loads((old/'g1/reference.provenance.json').read_text())['environment'],PYTHONDONTWRITEBYTECODE='1',PYTHONUNBUFFERED='1',UMR_LEGACY_ORACLE_BUILD=str(d/'legacy-oracle'))
+def run(job):
+ name,cmd=job;cmd=list(map(str,cmd));p=w/'jobs'/name;p.mkdir(parents=True,exist_ok=True);record={'command':cmd,'scope':'CPU portable NumPy; offline original oracle','environment':{k:env[k] for k in ['OPENBLAS_CORETYPE','NPY_DISABLE_CPU_FEATURES','OMP_NUM_THREADS','LD_LIBRARY_PATH','UMR_LEGACY_ORACLE_BUILD','UMR_HIPHI_OBJECT','UMR_COACD_LIBRARY'] if k in env},'script_sha256':hashlib.sha256(Path(cmd[2]).read_bytes()).hexdigest() if len(cmd)>2 and Path(cmd[2]).is_file() else None};(p/'provenance.json').write_text(json.dumps(record,indent=2)+'\n');start=time.monotonic()
+ with (p/'run.log').open('w') as f:res=subprocess.run(cmd,env=env,cwd=ref,stdout=f,stderr=subprocess.STDOUT)
+ result={'name':name,'exit_code':res.returncode,'elapsed_seconds':time.monotonic()-start,'timing_claim':False};(p/'status.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result),flush=True);return result
+def check(name,*args):return (name,[py,'-B',scripts/(name+'.py'),*args])
+group=sys.argv[1];jobs=[]
+if group=='backends':
+ for case in ['g1','piplus']:
+  args=['--root',ref,'--native',b/'umr-native','--config',old/case/'config.json','--out',w/('backends-'+case),'--backends','cpp','cpp_core']
+  args+=['--slots',assets/'g1/correspondence_slots_final.npz'] if case=='g1' else ['--prepared',assets/'piplus_prepared']
+  jobs.append(('backends-'+case,[py,'-B',scripts/'check_legacy_full.py',*args]))
+elif group=='inputs':
+ jobs=[check('check_arguments',b/'umr-native',ref/'scripts'),check('check_help',ref,b/'umr-native'),check('check_motion_dtypes',b/'umr-test-motion',ref/'scripts'),check('check_motion_collection',b/'umr-test-motion',ref/'scripts'),check('check_motion_metadata',ref,b/'umr-test-motion'),check('check_hsi_motion',b/'umr-test-hsi-motion',ref),check('check_object_motion',b/'umr-test-object-motion',ref),check('check_legacy_backend_cli','--root',ref,'--native',b/'umr-native','--out',w/'backend-cli')]
+elif group=='raw-components':
+ jobs=[check('check_pickle',b/'umr-test-pickle'),check('check_character_collection',ref,b/'umr-test-character-collection',w/'character-collection'),check('check_nr_fbx',b/'umr-test-nr-fbx',ref,r/'sample_data/nr/xuzeyan_seat09/Character_xuzeyan_Rig_v03.fbx',w/'nr-fbx')]
+elif group=='raw-components2':
+ jobs=[check('check_nr_source',b/'umr-test-nr-source',ref,w/'nr-source'),check('check_character_surface',ref,b/'umr-test-character-surface',w/'character-surface'),check('check_character_pipeline',ref,b/'umr-native',old/'g1/config.json',w/'character-cold-smoke')]
+elif group=='character-retry':
+ jobs=[check('check_character_pipeline',ref,b/'umr-native',old/'g1/config.json',w/'character-cold-smoke-with-tqdm')]
+elif group=='cold-inputs':
+ jobs=[('nr-cold-cpu',[py,'-B',d/'reference-checks/check_nr_pipeline_cpu.py',b/'umr-native',ref,w/'nr-base.json',w/'nr-cold-cpu']),('hsi-flat-cpu',[py,'-B',d/'reference-checks/check_hsi_pipeline_relocated.py',b/'umr-native',ref,old/'g1/config.json',w/'hsi-flat-cpu'])]
+elif group=='nr-retry':
+ jobs=[('nr-cold-cpu-valid-template',[py,'-B',d/'reference-checks/check_nr_pipeline_cpu.py',b/'umr-native',ref,w/'nr-base-valid-template.json',w/'nr-cold-cpu-valid-template'])]
+elif group=='lafan-source':
+ env['PYTHONPATH']=str(d/'gmr-lafan-81ce42e')
+ jobs=[('lafan-source',[d/'oracle-lafan/bin/python','-B',scripts/'check_lafan_source.py',b/'umr-test-lafan',d/'lafan-converter/lafan_to_smplx.py',w/'lafan8/raw/dance1_subject2.bvh',w/'lafan-source'])]
+elif group=='nr-full':
+ jobs=[('nr-full',[py,'-B',scripts/'check_legacy_full.py','--root',ref,'--native',b/'umr-native','--config',w/'nr-full-config.json','--slots',w/'nr-cold-cpu-valid-template/output/train/correspondence_slots_final.npz','--backends','native','--out',w/'nr-full'])]
+elif group=='hsi-object':
+ env['UMR_HIPHI_OBJECT']='1'
+ env['UMR_COACD_LIBRARY']=str(d/'oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so')
+ jobs=[('hsi-object-cpu',[py,'-B',d/'reference-checks/check_hsi_pipeline_relocated.py',b/'umr-native',ref,old/'g1/config.json',w/'hsi-object-cpu'])]
+elif group=='hsi-object-retry':
+ env['UMR_HIPHI_OBJECT']='1'
+ env['UMR_COACD_LIBRARY']=str(d/'oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so')
+ jobs=[('hsi-object-with-obj2mjcf',[py,'-B',d/'reference-checks/check_hsi_pipeline_relocated.py',b/'umr-native',ref,old/'g1/config.json',w/'hsi-object-with-obj2mjcf'])]
+elif group=='branch-contracts':
+ jobs=[check('check_character_retarget_branches',ref,b/'umr-native',w/'character-cold-smoke-with-tqdm/config.json',w/'character-retarget-branches'),check('check_character_joint_branches',ref,b/'umr-test-character',w/'character-joint-branches'),check('check_hsi_config',b/'umr-test-hsi-config',ref),check('check_nr_config',b/'umr-test-nr-config',ref,w/'nr-base-valid-template.json',w/'nr-config'),check('check_nr_selection',b/'umr-test-motion',ref,r/'sample_data/nr/xuzeyan_seat09',w/'nr-selection'),check('check_adapt_prepare',b/'umr-native',ref,w/'adapt-prepare'),check('check_grail_motion',b/'umr-test-grail-motion',ref),check('check_pipeline_defaults',b/'umr-native',ref/'scripts',old/'g1/config.json')]
+elif group=='body-inputs':
+ jobs=[('smplx-'+variant,[py,'-B',d/'reference-checks/check_smplx_cpu.py',b/'umr-test-smplx',ref/'scripts',assets/'smplx',variant]) for variant in ['npz','pkl','overlay']]
+ jobs.append(('motion-cpu',[py,'-B',d/'reference-checks/check_motion_cpu.py',b/'umr-test-motion',ref/'scripts',assets/'smplx']))
+elif group=='adapt-cold':
+ jobs=[('adapt-cold-cpu',[py,'-B',d/'reference-checks/check_adapt_pipeline_cpu.py',b/'umr-native',ref,old/'g1/config.json',w/'adapt-cold-cpu'])]
+elif group=='object-terms':
+ jobs=[check('check_object_retarget',b/'umr-native',ref,w/'object-terms-base.json',assets,w/'object-terms')]
+elif group=='pipeline-cold':
+ jobs=[('pipeline-cold-cpu',[py,'-B',d/'reference-checks/check_pipeline_execution_cpu.py',b/'umr-native',ref/'scripts',old/'g1/config.json',w/'pipeline-cold-cpu'])]
+elif group=='batch-cpu':
+ jobs=[('batch-'+kind+'-'+workers,[py,'-B',d/'reference-checks/check_batch_execution_cpu.py',b/'umr-native',ref/'scripts',w/'batch-base.json',w/('batch-'+kind+'-'+workers),kind,workers]) for kind,workers in [('direct','2'),('direct','4'),('dry','2')]]
+elif group=='nr-wrapper':
+ jobs=[('nr-wrapper-cpu',[py,'-B',d/'reference-checks/check_nr_wrapper_cpu.py',b/'umr-native',ref,w/'nr-base-valid-template.json',w/'nr-wrapper-cpu'])]
+elif group=='hiphi-batch':
+ env['UMR_COACD_LIBRARY']=str(d/'oracle-umr/lib/python3.12/site-packages/coacd/lib_coacd.so')
+ jobs=[('hiphi-batch-cpu',[py,'-B',d/'reference-checks/check_hiphi_batch_cpu.py',b/'umr-native',ref,w/'hsi-object-with-obj2mjcf',w/'hiphi-batch-cpu'])]
+elif group=='body-family':
+ jobs=[('available-family-fk',[py,'-B',d/'reference-checks/check_smpl_family_available.py',b/'umr-test-smplx',w/'available-body-models',w/'available-family-fk']),('available-family-dataset',[py,'-B',d/'reference-checks/check_smpl_family_dataset_available.py',b/'umr-native',ref,w/'available-body-models',w/'available-family-dataset']),check('check_template_type_dispatch',b/'umr-native',ref,w/'dispatch-base.json',w/'template-type-dispatch')]
+elif group=='smpl-only':
+ jobs=[('smpl-only-fk',[py,'-B',d/'reference-checks/check_smpl_only.py',b/'umr-test-smplx',w/'available-body-models',w/'smpl-only-fk'])]
+elif group=='region-recheck':
+ args=[b/'umr-native',ref,w/'piplus-mapping-relocated.npz',assets/'history/piplus_mapping.json',assets/'piplus_prepared/constrained_slots.npz',r/'robot_configs/local_regions/piplus_40v_0908.json']
+ jobs=[check('check_region_prepare',*args,w/'region-reprepare'),check('check_region_prepare_failures',*args,w/'region-prepare-failures'),check('check_region_cli',b/'umr-native',ref)]
+else:raise ValueError(group)
+with ThreadPoolExecutor(max_workers=2 if group=='backends' else 3) as pool:results=list(pool.map(run,jobs))
+(w/(group+'-summary.json')).write_text(json.dumps(results,indent=2)+'\n')

@@ -1,0 +1,51 @@
+collision_spheres:
+  pelvis:
+  - center:
+    - 0.03
+    - 0
+    - 0.1
+    radius: 0.2
+  left_hip_pitch_link:
+  - center:
+    - 0
+    - 0
+    - 0
+    radius: 0.09
+  - center:
+    - 0
+    - 0
+    - 0
+    radius: 0.09
+  - center:
+    - 0.03
+    - 0.02
+    - 0.01
+    radius: 0.05
+  right_hip_pitch_link:
+  - center:
+    - 0
+    - 0
+    - 0
+    radius: 0.09
+  left_knee_link:
+  - center:
+    - 0.1
+    - 0
+    - 0
+    radius: 0.04
+  - center:
+    - 0
+    - 0.03
+    - 0
+    radius: 0.05
+  right_knee_link:
+  - center:
+    - 0.1
+    - 0
+    - 0
+    radius: 0.04
+  - center:
+    - 0
+    - 0.03
+    - 0
+    radius: 0.05

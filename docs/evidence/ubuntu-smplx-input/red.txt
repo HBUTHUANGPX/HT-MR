@@ -1,0 +1,57 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+    Start 42: emr.smplx_parameter_inputs
+1/1 Test #42: emr.smplx_parameter_inputs .......***Failed    0.01 sec
+five original SMPL-X input branches match bytes and metadata
+fortran: poses bit mismatch 1
+root_vector: source accepted, native ValueError
+root_column: source accepted, native ValueError
+root_rank3: expected ValueError, got accept
+gender_bytes: gender: neutral
+gender_one: gender: male
+gender_multi: source accepted, native ValueError
+gender_empty: source accepted, native ValueError
+gender_bool: source accepted, native ValueError
+gender_integer: source accepted, native ValueError
+output_up_bytes: expected ValueError, got accept
+output_up_one: expected ValueError, got accept
+source_file_bytes: metadata: {"format":"amass_npz","ground":"data","ground_offset_z":0.0,"source":"source_file_bytes.npz","source_root":"unknown","converted_from":"a.bvh"}
+source_file_one: metadata: {"format":"amass_npz","ground":"data","ground_offset_z":0.0,"source":"source_file_one.npz","source_root":"unknown","converted_from":"MALE"}
+source_file_multi: source accepted, native ValueError
+source_file_empty: source accepted, native ValueError
+source_file_bool: source accepted, native ValueError
+source_file_integer: source accepted, native ValueError
+converter_bytes: metadata: {"format":"amass_npz","ground":"data","ground_offset_z":0.0,"source":"converter_bytes.npz","source_root":"unknown","converter":"bytes"}
+converter_empty: expected AttributeError, got accept
+converter_integer: expected AttributeError, got accept
+source_quotes: metadata: {"format":"amass_npz","ground":"data","ground_offset_z":0.0,"source":"source_quotes.npz","source_root":"unknown","converted_from":"a'\"\\\u000aÿ"}
+fps_string: source accepted, native ValueError
+fps_bytes: source accepted, native ValueError
+fps_one: expected TypeError, got accept
+fps_matrix: expected TypeError, got accept
+fps_empty: expected TypeError, got ValueError
+fps_multi: expected TypeError, got ValueError
+hand_true_string: source accepted, native ValueError
+hand_empty_string: source accepted, native ValueError
+hand_bytes: source accepted, native ValueError
+hand_empty_bytes: source accepted, native ValueError
+ground_string: source accepted, native ValueError
+ground_one: expected TypeError, got accept
+ground_multi: expected TypeError, got ValueError
+converter_json_null: expected AttributeError, got accept
+converter_json_array: expected AttributeError, got accept
+converter_json_number: expected AttributeError, got accept
+converter_json_string: expected AttributeError, got accept
+poses_scalar: expected TypeError, got ValueError
+missing_pose: expected KeyError, got ValueError
+missing_trans: expected KeyError, got ValueError
+SMPL-X audit: 109 cases, 53 accepted exact, 12 rejected with matching category, 2 intentionally unsupported, 20511 doubles checked, 42 failures
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.02 sec
+
+The following tests FAILED:
+	 42 - emr.smplx_parameter_inputs (Failed)
+Errors while running CTest

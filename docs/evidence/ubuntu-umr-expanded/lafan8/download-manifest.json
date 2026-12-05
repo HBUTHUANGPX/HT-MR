@@ -1,0 +1,46 @@
+{
+  "archive_url": "https://media.githubusercontent.com/media/ubisoft/ubisoft-laforge-animation-dataset/master/lafan1/lafan1.zip",
+  "archive_sha256": "ea918082b500a5d158e9d3aa39039df04cd42e25f5c02fe8f7e88e8e9365a977",
+  "inputs": [
+    {
+      "file": "dance1_subject2.bvh",
+      "zip_crc32": "e7e82a1d",
+      "uncompressed_bytes": 2769759
+    },
+    {
+      "file": "push1_subject2.bvh",
+      "zip_crc32": "ac8c6166",
+      "uncompressed_bytes": 2147259
+    },
+    {
+      "file": "fallAndGetUp3_subject1.bvh",
+      "zip_crc32": "85236993",
+      "uncompressed_bytes": 2161054
+    },
+    {
+      "file": "multipleActions1_subject4.bvh",
+      "zip_crc32": "281cd08c",
+      "uncompressed_bytes": 3229563
+    },
+    {
+      "file": "ground1_subject1.bvh",
+      "zip_crc32": "f26fb814",
+      "uncompressed_bytes": 3371026
+    },
+    {
+      "file": "walk4_subject1.bvh",
+      "zip_crc32": "b2ffa971",
+      "uncompressed_bytes": 3457461
+    },
+    {
+      "file": "run1_subject2.bvh",
+      "zip_crc32": "3a25d841",
+      "uncompressed_bytes": 4998074
+    },
+    {
+      "file": "jumps1_subject2.bvh",
+      "zip_crc32": "0d658f48",
+      "uncompressed_bytes": 5132792
+    }
+  ]
+}

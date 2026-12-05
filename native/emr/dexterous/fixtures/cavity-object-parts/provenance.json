@@ -1,0 +1,194 @@
+{
+  "status": "scoped_exact_ready_raw_coacd_order_limitation",
+  "strict_tests": 4,
+  "cases": 20,
+  "values": 16086,
+  "bit_mismatches": 0,
+  "thread_profiles": [
+    "default",
+    "OMP_NUM_THREADS=16 MKL_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16"
+  ],
+  "api": "prepare_hand_object_parts_with_cavities / prepare_hand_convex_parts_with_cavities / prepare_hand_cavity_parts",
+  "cmake_target": "htmr-emr-dexterous-cavity-object-parts",
+  "surface_contract": "Kepler confirmed float32 xyz C-order; origin/pitch body frame; pocket already carved and depth recomputed",
+  "raw_order_unresolved": {
+    "nonwatertight_off_original_repeat_part_counts": [
+      16,
+      27,
+      36
+    ],
+    "watertight_original_repeat_part_permutation": [
+      1,
+      2,
+      0,
+      3,
+      4,
+      7,
+      8,
+      9,
+      5,
+      6
+    ],
+    "watertight_native_part_vertex_arrays_match_original_exact": true,
+    "ordered_frame_fixture_acceptance": false
+  },
+  "commands": [
+    "cmake -S /home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts -B /home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/build -DCMAKE_BUILD_TYPE=Release",
+    "cmake --build /home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/build --target htmr-test-emr-cavity-object-parts htmr-test-emr-cavity-object-integration -j4",
+    "ctest --test-dir /home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/build -R 'cavity_(parts|surface|object_integration|raw_cube)' --output-on-failure -V"
+  ],
+  "original_freeze_commands": [
+    "PYTHONPATH=/home/ubuntu/HPX_LOCO_2/htmr-reference-emr:/home/ubuntu/HPX_LOCO_2/htmr-reference-frax /home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze.py",
+    "PYTHONPATH=/home/ubuntu/HPX_LOCO_2/htmr-reference-emr:/home/ubuntu/HPX_LOCO_2/htmr-reference-frax /home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze_surface.py",
+    "PYTHONPATH=/home/ubuntu/HPX_LOCO_2/htmr-reference-emr:/home/ubuntu/HPX_LOCO_2/htmr-reference-frax /home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze_integration_convex.py",
+    "PYTHONPATH=/home/ubuntu/HPX_LOCO_2/htmr-reference-emr:/home/ubuntu/HPX_LOCO_2/htmr-reference-frax /home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze_integration_raw_cube.py"
+  ],
+  "limitations": [
+    "No whole hand trajectory acceptance",
+    "No CUDA claim",
+    "Original single-body gate preserved; allow_articulated is an explicit unaccepted extension",
+    "Raw CoACD part order not deterministic, unchanged original and native; failed evidence retained, no sorting/tolerance/oracle adjustment"
+  ],
+  "files": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/cavity_object_parts.hpp",
+      "bytes": 1847,
+      "sha256": "b11505dd4b086636cc70e8f2012a5b0156b83caba6288b2ec36060bcbb60679a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/cavity_object_parts.cpp",
+      "bytes": 8649,
+      "sha256": "a3205fb2115d23d354a72ef528ff7dd32a9bc801d873f9a5773f53a0aa11e594"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/cavity_object_parts.cmake",
+      "bytes": 2686,
+      "sha256": "3440a9879727da91b3147a01f50be815cb07e6f89c80b2349b3e9fb446e40437"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_cavity_object_parts.cpp",
+      "bytes": 2847,
+      "sha256": "c5f8769c473bbbe15731c884efb9e5009751db3868cc85059333e167b767d578"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/test_cavity_object_integration.cpp",
+      "bytes": 3401,
+      "sha256": "9b0f1325b2c05550c1824db9feaa7d16128f6dae5242742f3d140b86d4e7ec2e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/object_parts.cpp",
+      "bytes": 13079,
+      "sha256": "c52b3fe716c2f91bd0385e3dcd1fa0085310f63eb32ec9e55596440625203a86"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/geometry_backend.cpp",
+      "bytes": 4223,
+      "sha256": "b893122c4b7f66ccf678eb4c642614d260c1f7fb1570ebefdc58d84f6995606e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/cavity-object-parts/surface-original-v1.bin",
+      "bytes": 798312,
+      "sha256": "11f19e8c21912694868c3c03eb1592de2aa8cc125fa3cff6b361cccaa8235b77"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/cavity-object-parts/original-v1.bin",
+      "bytes": 1844914,
+      "sha256": "e96419854af8ad34aa1c91c98c35b5323aa28a9e87b064e681c3aa0e61b04086"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/cavity-object-parts/integration-convex-v1.bin",
+      "bytes": 548984,
+      "sha256": "83377e66e7acb03a9f35089b1926afb33a4d253d4473248101af35436d8867d9"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/cavity-object-parts/integration-raw-convex-v1.bin",
+      "bytes": 112992,
+      "sha256": "bd071883d904901af6235da380f2507023082029d1cc71416a833a2cde8788f2"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/dexterous/fixtures/cavity-object-parts/integration-original-v1.bin",
+      "bytes": 584004,
+      "sha256": "d7b1ac52d931129a671237c447ce339e6b66d1d39fd4cbaaaa6f2fb071909bd7"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/tasks/dexterous/object_parts.py",
+      "bytes": 20533,
+      "sha256": "751c7409a5f1e769820ded8e633a9488c5e2cb679c53e116ab7fc927db84b91d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/surface-polish/preparation-production-original.bin",
+      "bytes": 3192846,
+      "sha256": "66c5440ba7f8ba9fbf2b220c4f8a0669d46e205052e5009377fe7b1cae543af6"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze.py",
+      "bytes": 2425,
+      "sha256": "c7a7dae8d8484b7f9225e3d622d221034ee4eeb9f4acab51321593ef35947b3a"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze_surface.py",
+      "bytes": 3783,
+      "sha256": "a2260a803e193ff447e58379b08a4cab530f006ca5c96fe3d05d46c1a2f325c8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze_integration_auto.py",
+      "bytes": 3051,
+      "sha256": "33e2b4b28448337224a5f771a96a6716a9e83eaa8bb20ab55540c7d62def986f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze_integration_manifold.py",
+      "bytes": 3938,
+      "sha256": "7019888cce984519788056a4f2022294208754837ac9c9aae50b5522c09721ca"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze_integration_convex.py",
+      "bytes": 3975,
+      "sha256": "fa0582121f121be5dfb0f69a175708d7316381ab678ea11d6a9f4d1c110cde34"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/freeze_integration_raw_cube.py",
+      "bytes": 3043,
+      "sha256": "e06c946ac5c6171f9346f8912c6de5aae46db0ae89b402d703aacac158f94bb1"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/ctest-final.log",
+      "bytes": 6288,
+      "sha256": "b54324d328e03321c90ffb6b19a2dacd1304dc2cc2b2e8f6ff45c3fd13ddce16"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/ctest-final-16threads.log",
+      "bytes": 6288,
+      "sha256": "1e855a9f79735731faa79a6f185e901fdd33541aa418741bc8743d25300d0787"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/red.log",
+      "bytes": 67,
+      "sha256": "5b02da2dbffde02ccec2073f5357713b0a6928ee6adab6d9aec350c0154412ee"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/ctest-sealed.log",
+      "bytes": 16332,
+      "sha256": "0e42ad00792669e36b3b979f401ac2a78f319ec469e7f36aff7b06a67bbae29b"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/integration-auto-first.log",
+      "bytes": 15560,
+      "sha256": "54ff8cc0dc5ae933ea559e209f2868377758e8c7f024a3caafd849d9fa3f1c12"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/integration-manifold-first.log",
+      "bytes": 14595,
+      "sha256": "0dae4ee575edf25c3a99ea0c4e4c6ae7eb571a4bb6560dcb6f5448f59300facc"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/coacd-order-diagnosis.json",
+      "bytes": 233,
+      "sha256": "56a38adc2b4fccca6b47b954b839186e10eff7d214d79354477eb59739c91869"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/cavity-parts/coacd-native-order-diagnosis.json",
+      "bytes": 232,
+      "sha256": "2f0d3e8056d74485e736c9f2a13a27ad670228b558c8574c80345232a419164e"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "provider": "onetbb-2021.12",
+  "binary": {
+    "path": "htmr-deps/openusd-26.11/lib/libtbb-dcf63f8c.so.12",
+    "sha256": "08d7ce01dcce5c49f874ee91ba8dad75ee3aa1838d5ce8a92f5b2ec98b9df2ed",
+    "bytes": 4207825
+  },
+  "source_identity": {
+    "repository": "oneTBB",
+    "tag": "v2021.12.0",
+    "commit": "9afd759b72c0c233cd5ea3c3c06b0894c9da9c54",
+    "binary_origin": "copied by build_openusd.sh from tbb_library; exact byte match to embree package"
+  },
+  "licenses": [
+    {
+      "relative_file": "LICENSE.txt",
+      "source": "/home/ubuntu/HPX_LOCO_2/htmr-deps/oneTBB-2021.12.0/LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    }
+  ]
+}

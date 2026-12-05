@@ -1,0 +1,73 @@
+{
+  "models": [
+    {
+      "model_type": "smpl",
+      "source": "/home/ubuntu/HPX_LOCO_2/mimic_baseline/dataset_converter/SMPL/SMPL_NEUTRAL.npz",
+      "source_sha256": "064ec8db4c29c13a5d5680effd378d0080a52702978272edae08854320455f2e",
+      "derived_pickle": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-body-models/smpl_models/SMPL_NEUTRAL.pkl",
+      "derived_sha256": "84bdbe3e56ee785fb5541e0c3090707575d2503a91d4b93508e8c8cf55720295",
+      "conversion": "original array dictionary serialized protocol 4, no numerical changes",
+      "fields": [
+        "J_regressor_prior",
+        "f",
+        "J_regressor",
+        "kintree_table",
+        "J",
+        "weights_prior",
+        "weights",
+        "posedirs",
+        "v_template",
+        "shapedirs"
+      ]
+    },
+    {
+      "model_type": "smplx",
+      "source": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/smplx/SMPLX_NEUTRAL.npz",
+      "source_sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992",
+      "derived_pickle": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/available-body-models/smplx_pkl/SMPLX_NEUTRAL.pkl",
+      "derived_sha256": "1233a0dd0c8d501cbff2852f47f2e9b8de3d56f1d54259cc2be35230ec515584",
+      "conversion": "original array dictionary serialized protocol 4, no numerical changes",
+      "fields": [
+        "hands_meanr",
+        "hands_meanl",
+        "lmk_bary_coords",
+        "vt",
+        "posedirs",
+        "part2num",
+        "hands_coeffsr",
+        "lmk_faces_idx",
+        "J_regressor",
+        "dynamic_lmk_faces_idx",
+        "hands_componentsr",
+        "shapedirs",
+        "dynamic_lmk_bary_coords",
+        "ft",
+        "hands_componentsl",
+        "joint2num",
+        "v_template",
+        "allow_pickle",
+        "f",
+        "hands_coeffsl",
+        "kintree_table",
+        "weights"
+      ]
+    }
+  ],
+  "harnesses": [
+    {
+      "source": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_smpl_family.py",
+      "source_sha256": "d924137b1c59e362ad584024d53966a4fb9df3d9fd0d61fbf09fcddecf7e4105",
+      "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_smpl_family_available.py",
+      "adapted_sha256": "434b9747fb8389e819e791414c661d398062d46e3124ec1c2c304d49d12c963a",
+      "change": "Only absent SMPLH asset case omitted, explicitly unvalidated"
+    },
+    {
+      "source": "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_smpl_family_dataset.py",
+      "source_sha256": "095f208404340dceb7b33609f7dc4e20b4604659397b1dc5007cd62e1874fb36",
+      "adapted": "/home/ubuntu/HPX_LOCO_2/htmr-deps/reference-checks/check_smpl_family_dataset_available.py",
+      "adapted_sha256": "d229f3d81431ba56af6f0fc97dd93a3ea73ebc9e6d1bf9ad829767d9d0da3f8e",
+      "change": "Only absent SMPLH asset case omitted, explicitly unvalidated"
+    }
+  ],
+  "smplh_asset_found": false
+}

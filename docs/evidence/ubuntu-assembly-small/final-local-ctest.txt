@@ -1,0 +1,114 @@
+Internal ctest changing into directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+UpdateCTestConfiguration  from :/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/DartConfiguration.tcl
+Test project /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 30
+    Start 30: emr.qp_cost_linux_exact_reference
+
+30: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-cost-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/../tests/fixtures/linux-x86_64/assembly-cost.bin"
+30: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik
+30: Test timeout computed to be: 10000000
+30: task_error=0x1.6a14ccd26ebfap+24 expected=0x1.6a14ccd26ebfap+24 cost=0x1.a592268a127a6p+32 expected=0x1.a592268a127a6p+32
+1/9 Test #30: emr.qp_cost_linux_exact_reference ..............   Passed    0.00 sec
+test 31
+    Start 31: emr.qp_weighted_vector_linux_exact_reference
+
+31: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-vector-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/../tests/fixtures/linux-x86_64/assembly-weighted-vector.bin" "weighted"
+31: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik
+31: Test timeout computed to be: 10000000
+31: 14 cases, 459 values, 0 different
+2/9 Test #31: emr.qp_weighted_vector_linux_exact_reference ...   Passed    0.01 sec
+test 33
+    Start 33: emr.qp_gram_linux_exact_reference
+
+33: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-gram-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/../tests/fixtures/linux-x86_64/assembly-gram.bin"
+33: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik
+33: Environment variables: 
+33:  PJRT_NPROC=32
+33: Test timeout computed to be: 10000000
+33: 18 cases, 16876 values, 0 different
+3/9 Test #33: emr.qp_gram_linux_exact_reference ..............   Passed    0.01 sec
+test 34
+    Start 34: emr.qp_small_original_exact_reference
+
+34: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-small-assembly-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/small-kernels/original-qp.bin"
+34: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik
+34: Test timeout computed to be: 10000000
+34: cases=136
+34: part=0 values=43928 different=0
+34: part=1 values=1700 different=0
+34: part=2 values=136 different=0
+4/9 Test #34: emr.qp_small_original_exact_reference ..........   Passed    0.01 sec
+test 35
+    Start 35: emr.qp_small_original-fresh_exact_reference
+
+35: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-small-assembly-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/small-kernels/original-qp-fresh.bin"
+35: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik
+35: Test timeout computed to be: 10000000
+35: cases=256
+35: part=0 values=252544 different=0
+35: part=1 values=7680 different=0
+35: part=2 values=256 different=0
+5/9 Test #35: emr.qp_small_original-fresh_exact_reference ....   Passed    0.02 sec
+test 36
+    Start 36: emr.qp_small_original-broad_exact_reference
+
+36: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-small-assembly-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/small-kernels/original-qp-broad.bin"
+36: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik
+36: Test timeout computed to be: 10000000
+36: cases=648
+36: part=0 values=132435 different=0
+36: part=1 values=7209 different=0
+36: part=2 values=648 different=0
+6/9 Test #36: emr.qp_small_original-broad_exact_reference ....   Passed    0.03 sec
+test 37
+    Start 37: emr.qp_small_original-narrow_exact_reference
+
+37: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-small-assembly-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/small-kernels/original-qp-narrow.bin"
+37: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik
+37: Test timeout computed to be: 10000000
+37: cases=432
+37: part=0 values=194472 different=0
+37: part=1 values=7992 different=0
+37: part=2 values=432 different=0
+7/9 Test #37: emr.qp_small_original-narrow_exact_reference ...   Passed    0.03 sec
+test 38
+    Start 38: emr.qp_small_original-edge_exact_reference
+
+38: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-small-assembly-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/small-kernels/original-qp-edge.bin"
+38: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik
+38: Test timeout computed to be: 10000000
+38: cases=58
+38: part=0 values=8772 different=0
+38: part=1 values=360 different=0
+38: part=2 values=58 different=0
+8/9 Test #38: emr.qp_small_original-edge_exact_reference .....   Passed    0.01 sec
+test 39
+    Start 39: emr.qp_short_weighted_vector_exact_reference
+
+39: Test command: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik/htmr-test-emr-vector-reference "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik/fixtures/small-kernels/w-weighted-vector.bin" "weighted"
+39: Working Directory: /home/ubuntu/HPX_LOCO_2/htmr-deps/build-qp-backend/native/emr/diffik
+39: Test timeout computed to be: 10000000
+39: 80 cases, 2800 values, 0 different
+9/9 Test #39: emr.qp_short_weighted_vector_exact_reference ...   Passed    0.01 sec
+
+The following tests passed:
+	emr.qp_cost_linux_exact_reference
+	emr.qp_weighted_vector_linux_exact_reference
+	emr.qp_gram_linux_exact_reference
+	emr.qp_small_original_exact_reference
+	emr.qp_small_original-fresh_exact_reference
+	emr.qp_small_original-broad_exact_reference
+	emr.qp_small_original-narrow_exact_reference
+	emr.qp_small_original-edge_exact_reference
+	emr.qp_short_weighted_vector_exact_reference
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   0.13 sec

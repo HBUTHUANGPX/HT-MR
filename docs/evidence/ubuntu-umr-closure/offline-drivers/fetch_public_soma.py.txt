@@ -1,0 +1,21 @@
+from pathlib import Path
+import urllib.request,json,hashlib,os
+from concurrent.futures import ThreadPoolExecutor
+base=Path('/home/ubuntu/HPX_LOCO_2');w=base/'htmr-regression/cpu-closure-20261204';manifest=json.loads((w/'public-soma-model-manifest.json').read_text());rev=manifest['sha'];root=base/'htmr-regression/public-soma-assets'/rev;root.mkdir(parents=True,exist_ok=True)
+wanted=['SOMA_neutral.npz','SOMA_template_rig.usda','SOMA_procedural_transforms.json','MHR/SOMA_wrap_lod1.obj','MHR/base_body_lod1.obj','MHR/mhr_model_lod1.pt'];entries=[e for e in manifest['siblings'] if e['rfilename'] in wanted]
+assert not manifest.get('gated') and not manifest.get('private') and len(entries)==6
+
+def get(e):
+ name=e['rfilename'];p=root/name;p.parent.mkdir(parents=True,exist_ok=True);url='https://huggingface.co/nvidia/SOMA-X/resolve/'+rev+'/'+name+'?download=true';rec={'path':str(p),'url':url,'expected_bytes':e['size'],'revision':rev}
+ try:
+  partial=p.with_name(p.name+'.part');sha=hashlib.sha256();blob=hashlib.sha1(('blob '+str(e['size'])+'\0').encode());size=0
+  with urllib.request.urlopen(url,timeout=45) as response,partial.open('wb') as f:
+   while chunk:=response.read(1024*1024):f.write(chunk);sha.update(chunk);blob.update(chunk);size+=len(chunk)
+  assert size==e['size'],(name,size,e['size'])
+  if 'lfs' in e:assert sha.hexdigest()==e['lfs']['sha256'],name
+  else:assert blob.hexdigest()==e['blobId'],name
+  os.replace(partial,p);rec.update(verified=True,bytes=size,sha256=sha.hexdigest(),git_blob_sha1=blob.hexdigest())
+ except Exception as error:rec.update(verified=False,error=type(error).__name__+': '+str(error))
+ (w/('soma-download-'+name.replace('/','_')+'.json')).write_text(json.dumps(rec,indent=2)+'\n');print(json.dumps(rec),flush=True);return rec
+with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(get,entries))
+(w/'public-soma-downloads.json').write_text(json.dumps(results,indent=2)+'\n')

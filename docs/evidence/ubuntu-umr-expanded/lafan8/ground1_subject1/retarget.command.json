@@ -1,0 +1,17 @@
+[
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/bin/python",
+  "-B",
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_legacy_full.py",
+  "--root",
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/umr-reference-449a344",
+  "--native",
+  "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+  "--config",
+  "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/ground1_subject1/config.json",
+  "--slots",
+  "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/g1/correspondence_slots_final.npz",
+  "--backends",
+  "native",
+  "--out",
+  "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-expanded-20261204/lafan8/ground1_subject1/retarget"
+]

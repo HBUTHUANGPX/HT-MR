@@ -1,0 +1,142 @@
+[
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/reference.npz",
+    "size": 538723,
+    "sha256": "4b6bc316719ecc68cacd2d1c0ef2f8e72578a155c8f2e4f5112261c9abdcca84"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/native.npz",
+    "size": 538641,
+    "sha256": "cba9caeac25ceb18875bc366517becb51a9938e449e1f54bd365e0653e05e0b2"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/config.json",
+    "size": 6959,
+    "sha256": "648d98bb8ece9da993bbf0f039500cea605cc851755067937bbea8b2a7b4843b"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/g1/deployment-trace/result.npz",
+    "size": 538641,
+    "sha256": "cba9caeac25ceb18875bc366517becb51a9938e449e1f54bd365e0653e05e0b2"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/piplus/reference.npz",
+    "size": 633698,
+    "sha256": "5276b11b5eeebe041e7ee59face26216098454b80b785002eb8b7dc3e2f6b280"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/piplus/native.npz",
+    "size": 633622,
+    "sha256": "87b0f76500832d8623ecf4b1ed120b49f802a89c0e8533c6ce202118eff011cd"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/piplus/config.json",
+    "size": 8064,
+    "sha256": "c9705ca0d8a6f6483190f897591f776041bbf5ffd30d058ea6c1b34f34dbf4db"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/piplus/deployment-trace/result.npz",
+    "size": 633622,
+    "sha256": "87b0f76500832d8623ecf4b1ed120b49f802a89c0e8533c6ce202118eff011cd"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/umr-native",
+    "size": 6691856,
+    "sha256": "17679c6983247aa4e72434852e1646db98bc40d2538c20d1c863bacf0934797a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr/clarabel/release/libumr_clarabel_runtime.so",
+    "size": 2120064,
+    "sha256": "fb08b8618c34726059604fd04ef08798f5055a41befd58eba136894bdd4a3161"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-deps/build-umr-cpu/native/legacy_core/release/libhpx_clarabel_core.so",
+    "size": 855696,
+    "sha256": "7e03f6253431246d77a2103d984d32bd626c1a6b7c4c1952498191b34d027f6d"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/shared-binding.npz",
+    "size": 67863,
+    "sha256": "0eff556e52dd43ba67f04e5f9af73656c9a262b4009246959baf00596ab600a5"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/SHA256SUMS",
+    "size": 1455,
+    "sha256": "9bbbb173c51b6a47314261e815ae177472c7cac99e476b30bb4e3bd7893a1fe9"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/README.md",
+    "size": 472,
+    "sha256": "4a76625f56c13bef2114f7df81cc9d460a0c84a424134c3474d2924d2ce9f081"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/piplus_prepared/regions.npz",
+    "size": 224834,
+    "sha256": "53cc86095954b91231e8ad761d39dab812ae11cf0af6ffafc1c2a6772d4fc809"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/piplus_prepared/region_audit.json",
+    "size": 6979,
+    "sha256": "f082ea80ebf37f41e8fae3bda2f29dcd24e0eee48af790bb16001ab398a501b4"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/piplus_prepared/constrained_slots.npz",
+    "size": 184355,
+    "sha256": "e30096aac39c31b14f87c3a77cb23d4ad1b10e327d2b90131433afb01766e7d8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/history/piplus_mapping.json",
+    "size": 4600,
+    "sha256": "0d659df958d69c82b88f53ec7d9c9ea5b6901dad0e66376fe62a158433de9663"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/history/config.json",
+    "size": 3602,
+    "sha256": "2fa1241620b40186acc542efab6a4a07f415d81a84bf739fb46de2848166f5e0"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/history/prefix_validation.json",
+    "size": 26493,
+    "sha256": "42b9f6130220906053a6f2178dffd45840ced8257645462e9f20392546c90157"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/history/piplus_mapping.npz",
+    "size": 439224,
+    "sha256": "4e3d9cd2280d5dd68736872a87053d58561aeb90aaaf5e452bd158a4ca8c2efe"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/history/feasibility.json",
+    "size": 519,
+    "sha256": "78af477d3b1f8654faff5f9fca6277c6711936fe864f4e8b3297eef6d6417a1a"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/g1/correspondence_slots_final.npz",
+    "size": 916061,
+    "sha256": "13e4ed2add366056c71063ca74bc021129408d1a435a93ea9cce0f489a89563e"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/smplx/SMPLX_NEUTRAL.npz",
+    "size": 108752058,
+    "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-regression/cpu-full-20261204/clip_a.npz",
+    "size": 2652396,
+    "sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/omnicontact/soccer/case3_kick_right/20260330000586_1_1775269234/motion_actor.npz",
+    "size": 10006086,
+    "sha256": "4562905ad390ef85f83641caa7f2a8c5e40187ddb199cfee1de4da4533b1a8fb"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/GMR/assets/unitree_g1/g1_mocap_29dof.xml",
+    "size": 27122,
+    "sha256": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8"
+  },
+  {
+    "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/assets/piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml",
+    "size": 22898,
+    "sha256": "505c5e469a5cf9190dcfc305b0634d1da82c595cdd29736e0ada393faa6ef0c0"
+  }
+]

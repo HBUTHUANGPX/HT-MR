@@ -1,0 +1,58 @@
+[
+  {
+    "id": "dance1_subject2",
+    "frames": 3945,
+    "stage": "retarget",
+    "exact": true,
+    "fields": 12
+  },
+  {
+    "id": "push1_subject2",
+    "frames": 3066,
+    "stage": "retarget",
+    "exact": true,
+    "fields": 12
+  },
+  {
+    "id": "fallAndGetUp3_subject1",
+    "frames": 3066,
+    "stage": "retarget",
+    "exact": true,
+    "fields": 12
+  },
+  {
+    "id": "multipleActions1_subject4",
+    "frames": 4587,
+    "stage": "retarget",
+    "exact": true,
+    "fields": 12
+  },
+  {
+    "id": "ground1_subject1",
+    "frames": 4742,
+    "stage": "retarget",
+    "exact": true,
+    "fields": 12
+  },
+  {
+    "id": "walk4_subject1",
+    "frames": 4918,
+    "stage": "retarget",
+    "exact": true,
+    "fields": 12
+  },
+  {
+    "id": "run1_subject2",
+    "frames": 7135,
+    "stage": "retarget",
+    "exact": true,
+    "fields": 12
+  },
+  {
+    "id": "jumps1_subject2",
+    "frames": 7334,
+    "stage": "retarget",
+    "exact": true,
+    "fields": 12
+  }
+]

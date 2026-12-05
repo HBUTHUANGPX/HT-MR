@@ -1,0 +1,106 @@
+{
+  "directory": "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2",
+  "checks": [
+    {
+      "name": "configure-missing",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/src",
+        "-B",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/missing",
+        "-DHTMR_ENABLE_EMR_TRAJECTORY_FILTER=ON",
+        "-DHTMR_EMR_FILTER_SCIPY_BLAS_LIBRARY=/nonexistent/filter.so"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "configure-relative",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/src",
+        "-B",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/relative",
+        "-DHTMR_ENABLE_EMR_TRAJECTORY_FILTER=ON",
+        "-DHTMR_EMR_FILTER_SCIPY_BLAS_LIBRARY=filter.so"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "configure-directory",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/src",
+        "-B",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/directory",
+        "-DHTMR_ENABLE_EMR_TRAJECTORY_FILTER=ON",
+        "-DHTMR_EMR_FILTER_SCIPY_BLAS_LIBRARY=/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/src"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "configure-wrong_sha",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/src",
+        "-B",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/wrong_sha",
+        "-DHTMR_ENABLE_EMR_TRAJECTORY_FILTER=ON",
+        "-DHTMR_EMR_FILTER_SCIPY_BLAS_LIBRARY=/bin/ls"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "configure-valid",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/src",
+        "-B",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/valid",
+        "-DHTMR_ENABLE_EMR_TRAJECTORY_FILTER=ON",
+        "-DHTMR_EMR_FILTER_SCIPY_BLAS_LIBRARY=/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/valid",
+        "-j2"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/valid",
+        "--output-on-failure"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "env-override-ignored",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/ubuntu/HPX_LOCO_2/htmr-regression/filter-registration/run-syh1svg2/valid",
+        "--output-on-failure"
+      ],
+      "exit": 0
+    }
+  ],
+  "scope": "Extracted actual dexterous registration block; minimal independent human poses/projection library. No main configuration/build.",
+  "source_sha256": {
+    "native/emr/dexterous/CMakeLists.txt": "93d4100131f95fe158410bcb61b379db6a00627c7948eb29ec6b524204bfea68",
+    "native/emr/dexterous/trajectory_filter.cpp": "b387ce827cb1fe5eef2774db770d01c71bf60d36d243f4957de89e47ac625738",
+    "native/emr/dexterous/test_trajectory_filter.cpp": "414371cafc7d1c9c91191a6f8bc95d985085268268b55f6055f8a52c5d949a15"
+  }
+}

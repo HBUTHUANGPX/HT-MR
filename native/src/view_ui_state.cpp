@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <cstdint>
 namespace umr {
 namespace {
 double number(const Value &v) {

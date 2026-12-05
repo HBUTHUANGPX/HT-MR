@@ -1,0 +1,487 @@
+{
+  "date": "2026-12-04",
+  "finding": "Frame 274 first divergence is pipeline activity consuming ranked capsule clearance rather than whole-HLO fused all-pair h. Switching only WholeOffline pipeline callback to rows.h restores frame274 q in original-object counterfactual; Standalone callback retained.",
+  "scope": "Original-object diagnosis and native pipeline callback regression only. No main build or full trajectory executed for this diagnosis. Existing 24-record whole-scan fixture unchanged.",
+  "main_run_result": {
+    "date": "2026-12-04",
+    "native": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli/dance1_subject2.npz",
+    "native_sha256": "e45692b0981e57ec30864140838933568ae6e122230cb8ecb886fe50cd054202",
+    "reference": "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/dance3945-original-q.npy",
+    "reference_sha256": "ebc7c773705f8cb53d0a031cd104b7202112b50b16fcebd15c85a86cf82e466c",
+    "shape": [
+      3945,
+      36
+    ],
+    "different_values": 0,
+    "different_frames": 0,
+    "first": null,
+    "max_abs": 0.0,
+    "nonfinite": 0,
+    "exact": true,
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PJRT_NPROC": "32"
+    },
+    "command": [
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-emr-body/native/emr/locomotion/htmr-emr-retarget",
+      "--motion",
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz",
+      "--body-models",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+      "--out-dir",
+      "/home/ubuntu/HPX_LOCO_2/htmr-regression/emr-recorded/activity-context-cli"
+    ],
+    "exit_code": 0,
+    "files": {
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-emr-body/native/emr/locomotion/htmr-emr-retarget": {
+        "size": 4896648,
+        "sha256": "9da2d5c0e2c54e297032c109c6b4bcf73eae8cc2cc203859654572b7a37f730e"
+      },
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/sample_data/lafan1_smplx/dance1_subject2.npz": {
+        "size": 2652396,
+        "sha256": "5abee53b15bd34723353d67b229fdd736bbea9355eb4d68f0a9647e4dffa35b3"
+      },
+      "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/pipeline.cpp": {
+        "size": 2387,
+        "sha256": "e395ea29a1f584bbb7273395bbf5f41c8da6c4b8d36b0cc94d4fe54047c75064"
+      }
+    },
+    "comparison": "uint64 view comparison of all float64 q elements, including signed zero"
+  },
+  "geometry": {
+    "frames": [
+      273,
+      274,
+      275
+    ],
+    "all_pair_rows": 545,
+    "activity_values": 35,
+    "per_frame_whole_clearance_values": 545,
+    "whole_clearances_bitwise_equal": true,
+    "native_clearance_differences_frame274": 66,
+    "whole_and_legacy_activity_frame274_differences": 6,
+    "first_activity_coordinate": 18,
+    "last_activity_coordinate": 23
+  },
+  "causal_replay": {
+    "frame273_state_and_both_substeps_exact": true,
+    "frame274_native_activity_substep0_P_differences": 6,
+    "frame274_native_activity_substep0_c_differences": 3,
+    "original_activity_counterfactual_final_q_differences": 0,
+    "native_activity_counterfactual_q_differences": 16,
+    "first_q_coordinate": 4
+  },
+  "native_fixture_test": {
+    "source": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/test_pipeline_activity.cpp",
+    "fixture": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-activity/activity.bin",
+    "calls": 9,
+    "values": 315,
+    "red_before_patch": "exit 1, 6 differing at frame274 coordinates18-23",
+    "green_after_patch": "exit 0, 0 differing",
+    "static_library_registration_style": "exit 0, 9 callbacks,315 values,0 different",
+    "wrapper_boundary": "retarget_target_frames only; real retarget_prepared pipeline activity callback invoked",
+    "cmake": "not modified; suggested registration in companion report"
+  },
+  "reproduction_commands": [
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/activity_diagnose.py",
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/chain_activity.py",
+    "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python /home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/validate_activity.py",
+    "python /home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/build_activity_test.py"
+  ],
+  "artifacts": [
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/compare.log",
+      "bytes": 5867,
+      "sha256": "55ead64d3ecc653559b48dfb7dc6226f413ad9981677a903c1fefcf20955ea00"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/same-input-report.json",
+      "bytes": 8288,
+      "sha256": "b8f633b313b6d48bdcc1a41cba614dce263fc8df43541e5257e850462e3b5e5f"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/activity_diagnose.log",
+      "bytes": 6732,
+      "sha256": "a2bc04c641118f10c76c8485e6dcbb0ab673b88634c2890132a29d4d5524594c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/activity-validation.json",
+      "bytes": 1908,
+      "sha256": "3d3419c3027bd7477deea6aa6ad29b3fdbab9ff39c9cf1fbc2bf4a18372052f9"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/chain-activity-report.json",
+      "bytes": 24284,
+      "sha256": "1aa77c50771d1d85caa9a4c9569269f01e1bf7b69b73df8241a8aeced981eca1"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/build-activity-test.log",
+      "bytes": 722,
+      "sha256": "7a2f4ade9b9f215ee9da5a958b54116995df252dce73d17aa5c01197db6a1d12"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/red-green.json",
+      "bytes": 12660,
+      "sha256": "a38b4922db109e399320ac382bc04460a0de712e2c0205998cc92ad9a9ca2e28"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/activity_diagnose.py",
+      "bytes": 4078,
+      "sha256": "3d7762a905a9a06fc1938f081d704583acfc435e55c55af07be8638c425cfe17"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/chain_activity.py",
+      "bytes": 3284,
+      "sha256": "04885fd9c846f307c0abd2afaa68a4eda4fe33a9e981f35752ad11a882ac2f4e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/validate_activity.py",
+      "bytes": 1752,
+      "sha256": "8c44cdf0a8dd883629f073ece6732480fd24b2bd9d9a2331171af091d22c95d6"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/freeze_activity_fixture.py",
+      "bytes": 2826,
+      "sha256": "eb4f8d742320f56839cbd689ff3d6388744a2649c77ddb012bbb33e027660361"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/build_activity_test.py",
+      "bytes": 3465,
+      "sha256": "36926e01e03e0a3dbcbad0e5d09aff8bf257e5250876f56c0a638e0253f1a101"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native.npz",
+      "bytes": 7787642,
+      "sha256": "33a07082632b7ce98f8e93e908aaa3d80fb43f964512f191114f8f846e7695aa"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/original-qp.npz",
+      "bytes": 709222,
+      "sha256": "92a907e4abf2da0f1a952e99857cf9e9d90fbc0ca78d4bc34fc6503978423cf3"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/frame274-original-intermediates.npz",
+      "bytes": 8226667,
+      "sha256": "deddcc995b001324139489af8f0f71e1b8564d46d58e849532e769d9e9b5e1a7"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/geometry-h.bin",
+      "bytes": 26160,
+      "sha256": "1119f87dff06e6abadd4a3313db4719367d3ed4260828d8c1d8d97192117a91e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame4-context/scan-trace.bin",
+      "bytes": 7640512,
+      "sha256": "0dd06f44ff3c152752d4f228cb8f4760b5bf92f88c783edf31d6e1af395e1c83"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/original-objects.so",
+      "bytes": 517480,
+      "sha256": "81c980c7c20e825933af63a58db38d4cb2438c89e84638bab97df17249a53bea"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/replay.py",
+      "bytes": 7104,
+      "sha256": "0b9dd4107e3f5dbbab5695843845bacafe375707d0f0961a65bd30a3dfe2bdc8"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/recorded-targets/actual-3968.hlo",
+      "bytes": 3359711,
+      "sha256": "db4980c1ea87e70fd5fa96ce1ede32f910f5b132c2b03c0988c1aa60e5b4f272"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/whole-qp-context/full-constants.hlo",
+      "bytes": 4329197,
+      "sha256": "94390897a3ffd65bf653f780908e686a6a1d65d14b96f0159c90d2231faef856"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-activity/provenance.json",
+      "bytes": 4653,
+      "sha256": "f605d82477d998f7f2d1d0ca5b49426f46862fdfac4550a4413add8e58ed4e0d"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-activity/activity.bin",
+      "bytes": 15055,
+      "sha256": "3be6d610f77a8aa3d2eaabebdf90d62f5d31c336b1a21e001afb28566396f36c"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/test_pipeline_activity.cpp",
+      "bytes": 5766,
+      "sha256": "8e1567d9cf4ce91b38ee04ef184b8f640bb62707c201296e430e9ad535386d6b"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/build_geometry_probe.py",
+      "bytes": 1676,
+      "sha256": "323e1b64556ad7d560b1c08fa09fec4041cb961495ffd78e1a4104d0ba59bf6e"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/activity_probe.cpp",
+      "bytes": 572,
+      "sha256": "60c67924f5591fbc05c2887753d23cb1c1ad740349893d3a92f4a71de6d0f020"
+    },
+    {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/activity_probe.so",
+      "bytes": 15544,
+      "sha256": "b723167e46f13830e9b232a737ad28508832964b3ff471934c7dfae0dac1e068"
+    }
+  ],
+  "native_test_compile_link_run": {
+    "red": {
+      "exit_code": 1,
+      "stdout": "9 production pipeline callbacks, 315 values, 6 different\n",
+      "stderr": "frame=274 profile=1 coord=18 actual=0x1.2396d9192fa25p-1 expected=0x1.2396d9192fa3ep-1\nframe=274 profile=1 coord=19 actual=0x1.2396d9192fa25p-1 expected=0x1.2396d9192fa3ep-1\nframe=274 profile=1 coord=20 actual=0x1.2396d9192fa25p-1 expected=0x1.2396d9192fa3ep-1\nframe=274 profile=1 coord=21 actual=0x1.2396d9192fa25p-1 expected=0x1.2396d9192fa3ep-1\nframe=274 profile=1 coord=22 actual=0x1.2396d9192fa25p-1 expected=0x1.2396d9192fa3ep-1\nframe=274 profile=1 coord=23 actual=0x1.2396d9192fa25p-1 expected=0x1.2396d9192fa3ep-1\n"
+    },
+    "green": {
+      "exit_code": 0,
+      "stdout": "9 production pipeline callbacks, 315 values, 0 different\n",
+      "stderr": ""
+    },
+    "library": {
+      "exit_code": 0,
+      "stdout": "9 production pipeline callbacks, 315 values, 0 different\n",
+      "stderr": ""
+    },
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/c++",
+          "-DHTMR_EMR_NUMPY_LAPACK=1",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/config",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/config/../../include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/include",
+          "-I/home/ubuntu/anaconda3/include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/vendor/elastiqp/include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics",
+          "-isystem",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3",
+          "-isystem",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include",
+          "-isystem",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/minizip",
+          "-O3",
+          "-DNDEBUG",
+          "-std=gnu++20",
+          "-ffp-contract=off",
+          "-fno-fast-math",
+          "-UNDEBUG",
+          "-c",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/test_pipeline_activity.cpp",
+          "-o",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test.o"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2"
+      },
+      {
+        "argv": [
+          "/usr/bin/c++",
+          "-DHTMR_EMR_NUMPY_LAPACK=1",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/config",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/config/../../include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/include",
+          "-I/home/ubuntu/anaconda3/include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/vendor/elastiqp/include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics",
+          "-isystem",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3",
+          "-isystem",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include",
+          "-isystem",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/minizip",
+          "-O3",
+          "-DNDEBUG",
+          "-std=gnu++20",
+          "-ffp-contract=off",
+          "-fno-fast-math",
+          "-UNDEBUG",
+          "-c",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/pipeline-before-fix.cpp",
+          "-o",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/red.o"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2"
+      },
+      {
+        "argv": [
+          "/usr/bin/c++",
+          "-O3",
+          "-DNDEBUG",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test.o",
+          "-o",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test-red",
+          "-Wl,-rpath,/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/red.o",
+          "libhtmr-emr-locomotion-rows.a",
+          "../config/libhtmr-emr-config.a",
+          "../human/libhtmr-emr-human.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs/libscipy_openblas64_-4b78795a.so",
+          "../../libumr-storage.a",
+          "../../libumr-config.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libyaml.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libminizip.so",
+          "/usr/lib/x86_64-linux-gnu/libz.so",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libbz2.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblz4.so",
+          "../diffik/libhtmr-emr-diffik.a",
+          "../solver/libhtmr-emr-qp.a",
+          "../libhtmr-emr-preprocess.a",
+          "../libhtmr-emr-math.a",
+          "../sleef/lib/libsleef.a",
+          "../kinematics/libhtmr-emr-kinematics.a",
+          "-Wl,--wrap=_ZN4htmr3emr22retarget_target_framesERKNS0_15RobotKinematicsERKN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEERKSt6vectorINS0_11EngineFrameESaISA_EERKNS0_14EngineSettingsERKSt8functionIFS6_S8_S8_EE"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-emr-body/native/emr/locomotion"
+      },
+      {
+        "argv": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test-red",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-activity/activity.bin"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2"
+      },
+      {
+        "argv": [
+          "/usr/bin/c++",
+          "-DHTMR_EMR_NUMPY_LAPACK=1",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/config",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/config/../../include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/include",
+          "-I/home/ubuntu/anaconda3/include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/diffik",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/solver",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/vendor/elastiqp/include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/include",
+          "-I/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics",
+          "-isystem",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/eigen3",
+          "-isystem",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include",
+          "-isystem",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/include/minizip",
+          "-O3",
+          "-DNDEBUG",
+          "-std=gnu++20",
+          "-ffp-contract=off",
+          "-fno-fast-math",
+          "-UNDEBUG",
+          "-c",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/pipeline.cpp",
+          "-o",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/green.o"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2"
+      },
+      {
+        "argv": [
+          "/usr/bin/c++",
+          "-O3",
+          "-DNDEBUG",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test.o",
+          "-o",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test-green",
+          "-Wl,-rpath,/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/green.o",
+          "libhtmr-emr-locomotion-rows.a",
+          "../config/libhtmr-emr-config.a",
+          "../human/libhtmr-emr-human.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs/libscipy_openblas64_-4b78795a.so",
+          "../../libumr-storage.a",
+          "../../libumr-config.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libyaml.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libminizip.so",
+          "/usr/lib/x86_64-linux-gnu/libz.so",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libbz2.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblz4.so",
+          "../diffik/libhtmr-emr-diffik.a",
+          "../solver/libhtmr-emr-qp.a",
+          "../libhtmr-emr-preprocess.a",
+          "../libhtmr-emr-math.a",
+          "../sleef/lib/libsleef.a",
+          "../kinematics/libhtmr-emr-kinematics.a",
+          "-Wl,--wrap=_ZN4htmr3emr22retarget_target_framesERKNS0_15RobotKinematicsERKN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEERKSt6vectorINS0_11EngineFrameESaISA_EERKNS0_14EngineSettingsERKSt8functionIFS6_S8_S8_EE"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-emr-body/native/emr/locomotion"
+      },
+      {
+        "argv": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test-green",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-activity/activity.bin"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2"
+      },
+      {
+        "argv": [
+          "/usr/bin/c++",
+          "-O3",
+          "-DNDEBUG",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test.o",
+          "-o",
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test-library",
+          "-Wl,-rpath,/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs:/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu",
+          "libhtmr-emr-locomotion-rows.a",
+          "../config/libhtmr-emr-config.a",
+          "../human/libhtmr-emr-human.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/hoi-libs/oracle-numpy-2.5.5/numpy.libs/libscipy_openblas64_-4b78795a.so",
+          "../../libumr-storage.a",
+          "../../libumr-config.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libyaml.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libminizip.so",
+          "/usr/lib/x86_64-linux-gnu/libz.so",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/libbz2.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblzma.a",
+          "/home/ubuntu/HPX_LOCO_2/htmr-deps/sysroot/usr/lib/x86_64-linux-gnu/liblz4.so",
+          "../diffik/libhtmr-emr-diffik.a",
+          "../solver/libhtmr-emr-qp.a",
+          "../libhtmr-emr-preprocess.a",
+          "../libhtmr-emr-math.a",
+          "../sleef/lib/libsleef.a",
+          "../kinematics/libhtmr-emr-kinematics.a",
+          "-Wl,--wrap=_ZN4htmr3emr22retarget_target_framesERKNS0_15RobotKinematicsERKN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEERKSt6vectorINS0_11EngineFrameESaISA_EERKNS0_14EngineSettingsERKSt8functionIFS6_S8_S8_EE"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR/build/ubuntu-emr-body/native/emr/locomotion"
+      },
+      {
+        "argv": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/test-library",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/kinematics/fixtures",
+          "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-activity/activity.bin"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2"
+      }
+    ],
+    "sources": [
+      {
+        "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/pipeline.cpp",
+        "sha256": "e395ea29a1f584bbb7273395bbf5f41c8da6c4b8d36b0cc94d4fe54047c75064"
+      },
+      {
+        "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/test_pipeline_activity.cpp",
+        "sha256": "8e1567d9cf4ce91b38ee04ef184b8f640bb62707c201296e430e9ad535386d6b"
+      },
+      {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-oracle/frame274-context/native-activity-test/pipeline-before-fix.cpp",
+        "sha256": "e2bc32386f2e1375c01dd7baf7d229604f53d09b35352759882fa6996a00d124"
+      },
+      {
+        "path": "/home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/locomotion/fixtures/whole-activity/activity.bin",
+        "sha256": "3be6d610f77a8aa3d2eaabebdf90d62f5d31c336b1a21e001afb28566396f36c"
+      }
+    ]
+  }
+}

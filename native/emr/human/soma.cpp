@@ -1,5 +1,8 @@
+#include "source_path.hpp"
 #include "soma.hpp"
 #include "poses.hpp"
+#include "numeric.hpp"
+#include "scipy_math.hpp"
 #include "umr/array.hpp"
 #include "umr/unicode.hpp"
 #include <cmath>
@@ -12,7 +15,7 @@ namespace {
 const umr::Array* find(const umr::Cache& c,const std::string&k){for(auto&[n,a]:c)if(n==k)return &a;return nullptr;}
 const umr::Array& field(const umr::Cache&c,const std::string&k){auto*a=find(c,k);if(!a)throw std::invalid_argument("SOMA missing field: "+k);return *a;}
 std::string str(const umr::Cache&c,const std::string&k,std::string fallback){auto*a=find(c,k);return a?umr::unicode_scalar_text(*a):fallback;}
-double number(const umr::Array&a,size_t i=0){if(a.dtype=="<f8"){double v;std::memcpy(&v,a.data+i*8,8);return v;}if(a.dtype=="<f4"){float v;std::memcpy(&v,a.data+i*4,4);return v;}if(a.dtype=="<i8"){int64_t v;std::memcpy(&v,a.data+i*8,8);return static_cast<double>(v);}if(a.dtype=="<i4"){int32_t v;std::memcpy(&v,a.data+i*4,4);return v;}if(a.dtype=="|b1"||a.dtype=="|u1")return std::to_integer<unsigned char>(a.data[i]);throw std::invalid_argument("unsupported SOMA numeric dtype: "+a.dtype);}
+double number(const umr::Array&a,size_t i=0){return detail::numeric_value(a,i);}
 double native_sin(double x){double (*volatile fn)(double)=std::sin;return fn(x);} double native_cos(double x){double (*volatile fn)(double)=std::cos;return fn(x);}
 Eigen::Matrix3d rotvec(const Eigen::Vector3d&v){
 #pragma clang fp contract(on)
@@ -34,10 +37,10 @@ HumanMotion load_prepared_soma_npz(const std::filesystem::path&path,const std::f
  out.rest_ground=number(field(c,"rest_ground_y"));if(auto*f=find(c,"fps"))out.fps=number(*f);
  for(size_t j=0;j<77;++j){if(out.parents[j]>=static_cast<int>(j))throw std::invalid_argument("SOMA parents must precede children");out.rest_positions.push_back({number(rest,j*3),number(rest,j*3+1),number(rest,j*3+2)});}
  out.positions.resize(poses.shape[0]*77);out.rotations.resize(out.positions.size());
- for(size_t t=0;t<poses.shape[0];++t)for(size_t j=0;j<77;++j){auto i=t*77+j;Eigen::Vector3d v;if(matrix_input){Eigen::Matrix3d local;for(int a=0;a<3;++a)for(int b=0;b<3;++b)local(a,b)=number(poses,i*9+a*3+b);auto q=scipy_orthogonal_quaternion(local);if(q[0]<0.||(q[0]==0.&&(q[1]<0.||(q[1]==0.&&(q[2]<0.||(q[2]==0.&&q[3]<0.))))))q=-q;double norm=std::sqrt(std::fma(q[3],q[3],std::fma(q[1],q[1],q[2]*q[2])));double angle=2.*std::atan2(norm,q[0]);double scale=angle<=1e-3?2.+angle*angle/12.+7.*angle*angle*angle*angle/2880.:angle/native_sin(angle/2.);v=scale*q.tail(3);}else v={number(poses,i*3),number(poses,i*3+1),number(poses,i*3+2)};auto R=rotvec(v);int p=out.parents[j];if(p<0){out.rotations[i]=R;out.positions[i]=Eigen::Vector3d(number(transl,t*3),number(transl,t*3+1),number(transl,t*3+2))*scale+out.rest_positions[j];}else{for(int a=0;a<3;++a)for(int b=0;b<3;++b){double sum=0.;for(int k=0;k<3;++k)sum=std::fma(out.rotations[t*77+p](a,k),R(k,b),sum);out.rotations[i](a,b)=sum;}Eigen::Vector3d delta=out.rest_positions[j]-out.rest_positions[p];for(int a=0;a<3;++a){double sum=std::fma(out.rotations[t*77+p](a,2),delta[2],out.rotations[t*77+p](a,0)*delta[0])+out.rotations[t*77+p](a,1)*delta[1];out.positions[i][a]=out.positions[t*77+p][a]+sum;}}}
- if(up=="y"){Eigen::Matrix3d C;C<<1,0,0,0,0,-1,0,1,0;for(size_t i=0;i<out.positions.size();++i){out.positions[i]=C*out.positions[i];out.rotations[i]=C*out.rotations[i];}}
+ for(size_t t=0;t<poses.shape[0];++t)for(size_t j=0;j<77;++j){auto i=t*77+j;Eigen::Vector3d v;if(matrix_input){Eigen::Matrix3d local;for(int a=0;a<3;++a)for(int b=0;b<3;++b)local(a,b)=number(poses,i*9+a*3+b);auto q=scipy_orthogonal_quaternion(local);if(q[0]<0.||(q[0]==0.&&(q[1]<0.||(q[1]==0.&&(q[2]<0.||(q[2]==0.&&q[3]<0.))))))q=-q;double norm=detail::scipy_norm3(q[1],q[2],q[3]);double angle=2.*std::atan2(norm,q[0]);double scale=angle<=1e-3?2.+angle*angle/12.+7.*angle*angle*angle*angle/2880.:angle/native_sin(angle/2.);v=scale*q.tail(3);}else v={number(poses,i*3),number(poses,i*3+1),number(poses,i*3+2)};auto R=rotvec(v);int p=out.parents[j];if(p<0){out.rotations[i]=R;out.positions[i]=Eigen::Vector3d(number(transl,t*3),number(transl,t*3+1),number(transl,t*3+2))*scale+out.rest_positions[j];}else{for(int a=0;a<3;++a)for(int b=0;b<3;++b){double sum=0.;for(int k=0;k<3;++k)sum=std::fma(out.rotations[t*77+p](a,k),R(k,b),sum);out.rotations[i](a,b)=sum;}Eigen::Vector3d delta=out.rest_positions[j]-out.rest_positions[p];for(int a=0;a<3;++a){double sum=detail::numpy_einsum3(out.rotations[t*77+p](a,0),out.rotations[t*77+p](a,1),out.rotations[t*77+p](a,2),delta[0],delta[1],delta[2]);out.positions[i][a]=out.positions[t*77+p][a]+sum;}}}
+ if(up=="y"){Eigen::Matrix3d C;C<<1,0,0,0,0,-1,0,1,0;for(size_t i=0;i<out.positions.size();++i){Eigen::Vector3d transformed_position;for(int a=0;a<3;++a){double sum=0.;for(int k=0;k<3;++k)sum=std::fma(C(a,k),out.positions[i][k],sum);transformed_position[a]=sum;}out.positions[i]=transformed_position;Eigen::Matrix3d transformed;for(int a=0;a<3;++a)for(int b=0;b<3;++b){double sum=0.;for(int k=0;k<3;++k)sum+=C(a,k)*out.rotations[i](k,b);transformed(a,b)=sum;}out.rotations[i]=transformed;}}
  out.meta.set("format",umr::Value::string("soma_npz"));out.meta.set("ground",umr::Value::string("data"));
- std::string source=path.filename().string(),source_root="unknown";for(auto&[label,base]:std::vector<std::pair<std::string,std::filesystem::path>>{{"data",data_root},{"repo",repository_root}}){if(base.empty())continue;auto rel=std::filesystem::weakly_canonical(path).lexically_relative(std::filesystem::weakly_canonical(base));if(!rel.empty()&&*rel.begin()!=".."){source=rel.generic_string();source_root=label;break;}}
+ auto [source,source_root]=human_source_path(path,data_root,repository_root);
  out.meta.set("source",umr::Value::string(source));out.meta.set("source_root",umr::Value::string(source_root));out.meta.set("identity_model_type",umr::Value::string(str(c,"identity_model_type","")));
  if(find(c,"source_file"))out.meta.set("converted_from",umr::Value::string(str(c,"source_file","")));
  if(find(c,"converter")){umr::Value tool=umr::Value::string("unknown");try{auto v=umr::parse_json(str(c,"converter",""));if(auto*p=v.find("tool"))tool=*p;}catch(const std::exception&){}out.meta.set("converter",tool);}

@@ -1,0 +1,6 @@
+Python 3.12.7; NumPy 2.5.5
+Reference HEAD 67ad41c3997b810b0a6b779155f7d9dd57928074
+a93ef1d99d03bf5c5b098751c3f675cd8707e7a703ae1f48c13e46bc447005e0 14504 /home/ubuntu/HPX_LOCO_2/htmr-reference-emr/extreme_motion_retargeting/human/smplx.py
+32bbeb451ce1223d1f5722ef40903fcdc4fb21a92c3161a4a82b3030b21b8dd6 8208 /home/ubuntu/HPX_LOCO_2/htmr-oracle/smplx-input/generate.py
+94902148a3e1f404e999a22f8415ac7064b45b107ada0e53230780fa40bf0b80 10697 /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/smplx_params.cpp
+9dbd9597d1f3c25f14acbdf028d528fa7f1be8c00c2a5103dab413f6c0feccd6 5518 /home/ubuntu/HPX_LOCO_2/HT-MR/native/emr/human/test_smplx_params.cpp

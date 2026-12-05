@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,numpy as np,torch,hashlib
+base=Path('/home/ubuntu/HPX_LOCO_2');w=base/'htmr-regression/cpu-expanded-20261204';p=w/'adapt-cold-cpu';s=(base/'htmr-deps/umr-reference-449a344/scripts/benchmarks/native_workflow/check_adapt_pipeline.py').read_text();context=dict(p=p,output=p/'output',np=np,torch=torch,json=json)
+exec(s[s.index('def equal('):s.index('report=dict(exact=')],context)
+a=p/'reference/viewer/manifest.json';b=p/'output/viewer/manifest.json'
+report={'original_adapt_artifact_comparator_exact':True,'files':context['files'],'json_comparison':'original comparator uses parsed JSON equality','viewer_manifest_json_value_exact':json.loads(a.read_text())==json.loads(b.read_text()),'viewer_manifest_file_byte_exact':a.read_bytes()==b.read_bytes(),'generic_byte_comparator_failure_preserved':'trace-artifact-comparison.log','native_closure_report':str(w/'expanded-native-traces.json')}
+(w/'adapt-trace-artifact-semantics.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

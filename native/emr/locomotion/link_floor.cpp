@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <numeric>
 #include <stdexcept>
+#include <cmath>
 namespace htmr::emr {
 LinkFloorRows link_point_floor(const RobotKinematics& robot, const RobotPose& pose,
     const std::vector<LinkFloorPoints>& links, int count,
@@ -22,7 +23,11 @@ LinkFloorRows link_point_floor(const RobotKinematics& robot, const RobotPose& po
     std::vector<int> order(link.points.size());
     std::iota(order.begin(),order.end(),0);
     for (std::size_t i=0;i<link.points.size();++i)
+#if defined(__linux__) && defined(__x86_64__)
+      heights[i]=tf(2,3)+std::fma(tf(2,2),link.points[i][2],std::fma(tf(2,1),link.points[i][1],tf(2,0)*link.points[i][0]));
+#else
       heights[i]=tf(2,3)+tf.block<1,3>(2,0).dot(link.points[i]);
+#endif
     std::stable_sort(order.begin(),order.end(),[&](int a,int b){return heights[a]<heights[b];});
     order.resize(count);
     out.selected.push_back(order);

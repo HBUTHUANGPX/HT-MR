@@ -29,7 +29,7 @@ while IFS= read -r lib; do
  args+=(--ro-bind "$lib" "/driver/$(basename "$lib")")
 done < <(ldd "${drivers[@]}" 2>/dev/null | awk '/=> \/.* \(/ {print $3}' | sort -u)
 args+=(--ro-bind /usr/share/glvnd/egl_vendor.d /usr/share/glvnd/egl_vendor.d)
-args+=(--chdir "$audit" --clearenv --setenv PATH /opt/umr/bin --setenv HOME "$audit" --setenv LD_LIBRARY_PATH /driver --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 --setenv UMR_BATCH_PROFILE 1)
+args+=(--chdir "$audit" --clearenv --setenv PATH /opt/umr/bin --setenv HOME "$audit" --setenv LD_LIBRARY_PATH /driver --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv UMR_BATCH_PROFILE 1)
 for key in UMR_VISER_TEST_PORT UMR_VISER_TEST_STOP; do
  [[ -z ${!key:-} ]] || args+=(--setenv "$key" "${!key}")
 done

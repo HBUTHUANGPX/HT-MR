@@ -1,0 +1,29 @@
+{
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "emr": "67ad41c3997b810b0a6b779155f7d9dd57928074",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "fixtures": {
+    "soma-random": {
+      "input_sha256": "36931878bac6a56a226fe5a86ed0714d79369509c0296cfaa0efec2c59e94290",
+      "expected_sha256": "6e72956d9c95da63fc5d78326b03cd719a611d5b19a75ce80a8c327eaa51f520",
+      "values": 92400
+    },
+    "soma-matrix": {
+      "input_sha256": "7560608a253a97c5331c175da103852b307702028e88fc30f195e41b4fea452a",
+      "expected_sha256": "4142f5fcc0a316205450d0d3c1321662b00945120331c9a03edb14c64746573e",
+      "values": 92400
+    },
+    "soma-integer": {
+      "input_sha256": "dd2a7bb2aaeb9af8c6964a1881df7798637d7573f6c2aa1f7fff97b1c05ea2ef",
+      "expected_sha256": "3e9f8600df8724bec105f23416ffd371f2fd0f6074752dfcced17665491bc0d5",
+      "values": 6468
+    },
+    "soma-projection": {
+      "input_sha256": "1df160c8cb96143a92d83435797823cff8628e623f5a93de8a4e4292c2a34094",
+      "expected_sha256": "d511a0da5aa97d52794ad4eac0f239c422ce311d93ce212c3e456d1f17fd25ad",
+      "values": 6468,
+      "seed": 284139
+    }
+  }
+}
