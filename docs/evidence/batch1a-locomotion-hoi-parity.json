@@ -1,0 +1,4288 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "branch": "release/htmr-native-v1.0",
+  "base_commit": "daed76d44b73bfc9d7888a9cda2b0ecf3ffb97ee",
+  "scope": {
+    "fixture": "synthetic GRAB s1/fixture (13 raw frames at 120 Hz, 4 sampled frames at 30 Hz); real neutral SMPL-X asset; synthetic MANO/GRAB data",
+    "max_frames_requested": 10,
+    "sampled_frames_available": 4,
+    "real_capture_or_long_clip_acceptance": false,
+    "npz_array_numeric_values_compared": true,
+    "json_recursive_keys_and_types_compared": true,
+    "runtime_values_expected_to_differ": [
+      "timing durations and derived FPS",
+      "diagnostic timing durations",
+      "peak_rss_gb"
+    ],
+    "known_storage_exception": "locomotion meta_json is a Unicode scalar whose storage width depends on the length of serialized timing floats; decoded keys/types and non-runtime values are compared. This is not byte-for-byte dtype equality for that single string array."
+  },
+  "implementation": {
+    "clip_lists": [
+      "named configs",
+      "arbitrary JSON paths",
+      "clips and legacy sequences",
+      "groups",
+      "ID/name/window parser",
+      "stable first-name deduplication"
+    ],
+    "standard_cli": [
+      "default clips/robot/method/out-dir",
+      "EMR root inference and default thumb maps",
+      "method settings JSON/Python literals/strings",
+      "relative parts provenance",
+      "max-frames and hand templates",
+      "overwrite/exists with timing totals",
+      "foreground finite self-exec worker queue",
+      "thread environment and CPU affinity",
+      "per-worker clip batching and per-clip solver state reset"
+    ],
+    "compatibility": "legacy --grab/--arctic/--humoto retains source-frame array, old metadata keys and inherited thread settings"
+  },
+  "reference": {
+    "root": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+    "files": {
+      "scripts/retarget/hoi.py": "1ed7376ad113cb73674d0e7b553274a139b9466394ff11a692c25554ac15345a",
+      "scripts/retarget/locomotion.py": "3b4dcae71b0a0376d9a09afb127e54a115500685e2090455fb0ae639becb7560",
+      "extreme_motion_retargeting/datasets/hoi_clips.py": "a957a5b951b83c1252247c0f4ca045997ea8ace4c2c8114b4d82174234900943"
+    },
+    "scripts_modified": false,
+    "python_dependency_setup": {
+      "sitecustomize": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup/sitecustomize.py",
+      "contents": "import sys\nsys.path.append('/home/ubuntu/HPX_LOCO_2/htmr-deps/oracle-umr/lib/python3.12/site-packages')\n",
+      "reason": "append oracle dependencies after the primary virtualenv site-packages to avoid shadowing its NumPy; inherited by original worker self-exec"
+    }
+  },
+  "build": {
+    "command": [
+      "cmake",
+      "--build",
+      "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build",
+      "--target",
+      "htmr-emr-native",
+      "htmr-emr-hoi-retarget",
+      "-j4"
+    ],
+    "exit_code": 0,
+    "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/final-build.log",
+    "binary_sha256": "ca4d86b9c8f1eff6fd9d02059aacb8c790e9fffdcbfb95aeb8f16391013c1545"
+  },
+  "comparisons": [
+    {
+      "case": "hand_first",
+      "identical_arguments": [
+        "--clips",
+        "grab:s1/fixture",
+        "--robot",
+        "unitree_g1_sharpa_wave",
+        "--method",
+        "hand_first",
+        "--max-frames",
+        "10",
+        "--object-parts",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+        "--overwrite"
+      ],
+      "commands": {
+        "python": {
+          "side": "python",
+          "case": "hand_first",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--overwrite"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "scripts/retarget/hoi.py",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--overwrite"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+          },
+          "returncode": 0,
+          "wall_s": 58.91754456504714,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-hand_first.log"
+        },
+        "native": {
+          "side": "native",
+          "case": "hand_first",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--overwrite"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "retarget",
+            "hoi",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--overwrite"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+          },
+          "returncode": 0,
+          "wall_s": 17.069589741993695,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-hand_first.log"
+        }
+      },
+      "results": [
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/hoi/hand_first/s1_fixture.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/hoi/hand_first/s1_fixture.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                4,
+                80
+              ],
+              "native_shape": [
+                4,
+                80
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "joint_deg": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "object_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "frames": {
+              "shape": [
+                4
+              ],
+              "native_shape": [
+                4
+              ],
+              "dtype": "int64",
+              "native_dtype": "int64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "part_poses": {
+              "shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "table_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_floating_q_right": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotvec_component_deg": 0.0,
+                "joint_deg": 0.0
+              }
+            },
+            "extra_floating_q_left": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotvec_component_deg": 0.0,
+                "joint_deg": 0.0
+              }
+            },
+            "extra_object_offset": {
+              "shape": [
+                4,
+                3
+              ],
+              "native_shape": [
+                4,
+                3
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0
+              }
+            },
+            "extra_palm_target": {
+              "shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_palm_blend": {
+              "shape": [
+                4,
+                2
+              ],
+              "native_shape": [
+                4,
+                2
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            }
+          },
+          "all_storage_dtypes_equal": true,
+          "dtype_exceptions": [],
+          "all_non_metadata_dtypes_equal": true,
+          "json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [],
+            "runtime_measurement_fields": [
+              "diagnostics.body_pass1_s",
+              "diagnostics.body_pass2_s",
+              "diagnostics.body_select_s",
+              "diagnostics.body_smooth_s",
+              "diagnostics.body_track_s",
+              "diagnostics.peak_rss_gb",
+              "timing.body_compile_s",
+              "timing.body_prep_s",
+              "timing.body_solve_s",
+              "timing.compile_s",
+              "timing.feedback_solve_s",
+              "timing.fps",
+              "timing.left_hand_compile_s",
+              "timing.left_hand_solve_s",
+              "timing.load_s",
+              "timing.right_hand_compile_s",
+              "timing.right_hand_solve_s",
+              "timing.scene_solve_s",
+              "timing.solve_s",
+              "timing.topology_body_solve_s",
+              "timing.wall_s"
+            ]
+          },
+          "metadata_paths_relative": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "hoi/hand_first/s1_fixture.npz",
+          "sha256": {
+            "reference_npz": "45fce4a9713af00b94453ffe8ffa3bda876fb14788b2d401fceef7068f6deb4c",
+            "native_npz": "70fec6b9096e22a31e23e74353380729262a53f668e5650ddec025480edab1c5",
+            "reference_json": "89e1736f405e66e4a2305561b594f421aa0868e722f87194c8bfb2d74c123d1d",
+            "native_json": "92e4b9c70f359a7669ae7826c075ca2b9cbddea10296ed3b28b42edf4fdf4abe"
+          }
+        }
+      ]
+    },
+    {
+      "case": "hand_first_set",
+      "identical_arguments": [
+        "--clips",
+        "grab:s1/fixture",
+        "--robot",
+        "unitree_g1_sharpa_wave",
+        "--method",
+        "hand_first",
+        "--max-frames",
+        "10",
+        "--object-parts",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+        "--tag",
+        "_set",
+        "--set",
+        "smooth=False",
+        "head_relation=True",
+        "sigma_rot=None",
+        "feedback=none",
+        "topo_lift_m=[0.01,0.04]",
+        "--overwrite"
+      ],
+      "commands": {
+        "python": {
+          "side": "python",
+          "case": "hand_first_set",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--tag",
+            "_set",
+            "--set",
+            "smooth=False",
+            "head_relation=True",
+            "sigma_rot=None",
+            "feedback=none",
+            "topo_lift_m=[0.01,0.04]",
+            "--overwrite"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "scripts/retarget/hoi.py",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--tag",
+            "_set",
+            "--set",
+            "smooth=False",
+            "head_relation=True",
+            "sigma_rot=None",
+            "feedback=none",
+            "topo_lift_m=[0.01,0.04]",
+            "--overwrite"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+          },
+          "returncode": 0,
+          "wall_s": 58.91475386393722,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-hand_first_set.log"
+        },
+        "native": {
+          "side": "native",
+          "case": "hand_first_set",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--tag",
+            "_set",
+            "--set",
+            "smooth=False",
+            "head_relation=True",
+            "sigma_rot=None",
+            "feedback=none",
+            "topo_lift_m=[0.01,0.04]",
+            "--overwrite"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "retarget",
+            "hoi",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--tag",
+            "_set",
+            "--set",
+            "smooth=False",
+            "head_relation=True",
+            "sigma_rot=None",
+            "feedback=none",
+            "topo_lift_m=[0.01,0.04]",
+            "--overwrite"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+          },
+          "returncode": 0,
+          "wall_s": 18.13884145708289,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-hand_first_set.log"
+        }
+      },
+      "results": [
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/hoi/hand_first_set/s1_fixture.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/hoi/hand_first_set/s1_fixture.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                4,
+                80
+              ],
+              "native_shape": [
+                4,
+                80
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "joint_deg": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "object_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "frames": {
+              "shape": [
+                4
+              ],
+              "native_shape": [
+                4
+              ],
+              "dtype": "int64",
+              "native_dtype": "int64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "part_poses": {
+              "shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "table_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_floating_q_right": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotvec_component_deg": 0.0,
+                "joint_deg": 0.0
+              }
+            },
+            "extra_floating_q_left": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotvec_component_deg": 0.0,
+                "joint_deg": 0.0
+              }
+            },
+            "extra_object_offset": {
+              "shape": [
+                4,
+                3
+              ],
+              "native_shape": [
+                4,
+                3
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0
+              }
+            },
+            "extra_palm_target": {
+              "shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_palm_blend": {
+              "shape": [
+                4,
+                2
+              ],
+              "native_shape": [
+                4,
+                2
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            }
+          },
+          "all_storage_dtypes_equal": true,
+          "dtype_exceptions": [],
+          "all_non_metadata_dtypes_equal": true,
+          "json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [],
+            "runtime_measurement_fields": [
+              "diagnostics.body_pass1_s",
+              "diagnostics.body_pass2_s",
+              "diagnostics.body_select_s",
+              "diagnostics.peak_rss_gb",
+              "timing.body_compile_s",
+              "timing.body_prep_s",
+              "timing.body_solve_s",
+              "timing.compile_s",
+              "timing.feedback_solve_s",
+              "timing.fps",
+              "timing.left_hand_compile_s",
+              "timing.left_hand_solve_s",
+              "timing.load_s",
+              "timing.right_hand_compile_s",
+              "timing.right_hand_solve_s",
+              "timing.scene_solve_s",
+              "timing.solve_s",
+              "timing.topology_body_solve_s",
+              "timing.wall_s"
+            ]
+          },
+          "metadata_paths_relative": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "hoi/hand_first_set/s1_fixture.npz",
+          "sha256": {
+            "reference_npz": "7d0cc8d3ae7278395116ae5e89ae88737b489bae647fde4ed14d8cc639b6b8f0",
+            "native_npz": "d6618827721d64cbcd850600480670de93331562d7697e989bef12eef00ee5d3",
+            "reference_json": "bdda2e71ed84a0dcde606fa2f2f2b71d15adb473713ae90e7a9957040ba03e6b",
+            "native_json": "0352c4e697d1b592fd606c10ae73bdcac62c685424c00414b9422c23d4bde959"
+          }
+        }
+      ]
+    },
+    {
+      "case": "hand_first_fast",
+      "identical_arguments": [
+        "--clips",
+        "grab:s1/fixture",
+        "--robot",
+        "unitree_g1_sharpa_wave",
+        "--method",
+        "hand_first",
+        "--max-frames",
+        "10",
+        "--tag",
+        "_fast",
+        "--set",
+        "preset=fast"
+      ],
+      "commands": {
+        "python": {
+          "side": "python",
+          "case": "hand_first_fast",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_fast",
+            "--set",
+            "preset=fast"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "scripts/retarget/hoi.py",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_fast",
+            "--set",
+            "preset=fast"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+          },
+          "returncode": 0,
+          "wall_s": 55.952241085935384,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-hand_first_fast.log"
+        },
+        "native": {
+          "side": "native",
+          "case": "hand_first_fast",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_fast",
+            "--set",
+            "preset=fast"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "retarget",
+            "hoi",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_fast",
+            "--set",
+            "preset=fast"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+          },
+          "returncode": 0,
+          "wall_s": 10.308166590053588,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-hand_first_fast.log"
+        }
+      },
+      "results": [
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/hoi/hand_first_fast/s1_fixture.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/hoi/hand_first_fast/s1_fixture.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                4,
+                80
+              ],
+              "native_shape": [
+                4,
+                80
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 3.907592905916246e-07,
+              "physical_errors": {
+                "position_mm": 1.0499434793809215e-06,
+                "joint_deg": 2.238885815642619e-05,
+                "rotation_deg": 7.933987771898998e-08
+              }
+            },
+            "object_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 2.089750067435503e-09,
+              "physical_errors": {
+                "position_mm": 9.414032886567725e-07,
+                "rotation_deg": 1.527392781970929e-07
+              }
+            },
+            "frames": {
+              "shape": [
+                4
+              ],
+              "native_shape": [
+                4
+              ],
+              "dtype": "int64",
+              "native_dtype": "int64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "part_poses": {
+              "shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 2.089750067435503e-09,
+              "physical_errors": {
+                "position_mm": 9.414032886567725e-07,
+                "rotation_deg": 1.527392781970929e-07
+              }
+            },
+            "table_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_floating_q_right": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 3.907592905916246e-07,
+              "physical_errors": {
+                "position_mm": 7.418460734598398e-06,
+                "rotvec_component_deg": 3.1730810776841075e-06,
+                "joint_deg": 2.238885815642619e-05
+              }
+            },
+            "extra_floating_q_left": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 8.697584341632592e-08,
+              "physical_errors": {
+                "position_mm": 4.682238152753371e-06,
+                "rotvec_component_deg": 2.284491782222904e-06,
+                "joint_deg": 4.9833487473461825e-06
+              }
+            },
+            "extra_object_offset": {
+              "shape": [
+                4,
+                3
+              ],
+              "native_shape": [
+                4,
+                3
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 2.220446049250313e-16,
+              "physical_errors": {
+                "position_mm": 2.220446049250313e-13
+              }
+            },
+            "extra_palm_target": {
+              "shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 2.3540912164055072e-08,
+              "physical_errors": {
+                "position_mm": 2.372167740016806e-06,
+                "rotation_deg": 1.5358109854146808e-06
+              }
+            },
+            "extra_palm_blend": {
+              "shape": [
+                4,
+                2
+              ],
+              "native_shape": [
+                4,
+                2
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            }
+          },
+          "all_storage_dtypes_equal": true,
+          "dtype_exceptions": [],
+          "all_non_metadata_dtypes_equal": true,
+          "json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [
+              {
+                "path": "meta.object_offset_minus_map_mm.median",
+                "reference": 294.14153770228853,
+                "native": 294.14153770228836,
+                "absolute_error": 1.7053025658242404e-13
+              },
+              {
+                "path": "diagnostics.body_cost_median",
+                "reference": 2302485.5400073174,
+                "native": 2302485.5471484014,
+                "absolute_error": 0.0071410839445889
+              },
+              {
+                "path": "diagnostics.topology_offset_mm_max",
+                "reference": 0.2337596710642036,
+                "native": 0.23375967106442316,
+                "absolute_error": 2.1957435869524033e-13
+              },
+              {
+                "path": "diagnostics.left_palm_err_mm_all_p50",
+                "reference": 195.6977872798284,
+                "native": 195.69778710134221,
+                "absolute_error": 1.7848617517302046e-07
+              },
+              {
+                "path": "diagnostics.feedback_shift_mm_max",
+                "reference": 29.531960103118546,
+                "native": 29.531960398756596,
+                "absolute_error": 2.9563804915255787e-07
+              },
+              {
+                "path": "diagnostics.right_palm_err_mm_all_p50",
+                "reference": 216.78252333004244,
+                "native": 216.78252594071776,
+                "absolute_error": 2.610675323921896e-06
+              },
+              {
+                "path": "diagnostics.feedback_shift_mm_median_held",
+                "reference": 14.765980051559273,
+                "native": 14.765980199378298,
+                "absolute_error": 1.4781902457627893e-07
+              }
+            ],
+            "runtime_measurement_fields": [
+              "diagnostics.body_pass1_s",
+              "diagnostics.body_pass2_s",
+              "diagnostics.body_select_s",
+              "diagnostics.body_smooth_s",
+              "diagnostics.body_track_s",
+              "diagnostics.peak_rss_gb",
+              "timing.body_compile_s",
+              "timing.body_prep_s",
+              "timing.body_solve_s",
+              "timing.compile_s",
+              "timing.feedback_solve_s",
+              "timing.fps",
+              "timing.left_hand_compile_s",
+              "timing.left_hand_solve_s",
+              "timing.load_s",
+              "timing.right_hand_compile_s",
+              "timing.right_hand_solve_s",
+              "timing.scene_solve_s",
+              "timing.solve_s",
+              "timing.topology_body_solve_s",
+              "timing.wall_s"
+            ]
+          },
+          "metadata_paths_relative": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "hoi/hand_first_fast/s1_fixture.npz",
+          "sha256": {
+            "reference_npz": "4b2e1fe468564e880f9df20867a0a3a92bd957c720239410ccb01bbec20f9507",
+            "native_npz": "c181f56ea8cfdc78572258a3e994b85df8a438eab9559bf1da59e62a5d121465",
+            "reference_json": "612527bdb814854a00b764bc4c57c2a7204dbbf54df5c8e005c6062bd1575380",
+            "native_json": "7490664bde667cf45703dd84aa1387daafb47d51e57a5cc15da66336f222bcce"
+          }
+        }
+      ]
+    },
+    {
+      "case": "decoupled",
+      "identical_arguments": [
+        "--clips",
+        "grab:s1/fixture",
+        "--robot",
+        "unitree_g1_sharpa_wave",
+        "--method",
+        "decoupled",
+        "--max-frames",
+        "10",
+        "--overwrite"
+      ],
+      "commands": {
+        "python": {
+          "side": "python",
+          "case": "decoupled",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--overwrite"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "scripts/retarget/hoi.py",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--overwrite"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+          },
+          "returncode": 0,
+          "wall_s": 41.921314926003106,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-decoupled.log"
+        },
+        "native": {
+          "side": "native",
+          "case": "decoupled",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--overwrite"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "retarget",
+            "hoi",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--overwrite"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+          },
+          "returncode": 0,
+          "wall_s": 7.208676517009735,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-decoupled.log"
+        }
+      },
+      "results": [
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/hoi/decoupled/s1_fixture.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/hoi/decoupled/s1_fixture.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                4,
+                80
+              ],
+              "native_shape": [
+                4,
+                80
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 3.907592905916246e-07,
+              "physical_errors": {
+                "position_mm": 3.774758283725532e-12,
+                "joint_deg": 2.238885815642619e-05,
+                "rotation_deg": 1.90833280887811e-14
+              }
+            },
+            "object_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "frames": {
+              "shape": [
+                4
+              ],
+              "native_shape": [
+                4
+              ],
+              "dtype": "int64",
+              "native_dtype": "int64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "part_poses": {
+              "shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "table_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_floating_q_right": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 3.907592905916246e-07,
+              "physical_errors": {
+                "position_mm": 7.418460734598398e-06,
+                "rotvec_component_deg": 3.1730810776841075e-06,
+                "joint_deg": 2.238885815642619e-05
+              }
+            },
+            "extra_floating_q_left": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 8.697584341632592e-08,
+              "physical_errors": {
+                "position_mm": 4.682238152753371e-06,
+                "rotvec_component_deg": 2.284491782222904e-06,
+                "joint_deg": 4.9833487473461825e-06
+              }
+            }
+          },
+          "all_storage_dtypes_equal": true,
+          "dtype_exceptions": [],
+          "all_non_metadata_dtypes_equal": true,
+          "json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [],
+            "runtime_measurement_fields": [
+              "diagnostics.peak_rss_gb",
+              "timing.body_compile_s",
+              "timing.body_solve_s",
+              "timing.body_wall_s",
+              "timing.compile_s",
+              "timing.fps",
+              "timing.left_hand_compile_s",
+              "timing.left_hand_solve_s",
+              "timing.load_s",
+              "timing.right_hand_compile_s",
+              "timing.right_hand_solve_s",
+              "timing.solve_s",
+              "timing.wall_s"
+            ]
+          },
+          "metadata_paths_relative": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "hoi/decoupled/s1_fixture.npz",
+          "sha256": {
+            "reference_npz": "6708bfb8379536f8aa7e478803d92b854a15dce3dd24acb439dae78c7ed6bfdd",
+            "native_npz": "9f853c3ae6fb1aea574587c2ff610c0979067f97ba350f0186b51136cbcdfe91",
+            "reference_json": "a73dd3833af33d81af4edcccee9a93aa9f951e716da46b0cb90441cc30f74a6f",
+            "native_json": "7dab13f5f73a6607c8dd89bdc3707a6a344b7ab5f7cc841fe96649f4752eddc4"
+          }
+        }
+      ]
+    },
+    {
+      "case": "decoupled_set",
+      "identical_arguments": [
+        "--clips",
+        "grab:s1/fixture",
+        "--robot",
+        "unitree_g1_sharpa_wave",
+        "--method",
+        "decoupled",
+        "--max-frames",
+        "10",
+        "--tag",
+        "_set",
+        "--set",
+        "couple=False",
+        "variant_without_parts=fast",
+        "--overwrite"
+      ],
+      "commands": {
+        "python": {
+          "side": "python",
+          "case": "decoupled_set",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_set",
+            "--set",
+            "couple=False",
+            "variant_without_parts=fast",
+            "--overwrite"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "scripts/retarget/hoi.py",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_set",
+            "--set",
+            "couple=False",
+            "variant_without_parts=fast",
+            "--overwrite"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+          },
+          "returncode": 0,
+          "wall_s": 39.87821435497608,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-decoupled_set.log"
+        },
+        "native": {
+          "side": "native",
+          "case": "decoupled_set",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_set",
+            "--set",
+            "couple=False",
+            "variant_without_parts=fast",
+            "--overwrite"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "retarget",
+            "hoi",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_set",
+            "--set",
+            "couple=False",
+            "variant_without_parts=fast",
+            "--overwrite"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+          },
+          "returncode": 0,
+          "wall_s": 7.385292777093127,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-decoupled_set.log"
+        }
+      },
+      "results": [
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/hoi/decoupled_set/s1_fixture.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/hoi/decoupled_set/s1_fixture.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                4,
+                80
+              ],
+              "native_shape": [
+                4,
+                80
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 3.907592905916246e-07,
+              "physical_errors": {
+                "position_mm": 3.774758283725532e-12,
+                "joint_deg": 2.238885815642619e-05,
+                "rotation_deg": 1.90833280887811e-14
+              }
+            },
+            "object_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "frames": {
+              "shape": [
+                4
+              ],
+              "native_shape": [
+                4
+              ],
+              "dtype": "int64",
+              "native_dtype": "int64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "part_poses": {
+              "shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "table_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_floating_q_right": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 3.907592905916246e-07,
+              "physical_errors": {
+                "position_mm": 7.418460734598398e-06,
+                "rotvec_component_deg": 3.1730810776841075e-06,
+                "joint_deg": 2.238885815642619e-05
+              }
+            },
+            "extra_floating_q_left": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 8.697584341632592e-08,
+              "physical_errors": {
+                "position_mm": 4.682238152753371e-06,
+                "rotvec_component_deg": 2.284491782222904e-06,
+                "joint_deg": 4.9833487473461825e-06
+              }
+            }
+          },
+          "all_storage_dtypes_equal": true,
+          "dtype_exceptions": [],
+          "all_non_metadata_dtypes_equal": true,
+          "json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [],
+            "runtime_measurement_fields": [
+              "diagnostics.peak_rss_gb",
+              "timing.body_compile_s",
+              "timing.body_solve_s",
+              "timing.body_wall_s",
+              "timing.compile_s",
+              "timing.fps",
+              "timing.left_hand_compile_s",
+              "timing.left_hand_solve_s",
+              "timing.load_s",
+              "timing.right_hand_compile_s",
+              "timing.right_hand_solve_s",
+              "timing.solve_s",
+              "timing.wall_s"
+            ]
+          },
+          "metadata_paths_relative": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "hoi/decoupled_set/s1_fixture.npz",
+          "sha256": {
+            "reference_npz": "6708bfb8379536f8aa7e478803d92b854a15dce3dd24acb439dae78c7ed6bfdd",
+            "native_npz": "9f853c3ae6fb1aea574587c2ff610c0979067f97ba350f0186b51136cbcdfe91",
+            "reference_json": "df711a7be98eed0581935858fcd6783a8470820860fc944e5d19286ea7987078",
+            "native_json": "14fa76f2297d443f23aa7aeecb8822c84d5630353136f2c672f2f52b969b4e79"
+          }
+        }
+      ]
+    },
+    {
+      "case": "decoupled_worker",
+      "identical_arguments": [
+        "--clips",
+        "grab:s1/fixture",
+        "--robot",
+        "unitree_g1_sharpa_wave",
+        "--method",
+        "decoupled",
+        "--max-frames",
+        "10",
+        "--tag",
+        "_worker",
+        "--cores",
+        "0",
+        "--clips-per-process",
+        "1"
+      ],
+      "commands": {
+        "python": {
+          "side": "python",
+          "case": "decoupled_worker",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_worker",
+            "--cores",
+            "0",
+            "--clips-per-process",
+            "1"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "scripts/retarget/hoi.py",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_worker",
+            "--cores",
+            "0",
+            "--clips-per-process",
+            "1"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+          },
+          "returncode": 0,
+          "wall_s": 45.84052943601273,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-decoupled_worker.log"
+        },
+        "native": {
+          "side": "native",
+          "case": "decoupled_worker",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_worker",
+            "--cores",
+            "0",
+            "--clips-per-process",
+            "1"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "retarget",
+            "hoi",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_worker",
+            "--cores",
+            "0",
+            "--clips-per-process",
+            "1"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+          },
+          "returncode": 0,
+          "wall_s": 12.888461687020026,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-decoupled_worker.log"
+        }
+      },
+      "results": [
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/hoi/decoupled_worker/s1_fixture.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/hoi/decoupled_worker/s1_fixture.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                4,
+                80
+              ],
+              "native_shape": [
+                4,
+                80
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 3.907592905916246e-07,
+              "physical_errors": {
+                "position_mm": 3.774758283725532e-12,
+                "joint_deg": 2.238885815642619e-05,
+                "rotation_deg": 1.90833280887811e-14
+              }
+            },
+            "object_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "frames": {
+              "shape": [
+                4
+              ],
+              "native_shape": [
+                4
+              ],
+              "dtype": "int64",
+              "native_dtype": "int64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "part_poses": {
+              "shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "table_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_floating_q_right": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 3.907592905916246e-07,
+              "physical_errors": {
+                "position_mm": 7.418460734598398e-06,
+                "rotvec_component_deg": 3.1730810776841075e-06,
+                "joint_deg": 2.238885815642619e-05
+              }
+            },
+            "extra_floating_q_left": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 8.697584341632592e-08,
+              "physical_errors": {
+                "position_mm": 4.682238152753371e-06,
+                "rotvec_component_deg": 2.284491782222904e-06,
+                "joint_deg": 4.9833487473461825e-06
+              }
+            }
+          },
+          "all_storage_dtypes_equal": true,
+          "dtype_exceptions": [],
+          "all_non_metadata_dtypes_equal": true,
+          "json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [],
+            "runtime_measurement_fields": [
+              "diagnostics.peak_rss_gb",
+              "timing.body_compile_s",
+              "timing.body_solve_s",
+              "timing.body_wall_s",
+              "timing.compile_s",
+              "timing.fps",
+              "timing.left_hand_compile_s",
+              "timing.left_hand_solve_s",
+              "timing.load_s",
+              "timing.right_hand_compile_s",
+              "timing.right_hand_solve_s",
+              "timing.solve_s",
+              "timing.wall_s"
+            ]
+          },
+          "metadata_paths_relative": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "hoi/decoupled_worker/s1_fixture.npz",
+          "sha256": {
+            "reference_npz": "6708bfb8379536f8aa7e478803d92b854a15dce3dd24acb439dae78c7ed6bfdd",
+            "native_npz": "9f853c3ae6fb1aea574587c2ff610c0979067f97ba350f0186b51136cbcdfe91",
+            "reference_json": "fb9e1f0e611652fbc110c0bae1540681b661d8847e7c29e51fbc5b9ce6172cb6",
+            "native_json": "3c56119dc1fb01b69118e60c30270cd6b4d4818241664af130e417ba2ecc15c0"
+          }
+        }
+      ]
+    },
+    {
+      "case": "decoupled_window",
+      "identical_arguments": [
+        "--clips",
+        "grab:s1/fixture",
+        "--robot",
+        "unitree_g1_sharpa_wave",
+        "--method",
+        "decoupled",
+        "--max-frames",
+        "10",
+        "--tag",
+        "_window",
+        "--clips",
+        "grab:s1/fixture@4-12",
+        "--hand-template",
+        "mean",
+        "--max-frames",
+        "3"
+      ],
+      "commands": {
+        "python": {
+          "side": "python",
+          "case": "decoupled_window",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_window",
+            "--clips",
+            "grab:s1/fixture@4-12",
+            "--hand-template",
+            "mean",
+            "--max-frames",
+            "3"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "scripts/retarget/hoi.py",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_window",
+            "--clips",
+            "grab:s1/fixture@4-12",
+            "--hand-template",
+            "mean",
+            "--max-frames",
+            "3"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+          },
+          "returncode": 0,
+          "wall_s": 40.258274774998426,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-decoupled_window.log"
+        },
+        "native": {
+          "side": "native",
+          "case": "decoupled_window",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_window",
+            "--clips",
+            "grab:s1/fixture@4-12",
+            "--hand-template",
+            "mean",
+            "--max-frames",
+            "3"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "retarget",
+            "hoi",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "decoupled",
+            "--max-frames",
+            "10",
+            "--tag",
+            "_window",
+            "--clips",
+            "grab:s1/fixture@4-12",
+            "--hand-template",
+            "mean",
+            "--max-frames",
+            "3"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+          },
+          "returncode": 0,
+          "wall_s": 7.301863844972104,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-decoupled_window.log"
+        }
+      },
+      "results": [
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/hoi/decoupled_window/s1_fixture.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/hoi/decoupled_window/s1_fixture.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                2,
+                80
+              ],
+              "native_shape": [
+                2,
+                80
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 2.564497310064695e-07,
+              "physical_errors": {
+                "position_mm": 2.220446049250313e-13,
+                "joint_deg": 1.4693487243935948e-05,
+                "rotation_deg": 0.0
+              }
+            },
+            "object_poses": {
+              "shape": [
+                2,
+                4,
+                4
+              ],
+              "native_shape": [
+                2,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "frames": {
+              "shape": [
+                2
+              ],
+              "native_shape": [
+                2
+              ],
+              "dtype": "int64",
+              "native_dtype": "int64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "part_poses": {
+              "shape": [
+                2,
+                1,
+                4,
+                4
+              ],
+              "native_shape": [
+                2,
+                1,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "table_poses": {
+              "shape": [
+                2,
+                4,
+                4
+              ],
+              "native_shape": [
+                2,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_floating_q_right": {
+              "shape": [
+                2,
+                28
+              ],
+              "native_shape": [
+                2,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 1.1397096910670257e-07,
+              "physical_errors": {
+                "position_mm": 6.842083566382939e-06,
+                "rotvec_component_deg": 6.530055516829947e-06,
+                "joint_deg": 4.623782810469005e-06
+              }
+            },
+            "extra_floating_q_left": {
+              "shape": [
+                2,
+                28
+              ],
+              "native_shape": [
+                2,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": false,
+              "finite": true,
+              "max_absolute_error": 2.564497310064695e-07,
+              "physical_errors": {
+                "position_mm": 5.733028884957747e-06,
+                "rotvec_component_deg": 2.603838822736523e-06,
+                "joint_deg": 1.4693487243935948e-05
+              }
+            }
+          },
+          "all_storage_dtypes_equal": true,
+          "dtype_exceptions": [],
+          "all_non_metadata_dtypes_equal": true,
+          "json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [],
+            "runtime_measurement_fields": [
+              "diagnostics.peak_rss_gb",
+              "timing.body_compile_s",
+              "timing.body_solve_s",
+              "timing.body_wall_s",
+              "timing.compile_s",
+              "timing.fps",
+              "timing.left_hand_compile_s",
+              "timing.left_hand_solve_s",
+              "timing.load_s",
+              "timing.right_hand_compile_s",
+              "timing.right_hand_solve_s",
+              "timing.solve_s",
+              "timing.wall_s"
+            ]
+          },
+          "metadata_paths_relative": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "hoi/decoupled_window/s1_fixture.npz",
+          "sha256": {
+            "reference_npz": "16d6cbd68f912c47c03717a29a62f8789df612aeed4797ebefa898bb381d609b",
+            "native_npz": "663e7aff95e1b3253ee0bcfee8d44ef910613a9d67645c7dc2e0a8b7d8c3d25c",
+            "reference_json": "2db638885d5df9576b0550fad452d299d57fbaa595cf40663aa0b6a328227756",
+            "native_json": "1dd3dbd75594e9a77a3742a924c2dce870001963b6484428ac70febcee6f1974"
+          }
+        }
+      ]
+    },
+    {
+      "case": "hand_first_batch",
+      "identical_arguments": [
+        "--clips",
+        "grab:s1/fixture",
+        "--robot",
+        "unitree_g1_sharpa_wave",
+        "--method",
+        "hand_first",
+        "--max-frames",
+        "10",
+        "--object-parts",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+        "--tag",
+        "_batch",
+        "--clips",
+        "grab:s1/fixture",
+        "grab:s1/fixture_copy",
+        "--cores",
+        "0",
+        "--clips-per-process",
+        "2"
+      ],
+      "commands": {
+        "python": {
+          "side": "python",
+          "case": "hand_first_batch",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--tag",
+            "_batch",
+            "--clips",
+            "grab:s1/fixture",
+            "grab:s1/fixture_copy",
+            "--cores",
+            "0",
+            "--clips-per-process",
+            "2"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "scripts/retarget/hoi.py",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--tag",
+            "_batch",
+            "--clips",
+            "grab:s1/fixture",
+            "grab:s1/fixture_copy",
+            "--cores",
+            "0",
+            "--clips-per-process",
+            "2"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/grab-batch",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+          },
+          "returncode": 0,
+          "wall_s": 79.82991169102024,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-hand_first_batch.log"
+        },
+        "native": {
+          "side": "native",
+          "case": "hand_first_batch",
+          "argv": [
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--tag",
+            "_batch",
+            "--clips",
+            "grab:s1/fixture",
+            "grab:s1/fixture_copy",
+            "--cores",
+            "0",
+            "--clips-per-process",
+            "2"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "retarget",
+            "hoi",
+            "--clips",
+            "grab:s1/fixture",
+            "--robot",
+            "unitree_g1_sharpa_wave",
+            "--method",
+            "hand_first",
+            "--max-frames",
+            "10",
+            "--object-parts",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts",
+            "--tag",
+            "_batch",
+            "--clips",
+            "grab:s1/fixture",
+            "grab:s1/fixture_copy",
+            "--cores",
+            "0",
+            "--clips-per-process",
+            "2"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/grab-batch",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+          },
+          "returncode": 0,
+          "wall_s": 32.384407017962076,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-hand_first_batch.log"
+        }
+      },
+      "results": [
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/hoi/hand_first_batch/s1_fixture.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/hoi/hand_first_batch/s1_fixture.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                4,
+                80
+              ],
+              "native_shape": [
+                4,
+                80
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "joint_deg": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "object_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "frames": {
+              "shape": [
+                4
+              ],
+              "native_shape": [
+                4
+              ],
+              "dtype": "int64",
+              "native_dtype": "int64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "part_poses": {
+              "shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "table_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_floating_q_right": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotvec_component_deg": 0.0,
+                "joint_deg": 0.0
+              }
+            },
+            "extra_floating_q_left": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotvec_component_deg": 0.0,
+                "joint_deg": 0.0
+              }
+            },
+            "extra_object_offset": {
+              "shape": [
+                4,
+                3
+              ],
+              "native_shape": [
+                4,
+                3
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0
+              }
+            },
+            "extra_palm_target": {
+              "shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_palm_blend": {
+              "shape": [
+                4,
+                2
+              ],
+              "native_shape": [
+                4,
+                2
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            }
+          },
+          "all_storage_dtypes_equal": true,
+          "dtype_exceptions": [],
+          "all_non_metadata_dtypes_equal": true,
+          "json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [],
+            "runtime_measurement_fields": [
+              "diagnostics.body_pass1_s",
+              "diagnostics.body_pass2_s",
+              "diagnostics.body_select_s",
+              "diagnostics.body_smooth_s",
+              "diagnostics.body_track_s",
+              "diagnostics.peak_rss_gb",
+              "timing.body_compile_s",
+              "timing.body_prep_s",
+              "timing.body_solve_s",
+              "timing.compile_s",
+              "timing.feedback_solve_s",
+              "timing.fps",
+              "timing.left_hand_compile_s",
+              "timing.left_hand_solve_s",
+              "timing.load_s",
+              "timing.right_hand_compile_s",
+              "timing.right_hand_solve_s",
+              "timing.scene_solve_s",
+              "timing.solve_s",
+              "timing.topology_body_solve_s",
+              "timing.wall_s"
+            ]
+          },
+          "metadata_paths_relative": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "hoi/hand_first_batch/s1_fixture.npz",
+          "sha256": {
+            "reference_npz": "45fce4a9713af00b94453ffe8ffa3bda876fb14788b2d401fceef7068f6deb4c",
+            "native_npz": "70fec6b9096e22a31e23e74353380729262a53f668e5650ddec025480edab1c5",
+            "reference_json": "b474590b60cf4f0d18527f401e75bb8752fc76d01c31a3c98f4feeb674da8622",
+            "native_json": "2c1387a6668f18738ce4f493680258cf1e866edd81d5ef6f5b0ba78c6bcfe02c"
+          }
+        },
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/hoi/hand_first_batch/s1_fixture_copy.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/hoi/hand_first_batch/s1_fixture_copy.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                4,
+                80
+              ],
+              "native_shape": [
+                4,
+                80
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "joint_deg": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "object_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "frames": {
+              "shape": [
+                4
+              ],
+              "native_shape": [
+                4
+              ],
+              "dtype": "int64",
+              "native_dtype": "int64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "part_poses": {
+              "shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                1,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "table_poses": {
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_floating_q_right": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotvec_component_deg": 0.0,
+                "joint_deg": 0.0
+              }
+            },
+            "extra_floating_q_left": {
+              "shape": [
+                4,
+                28
+              ],
+              "native_shape": [
+                4,
+                28
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotvec_component_deg": 0.0,
+                "joint_deg": 0.0
+              }
+            },
+            "extra_object_offset": {
+              "shape": [
+                4,
+                3
+              ],
+              "native_shape": [
+                4,
+                3
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0
+              }
+            },
+            "extra_palm_target": {
+              "shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                2,
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "extra_palm_blend": {
+              "shape": [
+                4,
+                2
+              ],
+              "native_shape": [
+                4,
+                2
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            }
+          },
+          "all_storage_dtypes_equal": true,
+          "dtype_exceptions": [],
+          "all_non_metadata_dtypes_equal": true,
+          "json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [],
+            "runtime_measurement_fields": [
+              "diagnostics.body_pass1_s",
+              "diagnostics.body_pass2_s",
+              "diagnostics.body_select_s",
+              "diagnostics.body_smooth_s",
+              "diagnostics.body_track_s",
+              "diagnostics.peak_rss_gb",
+              "timing.body_compile_s",
+              "timing.body_prep_s",
+              "timing.body_solve_s",
+              "timing.compile_s",
+              "timing.feedback_solve_s",
+              "timing.fps",
+              "timing.left_hand_compile_s",
+              "timing.left_hand_solve_s",
+              "timing.load_s",
+              "timing.right_hand_compile_s",
+              "timing.right_hand_solve_s",
+              "timing.scene_solve_s",
+              "timing.solve_s",
+              "timing.topology_body_solve_s",
+              "timing.wall_s"
+            ]
+          },
+          "metadata_paths_relative": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "hoi/hand_first_batch/s1_fixture_copy.npz",
+          "sha256": {
+            "reference_npz": "45fce4a9713af00b94453ffe8ffa3bda876fb14788b2d401fceef7068f6deb4c",
+            "native_npz": "70fec6b9096e22a31e23e74353380729262a53f668e5650ddec025480edab1c5",
+            "reference_json": "155b658fe7040d5fd9b5d28d1da4d8a3cf9915ed9cee5a0fc4e5e76ec943b370",
+            "native_json": "929093ffa7550814150d7f985d0e408f161196e1a466f292cca3edf3fa8c501b"
+          }
+        }
+      ]
+    },
+    {
+      "case": "locomotion",
+      "identical_arguments": [
+        "--grab",
+        "s1/fixture",
+        "--robot",
+        "unitree_g1",
+        "--max-frames",
+        "10",
+        "--out-dir",
+        "locomotion"
+      ],
+      "commands": {
+        "python": {
+          "side": "python",
+          "case": "locomotion",
+          "argv": [
+            "--grab",
+            "s1/fixture",
+            "--robot",
+            "unitree_g1",
+            "--max-frames",
+            "10",
+            "--out-dir",
+            "locomotion"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "scripts/retarget/locomotion.py",
+            "--grab",
+            "s1/fixture",
+            "--robot",
+            "unitree_g1",
+            "--max-frames",
+            "10",
+            "--out-dir",
+            "locomotion"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+          },
+          "returncode": 0,
+          "wall_s": 13.40627036895603,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-locomotion.log"
+        },
+        "native": {
+          "side": "native",
+          "case": "locomotion",
+          "argv": [
+            "--grab",
+            "s1/fixture",
+            "--robot",
+            "unitree_g1",
+            "--max-frames",
+            "10",
+            "--out-dir",
+            "locomotion"
+          ],
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "retarget",
+            "locomotion",
+            "--grab",
+            "s1/fixture",
+            "--robot",
+            "unitree_g1",
+            "--max-frames",
+            "10",
+            "--out-dir",
+            "locomotion"
+          ],
+          "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+          "environment": {
+            "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "JAX_PLATFORMS": "cpu",
+            "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+            "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+            "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+            "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+            "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+            "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+          },
+          "returncode": 0,
+          "wall_s": 7.044096517958678,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-locomotion.log"
+        }
+      },
+      "results": [
+        {
+          "reference": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python/locomotion/grab_s1_fixture.npz",
+          "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native/locomotion/grab_s1_fixture.npz",
+          "thresholds": {
+            "angle_deg": 0.001,
+            "position_mm": 0.01
+          },
+          "npz_keys_equal": true,
+          "arrays": {
+            "q": {
+              "shape": [
+                4,
+                36
+              ],
+              "native_shape": [
+                4,
+                36
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0,
+                "joint_deg": 0.0,
+                "rotation_deg": 0.0
+              }
+            },
+            "fps": {
+              "shape": [],
+              "native_shape": [],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {}
+            },
+            "joint_names": {
+              "shape": [
+                29
+              ],
+              "native_shape": [
+                29
+              ],
+              "dtype": "<U26",
+              "native_dtype": "<U26",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true
+            },
+            "root_link": {
+              "shape": [],
+              "native_shape": [],
+              "dtype": "<U6",
+              "native_dtype": "<U6",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true
+            },
+            "root_pos": {
+              "shape": [
+                4,
+                3
+              ],
+              "native_shape": [
+                4,
+                3
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "position_mm": 0.0
+              }
+            },
+            "root_quat_wxyz": {
+              "shape": [
+                4,
+                4
+              ],
+              "native_shape": [
+                4,
+                4
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "rotation_deg": 0.0
+              }
+            },
+            "dof_pos": {
+              "shape": [
+                4,
+                29
+              ],
+              "native_shape": [
+                4,
+                29
+              ],
+              "dtype": "float64",
+              "native_dtype": "float64",
+              "shape_equal": true,
+              "storage_dtype_equal": true,
+              "array_equal": true,
+              "finite": true,
+              "max_absolute_error": 0.0,
+              "physical_errors": {
+                "joint_deg": 0.0
+              }
+            },
+            "meta_json": {
+              "shape": [],
+              "native_shape": [],
+              "dtype": "<U1755",
+              "native_dtype": "<U1734",
+              "shape_equal": true,
+              "storage_dtype_equal": false,
+              "decoded_json": {
+                "keys_and_value_types_equal": true,
+                "non_runtime_values_within_tolerance": true,
+                "differences": [],
+                "numeric_differences": [],
+                "runtime_measurement_fields": [
+                  "timing.batch_compile_s",
+                  "timing.batch_fps",
+                  "timing.batch_solve_s"
+                ]
+              }
+            }
+          },
+          "all_storage_dtypes_equal": false,
+          "dtype_exceptions": [
+            {
+              "key": "meta_json",
+              "reason": "Unicode width follows serialized runtime timing values; logical dtype is Unicode in both outputs."
+            }
+          ],
+          "all_non_metadata_dtypes_equal": true,
+          "numerical_tolerances_passed": true,
+          "relative_output_path": "locomotion/grab_s1_fixture.npz",
+          "sha256": {
+            "reference_npz": "4a2e7be91ca2218869136b5364d5bbf46d37cb44a6af91feaeb959aac44e8d10",
+            "native_npz": "ef903aef874336ae2453229d56fa6ad25213fd65acbbfd09e568a49afa3e7378"
+          },
+          "summary_json": {
+            "keys_and_value_types_equal": true,
+            "non_runtime_values_within_tolerance": true,
+            "differences": [],
+            "numeric_differences": [],
+            "runtime_measurement_fields": [
+              "build_s",
+              "clips.grab_s1_fixture.timing.batch_compile_s",
+              "clips.grab_s1_fixture.timing.batch_fps",
+              "clips.grab_s1_fixture.timing.batch_solve_s",
+              "compile_s",
+              "load_s",
+              "retarget_wall_s",
+              "solve_fps",
+              "solve_s"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "skip_checks": [
+    {
+      "side": "python",
+      "method": "hand_first",
+      "files_unchanged_sha256_and_mtime": true,
+      "stdout": "s1_fixture: exists\n1 clips, 4 frames, solve 1.1 s: 3.5 FPS (solve-only, one core per clip), 1.1 s per clip -> hand_first",
+      "command": {
+        "side": "python",
+        "case": "hand_first",
+        "argv": [
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "hand_first",
+          "--max-frames",
+          "10",
+          "--object-parts",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts"
+        ],
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+          "scripts/retarget/hoi.py",
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "hand_first",
+          "--max-frames",
+          "10",
+          "--object-parts",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "environment": {
+          "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "JAX_PLATFORMS": "cpu",
+          "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+          "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+          "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+          "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+        },
+        "returncode": 0,
+        "wall_s": 1.8817697699414566,
+        "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-hand_first_skip.log"
+      }
+    },
+    {
+      "side": "python",
+      "method": "decoupled",
+      "files_unchanged_sha256_and_mtime": true,
+      "stdout": "s1_fixture: exists\n1 clips, 4 frames, solve 1.6 s: 2.6 FPS (solve-only, one core per clip), 1.6 s per clip -> decoupled",
+      "command": {
+        "side": "python",
+        "case": "decoupled",
+        "argv": [
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10"
+        ],
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+          "scripts/retarget/hoi.py",
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+        "environment": {
+          "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "JAX_PLATFORMS": "cpu",
+          "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+          "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+          "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+          "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python"
+        },
+        "returncode": 0,
+        "wall_s": 1.8548760609701276,
+        "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-decoupled_skip.log"
+      }
+    },
+    {
+      "side": "native",
+      "method": "hand_first",
+      "files_unchanged_sha256_and_mtime": true,
+      "stdout": "s1_fixture: exists\n1 clips, 4 frames, solve 13.0 s: 0.3 FPS (solve-only, one core per clip), 13.0 s per clip -> hand_first",
+      "command": {
+        "side": "native",
+        "case": "hand_first",
+        "argv": [
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "hand_first",
+          "--max-frames",
+          "10",
+          "--object-parts",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts"
+        ],
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+          "retarget",
+          "hoi",
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "hand_first",
+          "--max-frames",
+          "10",
+          "--object-parts",
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/grab-cli-window-v1/original-production-full/parts"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+        "environment": {
+          "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "JAX_PLATFORMS": "cpu",
+          "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+          "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+          "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+          "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+        },
+        "returncode": 0,
+        "wall_s": 0.24162180197890848,
+        "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-hand_first_skip.log"
+      }
+    },
+    {
+      "side": "native",
+      "method": "decoupled",
+      "files_unchanged_sha256_and_mtime": true,
+      "stdout": "s1_fixture: exists\n1 clips, 4 frames, solve 3.1 s: 1.3 FPS (solve-only, one core per clip), 3.1 s per clip -> decoupled",
+      "command": {
+        "side": "native",
+        "case": "decoupled",
+        "argv": [
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10"
+        ],
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+          "retarget",
+          "hoi",
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+        "environment": {
+          "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "JAX_PLATFORMS": "cpu",
+          "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+          "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+          "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+          "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+        },
+        "returncode": 0,
+        "wall_s": 0.2395648049423471,
+        "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-decoupled_skip.log"
+      }
+    }
+  ],
+  "native_robot_smoke": [
+    {
+      "robot": "unitree_g1_sharpa_wave",
+      "command": {
+        "side": "native",
+        "case": "decoupled",
+        "argv": [
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10",
+          "--overwrite"
+        ],
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+          "retarget",
+          "hoi",
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10",
+          "--overwrite"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+        "environment": {
+          "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "JAX_PLATFORMS": "cpu",
+          "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+          "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-head-compose/assets",
+          "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+          "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+        },
+        "returncode": 0,
+        "wall_s": 7.208676517009735,
+        "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-decoupled.log"
+      },
+      "q_shape": [
+        4,
+        80
+      ],
+      "all_finite": true,
+      "default_thumb_map": "sharpa_wave_grab_s1.json",
+      "python_numeric_comparison": true
+    },
+    {
+      "robot": "unitree_g1_dex5",
+      "command": {
+        "side": "native",
+        "case": "robot_unitree_g1_dex5",
+        "argv": [
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10",
+          "--robot",
+          "unitree_g1_dex5",
+          "--tag",
+          "_unitree_g1_dex5",
+          "--max-frames",
+          "2"
+        ],
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+          "retarget",
+          "hoi",
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10",
+          "--robot",
+          "unitree_g1_dex5",
+          "--tag",
+          "_unitree_g1_dex5",
+          "--max-frames",
+          "2"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+        "environment": {
+          "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "JAX_PLATFORMS": "cpu",
+          "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+          "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/assets",
+          "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+          "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+        },
+        "returncode": 0,
+        "wall_s": 6.455030073993839,
+        "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-robot_unitree_g1_dex5.log"
+      },
+      "q_shape": [
+        2,
+        76
+      ],
+      "all_finite": true,
+      "default_thumb_map": "unitree_dex5_grab_s1.json",
+      "python_numeric_comparison": false
+    },
+    {
+      "robot": "unitree_h2_sharpa_wave",
+      "command": {
+        "side": "native",
+        "case": "robot_unitree_h2_sharpa_wave",
+        "argv": [
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10",
+          "--robot",
+          "unitree_h2_sharpa_wave",
+          "--tag",
+          "_unitree_h2_sharpa_wave",
+          "--max-frames",
+          "2"
+        ],
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+          "retarget",
+          "hoi",
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10",
+          "--robot",
+          "unitree_h2_sharpa_wave",
+          "--tag",
+          "_unitree_h2_sharpa_wave",
+          "--max-frames",
+          "2"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+        "environment": {
+          "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "JAX_PLATFORMS": "cpu",
+          "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+          "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/assets",
+          "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+          "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+        },
+        "returncode": 0,
+        "wall_s": 8.302060885936953,
+        "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-robot_unitree_h2_sharpa_wave.log"
+      },
+      "q_shape": [
+        2,
+        82
+      ],
+      "all_finite": true,
+      "default_thumb_map": "sharpa_wave_grab_s1.json",
+      "python_numeric_comparison": false
+    },
+    {
+      "robot": "unitree_h2_dex5",
+      "command": {
+        "side": "native",
+        "case": "robot_unitree_h2_dex5",
+        "argv": [
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10",
+          "--robot",
+          "unitree_h2_dex5",
+          "--tag",
+          "_unitree_h2_dex5",
+          "--max-frames",
+          "2"
+        ],
+        "command": [
+          "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+          "retarget",
+          "hoi",
+          "--clips",
+          "grab:s1/fixture",
+          "--robot",
+          "unitree_g1_sharpa_wave",
+          "--method",
+          "decoupled",
+          "--max-frames",
+          "10",
+          "--robot",
+          "unitree_h2_dex5",
+          "--tag",
+          "_unitree_h2_dex5",
+          "--max-frames",
+          "2"
+        ],
+        "cwd": "/home/ubuntu/HPX_LOCO_2/HT-MR",
+        "environment": {
+          "PYTHONPATH": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "JAX_PLATFORMS": "cpu",
+          "EMR_CONFIG_DIR": "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr",
+          "EMR_ASSETS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/assets",
+          "EMR_BODY_MODELS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets",
+          "EMR_MANO_DIR": "/tmp/hoi-grab-input-oracle/mano",
+          "EMR_GRAB_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_DATA_DIR": "/tmp/hoi-grab-input-oracle",
+          "EMR_OUTPUTS_DIR": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native"
+        },
+        "returncode": 0,
+        "wall_s": 7.7224921769229695,
+        "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/native-robot_unitree_h2_dex5.log"
+      },
+      "q_shape": [
+        2,
+        78
+      ],
+      "all_finite": true,
+      "default_thumb_map": "unitree_dex5_grab_s1.json",
+      "python_numeric_comparison": false
+    }
+  ],
+  "ctest_runs": [
+    {
+      "name": "component_regressions",
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/component_regressions.log",
+      "passed": [
+        "emr.hoi_grab_bindings_formula_reference",
+        "emr.hoi_grab_bindings_exact_reference",
+        "emr.hoi_grab_input_exact_reference",
+        "emr.hoi_grab_input_formula_reference",
+        "emr.hoi_body_stage_original_exact_reference",
+        "emr.hoi_grab_body_formula_reference",
+        "emr.hoi_floating_overlap_exact",
+        "emr.hoi_grab_body_exact_reference",
+        "emr.hoi_smplx_object_motion_formula_reference",
+        "emr.hoi_smplx_object_motion_exact_reference",
+        "emr.hoi_object_pieces_original",
+        "emr.hoi_grab3_trajectory_exact",
+        "emr.hoi_grab_optional_formula_reference",
+        "emr.hoi_grab_optional_exact_reference",
+        "emr.hoi_smplx_object_exact_reference",
+        "emr.hoi_smplx_object_formula_reference",
+        "emr.hoi_smplx_object_boundaries",
+        "emr.hoi_floating_obstacles_exact",
+        "emr.hoi_real_mano_models_load",
+        "emr.hoi_pad_geometry",
+        "emr.hoi_mano_formula_reference",
+        "emr.hoi_mano_exact_reference",
+        "emr.hoi_palm_fk_original_exact",
+        "emr.hoi_pad_world_planes_exact",
+        "emr.hoi_pad_selection_exact",
+        "emr.hoi_pipeline_targets",
+        "emr.hoi_object_feedback_exact_reference",
+        "emr.hoi_object_feedback_formula_reference",
+        "emr.hoi_object_trajectory_exact_reference",
+        "emr.hoi_object_trajectory_formula_reference",
+        "emr.hoi_robot_composition_exact_reference",
+        "emr.hoi_raw_mesh_boundaries",
+        "emr.hoi_robot_composition_formula_reference",
+        "emr.hoi_original_exact_reference",
+        "emr.hoi_original_formula_reference",
+        "emr.hoi_singular_svd_reference",
+        "emr.registry",
+        "emr.hoi_clips",
+        "emr.hoi_core",
+        "emr.hoi_object_trajectory_boundaries",
+        "emr.hoi_smooth_targets_exact_reference",
+        "emr.hoi_pipeline_config",
+        "emr.hoi_reference_comparison",
+        "emr.hoi_output_contract",
+        "emr.hoi_pipeline_diagnostics",
+        "emr.cli_options",
+        "emr.runner_metadata_reference",
+        "emr.batch_contract",
+        "emr.hoi_batch_cli",
+        "emr.hoi_hand_prior_cavity_selection",
+        "emr.hoi_dataset_humoto_adapter_window_exact",
+        "emr.hoi_dataset_humoto_adapter_full_exact",
+        "emr.hoi_dataset_humoto_model_exact",
+        "emr.hoi_dataset_humoto_conversion_exact",
+        "emr.hoi_dataset_humoto_without_ik_exact",
+        "emr.hoi_dataset_humoto_fit_exact",
+        "emr.hoi_dataset_arctic_body_exact",
+        "emr.hoi_dataset_oakink_raw_exact",
+        "emr.hoi_dataset_arctic_hands_exact",
+        "emr.hoi_mano_16_threads_exact_reference",
+        "emr.hoi_dataset_torch_pickle_exact",
+        "emr.hoi_dataset_humoto_raw_exact",
+        "emr.hoi_dataset_gltf_raw_exact",
+        "emr.hoi_dataset_components_exact"
+      ],
+      "failed": []
+    },
+    {
+      "name": "head_regressions",
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/head_regressions.log",
+      "passed": [
+        "emr.hoi_head_compose_exact",
+        "emr.hoi_head_compose_slabs_exact",
+        "emr.hoi_head_mujoco_exact",
+        "emr.hoi_head_schedule_exact",
+        "emr.hoi_head_expanded_exact",
+        "emr.hoi_head_evaluator_visual_exact",
+        "emr.hoi_head_evaluator_exact",
+        "emr.hoi_head_decomposition_exact",
+        "emr.hoi_head_compose_urdf_exact",
+        "emr.hoi_head_avoidance_exact",
+        "emr.hoi_head_robot_exact"
+      ],
+      "failed": []
+    },
+    {
+      "name": "legacy_production",
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/legacy_production.log",
+      "passed": [
+        "emr.hoi_surface-preset_raw_production",
+        "emr.hoi_no-head-relation_raw_production",
+        "emr.hoi_cascade_raw_production",
+        "emr.hoi_no-head-topology_raw_production",
+        "emr.hoi_no-head-topology_complete_exact",
+        "emr.hoi_surface-preset_complete_exact",
+        "emr.hoi_cascade_complete_exact",
+        "emr.hoi_no-head-relation_complete_exact"
+      ],
+      "failed": []
+    },
+    {
+      "name": "humoto_retest",
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/humoto_retest.log",
+      "passed": [
+        "emr.hoi_humoto_synthetic_raw_full_production_exact",
+        "emr.hoi_humoto_synthetic_raw_window_production_exact"
+      ],
+      "failed": []
+    },
+    {
+      "name": "final_targeted",
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/final_targeted.log",
+      "passed": [
+        "emr.registry",
+        "emr.hoi_clips",
+        "emr.hoi_output_contract",
+        "emr.hoi_pipeline_diagnostics",
+        "emr.cli_options",
+        "emr.hoi_body_stage_original_exact_reference",
+        "emr.hoi_batch_cli"
+      ],
+      "failed": []
+    },
+    {
+      "name": "final_cli",
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/final_cli.log",
+      "passed": [
+        "emr.hoi_clips",
+        "emr.hoi_batch_cli"
+      ],
+      "failed": []
+    }
+  ],
+  "resolved_test_failures": {
+    "tests": [],
+    "manifest_extension": {
+      "reason": "v1 predates restored dataset/benchmark registry configs; only missing config pins were added; all existing pins and oracle values unchanged",
+      "base_manifest": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/humoto-production-v1/synthetic-production-acceptance-manifest-v1.json",
+      "base_sha256": "d5fc9cc096ebf4d95e3d3bfcf69c0923b5fcd15e8680d57fcfcec8cd992a3c0d",
+      "extended_manifest": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/humoto-production-v1/synthetic-production-acceptance-manifest-batch1a.json",
+      "sha256": "4220b3974b905f6c5ef864baa3f6076f766349ff2e9b9f1a7e862e937cc44bb3",
+      "added_files": [
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/100style_bench200.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/100style_bench800.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/100style_tune.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/bones_seed_bench1200.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/bones_seed_flat.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/hoi_metrics.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/lafan1_tune21.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/lafan1_tune28.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/lafan1_unitree33.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/benchmarks/lafan1_unitree40.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/arctic_s01_use.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/grab_bimanual_s1.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/grab_dev22.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/grab_manifest.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/hoi_arctic4.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/hoi_bimanual4.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/hoi_grab22.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/hoi_humoto5.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/hoi_small17.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/hoi_smoke6.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/hoi_tune4.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/datasets/oakink2_sub48.json",
+        "/home/ubuntu/HPX_LOCO_2/HT-MR/configs/emr/registry-sha256.txt"
+      ]
+    },
+    "native_correction": "Legacy input mode keeps inherited thread count and old metadata; standard mode sets Torch threads to one. Both HUMOTO strict byte-equality tests pass after correction."
+  },
+  "ctest_summary": {
+    "distinct_tests_passed": 85,
+    "remaining_failed_tests": []
+  },
+  "summary": {
+    "all_numeric_tolerances_passed": true,
+    "all_npz_keys_and_shapes_equal": true,
+    "all_non_metadata_array_dtypes_equal": true,
+    "all_hoi_array_dtypes_equal": true,
+    "all_json_key_and_value_types_equal": true,
+    "max_q_joint_error_deg": 2.238885815642619e-05,
+    "max_q_base_position_error_mm": 1.0499434793809215e-06,
+    "all_storage_dtypes_equal": false,
+    "storage_dtype_exceptions": [
+      "locomotion/meta_json (variable-width Unicode timing JSON)"
+    ],
+    "comparison_output_pairs": 10,
+    "native_robots_executed": 4,
+    "ctest_distinct_passed": 85
+  }
+}

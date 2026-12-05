@@ -377,6 +377,11 @@ BodyStageResult BodyStage::Impl::pass(std::span<const BodyStageFrame>fr,double f
  else {result.info.pass1_s=run_s;result.info.select_s=gap_s;result.info.init_iters=result.info.initialization_iterations+result.info.second_initialization_iterations;}
  return result;
 }
+void BodyStage::begin_clip(){
+ auto&i=*impl_;
+ i.full_floor=i.cfg.floor_sphere_rows<0||i.floor_cap()>=std::min(int(i.settings.floor_spheres.size()),i.settings.sphere_rows<0?int(i.settings.floor_spheres.size()):i.settings.sphere_rows);
+ i.last_mask.clear();i.last_hmin.resize(0);i.last_broad_pairs=0;
+}
 BodyStageResult BodyStage::solve(std::span<const BodyStageFrame>fr,double fps,bool second){
  auto&i=*impl_;i.last_mask.clear();auto out=i.pass(fr,fps,nullptr,false,false,i.cfg.pass1_steps);
  if(!i.full_floor&&out.info.floor_gap<i.cfg.floor_rows_safe_m){

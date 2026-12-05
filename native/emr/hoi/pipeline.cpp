@@ -2,6 +2,7 @@
 #include "pipeline_config.hpp"
 #include "pad_geometry.hpp"
 #include "object_pieces.hpp"
+#include "object_parts_io.hpp"
 #include "pipeline_diagnostics.hpp"
 #include "native_hand_scenes.hpp"
 #include "floating_overlap.hpp"
@@ -32,10 +33,23 @@ void palms_at(HumanObjectTargets&targets,std::vector<BodyStageFrame>&frames,std:
 }
 static HoiPipelineResult retarget_impl(const GrabHoiInput&input,std::array<HandPairInput,2> scenes,const CombinedHoiRobot&combined,BodyStage&body,
  const HandRobotSpec&hand,const HandThumbMap&thumb,const HandPipelineOptions&hand_options,
- const StandardHead&head,const HeadAvoidance&avoidance,const umr::Value&cfg,const NativeHeadEvaluator&evaluator,double pad_cavity_depth_mm){
+ const StandardHead&head,const HeadAvoidance&avoidance,const umr::Value&cfg,const NativeHeadEvaluator&evaluator,double pad_cavity_depth_mm,const std::vector<std::string>&part_names){
  const size_t T=input.body.num_frames();if(!T||input.source_frames.size()!=T||input.object.object_poses.size()!=T)throw std::invalid_argument("HOI input frame counts");
+ body.begin_clip();
+ const auto&parts=hoi_parts_setting(cfg,value(input.meta,"dataset").text,input.object.parts.size()>1);
+ if(parts.kind!=umr::Value::Kind::Null)load_hoi_convex_parts(scenes,parts.text,value(input.meta,"object").text,part_names);
+ auto hand_scenes=scenes;
+ if(parts.kind==umr::Value::Kind::Null&&hand_options.variant=="fast")for(auto&s:hand_scenes){
+  const auto human=prepare_human_hand(s.human.motion,s.human.surface,s.human.mapping,hand.side);
+  s.contact.weights=hand_proximity_contact(human.surface.vertices,s.contact.bodies,s.contact.threshold,s.contact.ray_retry_seed).weights;s.contact.bodies.clear();
+ }
+ // With no parts folder the reference body/head stages use each raw mesh's hull.
+ if(parts.kind==umr::Value::Kind::Null&&hand_options.variant=="fast")
+  for(auto&s:scenes)for(auto&b:s.contact.bodies)b.convex_parts={b.mesh.vertices};
  HoiPipelineResult out;
- for(int side=0;side<2;++side){const auto t=Clock::now();auto&s=scenes[side];
+ out.meta.set("object_parts",parts.kind==umr::Value::Kind::Null?umr::Value{}:umr::Value::string(std::filesystem::path(parts.text).filename().string()));
+ out.meta.set("dexterous_mode",umr::Value::string(parts.kind==umr::Value::Kind::Null?"hand_mesh_only":"hand_mesh_object_mesh"));
+ for(int side=0;side<2;++side){const auto t=Clock::now();auto&s=hand_scenes[side];
   if(hand_options.variant=="keypoints"||hand_options.variant=="interaction_mesh")out.hands[side]=run_hand_keypoints(hand,s.human,s.contact,hand_options.interaction,hand_options.contact);
   else out.hands[side]=run_hand_pipeline(hand,s.human,s.contact,thumb,hand_options);
   out.timing.set(side?"left_hand_solve_s":"right_hand_solve_s",umr::Value::floating(seconds(t)));
@@ -135,6 +149,7 @@ static HoiPipelineResult retarget_impl(const GrabHoiInput&input,std::array<HandP
  auto topo=avoidance.apply_topology_and_head_turn(clip,head_object,out.human_targets.scene,head_human,torso_offset,delta,held,articulated,topology);clip=std::move(topo.clip);delta=std::move(topo.delta);
  if(topo.topology.offset){out.topology_delta.resize(T,3);for(size_t k=0;k<T;++k)out.topology_delta.row(k)=topo.topology.offset->at(k).transpose();}
  for(const auto&[key,v]:topo.topology.diagnostics)out.diagnostics.set(key,umr::Value::floating(v));
+ if(topo.topology.offset){auto xyz=umr::Value{};if(topo.topology.median_xyz_held_mm){xyz=umr::Value::array();for(int j=0;j<3;++j)xyz.items.push_back(umr::Value::floating((*topo.topology.median_xyz_held_mm)[j]));}out.diagnostics.set("topology_offset_mm_median_xyz_held",xyz);}
  update_pads(part_poses(clip,delta),false);out.timing.set("body_prep_s",umr::Value::floating(seconds(prep)-body_seconds));
  auto hw=avoidance.phase_weights(clip,head_human);bool with_head=value(cfg,"head_relation").truth()&&avoidance.geometry()&&hw.size()&&hw.maxCoeff()>0;
  auto t=Clock::now();auto initial_body=body.solve(frames,input.body.fps,!with_head);out.q=std::move(initial_body.q);body_info=std::move(initial_body.info);body_seconds+=seconds(t);
@@ -186,7 +201,7 @@ static HoiPipelineResult retarget_impl(const GrabHoiInput&input,std::array<HandP
 HoiPipelineResult retarget_hoi(const GrabHoiInput&input,const CombinedHoiRobot&combined,BodyStage&body,
  const HandRobotSpec&hand,const HandThumbMap&thumb,const HandPipelineOptions&options,
  const StandardHead&head,const HeadAvoidance&avoidance,const umr::Value&cfg,const NativeHeadEvaluator&evaluator,double pad_cavity_depth_mm){
- return retarget_impl(input,grab_hand_scenes(input),combined,body,hand,thumb,options,head,avoidance,cfg,evaluator,pad_cavity_depth_mm);
+ return retarget_impl(input,grab_hand_scenes(input),combined,body,hand,thumb,options,head,avoidance,cfg,evaluator,pad_cavity_depth_mm,{"object"});
 }
 HoiPipelineResult retarget_hoi(const NativeHoiInput&input,const CombinedHoiRobot&combined,BodyStage&body,
  const HandRobotSpec&hand,const HandThumbMap&thumb,const HandPipelineOptions&options,
@@ -197,7 +212,8 @@ HoiPipelineResult retarget_hoi(const NativeHoiInput&input,const CombinedHoiRobot
  for(int side=0;side<2;++side){common.hands[side]=input.hands[side].world;common.rest_hands[side]=input.hands[side].rest;}
  auto scenes=native_hoi_hand_scenes(input);
  auto opt=options;opt.articulated_object=input.object.parts.size()>1;
- return retarget_impl(common,std::move(scenes),combined,body,hand,thumb,opt,head,avoidance,cfg,evaluator,pad_cavity_depth_mm);
+ std::vector<std::string>names;for(auto id:input.selected_bodies)names.push_back(input.raw_bodies.at(id).name);
+ return retarget_impl(common,std::move(scenes),combined,body,hand,thumb,opt,head,avoidance,cfg,evaluator,pad_cavity_depth_mm,names);
 }
 
 }

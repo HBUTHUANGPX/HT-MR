@@ -18,6 +18,7 @@ HoiObjectPieces prepare_hoi_object_pieces(const std::vector<HandObjectBody>& bod
  // Decompose raw geometry directly: head needs the unmodified pieces, even
  // pieces that the reduced hand-plane path would discard as degenerate.
  for(const auto&b:bodies){
+  if(!b.convex_parts.empty()){out.raw.push_back(b.convex_parts);continue;}
   if(b.mesh.vertices.size()<4||b.mesh.faces.empty())throw std::invalid_argument("HOI raw object mesh empty");
   umr::ConvexMesh mesh;
   for(const auto&v:b.mesh.vertices){if(!v.allFinite())throw std::invalid_argument("HOI nonfinite mesh");mesh.vertices.push_back({v[0],v[1],v[2]});}

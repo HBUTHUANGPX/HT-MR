@@ -103,6 +103,8 @@ public:
   ~BodyStage(); BodyStage(BodyStage&&) noexcept; BodyStage& operator=(BodyStage&&) noexcept;
   std::vector<BodyStageFrame> frames(const BodyStageRawInput&) const;
   Matrix foot_weights(const HumanMotion&) const;
+  // Reset adaptive constraints between clips while retaining immutable assets.
+  void begin_clip();
   BodyStageResult solve(std::span<const BodyStageFrame>,double fps,bool second=true);
   BodyStageResult second_pass(std::span<const BodyStageFrame>,double fps,const Matrix& q1);
   BodyStageResult resolve(std::span<const BodyStageFrame>,double fps,const Matrix& previous);

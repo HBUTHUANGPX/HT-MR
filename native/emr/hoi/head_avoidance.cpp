@@ -1012,17 +1012,20 @@ HeadOffsetResult HeadAvoidance::topology_offset(const ObjectClip &c, const Scene
   offsets = smooth(offsets, options_.topo_sigma_frames);
   double max = 0;
   std::vector<double> ns;
+  std::array<std::vector<double>, 3> xyz;
   for (size_t t = 0; t < T; ++t) {
     offsets[t] *= std::min(1., options_.topo_max_m / std::max(norm(offsets[t]), 1e-12));
     max = std::max(max, norm(offsets[t]));
     if (w[t] > .5) {
       ns.push_back(1000 * norm(offsets[t]));
+      for (int j = 0; j < 3; ++j) xyz[j].push_back(1000 * offsets[t][j]);
       ++out.phase_frames;
     }
   }
   out.offset = offsets;
   out.diagnostics["topology_offset_mm_max"] = 1000 * max;
   out.diagnostics["topology_offset_mm_median_held"] = median(ns);
+  if (!ns.empty()) out.median_xyz_held_mm = Vec3(median(xyz[0]), median(xyz[1]), median(xyz[2]));
   return out;
 }
 std::vector<Pose> head_transform_poses(std::span<const Pose> world, std::span<const Pose> local) {

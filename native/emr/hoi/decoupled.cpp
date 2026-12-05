@@ -3,6 +3,7 @@
 #include "floating_overlap.hpp"
 #include "floating_obstacles.hpp"
 #include "object_pieces.hpp"
+#include "object_parts_io.hpp"
 #include "../dexterous/cavity_object_parts.hpp"
 #include "../locomotion/batch.hpp"
 #include <algorithm>
@@ -20,13 +21,7 @@ using Clock=std::chrono::steady_clock;
 const V& field(const V&v,const char*k){auto*p=v.find(k);if(!p)throw std::invalid_argument(std::string("decoupled missing field: ")+k);return *p;}
 double number(const V&v,const char*k){const auto&n=field(v,k);if(n.kind!=V::Kind::Float&&n.kind!=V::Kind::Integer)throw std::invalid_argument(std::string("decoupled number required: ")+k);double x=n.kind==V::Kind::Float?n.real:std::stod(n.text);if(!std::isfinite(x))throw std::invalid_argument("decoupled nonfinite setting");return x;}
 umr::Array array(const Matrix&q){Matrix::Index n=0;std::vector<double>values(q.size());for(int t=0;t<q.rows();++t)for(int j=0;j<q.cols();++j)values[n++]=q(t,j);std::vector<std::byte>bytes(values.size()*sizeof(double));if(!bytes.empty())std::memcpy(bytes.data(),values.data(),bytes.size());return umr::make_array("<f8",{size_t(q.rows()),size_t(q.cols())},false,std::move(bytes));}
-std::vector<HandPoints> load_parts(const std::filesystem::path&folder){
- std::vector<std::filesystem::path>files;std::ifstream f(folder/"collision.json");
- if(f){const auto manifest=umr::parse_json(std::string(std::istreambuf_iterator<char>(f),{}));const auto&geoms=field(manifest,"geoms");if(geoms.kind!=V::Kind::Array)throw std::invalid_argument("convex parts geoms must be an array");for(const auto&g:geoms.items){const auto&file=field(g,"file");if(file.kind!=V::Kind::String||file.text.empty())throw std::invalid_argument("convex part requires file");files.push_back(folder/file.text);}}
- else for(const auto*name:{"mesh.stl","mesh.obj"})if(std::filesystem::is_regular_file(folder/name)){files.push_back(folder/name);break;}
- if(files.empty())throw std::invalid_argument("no convex parts under "+folder.string());
- std::vector<HandPoints>out;for(const auto&file:files)out.push_back(load_hand_mesh(file).vertices);return out;
-}
+
 }
 
 DecoupledMethod::DecoupledMethod(RunnerOptions options,CombinedHoiRobot combined,const V&overrides,
@@ -58,14 +53,11 @@ HoiResult DecoupledMethod::solve(const HumanMotion&motion,const MeshClip&object,
  const std::vector<int64_t>&frames,const std::string&dataset,const std::string&clip,const std::string&object_name,const std::vector<std::string>&part_names) const {
  const size_t T=motion.num_frames();if(!T||frames.size()!=T||object.object_poses.size()!=T)throw std::invalid_argument("decoupled input frame counts");
  if(dataset!="grab"&&dataset!="arctic"&&dataset!="humoto")throw std::invalid_argument("decoupled unsupported dataset");
- const char*parts_key=dataset=="humoto"?"object_parts_humoto":(dataset=="arctic"||object.parts.size()>1)?"object_parts_arctic":"object_parts";
- const auto&parts=field(config_,parts_key);const bool has_parts=parts.kind!=V::Kind::Null;
+ const auto&parts=hoi_parts_setting(config_,dataset,object.parts.size()>1);const bool has_parts=parts.kind!=V::Kind::Null;
  const std::string preset=field(config_,has_parts?"variant":"variant_without_parts").text;
  const bool keypoints=preset=="keypoints"||preset=="interaction_mesh";
  if(!has_parts&&(keypoints||preset=="surface"))throw std::invalid_argument("decoupled floating preset requires object parts; use variant_without_parts=fast");
- if(has_parts){
-  for(size_t b=0;b<scenes[0].contact.bodies.size();++b){auto folder=std::filesystem::path(parts.text)/object_name;if(object.parts.size()>1)folder/=part_names.at(b);auto convex=load_parts(folder);scenes[0].contact.bodies[b].convex_parts=convex;for(auto&part:convex)for(auto&p:part)p.x()=-p.x();scenes[1].contact.bodies.at(b).convex_parts=std::move(convex);}
- }
+ if(has_parts)load_hoi_convex_parts(scenes,parts.text,object_name,part_names);
  const auto hand=load_hand_robot_spec(options_.config_root/"robots"/(combined_.hand_name+".json"),options_.assets_root);
  auto hand_options=load_hand_pipeline_options(options_.config_root/"dexterous"/("mano_to_"+combined_.hand_name+".json"),keypoints?"fast":preset,has_parts);
  hand_options.variant=preset;hand_options.articulated_object=object.parts.size()>1;hand_options.object_max_planes=int(number(config_,"object_max_planes"));

@@ -4,10 +4,10 @@
 
 namespace htmr::emr {
 namespace {
-std::filesystem::path env_or(std::string_view key, const std::filesystem::path& fallback) {
+std::filesystem::path env_or(std::string_view key, const std::filesystem::path& fallback, const std::filesystem::path& package) {
   if (const char* p = std::getenv(std::string(key).c_str()); p && *p) {
     auto v = std::filesystem::path(p);
-    return v.is_absolute() ? v : std::filesystem::absolute(v);
+    return v.is_absolute() ? v : package / v;
   }
   return fallback;
 }
@@ -17,10 +17,10 @@ std::filesystem::path checked(const std::filesystem::path& p) {
 }
 }
 EmrRoots emr_roots(const std::filesystem::path& package_root) {
-  auto pkg = package_root.empty() ? std::filesystem::current_path() : package_root;
-  auto config = env_or("EMR_CONFIG_DIR", pkg / "configs" / "emr");
-  return {pkg, env_or("EMR_ASSETS_DIR", pkg / "assets"), env_or("EMR_DATA_DIR", pkg / "data"),
-          env_or("EMR_CACHE_DIR", pkg / "cache"), env_or("EMR_OUTPUTS_DIR", pkg / "outputs"), config};
+  auto pkg = package_root.empty() ? std::filesystem::current_path() : std::filesystem::absolute(package_root);
+  auto config = env_or("EMR_CONFIG_DIR", pkg / "configs" / "emr", pkg);
+  return {pkg, env_or("EMR_ASSETS_DIR", pkg / "assets", pkg), env_or("EMR_DATA_DIR", pkg / "data", pkg),
+          env_or("EMR_CACHE_DIR", pkg / "cache", pkg), env_or("EMR_OUTPUTS_DIR", pkg / "outputs", pkg), config};
 }
 std::filesystem::path resolve_emr_config(const EmrRoots& r, std::string_view relative) {
   return checked(r.config / std::filesystem::path(relative));

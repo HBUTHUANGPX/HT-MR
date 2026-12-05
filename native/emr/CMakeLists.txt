@@ -75,8 +75,8 @@ if(HTMR_ENABLE_EMR_HOI)
   add_subdirectory(hoi)
 endif()
 if(TARGET htmr-emr-hoi-grab-body)
-  target_link_libraries(htmr-emr-retarget PRIVATE htmr-emr-hoi-grab-body)
-  target_compile_definitions(htmr-emr-retarget PRIVATE HTMR_EMR_GRAB_AVAILABLE=1)
+  target_link_libraries(htmr-emr-locomotion-cli PUBLIC htmr-emr-hoi-grab-body)
+  target_compile_definitions(htmr-emr-locomotion-cli PRIVATE HTMR_EMR_GRAB_AVAILABLE=1)
 endif()
 
 # Keep the three production runners in the same relocatable bin directory as

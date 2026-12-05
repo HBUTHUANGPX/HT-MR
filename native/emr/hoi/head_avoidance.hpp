@@ -76,6 +76,7 @@ struct HeadOffsetResult {
   bool skipped = false;
   int phase_frames = 0;
   std::map<std::string, double> diagnostics;
+  std::optional<Vec3> median_xyz_held_mm;
 };
 struct HeadTurnResult {
   std::vector<Pose> transforms;

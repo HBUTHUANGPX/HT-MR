@@ -38,7 +38,7 @@ std::filesystem::path cli_repository_root(const std::filesystem::path& executabl
  if(fs::is_directory(installed/"configs/emr"))return installed;
  return source_fallback;
 }
-std::filesystem::path environment_root(const char*variable,const std::filesystem::path&fallback,const std::filesystem::path&repository){auto*env=std::getenv(variable);std::filesystem::path p=env?std::filesystem::path(env):fallback;return p.is_absolute()?p:repository/p;}
+std::filesystem::path environment_root(const char*variable,const std::filesystem::path&fallback,const std::filesystem::path&repository){auto*env=std::getenv(variable);std::filesystem::path p=env&&*env?std::filesystem::path(env):fallback;return p.is_absolute()?p:repository/p;}
 std::vector<std::filesystem::path> resolve_motion_inputs(const std::vector<std::string>&items,const std::filesystem::path&repository,const std::filesystem::path&data){
  namespace fs=std::filesystem;std::vector<fs::path> files;
  for(const auto&item:items){std::vector<fs::path> candidates{fs::path(item),repository/item,data/item};for(auto top:{"datasets","raw_datasets"})for(auto task:{"locomotion","dexterous","hoi"})candidates.push_back(data/top/task/item);
