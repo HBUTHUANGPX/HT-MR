@@ -161,6 +161,11 @@ int main(int argc, char** argv) {
     }
     return run_umr_args(translated, argv[0]);
   }
+  if (group == "data" && (command == "build-dataset" || command == "build-correspondence" || command == "train-correspondence")) {
+    std::vector<std::string> translated{command};
+    for (int i=3;i<argc;++i) translated.emplace_back(argv[i]);
+    return run_umr_args(translated, argv[0]);
+  }
   if (group == "eval" && command == "locomotion")
     return run_runner(sibling_runner(argv[0], "htmr-emr-eval"), argc, argv, 2);
   if (group == "eval" && command == "compare-dexterous")
