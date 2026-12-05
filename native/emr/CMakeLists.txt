@@ -165,3 +165,10 @@ if(TARGET htmr-emr-evaluation)
   target_link_libraries(htmr-emr-native PRIVATE htmr-emr-vis)
   target_compile_definitions(htmr-emr-native PRIVATE HTMR_ENABLE_EMR_VIS=1)
 endif()
+
+# Dataset preparation runs in the public process using native storage/geometry.
+if(TARGET htmr-emr-hoi-dataset-inputs AND TARGET umr-lafan-convert)
+  add_subdirectory(data)
+  target_link_libraries(htmr-emr-native PRIVATE htmr-emr-data)
+  target_compile_definitions(htmr-emr-native PRIVATE HTMR_ENABLE_EMR_DATA=1)
+endif()

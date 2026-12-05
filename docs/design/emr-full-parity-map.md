@@ -14,19 +14,19 @@
 
 | Reference script | Native target | Current state |
 |---|---|---|
-| `scripts/data/dexterous/oakink2_manifest.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/hoi/humoto_object_parts.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/hoi/humoto_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
+| `scripts/data/dexterous/oakink2_manifest.py` | `native/emr/data/manifest.cpp` | in-process manifest selection; Step 5A isolated deterministic oracle |
+| `scripts/data/hoi/humoto_object_parts.py` | `native/emr/data/humoto_object_parts.cpp` | in-process standalone V-HACD 4.1, mesh hash and surface checks; Step 5A evidence |
+| `scripts/data/hoi/humoto_to_smplx.py` | `native/emr/data/humoto_to_smplx.cpp + humoto_conversion.cpp` | in-process character reuse, bind checks, atomic NPZ and merged summary; Step 5A evidence |
 | `scripts/data/locomotion/100style_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/100style_to_soma.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/bones_seed_splits.py` | `emr-native data build-dataset` → `umr-native build-dataset` | native workflow forwarding added; dataset-specific schema parity pending |
+| `scripts/data/locomotion/bones_seed_splits.py` | `native/emr/data/splits.cpp` | in-process metadata filtering and CPython integer-seeded shuffle; Step 5A deterministic oracle |
 | `scripts/data/locomotion/bones_seed_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/bones_seed_to_soma.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/bvh_io.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/lafan1_to_smplx.py` | `emr-native data lafan1-to-smplx` → `umr-native convert-lafan` | native adapter implemented; short CLI smoke verified |
+| `scripts/data/locomotion/bvh_io.py` | `native/emr/data/bvh_io.cpp` | native BVH parse, intrinsic Euler FK and slicing; Step 5A oracle |
+| `scripts/data/locomotion/lafan1_to_smplx.py` | `native/emr/data/lafan.cpp` | in-process conversion, ground alignment, aliases and merged summary; Step 5A short fixture evidence |
 | `scripts/data/locomotion/lafan1_to_soma.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/noisy_inputs.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/roots.py` | `native/emr/data/ (to be added)` | missing |
+| `scripts/data/locomotion/noisy_inputs.py` | `native/emr/data/noisy.cpp` | in-process CRC32/PCG64 translation noise; Step 5A exact deterministic oracle |
+| `scripts/data/locomotion/roots.py` | `native/emr/data/roots.cpp` | native environment roots and relative-only output paths |
 | `scripts/eval/compare_dexterous_runs.py` | `native/emr/eval/compare_dexterous.cpp` | in-process aggregation, subsets, target consistency, feasible-box checks and independent Eq. 1/solver objective replay; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
 | `scripts/eval/hoi.py` | `native/emr/eval/hoi_{cli,metrics,geometry,reports,io}.cpp` | in-process eight-group evaluation, MuJoCo hull sampling, part SDF/cavity/hand-pocket geometry, floating references, gates, cache, groups/tags and workers implemented; Step 2B evidence below |
 | `scripts/eval/locomotion.py` | `native/emr/eval/{robot_model,locomotion,locomotion_cli}.cpp` | in-process MuJoCo evaluation and collision-only geometry, SMPL-X/SOMA source reconstruction, shared result format, all summary/literature metrics and reports; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
@@ -462,3 +462,32 @@ uses this host's AVX512 NumPy profile; scalar fallback accuracy was not compared
 
 Final Step 4B regression: **374/374 `emr.*` tests passed**, including 15 new
 tests and 359 existing tests, in 652.83 seconds at `ctest -j4`, without retries.
+
+## Step 5A — shared data preparation and first six commands
+
+`htmr-emr-data` provides BVH parsing/FK, environment roots, and six in-process
+commands. Flat and dexterous/hoi/locomotion grouped spellings accept hyphen and
+underscore aliases. The LAFAN adapter no longer execs `umr-native`.
+
+Isolated differential evidence is recorded in
+`docs/evidence/batch5a-data-part1-parity.json`. OakInk selection, CPython-seeded
+BONES splits (including positive/negative seeds above 32 bits), and CRC32/PCG64
+noise match exactly. Short HUMOTO SMPL-X/MANO/object arrays and LAFAN arrays
+match numerically with zero error. HUMOTO uses the standalone BSD-licensed
+V-HACD 4.1 header, not a Python extension; generated part triangles match,
+although some STL normal bytes differ. Bind mismatch, resume/skip, mesh hash
+conflict and overwrite controls were exercised.
+
+The LAFAN Python oracle requires an explicit supplied-beta-count compatibility
+shim and a namespace-only GMR import for this host. Timing values are volatile;
+converter Unicode string widths consequently can differ. These results cover
+short isolated fixtures, not full production datasets. Existing tracked assets,
+configs, and the 21 Python test helpers are preserved.
+
+The first complete-suite attempt exposed the pre-existing `repository.no_python`
+policy conflict with those explicitly retained test helpers (439/440 passed).
+The repository gate now permits only the named legacy test sources and their
+bytecode caches, rejects any new Python source, and has its own negative test.
+
+Final Step 5A full regression: **444/444 passed**, including 26 new data/policy
+tests and 418 baseline tests, in 716.03 seconds with `ctest -j4`, no retries.

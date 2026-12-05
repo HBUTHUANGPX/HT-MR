@@ -26,6 +26,9 @@
 #include "../eval/compare_dexterous.hpp"
 #include "../eval/certified_geometry.hpp"
 #endif
+#ifdef HTMR_ENABLE_EMR_DATA
+#include "../data/cli.hpp"
+#endif
 #include <cerrno>
 #include <cstring>
 #ifdef HTMR_ENABLE_EMR_SETUP
@@ -115,20 +118,10 @@ int main(int argc, char** argv) {
   if (group == "visualize" && (command == "dexterous-bimanual" || command == "dexterous_bimanual")) return htmr::emr::dexterous_visualize_main(argc-2, argv+2, true);
   if (group == "visualize" && (command == "hoi-compare" || command == "hoi_compare")) return htmr::emr::hoi_compare_visualize_main(argc-2, argv+2);
 #endif
-  if (group == "data" && command == "lafan1-to-smplx") {
-    std::vector<std::string> translated{"convert-lafan"};
-    for (int i = 3; i < argc; ++i) {
-      const std::string key = argv[i];
-      if (key == "--bvh-file" || key == "--bvh_file") translated.push_back("--bvh-file");
-      else if (key == "--model-path" || key == "--smplx_model_path") translated.push_back("--model-path");
-      else if (key == "--out" || key == "--output_file") translated.push_back("--out");
-      else if (key == "--model-type" || key == "--model_type") translated.push_back("--model-type");
-      else { std::cerr << "emr-native data lafan1-to-smplx: unsupported option " << key << '\n'; return 2; }
-      if (++i >= argc) { std::cerr << "emr-native: missing value for " << key << '\n'; return 2; }
-      translated.push_back(argv[i]);
-    }
-    return run_umr_args(translated, argv[0]);
-  }
+#ifdef HTMR_ENABLE_EMR_DATA
+  if (group == "data" && command != "build-dataset" && command != "build-correspondence" && command != "train-correspondence")
+    return htmr::emr::data::data_main(argc - 2, argv + 2);
+#endif
   if (group == "data" && (command == "build-dataset" || command == "build-correspondence" || command == "train-correspondence")) {
     std::vector<std::string> translated{command};
     for (int i=3;i<argc;++i) translated.emplace_back(argv[i]);

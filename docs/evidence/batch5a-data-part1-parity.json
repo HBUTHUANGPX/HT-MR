@@ -1,0 +1,1609 @@
+{
+  "step": "5A",
+  "base_commit": "f33a982e17da68d2cbee0c98634d18976c9b7d4e",
+  "implementation": "C++ in-process data library; no Python extension linkage or production Python",
+  "validation_root": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity",
+  "generators": {
+    "splits-20261113": {
+      "match": true,
+      "files": [
+        "bones_seed_bench11.json",
+        "bones_seed_flat.json"
+      ]
+    },
+    "splits-4294967301": {
+      "match": true,
+      "files": [
+        "bones_seed_bench10.json",
+        "bones_seed_flat.json"
+      ]
+    },
+    "splits--4294967301": {
+      "match": true,
+      "files": [
+        "bones_seed_bench10.json",
+        "bones_seed_flat.json"
+      ]
+    },
+    "manifest": {
+      "match": true,
+      "clips": 6
+    },
+    "noisy": {
+      "match": true,
+      "max_translation_errors": {
+        ">f8.npz": 0.0,
+        "float64.npz": 0.0,
+        "float16.npz": 0.0,
+        "float32.npz": 0.0,
+        "int32.npz": 0.0
+      },
+      "fields_dtypes_preserved": true
+    }
+  },
+  "generator_commands": [
+    {
+      "name": "splits-20261113-python",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+        "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/data/locomotion/bones_seed_splits.py",
+        "--metadata",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/metadata.csv",
+        "--converted",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/converted",
+        "--target-frames",
+        "1800",
+        "--seed",
+        "20261113"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/splits-20261113-python",
+      "HTMR_EMR_ROOT": null
+    },
+    {
+      "name": "splits-20261113-native",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+        "data",
+        "bones-seed-splits",
+        "--metadata",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/metadata.csv",
+        "--converted",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/converted",
+        "--target-frames",
+        "1800",
+        "--seed",
+        "20261113"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/splits-20261113-native",
+      "HTMR_EMR_ROOT": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/splits-20261113-native"
+    },
+    {
+      "name": "splits-4294967301-python",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+        "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/data/locomotion/bones_seed_splits.py",
+        "--metadata",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/metadata.csv",
+        "--converted",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/converted",
+        "--target-frames",
+        "1800",
+        "--seed",
+        "4294967301"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/splits-4294967301-python",
+      "HTMR_EMR_ROOT": null
+    },
+    {
+      "name": "splits-4294967301-native",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+        "data",
+        "bones-seed-splits",
+        "--metadata",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/metadata.csv",
+        "--converted",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/converted",
+        "--target-frames",
+        "1800",
+        "--seed",
+        "4294967301"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/splits-4294967301-native",
+      "HTMR_EMR_ROOT": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/splits-4294967301-native"
+    },
+    {
+      "name": "splits--4294967301-python",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+        "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/data/locomotion/bones_seed_splits.py",
+        "--metadata",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/metadata.csv",
+        "--converted",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/converted",
+        "--target-frames",
+        "1800",
+        "--seed",
+        "-4294967301"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/splits--4294967301-python",
+      "HTMR_EMR_ROOT": null
+    },
+    {
+      "name": "splits--4294967301-native",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+        "data",
+        "bones-seed-splits",
+        "--metadata",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/metadata.csv",
+        "--converted",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/converted",
+        "--target-frames",
+        "1800",
+        "--seed",
+        "-4294967301"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/splits--4294967301-native",
+      "HTMR_EMR_ROOT": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/splits--4294967301-native"
+    },
+    {
+      "name": "manifest-python",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+        "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/data/dexterous/oakink2_manifest.py",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/oakink",
+        "--out",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/manifest.json",
+        "--counts",
+        "2",
+        "2",
+        "2"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final",
+      "HTMR_EMR_ROOT": null
+    },
+    {
+      "name": "manifest-native",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+        "data",
+        "oakink2-manifest",
+        "--root",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/oakink",
+        "--out",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/manifest.json",
+        "--counts",
+        "2",
+        "2",
+        "2"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final",
+      "HTMR_EMR_ROOT": null
+    },
+    {
+      "name": "noisy-python",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+        "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/data/locomotion/noisy_inputs.py",
+        "--src",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/clean",
+        "--dst",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/noisy-common"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final",
+      "HTMR_EMR_ROOT": null
+    },
+    {
+      "name": "noisy-native",
+      "argv": [
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+        "data",
+        "noisy-inputs",
+        "--src",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/clean",
+        "--dst",
+        "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final/noisy-common"
+      ],
+      "cwd": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/public-final",
+      "HTMR_EMR_ROOT": null
+    }
+  ],
+  "bvh": {
+    "0": {
+      "pos": 4.440892098500626e-16,
+      "rot": 8.881784197001252e-16
+    },
+    "1": {
+      "pos": 6.661338147750939e-16,
+      "rot": 1.2212453270876722e-15
+    },
+    "2": {
+      "pos": 4.440892098500626e-16,
+      "rot": 1.4432899320127035e-15
+    },
+    "3": {
+      "pos": 4.440892098500626e-16,
+      "rot": 1.2212453270876722e-15
+    },
+    "4": {
+      "pos": 6.661338147750939e-16,
+      "rot": 1.3322676295501878e-15
+    },
+    "5": {
+      "pos": 2.220446049250313e-16,
+      "rot": 1.3322676295501878e-15
+    }
+  },
+  "lafan": {
+    "oracle_entry": "original script __main__",
+    "compatibility_shims": [
+      "namespace-only GMR import bypasses unavailable rich",
+      "smplx.create num_betas inferred from supplied 16 betas"
+    ],
+    "cases": {
+      "none/clip0": {
+        "trans": {
+          "shape": [
+            3,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "gender": {
+          "shape": [],
+          "oracle_dtype": "<U7",
+          "native_dtype": "<U7"
+        },
+        "mocap_frame_rate": {
+          "shape": [],
+          "oracle_dtype": "int64",
+          "native_dtype": "int64",
+          "max_abs_error": 0.0
+        },
+        "betas": {
+          "shape": [
+            16
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "poses": {
+          "shape": [
+            3,
+            55,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "ground_offset_z": {
+          "shape": [],
+          "oracle_dtype": "float64",
+          "native_dtype": "float64",
+          "max_abs_error": 0.0
+        },
+        "root_orient": {
+          "shape": [
+            3,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "pose_body": {
+          "shape": [
+            3,
+            63
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "fps": {
+          "shape": [],
+          "oracle_dtype": "float64",
+          "native_dtype": "float64",
+          "max_abs_error": 0.0
+        },
+        "output_up": {
+          "shape": [],
+          "oracle_dtype": "<U1",
+          "native_dtype": "<U1"
+        },
+        "frame_start": {
+          "shape": [],
+          "oracle_dtype": "int64",
+          "native_dtype": "int64",
+          "max_abs_error": 0.0
+        },
+        "source_file": {
+          "shape": [],
+          "oracle_dtype": "<U40",
+          "native_dtype": "<U40"
+        },
+        "converter": {
+          "shape": [],
+          "oracle_dtype": "<U273",
+          "native_dtype": "<U265",
+          "comparison": "parsed JSON exact except wall_s; Unicode width/JSON whitespace may differ"
+        }
+      },
+      "none/clip1": {
+        "trans": {
+          "shape": [
+            3,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "gender": {
+          "shape": [],
+          "oracle_dtype": "<U7",
+          "native_dtype": "<U7"
+        },
+        "mocap_frame_rate": {
+          "shape": [],
+          "oracle_dtype": "int64",
+          "native_dtype": "int64",
+          "max_abs_error": 0.0
+        },
+        "betas": {
+          "shape": [
+            16
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "poses": {
+          "shape": [
+            3,
+            55,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "ground_offset_z": {
+          "shape": [],
+          "oracle_dtype": "float64",
+          "native_dtype": "float64",
+          "max_abs_error": 0.0
+        },
+        "root_orient": {
+          "shape": [
+            3,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "pose_body": {
+          "shape": [
+            3,
+            63
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "fps": {
+          "shape": [],
+          "oracle_dtype": "float64",
+          "native_dtype": "float64",
+          "max_abs_error": 0.0
+        },
+        "output_up": {
+          "shape": [],
+          "oracle_dtype": "<U1",
+          "native_dtype": "<U1"
+        },
+        "frame_start": {
+          "shape": [],
+          "oracle_dtype": "int64",
+          "native_dtype": "int64",
+          "max_abs_error": 0.0
+        },
+        "source_file": {
+          "shape": [],
+          "oracle_dtype": "<U40",
+          "native_dtype": "<U40"
+        },
+        "converter": {
+          "shape": [],
+          "oracle_dtype": "<U273",
+          "native_dtype": "<U266",
+          "comparison": "parsed JSON exact except wall_s; Unicode width/JSON whitespace may differ"
+        }
+      },
+      "first_frame_mesh_min/clip0": {
+        "trans": {
+          "shape": [
+            3,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "gender": {
+          "shape": [],
+          "oracle_dtype": "<U7",
+          "native_dtype": "<U7"
+        },
+        "mocap_frame_rate": {
+          "shape": [],
+          "oracle_dtype": "int64",
+          "native_dtype": "int64",
+          "max_abs_error": 0.0
+        },
+        "betas": {
+          "shape": [
+            16
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "poses": {
+          "shape": [
+            3,
+            55,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "ground_offset_z": {
+          "shape": [],
+          "oracle_dtype": "float64",
+          "native_dtype": "float64",
+          "max_abs_error": 0.0
+        },
+        "root_orient": {
+          "shape": [
+            3,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "pose_body": {
+          "shape": [
+            3,
+            63
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "fps": {
+          "shape": [],
+          "oracle_dtype": "float64",
+          "native_dtype": "float64",
+          "max_abs_error": 0.0
+        },
+        "output_up": {
+          "shape": [],
+          "oracle_dtype": "<U1",
+          "native_dtype": "<U1"
+        },
+        "frame_start": {
+          "shape": [],
+          "oracle_dtype": "int64",
+          "native_dtype": "int64",
+          "max_abs_error": 0.0
+        },
+        "source_file": {
+          "shape": [],
+          "oracle_dtype": "<U40",
+          "native_dtype": "<U40"
+        },
+        "converter": {
+          "shape": [],
+          "oracle_dtype": "<U305",
+          "native_dtype": "<U298",
+          "comparison": "parsed JSON exact except wall_s; Unicode width/JSON whitespace may differ"
+        }
+      },
+      "first_frame_mesh_min/clip1": {
+        "trans": {
+          "shape": [
+            3,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "gender": {
+          "shape": [],
+          "oracle_dtype": "<U7",
+          "native_dtype": "<U7"
+        },
+        "mocap_frame_rate": {
+          "shape": [],
+          "oracle_dtype": "int64",
+          "native_dtype": "int64",
+          "max_abs_error": 0.0
+        },
+        "betas": {
+          "shape": [
+            16
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "poses": {
+          "shape": [
+            3,
+            55,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "ground_offset_z": {
+          "shape": [],
+          "oracle_dtype": "float64",
+          "native_dtype": "float64",
+          "max_abs_error": 0.0
+        },
+        "root_orient": {
+          "shape": [
+            3,
+            3
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "pose_body": {
+          "shape": [
+            3,
+            63
+          ],
+          "oracle_dtype": "float32",
+          "native_dtype": "float32",
+          "max_abs_error": 0.0
+        },
+        "fps": {
+          "shape": [],
+          "oracle_dtype": "float64",
+          "native_dtype": "float64",
+          "max_abs_error": 0.0
+        },
+        "output_up": {
+          "shape": [],
+          "oracle_dtype": "<U1",
+          "native_dtype": "<U1"
+        },
+        "frame_start": {
+          "shape": [],
+          "oracle_dtype": "int64",
+          "native_dtype": "int64",
+          "max_abs_error": 0.0
+        },
+        "source_file": {
+          "shape": [],
+          "oracle_dtype": "<U40",
+          "native_dtype": "<U40"
+        },
+        "converter": {
+          "shape": [],
+          "oracle_dtype": "<U304",
+          "native_dtype": "<U297",
+          "comparison": "parsed JSON exact except wall_s; Unicode width/JSON whitespace may differ"
+        }
+      }
+    },
+    "fixture": "First 3 frames from each of cpu-expanded-20261204/lafan-source/{0,1}.bvh; real SMPLX_NEUTRAL, 10475 vertices; CPU threads=1; no long-clip/GPU coverage",
+    "excluded": "wall_s measures upstream conversion only, excludes ground mesh and metadata writes; summary output paths differ intentionally between isolated destinations"
+  },
+  "humoto": {
+    "conversion_command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+      "data",
+      "humoto-to-smplx",
+      "synthetic",
+      "--root",
+      "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hoi-dataset-inputs/humoto-full-original-v2/raw",
+      "--out-dir",
+      "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch5a-data-parity/humoto/native-data/datasets/hoi/humoto_smplx",
+      "--fps",
+      "24"
+    ],
+    "conversion_returncode": 0,
+    "fields": {
+      "poses": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "trans": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "betas": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "gender": {
+        "shape_equal": true,
+        "dtype_python": "<U7",
+        "dtype_native": "<U7",
+        "equal": true
+      },
+      "flat_hand_mean": {
+        "shape_equal": true,
+        "dtype_python": "bool",
+        "dtype_native": "bool",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "fps": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "source_fps": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "times": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "floor_z": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "ground_offset_z": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "mixamo_joints": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "mixamo_joint_names": {
+        "shape_equal": true,
+        "dtype_python": "<U16",
+        "dtype_native": "<U16",
+        "equal": true
+      },
+      "object_names": {
+        "shape_equal": true,
+        "dtype_python": "<U4",
+        "dtype_native": "<U4",
+        "equal": true
+      },
+      "object_vertices": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "object_faces": {
+        "shape_equal": true,
+        "dtype_python": "int64",
+        "dtype_native": "int64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "object_vertex_offsets": {
+        "shape_equal": true,
+        "dtype_python": "int64",
+        "dtype_native": "int64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "object_face_offsets": {
+        "shape_equal": true,
+        "dtype_python": "int64",
+        "dtype_native": "int64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "object_poses": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "mano_betas": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "mano_right_rot": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "mano_right_pose": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "mano_right_trans": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "mano_left_rot": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "mano_left_pose": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "mano_left_trans": {
+        "shape_equal": true,
+        "dtype_python": "float64",
+        "dtype_native": "float64",
+        "equal": true,
+        "max_abs": 0.0
+      },
+      "meta": {
+        "shape_equal": true,
+        "dtype_python": "<U1356",
+        "dtype_native": "<U1356",
+        "equal": true
+      }
+    },
+    "field_keys_equal": true,
+    "summary_differences": [],
+    "parts_returncode": 0,
+    "parts_command": [
+      "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+      "data",
+      "humoto-object-parts",
+      "synthetic",
+      "--resolution",
+      "10000",
+      "--max-parts",
+      "4"
+    ],
+    "parts_reports": {
+      "far": [],
+      "held": []
+    }
+  },
+  "humoto_extended": {
+    "no_arm": {
+      "python_returncode": 0,
+      "native_returncode": 0,
+      "fields": {
+        "synthetic.npz": {
+          "poses": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "betas": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "gender": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "flat_hand_mean": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "fps": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "source_fps": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "times": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "floor_z": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "ground_offset_z": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mixamo_joints": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mixamo_joint_names": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "object_names": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "object_vertices": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_faces": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_vertex_offsets": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_face_offsets": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_poses": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_betas": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_rot": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_pose": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_rot": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_pose": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "meta": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          }
+        }
+      }
+    },
+    "fps30": {
+      "python_returncode": 0,
+      "native_returncode": 0,
+      "fields": {
+        "synthetic.npz": {
+          "poses": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "betas": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "gender": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "flat_hand_mean": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "fps": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "source_fps": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "times": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "floor_z": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "ground_offset_z": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mixamo_joints": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mixamo_joint_names": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "object_names": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "object_vertices": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_faces": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_vertex_offsets": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_face_offsets": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_poses": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_betas": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_rot": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_pose": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_rot": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_pose": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "meta": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          }
+        }
+      }
+    },
+    "multiseq": {
+      "python_returncode": 0,
+      "native_returncode": 0,
+      "fields": {
+        "synthetic.npz": {
+          "poses": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "betas": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "gender": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "flat_hand_mean": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "fps": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "source_fps": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "times": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "floor_z": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "ground_offset_z": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mixamo_joints": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mixamo_joint_names": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "object_names": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "object_vertices": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_faces": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_vertex_offsets": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_face_offsets": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_poses": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_betas": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_rot": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_pose": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_rot": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_pose": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "meta": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          }
+        },
+        "second.npz": {
+          "poses": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "betas": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "gender": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "flat_hand_mean": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "fps": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "source_fps": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "times": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "floor_z": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "ground_offset_z": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mixamo_joints": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mixamo_joint_names": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "object_names": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          },
+          "object_vertices": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_faces": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_vertex_offsets": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_face_offsets": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "object_poses": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_betas": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_rot": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_pose": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_right_trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_rot": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_pose": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "mano_left_trans": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": 0.0
+          },
+          "meta": {
+            "values_equal": true,
+            "dtype_equal": true,
+            "max_abs": null
+          }
+        }
+      }
+    },
+    "bind_mismatch": {
+      "python_returncode": 1,
+      "native_returncode": 1,
+      "native_mismatch_not_written": true
+    }
+  },
+  "humoto_contracts": {
+    "skip_existing": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "skip_unchanged": true,
+    "parts_existing": {
+      "returncode": 0,
+      "stdout": "held: exists (4 parts)\nfar: exists (4 parts)\n",
+      "stderr": ""
+    },
+    "parts_hash_conflict": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "humoto-object-parts: conflicting: object held has another mesh than the one decomposed before (synthetic)\n"
+    },
+    "missing_flag_value": {
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "humoto-to-smplx: missing value for --root\n"
+    }
+  },
+  "humoto_geometry": {
+    "datasets/hoi/humoto_parts/far/mesh.stl": {
+      "bytes_equal": true,
+      "shape_python": [
+        4,
+        3,
+        3
+      ],
+      "shape_native": [
+        4,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    },
+    "datasets/hoi/humoto_parts/held/mesh.stl": {
+      "bytes_equal": true,
+      "shape_python": [
+        4,
+        3,
+        3
+      ],
+      "shape_native": [
+        4,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    },
+    "datasets/hoi/humoto_parts/far/collision/part_01.stl": {
+      "bytes_equal": false,
+      "shape_python": [
+        4,
+        3,
+        3
+      ],
+      "shape_native": [
+        4,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    },
+    "datasets/hoi/humoto_parts/far/collision/part_00.stl": {
+      "bytes_equal": false,
+      "shape_python": [
+        12,
+        3,
+        3
+      ],
+      "shape_native": [
+        12,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    },
+    "datasets/hoi/humoto_parts/far/collision/part_03.stl": {
+      "bytes_equal": true,
+      "shape_python": [
+        22,
+        3,
+        3
+      ],
+      "shape_native": [
+        22,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    },
+    "datasets/hoi/humoto_parts/far/collision/part_02.stl": {
+      "bytes_equal": false,
+      "shape_python": [
+        4,
+        3,
+        3
+      ],
+      "shape_native": [
+        4,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    },
+    "datasets/hoi/humoto_parts/held/collision/part_01.stl": {
+      "bytes_equal": false,
+      "shape_python": [
+        4,
+        3,
+        3
+      ],
+      "shape_native": [
+        4,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    },
+    "datasets/hoi/humoto_parts/held/collision/part_00.stl": {
+      "bytes_equal": false,
+      "shape_python": [
+        12,
+        3,
+        3
+      ],
+      "shape_native": [
+        12,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    },
+    "datasets/hoi/humoto_parts/held/collision/part_03.stl": {
+      "bytes_equal": true,
+      "shape_python": [
+        22,
+        3,
+        3
+      ],
+      "shape_native": [
+        22,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    },
+    "datasets/hoi/humoto_parts/held/collision/part_02.stl": {
+      "bytes_equal": false,
+      "shape_python": [
+        4,
+        3,
+        3
+      ],
+      "shape_native": [
+        4,
+        3,
+        3
+      ],
+      "triangles_exact": true,
+      "max_abs": 0.0
+    }
+  },
+  "boundaries": [
+    "Isolated short fixtures; no long production-dataset conversion coverage.",
+    "LAFAN oracle uses original __main__ with namespace-only GMR import and explicit supplied-beta-count compatibility shims; reference files remain unmodified.",
+    "Volatile wall_s is measured independently, excluded from numerical parity; converter Unicode width can vary with elapsed-time decimal length.",
+    "HUMOTO STL triangle arrays match exactly; six collision STL normal-byte sequences differ while geometry is identical.",
+    "Native V-HACD 4.1 header copied with BSD-3-Clause notice from offline vhacdx; no extension linked."
+  ],
+  "protection": {
+    "existing_tracked_python_files": 21,
+    "new_tracked_python_files": 0,
+    "assets_and_configs_hashes_unchanged": true,
+    "existing_python_hashes_unchanged": true
+  },
+  "tests": {
+    "data": {
+      "passed": 26,
+      "failed": 0,
+      "new_tests": 26,
+      "included_in_full_suite": true
+    },
+    "full": {
+      "status": "passed",
+      "passed": 444,
+      "failed": 0,
+      "total": 444,
+      "seconds": 716.03,
+      "parallel_jobs": 4,
+      "retries": 0,
+      "log": "full-final-ctest.log"
+    },
+    "initial_full": {
+      "passed": 439,
+      "total": 440,
+      "failed": [
+        "repository.no_python"
+      ],
+      "cause": "Baseline blanket Python ban conflicts with explicitly retained 21 test helpers",
+      "fix": "Exact test-source allowlist; associated bytecode allowed, all new sources rejected; isolated negative gate test"
+    }
+  },
+  "review_fixes": [
+    "Repeated --objects replaces previous filter, attached option does not consume positional sequence",
+    "Sequence names preserve equals signs; -- positional delimiter accepted",
+    "Python artifact gate explicitly retains only baseline test helpers"
+  ],
+  "binary_sha256": "47fdacc916150fb6faad2a90ba27b3d0edb14a856becd6a340fdaab5c35ecc53",
+  "build": {
+    "all_existing_switches_preserved": true,
+    "all_targets_exit_code": 0,
+    "log": "build-reviewed.log"
+  }
+}
