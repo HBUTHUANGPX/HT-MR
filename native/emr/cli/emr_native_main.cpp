@@ -99,6 +99,18 @@ int run_view(int argc, char** argv, const char* argv0) {
   std::cerr << "emr-native: cannot execute native view runner: " << strerror(errno) << '\n';
   return 127;
 }
+
+int run_umr_args(const std::vector<std::string>& args, const char* argv0) {
+  const auto runner = sibling_runner(argv0, "umr-native");
+  std::vector<std::string> command{runner.string()};
+  command.insert(command.end(), args.begin(), args.end());
+  std::vector<char*> raw;
+  for (auto& arg : command) raw.push_back(arg.data());
+  raw.push_back(nullptr);
+  execv(raw[0], raw.data());
+  std::cerr << "emr-native: cannot execute " << runner << ": " << strerror(errno) << '\n';
+  return 127;
+}
 }
 
 int main(int argc, char** argv) {
@@ -115,6 +127,20 @@ int main(int argc, char** argv) {
       std::cerr << "emr-native: unknown visualize command: " << command << '\n'; return 2;
     }
     return run_view(argc, argv, argv[0]);
+  }
+  if (group == "data" && command == "lafan1-to-smplx") {
+    std::vector<std::string> translated{"convert-lafan"};
+    for (int i = 3; i < argc; ++i) {
+      const std::string key = argv[i];
+      if (key == "--bvh-file" || key == "--bvh_file") translated.push_back("--bvh-file");
+      else if (key == "--model-path" || key == "--smplx_model_path") translated.push_back("--model-path");
+      else if (key == "--out" || key == "--output_file") translated.push_back("--out");
+      else if (key == "--model-type" || key == "--model_type") translated.push_back("--model-type");
+      else { std::cerr << "emr-native data lafan1-to-smplx: unsupported option " << key << '\n'; return 2; }
+      if (++i >= argc) { std::cerr << "emr-native: missing value for " << key << '\n'; return 2; }
+      translated.push_back(argv[i]);
+    }
+    return run_umr_args(translated, argv[0]);
   }
   if (group == "eval" || group == "visualize" || group == "setup" || group == "data") {
     std::cerr << "emr-native: " << group << ' ' << command << " requires its native workflow target; no Python fallback is available\n";
