@@ -21,10 +21,19 @@ HandPairResult run_hand_pair(const HandRobotSpec& spec,const HandPairInput& righ
  const bool windowed=pair.window&&!pipeline.polish;
  HandPipelineOptions options=pipeline;options.preparation.sequence.solve.cost.w_hh=pair.weight;
  options.preparation.sequence.solve.cost.hh_m_mm=0;
+ options.surface.track_empty=windowed&&pair.rounds>0&&options.surface.surface_passes==1;
+ std::optional<HandPipelineResult> prior_r,prior_l;
+ if(options.init_source=="keypoints"){
+  prior_r=run_hand_keypoint_prior(spec,right.human,right.contact,options);
+  prior_l=run_hand_keypoint_prior(spec,left.human,left.contact,options);
+ }
  auto solve=[&](const HandPairInput& in,const HandCapsuleTrajectory* other,const HandPipelineResult* resume=nullptr,const std::vector<bool>* window=nullptr){
-  return run_hand_pipeline(spec,in.human,in.contact,thumb,options,in.objects,
+  const auto& prior=&in==&right?prior_r:prior_l;
+  auto result=run_hand_pipeline(spec,in.human,in.contact,thumb,options,in.objects,
     in.filter_frame?&*in.filter_frame:nullptr,in.filter_contact?&*in.filter_contact:nullptr,
-    resume,window,pair.replay,other);
+    resume,window,pair.replay,other,prior?&prior->q:nullptr);
+  if(prior){result.prior_solve_seconds=prior->solve_seconds;result.solve_seconds+=prior->solve_seconds;result.keypoint_result=prior->keypoint_result;}
+  return result;
  };
  HandCapsuleTrajectory far;
  if(pair.shared_program&&pair.rounds>0){
@@ -50,13 +59,15 @@ HandPairResult run_hand_pair(const HandRobotSpec& spec,const HandPairInput& righ
    for(size_t t=0;t<T;){if(!window[t]){++t;continue;}const size_t start=t;while(t<T&&window[t]){++count;++t;}auto range=V::array();range.items={integer(start),integer(t)};ranges.items.push_back(std::move(range));}
    report.set("window_frames",integer(count));report.set("ranges",std::move(ranges));report.set("right",window_stats(nr));report.set("left",window_stats(nl));windows.items.push_back(std::move(report));
   }
-  total_r+=nr.solve_seconds;total_l+=nl.solve_seconds;out.right=std::move(nr);out.left_mirrored=std::move(nl);++out.rounds_done;
+  total_r+=nr.solve_seconds-nr.prior_solve_seconds;total_l+=nl.solve_seconds-nl.prior_solve_seconds;out.right=std::move(nr);out.left_mirrored=std::move(nl);++out.rounds_done;
  }
  out.final_gap_mm=hand_capsule_gap_mm(hand_float_capsules(model,out.right.q,false),hand_float_capsules(model,out.left_mirrored.q,true));
  out.report.set("rounds",integer(pair.rounds));out.report.set("rounds_done",integer(out.rounds_done));
  out.report.set("margin_mm",V::floating(pair.margin_mm));out.report.set("weight",V::floating(pair.weight));
  if(pair.shared_program)out.report.set("shared_program",V::logical(true));
  if(windowed){out.report.set("window",V::logical(true));out.report.set("window_pad",integer(pair.window_pad));out.report.set("window_slack_mm",V::floating(pair.window_slack_mm));out.report.set("window_rounds",std::move(windows));}
+ out.right.solve_seconds_last_round=out.right.solve_seconds;
+ out.left_mirrored.solve_seconds_last_round=out.left_mirrored.solve_seconds;
  out.right.solve_seconds=total_r;out.left_mirrored.solve_seconds=total_l;
  return out;
 }

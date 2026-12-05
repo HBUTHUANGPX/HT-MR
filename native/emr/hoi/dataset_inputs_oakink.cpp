@@ -214,11 +214,15 @@ NativeHoiInput load_oakink2_hoi_input(const std::filesystem::path &root,
       throw std::invalid_argument(
           "OakInk2 selected frame lacks hand/object annotation: " +
           std::to_string(id));
-  auto right = mano_path(options.mano_models, false),
-       left = mano_path(options.mano_models, true);
+  if (options.hand_side && (*options.hand_side < 0 || *options.hand_side > 1))
+    throw std::invalid_argument("OakInk2 invalid hand selection");
+  auto right = mano_path(options.mano_models, false);
+  auto left = !options.hand_side || *options.hand_side == 1 ?
+      mano_path(options.mano_models, true) : std::filesystem::path{};
   auto n = out.source_frames.size();
   auto spreads = umr::Value::object();
   for (int side = 0; side < 2; ++side) {
+    if (options.hand_side && *options.hand_side != side) continue;
     auto &h = out.hands[side];
     std::string prefix = side ? "lh__" : "rh__";
     h.raw = raw;
@@ -291,6 +295,14 @@ NativeHoiInput load_oakink2_hoi_input(const std::filesystem::path &root,
         std::copy(p.begin(), p.end(), k.begin());
       }
       h.world.right = false;
+      if (options.hand_side) {
+        // Hand-only consumers must have mutually consistent unmirrored world,
+        // flat rest and outward winding, just as the ARCTIC/GRAB adapters.
+        for (auto &f : h.world.faces) std::swap(f[0], f[2]);
+        mirror(h.rest.vertices);
+        for (auto &kp : h.rest.keypoints) kp[0] = -kp[0];
+        for (auto &f : h.rest.faces) std::swap(f[0], f[2]);
+      }
     }
   }
   out.object.fps = out.fps;

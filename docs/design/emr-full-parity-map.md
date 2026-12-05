@@ -5,7 +5,7 @@
 
 ## Acceptance contract
 
-- Keep zero `.py` files in `HT-MR`.
+- Production retarget commands run in C++ in the current process without a Python interpreter. Test-only Python helpers run the unmodified reference and compare artifacts; they are not production dependencies.
 - Preserve the reference command names, flags, environment variables, path derivation, output directory layout, file names, NPZ keys/shapes/dtypes, JSON/Markdown fields, and video outputs.
 - Use engineering tolerances: joint angles max/mean `0.001/0.0001 deg`; positions/distances max/mean `0.01/0.001 mm`; rotation geodesic max/mean `0.001/0.0001 deg`; metrics error `1e-4`.
 - Every comparison must record finite checks, shape/dtype, mean error, max error, and bit-exact ratio.
@@ -30,9 +30,9 @@
 | `scripts/eval/compare_dexterous_runs.py` | `emr-native eval compare-dexterous` → `htmr-emr-eval` | native q comparison implemented; short fixture verified; full schema parity pending |
 | `scripts/eval/hoi.py` | `emr-native eval hoi` → `htmr-emr-eval` | native q comparison entry implemented; object/multi-stage metric parity pending |
 | `scripts/eval/locomotion.py` | `emr-native eval locomotion` → `htmr-emr-eval` | native q comparison implemented; short fixture verified |
-| `scripts/retarget/dexterous.py` | `native/emr/dexterous/hand_production_cli.cpp` | partial: CLI/output parity audit required |
-| `scripts/retarget/hoi.py` | `native/emr/hoi/retarget_cli.cpp` | partial: CLI/output parity audit required |
-| `scripts/retarget/locomotion.py` | `native/emr/locomotion/retarget_cli.cpp` | partial: CLI/output parity audit required |
+| `scripts/retarget/dexterous.py` | `native/emr/dexterous/retarget_cli.cpp` + shared static CLI library | in-process standard/legacy CLI, manifests, multi-method/bimanual outputs, resume and worker claims implemented; short synthetic CLI comparisons in `docs/evidence/batch1b-dexterous-parity.json`; all tested NPZ keys/shapes/dtypes match; runtime/source fingerprint differences are recorded separately |
+| `scripts/retarget/hoi.py` | `native/emr/hoi/retarget_cli.cpp` | in-process hand_first/decoupled, clip expansion, environment paths and finite worker batching implemented; short same-argument comparisons in `docs/evidence/batch1a-locomotion-hoi-parity.json` |
+| `scripts/retarget/locomotion.py` | `native/emr/locomotion/retarget_cli.cpp` | in-process CLI; short same-argument numeric/schema comparison in `docs/evidence/batch1a-locomotion-hoi-parity.json`; runtime JSON string width differs |
 | `scripts/setup/build_hoi_robot.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/derive_dex5.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fetch_assets.py` | `emr-native setup fetch-assets --check` | bounded native config/asset check implemented; download parity pending |
@@ -53,12 +53,12 @@ The reference package contains 102 Python modules outside its cache. The native 
 
 | Reference area | Native destination | Status / required proof |
 |---|---|---|
-| `paths.py`, `params.py`, `array_cache.py` | `native/emr/config/`, shared path/cache runtime | partial; add registry and environment-path contract tests |
-| `configs/datasets/*.json` (12) | `configs/emr/datasets/` | missing in target; copy with hashes and schema tests |
-| `configs/benchmarks/*.json` (10) | `configs/emr/benchmarks/` | missing in target; copy with schema tests |
-| `tasks/locomotion/*` | `native/emr/locomotion/` | solver exists; CLI and output parity incomplete |
-| `tasks/dexterous/*` | `native/emr/dexterous/` | substantial solver exists; multi-method/batch output parity incomplete |
-| `tasks/hoi/*` | `native/emr/hoi/` | hand-first path exists; `decoupled` and full CLI parity incomplete |
+| `paths.py`, `params.py`, `array_cache.py` | `native/emr/config/`, shared path/cache runtime | registry and environment roots implemented and exercised by the retarget CLI tests; native cache/source hashes intentionally identify native code |
+| `configs/datasets/*.json` (12) | `configs/emr/datasets/` | tracked native configs; used by clip expansion and manifest defaults |
+| `configs/benchmarks/*.json` (10) | `configs/emr/benchmarks/` | tracked native configs; command-specific acceptance remains separate |
+| `tasks/locomotion/*` | `native/emr/locomotion/` | native solver and CLI; Batch 1A short trajectory/schema acceptance |
+| `tasks/dexterous/*` | `native/emr/dexterous/` | native solver, preparation and batch output layer; Batch 1B short two-robot/multi-method/bimanual acceptance; licensed long-capture coverage remains open |
+| `tasks/hoi/*` | `native/emr/hoi/` | hand_first and decoupled plus standard/legacy CLI implemented; Batch 1A short acceptance |
 | `eval/*` | `native/emr/eval/` | missing unified native commands |
 | `vis/*` | `native/emr/vis/` | missing CPU rasterizer/video parity |
 | `datasets/*` | `native/emr/data/` | partial dataset adapters; complete conversion command parity incomplete |
@@ -171,6 +171,20 @@ The reference package contains 102 Python modules outside its cache. The native 
 - `extreme_motion_retargeting/vis/video.py`
 
 ## Milestones
+
+Batch 1A and 1B evidence is deliberately scoped to the recorded fixtures. The
+GRAB CLI fixture has 13 source frames and four frames at 30 Hz, even with
+`--max-frames 10`; it has no active mesh anchors. The additional ARCTIC standard
+CLI comparison has nine frames per hand and
+264 active anchor-frames; existing contact regressions and preparation
+comparisons also exercise active contacts. These synthetic fixtures do not
+establish production-dataset coverage. Runtime measurements and native source
+fingerprints/resume keys differ from
+Python by design. All Batch 1B tested NPZ dtypes match; Batch 1A locomotion
+records its variable-width timing JSON string exception. Native paired resume
+also corrects the
+reference's left-template mismatch: both sides must match their own saved
+template and the same settings key before the pair is skipped.
 
 1. Registry, paths, cache, and all reference configs.
 2. Unified `emr-native retarget` with locomotion, dexterous, HOI including `decoupled`.

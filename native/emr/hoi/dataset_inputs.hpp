@@ -57,6 +57,10 @@ struct NativeHoiInputOptions {
   std::optional<std::pair<int64_t, int64_t>> window;
   std::optional<std::size_t> max_frames;
   std::filesystem::path body_models, mano_models;
+  bool load_body = true;
+  std::optional<int> hand_side;
+  std::string crop = "contact", contact_hands = "both";
+  bool crop_with_window = false;
 };
 struct OakInk2Primitive {
   std::string id, sequence, object;
@@ -73,7 +77,8 @@ NativeHoiInput load_arctic_hoi_input(const std::filesystem::path &root,
 std::array<NativeHoiHand, 2>
 arctic_raw_hands(const std::filesystem::path &mano_npy,
                  const std::filesystem::path &mano_models,
-                 const std::vector<int64_t> &source_frames);
+                 const std::vector<int64_t> &source_frames,
+                 std::optional<int> hand_side = {});
 NativeHoiInput load_oakink2_hoi_input(const std::filesystem::path &root,
                                       const OakInk2Primitive &,
                                       const NativeHoiInputOptions & = {});

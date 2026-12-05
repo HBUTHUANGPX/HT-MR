@@ -8,6 +8,9 @@
 #include <unistd.h>
 #include <sys/wait.h>
 #include "../locomotion/retarget_entry.hpp"
+#ifdef HTMR_ENABLE_EMR_DEXTEROUS
+#include "../dexterous/retarget_entry.hpp"
+#endif
 #ifdef HTMR_ENABLE_EMR_HOI
 #include "../hoi/retarget_entry.hpp"
 #endif
@@ -198,6 +201,13 @@ int main(int argc, char** argv) {
     return run_hoi_retarget(static_cast<int>(a.size()), v.data());
   }
 #endif
-  if (command == "dexterous") { std::cerr << "emr-native: dexterous remains a separate production entry in step 1B\n"; return 2; }
+#ifdef HTMR_ENABLE_EMR_DEXTEROUS
+  if (command == "dexterous") {
+    std::vector<std::string> a{argv[0]};
+    for (int i = 3; i < argc; ++i) a.emplace_back(argv[i]);
+    std::vector<char*> v; for (auto& x : a) v.push_back(x.data()); v.push_back(nullptr);
+    return run_dexterous_retarget(static_cast<int>(a.size()), v.data());
+  }
+#endif
   std::cerr << "emr-native: unknown retarget command: " << command << '\n'; return 2;
 }

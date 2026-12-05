@@ -18,6 +18,7 @@ struct HandSurfaceSettings {
   std::string surface_smooth="sg", surface_smooth_bodies;
   // A one-element original body list still activates body-specific settings.
   bool articulated=false;
+  bool track_empty=false;
 };
 struct HandSurfaceStats {
   double depth_mm_max_before=0,depth_mm_max_after=0,
@@ -40,6 +41,7 @@ struct HandSurfacePolishResult {
   std::vector<int> selected_frames;
   std::vector<HandSurfacePass> passes;
   HandSurfaceStats stats;
+  umr::Value timing=umr::Value::object();
 };
 std::vector<int> hand_surface_subset(const DexterousHandGeometry&,double fraction);
 Eigen::VectorXd hand_surface_prior_weights(const HandSurfaceSettings&,int joints);

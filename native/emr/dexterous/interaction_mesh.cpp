@@ -11,6 +11,7 @@
 #include <Eigen/SVD>
 #include <algorithm>
 #include <cmath>
+#include <chrono>
 #include <cstdio>
 #include <functional>
 #include <libqhull_r/qhull_ra.h>
@@ -678,8 +679,12 @@ InteractionMeshResult InteractionMeshRetargeter::retarget(
     const std::vector<std::vector<double>> &widths, double fps,
     const HandObjectPartsTrace *part_trace) const {
   InteractionMeshResult result;
+  using Clock=std::chrono::steady_clock;
+  auto start=Clock::now();
   auto frames = frame_data(kp, bodies, parts, widths, fps,
                            &result.object_points_local, part_trace);
+  result.topology_seconds=std::chrono::duration<double>(Clock::now()-start).count();
+  start=Clock::now();
   const auto &s = settings_;
   const auto &robot = model_.robot();
   const auto &geo = model_.geometry();
@@ -1044,6 +1049,8 @@ InteractionMeshResult InteractionMeshRetargeter::retarget(
     result.palm_rotation.push_back(f.palm_rotation);
     result.palm_origin.push_back(f.palm_origin);
   }
+  result.scan_seconds=std::chrono::duration<double>(Clock::now()-start).count();
+  start=Clock::now();
   result.q_raw = result.q_solver;
   constexpr double pi = 3.14159265358979323846;
   for (size_t t = 0; t < frames.size(); ++t) {
@@ -1083,6 +1090,7 @@ InteractionMeshResult InteractionMeshRetargeter::retarget(
       win > s.output_sg_order
           ? dexterous::savgol_filter(result.q_raw, win, s.output_sg_order)
           : result.q_raw;
+  result.filter_seconds=std::chrono::duration<double>(Clock::now()-start).count();
   return result;
 }
 } // namespace htmr::emr

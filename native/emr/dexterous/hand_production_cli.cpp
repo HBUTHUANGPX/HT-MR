@@ -1,4 +1,5 @@
 #include "hand_pipeline_io.hpp"
+#include "retarget_entry.hpp"
 #include "human_surface.hpp"
 #ifdef HTMR_HAND_METRICS
 #include "hand_metrics.hpp"
@@ -26,7 +27,7 @@ void write_json(const std::filesystem::path& path,const V& value){
  std::ofstream stream(path);stream<<value.json()<<'\n';if(!stream)throw std::runtime_error("cannot write "+path.string());
 }
 }
-int main(int argc,char**argv){try{
+int run_legacy_hand_retarget(int argc,char**argv){try{
  if(argc==1||(argc==2&&std::string(argv[1])=="--help")){
   std::cout<<"htmr-emr-hand-retarget --smplx INPUT.npz --models MODEL_ROOT --robot ROBOT.json --assets ASSETS --task TASK.json --thumb THUMB.json --output DIRECTORY [--variant fast] [--contacts CONTACTS.npz] [--sides right|left|both] [--contacts-left CONTACTS.npz] [--pair-rounds 2]\n";
   std::cout<<"Or --grab SEQUENCE --grab-root DATASET --mano MANO_ROOT [--fps 30] instead of --smplx. GRAB consumes raw MANO and original object meshes. Or --arctic SEQUENCE --arctic-root DIR, or --oakink2 PRIMITIVE_JSON --oakink2-root DIR, or --humoto SEQUENCE --humoto-root DIR.\n";
@@ -105,7 +106,7 @@ int main(int argc,char**argv){try{
    for(const auto& [name,value]:arrays)if(name=="vertex_weights")weights=&value;
    if(!weights||weights->shape!=std::vector<size_t>{T,N})throw std::invalid_argument("contacts need vertex_weights [T,hand_vertices]");
    const auto values=umr::contiguous_array(*weights);
-   for(size_t t=0;t<T;++t)for(size_t v=0;v<N;++v)source.weights(t,v)=detail::numeric_value(values,t*N+v);
+   for(size_t t=0;t<T;++t)for(size_t v=0;v<N;++v)source.weights(t,v)=htmr::emr::detail::numeric_value(values,t*N+v);
   }return source;
  };
  std::vector<std::pair<std::string,HandPipelineResult>> results;V pair_report=V::object();

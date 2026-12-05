@@ -99,7 +99,14 @@ at::Tensor rodrigues(const at::Tensor &vectors) {
   auto k = at::cat({zeros, -rz, ry, rz, zeros, -rx, -ry, rx, zeros}, 1)
                .view({vectors.size(0), 3, 3});
   auto identity = at::eye(3, vectors.options()).unsqueeze(0);
-  return (identity + sine * k) + (1 - cosine) * at::bmm(k, k);
+  // Build the autograd branches in Python's left-to-right order. C++ is free
+  // to evaluate the right operand first, changing accumulation into K when
+  // differentiating the two Rodrigues terms in float32.
+  auto linear = identity + sine * k;
+  auto one_minus_cosine = 1 - cosine;
+  auto square = at::bmm(k, k);
+  auto quadratic = one_minus_cosine * square;
+  return linear + quadratic;
 }
 
 at::Tensor tensor(const ManoMatrix &m) {
@@ -325,6 +332,48 @@ NativeManoModel::NativeManoModel(NativeManoModel &&) noexcept = default;
 NativeManoModel &
 NativeManoModel::operator=(NativeManoModel &&) noexcept = default;
 int NativeManoModel::num_betas() const { return impl_->betas; }
+ManoPrecision NativeManoModel::precision() const {
+  return impl_->options.precision;
+}
+at::Tensor NativeManoModel::vertices(const at::Tensor &global_orient,
+                                     const at::Tensor &hand_pose,
+                                     const at::Tensor &translation,
+                                     const at::Tensor &betas) const {
+  const auto &i = *impl_;
+  auto input = [&](const at::Tensor &value, const char *name) {
+    if (!value.defined() || !value.is_cpu() || !value.is_floating_point())
+      throw std::invalid_argument(std::string("MANO tensor device/type: ") +
+                                  name);
+    return value.to(i.base.scalar_type());
+  };
+  auto go = input(global_orient, "global_orient");
+  if (go.dim() != 2 || go.size(0) <= 0)
+    throw std::invalid_argument("MANO tensor pose frame count");
+  auto frames = go.size(0);
+  shape(go, {frames, 3}, "global_orient");
+  auto hand = input(hand_pose, "hand_pose");
+  shape(hand, {frames, i.options.use_pca ? i.options.num_pca_components : 45},
+        "hand_pose");
+  auto tr = at::zeros({frames, 3}, i.base.options());
+  if (translation.defined() && translation.numel()) {
+    tr = input(translation, "translation");
+    shape(tr, {frames, 3}, "translation");
+  }
+  auto beta = at::zeros({frames, i.betas}, i.base.options());
+  if (betas.defined() && betas.numel()) {
+    beta = input(betas, "betas");
+    if (beta.dim() != 2 || beta.size(1) != i.betas ||
+        (beta.size(0) != 1 && beta.size(0) != frames))
+      throw std::invalid_argument("MANO tensor beta shape");
+    shape(beta, {beta.size(0), i.betas}, "betas");
+    beta = beta.expand({frames, i.betas}).contiguous();
+  }
+  if (i.options.use_pca)
+    hand = at::einsum("bi,ij->bj", {hand, i.components});
+  auto full = at::cat({go, hand}, 1);
+  full += at::cat({at::zeros({3}, i.base.options()), i.mean}, 0);
+  return i.lbs(beta, full, tr).first;
+}
 NativeManoSequence NativeManoModel::forward(const ManoParameters &p) const {
   auto &i = *impl_;
   auto frames = p.global_orient.rows();

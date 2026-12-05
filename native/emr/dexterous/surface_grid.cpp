@@ -8,6 +8,9 @@
 #include <numeric>
 #include <random>
 #include <mutex>
+#include <cstdlib>
+#include <cstring>
+#include <deque>
 #include <set>
 #include <memory>
 #include <embree4/rtcore.h>
@@ -157,7 +160,24 @@ static HandSurfaceGrid build_grid(const HandMesh&m,const HandSurfaceGridOptions&
     if(d<o.margin){band.push_back(p);ids.push_back(at);if(ids.size()==100000)flush();}
   }if(!ids.empty())flush();if(replay)need(inside.replay_position==replay->size(),"surface grid: unused original retry input");return g;
 }
-HandSurfaceGrid build_hand_surface_grid(const HandMesh&m,const HandSurfaceGridOptions&o){return build_grid(m,o,nullptr);}
+HandSurfaceGrid build_hand_surface_grid(const HandMesh&m,const HandSurfaceGridOptions&o){
+  const char* fast=std::getenv("EMR_FAST_PREP");
+  if(!fast||std::string(fast)!="1")return build_grid(m,o,nullptr);
+  // Reuse the same sampled grid for repeated objects in a finite clip batch.
+  // Keys retain every raw byte and numerical setting, with bounded storage.
+  std::string key;
+  auto append=[&](const auto& x){key.append(reinterpret_cast<const char*>(&x),sizeof(x));};
+  append(o.spacing);append(o.margin);append(o.surface_samples);
+  append(o.ray_retry_seed.has_value());if(o.ray_retry_seed)append(*o.ray_retry_seed);
+  append(m.vertices.size());for(const auto& p:m.vertices)for(int i=0;i<3;++i)append(p[i]);
+  append(m.faces.size());for(const auto& f:m.faces)for(int i=0;i<3;++i)append(f[i]);
+  static std::mutex cache_mutex;
+  static std::deque<std::pair<std::string,HandSurfaceGrid>> cache;
+  {std::lock_guard lock(cache_mutex);for(const auto& entry:cache)if(entry.first==key)return entry.second;}
+  auto grid=build_grid(m,o,nullptr);
+  {std::lock_guard lock(cache_mutex);if(cache.size()>=8)cache.pop_front();cache.emplace_back(std::move(key),grid);}
+  return grid;
+}
 HandSurfaceGrid build_hand_surface_grid_replay(const HandMesh&m,const HandSurfaceGridOptions&o,const HandPoints&retry){return build_grid(m,o,&retry);}
 static HandSurfaceSample sample_grid_adjoint(const HandSurfaceGrid&g,const V&p,double scale,bool runtime_spacing=false,bool fused_tail=false){
   need(p.allFinite(),"surface grid: nonfinite query");

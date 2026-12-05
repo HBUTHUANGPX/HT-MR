@@ -59,6 +59,7 @@ struct InteractionMeshResult {
   HandPoints palm_origin, object_points_local;
   std::vector<int> stage1_iterations, stage2_iterations;
   std::vector<double> penetration_mm;
+  double topology_seconds=0,scan_seconds=0,filter_seconds=0;
   // Original keypoints has no cost_log: retarget leaves this disengaged.
   std::optional<HandFeasibilitySummary> feasibility;
   std::optional<double> feasible_frames() const;

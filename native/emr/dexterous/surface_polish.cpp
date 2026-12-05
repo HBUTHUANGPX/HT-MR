@@ -1,6 +1,7 @@
 #include "surface_integration.hpp"
 #include "surface_pair_distance.hpp"
 #include "surface_polish.hpp"
+#include <chrono>
 #include "surface_preparation.hpp"
 #include "surface_numerics.hpp"
 #include "surface_linear.hpp"
@@ -210,16 +211,22 @@ HandSurfacePass polish_hand_surface_pass(const DexterousHandModel&m,const std::v
 }
 Mat apply_hand_surface_change(const DexterousHandModel&m,const Mat&q,const Mat&v){need(q.rows()==v.rows()&&q.cols()==v.cols()&&q.cols()==m.robot().nv(),"surface apply: dimensions");Mat out=q;for(int t=0;t<q.rows();++t){Vec card=dexterous_x_to_card(integrate(m,dexterous_card_to_x(q.row(t)),v.row(t)));card.segment<3>(3)=nearest_aa(card.segment<3>(3),q.row(t).segment<3>(3));out.row(t)=card;}return out;}
 HandSurfacePolishResult polish_prepared_hand_surface(const DexterousHandModel&m,const HandPreparedClip&prepared,const HandSurfaceScene&scene,const Mat&q,const HandSurfaceSettings&settings){
-  HandSurfacePolishResult out;out.q=q;int T=q.rows();need(q.cols()==m.robot().nv()&&q.allFinite()&&prepared.inputs.size()==size_t(T),"surface polish: input frame dimensions");validate(settings);
+  using Clock=std::chrono::steady_clock;
+  auto stage=Clock::now();
+  HandSurfacePolishResult out;
+  auto record=[&](const char* key){auto dt=std::chrono::duration<double>(Clock::now()-stage).count();auto* old=out.timing.find(key);out.timing.set(key,umr::Value::floating(dt+(old?old->real:0)));stage=Clock::now();};
+  out.q=q;int T=q.rows();need(q.cols()==m.robot().nv()&&q.allFinite()&&prepared.inputs.size()==size_t(T),"surface polish: input frame dimensions");validate(settings);
   if(settings.surface_iters==0||scene.grids.empty()||T==0)return out;
   need(scene.frames==size_t(T),"surface polish: scene frame count");
   auto s=settings;bool articulated=s.articulated||scene.grids.size()>1;std::string smooth=articulated&&!s.surface_smooth_bodies.empty()?s.surface_smooth_bodies:s.surface_smooth;need(smooth=="sg"||smooth=="info","surface polish: smooth mode");if(articulated&&s.surface_wt_bodies>=0)s.surface_wt=s.surface_wt_bodies;
   if(s.surface_skip_far_mm>=0){out.far_lower_bound=hand_surface_far_bound(m,scene,q);for(int t=0;t<T;++t)if(out.far_lower_bound[t]<=s.surface_skip_far_mm)out.selected_frames.push_back(t);}
   else{out.selected_frames.resize(T);std::iota(out.selected_frames.begin(),out.selected_frames.end(),0);}
+  record("far_s");
   for(int pass=0;pass<std::max(1,s.surface_passes);++pass){auto raw=polish_hand_surface_pass(m,prepared.inputs,scene,out.q,s,out.selected_frames);Mat next;
+    if(smooth!="info"||!out.selected_frames.empty()||s.track_empty)record("terms_s");
     if(smooth=="info"){
-      if(out.selected_frames.empty())next=out.q;
-      else {auto delta=dexterous::information_smooth(raw.delta,raw.hessians,raw.polished,hand_surface_prior_weights(s,m.robot().nv()-6),s.surface_info_lambda);next=apply_hand_surface_change(m,out.q,delta);}
+      if(out.selected_frames.empty()&&!s.track_empty)next=out.q;
+      else {auto delta=dexterous::information_smooth(raw.delta,raw.hessians,raw.polished,hand_surface_prior_weights(s,m.robot().nv()-6),s.surface_info_lambda);record("smooth_s");next=apply_hand_surface_change(m,out.q,delta);record("apply_s");}
     }else{next=raw.q;if(s.surface_sg_window>1&&T>s.surface_sg_window){Mat difference=raw.q-out.q;next=out.q+dexterous::savgol_filter(difference,s.surface_sg_window,2);}}
     auto lo=m.robot().lower_limits(),hi=m.robot().upper_limits();
     if(s.float32_limits)for(int j=0;j<lo.size();++j){lo[j]=double(float(lo[j]));hi[j]=double(float(hi[j]));}

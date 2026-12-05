@@ -28,6 +28,8 @@ struct HandContactSourceInput {
   std::vector<HandObjectBody> bodies;
   double threshold=.010;
   std::optional<uint64_t> ray_retry_seed;
+  // Batch callers extract contacts on the full crop before a short solve.
+  std::optional<HandAnchors> anchors;
 };
 // Source weights or actual moving triangle bodies -> cleanup -> physical forces
 // -> targets -> native sequential solve. Object collision planes are a separate

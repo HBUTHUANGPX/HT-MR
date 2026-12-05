@@ -18,7 +18,7 @@ HandPipelineResult run_hand_keypoint_prior(const HandRobotSpec&spec,
  // Original run_clip solves the prior against seen(plugged(first surface
  // method)); the standalone keypoints preset must not select its cavity.
  settings.cavity_plug_mm=options.surface.cavity_plug_mm;
- return run_hand_keypoints(spec,input,source,settings,options.contact);
+ return run_hand_keypoints(spec,input,source,settings,options.contact,options.object_max_planes);
 }
 HandPipelineResult run_hand_pipeline(const HandRobotSpec& spec,
  const NativeHumanHandInput& input,const HandContactSourceInput& source,const HandThumbMap& thumb,
@@ -36,7 +36,7 @@ HandPipelineResult run_hand_pipeline(const HandRobotSpec& spec,
  auto human=prepare_human_hand(input.motion,input.surface,input.mapping,spec.side);
  if(human.frames.empty())throw std::invalid_argument("hand pipeline: empty human motion");
  auto weights=source.weights;
- if(!source.bodies.empty()){
+ if(!source.anchors&&!source.bodies.empty()){
   if(source.kind!=HandContactKind::Proximity||weights.size())
    throw std::invalid_argument("hand pipeline: proximity bodies require proximity kind and no precomputed weights");
   weights=hand_proximity_contact(human.surface.vertices,source.bodies,source.threshold,source.ray_retry_seed).weights;
@@ -47,7 +47,7 @@ HandPipelineResult run_hand_pipeline(const HandRobotSpec& spec,
   if(options.init_source!="keypoints")throw std::invalid_argument("hand warm prior requires keypoints initializer");
   prior.emplace();prior->q=*warm_prior;
  }else if(options.init_source=="keypoints")prior=run_hand_keypoint_prior(spec,input,source,options);
- out.anchors=hand_anchors_from_weights(human,weights,source.kind,options.contact);
+ out.anchors=source.anchors?*source.anchors:hand_anchors_from_weights(human,weights,source.kind,options.contact);
  auto solver_anchors=out.anchors;
 #ifdef HTMR_HAND_SURFACE
  auto surface_settings=options.surface;surface_settings.surface_iters=options.surface_iterations;
@@ -57,7 +57,7 @@ HandPipelineResult run_hand_pipeline(const HandRobotSpec& spec,
 #endif
  HandObjectPartsOptions part_options;part_options.max_planes=options.object_max_planes;
  auto collision_objects=objects;
- if(collision_objects.empty()&&!source.bodies.empty()){
+ if(options.object_collision&&collision_objects.empty()&&!source.bodies.empty()){
 #ifdef HTMR_HAND_SURFACE
   HandCavityPartsOptions cavity;cavity.min_depth_m=.001*std::max(0.,surface_settings.cavity_plug_mm);
   cavity.articulated=options.articulated_object||source.bodies.size()>1;
@@ -70,7 +70,9 @@ HandPipelineResult run_hand_pipeline(const HandRobotSpec& spec,
   collision_objects=prepare_hand_pseudo_object(human,out.anchors,options.pseudo);
  auto geometry=derive_hand_production_geometry(spec);
  DexterousHandModel model(geometry.solver,spec.urdf.string(),options.cluster_size);
+ const auto init_start=Clock::now();
  auto prepared=prepare_hand_clip(geometry,model,human,solver_anchors,thumb,options.preparation,collision_objects,prior?&prior->q:nullptr);
+ out.initialization_seconds=elapsed(init_start);
  if(other_hand){
   if(other_hand->size()!=prepared.inputs.size())throw std::invalid_argument("hand pipeline: other-hand frame count");
   for(size_t t=0;t<prepared.inputs.size();++t){
@@ -154,7 +156,7 @@ HandPipelineResult run_hand_pipeline(const HandRobotSpec& spec,
   out.q=out.surface_result->q;out.surface_seconds=elapsed(start);out.solve_seconds+=out.surface_seconds;
  }
 #endif
- if(prior){out.solve_seconds+=prior->solve_seconds;out.keypoint_result=std::move(prior->keypoint_result);}
+ if(prior){out.prior_solve_seconds=prior->solve_seconds;out.solve_seconds+=prior->solve_seconds;out.keypoint_result=std::move(prior->keypoint_result);}
  #ifdef HTMR_HAND_SURFACE
  out.metric_solids=std::move(surface.solids);
 #endif

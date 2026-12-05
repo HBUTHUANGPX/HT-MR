@@ -2,6 +2,9 @@
 #include "object_stage.hpp"
 #include <filesystem>
 #include <memory>
+namespace at {
+class Tensor;
+}
 namespace htmr::emr::hoi {
 using ManoMatrix =
     Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor>;
@@ -45,6 +48,14 @@ public:
   NativeManoModel &operator=(NativeManoModel &&) noexcept;
   NativeManoModel(const NativeManoModel &) = delete;
   NativeManoSequence forward(const ManoParameters &) const;
+  // Differentiable CPU LBS, [T,V,3]. Inputs follow forward's full/PCA pose
+  // convention and are cast to the model precision without detaching gradients.
+  // Undefined translation/betas use the same zero defaults as forward.
+  at::Tensor vertices(const at::Tensor &global_orient,
+                      const at::Tensor &hand_pose,
+                      const at::Tensor &translation,
+                      const at::Tensor &betas) const;
+  ManoPrecision precision() const;
   // Zero full pose, exactly ManoAdapter.reference_labels before mesh labeling.
   NativeManoRest flat_rest(const ManoMatrix &betas = {}) const;
   ManoMatrix shaped_template(const ManoMatrix &betas) const;

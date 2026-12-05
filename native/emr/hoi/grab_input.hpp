@@ -13,6 +13,12 @@ struct GrabInputOptions {
   std::optional<size_t> max_frames;
   HandTemplate hand_template = HandTemplate::Auto;
   bool load_table = true;
+  // Dexterous episodes need only MANO. Existing HOI callers keep full bodies
+  // and both hands; an explicitly selected hand avoids the other MANO model.
+  bool load_body = true;
+  std::optional<int> hand_side;
+  std::string crop = "contact", contact_hands = "both";
+  bool crop_with_window = false;
 };
 struct GrabHoiInput {
   // right=0, left=1, both in the original world frame (left is unmirrored).
@@ -20,6 +26,8 @@ struct GrabHoiInput {
   std::array<NativeManoRest, 2> rest_hands;
   // Preserve the source right-model/mirrored-left parameters for hand reposing.
   std::array<ManoParameters, 2> mano_inputs;
+  std::array<ManoMatrix, 2> mano_templates;
+  std::array<std::filesystem::path, 2> mano_models;
   std::array<std::string, 2> hand_template;
   SmplxParams body_params;
   HumanMotion body;

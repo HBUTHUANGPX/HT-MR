@@ -103,13 +103,18 @@ std::string checked_sequence(std::string seq) {
 std::array<NativeHoiHand, 2>
 arctic_raw_hands(const std::filesystem::path &file,
                  const std::filesystem::path &models,
-                 const std::vector<int64_t> &ids) {
+                 const std::vector<int64_t> &ids,
+                 std::optional<int> hand_side) {
   if (ids.empty())
     throw std::invalid_argument("ARCTIC empty hand frame selection");
   auto data = dictionary(file);
   std::array<NativeHoiHand, 2> out;
-  auto right = model_path(models, false), left = model_path(models, true);
+  if (hand_side && (*hand_side < 0 || *hand_side > 1))
+    throw std::invalid_argument("ARCTIC invalid hand selection");
+  auto right = model_path(models, false);
+  auto left = !hand_side || *hand_side == 1 ? model_path(models, true) : std::filesystem::path{};
   for (int side = 0; side < 2; ++side) {
+    if (hand_side && *hand_side != side) continue;
     auto &h = out[side];
     h.raw = need(data, side ? "left" : "right");
     h.model = right;
@@ -178,6 +183,9 @@ NativeHoiInput load_arctic_hoi_input(const std::filesystem::path &root,
       !std::isfinite(o.crop_threshold) || o.crop_threshold <= 0 ||
       o.max_frames == 0)
     throw std::invalid_argument("ARCTIC invalid crop options");
+  if ((o.crop != "contact" && o.crop != "none") ||
+      (o.contact_hands != "right" && o.contact_hands != "left" && o.contact_hands != "both"))
+    throw std::invalid_argument("ARCTIC invalid hand/crop selection");
   const auto seq = checked_sequence(input);
   auto slash = seq.find('/'), under = seq.find('_', slash);
   const auto subject = seq.substr(0, slash),
@@ -211,10 +219,12 @@ NativeHoiInput load_arctic_hoi_input(const std::filesystem::path &root,
   if (start >= stop)
     throw std::invalid_argument("ARCTIC empty source window");
   std::array<std::vector<unsigned char>, 2> near;
-  if (!o.window) {
+  if (o.crop == "contact" && (!o.window || o.crop_with_window)) {
     std::vector<int64_t> all(size_t(stop - start));
     std::iota(all.begin(), all.end(), start);
-    auto hands = arctic_raw_hands(hands_file, o.mano_models, all);
+    auto crop_side = o.contact_hands == "both" ? std::optional<int>{} :
+        std::optional<int>{o.contact_hands == "left" ? 1 : 0};
+    auto hands = arctic_raw_hands(hands_file, o.mano_models, all, crop_side);
     for (auto &v : near)
       v.resize(size_t(params.rows()), 0);
     int64_t first = stop, last = -1;
@@ -234,6 +244,7 @@ NativeHoiInput load_arctic_hoi_input(const std::filesystem::path &root,
           world.push_back(q);
         }
       for (int side = 0; side < 2; ++side) {
+        if (crop_side && *crop_side != side) continue;
         for (auto &v : hands[side].world.vertices[t - start]) {
           for (auto &q : world) {
             Vec3 d = v - q;
@@ -256,8 +267,8 @@ NativeHoiInput load_arctic_hoi_input(const std::filesystem::path &root,
     if (!std::isfinite(pad) || pad > double(INT64_MAX - params.rows()))
       throw std::invalid_argument("ARCTIC crop padding overflow");
     if (last >= 0) {
-      start = std::max<int64_t>(0, first - int64_t(pad));
-      stop = std::min<int64_t>(params.rows(), last + 1 + int64_t(pad));
+      start = std::max<int64_t>(start, first - int64_t(pad));
+      stop = std::min<int64_t>(stop, last + 1 + int64_t(pad));
     }
   }
   NativeHoiInput out;
@@ -271,7 +282,7 @@ NativeHoiInput load_arctic_hoi_input(const std::filesystem::path &root,
     out.source_frames.resize(*o.max_frames);
   for (auto t : out.source_frames)
     out.source_times.push_back(double(t) / 30.);
-  out.hands = arctic_raw_hands(hands_file, o.mano_models, out.source_frames);
+  out.hands = arctic_raw_hands(hands_file, o.mano_models, out.source_frames, o.hand_side);
   out.raw_annotation = raw;
   out.object_mesh = mesh;
   out.object.fps = o.fps;
@@ -295,6 +306,7 @@ NativeHoiInput load_arctic_hoi_input(const std::filesystem::path &root,
     out.object.object_poses.push_back(poses[0][out.source_frames[i]]);
     out.articulation(i, 0) = params(out.source_frames[i], 0);
   }
+  if (o.load_body) {
   auto data = dictionary(prefix.string() + ".smplx.npy");
   NativeHoiBody body;
   auto &p = body.parameters;
@@ -333,10 +345,13 @@ NativeHoiInput load_arctic_hoi_input(const std::filesystem::path &root,
   p.meta.set("source", umr::Value::string("raw_seqs/" + seq + ".smplx.npy"));
   body.motion = dataset_smplx_motion(p, o.body_models, 2048);
   out.body = std::move(body);
+  }
   out.metadata.set("dataset", umr::Value::string("arctic"));
   out.metadata.set("sequence", umr::Value::string(seq));
   out.metadata.set("subject", umr::Value::string(subject));
   out.metadata.set("object", umr::Value::string(name));
+  if (!o.load_body)
+    out.metadata.set("source_num_frames", umr::Value::integer(std::to_string(params.rows())));
   out.metadata.set("articulated", umr::Value::logical(true));
   out.metadata.set("articulation_axis",
                    umr::Value::string("base part -z through its origin"));

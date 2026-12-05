@@ -30,6 +30,9 @@ const V& object(const V& root,const std::string& key){const auto* v=root.find(ke
 HandPipelineOptions load_hand_pipeline_options(const std::filesystem::path& path,const std::string& variant,bool mesh_object){
  std::ifstream f(path);if(!f)throw std::invalid_argument("cannot read hand task config: "+path.string());
  const auto task=umr::parse_json(std::string(std::istreambuf_iterator<char>(f),{}));
+ return hand_pipeline_options(task,variant,mesh_object);
+}
+HandPipelineOptions hand_pipeline_options(const V& task,const std::string& variant,bool mesh_object){
  const auto& objective=object(task,"objective");const auto& settings=object(object(object(task,"frax"),"variants"),(variant=="keypoints"||variant=="interaction_mesh")?"fast":variant);
  HandPipelineOptions out;out.variant=variant;out.settings=settings;
  auto& p=out.preparation;auto& seq=p.sequence;auto& solve=seq.solve;auto& c=solve.cost;
@@ -80,6 +83,7 @@ HandPipelineOptions load_hand_pipeline_options(const std::filesystem::path& path
   {"anchor_max_depth_mm",&surface.anchor_max_depth_mm},{"anchor_min_depth_mm",&surface.anchor_min_depth_mm},
   {"anchor_pull_mm",&surface.anchor_pull_mm},{"cavity_plug_mm",&surface.cavity_plug_mm}});
  logical(settings,"surface_monotone",surface.surface_monotone);logical(settings,"anchor_band_bodies",surface.anchor_band_bodies);
+  if(const auto* v=settings.find("hard_delta_max_mm");v&&number(*v)>=0)c.delta_max_mm=number(*v);
  surface.surface_smooth=string(settings,"surface_smooth",surface.surface_smooth);
  surface.surface_smooth_bodies=string(settings,"surface_smooth_bodies",surface.surface_smooth_bodies);
  p.orientation_gate=c.w_orient>0;

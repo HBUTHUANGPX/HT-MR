@@ -168,6 +168,11 @@ GrabHoiInput load_grab_hoi_input(const std::filesystem::path &sequence,
   if (rounded < 1 || rounded > INT_MAX || std::abs(rounded - ratio) > 1e-6)
     throw std::invalid_argument("GRAB target fps must divide source fps");
   int64_t stride = static_cast<int64_t>(rounded);
+  if ((opt.hand_side && (*opt.hand_side < 0 || *opt.hand_side > 1)) ||
+      (opt.crop != "contact" && opt.crop != "none") ||
+      (opt.contact_hands != "right" && opt.contact_hands != "left" &&
+       opt.contact_hands != "both"))
+    throw std::invalid_argument("GRAB invalid hand/crop selection");
   auto labels =
       array(need(dict(data, "contact"), "object")).to(at::kLong).contiguous();
   if (labels.dim() != 2)
@@ -182,12 +187,14 @@ GrabHoiInput load_grab_hoi_input(const std::filesystem::path &sequence,
   if (opt.window) {
     start = std::max<int64_t>(0, opt.window->first);
     stop = std::min(n, opt.window->second);
-  } else {
+  }
+  if (opt.crop == "contact" && (!opt.window || opt.crop_with_window)) {
     int64_t first = n, last = -1;
-    for (int64_t t = 0; t < n; ++t)
+    for (int64_t t = start; t < stop; ++t)
       for (int64_t v = 0; v < labels.size(1); ++v) {
         auto id = labels.data_ptr<int64_t>()[t * labels.size(1) + v];
-        if (contact(id, 0) || contact(id, 1)) {
+        if ((opt.contact_hands != "left" && contact(id, 0)) ||
+            (opt.contact_hands != "right" && contact(id, 1))) {
           first = std::min(first, t);
           last = t;
           break;
@@ -197,8 +204,8 @@ GrabHoiInput load_grab_hoi_input(const std::filesystem::path &sequence,
       double pad = std::nearbyint(opt.contact_pad_s * src);
       if (pad > double(INT64_MAX - n))
         throw std::invalid_argument("GRAB padding overflow");
-      start = std::max<int64_t>(0, first - int64_t(pad));
-      stop = std::min<int64_t>(n, last + 1 + int64_t(pad));
+      start = std::max<int64_t>(start, first - int64_t(pad));
+      stop = std::min<int64_t>(stop, last + 1 + int64_t(pad));
     }
   }
   if (start >= stop)
@@ -243,11 +250,14 @@ GrabHoiInput load_grab_hoi_input(const std::filesystem::path &sequence,
           out.table_mesh = load_raw_mesh(file);
           out.object.table = Table{out.table_mesh->vertices,
                                    poses(need(table, "params"), frames)};
+          if (!opt.load_body)
+            out.meta.set("table_mesh", umr::Value::string(relative(str(path))));
         }
       }
     }
   const auto right_path = model_file(mano_root, false);
   for (int sd = 0; sd < 2; ++sd) {
+    if (opt.hand_side && *opt.hand_side != sd) continue;
     auto hand = dict(data, sd ? "lhand" : "rhand");
     auto params = need(hand, "params");
     std::optional<ManoMatrix> subject;
@@ -269,9 +279,10 @@ GrabHoiInput load_grab_hoi_input(const std::filesystem::path &sequence,
     }
     ManoOptions mo;
     mo.flat_hand_mean = true;
-    // Frozen GRAB extraction uses the local MKL pose-blend GEMM context.
-    // Keep the process ATen/OpenMP profile and other MANO consumers ambient.
-    mo.pose_blend_profile = ManoPoseBlendProfile::RecordedLocal;
+    // Preserve the frozen HOI extraction profile. The original dexterous
+    // ManoAdapter uses the ambient Torch pose-blend context.
+    mo.pose_blend_profile = opt.load_body ? ManoPoseBlendProfile::RecordedLocal
+                                        : ManoPoseBlendProfile::Ambient;
     mo.template_vertices = subject;
     std::filesystem::path left_path;
     if (sd) {
@@ -286,6 +297,8 @@ GrabHoiInput load_grab_hoi_input(const std::filesystem::path &sequence,
       mo.template_vertices->col(0) = -mo.template_vertices->col(0);
     }
     NativeManoModel model(right_path, mo);
+    out.mano_templates[sd] = model.template_vertices();
+    out.mano_models[sd] = right_path;
     auto &input = out.mano_inputs[sd];
     input.global_orient =
         matrix(selected(need(params, "global_orient"), frames, 3));
@@ -322,6 +335,7 @@ GrabHoiInput load_grab_hoi_input(const std::filesystem::path &sequence,
         std::swap(f[0], f[2]);
     }
   }
+  if (opt.load_body) {
   auto body = read_grab_body(sequence, root, std::nullopt);
   out.body_params = body;
   out.body_params.poses.resize(T, 165);
@@ -352,6 +366,7 @@ GrabHoiInput load_grab_hoi_input(const std::filesystem::path &sequence,
   if (models.empty())
     throw std::invalid_argument("GRAB body model root missing");
   out.body = smplx_motion(out.body_params, models);
+  }
   auto set = [&](const char *k, const std::string &v) {
     out.meta.set(k, umr::Value::string(v));
   };
@@ -362,9 +377,14 @@ GrabHoiInput load_grab_hoi_input(const std::filesystem::path &sequence,
   set("object",
       text(data, "obj_name", std::filesystem::path(objpath).stem().string()));
   set("intent", text(data, "motion_intent", ""));
+  if (!opt.load_body) set("gender", text(data, "gender", ""));
   set("crop", opt.window ? "window" : "contact_both");
   out.meta.set("fps", umr::Value::floating(opt.fps));
   out.meta.set("source_fps", umr::Value::floating(src));
+  if (!opt.load_body) {
+    out.meta.set("source_num_frames", umr::Value::integer(std::to_string(n)));
+    out.meta.set("stride", umr::Value::integer(std::to_string(stride)));
+  }
   auto sf = umr::Value::array();
   for (auto f : frames)
     sf.items.push_back(umr::Value::integer(std::to_string(f)));

@@ -15,6 +15,7 @@ struct HandPipelineOptions {
   int filter_frame_window=0;
   bool filter_frame_follow=false,articulated_object=false;
   bool pseudo_object=true;
+  bool object_collision=true;
   HandPseudoObjectOptions pseudo;
   int object_max_planes=32;
   int cluster_size=32,near_count=32,active_pads=8,cull_k=48,cull_min=0;
@@ -31,12 +32,16 @@ struct HandPipelineOptions {
 };
 HandPipelineOptions load_hand_pipeline_options(const std::filesystem::path& task,
     const std::string& variant="fast",bool mesh_object=false);
+HandPipelineOptions hand_pipeline_options(const umr::Value& task,
+    const std::string& variant="fast",bool mesh_object=false);
 struct HandPipelineResult {
   Eigen::MatrixXd q,q_raw,q_init;
   HandAnchors anchors;
   std::vector<DexterousHandFrameResult> raw_frames,polished_frames;
   double preparation_seconds=0,solve_seconds=0,filter_seconds=0,polish_seconds=0;
   double surface_seconds=0;
+  double initialization_seconds=0,prior_solve_seconds=0;
+  std::optional<double> solve_seconds_last_round;
   std::optional<HandSurfacePolishResult> surface_result;
   std::vector<std::optional<HandCavitySolid>> metric_solids;
   std::optional<InteractionMeshResult> keypoint_result;
@@ -55,7 +60,7 @@ HandPipelineResult run_hand_pipeline(const HandRobotSpec&,
     const Eigen::MatrixXd* warm_prior=nullptr);
 HandPipelineResult run_hand_keypoints(const HandRobotSpec&,const NativeHumanHandInput&,
  const HandContactSourceInput&,const InteractionMeshSettings& = {},
- const HandContactPipeline& = {});
+ const HandContactPipeline& = {},int object_max_planes=32);
 // A surface method's reusable keypoint initialization, including the collision
 // solid selected by that method. Kept separate from the standalone method.
 HandPipelineResult run_hand_keypoint_prior(const HandRobotSpec&,const NativeHumanHandInput&,
