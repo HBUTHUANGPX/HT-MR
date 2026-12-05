@@ -19,7 +19,7 @@
 | `scripts/data/hoi/humoto_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/100style_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/100style_to_soma.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/bones_seed_splits.py` | `native/emr/data/ (to be added)` | missing |
+| `scripts/data/locomotion/bones_seed_splits.py` | `emr-native data build-dataset` → `umr-native build-dataset` | native workflow forwarding added; dataset-specific schema parity pending |
 | `scripts/data/locomotion/bones_seed_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/bones_seed_to_soma.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/bvh_io.py` | `native/emr/data/ (to be added)` | missing |
