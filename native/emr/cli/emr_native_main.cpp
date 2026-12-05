@@ -17,6 +17,7 @@
 
 #ifdef HTMR_ENABLE_EMR_EVAL
 #include "../eval/locomotion.hpp"
+#include "../eval/hoi_cli.hpp"
 #include "../eval/compare_dexterous.hpp"
 #include "../eval/certified_geometry.hpp"
 #endif
@@ -125,6 +126,7 @@ int main(int argc, char** argv) {
   const std::string group = argv[1], command = argv[2];
 #ifdef HTMR_ENABLE_EMR_EVAL
   if (group == "tools" && command == "check-certified-geometry") return htmr::emr::certified_geometry_main(argc-2, argv+2);
+  if (group == "eval" && command == "hoi") return htmr::emr::hoi_eval_main(argc-2, argv+2);
   if (group == "eval" && command == "locomotion") return htmr::emr::locomotion_eval_main(argc-2, argv+2);
   if (group == "eval" && (command == "compare-dexterous" || command == "compare_dexterous_runs")) return htmr::emr::compare_dexterous_main(argc-2, argv+2);
 #endif
@@ -155,8 +157,6 @@ int main(int argc, char** argv) {
     for (int i=3;i<argc;++i) translated.emplace_back(argv[i]);
     return run_umr_args(translated, argv[0]);
   }
-  if (group == "eval" && command == "hoi")
-    return run_runner(sibling_runner(argv[0], "htmr-emr-eval"), argc, argv, 2);
   if (group == "eval" || group == "visualize" || group == "setup" || group == "data") {
     std::cerr << "emr-native: " << group << ' ' << command << " requires its native workflow target; no Python fallback is available\n";
     return 2;

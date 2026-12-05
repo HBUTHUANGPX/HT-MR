@@ -244,7 +244,6 @@ HandAnchors episode_anchors(const HandPairInput &scene,
   metadata.set("force_unit",Json::string("N"));
   metadata.set("smooth_window",integer(pipeline.smooth_window));
   metadata.set("postprocess",cleanup_metadata(clean));
-  metadata.set("source_kind",Json::string("proximity"));
   if (active.any()) {
     Eigen::MatrixXd weights(raw.size(),18), forces(raw.size(),18);
     for (size_t t = 0; t < raw.size(); ++t) for (int r = 0; r < 18; ++r) {
@@ -279,6 +278,7 @@ HandAnchors episode_anchors(const HandPairInput &scene,
     }
     metadata.set("balance",std::move(report));
   }
+  metadata.set("source_kind",Json::string("proximity"));
   reconstruct(balanced.anchors);
   if (pipeline.episode_metadata) reconstruct(balanced.anchors);
   return std::move(balanced.anchors);

@@ -27,9 +27,9 @@
 | `scripts/data/locomotion/lafan1_to_soma.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/noisy_inputs.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/roots.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/eval/compare_dexterous_runs.py` | `native/emr/eval/compare_dexterous.cpp` | in-process aggregation, subsets, target consistency, feasible-box checks and independent Eq. 1/solver objective replay; Step 2A evidence below |
-| `scripts/eval/hoi.py` | `emr-native eval hoi` → `htmr-emr-eval` | native q comparison entry implemented; object/multi-stage metric parity pending |
-| `scripts/eval/locomotion.py` | `native/emr/eval/{robot_model,locomotion,locomotion_cli}.cpp` | in-process MuJoCo evaluation and collision-only geometry, SMPL-X/SOMA source reconstruction, shared result format, all summary/literature metrics and reports; Step 2A evidence below |
+| `scripts/eval/compare_dexterous_runs.py` | `native/emr/eval/compare_dexterous.cpp` | in-process aggregation, subsets, target consistency, feasible-box checks and independent Eq. 1/solver objective replay; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
+| `scripts/eval/hoi.py` | `native/emr/eval/hoi_{cli,metrics,geometry,reports,io}.cpp` | in-process eight-group evaluation, MuJoCo hull sampling, part SDF/cavity/hand-pocket geometry, floating references, gates, cache, groups/tags and workers implemented; Step 2B evidence below |
+| `scripts/eval/locomotion.py` | `native/emr/eval/{robot_model,locomotion,locomotion_cli}.cpp` | in-process MuJoCo evaluation and collision-only geometry, SMPL-X/SOMA source reconstruction, shared result format, all summary/literature metrics and reports; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
 | `scripts/retarget/dexterous.py` | `native/emr/dexterous/retarget_cli.cpp` + shared static CLI library | in-process standard/legacy CLI, manifests, multi-method/bimanual outputs, resume and worker claims implemented; short synthetic CLI comparisons in `docs/evidence/batch1b-dexterous-parity.json`; all tested NPZ keys/shapes/dtypes match; runtime/source fingerprint differences are recorded separately |
 | `scripts/retarget/hoi.py` | `native/emr/hoi/retarget_cli.cpp` | in-process hand_first/decoupled, clip expansion, environment paths and finite worker batching implemented; short same-argument comparisons in `docs/evidence/batch1a-locomotion-hoi-parity.json` |
 | `scripts/retarget/locomotion.py` | `native/emr/locomotion/retarget_cli.cpp` | in-process CLI; short same-argument numeric/schema comparison in `docs/evidence/batch1a-locomotion-hoi-parity.json`; runtime JSON string width differs |
@@ -40,7 +40,7 @@
 | `scripts/setup/fit_collision_spheres.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fit_floor_points.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fit_thumb_map.py` | `native/emr/setup/ (to be added)` | missing |
-| `scripts/tools/check_certified_geometry.py` | `native/emr/eval/certified_geometry.cpp` | uncached exact/certified extraction and scoring, conservative bounds with exact fallback, directory/cache/run comparison; Step 2A evidence below |
+| `scripts/tools/check_certified_geometry.py` | `native/emr/eval/certified_geometry.cpp` | uncached exact/certified extraction and scoring, conservative bounds with exact fallback, directory/cache/run comparison; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
 | `scripts/visualize/dexterous.py` | `emr-native visualize dexterous` → `umr-native view` | native view/ffmpeg adapter implemented; EMR schema parity pending |
 | `scripts/visualize/dexterous_bimanual.py` | `emr-native visualize dexterous-bimanual` → `umr-native view` | native adapter implemented; EMR schema parity pending |
 | `scripts/visualize/hoi.py` | `emr-native visualize hoi` → `umr-native view` | native adapter implemented; EMR schema parity pending |
@@ -59,7 +59,7 @@ The reference package contains 102 Python modules outside its cache. The native 
 | `tasks/locomotion/*` | `native/emr/locomotion/` | native solver and CLI; Batch 1A short trajectory/schema acceptance |
 | `tasks/dexterous/*` | `native/emr/dexterous/` | native solver, preparation and batch output layer; Batch 1B short two-robot/multi-method/bimanual acceptance; licensed long-capture coverage remains open |
 | `tasks/hoi/*` | `native/emr/hoi/` | hand_first and decoupled plus standard/legacy CLI implemented; Batch 1A short acceptance |
-| `eval/*` | `native/emr/eval/` | locomotion and dexterous comparison migrated in Step 2A; HOI evaluation remains pending |
+| `eval/*` | `native/emr/eval/` | locomotion and dexterous comparison migrated in Step 2A; HOI evaluation migrated in Step 2B; acceptance is scoped to the recorded differential fixtures |
 | `vis/*` | `native/emr/vis/` | missing CPU rasterizer/video parity |
 | `datasets/*` | `native/emr/data/` | partial dataset adapters; complete conversion command parity incomplete |
 | `geometry/*`, `robots/*`, `human/*` | existing native EMR geometry/kinematics/human libraries | partial; require API/output matrix |
@@ -212,14 +212,65 @@ The end-to-end fixtures comprise a 16-frame SMPL-X trajectory and a four-frame
 GRAB hand clip with no active anchors. Separate analytical tests exercise active
 contacts, objective state and geometry boundaries. MuJoCo geometry is also
 compared against eight original-model oracles, including G1 and synthetic
-MJCF/URDF geometry. H2 geometry and licensed production captures are not covered;
-the available H2 assets lack `left_hand_link.stl`.
+MJCF/URDF geometry. That Step 2A record did not cover H2 geometry or licensed production captures;
+the assets then available lacked `left_hand_link.stl`. Step 2B adds pinned H2
+assets and short H2 evaluation coverage; licensed production captures remain
+outside the acceptance scope.
 
 Certified acceleration uses native-namespaced conservative caches and exact
 fallbacks; internal geometry-cache bytes and timings are not claimed identical
 to Python. An upper-grid query outside its covered box is rejected rather than
 reproducing the reference's nonconservative extra-cell acceptance. These scope
 limits remain part of the acceptance record, not a claim of universal parity.
+
+### Step 2B: native HOI evaluation and active-contact/H2 coverage
+
+`eval hoi` now calls the shared C++ evaluator in process. The implementation
+includes all eight metric groups, config-driven gates, original report pooling,
+per-clip caching, floating-hand references, scaled-object guards, group/tag
+reports and finite CPU-affined workers. MuJoCo evaluation hulls are sampled at
+3 mm for the body and 1.5 mm for the hands; per-part 1.5 mm SDF grids include
+cavity filling and hand-free pockets. GRAB, multipart ARCTIC and converted
+HUMOTO inputs feed native body/hand preparation. No Python interpreter is used
+by the production command.
+
+The acceptance record is
+[`batch2b-eval-hoi-parity.json`](../evidence/batch2b-eval-hoi-parity.json).
+The differential suite exercises overwrite/cache, `--no-f1`, scaled-object
+rejection/opt-in, floating references, groups/tags, workers, active dexterous
+comparison, exact/certified geometry and H2 locomotion. It compares artifact
+inventories, JSON schemas, NPZ shapes/dtypes/nonfinite masks, gate verdicts and
+Markdown structure; fresh wall-clock evaluation/extraction durations are
+validated separately rather than required to match.
+All 11 final CLI cases passed: 27,934 numeric values, maximum absolute error
+`3.2352675029959365e-7`, mean finite error `1.367016209386637e-9`, no values
+above `1e-4`, and matching schemas/gates/nonfinite masks. Active dexterous
+comparison reached `2.9802322387695312e-8`; H2 locomotion reached
+`4.226764771519953e-12`; exact/certified arrays matched exactly. The initial
+94-test regression run passed 93 tests; its sole failure was the ambiguous
+reference top-eight fixture described below. That CLI test passed on the
+recorded constructed fixture in a targeted rerun. All 94 distinct tests now
+have passing results. Two HUMOTO oracle tests cover six converted-input
+cases at `1e-7`; hull/full-SDF reference and nonzero analytical metric tests
+also passed.
+
+The short fixtures are constructed inputs, not licensed motion captures.
+The rigid fixture is a single convex object with both hands active in all four
+frames; multipart ARCTIC remains a separate case. H2+Sharpa hand-first and
+G1+Sharpa decoupled cover both methods: the original retargeter explicitly
+rejects H2 decoupled. These runs do not establish long-capture acceptance or a
+controlled same-robot method comparison. Nonzero F1/shape behavior also has
+analytical regression coverage. An earlier overlapping-shell rigid fixture
+was rejected because the original geometry's random ray retry made its anchor
+counts nondeterministic; diagnostics are retained in the evidence workspace.
+The reference also has hash-dependent selection when collision pairs tie at
+the eighth-place cutoff; native output breaks those ties alphabetically.
+Unambiguous fixtures use exact key comparisons, while the ambiguous original
+pose and its mismatches remain recorded rather than claimed identical.
+For strict rigid-H2 report comparison, the four-frame H2 posture is explicitly
+constructed using the unchanged ARCTIC solved trajectory while retaining the
+rigid object and human inputs. This is evaluator validation, not a claim that
+the substituted posture is the rigid clip solver output.
 
 1. Registry, paths, cache, and all reference configs.
 2. Unified `emr-native retarget` with locomotion, dexterous, HOI including `decoupled`.

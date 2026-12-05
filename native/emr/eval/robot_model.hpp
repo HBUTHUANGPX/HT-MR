@@ -4,6 +4,9 @@
 #include <filesystem>
 #include <map>
 #include <memory>
+#include <set>
+struct mjModel_;
+struct mjData_;
 #include <string>
 #include <utility>
 #include <vector>
@@ -48,6 +51,21 @@ public:
   // q: T x (7+n), root xyz, quaternion wxyz, joints in joint_names order.
   RobotTrajectory run(const Matrix &q);
   std::map<std::string, Matrix> zero_pose_keypoints();
+  std::map<std::string, Matrix> zero_pose_body_positions();
+  // Borrowed access: references live until this RobotModel is destroyed/moved.
+  // Mutating data/setting a pose requires exclusive use of this instance.
+  const mjModel_ &mj_model() const;
+  mjData_ &mj_data();
+  void set_qpos(const Eigen::Ref<const Eigen::VectorXd> &q);
+  const std::set<int> &evaluation_geoms() const;
+  const std::vector<int> &visual_geoms() const;
+  const std::set<int> &floor_geoms() const;
+  const std::set<std::pair<int,int>> &excluded_body_pairs() const;
+  std::array<int,2> foot_bodies() const;
+  int root_body() const;
+  std::string head_mesh_name() const;
+  std::vector<SolePoint> geometry_points(int geom) const;
+
 
 private:
   struct Impl;

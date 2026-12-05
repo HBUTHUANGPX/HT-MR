@@ -408,6 +408,15 @@ std::map<std::string, Matrix> RobotModel::zero_pose_keypoints() {
         Eigen::Map<const Eigen::Vector3d>(p.data->xpos + 3 * b).transpose();
   return out;
 }
+std::map<std::string, Matrix> RobotModel::zero_pose_body_positions() {
+  impl_->zero(impl_->base_height);
+  std::map<std::string, Matrix> out;
+  for (int b = 1; b < impl_->model().nbody; ++b) {
+    if (const char *name = mj_id2name(&impl_->model(), mjOBJ_BODY, b))
+      out[name] = Eigen::Map<const Eigen::Vector3d>(impl_->data->xpos + 3*b).transpose();
+  }
+  return out;
+}
 RobotTrajectory RobotModel::run(const Matrix &q) {
   auto &p = *impl_;
   const auto &m = p.model();
@@ -483,5 +492,28 @@ RobotTrajectory RobotModel::run(const Matrix &q) {
     record(out.bench, bench_seen);
   }
   return out;
+}
+
+const mjModel_ &RobotModel::mj_model() const { return impl_->model(); }
+mjData_ &RobotModel::mj_data() { return *impl_->data; }
+void RobotModel::set_qpos(const Eigen::Ref<const Eigen::VectorXd> &q) {
+  if (q.size() != 7 + Eigen::Index(joint_names.size()) || !q.allFinite())
+    throw std::invalid_argument("invalid evaluation pose");
+  impl_->set_qpos(q);
+}
+const std::set<int> &RobotModel::evaluation_geoms() const { return impl_->eval_geoms; }
+const std::vector<int> &RobotModel::visual_geoms() const { return impl_->evaluator.visual_geoms(); }
+const std::set<int> &RobotModel::floor_geoms() const { return impl_->floor; }
+const std::set<std::pair<int,int>> &RobotModel::excluded_body_pairs() const { return impl_->excluded; }
+std::array<int,2> RobotModel::foot_bodies() const { return impl_->feet; }
+int RobotModel::root_body() const { return impl_->root; }
+std::string RobotModel::head_mesh_name() const {
+  auto ev = impl_->config.find("evaluation");
+  return ev ? option(*ev, "head_mesh", "head_link") : "head_link";
+}
+std::vector<SolePoint> RobotModel::geometry_points(int geom) const {
+  if (geom < 0 || geom >= impl_->model().ngeom)
+    throw std::invalid_argument("invalid evaluation geom");
+  return geom_points(impl_->model(), geom);
 }
 } // namespace htmr::emr::eval
