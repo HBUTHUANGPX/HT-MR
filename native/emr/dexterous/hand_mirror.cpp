@@ -45,6 +45,6 @@ NativeHumanHandInput mirror_hand_scene(const NativeHumanHandInput& input){
  out.motion.meta.set("mirrored",umr::Value::string("x"));return out;
 }
 HandContactSourceInput mirror_hand_contacts(const HandContactSourceInput& input){
- auto out=input;for(auto&body:out.bodies){for(auto&p:body.mesh.vertices)p=reflect(p);for(auto&f:body.mesh.faces)std::swap(f[0],f[2]);for(auto&pose:body.poses){pose.block<3,3>(0,0)=product(product(world(),pose.block<3,3>(0,0)),world());pose.block<3,1>(0,3)=reflect(pose.block<3,1>(0,3));}}return out;
+ auto out=input;for(auto&body:out.bodies){for(auto&p:body.mesh.vertices)p=reflect(p);for(auto&part:body.convex_parts)for(auto&p:part)p=reflect(p);for(auto&f:body.mesh.faces)std::swap(f[0],f[2]);for(auto&pose:body.poses){pose.block<3,3>(0,0)=product(product(world(),pose.block<3,3>(0,0)),world());pose.block<3,1>(0,3)=reflect(pose.block<3,1>(0,3));}}return out;
 }
 }

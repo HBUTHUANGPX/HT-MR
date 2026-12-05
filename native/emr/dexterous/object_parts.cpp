@@ -175,10 +175,11 @@ std::vector<DexterousHandFrame> prepare_hand_object_parts(const std::vector<Hand
  std::vector<HandObjectConvexBody>convex;convex.reserve(bodies.size());
  // Validate every body and temporal input before entering the external native
  // decomposer; errors must not partially run expensive decompositions.
- for(const auto&body:bodies){convex.push_back({{},body.poses});if(body.mesh.vertices.size()<4||body.mesh.faces.empty())throw std::invalid_argument("object mesh requires vertices and triangular faces");for(const V&p:body.mesh.vertices)if(!p.allFinite())throw std::invalid_argument("nonfinite object mesh vertex");for(const auto&face:body.mesh.faces)for(int j:face)if(j<0||size_t(j)>=body.mesh.vertices.size())throw std::invalid_argument("object mesh face index");}
+ for(const auto&body:bodies){convex.push_back({body.convex_parts,body.poses});if(body.mesh.vertices.size()<4||body.mesh.faces.empty())throw std::invalid_argument("object mesh requires vertices and triangular faces");for(const V&p:body.mesh.vertices)if(!p.allFinite())throw std::invalid_argument("nonfinite object mesh vertex");for(const auto&face:body.mesh.faces)for(int j:face)if(j<0||size_t(j)>=body.mesh.vertices.size())throw std::invalid_argument("object mesh face index");}
  validate(convex,T,human,o);
  if(!(o.decomposition.threshold>0)||!std::isfinite(o.decomposition.threshold)||o.decomposition.resolution<=0||o.decomposition.mcts_iterations<=0)throw std::invalid_argument("invalid object CoACD options");
  for(size_t b=0;b<bodies.size();++b){
+  if(!convex[b].parts.empty())continue;
   umr::ConvexMesh mesh;for(const V&p:bodies[b].mesh.vertices)mesh.vertices.push_back({p[0],p[1],p[2]});for(const auto&f:bodies[b].mesh.faces)mesh.faces.push_back({f[0],f[1],f[2]});
   const auto parts=umr::decompose_coacd(mesh,o.decomposition);if(parts.empty())throw std::runtime_error("CoACD returned no object parts");
   for(const auto&part:parts){HandPoints v;for(const auto&p:part.vertices)v.emplace_back(p[0],p[1],p[2]);convex[b].parts.push_back(std::move(v));}

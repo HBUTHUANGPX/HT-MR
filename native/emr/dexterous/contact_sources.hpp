@@ -6,6 +6,9 @@ struct HandObjectBody {
   // Empty: mesh already world-fixed. Otherwise exactly one body-to-world per
   // frame.
   std::vector<Eigen::Matrix4d> poses;
+  // Optional caller-supplied convex decomposition in this body's local frame.
+  // Raw mesh remains the contact/surface source; these parts bypass CoACD.
+  std::vector<HandPoints> convex_parts;
 };
 struct HandProximityResult {
   Eigen::MatrixXd signed_distance, weights;

@@ -50,6 +50,8 @@ struct HandProductionGeometry {
 };
 HandRobotSpec load_hand_robot_spec(const std::filesystem::path &json,
                                    const std::filesystem::path &assets);
+// Same OBJ/STL loading and vertex merging as the production robot meshes.
+HandMesh load_hand_mesh(const std::filesystem::path &);
 std::vector<int> hand_voxel_indices(const HandPoints &, double spacing);
 HandSamples hand_sample_surface(const HandMesh &, int count, int seed);
 HandSamples hand_sample_union(const std::vector<HandMesh> &, double spacing,

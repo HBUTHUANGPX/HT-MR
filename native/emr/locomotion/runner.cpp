@@ -46,7 +46,8 @@ bool matches_bundled_profile(const RunnerOptions& options,V config,const V& robo
 }
 #endif
 }
-LocomotionRunner::LocomotionRunner(RunnerOptions options):options_(std::move(options)){
+LocomotionRunner::LocomotionRunner(RunnerOptions options):LocomotionRunner(std::move(options),ConfigValue{}){}
+LocomotionRunner::LocomotionRunner(RunnerOptions options,ConfigValue normalized):options_(std::move(options)){
  namespace fs=std::filesystem;
  if(options_.repository_root.empty())options_.repository_root=fs::current_path();
  options_.repository_root=fs::absolute(options_.repository_root).lexically_normal();
@@ -59,7 +60,7 @@ LocomotionRunner::LocomotionRunner(RunnerOptions options):options_(std::move(opt
  robot_config_=read_json(robot_path);robot_config_path_=display_path(robot_path,options_.config_root);
  options_.robot=field(robot_config_,"name").text;
  if(options_.config.empty())options_.config=fs::path("locomotion")/(options_.human_model+"_to_"+options_.robot+".json");
- config_=load_locomotion_config(options_.config,options_.config_root);
+ config_=normalized.kind==V::Kind::Null?load_locomotion_config(options_.config,options_.config_root):std::move(normalized);
  if(field(config_,"human_model").text!=options_.human_model)throw std::invalid_argument("locomotion config and motion human models differ");
  if(field(config_,"robot").text!=options_.robot)throw std::invalid_argument("locomotion config and robot differ");
  if(options_.spheres){if(!field(robot_config_,"collision_spheres").find(*options_.spheres))throw std::invalid_argument("unknown collision sphere set: "+*options_.spheres);robot_config_.set("default_spheres",V::string(*options_.spheres));}

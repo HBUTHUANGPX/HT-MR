@@ -28,8 +28,10 @@ int main(int argc,char**argv){try{
   std::vector<HandObjectBody> bodies(B);std::vector<std::vector<HandPoints>> original_parts(B);
   for(unsigned b=0;b<B;++b){auto&body=bodies[b];body.mesh.vertices=points(f);body.mesh.faces.resize(count(f));for(auto&face:body.mesh.faces)for(auto&j:face)j=read<int32_t>(f);body.poses.resize(count(f));for(auto&p:body.poses)for(int row=0;row<4;++row)for(int col=0;col<4;++col)p(row,col)=read<double>(f);original_parts[b].resize(count(f));for(auto&part:original_parts[b])part=points(f);}
   HandObjectPartsOptions o;o.max_planes=H;o.near_hand_m=near<0?std::nullopt:std::optional<double>(near);o.decomposition.preprocess_mode=2;
-  std::vector<HandObjectConvexBody> convex(B);for(unsigned b=0;b<B;++b)convex[b]={original_parts[b],bodies[b].poses};
-  HandObjectPartsTrace trace;auto frames=direct?prepare_hand_convex_parts(convex,T,human,o,&trace):prepare_hand_object_parts(bodies,T,human,o,&trace);
+  // Supplied parts must replace decomposition of a different raw mesh while
+  // retaining the original convex fixture's exact planes, poses and masks.
+  if(direct)for(unsigned b=0;b<B;++b){bodies[b].convex_parts=original_parts[b];bodies[b].mesh.vertices={{0,0,0},{1,0,0},{0,1,0},{0,0,1}};bodies[b].mesh.faces={{0,2,1},{0,1,3},{0,3,2},{1,2,3}};}
+  HandObjectPartsTrace trace;auto frames=prepare_hand_object_parts(bodies,T,human,o,&trace);
   shape(frames.size()==T&&trace.decomposed_vertices.size()==B);
   for(unsigned b=0;b<B;++b){shape(trace.decomposed_vertices[b].size()==original_parts[b].size());for(size_t p=0;p<original_parts[b].size();++p){shape(trace.decomposed_vertices[b][p].size()==original_parts[b][p].size());for(size_t v=0;v<original_parts[b][p].size();++v)for(int j=0;j<3;++j)same(trace.decomposed_vertices[b][p][v][j],original_parts[b][p][v][j],"CoACD vertex");}}
   unsigned P=count(f);shape(trace.reduced.size()==P);

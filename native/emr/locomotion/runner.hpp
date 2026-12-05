@@ -14,6 +14,8 @@ struct RunnerOptions {
 class LocomotionRunner {
 public:
  explicit LocomotionRunner(RunnerOptions);
+ // Accept the normalized task configuration used by HOI's body-only solve.
+ LocomotionRunner(RunnerOptions,ConfigValue normalized_config);
  const RobotKinematics& robot() const {return robot_;}
  const ConfigValue& config() const {return config_;}
  const ConfigValue& robot_config() const {return robot_config_;}

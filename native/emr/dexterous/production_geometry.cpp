@@ -221,6 +221,7 @@ std::vector<DexterousHandPlane> hull(const HandPoints &p) {
   return out;
 }
 } // namespace
+HandMesh load_hand_mesh(const std::filesystem::path &path) { return read_mesh(path); }
 HandRobotSpec load_hand_robot_spec(const std::filesystem::path &json,
                                    const std::filesystem::path &assets) {
   auto j = umr::parse_json(contents(json));
