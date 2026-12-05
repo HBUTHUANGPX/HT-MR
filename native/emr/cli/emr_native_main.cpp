@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <algorithm>
 #include <fstream>
 #include <unistd.h>
 #include <sys/wait.h>
@@ -58,11 +59,12 @@ std::filesystem::path sibling_runner(const char* argv0, const std::string& name)
   std::error_code ec;
   auto p = std::filesystem::absolute(argv0, ec);
   if (!ec) {
-    const std::array<std::filesystem::path, 4> candidates = {
+    const std::array<std::filesystem::path, 5> candidates = {
       p.parent_path() / name,
       p.parent_path() / "locomotion" / name,
       p.parent_path() / "dexterous" / name,
-      p.parent_path() / "hoi" / name};
+      p.parent_path() / "hoi" / name,
+      p.parent_path().parent_path() / name};
     for (const auto& candidate : candidates)
       if (std::filesystem::exists(candidate, ec)) return candidate;
   }
@@ -81,6 +83,22 @@ int run_runner(const std::filesystem::path& runner, int argc, char** argv, int f
   std::cerr << "emr-native: cannot execute " << runner << ": " << strerror(errno) << '\n';
   return 127;
 }
+
+int run_view(int argc, char** argv, const char* argv0) {
+  if (argc < 4 || std::string(argv[3]) != "--root") {
+    std::cerr << "emr-native visualize: --root ROOT is required; remaining options use the native view schema\n";
+    return 2;
+  }
+  const auto runner = sibling_runner(argv0, "umr-native");
+  std::vector<std::string> args{runner.string(), "view"};
+  for (int i = 3; i < argc; ++i) args.emplace_back(argv[i]);
+  std::vector<char*> raw;
+  for (auto& arg : args) raw.push_back(arg.data());
+  raw.push_back(nullptr);
+  execv(raw[0], raw.data());
+  std::cerr << "emr-native: cannot execute native view runner: " << strerror(errno) << '\n';
+  return 127;
+}
 }
 
 int main(int argc, char** argv) {
@@ -91,6 +109,13 @@ int main(int argc, char** argv) {
   if (argc < 3) { usage(std::cerr); return 2; }
   const std::string group = argv[1], command = argv[2];
   if (group == "tools" && command == "check-certified-geometry") return check_geometry(argc, argv);
+  if (group == "visualize") {
+    const std::array<std::string, 5> commands = {"locomotion", "dexterous", "dexterous-bimanual", "hoi", "hoi-compare"};
+    if (std::find(commands.begin(), commands.end(), command) == commands.end()) {
+      std::cerr << "emr-native: unknown visualize command: " << command << '\n'; return 2;
+    }
+    return run_view(argc, argv, argv[0]);
+  }
   if (group == "eval" || group == "visualize" || group == "setup" || group == "data") {
     std::cerr << "emr-native: " << group << ' ' << command << " requires its native workflow target; no Python fallback is available\n";
     return 2;
