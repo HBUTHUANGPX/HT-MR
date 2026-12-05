@@ -34,12 +34,12 @@
 | `scripts/retarget/hoi.py` | `native/emr/hoi/retarget_cli.cpp` | in-process hand_first/decoupled, clip expansion, environment paths and finite worker batching implemented; short same-argument comparisons in `docs/evidence/batch1a-locomotion-hoi-parity.json` |
 | `scripts/retarget/locomotion.py` | `native/emr/locomotion/retarget_cli.cpp` | in-process CLI; short same-argument numeric/schema comparison in `docs/evidence/batch1a-locomotion-hoi-parity.json`; runtime JSON string width differs |
 | `scripts/setup/build_hoi_robot.py` | `native/emr/setup/build_hoi.cpp` | in-process body-sphere reuse, stock-hand refit, palm slab grouping and composed collision pairs; Step 4A evidence below |
-| `scripts/setup/derive_dex5.py` | `native/emr/setup/ (to be added)` | missing |
-| `scripts/setup/fetch_assets.py` | `emr-native setup fetch-assets --check` | bounded native config/asset check implemented; download parity pending |
+| `scripts/setup/derive_dex5.py` | `native/emr/setup/derive_dex5.cpp` | completed: in-process Qhull and Manifold derivation; Step 4B evidence and STL topology boundary below |
+| `scripts/setup/fetch_assets.py` | `native/emr/setup/fetch_assets.cpp` | completed: native links/checks and pinned git retrieval; offline differential validation, online retrieval not exercised |
 | `scripts/setup/fit_collision_capsules.py` | `native/emr/setup/capsules.cpp` | in-process PCA/Nelder–Mead capsule fitting, two-means splits and sampled MuJoCo pair checks; Step 4A evidence below |
 | `scripts/setup/fit_collision_spheres.py` | `native/emr/setup/spheres.cpp` | in-process greedy sphere coverage, evaluation/collision geometry, sole supports and named config writes; Step 4A evidence below |
 | `scripts/setup/fit_floor_points.py` | `native/emr/setup/floor.cpp` | in-process render-geometry directional support selection; Step 4A evidence below |
-| `scripts/setup/fit_thumb_map.py` | `native/emr/setup/ (to be added)` | missing |
+| `scripts/setup/fit_thumb_map.py` | `native/emr/setup/fit_thumb_map.cpp`, `dexterous/bench_thumb.cpp` | completed: GRAB selection, bounded Eq. 8 targets, ridge fit, heldout and synthetic fitting; Step 4B evidence below |
 | `scripts/tools/check_certified_geometry.py` | `native/emr/eval/certified_geometry.cpp` | uncached exact/certified extraction and scoring, conservative bounds with exact fallback, directory/cache/run comparison; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
 | `scripts/visualize/dexterous.py` | `native/emr/vis/dexterous_cli.cpp` | in-process episode/anchors/multi-method panels, metadata, skip, bounded jobs and concat; Step 3B short differential evidence below |
 | `scripts/visualize/dexterous_bimanual.py` | `native/emr/vis/dexterous_cli.cpp` | in-process world-space left reflection, face winding, two-hand panels, jobs and concat; Step 3B evidence below |
@@ -63,7 +63,7 @@ The reference package contains 102 Python modules outside its cache. The native 
 | `vis/*` | `native/emr/vis/` | CPU render/robot/video implemented; locomotion and HOI CLIs migrated in Step 3A; all five visualization CLIs migrated in Steps 3A/3B; differential acceptance is limited to the recorded synthetic fixtures |
 | `datasets/*` | `native/emr/data/` | partial dataset adapters; complete conversion command parity incomplete |
 | `geometry/*`, `robots/*`, `human/*` | existing native EMR geometry/kinematics/human libraries | partial; require API/output matrix |
-| `prep.py`, `setup/*` | `native/emr/setup/` | four MuJoCo collision/build setup commands migrated in Step 4A; prep, derive-dex5, thumb-map and asset downloading remain separate work |
+| `prep.py`, `setup/*` | `native/emr/setup/` | all seven setup commands implemented in-process in Steps 4A/4B; prep remains separate work |
 
 ## Package module inventory
 
@@ -411,3 +411,54 @@ explicitly in the Step 4A evidence.
 
 Final Step 4A parallel regression: **130/130 passed**, no test retries within
 the final run (246.66 seconds); focused post-repair setup/render suite: 20/20.
+
+
+## Step 4B — remaining setup workflows
+
+All seven `setup` commands now enter the native setup library in-process,
+including hyphen/underscore aliases. The remaining three implementations are
+`fetch_assets.cpp`, `derive_dex5.cpp`, and `fit_thumb_map.cpp`; the thumb fitting
+API lives in `dexterous/bench_thumb.cpp`. No production Python interpreter or
+external EMR wrapper is used. Fetching upstream sources invokes native git.
+
+The local reference is authoritative: missing sources with `--no-download`
+are skipped with status 0; `--check` rejects missing or modified SHARPA URDFs
+with status 1. Local links preserve source provenance files rather than
+inventing new ones. Both upstream commit pins match the reference source.
+The offline differential cases cover links, force replacement, checksum
+failure, missing assets, repeated sources and partial groups. Network download
+code is implemented but live GitHub retrieval was not part of this validation.
+
+Dex5 derivation uses Qhull and Manifold 3.5.5, including deterministic surface
+sampling, y-axis palm slabs/padding, right fingertip caps and both tip frames.
+URDF and provenance content match the reference; exported triangle surfaces
+match after cyclic vertex alignment. A reference limitation is retained:
+pre-export Manifold palms are watertight, but welding the exported float32 STL
+can create coincident non-manifold edges in both implementations. There are
+no boundary edges in the palm comparison; contact caps are intentionally open.
+This is not a claim that all reimported STL files are watertight.
+
+Thumb fitting covers GRAB selection/exclusions, templates, heldout clips,
+bounded per-frame Eq. 8 targets, ridge/intercept fitting, JSON/NPZ export and
+the synthetic default. It uses the packaged SciPy LP64 SVD and NumPy ILP64
+BLAS as native libraries, with NumPy-compatible GEMV layout, small-vector
+reduction and the existing SVML power kernel; no Python execution is involved. Synthetic cache
+keys intentionally use the native source/geometry identity, and elapsed times
+are measured independently. The two frozen varied-hand fixtures exercise
+rank-12 features and enforce an unchanged 5e-6 coefficient tolerance.
+
+Detailed measured results, commands, thresholds and validation boundaries:
+`docs/evidence/batch4b-setup-remaining-parity.json`. Tests use isolated outputs
+and caches. The 21 pre-existing Python test helpers are preserved unchanged;
+this step adds no tracked Python files.
+
+Final official CLI differential: maximum coefficient error **3.71e-8**,
+maximum angle-statistic error **2.86e-7 degrees** across both robots,
+three templates, heldout/export controls and synthetic default fitting.
+The rank-12 varied SHARPA coefficients differ by at most **1.14e-11**;
+Dex5 differs by at most **8.42e-13**. Acceptance gates remain 5e-6 for
+coefficients and 1e-4 degrees for angle statistics. This numerical validation
+uses this host's AVX512 NumPy profile; scalar fallback accuracy was not compared.
+
+Final Step 4B regression: **374/374 `emr.*` tests passed**, including 15 new
+tests and 359 existing tests, in 652.83 seconds at `ctest -j4`, without retries.

@@ -1,0 +1,1913 @@
+{
+  "schema": "emr_setup_remaining_parity_v1",
+  "base_commit": "33c67ebcaebeb9b865ee82bf2074e06ef779b626",
+  "status": "passed_with_documented_validation_boundaries",
+  "fetch_assets": {
+    "cases": [
+      {
+        "case": "skip",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  no local copy found; skipped (--no-download)\n[unitree_ros]\n  no local copy found; skipped (--no-download)\n",
+          "tree": {},
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  no local copy found; skipped (--no-download)\n[unitree_ros]\n  no local copy found; skipped (--no-download)\n",
+          "tree": {},
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "missing",
+        "match": true,
+        "python": {
+          "exit": 1,
+          "stdout": "[sharpa_wave]\n  no local copy found; skipped (--no-download)\n[unitree_ros]\n  no local copy found; skipped (--no-download)\n  missing robots/sharpa_wave/right_sharpa_wave.urdf\n",
+          "tree": {},
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 1,
+          "stdout": "[sharpa_wave]\n  no local copy found; skipped (--no-download)\n[unitree_ros]\n  no local copy found; skipped (--no-download)\n  missing robots/sharpa_wave/right_sharpa_wave.urdf\n",
+          "tree": {},
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "unitree-check-gating",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[unitree_ros]\n  no local copy found; skipped (--no-download)\n",
+          "tree": {},
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[unitree_ros]\n  no local copy found; skipped (--no-download)\n",
+          "tree": {},
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "bad-hash",
+        "match": true,
+        "python": {
+          "exit": 1,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n  robots/sharpa_wave/right_sharpa_wave.urdf: CHECKSUM MISMATCH\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 1,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n  robots/sharpa_wave/right_sharpa_wave.urdf: CHECKSUM MISMATCH\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "real-hash",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../../../../../batch2b-eval-parity/assets/robots/sharpa_wave\n  robots/sharpa_wave/right_sharpa_wave.urdf: ok\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../../../../../batch2b-eval-parity/assets/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../../../../../batch2b-eval-parity/assets/robots/sharpa_wave\n  robots/sharpa_wave/right_sharpa_wave.urdf: ok\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../../../../../batch2b-eval-parity/assets/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "parser",
+        "match": true,
+        "python": {
+          "exit": 2,
+          "stdout": "",
+          "tree": {},
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 2,
+          "stdout": "",
+          "tree": {},
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "existing-keep",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  keep output/robots/sharpa_wave (exists; --force replaces it)\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../previous"
+            }
+          },
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  keep output/robots/sharpa_wave (exists; --force replaces it)\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../previous"
+            }
+          },
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "existing-force",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "broken-keep",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  keep output/robots/sharpa_wave (exists; --force replaces it)\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "missing"
+            }
+          },
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  keep output/robots/sharpa_wave (exists; --force replaces it)\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "missing"
+            }
+          },
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "broken-force",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "directory-force",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "plain-source",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true,
+          "no_source_generated": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[sharpa_wave]\n  link robots/sharpa_wave -> ../../source/robots/sharpa_wave\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/sharpa_wave": {
+              "link": "../../source/robots/sharpa_wave"
+            }
+          },
+          "source_preserved": true,
+          "no_source_generated": true
+        }
+      },
+      {
+        "case": "repeated-sources",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[unitree_ros]\n  link robots/unitree_g1 -> ../../upstream/robots/g1_description\n  link robots/unitree_h2 -> ../../upstream/robots/h2_description\n  link robots/unitree_dex5 -> ../../upstream/robots/dexterous_hand_description/dex5_1\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/unitree_dex5": {
+              "link": "../../upstream/robots/dexterous_hand_description/dex5_1"
+            },
+            "robots/unitree_g1": {
+              "link": "../../upstream/robots/g1_description"
+            },
+            "robots/unitree_h2": {
+              "link": "../../upstream/robots/h2_description"
+            }
+          },
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[unitree_ros]\n  link robots/unitree_g1 -> ../../upstream/robots/g1_description\n  link robots/unitree_h2 -> ../../upstream/robots/h2_description\n  link robots/unitree_dex5 -> ../../upstream/robots/dexterous_hand_description/dex5_1\n",
+          "tree": {
+            "robots": {
+              "directory": true
+            },
+            "robots/unitree_dex5": {
+              "link": "../../upstream/robots/dexterous_hand_description/dex5_1"
+            },
+            "robots/unitree_g1": {
+              "link": "../../upstream/robots/g1_description"
+            },
+            "robots/unitree_h2": {
+              "link": "../../upstream/robots/h2_description"
+            }
+          },
+          "source_preserved": true
+        }
+      },
+      {
+        "case": "partial-group",
+        "match": true,
+        "python": {
+          "exit": 0,
+          "stdout": "[unitree_ros]\n  no local copy found; skipped (--no-download)\n",
+          "tree": {},
+          "source_preserved": true
+        },
+        "native": {
+          "exit": 0,
+          "stdout": "[unitree_ros]\n  no local copy found; skipped (--no-download)\n",
+          "tree": {},
+          "source_preserved": true
+        }
+      }
+    ],
+    "manifest": {
+      "native": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+      "native_sha256": "f95f10d8bef24cb54bc43f36dadfc0f217bae9ce8ff25d20a84ca972fd58005d",
+      "python": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+      "pythonpath": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1a-cli-parity/python-startup:/home/ubuntu/HPX_LOCO_2/htmr-reference-emr",
+      "reference": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/setup/fetch_assets.py",
+      "real_assets": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2b-eval-parity/assets"
+    },
+    "network_download_exercised": false,
+    "reference_pins": {
+      "sharpa_wave": "0d19cac602f46456b819e4b6a2c09a74982c9a3e",
+      "unitree_ros": "38a9b00ecbff0b70e85a7627eb9c65db9a2341f7"
+    },
+    "source_note": "Local links expose existing SOURCE.txt without creating or mutating it, matching the original."
+  },
+  "derive_dex5": {
+    "artifacts": {
+      "exit_code": 0,
+      "source_header_exact": true,
+      "hands": {
+        "right": {
+          "metadata_exact": true,
+          "urdf_bytes_exact": true,
+          "symlink_exact": true,
+          "meshes": [
+            {
+              "name": "Link_11R.stl",
+              "faces": 270,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_12R.stl",
+              "faces": 486,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_13R.stl",
+              "faces": 880,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_14R.stl",
+              "faces": 2036,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_21R.stl",
+              "faces": 132,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_22R.stl",
+              "faces": 886,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_23R.stl",
+              "faces": 664,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_24R.stl",
+              "faces": 2384,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_31R.stl",
+              "faces": 132,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_32R.stl",
+              "faces": 888,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_33R.stl",
+              "faces": 664,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_34R.stl",
+              "faces": 2384,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_41R.stl",
+              "faces": 132,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_42R.stl",
+              "faces": 888,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_43R.stl",
+              "faces": 664,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_44R.stl",
+              "faces": 2384,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_51R.stl",
+              "faces": 132,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_52R.stl",
+              "faces": 884,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_53R.stl",
+              "faces": 664,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_54R.stl",
+              "faces": 2384,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "base_link00.stl",
+              "faces": 19978,
+              "triangles_exact": false,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [
+                7581,
+                19854
+              ],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "index_cap_R.stl",
+              "faces": 507,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "middle_cap_R.stl",
+              "faces": 507,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "pinky_cap_R.stl",
+              "faces": 507,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "ring_cap_R.stl",
+              "faces": 507,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "thumb_cap_R.stl",
+              "faces": 427,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            }
+          ],
+          "palm_watertight_after_stl_vertex_merge": {
+            "python": false,
+            "official": false
+          }
+        },
+        "left": {
+          "metadata_exact": true,
+          "urdf_bytes_exact": true,
+          "symlink_exact": true,
+          "meshes": [
+            {
+              "name": "Link_11L.stl",
+              "faces": 342,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_12L.stl",
+              "faces": 484,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_13L.stl",
+              "faces": 834,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_14L.stl",
+              "faces": 2036,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_21L.stl",
+              "faces": 132,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_22L.stl",
+              "faces": 886,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_23L.stl",
+              "faces": 664,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_24L.stl",
+              "faces": 2384,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_31L.stl",
+              "faces": 132,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_32L.stl",
+              "faces": 888,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_33L.stl",
+              "faces": 664,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_34L.stl",
+              "faces": 2384,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_41L.stl",
+              "faces": 132,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_42L.stl",
+              "faces": 888,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_43L.stl",
+              "faces": 664,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_44L.stl",
+              "faces": 2384,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_51L.stl",
+              "faces": 132,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_52L.stl",
+              "faces": 884,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_53L.stl",
+              "faces": 664,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "Link_54L.stl",
+              "faces": 2384,
+              "triangles_exact": true,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            },
+            {
+              "name": "base_link00L.stl",
+              "faces": 21588,
+              "triangles_exact": false,
+              "geometry_and_winding_exact": true,
+              "cyclic_faces": [
+                8301,
+                20440
+              ],
+              "volume_abs_error": 0.0,
+              "area_abs_error": 0.0,
+              "watertight": false
+            }
+          ],
+          "palm_watertight_after_stl_vertex_merge": {
+            "python": false,
+            "official": false
+          }
+        }
+      },
+      "source_json_semantic_exact": true,
+      "source_text_exact": true,
+      "stl_note": "process=False preserves STL triangle soup with duplicated vertices; watertightness must be checked after vertex merging."
+    },
+    "topology": {
+      "cli_arguments": [
+        "--src",
+        "vendor",
+        "--dst",
+        "official"
+      ],
+      "pre_export": [
+        {
+          "vertices": 9995,
+          "faces": 19978,
+          "watertight": true,
+          "winding_consistent": true,
+          "volume": 0.0005919315112578458,
+          "bounds": [
+            [
+              -0.07000787556171417,
+              -0.03977218642830849,
+              -0.05007132887840271
+            ],
+            [
+              0.02400614507496357,
+              0.08573880046606064,
+              0.029125286266207695
+            ]
+          ],
+          "float32_merged_digits_8": {
+            "watertight": false,
+            "vertices": 9845
+          },
+          "float32_merged_digits_9": {
+            "watertight": false,
+            "vertices": 9948
+          },
+          "float32_merged_digits_10": {
+            "watertight": false,
+            "vertices": 9954
+          },
+          "float32_merged_digits_12": {
+            "watertight": false,
+            "vertices": 9954
+          }
+        },
+        {
+          "vertices": 10802,
+          "faces": 21588,
+          "watertight": true,
+          "winding_consistent": true,
+          "volume": 0.0005919245033006145,
+          "bounds": [
+            [
+              -0.07000787556171417,
+              -0.03977218642830849,
+              -0.02912488952279091
+            ],
+            [
+              0.02400614507496357,
+              0.08573880046606064,
+              0.05005789175629616
+            ]
+          ],
+          "float32_merged_digits_8": {
+            "watertight": false,
+            "vertices": 10667
+          },
+          "float32_merged_digits_9": {
+            "watertight": false,
+            "vertices": 10761
+          },
+          "float32_merged_digits_10": {
+            "watertight": false,
+            "vertices": 10762
+          },
+          "float32_merged_digits_12": {
+            "watertight": false,
+            "vertices": 10762
+          }
+        }
+      ],
+      "hands": {
+        "right": {
+          "bounds_max_abs_error": 0.0,
+          "urdf_bytes_exact": true,
+          "welding": {
+            "8": {
+              "vertices": 9845,
+              "watertight": false,
+              "boundary_edges": 0,
+              "edges_over_two_faces": 236,
+              "degenerate_faces": 999
+            },
+            "9": {
+              "vertices": 9948,
+              "watertight": false,
+              "boundary_edges": 0,
+              "edges_over_two_faces": 73,
+              "degenerate_faces": 1012
+            },
+            "10": {
+              "vertices": 9954,
+              "watertight": false,
+              "boundary_edges": 0,
+              "edges_over_two_faces": 62,
+              "degenerate_faces": 1012
+            },
+            "12": {
+              "vertices": 9954,
+              "watertight": false,
+              "boundary_edges": 0,
+              "edges_over_two_faces": 62,
+              "degenerate_faces": 1012
+            }
+          },
+          "caps_expected_open": {
+            "ring_cap_R.stl": true,
+            "index_cap_R.stl": true,
+            "thumb_cap_R.stl": true,
+            "pinky_cap_R.stl": true,
+            "middle_cap_R.stl": true
+          },
+          "closest_point_routine_self_error_m": [
+            0.0004560283969470852,
+            0.0004560283969470852
+          ],
+          "corresponding_barycentric_surface_samples_max_distance_m": 0.0,
+          "all_triangle_surfaces_identical": true
+        },
+        "left": {
+          "bounds_max_abs_error": 0.0,
+          "urdf_bytes_exact": true,
+          "welding": {
+            "8": {
+              "vertices": 10667,
+              "watertight": false,
+              "boundary_edges": 0,
+              "edges_over_two_faces": 217,
+              "degenerate_faces": 1039
+            },
+            "9": {
+              "vertices": 10761,
+              "watertight": false,
+              "boundary_edges": 0,
+              "edges_over_two_faces": 59,
+              "degenerate_faces": 1045
+            },
+            "10": {
+              "vertices": 10762,
+              "watertight": false,
+              "boundary_edges": 0,
+              "edges_over_two_faces": 57,
+              "degenerate_faces": 1045
+            },
+            "12": {
+              "vertices": 10762,
+              "watertight": false,
+              "boundary_edges": 0,
+              "edges_over_two_faces": 57,
+              "degenerate_faces": 1045
+            }
+          },
+          "caps_expected_open": {},
+          "closest_point_routine_self_error_m": [
+            0.000857023946382322,
+            0.000857023946382322
+          ],
+          "corresponding_barycentric_surface_samples_max_distance_m": 0.0,
+          "all_triangle_surfaces_identical": true
+        }
+      },
+      "source_txt_bytes_exact": true,
+      "distance_method_note": "All triangle coordinates match exactly after cyclic alignment. 20000 corresponding barycentric surface samples per palm have zero distance. Trimesh closest_point produced the same nonzero self-distance on identical skinny triangles, so its values are retained as numerical self-error, not geometry discrepancy."
+    }
+  },
+  "regression_baseline": {
+    "passed": 359,
+    "failed": 0,
+    "seconds": 646.73
+  },
+  "constraints": {
+    "new_tracked_python_files": 0,
+    "existing_python_helpers_preserved": 21,
+    "tracked_assets_configs_hash_check_passed": true,
+    "push": false
+  },
+  "reference_policy": {
+    "fetch_assets_authority": "local unmodified reference",
+    "sharpa_commit": "0d19cac602f46456b819e4b6a2c09a74982c9a3e",
+    "unitree_commit": "38a9b00ecbff0b70e85a7627eb9c65db9a2341f7",
+    "missing_source_no_download_exit": 0,
+    "missing_or_corrupt_sharpa_check_exit": 1,
+    "python_policy": "Keep all 21 existing helpers unchanged; add no tracked Python files."
+  },
+  "validation_boundaries": [
+    "Live GitHub retrieval not executed; fixed commits and native git operations implemented.",
+    "Dex5 pre-export Manifold union is watertight; original and native float32 STL reimport/welding yield identical non-manifold coincident edges with no boundary edges. Caps are intentionally open.",
+    "Synthetic cache_key identifies native source/geometry and is intentionally not equal to Python cache_key. fit_seconds and stdout timing are independently measured.",
+    "GRAB fixtures are deterministic synthetic MANO pose/contact sequences, not a claim of full real-dataset validation."
+  ],
+  "thumb_attempt_history": {
+    "blas_attempt": {
+      "sharpa_wave": {
+        "A": 4.546347838818576e-05,
+        "b": 7.315387806272611e-05,
+        "coefficient_threshold_pass": false,
+        "feature_span": 0.9656246108689368,
+        "feature_rank": 12,
+        "max_abs_A": 54.93012200105043,
+        "metadata_all_fields_types": true,
+        "npz_dtypes": true,
+        "angle_metric_max_deg": 2.0679321689698327e-05
+      },
+      "unitree_dex5": {
+        "A": 7.17139581163373e-07,
+        "b": 8.758084382165521e-07,
+        "coefficient_threshold_pass": true,
+        "feature_span": 0.8416399091974562,
+        "feature_rank": 12,
+        "max_abs_A": 3.277119782880594,
+        "metadata_all_fields_types": true,
+        "npz_dtypes": true,
+        "angle_metric_max_deg": 2.3523029302197074e-07
+      }
+    },
+    "note": "Intermediate failure retained; final results will be recorded separately. Unchanged coefficient gate 5e-6, angle-stat gate 1e-4 degrees."
+  },
+  "thumb_cli_contracts": [
+    {
+      "case": "cwd-relative",
+      "match": true,
+      "reference": {
+        "exit": 0,
+        "output_exists": true,
+        "schema": [
+          "A",
+          "b",
+          "joint_names",
+          "meta"
+        ],
+        "train_clips": [
+          "s1/active.npz"
+        ],
+        "num_frames": 2,
+        "heldout_present": false,
+        "joint_names": [
+          "right_thumb_CMC_FE",
+          "right_thumb_CMC_AA",
+          "right_thumb_MCP_FE",
+          "right_thumb_MCP_AA",
+          "right_thumb_IP"
+        ]
+      },
+      "native": {
+        "exit": 0,
+        "output_exists": true,
+        "schema": [
+          "A",
+          "b",
+          "joint_names",
+          "meta"
+        ],
+        "train_clips": [
+          "s1/active.npz"
+        ],
+        "num_frames": 2,
+        "heldout_present": false,
+        "joint_names": [
+          "right_thumb_CMC_FE",
+          "right_thumb_CMC_AA",
+          "right_thumb_MCP_FE",
+          "right_thumb_MCP_AA",
+          "right_thumb_IP"
+        ]
+      }
+    },
+    {
+      "case": "out-help",
+      "match": true,
+      "reference": {
+        "exit": 2,
+        "output_exists": false
+      },
+      "native": {
+        "exit": 2,
+        "output_exists": false
+      }
+    },
+    {
+      "case": "missing-root",
+      "match": true,
+      "reference": {
+        "exit": 1,
+        "output_exists": false
+      },
+      "native": {
+        "exit": 1,
+        "output_exists": false
+      }
+    },
+    {
+      "case": "negative-heldout",
+      "match": true,
+      "reference": {
+        "exit": 0,
+        "output_exists": true,
+        "schema": [
+          "A",
+          "b",
+          "joint_names",
+          "meta"
+        ],
+        "train_clips": [
+          "s1/active.npz"
+        ],
+        "num_frames": 2,
+        "heldout_present": false,
+        "joint_names": [
+          "right_thumb_CMC_FE",
+          "right_thumb_CMC_AA",
+          "right_thumb_MCP_FE",
+          "right_thumb_MCP_AA",
+          "right_thumb_IP"
+        ]
+      },
+      "native": {
+        "exit": 0,
+        "output_exists": true,
+        "schema": [
+          "A",
+          "b",
+          "joint_names",
+          "meta"
+        ],
+        "train_clips": [
+          "s1/active.npz"
+        ],
+        "num_frames": 2,
+        "heldout_present": false,
+        "joint_names": [
+          "right_thumb_CMC_FE",
+          "right_thumb_CMC_AA",
+          "right_thumb_MCP_FE",
+          "right_thumb_MCP_AA",
+          "right_thumb_IP"
+        ]
+      }
+    },
+    {
+      "case": "negative-contact",
+      "match": true,
+      "reference": {
+        "exit": 0,
+        "output_exists": true,
+        "schema": [
+          "A",
+          "b",
+          "joint_names",
+          "meta"
+        ],
+        "train_clips": [
+          "s1/active.npz"
+        ],
+        "num_frames": 2,
+        "heldout_present": false,
+        "joint_names": [
+          "right_thumb_CMC_FE",
+          "right_thumb_CMC_AA",
+          "right_thumb_MCP_FE",
+          "right_thumb_MCP_AA",
+          "right_thumb_IP"
+        ]
+      },
+      "native": {
+        "exit": 0,
+        "output_exists": true,
+        "schema": [
+          "A",
+          "b",
+          "joint_names",
+          "meta"
+        ],
+        "train_clips": [
+          "s1/active.npz"
+        ],
+        "num_frames": 2,
+        "heldout_present": false,
+        "joint_names": [
+          "right_thumb_CMC_FE",
+          "right_thumb_CMC_AA",
+          "right_thumb_MCP_FE",
+          "right_thumb_MCP_AA",
+          "right_thumb_IP"
+        ]
+      }
+    }
+  ],
+  "focused_regression": {
+    "passed": 10,
+    "failed": 0,
+    "seconds": 5.83,
+    "log": "setup-final-focused.log"
+  },
+  "new_tests": [
+    "emr.setup_fetch-assets_help",
+    "emr.setup_fetch_assets_help",
+    "emr.setup_derive-dex5_help",
+    "emr.setup_derive_dex5_help",
+    "emr.setup_fit-thumb-map_help",
+    "emr.setup_fit_thumb_map_help",
+    "emr.setup_fetch-assets_unknown_option",
+    "emr.setup_derive-dex5_unknown_option",
+    "emr.setup_fit-thumb-map_unknown_option",
+    "emr.setup_native_dispatch",
+    "emr.setup_derive_dex5_geometry",
+    "emr.setup_derive_dex5_isolation",
+    "emr.setup_fetch_assets_offline",
+    "emr.setup_thumb_varied_sharpa_wave",
+    "emr.setup_thumb_varied_unitree_dex5"
+  ],
+  "test_inventory_count": 374,
+  "implementation": {
+    "dispatch": "native/emr/setup/common.cpp",
+    "fetch_assets": "native/emr/setup/fetch_assets.cpp",
+    "derive_dex5": "native/emr/setup/derive_dex5.cpp",
+    "fit_thumb_map": [
+      "native/emr/setup/fit_thumb_map.cpp",
+      "native/emr/dexterous/bench_thumb.cpp"
+    ],
+    "python_forwarding": false,
+    "dependencies": [
+      "Qhull",
+      "Manifold 3.5.5",
+      "OpenSSL SHA256",
+      "packaged NumPy ILP64 BLAS",
+      "packaged SciPy LP64 gesdd"
+    ]
+  },
+  "build_configuration": {
+    "build_type": "Release",
+    "build_dir": "mixed-acceptance/build",
+    "existing_options_disabled": [],
+    "target": "htmr-emr-native",
+    "public_binary": "native/emr/emr-native",
+    "incremental_jobs": 4,
+    "full_incremental_build_exit": 0
+  },
+  "safety_changes": [
+    {
+      "command": "derive-dex5",
+      "change": "Reject an assets-relative destination escaping the assets root before any source read or output write.",
+      "reference_difference": "Original reaches relative_to only after writing; native preserves failure but avoids partial output.",
+      "test": "emr.setup_derive_dex5_isolation"
+    },
+    {
+      "command": "fetch-assets",
+      "change": "Refuse --force when target is the real local source directory itself.",
+      "reference_difference": "Avoid deleting the source to make a self-link."
+    }
+  ],
+  "derive_provenance": {
+    "schema_version": 1,
+    "purpose": "Retrospective provenance from existing reports, scripts and historical execution records; no derive or comparison rerun.",
+    "reference_script": {
+      "path": "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/setup/derive_dex5.py",
+      "sha256": "afd6b2423dd93a8079bc08bb08164aa2f1198b591f00cfaae7d6fde573dbe5b6"
+    },
+    "native_executable": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+    "native_binary_note": "Binary has since been rebuilt; no current hash is represented as the historical tested binary hash.",
+    "tools": {
+      "python_executable": "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+      "python_version": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:27:36) [GCC 11.2.0]",
+      "packages": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "trimesh": "5.2.2",
+        "manifold3d": "3.5.5"
+      },
+      "version_observation": "Installed metadata read during provenance collection, not captured by original execution.",
+      "native_manifold": {
+        "version": "3.5.5",
+        "cmake_package_root": "/tmp/htmr-dexterous-deps/manifold-install/lib/cmake/manifold"
+      }
+    },
+    "same_parameter_cli_comparison": {
+      "source": "vendor",
+      "dst": "official",
+      "argv": [
+        "--src",
+        "vendor",
+        "--dst",
+        "official"
+      ],
+      "native_assets_root": "/tmp/dex5-validation",
+      "python_assets_root": "/tmp/dex5-validation/original-cli-assets",
+      "vendor_resolved_path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/hand-long-reference/remaining-production-20261205/unitree-vendor/robots/dexterous_hand_description/dex5_1",
+      "both_vendor_symlinks_resolve_to_same_source": true,
+      "environment_difference_scope": "The intentional input/output isolation difference is EMR_ASSETS_DIR only. Full process environment equality was not captured and is not claimed.",
+      "python_environment_base": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4a-setup-parity/environment.json",
+        "sha256": "d45307423ac31d66006f2f475958540fceb155ed7d34956e097a04a68417debf"
+      },
+      "native_environment_record": "Historical native command explicitly overrides EMR_ASSETS_DIR only and otherwise inherits shell environment.",
+      "python_cli_invocation": "/tmp/dex5_topology_check.py sets sys.argv and invokes the original script with runpy.run_path(..., run_name=\"__main__\"). Its observer calls original trimesh.boolean.union and returns the unchanged mesh."
+    },
+    "comparison_scripts": [
+      {
+        "path": "/tmp/derive_oracle.py",
+        "sha256": "82f545fb93e5aaa047f3bfd1b79ba9d1750bee2291c65771f06a135062d97341"
+      },
+      {
+        "path": "/tmp/dex5_topology_check.py",
+        "sha256": "40b36712a0ca3cba389ae251519c5e5d3280c0957cc1f488479db23ffef13027"
+      },
+      {
+        "path": "/tmp/dex5_surface_check.py",
+        "sha256": "8747b38510712a445740fb37763fe79d4cfb23ff3eedac258ffe128495c5bf9e"
+      }
+    ],
+    "inline_comparison_note": "official-comparison creation/vertex-merge amendment and final surface correction were inline Python commands, not standalone script files. Their exact shell commands are included below. The existing dex5_surface_check.py alone predates the final closest-point self-error correction.",
+    "reports": [
+      {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4b-setup-parity/derive-official-comparison.json",
+        "sha256": "729f23f40d475b25c176cfc87aa2e10228027021aac108cfe7a2dacf0781c0e0"
+      },
+      {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4b-setup-parity/derive-topology-surface-comparison.json",
+        "sha256": "86e5b8d22a758dce378534ff60bee35c58867c8f26d60a0ef37fa28fa3f417ff"
+      }
+    ],
+    "summary": {
+      "generated_collision_stl_count_per_implementation": 47,
+      "right_stl_count": 26,
+      "left_stl_count": 21,
+      "urdf_count_per_implementation": 2,
+      "source_txt_count_per_implementation": 1,
+      "mesh_symlink_count_per_implementation": 2,
+      "exact_triangle_array_meshes": 45,
+      "geometry_and_winding_exact_meshes": 47,
+      "metadata_exact": true,
+      "urdf_bytes_exact": true,
+      "relative_symlink_targets_exact": true,
+      "original_cli_source_txt_bytes_exact": true,
+      "area_max_abs_error": 0.0,
+      "volume_max_abs_error": 0.0,
+      "surface_samples_per_palm": 20000,
+      "surface_samples_total": 40000,
+      "surface_sample_seed": 42,
+      "bounds_max_abs_error": 0.0,
+      "surface_max_distance_m": 0.0,
+      "cyclic_vertex_rotation_only": {
+        "base_link00.stl": [
+          7581,
+          19854
+        ],
+        "base_link00L.stl": [
+          8301,
+          20440
+        ]
+      }
+    },
+    "watertightness_scope": {
+      "pre_export_indexed_python_palms": [
+        {
+          "vertices": 9995,
+          "faces": 19978,
+          "watertight": true,
+          "winding_consistent": true,
+          "volume": 0.0005919315112578458,
+          "bounds": [
+            [
+              -0.07000787556171417,
+              -0.03977218642830849,
+              -0.05007132887840271
+            ],
+            [
+              0.02400614507496357,
+              0.08573880046606064,
+              0.029125286266207695
+            ]
+          ],
+          "float32_merged_digits_8": {
+            "watertight": false,
+            "vertices": 9845
+          },
+          "float32_merged_digits_9": {
+            "watertight": false,
+            "vertices": 9948
+          },
+          "float32_merged_digits_10": {
+            "watertight": false,
+            "vertices": 9954
+          },
+          "float32_merged_digits_12": {
+            "watertight": false,
+            "vertices": 9954
+          }
+        },
+        {
+          "vertices": 10802,
+          "faces": 21588,
+          "watertight": true,
+          "winding_consistent": true,
+          "volume": 0.0005919245033006145,
+          "bounds": [
+            [
+              -0.07000787556171417,
+              -0.03977218642830849,
+              -0.02912488952279091
+            ],
+            [
+              0.02400614507496357,
+              0.08573880046606064,
+              0.05005789175629616
+            ]
+          ],
+          "float32_merged_digits_8": {
+            "watertight": false,
+            "vertices": 10667
+          },
+          "float32_merged_digits_9": {
+            "watertight": false,
+            "vertices": 10761
+          },
+          "float32_merged_digits_10": {
+            "watertight": false,
+            "vertices": 10762
+          },
+          "float32_merged_digits_12": {
+            "watertight": false,
+            "vertices": 10762
+          }
+        }
+      ],
+      "native_pre_export_check": "Source checks indexed union edges have incidence two; not a separately captured native topology dump.",
+      "stl_reimport_palms": "Both implementations fail watertightness after vertex merging. Zero boundary edges; excess edge incidence, not open cracks. Coincident-vertex welding loses indexed topology.",
+      "palm_welding": {
+        "right": {
+          "8": {
+            "vertices": 9845,
+            "watertight": false,
+            "boundary_edges": 0,
+            "edges_over_two_faces": 236,
+            "degenerate_faces": 999
+          },
+          "9": {
+            "vertices": 9948,
+            "watertight": false,
+            "boundary_edges": 0,
+            "edges_over_two_faces": 73,
+            "degenerate_faces": 1012
+          },
+          "10": {
+            "vertices": 9954,
+            "watertight": false,
+            "boundary_edges": 0,
+            "edges_over_two_faces": 62,
+            "degenerate_faces": 1012
+          },
+          "12": {
+            "vertices": 9954,
+            "watertight": false,
+            "boundary_edges": 0,
+            "edges_over_two_faces": 62,
+            "degenerate_faces": 1012
+          }
+        },
+        "left": {
+          "8": {
+            "vertices": 10667,
+            "watertight": false,
+            "boundary_edges": 0,
+            "edges_over_two_faces": 217,
+            "degenerate_faces": 1039
+          },
+          "9": {
+            "vertices": 10761,
+            "watertight": false,
+            "boundary_edges": 0,
+            "edges_over_two_faces": 59,
+            "degenerate_faces": 1045
+          },
+          "10": {
+            "vertices": 10762,
+            "watertight": false,
+            "boundary_edges": 0,
+            "edges_over_two_faces": 57,
+            "degenerate_faces": 1045
+          },
+          "12": {
+            "vertices": 10762,
+            "watertight": false,
+            "boundary_edges": 0,
+            "edges_over_two_faces": 57,
+            "degenerate_faces": 1045
+          }
+        }
+      },
+      "intentionally_open_right_caps": [
+        "ring_cap_R.stl",
+        "index_cap_R.stl",
+        "thumb_cap_R.stl",
+        "pinky_cap_R.stl",
+        "middle_cap_R.stl"
+      ],
+      "raw_triangle_soup_caution": "official report mesh watertight=false values use process=False STL duplicated vertices and do not establish non-watertightness for all 47 meshes. Detailed welded diagnosis covers two palms and five caps; no blanket post-weld claim for the other 40 meshes.",
+      "closest_point_self_error_not_geometry_mismatch": {
+        "right": [
+          0.0004560283969470852,
+          0.0004560283969470852
+        ],
+        "left": [
+          0.000857023946382322,
+          0.000857023946382322
+        ]
+      },
+      "requirement_limitation": "Exported/reimported watertight palm STL is not achieved by either reference or native; repair would require an explicit parity deviation."
+    },
+    "report_method_distinction": "official-comparison uses earlier reference derive-function output (python/), normalizing its urdf metadata prefix to official/. topology-surface-comparison uses original CLI with identical source/dst; confirms SOURCE.txt, URDF, and palm geometry without that prefix normalization."
+  },
+  "reference_sha256": {
+    "scripts/setup/fetch_assets.py": "78e1f59e9f30466e3022a4ca1bfee3e59707e1e2022a1c6a4ee55d21e01acd48",
+    "scripts/setup/derive_dex5.py": "afd6b2423dd93a8079bc08bb08164aa2f1198b591f00cfaae7d6fde573dbe5b6",
+    "scripts/setup/fit_thumb_map.py": "820e8e001b81803bf25d6be2439981901fb5192277bd6dc91f7217d252eb64b5",
+    "extreme_motion_retargeting/tasks/dexterous/thumb_map.py": "5f3c94f5854a904e34fc06801cc0d75cddab2c4dbf6cf00d758e62887cecd614"
+  },
+  "thumb_solver_correction": {
+    "root_causes": [
+      "SciPy U.T ndarray layout in BLAS GEMV",
+      "Sequential reduction for four/five element phi derivative",
+      "NumPy AVX512 SVML power differs from Eigen cube and scalar libm"
+    ],
+    "isolated_frozen_replay": {
+      "sharpa_wave": {
+        "target": 0.0,
+        "A": 0.0,
+        "b": 0.0
+      },
+      "unitree_dex5": {
+        "target": 0.0,
+        "A": 0.0,
+        "b": 0.0
+      }
+    },
+    "tolerance_changed": false,
+    "hardware_scope": "AVX512 runtime dispatch on this host; non-AVX512 scalar fallback not numerically compared"
+  },
+  "metadata_scope": {
+    "train_clips": "relative sN/name.npz",
+    "heldout_clips": "relative sN/name.npz",
+    "excluded_clips": "preserves user input exactly as reference, including an explicitly supplied absolute exclusion",
+    "fetch_source": "public upstream URL, fixed revision and repository-relative paths"
+  },
+  "thumb_map": {
+    "validate_cli_exit": 0,
+    "varied_validate_exit": 0,
+    "threads": {
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    },
+    "coefficient_threshold": 5e-06,
+    "angle_threshold_deg": 0.0001,
+    "cli": {
+      "sharpa_wave-mean": {
+        "A": 0.0,
+        "b": 0.0,
+        "meta_errors": {
+          "train_error_deg": {
+            "frame_max_mean": 0.0,
+            "frame_max_p95": 3.3881317890172014e-21,
+            "max": 0.0,
+            "mean": 4.235164736271502e-22,
+            "median": 0.0,
+            "p95": 0.0
+          }
+        }
+      },
+      "sharpa_wave-auto": {
+        "A": 0.0,
+        "b": 0.0,
+        "meta_errors": {
+          "train_error_deg": {
+            "frame_max_mean": 0.0,
+            "frame_max_p95": 0.0,
+            "max": 0.0,
+            "mean": 4.235164736271502e-22,
+            "median": 0.0,
+            "p95": 0.0
+          }
+        }
+      },
+      "sharpa_wave-subject": {
+        "A": 0.0,
+        "b": 0.0,
+        "meta_errors": {
+          "train_error_deg": {
+            "frame_max_mean": 0.0,
+            "frame_max_p95": 0.0,
+            "max": 0.0,
+            "mean": 4.235164736271502e-22,
+            "median": 0.0,
+            "p95": 0.0
+          }
+        }
+      },
+      "sharpa_wave-synthetic": {
+        "A": 1.1468876626175017e-08,
+        "b": 4.68702432421253e-09,
+        "meta_errors": {
+          "train_error_deg": {
+            "frame_max_mean": 1.6823897830420265e-09,
+            "frame_max_p95": 3.3458399606445255e-08,
+            "max": 3.4831266759738355e-09,
+            "mean": 5.464484420514282e-10,
+            "median": 7.773258625665136e-08,
+            "p95": 1.3913421526012826e-09
+          },
+          "heldout_error_deg": {
+            "frame_max_mean": 2.463135917452064e-09,
+            "frame_max_p95": 1.3537913012839908e-09,
+            "max": 1.3869330128812862e-08,
+            "mean": 1.136947758162421e-10,
+            "median": 2.3190509512716062e-09,
+            "p95": 7.649470168402672e-09
+          },
+          "heldout_error_raw_deg": {
+            "frame_max_mean": 2.426910561403872e-09,
+            "frame_max_p95": 1.3537913012839908e-09,
+            "max": 1.3869330128812862e-08,
+            "mean": 1.563106311053275e-10,
+            "median": 2.3230931067708127e-10,
+            "p95": 7.649470168402672e-09
+          },
+          "heldout_sweep_error_deg": {
+            "frame_max_mean": 1.2518766467906062e-08,
+            "frame_max_p95": 5.715622819479904e-08,
+            "max": 4.297849187651082e-09,
+            "mean": 4.28574065125531e-10,
+            "median": 1.1163282742643332e-08,
+            "p95": 5.969345906464696e-09
+          }
+        },
+        "metadata_mismatches": []
+      },
+      "unitree_dex5-mean": {
+        "A": 0.0,
+        "b": 0.0,
+        "meta_errors": {
+          "train_error_deg": {
+            "frame_max_mean": 0.0,
+            "frame_max_p95": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          }
+        }
+      },
+      "unitree_dex5-auto": {
+        "A": 0.0,
+        "b": 0.0,
+        "meta_errors": {
+          "train_error_deg": {
+            "frame_max_mean": 0.0,
+            "frame_max_p95": 0.0,
+            "max": 0.0,
+            "mean": 1.6940658945086007e-21,
+            "median": 0.0,
+            "p95": 0.0
+          }
+        }
+      },
+      "unitree_dex5-subject": {
+        "A": 0.0,
+        "b": 0.0,
+        "meta_errors": {
+          "train_error_deg": {
+            "frame_max_mean": 0.0,
+            "frame_max_p95": 0.0,
+            "max": 0.0,
+            "mean": 1.6940658945086007e-21,
+            "median": 0.0,
+            "p95": 0.0
+          }
+        }
+      },
+      "unitree_dex5-synthetic": {
+        "A": 3.708206852692797e-08,
+        "b": 5.751330606207361e-09,
+        "meta_errors": {
+          "train_error_deg": {
+            "frame_max_mean": 1.9246237936698662e-08,
+            "frame_max_p95": 1.7667876051064013e-08,
+            "max": 2.5166123407416308e-08,
+            "mean": 8.437957332851909e-09,
+            "median": 7.73975261658677e-09,
+            "p95": 1.4362724343186528e-07
+          },
+          "heldout_error_deg": {
+            "frame_max_mean": 5.616771492356065e-10,
+            "frame_max_p95": 9.168628967159975e-09,
+            "max": 3.2219378276465704e-08,
+            "mean": 3.0825048069615946e-10,
+            "median": 4.5779632862341657e-10,
+            "p95": 4.675415610222444e-10
+          },
+          "heldout_error_raw_deg": {
+            "frame_max_mean": 7.32197191766204e-10,
+            "frame_max_p95": 9.168628967159975e-09,
+            "max": 3.2219378276465704e-08,
+            "mean": 2.9636870735316734e-10,
+            "median": 2.4639960682915074e-08,
+            "p95": 4.675415610222444e-10
+          },
+          "heldout_sweep_error_deg": {
+            "frame_max_mean": 4.691445987248244e-08,
+            "frame_max_p95": 1.684392394452061e-07,
+            "max": 2.860953784988851e-07,
+            "mean": 3.76201132468168e-08,
+            "median": 5.979985395754284e-10,
+            "p95": 9.784535670576133e-08
+          }
+        },
+        "metadata_mismatches": []
+      },
+      "sharpa_wave-heldout": {
+        "A": 1.23259518766807e-26,
+        "b": 5.551115123125783e-17,
+        "heldout_stats_max": 1.6940658945086007e-21
+      },
+      "unitree_dex5-heldout": {
+        "A": 1.848892741602843e-26,
+        "b": 1.1102230246251565e-16,
+        "heldout_stats_max": 8.470329472543003e-22
+      },
+      "invalid_cli_cases": 7
+    },
+    "varied": {
+      "sharpa_wave": {
+        "A": 1.1425527191022411e-11,
+        "b": 1.0373923942097463e-11,
+        "coefficient_threshold_pass": true,
+        "feature_span": 0.9656246108689368,
+        "feature_rank": 12,
+        "max_abs_A": 54.93012200105043,
+        "metadata_all_fields_types": true,
+        "npz_dtypes": true,
+        "max_angle_stat_error_deg": 2.7355895326763857e-11
+      },
+      "unitree_dex5": {
+        "A": 3.559375016948252e-13,
+        "b": 8.411049634560186e-13,
+        "coefficient_threshold_pass": true,
+        "feature_span": 0.8416399091974562,
+        "feature_rank": 12,
+        "max_abs_A": 3.277119782880594,
+        "metadata_all_fields_types": true,
+        "npz_dtypes": true,
+        "max_angle_stat_error_deg": 2.049027614248189e-12
+      }
+    },
+    "intentional_metadata_differences": [
+      "synthetic cache_key uses native-v2 geometry/content key",
+      "fit_seconds measures each implementation"
+    ],
+    "artifact_directory": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch4b-setup-parity/thumb-map/final-validation-20261206-015237"
+  },
+  "verified_source_sha256": {
+    "native/emr/setup/fetch_assets.cpp": "ef0321e61b0a5a0f28ad65408d694193f2c0bf00013c375a2323efe3ea4e80ee",
+    "native/emr/setup/derive_dex5.cpp": "bbcb81da7cd2deafac694a9cf72caca21ae5e6aa9739818b96ca2e912efd7a80",
+    "native/emr/setup/fit_thumb_map.cpp": "21fb7ea1b16a9181f5273e4f1b2c89dbc9f8b7aa59a080078e52918ebee84cb7",
+    "native/emr/dexterous/bench_thumb.cpp": "038c8e691c94db3fbf9ffe270845ab66e7cf22a4a222f9e2b82a80888909bc48",
+    "native/emr/dexterous/bench_thumb_solver.hpp": "ae283fa821dbdea12df7cc7af5c27ddb18073c8404343962a741b0ebb54fe8ae",
+    "native/emr/dexterous/bench_thumb_numeric.hpp": "131541f5f187b3e0fdd1570e1da04b836ff4b46a2ab7cb70a8836d24cf019387"
+  },
+  "binary_sha256": "af99a69c1504159ba586dc0ec30099f3922f3403fb271d0cc4e017079e3f7954",
+  "commands": {
+    "build": [
+      "cmake",
+      "--build",
+      "mixed-acceptance/build",
+      "-j4"
+    ],
+    "regression": [
+      "ctest",
+      "--test-dir",
+      "mixed-acceptance/build",
+      "-R",
+      "^emr\\.",
+      "-j4",
+      "--output-on-failure",
+      "--output-junit",
+      "batch4b-setup-parity/final-tests.xml"
+    ],
+    "thumb_cli_harness": "thumb-map/validate_cli.py (external only)",
+    "thumb_varied_harness": "thumb-map/varied_validate.py (external only)",
+    "fetch_harness": "batch4b-fetch-validation/compare_extended.py (external only)",
+    "derive_harness": "/tmp/dex5_topology_check.py (external only)"
+  },
+  "remaining_nonclaims": [
+    "This step does not migrate prep/data commands outside scripts/setup.",
+    "Build-tree executable relocation was not tested by this differential suite.",
+    "No online network fetch performed."
+  ],
+  "regression_final": {
+    "passed": 374,
+    "failed": 0,
+    "new_tests": 15,
+    "existing_tests": 359,
+    "seconds": 652.83,
+    "jobs": 4,
+    "retries": 0,
+    "log_sha256": "85d56b1b892a409c9da1360a0eaf4aabb432ae8656be4791e3b84daa4e312415",
+    "junit_sha256": "8da0839886addda83f0ec953fe6554efebdb5d74d89f8fa709027d12687d2e08"
+  },
+  "thumb_summary": {
+    "max_coefficient_abs_error": 3.708206852692797e-08,
+    "max_angle_stat_abs_error_deg": 2.860953784988851e-07
+  }
+}

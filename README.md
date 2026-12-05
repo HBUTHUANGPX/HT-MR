@@ -38,7 +38,7 @@ emr-native eval locomotion REFERENCE.npz NATIVE.npz --max-frames 30
 emr-native eval compare-dexterous REFERENCE.npz NATIVE.npz --max-frames 30
 emr-native eval hoi REFERENCE.npz NATIVE.npz --max-frames 30
 emr-native visualize locomotion --root ROOT ...
-emr-native setup fetch-assets --root ROOT --check
+emr-native setup fetch-assets --link-from LOCAL_ASSETS --no-download --check
 emr-native data lafan1-to-smplx --bvh-file INPUT.bvh --model-path MODEL --out OUTPUT.npz
 ```
 

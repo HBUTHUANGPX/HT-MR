@@ -7,6 +7,7 @@
 namespace htmr::emr::setup {
 using namespace geometry;
 using Path = std::filesystem::path;
+EmrRoots setup_roots();
 Json read_json(const Path &);
 Json read_yaml(const Path &);
 void write_yaml(const Path &, const Json &, const std::string &generator);
@@ -44,4 +45,8 @@ int floor_main(int, char **);
 int capsules_main(int, char **);
 int build_hoi_main(int, char **);
 int collision_setup_main(int, char **);
+int fetch_assets_main(int, char **);
+int derive_dex5_main(int, char **);
+int fit_thumb_map_main(int, char **);
+int setup_main(int, char **);
 } // namespace htmr::emr::setup

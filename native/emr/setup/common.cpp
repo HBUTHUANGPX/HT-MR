@@ -1,5 +1,6 @@
 #include "common.hpp"
 #include "../hoi/robot_composition.hpp"
+#include "../locomotion/cli_options.hpp"
 #include <Eigen/Geometry>
 #include <charconv>
 #include <fstream>
@@ -21,6 +22,13 @@ void scipy_cblas_dgemv64_(int, int, int64_t, int64_t, double, const double *,
 }
 #endif
 namespace htmr::emr::setup {
+EmrRoots setup_roots() {
+  auto executable = std::filesystem::canonical("/proc/self/exe");
+  auto repository = environment_root(
+      "HTMR_EMR_ROOT", cli_repository_root(executable, HTMR_EMR_SOURCE_ROOT),
+      std::filesystem::current_path());
+  return emr_roots(repository);
+}
 namespace {
 std::string read(const Path &p) {
   std::ifstream f(p);
@@ -477,5 +485,23 @@ int collision_setup_main(int argc, char **argv) {
     return build_hoi_main(argc, argv);
   std::cerr << "unknown setup command: " << s << '\n';
   return 2;
+}
+int setup_main(int argc, char **argv) {
+  if (argc < 1)
+    return 2;
+  std::string command = argv[0];
+  std::replace(command.begin(), command.end(), '_', '-');
+  try {
+    if (command == "fetch-assets")
+      return fetch_assets_main(argc, argv);
+    if (command == "derive-dex5")
+      return derive_dex5_main(argc, argv);
+    if (command == "fit-thumb-map")
+      return fit_thumb_map_main(argc, argv);
+    return collision_setup_main(argc, argv);
+  } catch (const std::exception &e) {
+    std::cerr << "emr-native setup " << command << ": " << e.what() << '\n';
+    return 1;
+  }
 }
 } // namespace htmr::emr::setup

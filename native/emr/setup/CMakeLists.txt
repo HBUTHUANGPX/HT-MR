@@ -58,3 +58,47 @@ if(HTMR_SETUP_TEST_ASSETS)
    --pair-helper $<TARGET_FILE:htmr-test-emr-setup-default-pairs>)
  set_tests_properties(emr.setup_cli_isolation PROPERTIES TIMEOUT 90)
 endif()
+
+# Remaining setup workflows share the same in-process public dispatcher.
+target_sources(htmr-emr-setup PRIVATE fetch_assets.cpp derive_dex5.cpp fit_thumb_map.cpp)
+find_package(manifold 3.5.5 EXACT REQUIRED
+ PATHS ${HTMR_DEXTEROUS_MANIFOLD_ROOT}/lib/cmake/manifold NO_DEFAULT_PATH)
+target_link_libraries(htmr-emr-setup PRIVATE htmr-emr-dexterous-cli manifold::manifold)
+foreach(command fetch-assets fetch_assets derive-dex5 derive_dex5 fit-thumb-map fit_thumb_map)
+ add_test(NAME emr.setup_${command}_help COMMAND htmr-emr-native setup ${command} --help)
+endforeach()
+foreach(command fetch-assets derive-dex5 fit-thumb-map)
+ add_test(NAME emr.setup_${command}_unknown_option COMMAND htmr-emr-native setup ${command} --not-an-option)
+ set_tests_properties(emr.setup_${command}_unknown_option PROPERTIES WILL_FAIL TRUE)
+endforeach()
+add_test(NAME emr.setup_native_dispatch COMMAND ${CMAKE_COMMAND}
+ -DSOURCE_ROOT=${PROJECT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/test_dispatch.cmake)
+
+set_tests_properties(emr.setup_fetch-assets_help emr.setup_fetch_assets_help
+ PROPERTIES PASS_REGULAR_EXPRESSION "--link-from")
+set_tests_properties(emr.setup_derive-dex5_help emr.setup_derive_dex5_help
+ PROPERTIES PASS_REGULAR_EXPRESSION "--dst")
+set_tests_properties(emr.setup_fit-thumb-map_help emr.setup_fit_thumb_map_help
+ PROPERTIES PASS_REGULAR_EXPRESSION "--heldout")
+target_include_directories(htmr-emr-setup PRIVATE ${HTMR_HOI_QHULL_INCLUDE_DIR})
+target_link_libraries(htmr-emr-setup PRIVATE ${HTMR_HOI_QHULL_LIBRARY})
+add_executable(htmr-test-emr-derive-dex5 test_derive_dex5.cpp)
+target_link_libraries(htmr-test-emr-derive-dex5 PRIVATE htmr-emr-setup)
+add_test(NAME emr.setup_derive_dex5_geometry COMMAND htmr-test-emr-derive-dex5)
+add_test(NAME emr.setup_derive_dex5_isolation COMMAND htmr-test-emr-derive-dex5 --isolation-only)
+add_executable(htmr-test-emr-fetch-assets test_fetch_assets.cpp)
+add_test(NAME emr.setup_fetch_assets_offline COMMAND htmr-test-emr-fetch-assets
+ $<TARGET_FILE:htmr-emr-native> ${HTMR_SETUP_TEST_ASSETS})
+set_tests_properties(emr.setup_fetch_assets_offline PROPERTIES TIMEOUT 60)
+
+target_compile_definitions(htmr-emr-setup PRIVATE HTMR_EMR_SOURCE_ROOT="${PROJECT_SOURCE_DIR}")
+if(HTMR_SETUP_TEST_ASSETS)
+ foreach(robot sharpa_wave unitree_dex5)
+  add_test(NAME emr.setup_thumb_varied_${robot} COMMAND htmr-test-emr-bench-thumb
+   --regression "${CMAKE_CURRENT_SOURCE_DIR}/../dexterous/bench_thumb_varied_${robot}.npz"
+   "${HTMR_SETUP_TEST_CONFIG_ROOT}/robots/${robot}.json" "${HTMR_SETUP_TEST_ASSETS}"
+   "${CMAKE_CURRENT_BINARY_DIR}/thumb-varied-${robot}.npz")
+  set_tests_properties(emr.setup_thumb_varied_${robot} PROPERTIES
+   ENVIRONMENT "OPENBLAS_NUM_THREADS=1;OMP_NUM_THREADS=1;MKL_NUM_THREADS=1" TIMEOUT 120)
+ endforeach()
+endif()

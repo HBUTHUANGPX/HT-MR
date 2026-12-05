@@ -49,24 +49,6 @@ void usage(std::ostream& out) {
       << "htmr-emr-hand-retarget, and htmr-emr-hoi-retarget.\n";
 }
 
-int fetch_assets_check(int argc, char** argv) {
-  std::filesystem::path root;
-  bool check=false;
-  for (int i=3;i<argc;++i) {
-    const std::string key=argv[i];
-    if (key=="--root" && i+1<argc) root=argv[++i];
-    else if (key=="--check") check=true;
-    else { std::cerr<<"emr-native setup fetch-assets: unknown option "<<key<<'\n'; return 2; }
-  }
-  if (root.empty()) { std::cerr<<"emr-native setup fetch-assets: --root is required\n"; return 2; }
-  const auto configs=root/"configs"/"emr";
-  std::error_code ec; const bool exists=std::filesystem::is_directory(configs,ec);
-  std::size_t files=0; if (exists) for (auto it=std::filesystem::recursive_directory_iterator(configs,ec); !ec&&it!=std::filesystem::recursive_directory_iterator(); it.increment(ec)) if (it->is_regular_file()) ++files;
-  const bool pass=check && exists && files>0;
-  std::cout<<"{\"command\":\"setup fetch-assets\",\"root\":\""<<root.string()<<"\",\"check\":"<<(check?"true":"false")<<",\"config_dir_exists\":"<<(exists?"true":"false")<<",\"config_files\":"<<files<<",\"status\":\""<<(pass?"pass":"fail")<<"\"}\n";
-  return pass?0:1;
-}
-
 std::filesystem::path sibling_runner(const char* argv0, const std::string& name) {
   std::error_code ec;
   auto p = std::filesystem::absolute(argv0, ec);
@@ -117,12 +99,8 @@ int main(int argc, char** argv) {
   if (argc < 3) { usage(std::cerr); return 2; }
   const std::string group = argv[1], command = argv[2];
 #ifdef HTMR_ENABLE_EMR_SETUP
-  if (group == "setup" &&
-      (command == "fit-collision-spheres" || command == "fit_collision_spheres" ||
-       command == "fit-floor-points" || command == "fit_floor_points" ||
-       command == "fit-collision-capsules" || command == "fit_collision_capsules" ||
-       command == "build-hoi-robot" || command == "build_hoi_robot"))
-    return htmr::emr::setup::collision_setup_main(argc - 2, argv + 2);
+  if (group == "setup")
+    return htmr::emr::setup::setup_main(argc - 2, argv + 2);
 #endif
 #ifdef HTMR_ENABLE_EMR_EVAL
   if (group == "tools" && command == "check-certified-geometry") return htmr::emr::certified_geometry_main(argc-2, argv+2);
@@ -137,7 +115,6 @@ int main(int argc, char** argv) {
   if (group == "visualize" && (command == "dexterous-bimanual" || command == "dexterous_bimanual")) return htmr::emr::dexterous_visualize_main(argc-2, argv+2, true);
   if (group == "visualize" && (command == "hoi-compare" || command == "hoi_compare")) return htmr::emr::hoi_compare_visualize_main(argc-2, argv+2);
 #endif
-  if (group == "setup" && command == "fetch-assets") return fetch_assets_check(argc, argv);
   if (group == "data" && command == "lafan1-to-smplx") {
     std::vector<std::string> translated{"convert-lafan"};
     for (int i = 3; i < argc; ++i) {
