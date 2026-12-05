@@ -1,0 +1,1778 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "policy": "Same argv/cwd/environment/fixtures; exact inventory, metadata and JSON/TXT. Pixel measurements plus explicit empirical per-frame guards: decoded <=0.25, raw/PNG <=0.025 RGB levels. These Step3A budgets are regression guards, not whole-image equality or universal acceptance.",
+  "cases": {
+    "dex-all3": {
+      "artifacts": {
+        "s1_fixture_contact_frax_contact_surface_interaction_mesh.mp4": {
+          "shape": [
+            4,
+            420,
+            980,
+            3
+          ],
+          "scalar_count": 4939200,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "s1_fixture_contact_frax_contact_surface_interaction_mesh.json": {
+          "exact_json": true
+        },
+        "s1_fixture_contact_frax_contact_surface_interaction_mesh.mp4.raw": {
+          "shape": [
+            4,
+            420,
+            980,
+            3
+          ],
+          "scalar_count": 4939200,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "status": "pass",
+      "failures": []
+    },
+    "dex-active-concat": {
+      "artifacts": {
+        "s1_active_contact_frax_contact_surface.mp4": {
+          "shape": [
+            4,
+            420,
+            736,
+            3
+          ],
+          "scalar_count": 3709440,
+          "mae": 0.010226071859903381,
+          "mean_abs_rgb": 0.010226071859903381,
+          "max_abs_error": 17,
+          "max_abs_rgb": 17,
+          "exact_scalar_ratio": 0.9942692158385094,
+          "per_frame_mae": [
+            0.00890376984126984,
+            0.011590967908902692,
+            0.01192093685300207,
+            0.008488612836438923
+          ]
+        },
+        "s1_repeat_contact_frax_contact_surface.mp4": {
+          "shape": [
+            4,
+            420,
+            736,
+            3
+          ],
+          "scalar_count": 3709440,
+          "mae": 0.010362480590062112,
+          "mean_abs_rgb": 0.010362480590062112,
+          "max_abs_error": 13,
+          "max_abs_rgb": 13,
+          "exact_scalar_ratio": 0.9942926695134575,
+          "per_frame_mae": [
+            0.00890376984126984,
+            0.012232574189095928,
+            0.012277864044168392,
+            0.008035714285714285
+          ]
+        },
+        "s1_active_contact_frax_contact_surface.json": {
+          "exact_json": true
+        },
+        "s1_repeat_contact_frax_contact_surface.json": {
+          "exact_json": true
+        },
+        "combined.mp4": {
+          "shape": [
+            8,
+            420,
+            736,
+            3
+          ],
+          "scalar_count": 7418880,
+          "mae": 0.010294276224982747,
+          "mean_abs_rgb": 0.010294276224982747,
+          "max_abs_error": 17,
+          "max_abs_rgb": 17,
+          "exact_scalar_ratio": 0.9942809426759834,
+          "per_frame_mae": [
+            0.00890376984126984,
+            0.011590967908902692,
+            0.01192093685300207,
+            0.008488612836438923,
+            0.00890376984126984,
+            0.012232574189095928,
+            0.012277864044168392,
+            0.008035714285714285
+          ]
+        },
+        "combined.txt": {
+          "exact_bytes": true
+        },
+        "s1_active_contact_frax_contact_surface.mp4.raw": {
+          "shape": [
+            4,
+            420,
+            736,
+            3
+          ],
+          "scalar_count": 3709440,
+          "mae": 1.347912353347136e-06,
+          "mean_abs_rgb": 1.347912353347136e-06,
+          "max_abs_error": 1,
+          "max_abs_rgb": 1,
+          "exact_scalar_ratio": 0.9999986520876466,
+          "per_frame_mae": [
+            1.0783298826777088e-06,
+            2.1566597653554177e-06,
+            1.0783298826777088e-06,
+            1.0783298826777088e-06
+          ]
+        },
+        "s1_repeat_contact_frax_contact_surface.mp4.raw": {
+          "shape": [
+            4,
+            420,
+            736,
+            3
+          ],
+          "scalar_count": 3709440,
+          "mae": 1.347912353347136e-06,
+          "mean_abs_rgb": 1.347912353347136e-06,
+          "max_abs_error": 1,
+          "max_abs_rgb": 1,
+          "exact_scalar_ratio": 0.9999986520876466,
+          "per_frame_mae": [
+            1.0783298826777088e-06,
+            2.1566597653554177e-06,
+            1.0783298826777088e-06,
+            1.0783298826777088e-06
+          ]
+        }
+      },
+      "status": "pass",
+      "failures": [],
+      "sparse_raw_differences": {
+        "s1_active_contact_frax_contact_surface.mp4": {
+          "scalar_count": 5,
+          "indices_t_y_x_channel": [
+            [
+              0,
+              256,
+              129,
+              0
+            ],
+            [
+              1,
+              256,
+              129,
+              0
+            ],
+            [
+              1,
+              263,
+              402,
+              1
+            ],
+            [
+              2,
+              256,
+              129,
+              0
+            ],
+            [
+              3,
+              256,
+              129,
+              0
+            ]
+          ],
+          "python_native_values": [
+            [
+              218,
+              219
+            ],
+            [
+              218,
+              219
+            ],
+            [
+              138,
+              139
+            ],
+            [
+              218,
+              219
+            ],
+            [
+              218,
+              219
+            ]
+          ]
+        },
+        "s1_repeat_contact_frax_contact_surface.mp4": {
+          "scalar_count": 5,
+          "indices_t_y_x_channel": [
+            [
+              0,
+              256,
+              129,
+              0
+            ],
+            [
+              1,
+              256,
+              129,
+              0
+            ],
+            [
+              1,
+              263,
+              402,
+              1
+            ],
+            [
+              2,
+              256,
+              129,
+              0
+            ],
+            [
+              3,
+              256,
+              129,
+              0
+            ]
+          ],
+          "python_native_values": [
+            [
+              218,
+              219
+            ],
+            [
+              218,
+              219
+            ],
+            [
+              138,
+              139
+            ],
+            [
+              218,
+              219
+            ],
+            [
+              218,
+              219
+            ]
+          ]
+        }
+      }
+    },
+    "bimanual-all3-concat": {
+      "artifacts": {
+        "s1_fixture_bimanual_contact_frax_contact_surface_interaction_mesh.mp4": {
+          "shape": [
+            4,
+            420,
+            980,
+            3
+          ],
+          "scalar_count": 4939200,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "s1_repeat_bimanual_contact_frax_contact_surface_interaction_mesh.mp4": {
+          "shape": [
+            4,
+            420,
+            980,
+            3
+          ],
+          "scalar_count": 4939200,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "combined.mp4": {
+          "shape": [
+            8,
+            420,
+            980,
+            3
+          ],
+          "scalar_count": 9878400,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "combined.txt": {
+          "exact_bytes": true
+        },
+        "s1_fixture_bimanual_contact_frax_contact_surface_interaction_mesh.mp4.raw": {
+          "shape": [
+            4,
+            420,
+            980,
+            3
+          ],
+          "scalar_count": 4939200,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "s1_repeat_bimanual_contact_frax_contact_surface_interaction_mesh.mp4.raw": {
+          "shape": [
+            4,
+            420,
+            980,
+            3
+          ],
+          "scalar_count": 4939200,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "status": "pass",
+      "failures": []
+    },
+    "hoi-base": {
+      "artifacts": {
+        "s1_active.mp4": {
+          "shape": [
+            4,
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 4257792,
+          "mae": 5.0730519480519484e-05,
+          "mean_abs_rgb": 5.0730519480519484e-05,
+          "max_abs_error": 6,
+          "max_abs_rgb": 6,
+          "exact_scalar_ratio": 0.9999844990079365,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            0.00020292207792207794,
+            0.0
+          ]
+        },
+        "s1_active_sheet.png": {
+          "shape": [
+            968,
+            466,
+            3
+          ],
+          "scalar_count": 1353264,
+          "mae": 1.4779082278106859e-06,
+          "mean_abs_rgb": 1.4779082278106859e-06,
+          "max_abs_error": 1,
+          "max_abs_rgb": 1,
+          "exact_scalar_ratio": 0.9999985220917722,
+          "per_frame_mae": [
+            1.4779082278106859e-06
+          ]
+        },
+        "s1_active_f0000.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active_f0001.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active_f0002.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 1.691017316017316e-05,
+          "mean_abs_rgb": 1.691017316017316e-05,
+          "max_abs_error": 2,
+          "max_abs_rgb": 2,
+          "exact_scalar_ratio": 0.9999915449134199,
+          "per_frame_mae": [
+            1.691017316017316e-05
+          ]
+        },
+        "s1_active_f0003.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active_f0099.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active.mp4.raw": {
+          "shape": [
+            4,
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 4257792,
+          "mae": 4.22754329004329e-06,
+          "mean_abs_rgb": 4.22754329004329e-06,
+          "max_abs_error": 2,
+          "max_abs_rgb": 2,
+          "exact_scalar_ratio": 0.999997886228355,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            1.691017316017316e-05,
+            0.0
+          ]
+        }
+      },
+      "status": "pass",
+      "failures": [],
+      "sparse_raw_differences": {
+        "s1_active.mp4": {
+          "scalar_count": 9,
+          "indices_t_y_x_channel": [
+            [
+              2,
+              178,
+              344,
+              0
+            ],
+            [
+              2,
+              178,
+              344,
+              1
+            ],
+            [
+              2,
+              178,
+              344,
+              2
+            ],
+            [
+              2,
+              370,
+              344,
+              0
+            ],
+            [
+              2,
+              370,
+              344,
+              1
+            ],
+            [
+              2,
+              370,
+              344,
+              2
+            ],
+            [
+              2,
+              562,
+              344,
+              0
+            ],
+            [
+              2,
+              562,
+              344,
+              1
+            ],
+            [
+              2,
+              562,
+              344,
+              2
+            ]
+          ],
+          "python_native_values": [
+            [
+              192,
+              190
+            ],
+            [
+              192,
+              190
+            ],
+            [
+              192,
+              190
+            ],
+            [
+              199,
+              197
+            ],
+            [
+              199,
+              197
+            ],
+            [
+              199,
+              197
+            ],
+            [
+              192,
+              190
+            ],
+            [
+              192,
+              190
+            ],
+            [
+              192,
+              190
+            ]
+          ]
+        }
+      }
+    },
+    "hoi-eval-colors": {
+      "artifacts": {
+        "s1_active.mp4": {
+          "shape": [
+            4,
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 4257792,
+          "mae": 2.1842306998557e-05,
+          "mean_abs_rgb": 2.1842306998557e-05,
+          "max_abs_error": 6,
+          "max_abs_rgb": 6,
+          "exact_scalar_ratio": 0.9999943632756133,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            8.7369227994228e-05,
+            0.0
+          ]
+        },
+        "s1_active_sheet.png": {
+          "shape": [
+            1936,
+            466,
+            3
+          ],
+          "scalar_count": 2706528,
+          "mae": 4.914044857470531e-05,
+          "mean_abs_rgb": 4.914044857470531e-05,
+          "max_abs_error": 16,
+          "max_abs_rgb": 16,
+          "exact_scalar_ratio": 0.999991871504747,
+          "per_frame_mae": [
+            4.914044857470531e-05
+          ]
+        },
+        "s1_active_f0000.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active_f0001.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active_f0002.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 1.691017316017316e-05,
+          "mean_abs_rgb": 1.691017316017316e-05,
+          "max_abs_error": 2,
+          "max_abs_rgb": 2,
+          "exact_scalar_ratio": 0.9999915449134199,
+          "per_frame_mae": [
+            1.691017316017316e-05
+          ]
+        },
+        "s1_active_f0003.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active_f0099.png": {
+          "shape": [
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 1064448,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active.mp4.raw": {
+          "shape": [
+            4,
+            576,
+            616,
+            3
+          ],
+          "scalar_count": 4257792,
+          "mae": 4.22754329004329e-06,
+          "mean_abs_rgb": 4.22754329004329e-06,
+          "max_abs_error": 2,
+          "max_abs_rgb": 2,
+          "exact_scalar_ratio": 0.999997886228355,
+          "per_frame_mae": [
+            0.0,
+            0.0,
+            1.691017316017316e-05,
+            0.0
+          ]
+        }
+      },
+      "status": "pass",
+      "failures": [],
+      "sparse_raw_differences": {
+        "s1_active.mp4": {
+          "scalar_count": 9,
+          "indices_t_y_x_channel": [
+            [
+              2,
+              178,
+              344,
+              0
+            ],
+            [
+              2,
+              178,
+              344,
+              1
+            ],
+            [
+              2,
+              178,
+              344,
+              2
+            ],
+            [
+              2,
+              370,
+              344,
+              0
+            ],
+            [
+              2,
+              370,
+              344,
+              1
+            ],
+            [
+              2,
+              370,
+              344,
+              2
+            ],
+            [
+              2,
+              562,
+              344,
+              0
+            ],
+            [
+              2,
+              562,
+              344,
+              1
+            ],
+            [
+              2,
+              562,
+              344,
+              2
+            ]
+          ],
+          "python_native_values": [
+            [
+              192,
+              190
+            ],
+            [
+              192,
+              190
+            ],
+            [
+              192,
+              190
+            ],
+            [
+              199,
+              197
+            ],
+            [
+              199,
+              197
+            ],
+            [
+              199,
+              197
+            ],
+            [
+              192,
+              190
+            ],
+            [
+              192,
+              190
+            ],
+            [
+              192,
+              190
+            ]
+          ]
+        }
+      }
+    },
+    "hoi-sheet-only": {
+      "artifacts": {
+        "s1_active_sheet.png": {
+          "shape": [
+            1328,
+            466,
+            3
+          ],
+          "scalar_count": 1856544,
+          "mae": 6.625213299550132e-05,
+          "mean_abs_rgb": 6.625213299550132e-05,
+          "max_abs_error": 16,
+          "max_abs_rgb": 16,
+          "exact_scalar_ratio": 0.9999919204715859,
+          "per_frame_mae": [
+            6.625213299550132e-05
+          ]
+        },
+        "s1_active_f0000.png": {
+          "shape": [
+            384,
+            616,
+            3
+          ],
+          "scalar_count": 709632,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active_f0001.png": {
+          "shape": [
+            384,
+            616,
+            3
+          ],
+          "scalar_count": 709632,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active_f0002.png": {
+          "shape": [
+            384,
+            616,
+            3
+          ],
+          "scalar_count": 709632,
+          "mae": 1.691017316017316e-05,
+          "mean_abs_rgb": 1.691017316017316e-05,
+          "max_abs_error": 2,
+          "max_abs_rgb": 2,
+          "exact_scalar_ratio": 0.9999915449134199,
+          "per_frame_mae": [
+            1.691017316017316e-05
+          ]
+        },
+        "s1_active_f0003.png": {
+          "shape": [
+            384,
+            616,
+            3
+          ],
+          "scalar_count": 709632,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        },
+        "s1_active_f0099.png": {
+          "shape": [
+            384,
+            616,
+            3
+          ],
+          "scalar_count": 709632,
+          "mae": 0.0,
+          "mean_abs_rgb": 0.0,
+          "max_abs_error": 0,
+          "max_abs_rgb": 0,
+          "exact_scalar_ratio": 1.0,
+          "per_frame_mae": [
+            0.0
+          ]
+        }
+      },
+      "status": "pass",
+      "failures": []
+    }
+  },
+  "failures": {},
+  "fixture_provenance": {
+    "hand_pair_source": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch1b-cli-parity/python/grab_to_robot_hand/grab_runs_sharpa",
+    "active_source": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2b-eval-parity/fixtures/hand/grab_runs_active",
+    "hoi_source": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch2b-eval-parity/fixtures/hoi",
+    "grab_pair_source": "/tmp/hoi-grab-input-oracle",
+    "synthetic_variants": "s1_repeat aliases the original stored result/sequence for real two-file concat. HOI eval lists are deliberately synthetic: frame0 normal, frame1 gate red, frame2 hover yellow, frame3 both (red priority). No evaluator-quality claim.",
+    "limitations": [
+      "Synthetic clips only, four frames. Step1B paired stored anchors are empty; Step2B active run separately exercises anchor rendering.",
+      "No real-dataset acceptance or universal pixel equivalence claim."
+    ],
+    "stored_contacts": {
+      "fixtures/paired/s1_repeat_left.npz": {
+        "active_anchor_frame_entries": 0,
+        "frames_with_active_anchors": 0,
+        "frames": 4,
+        "sha256": "621c0a2737cd6b56f7ba2b00437ac678358db72c6ada7337e506cddaf260089c"
+      },
+      "fixtures/paired/s1_repeat.npz": {
+        "active_anchor_frame_entries": 0,
+        "frames_with_active_anchors": 0,
+        "frames": 4,
+        "sha256": "a549094ae6d9fd01f7ff391b59d3c7afb7f0372bf7db5fea80a3966c1e4968d7"
+      },
+      "fixtures/paired/s1_fixture.npz": {
+        "active_anchor_frame_entries": 0,
+        "frames_with_active_anchors": 0,
+        "frames": 4,
+        "sha256": "a549094ae6d9fd01f7ff391b59d3c7afb7f0372bf7db5fea80a3966c1e4968d7"
+      },
+      "fixtures/paired/s1_fixture_left.npz": {
+        "active_anchor_frame_entries": 0,
+        "frames_with_active_anchors": 0,
+        "frames": 4,
+        "sha256": "621c0a2737cd6b56f7ba2b00437ac678358db72c6ada7337e506cddaf260089c"
+      },
+      "fixtures/active/s1_repeat.npz": {
+        "active_anchor_frame_entries": 60,
+        "frames_with_active_anchors": 4,
+        "frames": 4,
+        "sha256": "4d8099c861735266e40d27c4ea0900f36b3ec1cca772da884cf874cc4a7aa8b5"
+      },
+      "fixtures/active/s1_active.npz": {
+        "active_anchor_frame_entries": 60,
+        "frames_with_active_anchors": 4,
+        "frames": 4,
+        "sha256": "4d8099c861735266e40d27c4ea0900f36b3ec1cca772da884cf874cc4a7aa8b5"
+      }
+    },
+    "paired_source_selection": "Original Step1B sequence has 13 source frames at 120Hz, resamples to four at 30Hz; Step3A 21-source-frame variant rejected before freezing."
+  },
+  "behavior_validation": {
+    "python": {
+      "dex-active-concat": {
+        "jobs2": {
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/visualize/dexterous.py",
+            "--run-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/fixtures/active",
+            "--clips",
+            "s1_active",
+            "s1_repeat",
+            "--methods",
+            "contact_frax",
+            "contact_surface",
+            "--grab-root",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/grab",
+            "--mano-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/synthetic-mano",
+            "--width",
+            "240",
+            "--height",
+            "180",
+            "--max-frames",
+            "4",
+            "--jobs",
+            "2",
+            "--threads",
+            "1",
+            "--speed",
+            "1.25",
+            "--out-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-work/python/dex-active-concat",
+            "--concat",
+            "combined.mp4"
+          ],
+          "returncode": 0,
+          "wall_s": 11.338377304957248,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-logs/python/dex-active-concat-jobs2.log"
+        },
+        "jobs1_vs_jobs2_decoded": {
+          "s1_active_contact_frax_contact_surface.mp4": {
+            "shape": [
+              4,
+              420,
+              736,
+              3
+            ],
+            "scalar_count": 3709440,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "s1_repeat_contact_frax_contact_surface.mp4": {
+            "shape": [
+              4,
+              420,
+              736,
+              3
+            ],
+            "scalar_count": 3709440,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "combined.mp4": {
+            "shape": [
+              8,
+              420,
+              736,
+              3
+            ],
+            "scalar_count": 7418880,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "skip_existing": {
+          "run": {
+            "command": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+              "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/visualize/dexterous.py",
+              "--run-dir",
+              "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/fixtures/active",
+              "--clips",
+              "s1_active",
+              "s1_repeat",
+              "--methods",
+              "contact_frax",
+              "contact_surface",
+              "--grab-root",
+              "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/grab",
+              "--mano-dir",
+              "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/synthetic-mano",
+              "--width",
+              "240",
+              "--height",
+              "180",
+              "--max-frames",
+              "4",
+              "--jobs",
+              "2",
+              "--threads",
+              "1",
+              "--speed",
+              "1.25",
+              "--out-dir",
+              "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-work/python/dex-active-concat",
+              "--concat",
+              "combined.mp4"
+            ],
+            "returncode": 0,
+            "wall_s": 0.2146726050414145,
+            "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-logs/python/dex-active-concat-skip-existing.log"
+          },
+          "unchanged_mtime_and_hash": true,
+          "before": {
+            "s1_active_contact_frax_contact_surface.mp4": {
+              "mtime_ns": 1796485177073541218,
+              "sha256": "cac2e2f994a264012048cfbec9c992d38467305b235a992ec572abf9eba1248e"
+            },
+            "s1_repeat_contact_frax_contact_surface.mp4": {
+              "mtime_ns": 1796485177065541246,
+              "sha256": "7abe845b03e1c9caa23938d5aca5784bb51d427696c1878fe3b05c01c978ee56"
+            }
+          },
+          "after": {
+            "s1_active_contact_frax_contact_surface.mp4": {
+              "mtime_ns": 1796485177073541218,
+              "sha256": "cac2e2f994a264012048cfbec9c992d38467305b235a992ec572abf9eba1248e"
+            },
+            "s1_repeat_contact_frax_contact_surface.mp4": {
+              "mtime_ns": 1796485177065541246,
+              "sha256": "7abe845b03e1c9caa23938d5aca5784bb51d427696c1878fe3b05c01c978ee56"
+            }
+          }
+        }
+      },
+      "bimanual-all3-concat": {
+        "jobs2": {
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-oracle-env/bin/python",
+            "/home/ubuntu/HPX_LOCO_2/htmr-reference-emr/scripts/visualize/dexterous_bimanual.py",
+            "--run-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/fixtures/paired",
+            "--clips",
+            "s1_fixture",
+            "s1_repeat",
+            "--methods",
+            "contact_frax",
+            "contact_surface",
+            "interaction_mesh",
+            "--grab-root",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/grab-paired",
+            "--mano-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/grab-paired/mano",
+            "--width",
+            "240",
+            "--height",
+            "180",
+            "--max-frames",
+            "4",
+            "--jobs",
+            "2",
+            "--threads",
+            "1",
+            "--speed",
+            "1.25",
+            "--out-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-work/python/bimanual-all3-concat",
+            "--concat",
+            "combined.mp4"
+          ],
+          "returncode": 0,
+          "wall_s": 5.875522558926605,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-logs/python/bimanual-all3-concat-jobs2.log"
+        },
+        "jobs1_vs_jobs2_decoded": {
+          "s1_fixture_bimanual_contact_frax_contact_surface_interaction_mesh.mp4": {
+            "shape": [
+              4,
+              420,
+              980,
+              3
+            ],
+            "scalar_count": 4939200,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "s1_repeat_bimanual_contact_frax_contact_surface_interaction_mesh.mp4": {
+            "shape": [
+              4,
+              420,
+              980,
+              3
+            ],
+            "scalar_count": 4939200,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "combined.mp4": {
+            "shape": [
+              8,
+              420,
+              980,
+              3
+            ],
+            "scalar_count": 9878400,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "native": {
+      "dex-active-concat": {
+        "jobs2": {
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "visualize",
+            "dexterous",
+            "--run-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/fixtures/active",
+            "--clips",
+            "s1_active",
+            "s1_repeat",
+            "--methods",
+            "contact_frax",
+            "contact_surface",
+            "--grab-root",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/grab",
+            "--mano-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/synthetic-mano",
+            "--width",
+            "240",
+            "--height",
+            "180",
+            "--max-frames",
+            "4",
+            "--jobs",
+            "2",
+            "--threads",
+            "1",
+            "--speed",
+            "1.25",
+            "--out-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-work/native/dex-active-concat",
+            "--concat",
+            "combined.mp4"
+          ],
+          "returncode": 0,
+          "wall_s": 2.018151302007027,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-logs/native/dex-active-concat-jobs2.log"
+        },
+        "jobs1_vs_jobs2_decoded": {
+          "s1_active_contact_frax_contact_surface.mp4": {
+            "shape": [
+              4,
+              420,
+              736,
+              3
+            ],
+            "scalar_count": 3709440,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "s1_repeat_contact_frax_contact_surface.mp4": {
+            "shape": [
+              4,
+              420,
+              736,
+              3
+            ],
+            "scalar_count": 3709440,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "combined.mp4": {
+            "shape": [
+              8,
+              420,
+              736,
+              3
+            ],
+            "scalar_count": 7418880,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "skip_existing": {
+          "run": {
+            "command": [
+              "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+              "visualize",
+              "dexterous",
+              "--run-dir",
+              "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/fixtures/active",
+              "--clips",
+              "s1_active",
+              "s1_repeat",
+              "--methods",
+              "contact_frax",
+              "contact_surface",
+              "--grab-root",
+              "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/grab",
+              "--mano-dir",
+              "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/synthetic-mano",
+              "--width",
+              "240",
+              "--height",
+              "180",
+              "--max-frames",
+              "4",
+              "--jobs",
+              "2",
+              "--threads",
+              "1",
+              "--speed",
+              "1.25",
+              "--out-dir",
+              "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-work/native/dex-active-concat",
+              "--concat",
+              "combined.mp4"
+            ],
+            "returncode": 0,
+            "wall_s": 0.3145521270344034,
+            "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-logs/native/dex-active-concat-skip-existing.log"
+          },
+          "unchanged_mtime_and_hash": true,
+          "before": {
+            "s1_active_contact_frax_contact_surface.mp4": {
+              "mtime_ns": 1796485186146509468,
+              "sha256": "e5aae769581799d60e9bf3c3f9c5ee2ad9c18865a7a6db6e3faca5d22e61aa2d"
+            },
+            "s1_repeat_contact_frax_contact_surface.mp4": {
+              "mtime_ns": 1796485186178509355,
+              "sha256": "c9f00ce662a89f48180ef7f42cf028c4112e01c063590c3eb8dac2af085cdec2"
+            }
+          },
+          "after": {
+            "s1_active_contact_frax_contact_surface.mp4": {
+              "mtime_ns": 1796485186146509468,
+              "sha256": "e5aae769581799d60e9bf3c3f9c5ee2ad9c18865a7a6db6e3faca5d22e61aa2d"
+            },
+            "s1_repeat_contact_frax_contact_surface.mp4": {
+              "mtime_ns": 1796485186178509355,
+              "sha256": "c9f00ce662a89f48180ef7f42cf028c4112e01c063590c3eb8dac2af085cdec2"
+            }
+          }
+        }
+      },
+      "bimanual-all3-concat": {
+        "jobs2": {
+          "command": [
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/mixed-acceptance/build/native/emr/emr-native",
+            "visualize",
+            "dexterous-bimanual",
+            "--run-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/fixtures/paired",
+            "--clips",
+            "s1_fixture",
+            "s1_repeat",
+            "--methods",
+            "contact_frax",
+            "contact_surface",
+            "interaction_mesh",
+            "--grab-root",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/grab-paired",
+            "--mano-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/inputs/grab-paired/mano",
+            "--width",
+            "240",
+            "--height",
+            "180",
+            "--max-frames",
+            "4",
+            "--jobs",
+            "2",
+            "--threads",
+            "1",
+            "--speed",
+            "1.25",
+            "--out-dir",
+            "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-work/native/bimanual-all3-concat",
+            "--concat",
+            "combined.mp4"
+          ],
+          "returncode": 0,
+          "wall_s": 2.970386511995457,
+          "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/behavior-logs/native/bimanual-all3-concat-jobs2.log"
+        },
+        "jobs1_vs_jobs2_decoded": {
+          "s1_fixture_bimanual_contact_frax_contact_surface_interaction_mesh.mp4": {
+            "shape": [
+              4,
+              420,
+              980,
+              3
+            ],
+            "scalar_count": 4939200,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "s1_repeat_bimanual_contact_frax_contact_surface_interaction_mesh.mp4": {
+            "shape": [
+              4,
+              420,
+              980,
+              3
+            ],
+            "scalar_count": 4939200,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "combined.mp4": {
+            "shape": [
+              8,
+              420,
+              980,
+              3
+            ],
+            "scalar_count": 9878400,
+            "mae": 0.0,
+            "max_abs_error": 0,
+            "exact_scalar_ratio": 1.0,
+            "per_frame_mae": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eval_annotation_image_effect": {
+    "python": {
+      "0": {
+        "shape": [
+          576,
+          616,
+          3
+        ],
+        "scalar_count": 1064448,
+        "mae": 0.0,
+        "mean_abs_rgb": 0.0,
+        "max_abs_error": 0,
+        "max_abs_rgb": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0
+        ],
+        "changed_pixels": 0
+      },
+      "1": {
+        "shape": [
+          576,
+          616,
+          3
+        ],
+        "scalar_count": 1064448,
+        "mae": 1.238372377044252,
+        "mean_abs_rgb": 1.238372377044252,
+        "max_abs_error": 255,
+        "max_abs_rgb": 255,
+        "exact_scalar_ratio": 0.99056976010101,
+        "per_frame_mae": [
+          1.238372377044252
+        ],
+        "changed_pixels": 3346
+      },
+      "2": {
+        "shape": [
+          576,
+          616,
+          3
+        ],
+        "scalar_count": 1064448,
+        "mae": 1.2616088338744589,
+        "mean_abs_rgb": 1.2616088338744589,
+        "max_abs_error": 255,
+        "max_abs_rgb": 255,
+        "exact_scalar_ratio": 0.9904316603535354,
+        "per_frame_mae": [
+          1.2616088338744589
+        ],
+        "changed_pixels": 3395
+      },
+      "3": {
+        "shape": [
+          576,
+          616,
+          3
+        ],
+        "scalar_count": 1064448,
+        "mae": 1.2591455853174602,
+        "mean_abs_rgb": 1.2591455853174602,
+        "max_abs_error": 255,
+        "max_abs_rgb": 255,
+        "exact_scalar_ratio": 0.9904175685425686,
+        "per_frame_mae": [
+          1.2591455853174602
+        ],
+        "changed_pixels": 3400
+      }
+    },
+    "native": {
+      "0": {
+        "shape": [
+          576,
+          616,
+          3
+        ],
+        "scalar_count": 1064448,
+        "mae": 0.0,
+        "mean_abs_rgb": 0.0,
+        "max_abs_error": 0,
+        "max_abs_rgb": 0,
+        "exact_scalar_ratio": 1.0,
+        "per_frame_mae": [
+          0.0
+        ],
+        "changed_pixels": 0
+      },
+      "1": {
+        "shape": [
+          576,
+          616,
+          3
+        ],
+        "scalar_count": 1064448,
+        "mae": 1.238372377044252,
+        "mean_abs_rgb": 1.238372377044252,
+        "max_abs_error": 255,
+        "max_abs_rgb": 255,
+        "exact_scalar_ratio": 0.99056976010101,
+        "per_frame_mae": [
+          1.238372377044252
+        ],
+        "changed_pixels": 3346
+      },
+      "2": {
+        "shape": [
+          576,
+          616,
+          3
+        ],
+        "scalar_count": 1064448,
+        "mae": 1.2616088338744589,
+        "mean_abs_rgb": 1.2616088338744589,
+        "max_abs_error": 255,
+        "max_abs_rgb": 255,
+        "exact_scalar_ratio": 0.9904316603535354,
+        "per_frame_mae": [
+          1.2616088338744589
+        ],
+        "changed_pixels": 3395
+      },
+      "3": {
+        "shape": [
+          576,
+          616,
+          3
+        ],
+        "scalar_count": 1064448,
+        "mae": 1.2591455853174602,
+        "mean_abs_rgb": 1.2591455853174602,
+        "max_abs_error": 255,
+        "max_abs_rgb": 255,
+        "exact_scalar_ratio": 0.9904175685425686,
+        "per_frame_mae": [
+          1.2591455853174602
+        ],
+        "changed_pixels": 3400
+      }
+    }
+  },
+  "frozen_python_manifest_sha256": "31144696771e8ba3386fe2e4c69554c59ce19013e6ee3f29d9ef4c3f7c5483e1",
+  "color_observer": {
+    "python_color_observer": {
+      "frames": 4,
+      "shape": [
+        576,
+        616,
+        3
+      ],
+      "scene_color_calls": {
+        "gate": 4,
+        "hover": 2
+      }
+    }
+  },
+  "pixel_summary": {
+    "decoded_video": {
+      "scalar_count": 48049344,
+      "mae": 0.00318532964778874,
+      "max_abs_error": 17,
+      "exact_scalar_ratio": 0.9982320674346772,
+      "artifact_count": 9,
+      "mean_abs_rgb": 0.00318532964778874,
+      "max_abs_rgb": 17
+    },
+    "raw_video": {
+      "scalar_count": 30752064,
+      "mae": 1.4958345560154922e-06,
+      "max_abs_error": 2,
+      "exact_scalar_ratio": 0.9999990894920093,
+      "artifact_count": 7,
+      "mean_abs_rgb": 1.4958345560154922e-06,
+      "max_abs_rgb": 2
+    },
+    "png": {
+      "scalar_count": 20108976,
+      "mae": 1.5217085146454002e-05,
+      "max_abs_error": 16,
+      "exact_scalar_ratio": 0.9999968670707051,
+      "artifact_count": 18,
+      "mean_abs_rgb": 1.5217085146454002e-05,
+      "max_abs_rgb": 16
+    }
+  },
+  "diagnostic_notes": [
+    "Active-contact raw pixel differences are measured separately from encoding; decoded amplification must not be presented as a renderer-level error.",
+    "Canonical concat comparisons count the joined frames again; aggregate scalar counts describe inspected artifacts, not unique source frames."
+  ],
+  "regression": {
+    "command": "ctest --test-dir <build> --output-on-failure -R 'emr\\.(eval|certified|dexterous|locomotion|hoi_head_evaluator|hoi_head_compose|vis|registry)' -j4",
+    "tests": 111,
+    "passed": 111,
+    "failed": 0,
+    "retries": 0,
+    "wall_s": 284.02,
+    "junit": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/final-tests.xml",
+    "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/final-tests.log",
+    "scope": "Before explicit-robot-config path fix; focused final run follows.",
+    "focused_after_config_fix": {
+      "command": "ctest --test-dir <build> --output-on-failure -R 'emr\\.vis_' -j4",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "retries": 0,
+      "wall_s": 130.12,
+      "log": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/final-vis-tests.log",
+      "junit": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/batch3b-vis-parity/final-vis-tests.xml",
+      "note": "Includes explicit JSON robot config single/bimanual byte-equivalence regression."
+    }
+  }
+}

@@ -9,6 +9,9 @@ namespace htmr::emr::vis {
 // PNG and GIF preserve the input dimensions. No whole-video frame cache is
 // used.
 Image pad_to_even(const Image &image);
+// Concatenate compatible streams without re-encoding; retain the .txt manifest.
+void concat_mp4(const std::filesystem::path &out,
+                const std::vector<std::filesystem::path> &paths);
 
 class VideoWriter {
 public:

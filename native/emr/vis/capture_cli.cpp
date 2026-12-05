@@ -1,5 +1,7 @@
 // Test-only driver: the production CLI has no raw-capture environment switch.
 #include "cli.hpp"
+#include "dexterous_cli.hpp"
+#include "hoi_compare_cli.hpp"
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -27,6 +29,17 @@ int main(int argc, char **argv) {
       return htmr::emr::locomotion_visualize_main(argc - 2, argv + 2, observer);
     if (std::string(argv[2]) == "hoi")
       return htmr::emr::hoi_visualize_main(argc - 2, argv + 2, observer);
+    if (std::string(argv[2]) == "dexterous")
+      return htmr::emr::dexterous_visualize_main(argc - 2, argv + 2, false,
+                                                 observer);
+    if (std::string(argv[2]) == "dexterous-bimanual" ||
+        std::string(argv[2]) == "dexterous_bimanual")
+      return htmr::emr::dexterous_visualize_main(argc - 2, argv + 2, true,
+                                                 observer);
+    if (std::string(argv[2]) == "hoi-compare" ||
+        std::string(argv[2]) == "hoi_compare")
+      return htmr::emr::hoi_compare_visualize_main(argc - 2, argv + 2,
+                                                   observer);
     throw std::invalid_argument("unknown visualization");
   } catch (const std::exception &e) {
     std::cerr << e.what() << '\n';

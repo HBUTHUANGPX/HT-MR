@@ -41,11 +41,11 @@
 | `scripts/setup/fit_floor_points.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/setup/fit_thumb_map.py` | `native/emr/setup/ (to be added)` | missing |
 | `scripts/tools/check_certified_geometry.py` | `native/emr/eval/certified_geometry.cpp` | uncached exact/certified extraction and scoring, conservative bounds with exact fallback, directory/cache/run comparison; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
-| `scripts/visualize/dexterous.py` | `emr-native visualize dexterous` → `umr-native view` | native view/ffmpeg adapter implemented; EMR schema parity pending |
-| `scripts/visualize/dexterous_bimanual.py` | `emr-native visualize dexterous-bimanual` → `umr-native view` | native adapter implemented; EMR schema parity pending |
-| `scripts/visualize/hoi.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | in-process CPU human/robot/object/table rendering, original flags/defaults, MP4 and PNG still; Step 3A short image/video comparison below |
-| `scripts/visualize/hoi_compare.py` | `emr-native visualize hoi-compare` → `umr-native view` | native adapter implemented; EMR schema parity pending |
-| `scripts/visualize/locomotion.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | in-process CPU visual/collision geometry and aligned source skeleton, streaming MP4; Step 3A short image/video comparison below |
+| `scripts/visualize/dexterous.py` | `native/emr/vis/dexterous_cli.cpp` | in-process episode/anchors/multi-method panels, metadata, skip, bounded jobs and concat; Step 3B short differential evidence below |
+| `scripts/visualize/dexterous_bimanual.py` | `native/emr/vis/dexterous_cli.cpp` | in-process world-space left reflection, face winding, two-hand panels, jobs and concat; Step 3B evidence below |
+| `scripts/visualize/hoi.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | in-process CPU human/robot/object/table rendering, original flags/defaults, MP4 and PNG still; Step 3A short image/video comparison below; all-five-command dispatch regression extended in Step 3B |
+| `scripts/visualize/hoi_compare.py` | `native/emr/vis/hoi_compare_cli.cpp` | in-process tracked panels, anchors/SDF labels, eval overlays, sheets/stills and finite worker queue; Step 3B evidence below |
+| `scripts/visualize/locomotion.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | in-process CPU visual/collision geometry and aligned source skeleton, streaming MP4; Step 3A short image/video comparison below; all-five-command dispatch regression extended in Step 3B |
 
 ## Reference package inventory
 
@@ -60,7 +60,7 @@ The reference package contains 102 Python modules outside its cache. The native 
 | `tasks/dexterous/*` | `native/emr/dexterous/` | native solver, preparation and batch output layer; Batch 1B short two-robot/multi-method/bimanual acceptance; licensed long-capture coverage remains open |
 | `tasks/hoi/*` | `native/emr/hoi/` | hand_first and decoupled plus standard/legacy CLI implemented; Batch 1A short acceptance |
 | `eval/*` | `native/emr/eval/` | locomotion and dexterous comparison migrated in Step 2A; HOI evaluation migrated in Step 2B; acceptance is scoped to the recorded differential fixtures |
-| `vis/*` | `native/emr/vis/` | CPU render/robot/video implemented; locomotion and HOI CLIs migrated in Step 3A; dexterous/bimanual/HOI-comparison CLI migration remains open |
+| `vis/*` | `native/emr/vis/` | CPU render/robot/video implemented; locomotion and HOI CLIs migrated in Step 3A; all five visualization CLIs migrated in Steps 3A/3B; differential acceptance is limited to the recorded synthetic fixtures |
 | `datasets/*` | `native/emr/data/` | partial dataset adapters; complete conversion command parity incomplete |
 | `geometry/*`, `robots/*`, `human/*` | existing native EMR geometry/kinematics/human libraries | partial; require API/output matrix |
 | `prep.py`, `setup/*` | `native/emr/setup/` | missing unified native setup commands |
@@ -318,6 +318,50 @@ and a constructed HOI trajectory, not licensed production capture acceptance.
 Default 14/16-pixel text matches the pinned Pillow font exactly. Embedded glyphs
 cover sizes 8–32, 48 and 64; other positive sizes use bitmap scaling, which is not
 claimed identical to arbitrary-size FreeType rasterization.
+
+
+### Step 3B: remaining native visualization commands
+
+All five public visualization commands now call the native CPU rendering
+library in process. The old `run_view` dispatcher and `umr-native view`
+visualization forwarding have been removed. Dexterous single/bimanual paths
+load dataset episodes and stored anchors/metrics, preserve float32 hand FK,
+color contact vertices and pads, restore left-hand world geometry and winding,
+and render the original two-row layouts. Finite `--jobs` workers own their
+render state; concat uses the ffmpeg demuxer without re-encoding. HOI comparison
+uses the shared evaluation SDF/context for signed distances, carries anchors
+with their nearest rigid part, colors gate/hover frames, tracks object close-ups,
+and emits the original worst-frame contact sheets and clamped stills. Its
+finite subprocess queue polls every owned PID so a slow clip cannot hold up
+reuse of another completed worker's CPU slot.
+
+The acceptance record is
+[`batch3b-vis-dex-hoi-compare-parity.json`](../evidence/batch3b-vis-dex-hoi-compare-parity.json).
+Six same-argument cases cover single-hand three-method output, active anchors
+and two-file concat, three-method bimanual mirroring/concat, normal and
+annotated HOI comparison, and single-view sheet-only output. File inventories,
+JSON metadata, concat manifests, dimensions, frame counts and FPS match.
+Single-hand and bimanual three-method images/videos match exactly. Across the
+inspected artifacts, raw RGB MAE is `1.4958345560154922e-6` (max 2), decoded
+video MAE is `0.00318532964778874` (max 17), and sheet/still PNG MAE is
+`1.5217085146454002e-5` (max 16). Concat frames are included again in the
+aggregate inspected-video count. These are measured differences, not a claim
+of whole-image equality. Active-contact raw hand renders differ in five
+channels by one level per four-frame clip; encoding amplifies those sparse
+differences. Both Python and native `--jobs 2` match their respective serial
+outputs, and existing single-hand videos retain their timestamps and hashes
+on the skip path.
+
+The fixtures are synthetic, four-frame inputs. The paired fixture has empty
+stored anchors; the separate active-contact fixture exercises nonempty anchors.
+HOI gate/hover annotations deliberately mark normal, gate, hover and combined
+frames to test visualization precedence; they do not claim evaluator quality.
+This does not establish licensed GRAB/ARCTIC/OakInk2 long-capture acceptance or
+universal pixel equality across hardware/BLAS/font environments.
+The combined regression passed 111/111 with `-j4` in 284.02 seconds without
+retries. Review then found and fixed explicit robot JSON path resolution
+(the old code appended a second `.json`). Its dedicated regression first
+reproduced the failure; final focused validation is recorded in the evidence.
 
 1. Registry, paths, cache, and all reference configs.
 2. Unified `emr-native retarget` with locomotion, dexterous, HOI including `decoupled`.

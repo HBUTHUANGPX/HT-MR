@@ -44,6 +44,10 @@ with tempfile.TemporaryDirectory(prefix='htmr-video-') as tmp:
         frame = raw[k*stride:(k+1)*stride]
         for i in range(0, stride, 3):
             assert frame[i+k] >= 240 and all(frame[i+c] <= 15 for c in range(3) if c != k)
+    joined = probe(root/'joined.mp4')
+    assert int(joined['nb_read_frames']) == 6 and (joined['width'],joined['height']) == (18,16), joined
+    assert decode(root/'joined.mp4') == raw + raw, 'concat must preserve decoded frames'
+    assert (root/'joined.txt').is_file()
     assert int(probe(root/'destructor.mp4')['nb_read_frames']) == 1
     png = root/'odd.png'
     info = probe(png)

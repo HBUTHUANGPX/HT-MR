@@ -17,6 +17,8 @@
 
 #ifdef HTMR_ENABLE_EMR_VIS
 #include "../vis/cli.hpp"
+#include "../vis/dexterous_cli.hpp"
+#include "../vis/hoi_compare_cli.hpp"
 #endif
 #ifdef HTMR_ENABLE_EMR_EVAL
 #include "../eval/locomotion.hpp"
@@ -91,22 +93,6 @@ int run_runner(const std::filesystem::path& runner, int argc, char** argv, int f
   return 127;
 }
 
-int run_view(int argc, char** argv, const char* argv0) {
-  if (argc < 4 || std::string(argv[3]) != "--root") {
-    std::cerr << "emr-native visualize: --root ROOT is required; remaining options use the native view schema\n";
-    return 2;
-  }
-  const auto runner = sibling_runner(argv0, "umr-native");
-  std::vector<std::string> args{runner.string(), "view"};
-  for (int i = 3; i < argc; ++i) args.emplace_back(argv[i]);
-  std::vector<char*> raw;
-  for (auto& arg : args) raw.push_back(arg.data());
-  raw.push_back(nullptr);
-  execv(raw[0], raw.data());
-  std::cerr << "emr-native: cannot execute native view runner: " << strerror(errno) << '\n';
-  return 127;
-}
-
 int run_umr_args(const std::vector<std::string>& args, const char* argv0) {
   const auto runner = sibling_runner(argv0, "umr-native");
   std::vector<std::string> command{runner.string()};
@@ -136,15 +122,11 @@ int main(int argc, char** argv) {
 #ifdef HTMR_ENABLE_EMR_VIS
   if (group == "visualize" && command == "locomotion") return htmr::emr::locomotion_visualize_main(argc-2, argv+2);
   if (group == "visualize" && command == "hoi") return htmr::emr::hoi_visualize_main(argc-2, argv+2);
+  if (group == "visualize" && command == "dexterous") return htmr::emr::dexterous_visualize_main(argc-2, argv+2);
+  if (group == "visualize" && (command == "dexterous-bimanual" || command == "dexterous_bimanual")) return htmr::emr::dexterous_visualize_main(argc-2, argv+2, true);
+  if (group == "visualize" && (command == "hoi-compare" || command == "hoi_compare")) return htmr::emr::hoi_compare_visualize_main(argc-2, argv+2);
 #endif
   if (group == "setup" && command == "fetch-assets") return fetch_assets_check(argc, argv);
-  if (group == "visualize") {
-    const std::array<std::string, 3> commands = {"dexterous", "dexterous-bimanual", "hoi-compare"};
-    if (std::find(commands.begin(), commands.end(), command) == commands.end()) {
-      std::cerr << "emr-native: unknown visualize command: " << command << '\n'; return 2;
-    }
-    return run_view(argc, argv, argv[0]);
-  }
   if (group == "data" && command == "lafan1-to-smplx") {
     std::vector<std::string> translated{"convert-lafan"};
     for (int i = 3; i < argc; ++i) {

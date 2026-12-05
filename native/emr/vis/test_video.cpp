@@ -76,6 +76,9 @@ int main(int argc, char **argv) {
       writer.close();
       rejects([&] { writer.append(red); });
     }
+    fs::copy_file(dir / "odd ; literal.mp4", dir / "quote ' clip.mp4");
+    concat_mp4(dir / "joined.mp4", {dir / "odd ; literal.mp4", dir / "quote ' clip.mp4"});
+    rejects([&] { concat_mp4(dir / "missing.mp4", {dir / "missing input.mp4"}); });
     // Exception/destruction must still finish and reap an existing encoder.
     {
       VideoWriter writer(dir / "destructor.mp4");

@@ -8,6 +8,7 @@
 #include <cmath>
 #include <cstring>
 #include <fcntl.h>
+#include <fstream>
 #include <limits>
 #include <poll.h>
 #include <pthread.h>
@@ -410,6 +411,37 @@ void VideoWriter::close() {
     s.encoder.reset();
     throw;
   }
+}
+void concat_mp4(const fs::path &out, const std::vector<fs::path> &paths) {
+  auto output = fs::absolute(out);
+  fs::create_directories(output.parent_path());
+  auto manifest = output;
+  manifest.replace_extension(".txt");
+  std::ofstream stream(manifest);
+  if (!stream)
+    throw std::runtime_error("cannot write concat manifest: " +
+                             manifest.string());
+  for (const auto &path : paths) {
+    const auto relative =
+        fs::absolute(path).lexically_relative(output.parent_path()).string();
+    if (relative.find_first_of("\r\n") != std::string::npos)
+      throw std::invalid_argument("concat input path contains a newline");
+    stream << "file '";
+    for (char c : relative) {
+      if (c == '\'')
+        stream << "'\\''";
+      else
+        stream << c;
+    }
+    stream << "'\n";
+  }
+  stream.close();
+  if (!stream)
+    throw std::runtime_error("failed writing concat manifest");
+  Encoder encoder({umr::native_ffmpeg().string(), "-y", "-loglevel", "error",
+                   "-f", "concat", "-safe", "0", "-i", manifest.string(), "-c",
+                   "copy", output.string()});
+  encoder.close();
 }
 fs::path write_mp4(const fs::path &path, const FrameSource &next, double fps,
                    double quality) {
