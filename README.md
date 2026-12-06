@@ -1,4 +1,4 @@
-# HT-MR v2.0
+# HT-MR v2.1
 
 HT-MR is a C++20/Rust motion-retargeting implementation with two unified
 executables: `umr-native` and `emr-native`. The source tree contains **zero
@@ -15,6 +15,19 @@ Acceptance covers the recorded synthetic/short fixtures, not arbitrary full
 production datasets. Native test drivers use independently generated, SHA-checked
 frozen references; new original-reference scenarios require offline preparation
 outside this repository. Historical evidence describes its recorded revision.
+
+## v2.1 upstream integration
+
+The five upstream commits after `449a344` through `315b40e` are integrated
+selectively: RFC1950 compressed motion collections, typed sequence metadata,
+missing-translation slicing semantics, proximity candidate fallbacks, and
+optional sealed GPU cubins with host-driver provenance. Lazy NPZ pose loading,
+the 16-thread regression gate, and the unified EMR runtime are retained.
+Acceptance: **506/506 CTests passed** under the Python-denial PATH. Relocated
+UMR two-worker collections, PiPlus local-region audit and EMR locomotion produced
+zero Python executions and zero forbidden successful opens in strace.
+No upstream Python scripts are imported. Historical upstream throughput numbers
+are not current HT-MR benchmarks; see the [merge evidence](docs/evidence/htmr-v2.1-umr-independent-workers-merge.json).
 
 ## Build and test
 

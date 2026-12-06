@@ -1,9 +1,21 @@
 #!/usr/bin/env bash
 # Assemble a sealed native distribution from a configured build. No Python.
-# Usage: install_bundle.sh BUILD DEST [--include-tests]
+# Usage: install_bundle.sh BUILD DEST [--include-tests] [--gpu-cubin CUBIN]
 set -euo pipefail
-[[ $# == 2 || ( $# == 3 && $3 == --include-tests ) ]] || { echo 'Usage: install_bundle.sh BUILD DEST [--include-tests]' >&2; exit 2; }
+[[ $# -ge 2 ]] || { echo 'Usage: install_bundle.sh BUILD DEST [--include-tests] [--gpu-cubin CUBIN]' >&2; exit 2; }
 build=$(realpath "$1"); dest=$(realpath -m "$2"); tooling=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+shift 2
+include_tests=false; gpu_cubin=
+while (($#)); do
+ case $1 in
+  --include-tests) include_tests=true; shift;;
+  --gpu-cubin) [[ $# -ge 2 ]] || { echo 'Missing --gpu-cubin value' >&2; exit 2; }; gpu_cubin=$(realpath "$2"); shift 2;;
+  *) echo "Unknown option: $1" >&2; exit 2;;
+ esac
+done
+if [[ -n $gpu_cubin ]]; then
+ [[ -f $gpu_cubin ]] && readelf -h "$gpu_cubin" >/dev/null 2>&1 || { echo 'GPU cubin must have a valid ELF header' >&2; exit 2; }
+fi
 [[ ! -e $dest ]] || { echo "Refusing to overwrite $dest" >&2; exit 1; }
 [[ -f $build/runtime-inputs.tsv && -f $build/runtime-executables.txt ]] || { echo 'Configure with unified runtime CMake first' >&2; exit 1; }
 patch=${PATCHELF:-patchelf}; command -v "$patch" >/dev/null
@@ -17,11 +29,11 @@ copy_file(){
  if [[ -n ${origins[$rel]:-} ]]; then cmp -s "$src" "${origins[$rel]}" || { echo "Conflicting runtime $rel" >&2; exit 1; }; return; fi
  mkdir -p "$(dirname "$dest/$rel")"; cp -L "$src" "$dest/$rel"; origins[$rel]=$src
  printf '%s\t%s\t%s\n' "$rel" "$(sha256sum "$src" | cut -d' ' -f1)" "$src" >> "$dest/audit/source-identity.tsv"
- if readelf -h "$src" >/dev/null 2>&1; then roots+=("$src"); root_rels+=("$rel"); fi
+ if [[ $rel != share/umr/cuda/*.cubin ]] && readelf -h "$src" >/dev/null 2>&1; then roots+=("$src"); root_rels+=("$rel"); fi
 }
 while IFS= read -r exe; do
  name=$(basename "$exe")
- if [[ $name == *test* || $name == *probe* ]]; then [[ ${3:-} == --include-tests ]] || continue; fi
+ if [[ $name == *test* || $name == *probe* ]]; then $include_tests || continue; fi
  [[ -x $exe ]] || { echo "Configured executable is not built: $exe" >&2; exit 1; }
  copy_file "$exe" "bin/$name"; executables+=("$dest/bin/$name")
 done < "${HTMR_BUNDLE_EXECUTABLE_LIST:-$build/runtime-production-executables.txt}"
@@ -39,6 +51,11 @@ while IFS=$'\t' read -r id expected path; do
  copy_file "$path" "$rel"
  printf '%s\tBUILD\t%s\n' "$id" "$dest/$rel" >> "$dest/audit/final-inputs.tsv"
 done < "$build/runtime-inputs.tsv"
+if [[ -n $gpu_cubin ]]; then
+ copy_file "$gpu_cubin" share/umr/cuda/normal_jacobian.cubin
+ printf 'resource/cuda/normal_jacobian.cubin\tBUILD\t%s\n' "$dest/share/umr/cuda/normal_jacobian.cubin" >> "$dest/audit/final-inputs.tsv"
+fi
+: > "$dest/audit/host-driver-requirements.tsv"
 # Configuration defaults are discovered relative to the installed executable.
 mkdir -p "$dest/share/htmr/configs"
 while IFS= read -r -d '' resource; do
@@ -77,14 +94,18 @@ for ((i=0;i<root_count;++i)); do
   name=$(basename "$lib")
   case $name in libpython*|*.cpython-*) echo "Forbidden Python dependency $lib" >&2; exit 1;; libmkl*) continue;; esac
   # Leave kernel/driver interfaces host-owned; ordinary ELF libraries are bundled.
-  case $name in libcuda.so*|libnvidia-*) continue;; esac
+  case $name in libcuda.so*|libnvidia-*.so*|libGLX_nvidia.so*|libEGL_nvidia.so*)
+   printf '%s\t%s\n' "$name" "$(sha256sum "$lib" | cut -d' ' -f1)" >> "$dest/audit/host-driver-requirements.tsv"
+   continue;; esac
   copy_file "$lib" "$dependency_dir/$name"
  done < <(awk '/=> \/.* \(/ {print $3} /^[[:space:]]*\/.* \(/ {print $1}' "$dest/audit/ldd-current.txt")
 done
 rm -f "$dest/audit/ldd-current.txt"
+sort -u -o "$dest/audit/host-driver-requirements.tsv" "$dest/audit/host-driver-requirements.tsv"
 # Capture licenses before provenance paths are removed from the installed tree.
 bash "$tooling/collect_licenses.sh" "$dest" "$source_root"
 while IFS= read -r -d '' file; do
+ [[ $file != "$dest/share/umr/cuda/"*.cubin ]] || continue
  readelf -h "$file" >/dev/null 2>&1 || continue
  [[ $(basename "$file") != ld-linux* ]] || continue
  if readelf -d "$file" | grep -q '(NEEDED)'; then

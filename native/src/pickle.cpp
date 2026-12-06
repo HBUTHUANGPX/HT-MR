@@ -4,6 +4,8 @@
 #include "umr/value.hpp"
 #include <algorithm>
 #include <bit>
+#include <cmath>
+#include <boost/multiprecision/cpp_int.hpp>
 #include <cstring>
 #include <fstream>
 #include <limits>
@@ -202,12 +204,58 @@ class Reader {
     std::reverse(out.begin(), out.end());
     return out;
   }
+  // Dictionary keys use value equality, not the unused fields of a tagged node.
+  Pickle scalar_key(const Pickle &p) {
+    if (!p->array || !p->array->shape.empty()) return p;
+    const auto &a=*p->array; const auto &d=a.dtype;
+    if(d.size()<3 || a.nbytes>8) return p;
+    uint64_t bits=0;
+    for(size_t i=0;i<a.nbytes;++i) {
+      size_t j=d[0]=='>'?a.nbytes-1-i:i;
+      bits|=uint64_t(std::to_integer<unsigned>(a.data[j]))<<(8*i);
+    }
+    if(d[1]=='b') {auto n=node(K::Bool);n->boolean=bits!=0;return n;}
+    if(d[1]=='u') return decimal_integer(std::to_string(bits));
+    if(d[1]=='i') {
+      if(a.nbytes && a.nbytes<8 && (bits & (uint64_t(1)<<(a.nbytes*8-1)))) bits|=(~uint64_t(0))<<(a.nbytes*8);
+      return integer(std::bit_cast<int64_t>(bits));
+    }
+    if(d[1]=='f' && (a.nbytes==4 || a.nbytes==8)) {
+      auto n=node(K::Float); n->real=a.nbytes==4?double(std::bit_cast<float>(uint32_t(bits))):std::bit_cast<double>(bits);return n;
+    }
+    return p;
+  }
+  bool key_equal(const Pickle &left, const Pickle &right, size_t depth=0) {
+    if(left==right) return true;
+    if(depth>64) throw Error("ValueError","overdeep pickle dictionary key");
+    auto a=scalar_key(left), b=scalar_key(right);
+    auto integral=[](K k){return k==K::Bool || k==K::Integer || k==K::BigInteger;};
+    auto integer_value=[](const Pickle &p)->boost::multiprecision::cpp_int {
+      if(p->kind==K::BigInteger)return boost::multiprecision::cpp_int(p->text);
+      return p->kind==K::Bool?boost::multiprecision::cpp_int(p->boolean):boost::multiprecision::cpp_int(p->integer);
+    };
+    if(integral(a->kind) && integral(b->kind)) return integer_value(a)==integer_value(b);
+    if(a->kind==K::Float && integral(b->kind)) return std::isfinite(a->real) && std::trunc(a->real)==a->real && boost::multiprecision::cpp_int(a->real)==integer_value(b);
+    if(b->kind==K::Float && integral(a->kind)) return std::isfinite(b->real) && std::trunc(b->real)==b->real && boost::multiprecision::cpp_int(b->real)==integer_value(a);
+    if(a->kind!=b->kind)return false;
+    switch(a->kind) {
+      case K::Null:return true;
+      case K::Float:return a->real==b->real;
+      case K::String:case K::Bytes:return a->text==b->text;
+      case K::Tuple:
+        if(a->items.size()!=b->items.size())return false;
+        for(size_t i=0;i<a->items.size();++i)if(!key_equal(a->items[i],b->items[i],depth+1))return false;
+        return true;
+      case K::Array:
+        return a->array && b->array && a->array->shape.empty() && b->array->shape.empty() && a->array->dtype==b->array->dtype && a->array->nbytes==b->array->nbytes && std::memcmp(a->array->data,b->array->data,a->array->nbytes)==0;
+      default:return false;
+    }
+  }
   void set(Pickle dict, Pickle key, Pickle value) {
     if (dict->kind != K::Dict)
       throw Error("ValueError", "pickle setitem target is not a dict");
     for (auto &[k, v] : dict->entries)
-      if (k->kind == key->kind && k->text == key->text &&
-          k->integer == key->integer) {
+      if (key_equal(k, key)) {
         v = value;
         return;
       }

@@ -1,14 +1,18 @@
 # Native runtime packaging
 
+HT-MR uses the unified sealed installer below. The [upstream closeout](../../docs/native_delivery_closeout_20261204.md)
+is historical upstream evidence; its RTX4060 CUBIN and external evidence directory
+are not shipped by this repository. Current acceptance is recorded separately in
+`docs/evidence/htmr-v2.1-umr-independent-workers-merge.json`.
+
 Build `umr-native` with all required CMake features first. Packaging runs on the
 pinned Linux host and uses Bash, binutils, rsync and patchelf (tested 0.14.3).
 The installed program itself is the C++ ELF executable, not a shell/Python wrapper.
 
 ```sh
-PATCHELF=/path/to/patchelf ./native/packaging/install_bundle.sh \
-  /path/to/build/umr-native /path/to/native \
-  /path/to/warp-native-root /path/to/lib_coacd.so \
-  /path/to/openusd-prefix /path/to/pinned-ffmpeg /fresh/install/path
+PATCHELF=/path/to/patchelf HTMR_FFMPEG=/path/to/ffmpeg \
+  ./native/packaging/install_bundle.sh /absolute/build /fresh/install/path
+# Optional: append --gpu-cubin /path/to/normal_jacobian.cubin
 /fresh/install/path/bin/umr-native retarget --root PROJECT --config CONFIG --out RESULT
 ```
 
@@ -17,7 +21,14 @@ The installer copies native ELF dependencies, cuDNN/NVRTC dynamic components,
 CoACD, Warp, USD plugin resources and Viser. It rejects Python payloads and missing
 linked libraries, detects colliding library basenames, rewrites development RPATHs
 to relative paths, and writes source hashes and installed file hashes under `audit`.
-`READY` means packaging finished; it is not a full-workflow acceptance certificate.
+`ASSEMBLED` means packaging finished; it is not a full-workflow acceptance certificate.
+Supply the original FFmpeg binary, not one whose RPATH was already rewritten by
+an older bundle. Otherwise its dependency closure can resolve old, patched system
+libraries and correctly trigger the duplicate-basename conflict check.
+The optional `--gpu-cubin CUBIN` installer flag supplies a GPU normal-Jacobian
+CUBIN. It is copied to `share/umr/cuda/normal_jacobian.cubin` and included in the
+hash manifest. Set `batch.normal_jacobian_cubin` to that path under the relocated
+bundle when selecting the CUDA backend; the CUBIN must match the target GPU.
 Never rewrite the ELF interpreter's own RPATH: an initial packaging experiment
 segfaulted before strace startup; preserving the interpreter bytes fixed it.
 
@@ -32,6 +43,9 @@ and mounts only an explicit TSV allowlist of input/output assets. It exposes the
 host's native GPU driver closure and strace tooling, not a Python installation.
 Its trace rejects successful Python/venv file access. `check_bundle_viser.sh`
 uses this environment for the public folder capture differential suite.
+The isolation runner explicitly preserves SOMA model/wrap/device selectors and
+`CUDA_VISIBLE_DEVICES`, including an empty selector for CPU-only checks. Referenced
+assets still require explicit mounts; development Python directories are not exposed.
 
 Measured deployment checks (correctness, not performance):
 
@@ -85,3 +99,10 @@ CTest in strace: internal deployment tests use ptrace themselves.
 `<bundle>.final-inputs.tsv` beside the package to keep developer provenance paths
 out of runtime discovery. Include these sidecars in audit archives. The package
 ships 52 EMR configuration/support files plus the registry checksum list.
+
+Host NVIDIA driver libraries are not bundled. `audit/host-driver-requirements.tsv`
+records their basenames and SHA256 hashes without developer paths. Full input
+provenance remains in external `.source-identity.tsv` / `.final-inputs.tsv`
+sidecars. A supplied cubin must have a valid ELF header and explicit license
+provenance through `HTMR_LICENSE_MAP` when it is not built from repository code.
+Its hash is sealed as a resource; it is not processed as a host shared library.

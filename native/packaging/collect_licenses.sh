@@ -70,7 +70,7 @@ while IFS= read -r -d '' f; do
  rel=${f#"$source_root/"}; mkdir -p "$dest/share/licenses/source/$(dirname "$rel")"; cp "$f" "$dest/share/licenses/source/$rel"
 done < <(find "$source_root/native/vendor" "$source_root/native/third_party" "$source_root/native/src/source_sort_numpy126" -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' \) -print0)
 
-for component in libeigen3-dev; do
+for component in libeigen3-dev libboost1.83-dev; do
  if [[ -f /usr/share/doc/$component/copyright ]]; then
   mkdir -p "$dest/share/licenses/$component"
   cp /usr/share/doc/$component/copyright "$dest/share/licenses/$component/copyright"

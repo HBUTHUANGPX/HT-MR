@@ -1,0 +1,259 @@
+{
+  "release": "HT-MR v2.1",
+  "date": "2026-12-06",
+  "baseline": "82577c96b4721d1b10f215f4298a133e889cfef9",
+  "upstream": {
+    "repository": "https://github.com/HighTorque-Locomotion/HT_UMR.git",
+    "branch": "codex/independent-pipeline-workers",
+    "range": "449a344689f32e5339ecd7dee1b9f6b9d73db4ca..315b40e739ea7b18c21ca2ebc3ac4b424de2e640",
+    "commits": [
+      "7cdc1185f4b465e9385604d034352d8b6a9c9f7b",
+      "63c76eb4f014ca97550f0e0827431d97b26f9bee",
+      "8cb957af5be67b40cf59ed7144e262d334d3278e",
+      "fe4febc00016c2854f9392473df4ac29ee543c43",
+      "315b40e739ea7b18c21ca2ebc3ac4b424de2e640"
+    ]
+  },
+  "merge_ledger": {
+    "native": [
+      "RFC1950 header recognition",
+      "joblib collection insertion-order/index/key selection and typed sequence metadata",
+      "post-slice default translation bounds",
+      "source_joint_names audit export",
+      "proximity vector-to-scalar fallback, memory budgets and RAII"
+    ],
+    "preserved": [
+      "lazy NPZ pose key precedence",
+      "require_ambient16 motion test gate",
+      "unified HT-MR/EMR runtime sealing"
+    ],
+    "packaging": [
+      "optional ELF cubin resource and sealed SHA256",
+      "path-free host-driver basename/hash inventory",
+      "Boost header-only license notice"
+    ],
+    "documentation": "Five upstream reports imported as historical provenance; current acceptance separated",
+    "excluded": "No upstream Python scripts imported"
+  },
+  "review": {
+    "important_findings_fixed": [
+      "Value-aware pickle key equality prevents float/tuple/bool/NumPy-scalar dictionary collisions",
+      "Explicit historical-upstream attribution in feature contract"
+    ],
+    "typed_key_regression": {
+      "red": "distinct typed dictionary keys collapsed",
+      "green": "umr.motion_collection passed after fix"
+    },
+    "scope": "Read-only whole-change review, followed by one fix pass"
+  },
+  "tests": {
+    "added": [
+      "proximity_candidates",
+      "umr.motion_collection",
+      "umr.joblib_rfc1950"
+    ],
+    "targeted_passed": 3,
+    "full_suite": {
+      "total": 506,
+      "passed": 506,
+      "failed": 0,
+      "retries": 0,
+      "python_denial_path": true,
+      "log_sha256": "dff89072e49c60eae7f98223d2e3236fadd6c0c6f9ef9b71f074b942345e33dd",
+      "wall_time_s": 836.62
+    },
+    "initial_run": "Interrupted deliberately for review-found pickle fix; not acceptance; final suite restarted without retry flag"
+  },
+  "relocation": {
+    "execve": 5,
+    "forbidden_successful_openat": 0,
+    "pass": true,
+    "python_execve": 0,
+    "successful_openat": 713,
+    "violations": []
+  },
+  "independent_workers": {
+    "workers": 2,
+    "results": {
+      "a": {
+        "qpos": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            3,
+            36
+          ]
+        },
+        "source_sequence_key": {
+          "descr": "<U1",
+          "fortran_order": false,
+          "shape": []
+        },
+        "frame_ids": {
+          "descr": "<i4",
+          "fortran_order": false,
+          "shape": [
+            3
+          ]
+        }
+      },
+      "b": {
+        "qpos": {
+          "descr": "<f4",
+          "fortran_order": false,
+          "shape": [
+            3,
+            36
+          ]
+        },
+        "source_sequence_key": {
+          "descr": "<U1",
+          "fortran_order": false,
+          "shape": []
+        },
+        "frame_ids": {
+          "descr": "<i4",
+          "fortran_order": false,
+          "shape": [
+            3
+          ]
+        }
+      }
+    },
+    "pass": true
+  },
+  "source_joint_names": {
+    "source": "SMPL-X",
+    "field": "source_joint_names",
+    "schema": {
+      "descr": "|O",
+      "fortran_order": false,
+      "shape": []
+    },
+    "scope": "null-name SMPL-X local-region audit path; nonempty SOMA names code-reviewed, not separately exercised here"
+  },
+  "emr": "relocated retarget locomotion: four frames, nonfinite=0, automatic installed config discovery; no EMR_CONFIG_DIR",
+  "bundle": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/distribution/htmr-release-v2.1",
+    "file_count": 1191,
+    "configuration_files": 53,
+    "python_files": 0,
+    "audit": "installer audit and relocated audit passed",
+    "checksum_verification": "sha256sum -c audit/SHA256SUMS passed",
+    "binaries": {
+      "umr-native": "e631fe131b7b784b0dbd79b53ba95d3bdeb7a901235f5124bd8850650f22fc9b",
+      "emr-native": "7694c4ba4b82fe7596f1b9d806e0ceb97f7a1d19c55eb50ddbbafad59ff9cb5b",
+      "ffmpeg": "77359bacaa564b7bfe0c5ed03c6d2f46f5ce8b2c7563cf9db6bc0b960387dcea"
+    },
+    "cubin": {
+      "architecture": "sm_89",
+      "source": "native/cuda/normal_jacobian.cu",
+      "sha256": "8c082cd1c79d45cae86391e33e7bb2c3d5e069b80b099008747e7ca496ea10db",
+      "invalid_elf_exit": 2,
+      "tamper_exit": 1,
+      "tamper_message": "Runtime resource verification failed: runtime SHA256 mismatch for resource/cuda/normal_jacobian.cubin: /tmp/htmr-relocated-verify-v2.1/bin/../share/umr/cuda/normal_jacobian.cubin",
+      "license": "explicit repository license map"
+    },
+    "host_driver_rows": 0
+  },
+  "scope_boundaries": [
+    "New relocation acceptance uses synthetic three-frame UMR collections and four-frame EMR GRAB fixture; not a new long-motion benchmark",
+    "Two process workers exercised; thread-mode control-flow remains covered by existing tests, not a new throughput benchmark",
+    "CUBIN installation/sealing exercised, GPU execution and universal numerical equivalence not newly claimed",
+    "No nonempty SOMA source_joint_names audit replay in this batch; changed branch reviewed; SMPL-X null-name mapping exercised",
+    "Host-driver inventory empty for this CPU bundle link closure; dynamic GPU driver compatibility remains host responsibility",
+    "Python used only outside production/test runtime for editing, archive metadata and upload; no Python files imported",
+    "Twelve typed-key offline comparisons used host Python only to construct reference Pickle arrays; product and CTest execution remain native"
+  ],
+  "typed_key_end_to_end": [
+    {
+      "case": "float",
+      "index": 0,
+      "key_dtype": "float64",
+      "key_shape": [],
+      "pass": true
+    },
+    {
+      "case": "float",
+      "index": 1,
+      "key_dtype": "float64",
+      "key_shape": [],
+      "pass": true
+    },
+    {
+      "case": "tuple",
+      "index": 0,
+      "key_dtype": "int64",
+      "key_shape": [
+        2
+      ],
+      "pass": true
+    },
+    {
+      "case": "tuple",
+      "index": 1,
+      "key_dtype": "int64",
+      "key_shape": [
+        2
+      ],
+      "pass": true
+    },
+    {
+      "case": "bool",
+      "index": 0,
+      "key_dtype": "bool",
+      "key_shape": [],
+      "pass": true
+    },
+    {
+      "case": "bool",
+      "index": 1,
+      "key_dtype": "bool",
+      "key_shape": [],
+      "pass": true
+    },
+    {
+      "case": "numpy_int",
+      "index": 0,
+      "key_dtype": "int64",
+      "key_shape": [],
+      "pass": true
+    },
+    {
+      "case": "numpy_int",
+      "index": 1,
+      "key_dtype": "int64",
+      "key_shape": [],
+      "pass": true
+    },
+    {
+      "case": "numpy_float",
+      "index": 0,
+      "key_dtype": "float64",
+      "key_shape": [],
+      "pass": true
+    },
+    {
+      "case": "numpy_float",
+      "index": 1,
+      "key_dtype": "float64",
+      "key_shape": [],
+      "pass": true
+    },
+    {
+      "case": "bigint",
+      "index": 0,
+      "key_dtype": "object",
+      "key_shape": [],
+      "pass": true
+    },
+    {
+      "case": "bigint",
+      "index": 1,
+      "key_dtype": "object",
+      "key_shape": [],
+      "pass": true
+    }
+  ],
+  "tracked_python_files": 0
+}
