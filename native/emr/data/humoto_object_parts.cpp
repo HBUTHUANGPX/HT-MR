@@ -300,7 +300,7 @@ int humoto_object_parts_main(int argc, char **argv) {
     return 2;
   }
   try {
-    auto r = roots();
+    auto r = humoto_detail::roots();
     if (out.empty())
       out = r.data / "datasets/hoi/humoto_parts";
     for (auto &seq : sequences) {

@@ -4,7 +4,7 @@
 namespace htmr::emr::data {
 struct Roots {
   std::filesystem::path repository, data, third_party, raw, datasets,
-      body_models;
+      body_models, config;
 };
 Roots roots(const std::filesystem::path &repository = {});
 std::string rel(const std::filesystem::path &, const Roots &);

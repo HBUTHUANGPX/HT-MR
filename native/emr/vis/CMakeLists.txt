@@ -14,10 +14,26 @@ target_link_libraries(htmr-test-emr-vis-robot PRIVATE htmr-emr-vis)
 add_test(NAME emr.vis_robot COMMAND htmr-test-emr-vis-robot)
 add_executable(htmr-test-emr-vis-video test_video.cpp)
 target_link_libraries(htmr-test-emr-vis-video PRIVATE htmr-emr-vis)
-if(HTMR_HOI_CLI_TEST_PYTHON)
-  add_test(NAME emr.vis_video COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_video.py $<TARGET_FILE:htmr-test-emr-vis-video>)
-endif()
+
+# All eight former Python entrypoints are standalone C++ programs. Reference
+# producers live outside the repository; no CTest command launches Python.
+foreach(name cli video-decode edges robot-config-path batch3a-parity batch3b-parity)
+  string(REPLACE "-" "_" source "${name}")
+  add_executable(htmr-test-emr-vis-${name} test_${source}.cpp)
+  target_link_libraries(htmr-test-emr-vis-${name} PRIVATE htmr-emr-vis)
+  target_compile_options(htmr-test-emr-vis-${name} PRIVATE -Wall -Wextra -ffp-contract=off -fno-fast-math)
+endforeach()
+target_compile_definitions(htmr-test-emr-vis-cli PRIVATE HTMR_VIS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+foreach(kind render robot)
+  add_executable(htmr-generate-emr-vis-${kind}-oracle generate_${kind}_oracle.cpp)
+  target_link_libraries(htmr-generate-emr-vis-${kind}-oracle PRIVATE htmr-emr-vis)
+  target_compile_options(htmr-generate-emr-vis-${kind}-oracle PRIVATE -Wall -Wextra -ffp-contract=off -fno-fast-math)
+endforeach()
+add_test(NAME emr.vis_video COMMAND htmr-test-emr-vis-video-decode $<TARGET_FILE:htmr-test-emr-vis-video>)
+set_tests_properties(emr.vis_video PROPERTIES TIMEOUT 180)
+add_test(NAME emr.vis_cli COMMAND htmr-test-emr-vis-cli $<TARGET_FILE:htmr-emr-native>)
+set_tests_properties(emr.vis_cli PROPERTIES TIMEOUT 330)
+
 set(HTMR_EMR_VIS_RENDER_ORACLE "" CACHE FILEPATH "Reference software rasterizer oracle")
 if(HTMR_EMR_VIS_RENDER_ORACLE)
   add_test(NAME emr.vis_render_reference COMMAND htmr-test-emr-vis-render ${HTMR_EMR_VIS_RENDER_ORACLE})
@@ -26,45 +42,43 @@ set(HTMR_EMR_VIS_ROBOT_ORACLE "" CACHE FILEPATH "Reference robot renderer oracle
 if(HTMR_EMR_VIS_ROBOT_ORACLE)
   add_test(NAME emr.vis_robot_reference COMMAND htmr-test-emr-vis-robot ${HTMR_EMR_VIS_ROBOT_ORACLE} --pixels)
 endif()
-if(HTMR_HOI_CLI_TEST_PYTHON)
-  add_test(NAME emr.vis_cli COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_cli.py $<TARGET_FILE:htmr-emr-native>)
-endif()
-
 add_executable(htmr-test-emr-vis-capture capture_cli.cpp)
 target_link_libraries(htmr-test-emr-vis-capture PRIVATE htmr-emr-vis)
-
+set(HTMR_EMR_VIS_REFERENCE_ROOT "" CACHE PATH "Independent original EMR checkout (source hash verification only)")
 set(HTMR_EMR_VIS_PARITY_ROOT "" CACHE PATH "Frozen same-argument visualization reference workspace")
-set(HTMR_EMR_VIS_REFERENCE_ROOT "" CACHE PATH "Original EMR checkout for optional edge-case tests")
-set(HTMR_EMR_VIS_ORACLE_PYTHON "${HTMR_HOI_CLI_TEST_PYTHON}" CACHE FILEPATH "Python with original EMR dependencies for edge-case reference runs")
-if(HTMR_HOI_CLI_TEST_PYTHON AND HTMR_EMR_VIS_PARITY_ROOT)
-  add_test(NAME emr.vis_cli_parity COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_batch3a_parity.py verify-native
-    --base ${HTMR_EMR_VIS_PARITY_ROOT}
-    --binary $<TARGET_FILE:htmr-emr-native>
-    --capture-binary $<TARGET_FILE:htmr-test-emr-vis-capture>
-    --total-timeout 300)
+set(HTMR_EMR_VIS_EDGES_ORACLE "" CACHE PATH "Frozen independent original negative-index bundle containing manifest.json")
+set(HTMR_EMR_VIS_RENDER_BUNDLE "" CACHE PATH "Audited frozen original render/font/camera bundle")
+set(HTMR_EMR_VIS_ROBOT_BUNDLE "" CACHE PATH "Audited frozen original robot geometry/image bundle")
+if(HTMR_EMR_VIS_PARITY_ROOT)
+  add_test(NAME emr.vis_cli_parity COMMAND htmr-test-emr-vis-batch3a-parity verify-native
+    --base ${HTMR_EMR_VIS_PARITY_ROOT} --reference ${HTMR_EMR_VIS_REFERENCE_ROOT}
+    --binary $<TARGET_FILE:htmr-emr-native> --capture-binary $<TARGET_FILE:htmr-test-emr-vis-capture> --total-timeout 300)
   set_tests_properties(emr.vis_cli_parity PROPERTIES TIMEOUT 330 RESOURCE_LOCK emr_vis_parity)
-  if(HTMR_EMR_VIS_REFERENCE_ROOT)
-    add_test(NAME emr.vis_indices COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-      ${CMAKE_CURRENT_SOURCE_DIR}/test_edges.py --base ${HTMR_EMR_VIS_PARITY_ROOT}
-      --reference ${HTMR_EMR_VIS_REFERENCE_ROOT} --python ${HTMR_EMR_VIS_ORACLE_PYTHON}
+  if(HTMR_EMR_VIS_EDGES_ORACLE)
+    add_test(NAME emr.vis_indices COMMAND htmr-test-emr-vis-edges --base ${HTMR_EMR_VIS_PARITY_ROOT}
+      --oracle ${HTMR_EMR_VIS_EDGES_ORACLE} --reference ${HTMR_EMR_VIS_REFERENCE_ROOT}
       --capture-binary $<TARGET_FILE:htmr-test-emr-vis-capture>)
-    set_tests_properties(emr.vis_indices PROPERTIES TIMEOUT 180)
+    set_tests_properties(emr.vis_indices PROPERTIES TIMEOUT 180 RESOURCE_LOCK emr_vis_parity)
   endif()
 endif()
-
+foreach(kind render robot)
+  string(TOUPPER "${kind}" upper)
+  if(HTMR_EMR_VIS_${upper}_BUNDLE)
+    add_test(NAME emr.vis_${kind}_oracle_bundle COMMAND htmr-generate-emr-vis-${kind}-oracle
+      --frozen ${HTMR_EMR_VIS_${upper}_BUNDLE} --reference ${HTMR_EMR_VIS_REFERENCE_ROOT} --check)
+    set_tests_properties(emr.vis_${kind}_oracle_bundle PROPERTIES TIMEOUT 180)
+  endif()
+endforeach()
 set(HTMR_EMR_VIS_BATCH3B_ROOT "" CACHE PATH "Frozen same-argument dexterous and HOI comparison visualization workspace")
-if(HTMR_HOI_CLI_TEST_PYTHON AND HTMR_EMR_VIS_BATCH3B_ROOT)
-  add_test(NAME emr.vis_batch3b_parity COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_batch3b_parity.py verify-native
-    --base ${HTMR_EMR_VIS_BATCH3B_ROOT}
-    --binary $<TARGET_FILE:htmr-emr-native>
-    --capture-binary $<TARGET_FILE:htmr-test-emr-vis-capture>
-    --total-timeout 600)
+if(HTMR_EMR_VIS_BATCH3B_ROOT)
+  add_test(NAME emr.vis_batch3b_parity COMMAND htmr-test-emr-vis-batch3b-parity verify-native
+    --base ${HTMR_EMR_VIS_BATCH3B_ROOT} --reference ${HTMR_EMR_VIS_REFERENCE_ROOT}
+    --binary $<TARGET_FILE:htmr-emr-native> --capture-binary $<TARGET_FILE:htmr-test-emr-vis-capture> --total-timeout 600)
   set_tests_properties(emr.vis_batch3b_parity PROPERTIES TIMEOUT 630 RESOURCE_LOCK emr_vis_batch3b_parity)
-  add_test(NAME emr.vis_robot_config_path COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_robot_config_path.py
+  add_test(NAME emr.vis_batch3b_behavior COMMAND htmr-test-emr-vis-batch3b-parity behavior
+    --base ${HTMR_EMR_VIS_BATCH3B_ROOT} --reference ${HTMR_EMR_VIS_REFERENCE_ROOT} --binary $<TARGET_FILE:htmr-emr-native>)
+  set_tests_properties(emr.vis_batch3b_behavior PROPERTIES TIMEOUT 630 RESOURCE_LOCK emr_vis_batch3b_parity DEPENDS emr.vis_batch3b_parity)
+  add_test(NAME emr.vis_robot_config_path COMMAND htmr-test-emr-vis-robot-config-path
     $<TARGET_FILE:htmr-emr-native> ${HTMR_EMR_VIS_BATCH3B_ROOT})
-  set_tests_properties(emr.vis_robot_config_path PROPERTIES TIMEOUT 120)
+  set_tests_properties(emr.vis_robot_config_path PROPERTIES TIMEOUT 390 RESOURCE_LOCK emr_vis_batch3b_parity)
 endif()

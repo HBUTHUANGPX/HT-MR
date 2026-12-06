@@ -4,6 +4,7 @@
 #include "surface_grid.hpp"
 #include "umr/smplx.hpp"
 #include <ATen/ATen.h>
+#include <ATen/core/grad_mode.h>
 #include <ATen/TensorIndexing.h>
 #include <torch/csrc/autograd/autograd.h>
 #include <openssl/evp.h>

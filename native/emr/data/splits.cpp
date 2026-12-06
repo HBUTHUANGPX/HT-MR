@@ -58,7 +58,7 @@ int splits_main(int argc, char **argv) {
   auto rr = roots();
   fs::path metadata = rr.raw / "bones_seed/metadata/seed_metadata_v004.csv",
            converted = rr.datasets / "bones_seed_soma",
-           outdir = rr.repository / "configs/emr/benchmarks";
+           outdir = rr.config / "benchmarks";
   long long target = 264705, seed = 20261113;
   try {
     for (int i = 1; i < argc; ++i) {
@@ -69,7 +69,8 @@ int splits_main(int argc, char **argv) {
         k.resize(eq);
       } else if (k == "--help" || k == "-h") {
         std::cout << "BONES-SEED splits: --metadata PATH --converted PATH "
-                     "--target-frames 264705 --seed 20261113\n";
+                     "--target-frames 264705 --seed 20261113\n"
+                     "  --out-dir PATH (default: config registry / benchmarks)\n";
         return 0;
       } else {
         if (i + 1 == argc || std::string(argv[i + 1]).starts_with("--") ||

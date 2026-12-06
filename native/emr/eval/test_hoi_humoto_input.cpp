@@ -1,5 +1,5 @@
 // Link htmr-emr-evaluation. Fixture comes from
-// generate_hoi_humoto_input_oracle.py.
+// generate_hoi_humoto_input_oracle.cpp.
 #include "hoi_humoto_input.hpp"
 #include "hoi_reports.hpp"
 #include <ATen/Parallel.h>

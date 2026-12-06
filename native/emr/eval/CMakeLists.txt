@@ -22,20 +22,16 @@ add_test(NAME emr.eval_compare_dexterous_kernels COMMAND htmr-test-emr-eval-comp
 add_executable(htmr-test-emr-certified-geometry test_certified_geometry.cpp)
 target_link_libraries(htmr-test-emr-certified-geometry PRIVATE htmr-emr-evaluation)
 add_test(NAME emr.certified_geometry_kernels COMMAND htmr-test-emr-certified-geometry)
-if(HTMR_HOI_CLI_TEST_PYTHON)
-  add_test(NAME emr.eval_parity_comparator COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_batch2a_parity.py self-test)
-endif()
+add_test(NAME emr.eval_parity_comparator COMMAND htmr-test-emr-batch2a-parity self-test)
 add_executable(htmr-test-emr-eval-robot-model test_robot_model.cpp)
 target_link_libraries(htmr-test-emr-eval-robot-model PRIVATE htmr-emr-evaluation)
 set(HTMR_EMR_EVAL_ROBOT_ORACLES "" CACHE STRING "Semicolon-separated original MuJoCo robot trajectory oracle files")
 if(HTMR_EMR_EVAL_ROBOT_ORACLES)
   add_test(NAME emr.eval_robot_model_reference COMMAND htmr-test-emr-eval-robot-model ${HTMR_EMR_EVAL_ROBOT_ORACLES})
 endif()
-set(HTMR_EMR_EVAL_PARITY_ORACLE_ROOT "" CACHE PATH "Prepared Step2A CLI oracle workspace (test_batch2a_parity.py)")
-if(HTMR_EMR_EVAL_PARITY_ORACLE_ROOT AND HTMR_HOI_CLI_TEST_PYTHON)
-  add_test(NAME emr.eval_cli_parity COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_batch2a_parity.py verify-native
+set(HTMR_EMR_EVAL_PARITY_ORACLE_ROOT "" CACHE PATH "Prepared Step2A CLI oracle workspace with cpp-reference-manifest.json")
+if(HTMR_EMR_EVAL_PARITY_ORACLE_ROOT)
+  add_test(NAME emr.eval_cli_parity COMMAND htmr-test-emr-batch2a-parity verify-native
     --base ${HTMR_EMR_EVAL_PARITY_ORACLE_ROOT} --binary $<TARGET_FILE:htmr-emr-native>)
   set_tests_properties(emr.eval_cli_parity PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE)
 endif()
@@ -52,10 +48,7 @@ endif()
 add_executable(htmr-test-emr-hoi-reports test_hoi_reports.cpp)
 target_link_libraries(htmr-test-emr-hoi-reports PRIVATE htmr-emr-evaluation)
 add_test(NAME emr.eval_hoi_reports COMMAND htmr-test-emr-hoi-reports ${PROJECT_SOURCE_DIR}/configs/emr/benchmarks/hoi_metrics.json)
-if(HTMR_HOI_CLI_TEST_PYTHON)
-  add_test(NAME emr.eval_hoi_cli COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_hoi_cli.py $<TARGET_FILE:htmr-emr-native>)
-endif()
+add_test(NAME emr.eval_hoi_cli COMMAND htmr-test-emr-hoi-cli $<TARGET_FILE:htmr-emr-native>)
 add_executable(htmr-test-emr-hoi-io test_hoi_io.cpp)
 target_link_libraries(htmr-test-emr-hoi-io PRIVATE htmr-emr-evaluation htmr-emr-hoi-result)
 add_test(NAME emr.eval_hoi_io COMMAND htmr-test-emr-hoi-io)
@@ -66,14 +59,10 @@ set(HTMR_EMR_HOI_GEOMETRY_ORACLE "" CACHE FILEPATH "Original HOI hull and SDF or
 if(HTMR_EMR_HOI_GEOMETRY_ORACLE)
   add_test(NAME emr.eval_hoi_geometry_reference COMMAND htmr-test-emr-hoi-geometry ${HTMR_EMR_HOI_GEOMETRY_ORACLE})
 endif()
-if(HTMR_HOI_CLI_TEST_PYTHON)
-  add_test(NAME emr.eval_hoi_parity_comparator COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_batch2b_parity.py self-test)
-endif()
+add_test(NAME emr.eval_hoi_parity_comparator COMMAND htmr-test-emr-batch2b-parity self-test)
 set(HTMR_EMR_HOI_PARITY_ORACLE_ROOT "" CACHE PATH "Prepared Step2B CLI oracle workspace")
-if(HTMR_EMR_HOI_PARITY_ORACLE_ROOT AND HTMR_HOI_CLI_TEST_PYTHON)
-  add_test(NAME emr.eval_hoi_cli_parity COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-    ${CMAKE_CURRENT_SOURCE_DIR}/test_batch2b_parity.py verify-native
+if(HTMR_EMR_HOI_PARITY_ORACLE_ROOT)
+  add_test(NAME emr.eval_hoi_cli_parity COMMAND htmr-test-emr-batch2b-parity verify-native
     --base ${HTMR_EMR_HOI_PARITY_ORACLE_ROOT} --binary $<TARGET_FILE:htmr-emr-native>)
   set_tests_properties(emr.eval_hoi_cli_parity PROPERTIES TIMEOUT 1860 RUN_SERIAL TRUE)
 endif()
@@ -97,3 +86,69 @@ foreach(_htmr_humoto_oracle IN LISTS HTMR_EMR_HOI_HUMOTO_ORACLES)
 endforeach()
 unset(_htmr_humoto_test)
 unset(_htmr_humoto_oracle_index)
+
+# Step6A: validation programs contain no interpreter launcher. Original oracle
+# values are external, independently generated and SHA256-verified on import.
+find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+foreach(_pair IN ITEMS
+    "htmr-test-emr-batch2a-parity|test_batch2a_parity.cpp"
+    "htmr-test-emr-batch2b-parity|test_batch2b_parity.cpp"
+    "htmr-test-emr-hoi-cli|test_hoi_cli.cpp"
+    "htmr-generate-emr-hoi-geometry-oracle|generate_hoi_geometry_oracle.cpp"
+    "htmr-generate-emr-hoi-humoto-input-oracle|generate_hoi_humoto_input_oracle.cpp"
+    "htmr-generate-emr-robot-model-oracle|generate_robot_model_oracle.cpp")
+  string(REPLACE "|" ";" _parts "${_pair}")
+  list(GET _parts 0 _target)
+  list(GET _parts 1 _source)
+  add_executable(${_target} ${_source})
+  target_include_directories(${_target} PRIVATE ${HTMR_HOI_JSON_INCLUDE})
+  target_link_libraries(${_target} PRIVATE umr-storage OpenSSL::Crypto)
+  target_compile_options(${_target} PRIVATE -Wall -Wextra -ffp-contract=off -fno-fast-math)
+endforeach()
+unset(_pair)
+unset(_parts)
+unset(_target)
+unset(_source)
+
+set(HTMR_EMR_EVAL_FROZEN_ROOT ""
+  CACHE PATH "SHA256-sealed independent original eval oracle bundles")
+if(HTMR_EMR_EVAL_FROZEN_ROOT)
+  foreach(_required IN ITEMS geometry/frozen-manifest.json robot/frozen-manifest.json
+      humoto/frozen-manifest.json humoto/oracle.json humoto/contact-oracle.json)
+    if(NOT EXISTS "${HTMR_EMR_EVAL_FROZEN_ROOT}/${_required}")
+      message(FATAL_ERROR "Incomplete eval frozen reference bundle: ${HTMR_EMR_EVAL_FROZEN_ROOT}/${_required}")
+    endif()
+  endforeach()
+  unset(_required)
+  add_test(NAME emr.eval_export_geometry_oracle
+    COMMAND htmr-generate-emr-hoi-geometry-oracle
+      --frozen-root "${HTMR_EMR_EVAL_FROZEN_ROOT}/geometry"
+      --out "${CMAKE_CURRENT_BINARY_DIR}/exported-oracles/geometry.json")
+  add_test(NAME emr.eval_export_robot_oracles
+    COMMAND htmr-generate-emr-robot-model-oracle
+      --frozen-root "${HTMR_EMR_EVAL_FROZEN_ROOT}/robot"
+      --output "${CMAKE_CURRENT_BINARY_DIR}/exported-oracles/robot")
+  foreach(_humoto_name IN ITEMS oracle contact-oracle)
+    set(_humoto_file "${HTMR_EMR_EVAL_FROZEN_ROOT}/humoto/${_humoto_name}.json")
+    file(READ "${_humoto_file}" _humoto_json)
+    foreach(_field IN ITEMS sequence converted_root body_models mano_models)
+      string(JSON _humoto_${_field} GET "${_humoto_json}" ${_field})
+    endforeach()
+    add_test(NAME emr.eval_export_humoto_${_humoto_name}
+      COMMAND htmr-generate-emr-hoi-humoto-input-oracle
+        --frozen-root "${HTMR_EMR_EVAL_FROZEN_ROOT}/humoto"
+        --sequence "${_humoto_sequence}"
+        --converted-root "${_humoto_converted_root}"
+        --body-models "${_humoto_body_models}"
+        --mano-models "${_humoto_mano_models}"
+        --out "${CMAKE_CURRENT_BINARY_DIR}/exported-oracles/humoto-${_humoto_name}.json")
+  endforeach()
+  unset(_humoto_name)
+  unset(_humoto_file)
+  unset(_humoto_json)
+  unset(_humoto_sequence)
+  unset(_humoto_converted_root)
+  unset(_humoto_body_models)
+  unset(_humoto_mano_models)
+  unset(_field)
+endif()

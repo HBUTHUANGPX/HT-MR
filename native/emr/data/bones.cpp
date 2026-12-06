@@ -513,11 +513,7 @@ int bones_main(int argc, char **argv) {
     if(!split.empty()) {
       if(!split.has_extension()) {
         auto r=roots();
-        auto config=r.repository/"configs/emr";
-        if(const char *env=std::getenv("EMR_CONFIG_DIR");env && *env) {
-          config=env;
-          if(config.is_relative()) config=r.repository/config;
-        }
+        auto config=r.config;
         auto basename=split.string()+".json";
         auto direct=config/basename;
         auto nested=config/"benchmarks"/basename;

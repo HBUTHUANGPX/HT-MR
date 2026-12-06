@@ -34,29 +34,40 @@ else()
 endif()
 target_link_libraries(htmr-emr-setup PRIVATE "${HTMR_HOI_SVD_LIBRARY}")
 
-# Standard-library Python only; parser controls do not require robot assets.
-find_package(Python3 QUIET COMPONENTS Interpreter)
+# Native test drivers; parser controls do not require robot assets.
+add_executable(htmr-test-emr-setup-cli-isolation test_cli_isolation.cpp)
+target_include_directories(htmr-test-emr-setup-cli-isolation PRIVATE ${HTMR_HOI_JSON_INCLUDE})
+target_link_libraries(htmr-test-emr-setup-cli-isolation PRIVATE OpenSSL::Crypto)
+add_executable(htmr-test-emr-setup-batch4a-parity test_batch4a_parity.cpp)
+target_include_directories(htmr-test-emr-setup-batch4a-parity PRIVATE ${HTMR_HOI_JSON_INCLUDE})
+target_link_libraries(htmr-test-emr-setup-batch4a-parity PRIVATE OpenSSL::Crypto umr-config)
+add_test(NAME emr.setup_batch4a_comparator COMMAND htmr-test-emr-setup-batch4a-parity self-check)
 set(HTMR_SETUP_TEST_ASSETS "" CACHE PATH "Real robot assets root for isolated setup CLI tests")
 set(HTMR_SETUP_TEST_CONFIG_ROOT "${PROJECT_SOURCE_DIR}/configs/emr" CACHE PATH "Source configs copied by setup isolation tests")
-if(Python3_Interpreter_FOUND)
- add_test(NAME emr.setup_cli_parser_contracts COMMAND "${Python3_EXECUTABLE}"
-   "${CMAKE_CURRENT_SOURCE_DIR}/test_cli_isolation.py"
+add_test(NAME emr.setup_cli_parser_contracts COMMAND htmr-test-emr-setup-cli-isolation
    --native $<TARGET_FILE:htmr-emr-native> --parser-only)
- set_tests_properties(emr.setup_cli_parser_contracts PROPERTIES TIMEOUT 30)
-endif()
+set_tests_properties(emr.setup_cli_parser_contracts PROPERTIES TIMEOUT 30)
 if(HTMR_SETUP_TEST_ASSETS)
- if(NOT Python3_Interpreter_FOUND)
-  message(FATAL_ERROR "HTMR_SETUP_TEST_ASSETS requires a Python3 interpreter for CLI isolation tests")
- endif()
  add_executable(htmr-test-emr-setup-default-pairs test_default_pairs.cpp)
  target_link_libraries(htmr-test-emr-setup-default-pairs PRIVATE htmr-emr-setup)
- add_test(NAME emr.setup_cli_isolation COMMAND "${Python3_EXECUTABLE}"
-   "${CMAKE_CURRENT_SOURCE_DIR}/test_cli_isolation.py"
+ add_test(NAME emr.setup_cli_isolation COMMAND htmr-test-emr-setup-cli-isolation
    --native $<TARGET_FILE:htmr-emr-native>
    --config-root "${HTMR_SETUP_TEST_CONFIG_ROOT}"
    --assets-root "${HTMR_SETUP_TEST_ASSETS}"
    --pair-helper $<TARGET_FILE:htmr-test-emr-setup-default-pairs>)
  set_tests_properties(emr.setup_cli_isolation PROPERTIES TIMEOUT 90)
+endif()
+
+# Only completed ORIGINAL reference evidence is accepted. No Python process is
+# launched, and no existing native evidence is copied into fresh workspaces.
+set(HTMR_SETUP_PARITY_REFERENCE_WORK ""
+ CACHE PATH "Frozen independent original setup evidence workspace; empty disables parity integration")
+if(HTMR_SETUP_PARITY_REFERENCE_WORK)
+ add_test(NAME emr.setup_batch4a_parity COMMAND htmr-test-emr-setup-batch4a-parity check
+   --from-work "${HTMR_SETUP_PARITY_REFERENCE_WORK}"
+   --native $<TARGET_FILE:htmr-emr-native>
+   --report "${CMAKE_CURRENT_BINARY_DIR}/batch4a-comparison.json")
+ set_tests_properties(emr.setup_batch4a_parity PROPERTIES TIMEOUT 1000)
 endif()
 
 # Remaining setup workflows share the same in-process public dispatcher.

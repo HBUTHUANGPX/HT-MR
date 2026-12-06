@@ -1,5 +1,6 @@
 #pragma once
 #include "../config/registry.hpp"
+#include "roots.hpp"
 #include "../locomotion/cli_options.hpp"
 #include "umr/array.hpp"
 #include "umr/smplx.hpp"
@@ -13,7 +14,7 @@ namespace fs = std::filesystem;
 using Json = nlohmann::ordered_json;
 inline EmrRoots roots() {
   auto exe = fs::canonical("/proc/self/exe");
-  return emr_roots(environment_root("HTMR_EMR_ROOT",
+  auto registered = emr_roots(environment_root("HTMR_EMR_ROOT",
                                     cli_repository_root(exe,
 #ifdef HTMR_EMR_SOURCE_ROOT
                                                         HTMR_EMR_SOURCE_ROOT
@@ -22,6 +23,8 @@ inline EmrRoots roots() {
 #endif
                                                         ),
                                     fs::current_path()));
+  registered.config = htmr::emr::data::roots().config;
+  return registered;
 }
 inline fs::path env(const char *k, fs::path fallback) {
   const char *v = std::getenv(k);

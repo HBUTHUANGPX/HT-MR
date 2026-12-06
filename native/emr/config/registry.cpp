@@ -18,7 +18,22 @@ std::filesystem::path checked(const std::filesystem::path& p) {
 }
 EmrRoots emr_roots(const std::filesystem::path& package_root) {
   auto pkg = package_root.empty() ? std::filesystem::current_path() : std::filesystem::absolute(package_root);
-  auto config = env_or("EMR_CONFIG_DIR", pkg / "configs" / "emr", pkg);
+  auto fallback = pkg / "configs" / "emr";
+  // Explicit package roots remain authoritative, including missing directories.
+  // Discovery is read-only and never creates files in the installation tree.
+  const char *config_env = std::getenv("EMR_CONFIG_DIR");
+  std::error_code ec;
+  if (!(config_env && *config_env) && package_root.empty() &&
+      !std::filesystem::is_directory(fallback, ec)) {
+    ec.clear();
+    auto exe = std::filesystem::read_symlink("/proc/self/exe", ec);
+    if (!ec) {
+      auto installed = (exe.parent_path() / "../share/htmr/configs/emr").lexically_normal();
+      if (std::filesystem::is_directory(installed, ec) && !ec)
+        fallback = installed;
+    }
+  }
+  auto config = env_or("EMR_CONFIG_DIR", fallback, pkg);
   return {pkg, env_or("EMR_ASSETS_DIR", pkg / "assets", pkg), env_or("EMR_DATA_DIR", pkg / "data", pkg),
           env_or("EMR_CACHE_DIR", pkg / "cache", pkg), env_or("EMR_OUTPUTS_DIR", pkg / "outputs", pkg), config};
 }

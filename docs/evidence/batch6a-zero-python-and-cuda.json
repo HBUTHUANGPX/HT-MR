@@ -1,0 +1,559 @@
+{
+  "schema": 1,
+  "task": "batch6a-zero-python-and-cuda",
+  "baseline": "cb77ed24bd32bfed73a07b33e9bcd557a6010b4e",
+  "source_policy": {
+    "tracked_python_before": 21,
+    "tracked_python_after": 0,
+    "source_tree_python_and_caches_after": 0,
+    "removed": [
+      "native/emr/dexterous/compare_cli_outputs.py",
+      "native/emr/dexterous/test_bench_cli.py",
+      "native/emr/eval/generate_hoi_geometry_oracle.py",
+      "native/emr/eval/generate_hoi_humoto_input_oracle.py",
+      "native/emr/eval/generate_robot_model_oracle.py",
+      "native/emr/eval/test_batch2a_parity.py",
+      "native/emr/eval/test_batch2b_parity.py",
+      "native/emr/eval/test_hoi_cli.py",
+      "native/emr/hoi/compare_cli_outputs.py",
+      "native/emr/hoi/test_batch_cli.py",
+      "native/emr/hoi/test_decoupled_cli.py",
+      "native/emr/setup/test_batch4a_parity.py",
+      "native/emr/setup/test_cli_isolation.py",
+      "native/emr/vis/generate_render_oracle.py",
+      "native/emr/vis/generate_robot_oracle.py",
+      "native/emr/vis/test_batch3a_parity.py",
+      "native/emr/vis/test_batch3b_parity.py",
+      "native/emr/vis/test_cli.py",
+      "native/emr/vis/test_edges.py",
+      "native/emr/vis/test_robot_config_path.py",
+      "native/emr/vis/test_video.py"
+    ],
+    "new_tracked_python": 0,
+    "protected_assets_configs_sha256_unchanged": true,
+    "scan_command": "find source tree excluding .git for *.py, *.pyc and __pycache__"
+  },
+  "tests": {
+    "baseline_count": 490,
+    "final_count": 502,
+    "original_test_names_retained": true,
+    "new_tests": [
+      "emr.data_cuda_comparator",
+      "emr.eval_export_geometry_oracle",
+      "emr.eval_export_humoto_contact-oracle",
+      "emr.eval_export_humoto_oracle",
+      "emr.eval_export_robot_oracles",
+      "emr.registry_installed",
+      "emr.setup_batch4a_comparator",
+      "emr.setup_batch4a_parity",
+      "emr.vis_batch3b_behavior",
+      "emr.vis_render_oracle_bundle",
+      "emr.vis_robot_oracle_bundle",
+      "umr.device_self_test_cpu"
+    ],
+    "python_runtime": false,
+    "command": "PATH=<python-denial-shims>:/usr/bin:/bin PYTHONHOME=/__no_python__ PYTHONPATH=/__no_python__ ctest --output-on-failure --output-junit ctest-final.xml -j4",
+    "repeat_option": false,
+    "smoke": {
+      "count": 15,
+      "first_pass": 14,
+      "deterministic_failure": "registry_installed copied ELF without sealed .runtime sidecar; fixture now copies original sealed manifest and its resource closure without bypassing verification",
+      "fixed_targeted_pass": 2
+    },
+    "migration_integration": {
+      "passed": 12,
+      "failed": 0,
+      "seconds": 299.63
+    },
+    "diagnostic_traced_attempt": {
+      "status": "completed diagnostic run; not final acceptance",
+      "outer_strace": true,
+      "known_failures": [
+        "deployment.runtime_resource_manifest",
+        "umr.robot_xml_readonly_relocation"
+      ],
+      "reason": "External strace prevents tests internal ptrace/strace: PTRACE_TRACEME Operation not permitted",
+      "python_interpreter_exec_observed": 0,
+      "passed": 500,
+      "failed": 2,
+      "seconds": 1012.07
+    },
+    "cuda_comparator_self_tests": 48,
+    "final_status": "passed",
+    "passed": 502,
+    "failed": 0,
+    "seconds": 830.05,
+    "exit_code": 0,
+    "final_run_retries": 0
+  },
+  "config_discovery": {
+    "test": "emr.registry_installed",
+    "fallback": "/proc/self/exe -> ../share/htmr/configs/emr",
+    "explicit_environment_and_package_precedence": true,
+    "isolated_cwd": true,
+    "executable_copied_not_symlinked": true,
+    "sealed_runtime_verification_retained": true
+  },
+  "cuda": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "driver": "550.127.08",
+    "memory_mib": 24564,
+    "libtorch": "2.10.0+cu128",
+    "cpp_abi": 1,
+    "build_dir": "../htmr-full-closure/batch6a-build-cuda",
+    "targets": [
+      "htmr-emr-native",
+      "umr-native",
+      "umr-probe-aten"
+    ],
+    "main_cpu_options_unchanged": true,
+    "main_cpu_UMR_ATEN_CUDA": false,
+    "cuda_UMR_ATEN_CUDA": true,
+    "device_probe": {
+      "cpu_operator_pass": true,
+      "cuda_device_count": 1,
+      "cuda_operator_tested": true,
+      "max_abs_error": 0
+    },
+    "bones": {
+      "frames": 6,
+      "moves": [
+        "move_a"
+      ],
+      "fit_iters": 50,
+      "common_args": [
+        "data",
+        "bones-seed-to-smplx",
+        "--soma-dir",
+        "<batch5b>/data/datasets/locomotion/bones_seed_soma",
+        "--body-models",
+        "<umr_assets>",
+        "--moves",
+        "move_a",
+        "--ground-offset",
+        "0.0077",
+        "--fit-iters",
+        "50"
+      ],
+      "cpu_process": {
+        "wall_s": 2.43,
+        "max_rss_kb": 1319224,
+        "exit": 0
+      },
+      "cuda_process": {
+        "wall_s": 3,
+        "max_rss_kb": 1927744,
+        "exit": 0
+      },
+      "cpu_fit_s": 0.11,
+      "cuda_fit_s": 0.46,
+      "comparison": {
+        "fields": {
+          "betas": {
+            "absolute_tolerance": 0.0001,
+            "cpu_dtype": "<f4",
+            "cuda_dtype": "<f4",
+            "finite": true,
+            "max_abs": 0,
+            "pass": true,
+            "shape": [
+              16
+            ]
+          },
+          "converter": {
+            "cpu_dtype": "<U825",
+            "cuda_dtype": "<U825",
+            "pass": true,
+            "shape": [],
+            "unicode_width_exception": false
+          },
+          "fps": {
+            "absolute_tolerance": 0.0001,
+            "cpu_dtype": "<f8",
+            "cuda_dtype": "<f8",
+            "finite": true,
+            "max_abs": 0,
+            "pass": true,
+            "shape": []
+          },
+          "frame_start": {
+            "cpu_dtype": "<i8",
+            "cuda_dtype": "<i8",
+            "exact": true,
+            "pass": true,
+            "shape": []
+          },
+          "gender": {
+            "cpu_dtype": "<U7",
+            "cuda_dtype": "<U7",
+            "pass": true,
+            "shape": []
+          },
+          "ground_offset_z": {
+            "absolute_tolerance": 1e-05,
+            "cpu_dtype": "<f8",
+            "cuda_dtype": "<f8",
+            "finite": true,
+            "max_abs": 0,
+            "pass": true,
+            "shape": []
+          },
+          "mocap_frame_rate": {
+            "cpu_dtype": "<i8",
+            "cuda_dtype": "<i8",
+            "exact": true,
+            "pass": true,
+            "shape": []
+          },
+          "output_up": {
+            "cpu_dtype": "<U1",
+            "cuda_dtype": "<U1",
+            "pass": true,
+            "shape": []
+          },
+          "pose_body": {
+            "cpu_dtype": "<f4",
+            "cuda_dtype": "<f4",
+            "finite": true,
+            "max_abs": 1.4901161193847656e-08,
+            "max_geodesic_deg": 8.537201143582162e-07,
+            "pass": true,
+            "shape": [
+              6,
+              63
+            ]
+          },
+          "poses": {
+            "cpu_dtype": "<f4",
+            "cuda_dtype": "<f4",
+            "finite": true,
+            "max_abs": 1.4901161193847656e-08,
+            "max_geodesic_deg": 8.537201143582162e-07,
+            "pass": true,
+            "shape": [
+              6,
+              55,
+              3
+            ]
+          },
+          "root_orient": {
+            "cpu_dtype": "<f4",
+            "cuda_dtype": "<f4",
+            "finite": true,
+            "max_abs": 1.862645149230957e-09,
+            "max_geodesic_deg": 9.669462744826928e-08,
+            "pass": true,
+            "shape": [
+              6,
+              3
+            ]
+          },
+          "source_file": {
+            "cpu_dtype": "<U45",
+            "cuda_dtype": "<U45",
+            "pass": true,
+            "shape": []
+          },
+          "trans": {
+            "cpu_dtype": "<f4",
+            "cuda_dtype": "<f4",
+            "finite": true,
+            "max_abs": 4.656612873077393e-10,
+            "max_vector_mm": 4.6566128730773926e-07,
+            "pass": true,
+            "shape": [
+              6,
+              3
+            ]
+          }
+        },
+        "max_angle_deg": 8.537201143582162e-07,
+        "max_translation_mm": 4.6566128730773926e-07,
+        "pass": true,
+        "self_test": {
+          "cases": [
+            {
+              "expected_pass": true,
+              "name": "identical"
+            },
+            {
+              "expected_pass": true,
+              "name": "fortran_logical_order"
+            },
+            {
+              "expected_pass": true,
+              "name": "equivalent_full_turn"
+            },
+            {
+              "expected_pass": true,
+              "name": "poses_below_angle_limit"
+            },
+            {
+              "expected_pass": false,
+              "name": "poses_above_angle_limit"
+            },
+            {
+              "expected_pass": true,
+              "name": "root_orient_below_angle_limit"
+            },
+            {
+              "expected_pass": false,
+              "name": "root_orient_above_angle_limit"
+            },
+            {
+              "expected_pass": true,
+              "name": "pose_body_below_angle_limit"
+            },
+            {
+              "expected_pass": false,
+              "name": "pose_body_above_angle_limit"
+            },
+            {
+              "expected_pass": true,
+              "name": "below_translation_limit"
+            },
+            {
+              "expected_pass": false,
+              "name": "vector_norm_exceeds_despite_each_component_below_limit"
+            },
+            {
+              "expected_pass": false,
+              "name": "auxiliary_value_mismatch"
+            },
+            {
+              "expected_pass": false,
+              "name": "shape_mismatch",
+              "rejection": "trans shape"
+            },
+            {
+              "expected_pass": false,
+              "name": "matching_malformed_rotation_shapes",
+              "rejection": "poses layout: expected nonempty [T,J,3] or [T,3J]"
+            },
+            {
+              "expected_pass": false,
+              "name": "empty_translation",
+              "rejection": "trans layout: expected nonempty [T,3]"
+            },
+            {
+              "expected_pass": false,
+              "name": "inconsistent_frame_counts",
+              "rejection": "root_orient frame count differs from trans"
+            },
+            {
+              "expected_pass": false,
+              "name": "dtype_mismatch",
+              "rejection": "trans dtype"
+            },
+            {
+              "expected_pass": false,
+              "name": "matching_invalid_physical_dtype",
+              "rejection": "poses physical dtype must be floating point"
+            },
+            {
+              "expected_pass": false,
+              "name": "poses_cuda_nonfinite",
+              "rejection": "poses nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "poses_cpu_nonfinite",
+              "rejection": "poses nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "trans_cuda_nonfinite",
+              "rejection": "trans nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "trans_cpu_nonfinite",
+              "rejection": "trans nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "betas_cuda_nonfinite",
+              "rejection": "betas nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "betas_cpu_nonfinite",
+              "rejection": "betas nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "poses_cuda_nonfinite",
+              "rejection": "poses nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "poses_cpu_nonfinite",
+              "rejection": "poses nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "trans_cuda_nonfinite",
+              "rejection": "trans nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "trans_cpu_nonfinite",
+              "rejection": "trans nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "betas_cuda_nonfinite",
+              "rejection": "betas nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "betas_cpu_nonfinite",
+              "rejection": "betas nonfinite"
+            },
+            {
+              "expected_pass": false,
+              "name": "string_translation_dtype",
+              "rejection": "trans physical dtype must be floating point"
+            },
+            {
+              "expected_pass": false,
+              "name": "empty_rotation",
+              "rejection": "poses layout: expected nonempty [T,J,3] or [T,3J]"
+            },
+            {
+              "expected_pass": false,
+              "name": "matching_malformed_translation_shapes",
+              "rejection": "trans layout: expected nonempty [T,3]"
+            },
+            {
+              "expected_pass": true,
+              "name": "flattened_rotation_layout"
+            },
+            {
+              "expected_pass": true,
+              "name": "split_rotation_layout"
+            },
+            {
+              "expected_pass": false,
+              "name": "ground_offset_translation_limit"
+            },
+            {
+              "expected_pass": false,
+              "name": "empty_archives",
+              "rejection": "empty NPZ"
+            },
+            {
+              "expected_pass": false,
+              "name": "missing_required_translation",
+              "rejection": "required physical fields: trans and poses (or root_orient plus pose_body)"
+            },
+            {
+              "expected_pass": false,
+              "name": "missing_required_angles",
+              "rejection": "required physical fields: trans and poses (or root_orient plus pose_body)"
+            },
+            {
+              "expected_pass": false,
+              "name": "key_count",
+              "rejection": "NPZ key count"
+            },
+            {
+              "expected_pass": false,
+              "name": "same_count_different_keys",
+              "rejection": "missing betas"
+            },
+            {
+              "expected_pass": false,
+              "name": "text_mismatch",
+              "rejection": "gender text"
+            },
+            {
+              "expected_pass": true,
+              "name": "runtime_only_unicode_width"
+            },
+            {
+              "expected_pass": false,
+              "name": "stable_converter_mismatch",
+              "rejection": "converter stable metadata mismatch"
+            },
+            {
+              "expected_pass": false,
+              "name": "converter_dtype",
+              "rejection": "converter dtype: expected Unicode"
+            },
+            {
+              "expected_pass": false,
+              "name": "converter_invalid_runtime",
+              "rejection": "converter wall_s invalid runtime"
+            },
+            {
+              "expected_pass": false,
+              "name": "converter_runtime_schema",
+              "rejection": "converter wall_s schema"
+            },
+            {
+              "expected_pass": false,
+              "name": "large_integer_exactness"
+            }
+          ],
+          "count": 48,
+          "pass": true
+        },
+        "thresholds": {
+          "angle_deg": 0.001,
+          "auxiliary_absolute": 0.0001,
+          "ground_offset_m": 1e-05,
+          "translation_mm": 0.01
+        }
+      },
+      "summary_equal_excluding_fit_seconds": true
+    },
+    "scope": [
+      "BONES float64 differentiable pose optimizer uses the explicitly requested CUDA device; no CPU fallback in this path.",
+      "Identity fitting and mesh minimum-height statistics remain CPU; Clarabel QP and software rasterization remain deterministic CPU code.",
+      "Single six-frame timing is not a throughput benchmark: GPU fit and process wall times are slower than CPU.",
+      "Initial CUDA LibTorch 2.7 lacked existing accelerator APIs; final 2.10 build uses explicit CUDAStream API and explicit grad-mode header.",
+      "CUDA toolkit 12.4 headers and LibTorch-bundled CUDA 12.8 runtime are separately resolved; no libpython link.",
+      "Additional Warp GPU stream test exposed CUDA13 pinned Warp versus CUDA12 driver incompatibility. Added explicit minimum-driver rejection before module load instead of SIGSEGV. Warp GPU operators are not claimed verified on this host; compatible-bundle stream test is opt-in."
+    ],
+    "device_ctest": {
+      "passed": 2,
+      "failed": 0,
+      "seconds": 1.05
+    },
+    "warp": {
+      "toolkit": 13040,
+      "driver": 12040,
+      "minimum_driver": 13000,
+      "guard_exit": 1,
+      "stream_operator_verified": false,
+      "segfault_prevented": true,
+      "ctest_opt_in": "UMR_TEST_WARP_CUDA_RUNTIME"
+    }
+  },
+  "fixture_boundary": [
+    "CTest invokes native drivers and ffmpeg/ffprobe/shell/CMake tools; no Python interpreter or Python packages execute.",
+    "Five former oracle generators are native hash-verified import/export tools for independently generated frozen original reference bundles. They do not generate arbitrary new original scenarios; new oracle coverage requires external reference preparation.",
+    "Frozen reference assets remain external, as in the baseline build. Source hashes, input inventories and output schemas are checked by native drivers.",
+    "Developer-only offline source-object audit bash scripts retain embedded Python as explicitly excluded by task; no .py source file remains."
+  ],
+  "artifacts": {
+    "directory": "../htmr-full-closure/batch6a-zero-python-and-cuda",
+    "ctest_log": "ctest-final.log",
+    "junit": "ctest-final.xml",
+    "process_trace": "ctest-execve.trace",
+    "cpu_build": "cpu-build-final2.log",
+    "cuda_build": "cuda-final2-build.log",
+    "cuda_umr_build": "cuda-umr-build.log",
+    "comparison": "cpu-cuda-final-comparison.json",
+    "input_asset_hashes": "protected-before.sha256",
+    "cuda_executable_hashes": "cuda-final-executables.sha256",
+    "protected_assets_verification": "protected-final-check.log",
+    "warp_guard": "warp-cuda-driver-guard-run.log"
+  },
+  "review_hardening": [
+    "Oracle exports reject unsealed or SHA-mismatched candidates; added negative cases.",
+    "Visualization jobs=2 comparison generates fresh jobs=1 baseline with same binary hash.",
+    "CUDA normalizes bare cuda device index and uses current nondefault CUDAStream."
+  ]
+}

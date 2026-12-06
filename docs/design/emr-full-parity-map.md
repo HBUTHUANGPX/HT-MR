@@ -5,7 +5,7 @@
 
 ## Acceptance contract
 
-- Production retarget commands run in C++ in the current process without a Python interpreter. Test-only Python helpers run the unmodified reference and compare artifacts; they are not production dependencies.
+- Production commands and test drivers run natively without a Python interpreter. Native tests compare fresh results against independently generated, SHA-verified frozen original-reference artifacts; preparing new original scenarios remains an external offline step.
 - Preserve the reference command names, flags, environment variables, path derivation, output directory layout, file names, NPZ keys/shapes/dtypes, JSON/Markdown fields, and video outputs.
 - Use engineering tolerances: joint angles max/mean `0.001/0.0001 deg`; positions/distances max/mean `0.01/0.001 mm`; rotation geodesic max/mean `0.001/0.0001 deg`; metrics error `1e-4`.
 - Every comparison must record finite checks, shape/dtype, mean error, max error, and bit-exact ratio.
@@ -588,3 +588,44 @@ tests and all 464 baseline tests, in **819.15 seconds** with `ctest -j4` and
 no retries. All existing build switches stayed unchanged; tracked assets,
 configs and the 21 legacy Python test helpers retain their original hashes.
 No tracked Python files were added.
+
+## Step 6A — Native tests, installed config discovery and CUDA validation
+
+The 21 legacy Python test helpers have been replaced with C++ implementations.
+All 490 existing CTests are retained; the current test inventory contains
+502 tests. The final complete run passed 502/502 in 830.05 seconds under
+Python-denial PATH and invalid PYTHONHOME/PYTHONPATH, without retries.
+An earlier diagnostic run with outer strace failed two internal-strace tests
+because nested ptrace is unsupported; that run is recorded separately.
+
+Installed config discovery is implemented through `/proc/self/exe` and the
+executable-relative `../share/htmr/configs/emr` fallback. `EMR_CONFIG_DIR`
+remains authoritative, and explicit package roots retain their existing
+priority. The installation CTest copies a real executable, its sealed runtime
+manifest and required resources into a temporary layout and launches it from
+an unrelated working directory without disabling runtime verification.
+
+The five tools described as oracle generators are actually import tools for
+SHA-sealed bundles of outputs from the original implementation. They preserve
+only the existing bundled scenarios; they cannot execute the original
+implementation to generate arbitrary new oracles for new inputs or settings.
+Their migration therefore preserves the existing reference evidence, not the
+original generators' unrestricted oracle-generation capability. New scenarios
+require separately generated original-reference evidence and a corresponding
+sealed bundle before these import tools can supply them.
+
+The source tree now contains zero `.py`, `.pyc` or `__pycache__` artifacts.
+All existing CPU feature switches and protected asset/config hashes are unchanged.
+A separate LibTorch 2.10.0+cu128 build ran BONES `--fit-iters 50` on the RTX 4090
+and CPU: maximum rotation error `8.537201143582162e-7 deg`, translation error
+`4.6566128730773926e-7 mm`, identical keys/shapes/dtypes. Six-frame process
+wall times were CPU 2.43 s and GPU 3.00 s; fit phases 0.11 s and 0.46 s.
+Native CPU/CUDA matrix self-tests passed 2/2; no libpython is linked.
+
+The pinned Warp bundle uses CUDA 13.4 while this driver supports CUDA 12.4.
+An added compatibility check rejects that combination before module loading,
+preventing its observed SIGSEGV. Warp GPU stream operators are **not verified**
+on this host; their explicit integration test is opt-in for a compatible bundle.
+BONES GPU fitting is verified; identity fitting, mesh minima, Clarabel QP and
+software rasterization retain their CPU roles. Full evidence and diagnostic
+history: `docs/evidence/batch6a-zero-python-and-cuda.json`.

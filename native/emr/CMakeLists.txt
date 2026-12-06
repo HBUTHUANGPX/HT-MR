@@ -123,9 +123,8 @@ if(TARGET htmr-emr-dexterous-cli AND TARGET htmr-emr-hoi-dataset-inputs AND TARG
   if(HTMR_HOI_GRAB_INPUT_FIXTURE)
     add_test(NAME emr.dexterous_bench_input COMMAND htmr-test-emr-bench-input ${HTMR_HOI_GRAB_INPUT_FIXTURE})
   endif()
-  if(HTMR_HOI_CLI_TEST_PYTHON AND HTMR_HOI_GRAB_INPUT_FIXTURE AND HTMR_DEXTEROUS_ASSETS)
-    add_test(NAME emr.dexterous_batch_cli COMMAND ${HTMR_HOI_CLI_TEST_PYTHON}
-      ${CMAKE_CURRENT_SOURCE_DIR}/dexterous/test_bench_cli.py $<TARGET_FILE:htmr-emr-native>
+  if(HTMR_HOI_GRAB_INPUT_FIXTURE AND HTMR_DEXTEROUS_ASSETS)
+    add_test(NAME emr.dexterous_batch_cli COMMAND htmr-test-emr-dexterous-batch-cli $<TARGET_FILE:htmr-emr-native>
       ${PROJECT_SOURCE_DIR}/configs/emr ${HTMR_DEXTEROUS_ASSETS} ${HTMR_HOI_GRAB_INPUT_FIXTURE})
     set_tests_properties(emr.dexterous_batch_cli PROPERTIES TIMEOUT 240)
   endif()

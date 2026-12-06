@@ -69,8 +69,19 @@ umr::Value adapt_standalone_arguments(const std::vector<std::string> &cli,
   return umr::parse_schema_arguments(cli, schema);
 }
 } // namespace
+#ifdef UMR_DEVICE_PROBE
+namespace umr { int device_self_test(bool require_cuda); }
+#endif
 int main(int argc, char **argv) {
   try {
+#ifdef UMR_DEVICE_PROBE
+    if (argc >= 2 && std::string_view(argv[1]) == "device-self-test") {
+      if (argc != 4 || std::string_view(argv[2]) != "--device" ||
+          (std::string_view(argv[3]) != "cpu" && std::string_view(argv[3]) != "cuda"))
+        throw std::invalid_argument("Usage: umr-native device-self-test --device cpu|cuda");
+      return umr::device_self_test(std::string_view(argv[3]) == "cuda");
+    }
+#endif
 #ifdef UMR_CHARACTER_PIPELINE
     if (argc >= 5 && std::string_view(argv[2]) == "--root" &&
         (std::string_view(argv[1]) == "character-pipeline" ||

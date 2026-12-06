@@ -28,7 +28,7 @@ add_test(NAME emr.data_dispatch_aliases COMMAND htmr-test-emr-data-dispatch)
 add_test(NAME emr.data_cli_reject_unknown COMMAND ${CMAKE_COMMAND}
   -DEMR=$<TARGET_FILE:htmr-emr-native> -P ${CMAKE_CURRENT_SOURCE_DIR}/test_cli_contract.cmake)
 add_executable(htmr-test-emr-data-bvh bvh_io.cpp roots.cpp test_bvh_roots.cpp)
-target_link_libraries(htmr-test-emr-data-bvh PRIVATE Eigen3::Eigen)
+target_link_libraries(htmr-test-emr-data-bvh PRIVATE Eigen3::Eigen htmr-emr-config)
 target_compile_features(htmr-test-emr-data-bvh PRIVATE cxx_std_20)
 add_test(NAME emr.data_bvh_roots COMMAND htmr-test-emr-data-bvh ${CMAKE_CURRENT_BINARY_DIR}/bvh-roots-test)
 add_executable(htmr-test-emr-data-generators test_data_generators.cpp)
@@ -88,7 +88,7 @@ target_compile_options(htmr-emr-data-soma-model PRIVATE -ffp-contract=off -fno-f
 target_link_libraries(htmr-emr-data-soma-model PUBLIC umr-soma-skeleton umr-soma-skinning)
 add_executable(htmr-test-emr-data-soma-model test_soma_model.cpp roots.cpp)
 target_compile_definitions(htmr-test-emr-data-soma-model PRIVATE HTMR_EMR_SOURCE_ROOT="${PROJECT_SOURCE_DIR}")
-target_link_libraries(htmr-test-emr-data-soma-model PRIVATE htmr-emr-data-soma-model)
+target_link_libraries(htmr-test-emr-data-soma-model PRIVATE htmr-emr-data-soma-model htmr-emr-config)
 
 target_link_libraries(htmr-emr-data PUBLIC htmr-emr-data-soma-model)
 
@@ -123,3 +123,8 @@ endif()
 add_test(NAME emr.native_route_contract COMMAND ${CMAKE_COMMAND}
   -DEMR=$<TARGET_FILE:htmr-emr-native> -DSOURCE_ROOT=${PROJECT_SOURCE_DIR}
   -P ${CMAKE_CURRENT_SOURCE_DIR}/test_routes.cmake)
+
+# Reusable native checker for separately measured CPU/CUDA converter outputs.
+add_executable(htmr-test-emr-data-cuda-parity test_cuda_parity.cpp)
+target_link_libraries(htmr-test-emr-data-cuda-parity PRIVATE htmr-emr-data)
+add_test(NAME emr.data_cuda_comparator COMMAND htmr-test-emr-data-cuda-parity --self-test)

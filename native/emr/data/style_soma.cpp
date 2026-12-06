@@ -117,7 +117,10 @@ std::map<Key,Span> cuts(const fs::path &p) {
 }
 std::map<Key,Span> windows(const std::string &name,const Roots &r) {
   fs::path path=name;
-  if(!path.has_extension()) path=benchmark_config(emr_roots(r.repository),name);
+  if(!path.has_extension()) {
+    EmrRoots registered; registered.config=r.config;
+    path=benchmark_config(registered,name);
+  }
   std::ifstream in(path);if(!in)throw std::runtime_error("cannot open "+path.string());
   Json doc=Json::parse(in);auto it=doc.find("windows_60fps");
   if(it==doc.end())it=doc.find("spans_60fps");

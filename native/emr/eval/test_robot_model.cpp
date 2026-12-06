@@ -1,4 +1,4 @@
-// Standalone CTest-compatible consumer of generate_robot_model_oracle.py
+// Standalone CTest-compatible consumer of generate_robot_model_oracle.cpp
 // output. Usage: htmr-test-emr-robot-model ORACLE.json [ORACLE.json ...]
 // Integration (in the caller-owned CMakeLists.txt):
 //   add_executable(htmr-test-emr-robot-model test_robot_model.cpp)

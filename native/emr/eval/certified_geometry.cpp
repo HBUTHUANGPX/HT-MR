@@ -103,6 +103,16 @@ void write_npz(const fs::path &p, const umr::Cache &c) {
 fs::path repository() {
   if (auto p = std::getenv("HTMR_EMR_ROOT"); p && *p)
     return fs::absolute(p);
+  // Match the CLI's installed-layout discovery before the compile-time source
+  // fallback. An explicit root above remains authoritative; emr_roots still
+  // applies EMR_CONFIG_DIR and the other per-directory environment overrides.
+  std::error_code ec;
+  auto executable = fs::read_symlink("/proc/self/exe", ec);
+  if (!ec) {
+    auto installed = (executable.parent_path() / "../share/htmr").lexically_normal();
+    if (fs::is_directory(installed / "configs/emr", ec) && !ec)
+      return installed;
+  }
 #ifdef HTMR_EMR_SOURCE_ROOT
   return fs::path(HTMR_EMR_SOURCE_ROOT);
 #else

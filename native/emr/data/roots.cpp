@@ -1,4 +1,5 @@
 #include "roots.hpp"
+#include "../config/registry.hpp"
 #include <array>
 #include <cctype>
 #include <cerrno>
@@ -40,7 +41,20 @@ Roots roots(const fs::path &repository) {
 #endif
     repo = env("HTMR_EMR_ROOT", repo, fs::current_path());
   }
+  // Do not turn the compiled source fallback into an explicit config override:
+  // an installed binary must discover its own share tree first.
+  auto config_package = repository;
+  if (config_package.empty())
+    config_package = env("HTMR_EMR_ROOT", {}, fs::current_path());
+  auto registered = emr_roots(config_package);
+  const char *config_env = std::getenv("EMR_CONFIG_DIR");
+  if (config_package.empty() && config_env && *config_env)
+    registered = emr_roots(repo);
+  if (config_package.empty() && !(config_env && *config_env) &&
+      !fs::is_directory(registered.config))
+    registered = emr_roots(repo);
   Roots r;
+  r.config = registered.config;
   r.repository = repo;
   r.data = env("EMR_DATA_DIR", repo / "data", repo);
   r.third_party = env("EMR_THIRD_PARTY_DIR", repo / "third_party", repo);

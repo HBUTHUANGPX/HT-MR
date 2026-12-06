@@ -1,5 +1,5 @@
 // Link against htmr-emr-evaluation. Optional argv[1] is the original-generated
-// oracle from generate_hoi_geometry_oracle.py. No large fixture/binary in git.
+// oracle from generate_hoi_geometry_oracle.cpp. No large fixture/binary in git.
 #include "hoi_geometry.hpp"
 #include <cmath>
 #include <fstream>

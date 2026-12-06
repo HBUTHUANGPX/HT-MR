@@ -560,6 +560,18 @@ if(TARGET umr-body-model)
   find_package(OpenSSL REQUIRED COMPONENTS Crypto)
  endif()
  add_library(umr-warp-alignment src/warp_alignment.cpp src/soma_rotation.cpp)
+ if(UMR_ATEN_CUDA)
+  find_path(UMR_CUDA_RUNTIME_INCLUDE cuda_runtime_api.h
+    HINTS "/usr/local/cuda/include" "${ATEN_ROOT}/../nvidia/cuda_runtime/include" REQUIRED)
+  target_include_directories(umr-warp-alignment PRIVATE "${UMR_CUDA_RUNTIME_INCLUDE}")
+  target_compile_definitions(umr-warp-alignment PRIVATE UMR_WARP_CUDA_STREAM=1)
+  target_link_libraries(umr-warp-alignment PRIVATE "${ATEN_ROOT}/lib/libc10_cuda.so")
+  add_executable(umr-test-warp-cuda-stream tests/warp_cuda_stream.cpp)
+  find_library(UMR_CUDA_RUNTIME_LIBRARY NAMES cudart libcudart.so.12
+    NAMES_PER_DIR HINTS "${ATEN_ROOT}/../nvidia/cuda_runtime/lib" "/usr/local/cuda/lib64" REQUIRED)
+  target_include_directories(umr-test-warp-cuda-stream PRIVATE "${UMR_CUDA_RUNTIME_INCLUDE}")
+  target_link_libraries(umr-test-warp-cuda-stream PRIVATE umr-warp-alignment "${ATEN_ROOT}/lib/libc10_cuda.so" "${UMR_CUDA_RUNTIME_LIBRARY}")
+ endif()
  target_link_libraries(umr-warp-alignment PUBLIC umr-body-model ${CMAKE_DL_LIBS} OpenSSL::Crypto)
  add_executable(umr-test-warp-alignment tests/warp_alignment.cpp)
  target_link_libraries(umr-test-warp-alignment PRIVATE umr-warp-alignment)
@@ -1227,4 +1239,23 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/tests/full_qpos_reference.cmake)
 
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
  include(packaging/finalize_runtime.cmake)
+endif()
+
+if(TARGET umr-body-model)
+  target_sources(umr-native PRIVATE src/device_probe.cpp)
+  target_compile_definitions(umr-native PRIVATE UMR_DEVICE_PROBE=1)
+  target_link_libraries(umr-native PRIVATE umr-body-model)
+  add_test(NAME umr.device_self_test_cpu COMMAND umr-native device-self-test --device cpu)
+  if(UMR_ATEN_CUDA)
+    add_test(NAME umr.device_self_test_cuda COMMAND umr-native device-self-test --device cuda)
+    option(UMR_TEST_WARP_CUDA_RUNTIME "Test Warp CUDA with a driver-compatible pinned bundle" OFF)
+    if(UMR_TEST_WARP_CUDA_RUNTIME AND TARGET umr-test-warp-cuda-stream AND HTMR_RUNTIME_WARP_ROOT)
+      add_test(NAME umr.warp_cuda_nondefault_stream COMMAND umr-test-warp-cuda-stream
+        "${HTMR_RUNTIME_WARP_ROOT}" "${CMAKE_CURRENT_SOURCE_DIR}/reference/soma_warp"
+        "${CMAKE_CURRENT_BINARY_DIR}/warp-cuda-stream-cache")
+      set_tests_properties(umr.warp_cuda_nondefault_stream PROPERTIES
+        ENVIRONMENT "OMP_NUM_THREADS=16;MKL_NUM_THREADS=16;OPENBLAS_NUM_THREADS=16"
+        PROCESSORS 16 RUN_SERIAL TRUE TIMEOUT 600)
+    endif()
+  endif()
 endif()

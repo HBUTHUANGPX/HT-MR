@@ -4,6 +4,9 @@
 #include <array>
 #include <c10/core/DeviceGuard.h>
 #include <c10/core/impl/VirtualGuardImpl.h>
+#ifdef UMR_WARP_CUDA_STREAM
+#include <c10/cuda/CUDAStream.h>
+#endif
 #include <dlfcn.h>
 #include <fcntl.h>
 #include <fstream>
@@ -201,11 +204,31 @@ struct WarpAlignment::Impl {
               llvm, "wp_load_obj")(object.c_str(), name.c_str(), false))
         throw std::runtime_error("Warp object load failed");
     } else if (device.is_cuda()) {
+      // Match Warp Runtime's minimum-driver policy before compiling/loading.
+      // wp_init() deliberately succeeds even when CUDA initialization fails;
+      // it does not enforce the Python Runtime's toolkit compatibility gate.
+      // In particular a CUDA 13 CUBIN can crash a CUDA 12 driver in module load.
+      const int driver = symbol<int (*)()>(core, "wp_cuda_driver_version")();
+      const int toolkit = symbol<int (*)()>(core, "wp_cuda_toolkit_version")();
+      const bool minor_compatibility =
+          symbol<int (*)()>(core, "wp_is_cuda_compatibility_enabled")() != 0;
+      const int minimum_driver = minor_compatibility
+          ? (toolkit / 1000 > 11 ? (toolkit / 1000) * 1000 : 11040)
+          : toolkit;
+      if (toolkit <= 0 || driver < minimum_driver)
+        throw std::runtime_error(
+            "Warp CUDA toolkit/driver incompatible: toolkit=" +
+            std::to_string(toolkit) + " driver=" + std::to_string(driver) +
+            " minimum_driver=" + std::to_string(minimum_driver) +
+            "; use a compatible pinned Warp bundle or driver");
       c10::DeviceGuard guard(device);
+      device = guard.current_device();
       auto initialize = at::empty({1}, at::TensorOptions().device(device));
       context = symbol<void *(*)()>(core, "wp_cuda_context_get_current")();
       int arch =
           symbol<int (*)(int)>(core, "wp_cuda_device_get_arch")(device.index());
+      if (!context || arch <= 0)
+        throw std::runtime_error("Warp CUDA context or device architecture unavailable");
       auto path = sources / "alignment.cu";
       auto src = read(path);
       Artifact artifact(cache /
@@ -260,9 +283,12 @@ struct WarpAlignment::Impl {
       std::vector<void *> params{&bounds};
       for (auto &a : args)
         params.push_back(&a);
-      auto stream = c10::impl::VirtualGuardImpl(device.type())
-                        .getStream(device)
-                        .native_handle();
+      auto current_stream = c10::impl::VirtualGuardImpl(device.type()).getStream(device);
+#ifdef UMR_WARP_CUDA_STREAM
+      auto stream = c10::cuda::CUDAStream(current_stream).stream();
+#else
+      auto stream = current_stream.native_handle();
+#endif
       auto rc = symbol<size_t (*)(void *, void *, size_t, int, int, int, int,
                                   int, void **, void *, const void *)>(
           core, "wp_cuda_launch_kernel")(context, fn, n, 0, 256, 1, 1, 0,

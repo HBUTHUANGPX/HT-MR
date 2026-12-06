@@ -14,6 +14,9 @@ struct EmrRoots {
   std::filesystem::path config;
 };
 
+// Config priority: EMR_CONFIG_DIR > explicit package_root > cwd configs/emr
+// > executable-relative ../share/htmr/configs/emr (Linux /proc/self/exe).
+// Relative environment paths remain relative to package_root (or cwd).
 EmrRoots emr_roots(const std::filesystem::path& package_root = {});
 std::filesystem::path resolve_emr_config(const EmrRoots&, std::string_view relative);
 std::filesystem::path resolve_emr_data(const EmrRoots&, std::string_view relative);

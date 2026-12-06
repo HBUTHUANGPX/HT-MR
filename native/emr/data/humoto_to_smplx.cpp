@@ -152,7 +152,7 @@ int humoto_to_smplx_main(int argc, char **argv) {
     return 2;
   }
   try {
-    auto r = roots();
+    auto r = humoto_detail::roots();
     if (root.empty())
       root = env("EMR_HUMOTO_DIR", r.data / "raw_datasets/hoi/humoto");
     if (!fs::is_directory(root / "humoto"))
