@@ -16,7 +16,8 @@ int data_main(int argc, char **argv) {
     std::cout
         << "emr-native data [dexterous|hoi|locomotion] COMMAND [options]\n"
            "  oakink2-manifest  humoto-to-smplx  humoto-object-parts\n"
-           "  bones-seed-splits  noisy-inputs  lafan1-to-smplx\n";
+           "  bones-seed-splits  noisy-inputs  lafan1-to-smplx\n"
+           "  100style-to-smplx  bones-seed-to-smplx\n";
     return argc ? 0 : 2;
   }
   std::string command = argv[0];
@@ -32,6 +33,10 @@ int data_main(int argc, char **argv) {
       return humoto_to_smplx_main(argc, argv);
     if (command == "humoto-object-parts")
       return humoto_object_parts_main(argc, argv);
+    if (command == "100style-to-smplx")
+      return style_main(argc, argv);
+    if (command == "bones-seed-to-smplx")
+      return bones_main(argc, argv);
     if (command == "lafan1-to-smplx")
       return lafan_main(argc, argv);
     std::cerr << "emr-native data: unknown command: " << command << '\n';

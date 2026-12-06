@@ -1,7 +1,7 @@
 if(NOT DEFINED EMR)
   message(FATAL_ERROR "EMR binary is required")
 endif()
-foreach(command oakink2-manifest humoto-to-smplx humoto-object-parts bones-seed-splits noisy-inputs lafan1-to-smplx)
+foreach(command oakink2-manifest humoto-to-smplx humoto-object-parts bones-seed-splits noisy-inputs lafan1-to-smplx 100style-to-smplx bones-seed-to-smplx)
   execute_process(COMMAND "${EMR}" data "${command}" --definitely-unknown-option RESULT_VARIABLE status OUTPUT_VARIABLE output ERROR_VARIABLE error)
   if(status EQUAL 0)
     message(FATAL_ERROR "${command} silently accepted an unknown option")

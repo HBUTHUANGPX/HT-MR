@@ -17,10 +17,10 @@
 | `scripts/data/dexterous/oakink2_manifest.py` | `native/emr/data/manifest.cpp` | in-process manifest selection; Step 5A isolated deterministic oracle |
 | `scripts/data/hoi/humoto_object_parts.py` | `native/emr/data/humoto_object_parts.cpp` | in-process standalone V-HACD 4.1, mesh hash and surface checks; Step 5A evidence |
 | `scripts/data/hoi/humoto_to_smplx.py` | `native/emr/data/humoto_to_smplx.cpp + humoto_conversion.cpp` | in-process character reuse, bind checks, atomic NPZ and merged summary; Step 5A evidence |
-| `scripts/data/locomotion/100style_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
+| `scripts/data/locomotion/100style_to_smplx.py` | `native/emr/data/style.cpp + smplx_fit.cpp` | in-process SMPL-X shape fit, rotation transfer, windows, grounding and summaries; Step 5B evidence |
 | `scripts/data/locomotion/100style_to_soma.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/bones_seed_splits.py` | `native/emr/data/splits.cpp` | in-process metadata filtering and CPython integer-seeded shuffle; Step 5A deterministic oracle |
-| `scripts/data/locomotion/bones_seed_to_smplx.py` | `native/emr/data/ (to be added)` | missing |
+| `scripts/data/locomotion/bones_seed_to_smplx.py` | `native/emr/data/bones.cpp + smplx_fit.cpp` | in-process SOMA77 transfer, float64 L-BFGS marker fit and AMASS outputs; Step 5B evidence |
 | `scripts/data/locomotion/bones_seed_to_soma.py` | `native/emr/data/ (to be added)` | missing |
 | `scripts/data/locomotion/bvh_io.py` | `native/emr/data/bvh_io.cpp` | native BVH parse, intrinsic Euler FK and slicing; Step 5A oracle |
 | `scripts/data/locomotion/lafan1_to_smplx.py` | `native/emr/data/lafan.cpp` | in-process conversion, ground alignment, aliases and merged summary; Step 5A short fixture evidence |
@@ -491,3 +491,42 @@ bytecode caches, rejects any new Python source, and has its own negative test.
 
 Final Step 5A full regression: **444/444 passed**, including 26 new data/policy
 tests and 418 baseline tests, in 716.03 seconds with `ctest -j4`, no retries.
+
+## Step 5B — 100STYLE and BONES-SEED SMPL-X conversion
+
+`data 100style-to-smplx` and `data bones-seed-to-smplx` enter the native data
+library directly, including `data locomotion` and underscore aliases. Both
+reuse `umr::SmplxModel` through a full-pose entry point; the historical
+body-only entry point retains its operation sequence. The conversion adapter
+adds learned hand means and fits 16 neutral shape coefficients with LibTorch
+L-BFGS. A compatibility test checks identical legacy body output and verifies
+that full-pose hand articulation changes the mesh without moving body joints.
+
+100STYLE supports CSV cuts, both window keys (mapping or pair-list), config
+names, source-frame indexing, root fitting, all grounding modes and shards.
+BONES-SEED computes SOMA77 globals and attached markers, performs float64
+L-BFGS with the reference prior and acceleration loss, and writes complete
+AMASS/UMR aliases and per-move reports. Bare benchmark names honor
+`EMR_CONFIG_DIR`. Each parity CTest writes to its own output directory.
+
+The BONES optimizer is sensitive to rounding over 200 iterations. Native
+initialization preserves the pinned NumPy dot/matmul/einsum arithmetic, and
+the differentiable path preserves Python's unbind, indexing and autograd
+node creation order. No Python interpreter or Python extension is invoked
+by either production command. Reference scripts and diagnostic harnesses
+remain outside the repository.
+
+Measured acceptance, platform versions, source hashes, exclusions and scope
+are recorded in `docs/evidence/batch5b-data-smplx-parity.json`. Timing fields
+are measured independently and are excluded from equality; timing-dependent
+converter Unicode widths can therefore differ. Bare-name oracle tests use
+an isolated config-root mapping because the upstream scripts hardcode their
+repository config directory rather than reading `EMR_CONFIG_DIR`.
+
+Final Step 5B acceptance: **464/464 CTests passed**, including 20 new tests,
+with `ctest -j4` and no retries (739.03 seconds). Across 12 public-CLI cases
+and 19 NPZ outputs, numeric arrays are bit-exact: maximum rotation and
+translation errors are **0 degrees / 0 mm**. Summary numeric error is
+**6.68e-13** for 100STYLE and **0** for BONES-SEED. Coverage is CPU-only,
+using short synthetic motion fixtures and the real neutral SMPL-X model;
+CUDA and long production clips remain outside this measured acceptance.

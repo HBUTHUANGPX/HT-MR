@@ -13,6 +13,8 @@ class SmplxModel {
   std::vector<int64_t> parent_ids_;
   at::Device device_;
   std::string model_type_;
+  BodyOutput forward_impl(at::Tensor betas, at::Tensor pose,
+                          at::Tensor translation, bool supplied_full_pose) const;
 
 public:
   explicit SmplxModel(const std::filesystem::path &npz,
@@ -22,6 +24,10 @@ public:
                       int64_t requested_betas = -1);
   BodyOutput forward(at::Tensor betas, at::Tensor pose,
                      at::Tensor translation) const;
+  // Complete SMPL-X pose, including jaw/eyes/hands. The caller applies any
+  // learned hand means; the historical body-only forward remains unchanged.
+  BodyOutput forward_full_pose(at::Tensor betas, at::Tensor pose,
+                               at::Tensor translation) const;
   int64_t num_betas() const { return shapedirs_.size(2); }
   const at::Tensor &faces() const { return faces_; }
 };

@@ -304,6 +304,17 @@ at::Tensor rodrigues(const at::Tensor &vectors) {
 } // namespace
 BodyOutput SmplxModel::forward(at::Tensor betas, at::Tensor pose,
                                at::Tensor translation) const {
+  return forward_impl(betas, pose, translation, false);
+}
+BodyOutput SmplxModel::forward_full_pose(at::Tensor betas, at::Tensor pose,
+                                        at::Tensor translation) const {
+  if (model_type_ != "smplx" || pose.dim() != 2 || pose.size(1) != 165)
+    throw std::invalid_argument("full SMPL-X pose must have shape [T,165]");
+  return forward_impl(betas, pose, translation, true);
+}
+BodyOutput SmplxModel::forward_impl(at::Tensor betas, at::Tensor pose,
+                                   at::Tensor translation,
+                                   bool supplied_full_pose) const {
   betas = betas.to(device_);
   pose = pose.to(device_);
   translation = translation.to(device_);
@@ -313,14 +324,18 @@ BodyOutput SmplxModel::forward(at::Tensor betas, at::Tensor pose,
   auto hands = at::zeros({batch, 45}, opts);
   at::Tensor full, components, shapes;
   if (model_type_ == "smplx") {
-    full = at::cat({pose.slice(1, 0, 3).reshape({-1, 1, 3}),
-                    pose.slice(1, 3, 66).reshape({-1, 21, 3}),
-                    zeros.reshape({-1, 1, 3}), zeros.reshape({-1, 1, 3}),
-                    zeros.reshape({-1, 1, 3}), hands.reshape({-1, 15, 3}),
-                    hands.reshape({-1, 15, 3})},
-                   1)
-               .reshape({-1, 165});
-    full += at::zeros({165}, opts);
+    if (supplied_full_pose) {
+      full = pose;
+    } else {
+      full = at::cat({pose.slice(1, 0, 3).reshape({-1, 1, 3}),
+                      pose.slice(1, 3, 66).reshape({-1, 21, 3}),
+                      zeros.reshape({-1, 1, 3}), zeros.reshape({-1, 1, 3}),
+                      zeros.reshape({-1, 1, 3}), hands.reshape({-1, 15, 3}),
+                      hands.reshape({-1, 15, 3})},
+                     1)
+                 .reshape({-1, 165});
+      full += at::zeros({165}, opts);
+    }
     auto expression = at::zeros({batch, 10}, opts);
     components = at::cat({betas, expression}, -1);
     shapes = at::cat({shapedirs_, expr_dirs_}, -1);
