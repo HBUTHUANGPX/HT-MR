@@ -1,0 +1,659 @@
+{
+  "schema": 1,
+  "release": "htmr-release-v2.0",
+  "date": "2026-12-06",
+  "source_baseline": "6a2322ef4f8b760fbd60182e0ead8b6c8adb59f6",
+  "source_identity": "Final commit contains this report; archive source/git-log.txt records its SHA without a self-referential commit hash.",
+  "bundle": {
+    "path": "../htmr-full-closure/distribution/htmr-release-v2.0",
+    "files": 1082,
+    "python_files": 0,
+    "config_support_files": 52,
+    "registry_checksum_files": 1,
+    "config_tree_files": 53,
+    "first_assembly_audit_pass": true,
+    "relative_rpath": true,
+    "licenses_include_vendor": true,
+    "relocated_sha256_check": true,
+    "binary_sha256": [
+      {
+        "sha256": "df6903b45474fb21d4e3440a7c38f4cc790a28743769d248398766eba1b97f3d",
+        "path": "/tmp/htmr-relocated-verify-v2.0/bin/emr-native"
+      },
+      {
+        "sha256": "2f906034be4013b3839d3bd94e9b16d0197da5cb14459b551ff795c687ef12f1",
+        "path": "/tmp/htmr-relocated-verify-v2.0/bin/umr-native"
+      },
+      {
+        "sha256": "77359bacaa564b7bfe0c5ed03c6d2f46f5ce8b2c7563cf9db6bc0b960387dcea",
+        "path": "/tmp/htmr-relocated-verify-v2.0/bin/ffmpeg"
+      }
+    ]
+  },
+  "relocation": {
+    "path": "/tmp/htmr-relocated-verify-v2.0",
+    "cwd": "/tmp/htmr-v2-empty",
+    "environment": "env -i HOME=/tmp/htmr-v2-home PATH=/usr/bin:/bin LANG=C; thread limits and explicit isolated data/asset/cache/output roots; no EMR_CONFIG_DIR",
+    "trace": {
+      "execve": 28,
+      "forbidden_successful_openat": 0,
+      "pass": true,
+      "python_execve": 0,
+      "successful_openat": 5083,
+      "violations": []
+    },
+    "commands": [
+      "retarget locomotion",
+      "retarget dexterous",
+      "retarget hoi decoupled",
+      "eval locomotion",
+      "eval hoi",
+      "eval compare-dexterous",
+      "tools check-certified-geometry",
+      "visualize hoi-compare",
+      "setup fetch-assets --check",
+      "setup fit-floor-points",
+      "data noisy-inputs",
+      "data bones-seed-splits",
+      "umr-native device-self-test --device cpu"
+    ],
+    "cold_smoke": {
+      "fresh_processes": 10,
+      "passed": 10,
+      "scope": "CPU allocation/matrix operator; no OS cache flush; not 100-run/full inference acceptance"
+    },
+    "video": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 332,
+          "height": 344,
+          "nb_read_frames": "4"
+        }
+      ]
+    },
+    "diagnostics": [
+      "Initial floor fixture omitted relative mesh directory; copied complete mesh closure and final case passed.",
+      "GRAB locomotion metadata rejected by evaluator; final run uses existing supported AMASS-like dance16 fixture.",
+      "HOI evaluation executed successfully but synthetic trajectory gates fail; command success is not a motion-quality pass."
+    ]
+  },
+  "tests": {
+    "status": "passed",
+    "count": 503,
+    "python_blocked": true,
+    "retries": 0,
+    "passed": 503,
+    "failed": 0,
+    "seconds": 834.85,
+    "command": "PATH=<python-denial-bin>:/usr/bin:/bin PYTHONHOME=/__no_python__ PYTHONPATH=/__no_python__ ctest --output-on-failure -j4"
+  },
+  "batch_evidence": [
+    {
+      "file": "docs/evidence/batch1a-locomotion-hoi-parity.json",
+      "metric_count": 85,
+      "numeric_error_metrics": [
+        {
+          "path": "comparisons.5.results.0.arrays.extra_floating_q_right.max_absolute_error",
+          "value": 3.907592905916246e-07
+        },
+        {
+          "path": "summary.max_q_base_position_error_mm",
+          "value": 1.0499434793809215e-06
+        },
+        {
+          "path": "summary.max_q_joint_error_deg",
+          "value": 2.238885815642619e-05
+        }
+      ],
+      "boundaries": []
+    },
+    {
+      "file": "docs/evidence/batch1b-dexterous-parity.json",
+      "metric_count": 404,
+      "numeric_error_metrics": [
+        {
+          "path": "component_evidence.synthetic_thumb_map.unitree_dex5.A_max_abs",
+          "value": 2.559208283903214e-07
+        },
+        {
+          "path": "component_evidence.synthetic_thumb_map.unitree_dex5.b_max_abs",
+          "value": 8.241670712560989e-08
+        },
+        {
+          "path": "comparisons.9.arrays.metrics_contact_frax_records_nearest_sample_dist_mm.max_absolute_error",
+          "value": 4.192389067014801e-05
+        },
+        {
+          "path": "summary.max_angle_error_deg",
+          "value": 2.8634960023348905e-06
+        },
+        {
+          "path": "summary.max_angle_mean_error_deg",
+          "value": 2.3265061933133597e-07
+        },
+        {
+          "path": "summary.max_metric_array_absolute_error",
+          "value": 4.192389067014801e-05
+        },
+        {
+          "path": "summary.max_position_error_mm",
+          "value": 3.301964049406969e-07
+        },
+        {
+          "path": "summary.max_position_mean_error_mm",
+          "value": 7.244709751090077e-08
+        }
+      ],
+      "boundaries": [
+        {
+          "path": "component_evidence.component_dump_schema_note",
+          "value": "Preparation dumps have harness-specific fields/dtypes; exact numeric values were compared for common geometry/keypoints/anchors. Production NPZ schema is tested separately above."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/batch2a-eval-tools-parity.json",
+      "metric_count": 281,
+      "numeric_error_metrics": [
+        {
+          "path": "comparison.cases.locomotion-multi-shared.artifacts.locomotion-multi-shared/eval.json.nonzero_numeric_errors./runs/shared/summary_frame_weighted/root_rot_err_deg.max_abs_error",
+          "value": 2.1848842179927885e-13
+        }
+      ],
+      "boundaries": [
+        {
+          "path": "comparison.aggregation_scope",
+          "value": "JSON numeric leaves, NPZ numeric elements, and Markdown numeric tokens; separately serialized representations are counted separately; booleans and text are checked exactly but excluded from numeric aggregates."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/batch2b-eval-hoi-parity.json",
+      "metric_count": 106,
+      "numeric_error_metrics": [
+        {
+          "path": "native_full_suite.per_case_comparisons.hoi-workers.statistics.max_abs_error",
+          "value": 3.2352675029959365e-07
+        }
+      ],
+      "boundaries": [
+        {
+          "path": "harness.execution_note",
+          "value": "Do not run concurrently: run resets shared work/runs and evaluation cache. --base selects an existing prepared workspace; environment and dependency paths remain explicit absolute paths."
+        },
+        {
+          "path": "harness.source_identity_note",
+          "value": "Execution used the earlier byte hash. Main removed one trailing space at line 60 afterward; restoring that space reproduces the executed hash. Current-source re-comparison is read-only; no claim that final source bytes were executed by CTest."
+        },
+        {
+          "path": "h2_locomotion.binary_identity_limitation",
+          "value": "Execution-time binary hash not captured; no later binary hash substituted."
+        },
+        {
+          "path": "original_top8_tie_limitation.diagnostic.scope",
+          "value": "Reported top-eight maps only. Full untruncated pair maps were not captured; this artifact does not establish their equality."
+        },
+        {
+          "path": "native_full_suite.supplemental_note",
+          "value": "Hashes preserve supplied evidence; no automatic acceptance claim for supplemental contents."
+        },
+        {
+          "path": "native_full_suite.binary_identity_note",
+          "value": "No execution-time binary hash inferred from current rebuilt binary."
+        },
+        {
+          "path": "metrics_kernel_validation.scope",
+          "value": "Analytic kernel assertions include nonzero area-weighted F1; short end-to-end HOI fixture Contact@5/F1 remain zero."
+        },
+        {
+          "path": "humoto_validation.scope",
+          "value": "Converted NPZ loading, contact crop, explicit window, truncation after anchor extraction; finite numeric tolerance and exact discrete checks."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/batch3a-vis-loco-hoi-parity.json",
+      "metric_count": 10,
+      "numeric_error_metrics": [
+        {
+          "path": "core_render_tests.float_max_abs_error",
+          "value": 1.78814e-07
+        },
+        {
+          "path": "cases.loco-human-collision.raw_rgb.max_abs_error",
+          "value": 1
+        }
+      ],
+      "boundaries": [
+        {
+          "path": "scope",
+          "value": "Four six-frame CLI modes; exact video fps/shape/count and frozen same-argument inputs; pixel errors measured with explicit empirical regression budgets (raw per-frame MAE <=0.025 RGB levels, decoded <=0.25, raw title strips exact). No whole-image byte/pixel equivalence or universal parity claim."
+        },
+        {
+          "path": "step0_stability.cache_note",
+          "value": "Main reports native cache uses mkstemp plus rename; no cache-race attribution."
+        },
+        {
+          "path": "step0_stability.fixture_note",
+          "value": "Stable constructed evaluator fixture unchanged; no solver-equivalence claim."
+        },
+        {
+          "path": "core_render_tests.scope",
+          "value": "Pinned available oracle cases only; not universal whole-image equivalence."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/batch3b-vis-dex-hoi-compare-parity.json",
+      "metric_count": 147,
+      "numeric_error_metrics": [
+        {
+          "path": "eval_annotation_image_effect.native.3.max_abs_error",
+          "value": 255
+        },
+        {
+          "path": "eval_annotation_image_effect.native.3.max_abs_rgb",
+          "value": 255
+        },
+        {
+          "path": "eval_annotation_image_effect.native.2.mean_abs_rgb",
+          "value": 1.2616088338744589
+        }
+      ],
+      "boundaries": [
+        {
+          "path": "regression.scope",
+          "value": "Before explicit-robot-config path fix; focused final run follows."
+        },
+        {
+          "path": "regression.focused_after_config_fix.note",
+          "value": "Includes explicit JSON robot config single/bimanual byte-equivalence regression."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/batch4a-setup-collision-parity.json",
+      "metric_count": 9,
+      "numeric_error_metrics": [
+        {
+          "path": "max_absolute_error",
+          "value": 0
+        }
+      ],
+      "boundaries": []
+    },
+    {
+      "file": "docs/evidence/batch4b-setup-remaining-parity.json",
+      "metric_count": 15,
+      "numeric_error_metrics": [
+        {
+          "path": "thumb_attempt_history.blas_attempt.sharpa_wave.angle_metric_max_deg",
+          "value": 2.0679321689698327e-05
+        },
+        {
+          "path": "derive_provenance.summary.area_max_abs_error",
+          "value": 0
+        },
+        {
+          "path": "derive_provenance.summary.bounds_max_abs_error",
+          "value": 0
+        },
+        {
+          "path": "thumb_map.varied.sharpa_wave.max_abs_A",
+          "value": 54.93012200105043
+        },
+        {
+          "path": "thumb_summary.max_angle_stat_abs_error_deg",
+          "value": 2.860953784988851e-07
+        },
+        {
+          "path": "thumb_map.varied.sharpa_wave.max_angle_stat_error_deg",
+          "value": 2.7355895326763857e-11
+        },
+        {
+          "path": "thumb_summary.max_coefficient_abs_error",
+          "value": 3.708206852692797e-08
+        },
+        {
+          "path": "derive_provenance.summary.volume_max_abs_error",
+          "value": 0
+        }
+      ],
+      "boundaries": [
+        {
+          "path": "fetch_assets.source_note",
+          "value": "Local links expose existing SOURCE.txt without creating or mutating it, matching the original."
+        },
+        {
+          "path": "derive_dex5.artifacts.stl_note",
+          "value": "process=False preserves STL triangle soup with duplicated vertices; watertightness must be checked after vertex merging."
+        },
+        {
+          "path": "derive_dex5.topology.distance_method_note",
+          "value": "All triangle coordinates match exactly after cyclic alignment. 20000 corresponding barycentric surface samples per palm have zero distance. Trimesh closest_point produced the same nonzero self-distance on identical skinny triangles, so its values are retained as numerical self-error, not geometry discrepancy."
+        },
+        {
+          "path": "thumb_attempt_history.note",
+          "value": "Intermediate failure retained; final results will be recorded separately. Unchanged coefficient gate 5e-6, angle-stat gate 1e-4 degrees."
+        },
+        {
+          "path": "derive_provenance.native_binary_note",
+          "value": "Binary has since been rebuilt; no current hash is represented as the historical tested binary hash."
+        },
+        {
+          "path": "derive_provenance.same_parameter_cli_comparison.environment_difference_scope",
+          "value": "The intentional input/output isolation difference is EMR_ASSETS_DIR only. Full process environment equality was not captured and is not claimed."
+        },
+        {
+          "path": "derive_provenance.inline_comparison_note",
+          "value": "official-comparison creation/vertex-merge amendment and final surface correction were inline Python commands, not standalone script files. Their exact shell commands are included below. The existing dex5_surface_check.py alone predates the final closest-point self-error correction."
+        },
+        {
+          "path": "derive_provenance.watertightness_scope.requirement_limitation",
+          "value": "Exported/reimported watertight palm STL is not achieved by either reference or native; repair would require an explicit parity deviation."
+        },
+        {
+          "path": "thumb_solver_correction.hardware_scope",
+          "value": "AVX512 runtime dispatch on this host; non-AVX512 scalar fallback not numerically compared"
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/batch5a-data-part1-parity.json",
+      "metric_count": 152,
+      "numeric_error_metrics": [
+        {
+          "path": "humoto_geometry.datasets/hoi/humoto_parts/held/collision/part_02.stl.max_abs",
+          "value": 0
+        },
+        {
+          "path": "lafan.cases.first_frame_mesh_min/clip1.frame_start.max_abs_error",
+          "value": 0
+        }
+      ],
+      "boundaries": []
+    },
+    {
+      "file": "docs/evidence/batch5b-data-smplx-parity.json",
+      "metric_count": 261,
+      "numeric_error_metrics": [
+        {
+          "path": "cases.bones_bare_split.clips.move_b.npz.fields.frame_start.max_abs",
+          "value": 0
+        },
+        {
+          "path": "cases.bones_bare_split.clips.move_b.npz.fields.converter.max_json_abs",
+          "value": 0
+        },
+        {
+          "path": "cases.bones_bare_split.clips.move_b.npz.max_rotation_geodesic_deg",
+          "value": 0
+        },
+        {
+          "path": "cases.bones_bare_split.clips.move_b.npz.max_translation_l2_mm",
+          "value": 0
+        },
+        {
+          "path": "acceptance.bones-seed-to-smplx.numeric_array_max_abs",
+          "value": 0
+        },
+        {
+          "path": "tolerances.rotation_max_deg",
+          "value": 0.001
+        },
+        {
+          "path": "cases.style_constant.summary_max_abs",
+          "value": 6.679101716144942e-13
+        },
+        {
+          "path": "tolerances.translation_max_mm",
+          "value": 0.01
+        }
+      ],
+      "boundaries": []
+    },
+    {
+      "file": "docs/evidence/batch5c-data-soma-parity.json",
+      "metric_count": 226,
+      "numeric_error_metrics": [
+        {
+          "path": "npz_exactness.fields.bones_overwrite.a_normal.npz.poses.max_abs",
+          "value": 3.552713678800501e-15
+        },
+        {
+          "path": "npz_exactness.totals.bones.max_raw_difference",
+          "value": 3.552713678800501e-15
+        }
+      ],
+      "boundaries": []
+    },
+    {
+      "file": "docs/evidence/batch6a-zero-python-and-cuda.json",
+      "metric_count": 14,
+      "numeric_error_metrics": [
+        {
+          "path": "cuda.bones.comparison.fields.poses.max_abs",
+          "value": 1.4901161193847656e-08
+        },
+        {
+          "path": "cuda.device_probe.max_abs_error",
+          "value": 0
+        },
+        {
+          "path": "cuda.bones.comparison.max_angle_deg",
+          "value": 8.537201143582162e-07
+        },
+        {
+          "path": "cuda.bones.comparison.fields.poses.max_geodesic_deg",
+          "value": 8.537201143582162e-07
+        },
+        {
+          "path": "cuda.bones.comparison.max_translation_mm",
+          "value": 4.6566128730773926e-07
+        },
+        {
+          "path": "cuda.bones.comparison.fields.trans.max_vector_mm",
+          "value": 4.6566128730773926e-07
+        }
+      ],
+      "boundaries": []
+    }
+  ],
+  "boundaries": [
+    "Short/synthetic fixtures; no universal full-dataset or all-robot quality claim.",
+    "Asset fetch is offline presence/hash validation, no network retrieval.",
+    "Five frozen-oracle import tools preserve recorded cases, not arbitrary oracle regeneration.",
+    "CPU release; separate Step6A RTX4090 BONES comparison passed. Pinned Warp CUDA13.4 incompatible with host CUDA12.4 interface; explicit rejection, no Warp GPU success claim.",
+    "External model/dataset assets are not included in the redistributable runtime bundle.",
+    "Some archived developer-only shell audit scripts contain embedded Python but production and CTest paths do not invoke it."
+  ],
+  "batch_metric_aggregation": "Per original metric key, retain largest recorded numeric value with full JSON path. Includes diagnostic/attempt-history values, not exclusively final accepted errors; consult each batch report acceptance summary and boundaries. Different units are never merged into one scalar.",
+  "batch_original_summary_sections": [
+    {
+      "file": "docs/evidence/batch1a-locomotion-hoi-parity.json",
+      "summary": {
+        "all_numeric_tolerances_passed": true,
+        "all_npz_keys_and_shapes_equal": true,
+        "all_non_metadata_array_dtypes_equal": true,
+        "all_hoi_array_dtypes_equal": true,
+        "all_json_key_and_value_types_equal": true,
+        "max_q_joint_error_deg": 2.238885815642619e-05,
+        "max_q_base_position_error_mm": 1.0499434793809215e-06,
+        "all_storage_dtypes_equal": false,
+        "storage_dtype_exceptions": [
+          "locomotion/meta_json (variable-width Unicode timing JSON)"
+        ],
+        "comparison_output_pairs": 10,
+        "native_robots_executed": 4,
+        "ctest_distinct_passed": 85
+      },
+      "metric_count": 263
+    },
+    {
+      "file": "docs/evidence/batch1b-dexterous-parity.json",
+      "summary": {
+        "comparison_output_pairs": 11,
+        "summary_output_pairs": 4,
+        "all_npz_keys_shapes_dtypes_equal": true,
+        "all_numeric_tolerances_passed": true,
+        "all_numeric_arrays_finite": true,
+        "all_json_recursive_schemas_equal": true,
+        "all_nonruntime_json_values_within_tolerance": true,
+        "all_production_json_paths_relative": true,
+        "max_angle_error_deg": 2.8634960023348905e-06,
+        "max_position_error_mm": 3.301964049406969e-07,
+        "max_angle_mean_error_deg": 2.3265061933133597e-07,
+        "max_position_mean_error_mm": 7.244709751090077e-08,
+        "max_metric_array_absolute_error": 4.192389067014801e-05,
+        "dtype_exceptions": [],
+        "literal_all_field_value_identity": false
+      },
+      "metric_count": 724
+    },
+    {
+      "file": "docs/evidence/batch2a-eval-tools-parity.json",
+      "summary": null,
+      "metric_count": 880
+    },
+    {
+      "file": "docs/evidence/batch2b-eval-hoi-parity.json",
+      "summary": null,
+      "metric_count": 320
+    },
+    {
+      "file": "docs/evidence/batch3a-vis-loco-hoi-parity.json",
+      "summary": null,
+      "metric_count": 20
+    },
+    {
+      "file": "docs/evidence/batch3b-vis-dex-hoi-compare-parity.json",
+      "summary": null,
+      "metric_count": 274
+    },
+    {
+      "file": "docs/evidence/batch4a-setup-collision-parity.json",
+      "summary": null,
+      "metric_count": 19
+    },
+    {
+      "file": "docs/evidence/batch4b-setup-remaining-parity.json",
+      "summary": null,
+      "metric_count": 206
+    },
+    {
+      "file": "docs/evidence/batch5a-data-part1-parity.json",
+      "summary": null,
+      "metric_count": 157
+    },
+    {
+      "file": "docs/evidence/batch5b-data-smplx-parity.json",
+      "summary": null,
+      "metric_count": 261
+    },
+    {
+      "file": "docs/evidence/batch5c-data-soma-parity.json",
+      "summary": {
+        "bones": {
+          "angle_deg": {
+            "max": 2.0355549961366517e-13,
+            "max_per_array_mean": 1.068369442863553e-14
+          },
+          "distance_mm": {
+            "max": 0,
+            "max_per_array_mean": 0
+          },
+          "fk_mm": {
+            "max": 0,
+            "max_per_array_mean": 0
+          },
+          "global_rotation_deg": {
+            "max": 0,
+            "max_per_array_mean": 0
+          },
+          "npz_exactness": {
+            "npz_files": 5,
+            "numeric_elements": 15775,
+            "equal_elements": 11263,
+            "finite": true,
+            "max_raw_difference": 3.552713678800501e-15,
+            "equal_ratio": 0.7139778129952457,
+            "bit_equal_elements": 11263,
+            "bit_equal_ratio": 0.7139778129952457
+          }
+        },
+        "style": {
+          "angle_deg": {
+            "max": 0,
+            "max_per_array_mean": 0
+          },
+          "distance_mm": {
+            "max": 0,
+            "max_per_array_mean": 0
+          },
+          "fk_mm": {
+            "max": 0.00029928829047704,
+            "max_per_array_mean": 2.1043181995118298e-05
+          },
+          "global_rotation_deg": {
+            "max": 7.73458433411299e-05,
+            "max_per_array_mean": 4.678811138854717e-06
+          },
+          "npz_exactness": {
+            "npz_files": 16,
+            "numeric_elements": 40448,
+            "equal_elements": 40448,
+            "finite": true,
+            "max_raw_difference": 0,
+            "equal_ratio": 1,
+            "bit_equal_elements": 40448,
+            "bit_equal_ratio": 1
+          }
+        },
+        "lafan": {
+          "angle_deg": {
+            "max": 3.0747317458712786e-15,
+            "max_per_array_mean": 7.986316223042282e-17
+          },
+          "distance_mm": {
+            "max": 0,
+            "max_per_array_mean": 0
+          },
+          "fk_mm": {
+            "max": 0.00010501487485159444,
+            "max_per_array_mean": 1.4751771881729887e-05
+          },
+          "global_rotation_deg": {
+            "max": 0,
+            "max_per_array_mean": 0
+          },
+          "npz_exactness": {
+            "npz_files": 4,
+            "numeric_elements": 26960,
+            "equal_elements": 26476,
+            "finite": true,
+            "max_raw_difference": 5.3664192581047375e-17,
+            "equal_ratio": 0.9820474777448072,
+            "bit_equal_elements": 26476,
+            "bit_equal_ratio": 0.9820474777448072
+          }
+        }
+      },
+      "metric_count": 4113
+    },
+    {
+      "file": "docs/evidence/batch6a-zero-python-and-cuda.json",
+      "summary": null,
+      "metric_count": 16
+    }
+  ],
+  "review": {
+    "findings": [
+      "Reject missing/empty traces instead of zero-record pass",
+      "Merge padded numeric and bracketed PID split records; reject unparsed or incomplete syscall records"
+    ],
+    "negative_controls_pass": true,
+    "real_traces_reaudited": true
+  }
+}

@@ -70,3 +70,18 @@ A fresh isolated cold run again matched all six oracle artifacts (256 points,
 three CUDA epochs, 12 G1 frames), retaining the same logical metadata paths.
 The isolation trace passed the Python/venv-access rejection check. This is a
 correctness regression only, not a new performance result.
+
+## v2.0 trace acceptance
+
+Trace relocated production commands separately with
+`strace -f -qq -s 4096 -e trace=execve,openat`, under `env -i` from an empty cwd.
+Use `audit_trace.sh TRACE...` to reject Python exec attempts and successful
+opens of Python files, libpython, Python environment directories or the source
+checkout. It merges PID-matched unfinished/resumed records and rejects incomplete
+traces. `test_trace_audit.sh` exercises negative controls. Do not wrap all of
+CTest in strace: internal deployment tests use ptrace themselves.
+
+`install_bundle.sh` emits `<bundle>.source-identity.tsv` and
+`<bundle>.final-inputs.tsv` beside the package to keep developer provenance paths
+out of runtime discovery. Include these sidecars in audit archives. The package
+ships 52 EMR configuration/support files plus the registry checksum list.

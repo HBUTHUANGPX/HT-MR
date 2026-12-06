@@ -12,6 +12,9 @@ if(HTMR_ENABLE_EMR)
   add_subdirectory(native/emr)
 endif()
 add_test(NAME repository.no_python COMMAND ${CMAKE_COMMAND} -DROOT=${CMAKE_SOURCE_DIR} -P ${CMAKE_SOURCE_DIR}/cmake/no_python.cmake)
+add_test(NAME deployment.trace_audit COMMAND bash
+  ${CMAKE_SOURCE_DIR}/native/packaging/test_trace_audit.sh
+  ${CMAKE_SOURCE_DIR}/native/packaging/audit_trace.sh)
 # Native tests must execute their assertions in Release builds too.
 function(htmr_enable_test_assertions directory)
   get_property(targets DIRECTORY ${directory} PROPERTY BUILDSYSTEM_TARGETS)

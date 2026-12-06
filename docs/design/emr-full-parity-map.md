@@ -629,3 +629,19 @@ on this host; their explicit integration test is opt-in for a compatible bundle.
 BONES GPU fitting is verified; identity fitting, mesh minima, Clarabel QP and
 software rasterization retain their CPU roles. Full evidence and diagnostic
 history: `docs/evidence/batch6a-zero-python-and-cuda.json`.
+
+## Step 6B — Sealed v2.0 distribution
+
+The CPU package includes both unified executables, compatibility commands,
+sealed runtime/resource manifests, all 52 EMR configuration/support files plus
+the registry checksum list, third-party notices and a separate FFmpeg closure.
+It was copied to `/tmp` and exercised from an empty directory under `env -i`,
+without `EMR_CONFIG_DIR`. Real short-fixture commands cover all six families;
+trace evidence includes the bundled FFmpeg encoding MP4 and PNG artifacts.
+The release verification JSON records final tests, hashes and scope boundaries.
+
+Final Step 6B regression: **503/503 passed**, 834.85 seconds, Python-denial
+PATH, no retry flag. Relocation traces: 28 execve, 5,083 successful openat,
+zero Python exec and zero forbidden successful opens. The package has 1,082
+files and zero forbidden Python artifacts. UMR cold smoke is ten fresh CPU
+operator processes, not a 100-run/full-inference benchmark.

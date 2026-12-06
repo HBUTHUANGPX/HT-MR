@@ -129,3 +129,12 @@ default resources resolve relative to the executable and cache under
 
 Original runtime Python files have been removed from HT-MR. The native dependency closure is
 checked by linked-library inspection and exec/file traces in isolated filesystems.
+
+## v2.0 sealed distribution
+
+The unified release now includes `emr-native` alongside `umr-native`, native
+CTest drivers, all EMR configuration/support files and independent FFmpeg
+libraries. See the [top-level build/relocation guide](../README.md) and
+[release verification](../docs/evidence/htmr-v2.0-release-verification.json).
+Historical workflow coverage statements above retain their original scope;
+32/32 EMR routes does not mean every arbitrary production input was tested.
