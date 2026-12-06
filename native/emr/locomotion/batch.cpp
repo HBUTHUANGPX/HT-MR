@@ -39,13 +39,12 @@ std::vector<LocomotionResult> retarget_many(const LocomotionRunner&runner,const 
   const size_t width=std::min(static_cast<size_t>(workers),order.size());
   const auto start=std::chrono::steady_clock::now();
   for(size_t base=0;base<order.size();base+=width){
-   const auto length=padded_length(prepared[order[base]].frames.size());
-   auto solve=[&](size_t index){auto frames=prepared[index].frames;frames.resize(length,frames.back());return retarget_prepared(frames,runner.robot(),settings,prepared[index].root,runner.config()).q;};
+   auto solve=[&](size_t index){return retarget_prepared(prepared[index].frames,runner.robot(),settings,prepared[index].root,runner.config()).q;};
    if(width==1){const auto index=order[base];auto q=solve(index);results[indices[index]].q=q.topRows(prepared[index].frames.size());}
    else{
     std::vector<std::future<Eigen::MatrixXd>> jobs;jobs.reserve(width);
-    for(size_t slot=0;slot<width;++slot){const auto index=order[base+slot<order.size()?base+slot:base];jobs.push_back(std::async(std::launch::async,[&,index]{return solve(index);}));}
-    for(size_t slot=0;slot<width;++slot){auto q=jobs[slot].get();if(base+slot<order.size()){const auto index=order[base+slot];results[indices[index]].q=q.topRows(prepared[index].frames.size());}}
+    for(size_t slot=0;slot<width&&base+slot<order.size();++slot){const auto index=order[base+slot];jobs.push_back(std::async(std::launch::async,[&,index]{return solve(index);}));}
+    for(size_t slot=0;slot<jobs.size();++slot){auto q=jobs[slot].get();if(base+slot<order.size()){const auto index=order[base+slot];results[indices[index]].q=q.topRows(prepared[index].frames.size());}}
    }
   }
   const double seconds=std::max(std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count(),1e-12);

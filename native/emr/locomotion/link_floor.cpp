@@ -18,7 +18,7 @@ LinkFloorRows link_point_floor(const RobotKinematics& robot, const RobotPose& po
   out.rows={Eigen::MatrixXd(n,robot.nv()),Eigen::VectorXd(n),Eigen::VectorXd::Constant(n,penalty)};
   for (std::size_t l=0;l<links.size();++l) {
     const auto& link=links[l];
-    const auto tf=robot.frame(pose,link.link);
+    const auto tf=robot.frame(pose,link.link_id>=0?link.link_id:robot.link_id(link.link));
     std::vector<double> heights(link.points.size());
     std::vector<int> order(link.points.size());
     std::iota(order.begin(),order.end(),0);
@@ -33,7 +33,7 @@ LinkFloorRows link_point_floor(const RobotKinematics& robot, const RobotPose& po
     out.selected.push_back(order);
     for (int j=0;j<count;++j) {
       const auto row=static_cast<Eigen::Index>(l*count+j);
-      out.rows.G.row(row)=-robot.jacobian(pose,link.link,link.points[order[j]]).row(2);
+      out.rows.G.row(row)=-robot.jacobian(pose,link.link_id>=0?link.link_id:robot.link_id(link.link),link.points[order[j]]).row(2);
       out.rows.h[row]=gain*(heights[order[j]]-margin);
     }
   }

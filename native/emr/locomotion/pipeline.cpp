@@ -15,12 +15,7 @@ TrajectoryResult retarget_prepared(const std::vector<EngineFrame>&frames,const R
   Eigen::MatrixXd mask=Eigen::MatrixXd::Zero(settings.capsule_pairs.size(),r.nv());for(std::size_t p=0;p<settings.capsule_pairs.size();++p)for(int c:{settings.capsule_pairs[p].a,settings.capsule_pairs[p].b}){auto link=settings.capsules[c].link;while(parent.contains(link)){const auto*j=parent.at(link);if(j->actuator>=0)mask(p,6+j->actuator)=1.;link=j->parent;}}
   const auto&so=*cfg.find("solver");auto number=[](const umr::Value&v){return v.kind==umr::Value::Kind::Float?v.real:std::stod(v.text);};double near=number(*so.find("sca_smooth_near")),decay=number(*so.find("sca_smooth_decay"));
   activity=[&,mask,near,decay](const Eigen::VectorXd&q,const Eigen::VectorXd&previous){
-   auto rows=capsule_rows(r,r.forward(q),settings.capsules,settings.capsule_pairs,-1,1.,1.);
-   // Whole Offline activity fuses all closest-point coordinates and the norm.
-   // With no selection and unit gain, rows.h preserves that compiler context;
-   // clearance retains the separate distance-ranking context used by legacy.
-   const auto& clearance=settings.profile==EngineProfile::WholeOfflineLinuxX64
-       ? rows.rows.h : rows.clearance;
+   const auto clearance=capsule_clearances(r,r.forward(q),settings.capsules,settings.capsule_pairs,settings.profile==EngineProfile::WholeOfflineLinuxX64);
    return local_collision_activity(clearance,mask,previous,near,decay);
   };
  }

@@ -27,7 +27,7 @@ double row_norm(const Eigen::Vector3d&d,int row,int count){
 #endif
 }
 Eigen::Matrix4d transform(const RobotKinematics&r,const RobotPose&p,const CollisionSphere&s){
- if(s.frame>=6)return r.frame(p,s.link);
+ if(s.frame>=6)return r.frame(p,s.link_id>=0?s.link_id:r.link_id(s.link));
  Eigen::Matrix4d t=Eigen::Matrix4d::Identity();t.topRightCorner<3,1>()=p.root_position;
  if(s.frame>=3)t.topLeftCorner<3,3>()=p.root_rotation;
  return t;
@@ -38,7 +38,7 @@ Points positions(const RobotKinematics&r,const RobotPose&p,const SphereCollision
   if(s.fixed_world){out.push_back(s.center);continue;}
   // transform_points uses homogeneous [local,1] dot; the final *1 add
   // equals point_position's three-coordinate dot followed by translation.
-  if(s.frame>=3){out.push_back(r.point_position(p,s.frame<6?r.root_link():s.link,s.center));continue;}
+  if(s.frame>=3){out.push_back(r.point_position(p,s.frame<6?r.link_id(r.root_link()):(s.link_id>=0?s.link_id:r.link_id(s.link)),s.center));continue;}
   auto t=transform(r,p,s);Eigen::Vector3d pos;
   for(int k=0;k<3;++k){double value=0.;for(int a=0;a<3;++a)value=std::fma(t(k,a),s.center[a],value);pos[k]=value+t(k,3);}
   out.push_back(pos);
@@ -74,7 +74,7 @@ Eigen::MatrixXd jacobian(const RobotKinematics&r,const RobotPose&p,const Collisi
  Eigen::MatrixXd origin;
  if(s.frame>=3&&s.frame<6)origin=r.jacobian(p,r.root_link());
  else if(s.frame<3){origin=Eigen::MatrixXd::Zero(6,r.nv());origin.topLeftCorner<3,3>().setIdentity();}
- else origin=r.jacobian(p,s.link);
+ else origin=r.jacobian(p,s.link_id>=0?s.link_id:r.link_id(s.link));
  j=origin.topRows(3);const auto t=transform(r,p,s);
  // Frax rotates the local center directly; subtracting world-origin loses bits.
  Eigen::Vector3d offset;for(int k=0;k<3;++k)offset[k]=std::fma(t(k,2),s.center[2],std::fma(t(k,1),s.center[1],std::fma(t(k,0),s.center[0],0.)));
@@ -88,7 +88,7 @@ RobotPose sphere_collision_eager_pose(const RobotKinematics&r,const Eigen::Vecto
  const double norm=std::sqrt(std::fma(q[6],q[6],std::fma(q[5],q[5],std::fma(q[3],q[3],q[4]*q[4]))));
  if(norm==0.)throw std::invalid_argument("zero root quaternion");
  const double w=q[3]/norm,x=q[4]/norm,y=q[5]/norm,z=q[6]/norm;
- RobotPose p;p.root_position=q.head<3>();
+ RobotPose p;r.initialize_pose(p);p.root_position=q.head<3>();
  p.root_rotation<<1.-2*y*y-2*z*z,2*x*y-2*z*w,2*x*z+2*y*w,
   2*x*y+2*z*w,1.-2*x*x-2*z*z,2*y*z-2*x*w,
   2*x*z-2*y*w,2*y*z+2*x*w,1.-2*x*x-2*y*y;

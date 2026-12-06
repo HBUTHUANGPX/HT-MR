@@ -15,14 +15,15 @@ struct EngineFrame {
  Eigen::VectorXd contact;
  std::optional<Eigen::Vector3d> root_velocity;
 };
-struct EngineTrack {std::string link;double position_weight=1.,rotation_weight=1.;};
-struct EngineFoot {std::string link;Eigen::Vector3d point;int foot;};
+struct EngineTrack {std::string link;double position_weight=1.,rotation_weight=1.;int link_id=-1;};
+struct EngineFoot {std::string link;Eigen::Vector3d point;int foot;int link_id=-1;};
 enum class EngineProfile { Standalone, WholeOfflineLinuxX64 };
 struct EngineSettings {
  std::vector<EngineTrack> tracks;
  Eigen::VectorXd lower,upper,velocity,regularization;
  double gain=30.,limit_gain=10.;
  std::vector<FloorSphere> floor_spheres; int sphere_rows=-1;
+ std::vector<FloorSphere> expanded_floor_points;
  std::vector<LinkFloorPoints> floor_points; int point_rows=-1;
 
  std::vector<LinkFloorPoints> body_points;

@@ -23,6 +23,51 @@ std::array<double,32> whole_offline_capsule_lengths32(
 #endif
 }
 }
+Eigen::VectorXd capsule_clearances(const RobotKinematics& r,const RobotPose& pose,const std::vector<Capsule>& caps,const std::vector<CapsulePair>& pairs,bool whole_activity) {
+  if (caps.empty() || pairs.empty()) throw std::invalid_argument("capsules and pairs required");
+  std::vector<std::pair<Eigen::Vector3d, Eigen::Vector3d>> ends;
+  ends.reserve(caps.size());
+  for (const auto& c : caps) {
+    const auto T = r.frame(pose, c.link_id>=0?c.link_id:r.link_id(c.link));
+#if defined(__linux__) && defined(__x86_64__)
+    auto world = [&](const Eigen::Vector3d& local) {
+      Eigen::Vector3d out;
+      for (int k = 0; k < 3; ++k) {
+        double value = 0.;
+        for (int a = 0; a < 3; ++a) value = std::fma(T(k, a), local[a], value);
+        out[k] = T(k, 3) + value;
+      }
+      return out;
+    };
+    ends.emplace_back(world(c.p0), world(c.p1));
+#else
+    ends.emplace_back(T.topRightCorner<3, 1>() + T.topLeftCorner<3, 3>() * c.p0,
+                      T.topRightCorner<3, 1>() + T.topLeftCorner<3, 3>() * c.p1);
+#endif
+  }
+  // The pinned LLVM loop vectorizer skips short batches with a remainder
+  // (trip count < 16). Complete four-pair batches vectorize even below 16.
+  const std::size_t vector_pairs = (pairs.size() % 4 == 0 || pairs.size() >= 16)
+                                      ? (pairs.size() / 4) * 4 : 0;
+  Eigen::VectorXd out(pairs.size());
+  for (std::size_t i = 0; i < pairs.size(); ++i) {
+    const auto p = pairs[i];
+    const auto points = segment_closest_points(
+        ends.at(p.a).first, ends.at(p.a).second, ends.at(p.b).first,
+        ends.at(p.b).second, 1e-12, !whole_activity && i < vector_pairs);
+    const Eigen::Vector3d delta = points.second - points.first;
+#if defined(__linux__) && defined(__x86_64__)
+    double norm2 = (delta[0] * delta[0] + delta[1] * delta[1]) + delta[2] * delta[2];
+    if (whole_activity || i >= vector_pairs)
+      norm2 = std::fma(delta[2], delta[2], std::fma(delta[0], delta[0], delta[1] * delta[1]));
+#else
+    const double norm2 = delta.squaredNorm();
+#endif
+    const double distance = std::sqrt(std::max(norm2, 1e-18));
+    out[i] = distance - (caps.at(p.a).radius + caps.at(p.b).radius + p.margin);
+  }
+  return out;
+}
 CapsuleRows capsule_rows(const RobotKinematics& r, const RobotPose& pose,
                          const std::vector<Capsule>& caps,
                          const std::vector<CapsulePair>& pairs,
@@ -49,7 +94,7 @@ CapsuleRows capsule_rows(const RobotKinematics& r, const RobotPose& pose,
   ends.reserve(caps.size());
   closest.reserve(pairs.size());
   for (const auto& c : caps) {
-    const auto T = r.frame(pose, c.link);
+    const auto T = r.frame(pose, c.link_id>=0?c.link_id:r.link_id(c.link));
 #if defined(__linux__) && defined(__x86_64__)
     auto world = [&](const Eigen::Vector3d& local) {
       Eigen::Vector3d out;
@@ -127,9 +172,9 @@ CapsuleRows capsule_rows(const RobotKinematics& r, const RobotPose& pose,
                                          : std::sqrt(std::max(norm2, 1e-18)));
     auto point_jac = [&](int index, const Eigen::Vector3d& point) {
       const auto& c = caps[index];
-      const auto T = r.frame(pose, c.link);
+      const auto T = r.frame(pose, c.link_id>=0?c.link_id:r.link_id(c.link));
       const Eigen::Vector3d offset = point - T.topRightCorner<3, 1>();
-      const auto origin = r.jacobian(pose, c.link);
+      const auto origin = r.jacobian(pose, c.link_id>=0?c.link_id:r.link_id(c.link));
       Eigen::MatrixXd J = origin.topRows(3);
       for (int col = 0; col < J.cols(); ++col) {
         const Eigen::Vector3d angular = origin.block<3, 1>(3, col);

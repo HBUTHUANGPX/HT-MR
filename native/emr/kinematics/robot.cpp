@@ -146,6 +146,12 @@ RobotKinematics RobotKinematics::from_urdf(const std::string& path,const std::ve
     }
     r.fk_parents_.push_back(fk->parent);r.fk_origins_.push_back(fk->origin);
   }
+  for(const auto& name:links)r.link_ids_.emplace(name,r.link_ids_.size());
+  r.pose_link_ids_=std::make_shared<const std::unordered_map<std::string,int>>(r.link_ids_);
+  r.parent_joint_.assign(links.size(),-1);
+  for(size_t i=0;i<r.joints_.size();++i){const auto&j=r.joints_[i];r.joint_parent_ids_.push_back(r.link_id(j.parent));r.joint_child_ids_.push_back(r.link_id(j.child));r.fk_parent_ids_.push_back(r.link_id(r.fk_parents_[i]));r.parent_joint_[r.link_id(j.child)]=i;}
+  r.is_ancestor_.assign(links.size()*r.joints_.size(),0);
+  for(size_t link=0;link<links.size();++link)for(int j=r.parent_joint_[link];j>=0;j=r.parent_joint_[r.joint_parent_ids_[j]])r.is_ancestor_[link*r.joints_.size()+j]=1;
   return r;
 }
 double RobotJoint::coordinate(const Eigen::Ref<const Eigen::VectorXd>&actuated)const{
@@ -168,17 +174,21 @@ RobotPose RobotKinematics::forward_impl(const Eigen::VectorXd& q,bool sanity,con
   }else{
     if(!sanity&&quat.norm()==0) throw std::invalid_argument("zero root quaternion"); const double norm=std::sqrt(std::fma(q[6],q[6],std::fma(q[5],q[5],std::fma(q[3],q[3],q[4]*q[4]))));quat.w()=q[3]/norm;quat.x()=q[4]/norm;quat.y()=q[5]/norm;quat.z()=q[6]/norm;
   }
-  RobotPose p; p.root_position=q.head<3>();const double w=quat.w(),x=quat.x(),y=quat.y(),z=quat.z();p.root_rotation<<std::fma(-2*z,z,std::fma(-2*y,y,1.)),std::fma(2*x,y,-2*z*w),std::fma(2*x,z,2*y*w),std::fma(2*x,y,2*z*w),std::fma(-2*z,z,std::fma(-2*x,x,1.)),std::fma(2*y,z,-2*x*w),std::fma(2*x,z,-2*y*w),std::fma(2*y,z,2*x*w),std::fma(-2*y,y,std::fma(-2*x,x,1.));Eigen::Matrix4d base=Eigen::Matrix4d::Identity();base.topLeftCorner<3,3>()=p.root_rotation;base.topRightCorner<3,1>()=p.root_position;p.links[root_]=base;
+  RobotPose p; p.links.ids=pose_link_ids_;p.links.values.resize(link_ids_.size());p.origin_jacobians.resize(link_ids_.size()*2); p.root_position=q.head<3>();const double w=quat.w(),x=quat.x(),y=quat.y(),z=quat.z();p.root_rotation<<std::fma(-2*z,z,std::fma(-2*y,y,1.)),std::fma(2*x,y,-2*z*w),std::fma(2*x,z,2*y*w),std::fma(2*x,y,2*z*w),std::fma(-2*z,z,std::fma(-2*x,x,1.)),std::fma(2*y,z,-2*x*w),std::fma(2*x,z,-2*y*w),std::fma(2*y,z,2*x*w),std::fma(-2*y,y,std::fma(-2*x,x,1.));Eigen::Matrix4d base=Eigen::Matrix4d::Identity();base.topLeftCorner<3,3>()=p.root_rotation;base.topRightCorner<3,1>()=p.root_position;p.links.values[link_id(root_)]=base;
   for(size_t joint_index=0;joint_index<joints_.size();++joint_index) { const auto&j=joints_[joint_index];const auto&origin=fk_origins_[joint_index]; Eigen::Matrix4d motion=Eigen::Matrix4d::Identity(); if(j.type==RobotJoint::Revolute) motion.topLeftCorner<3,3>()=rotation_joint(j.coordinate(q.tail(q.size()-7)),j.axis);else if(j.type==RobotJoint::Prismatic) motion.topRightCorner<3,1>()=j.axis*j.coordinate(q.tail(q.size()-7));
     Eigen::Matrix4d local;
     if(sanity||arithmetic_profile_==FkArithmeticProfile::StandaloneUnfused){for(int row=0;row<4;++row)for(int col=0;col<4;++col){double value=0.;for(int k=0;k<4;++k)value+=origin(row,k)*motion(k,col);local(row,col)=value;}}
     else local=matmul4(origin,motion);
-    Eigen::Matrix4d world=arithmetic_profile_==FkArithmeticProfile::StandaloneUnfused?matmul4_unfused(p.links.at(fk_parents_[joint_index]),local):matmul4(p.links.at(fk_parents_[joint_index]),local);p.links[j.child]=world;p.joints.push_back(world); }
+    Eigen::Matrix4d world=arithmetic_profile_==FkArithmeticProfile::StandaloneUnfused?matmul4_unfused(p.links.values[fk_parent_ids_[joint_index]],local):matmul4(p.links.values[fk_parent_ids_[joint_index]],local);p.links.values[joint_child_ids_[joint_index]]=world;p.joints.push_back(world); }
   return p;
 }
-Eigen::Matrix4d RobotKinematics::frame(const RobotPose& p,const std::string& name,const Eigen::Matrix4d& local) const { return p.links.at(name)*local; }
+Eigen::Matrix4d RobotKinematics::frame(const RobotPose& p,const std::string& name,const Eigen::Matrix4d& local) const { return frame(p,link_id(name),local); }
+Eigen::Matrix4d RobotKinematics::frame(const RobotPose& p,int id,const Eigen::Matrix4d& local) const { return p.links.values.at(id)*local; }
 Eigen::Vector3d RobotKinematics::point_position(const RobotPose&p,const std::string&name,const Eigen::Vector3d&local)const{
- const auto&tf=p.links.at(name);Eigen::Vector3d out;
+ return point_position(p,link_id(name),local);
+}
+Eigen::Vector3d RobotKinematics::point_position(const RobotPose&p,int id,const Eigen::Vector3d&local)const{
+ const auto&tf=p.links.values.at(id);Eigen::Vector3d out;
 #if defined(__linux__) && defined(__x86_64__)
  for(int k=0;k<3;++k){double offset=0.;for(int a=0;a<3;++a)offset=std::fma(tf(k,a),local[a],offset);out[k]=tf(k,3)+offset;}
 #else
@@ -187,8 +197,11 @@ Eigen::Vector3d RobotKinematics::point_position(const RobotPose&p,const std::str
  return out;
 }
 Eigen::MatrixXd RobotKinematics::jacobian(const RobotPose&p,const std::string&name,const Eigen::Vector3d&local)const{
-  if(!has_mimic_)return jacobian_impl(p,name,local,false);
-  const auto full=jacobian_impl(p,name,local,true);
+  return jacobian(p,link_id(name),local);
+}
+Eigen::MatrixXd RobotKinematics::jacobian(const RobotPose&p,int id,const Eigen::Vector3d&local)const{
+  if(!has_mimic_)return jacobian_impl(p,id,local,false);
+  const auto full=jacobian_impl(p,id,local,true);
   Eigen::MatrixXd reduced(6,nv());reduced.leftCols(6)=full.leftCols(6);
   // Shift physical columns before reduction, including masked signed zeros.
   // Match the sequential fused dot used by the original JAX CPU backend.
@@ -198,20 +211,24 @@ Eigen::MatrixXd RobotKinematics::jacobian(const RobotPose&p,const std::string&na
   }
   return reduced;
 }
-Eigen::MatrixXd RobotKinematics::jacobian_impl(const RobotPose& p,const std::string& name,const Eigen::Vector3d& local,bool expanded) const {
+Eigen::MatrixXd RobotKinematics::jacobian_impl(const RobotPose& p,int id,const Eigen::Vector3d& local,bool expanded) const {
   const int ncols=expanded?6+expanded_dofs_:nv();
   const auto column=[&](const RobotJoint&j){return expanded?j.expanded_actuator:j.actuator;};
-  const auto& tf=p.links.at(name);Eigen::Vector3d pos=tf.topRightCorner<3,1>();Eigen::MatrixXd J=Eigen::MatrixXd::Zero(6,ncols);J.topLeftCorner<3,3>().setIdentity();
+  const auto& tf=p.links.values.at(id);
+  auto&cached=p.origin_jacobians.at(2*id+int(expanded));
+  Eigen::MatrixXd J;
+  if(cached.size())J=cached;else{
+  Eigen::Vector3d pos=tf.topRightCorner<3,1>();J=Eigen::MatrixXd::Zero(6,ncols);J.topLeftCorner<3,3>().setIdentity();
   for(int k=0;k<3;++k) {Eigen::Vector3d axis=p.root_rotation.col(k);J.block<3,1>(0,3+k)=cross_xla(axis,pos-p.root_position);J.block<3,1>(3,3+k)=axis;}
-  std::string cursor=name;while(cursor!=root_) {auto idx=child_joint_.at(cursor);const auto& j=joints_[idx];if(j.actuator>=0) {Eigen::Vector3d axis=p.joints[idx].topLeftCorner<3,3>()*j.axis;if(j.type==RobotJoint::Revolute) {J.block<3,1>(0,6+column(j))=cross_xla(axis,pos-p.joints[idx].topRightCorner<3,1>());J.block<3,1>(3,6+column(j))=axis;}else J.block<3,1>(0,6+column(j))=axis;}cursor=j.parent;}
+  int cursor=id;while(parent_joint_[cursor]>=0) {auto idx=parent_joint_[cursor];const auto& j=joints_[idx];if(j.actuator>=0) {Eigen::Vector3d axis=p.joints[idx].topLeftCorner<3,3>()*j.axis;if(j.type==RobotJoint::Revolute) {J.block<3,1>(0,6+column(j))=cross_xla(axis,pos-p.joints[idx].topRightCorner<3,1>());J.block<3,1>(3,6+column(j))=axis;}else J.block<3,1>(0,6+column(j))=axis;}cursor=joint_parent_ids_[idx];}
   // Frax computes every joint contribution then multiplies by its ancestor
   // mask; retain signed zeros for non-ancestors instead of zero-filling.
-  std::set<std::string> ancestors;std::string ancestor=name;
-  while(ancestor!=root_){ancestors.insert(ancestor);ancestor=joints_[child_joint_.at(ancestor)].parent;}
-  for(size_t idx=0;idx<joints_.size();++idx){const auto&j=joints_[idx];if(j.actuator<0||ancestors.contains(j.child))continue;
+  for(size_t idx=0;idx<joints_.size();++idx){const auto&j=joints_[idx];if(j.actuator<0||is_ancestor_[id*joints_.size()+idx])continue;
    Eigen::Vector3d axis=p.joints[idx].topLeftCorner<3,3>()*j.axis;
    Eigen::Vector3d linear=j.type==RobotJoint::Revolute?cross_xla(axis,pos-p.joints[idx].topRightCorner<3,1>()):axis;
    for(int k=0;k<3;++k){J(k,6+column(j))=0.*linear[k];J(k+3,6+column(j))=0.*(j.type==RobotJoint::Revolute?axis[k]:0.);}
+  }
+  cached=J;
   }
   // Frax shifts an origin Jacobian, rather than recomputing lever arms.
   // XLA CPU vector lanes and scalar tail use opposite FMA contractions.

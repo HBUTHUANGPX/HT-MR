@@ -51,6 +51,14 @@ EngineSettings configure_engine(const RobotKinematics&r,const V&cfg,const V&robo
  }
  const auto&contact=get(cfg,"contact_lock");const bool no_slip=get(contact,"enabled").truth()&&(n(contact,"no_slip_weight")>0||n(contact,"plant_weight")>0);
  if(no_slip){if(!geometry.feet_resolved)throw std::invalid_argument("foot geometry resolution required before no-slip task decision");s.feet=geometry.feet;s.no_slip.weight=n(contact,"no_slip_weight");s.no_slip.sigma=n(contact,"no_slip_sigma");s.no_slip.plant_weight=n(contact,"plant_weight");s.no_slip.plant_gain=fallback(get(contact,"plant_gain"),s.gain);s.no_slip.plant_margin=fallback(get(contact,"plant_margin"),s.floor_margin);const auto&sigma=get(contact,"plant_sigma");if(sigma.kind!=V::Kind::Null)s.no_slip.plant_sigma=number(sigma);if(!s.feet.empty()){int count=0;for(const auto&foot:s.feet)count=std::max(count,foot.foot+1);if(count!=static_cast<int>(get(contact,"ankles").items.size()))throw std::invalid_argument("no-slip feet differ from contact ankles");}}
+ for(auto&v:s.tracks)v.link_id=r.link_id(v.link);
+ for(auto&v:s.feet)v.link_id=r.link_id(v.link);
+ for(auto&v:s.capsules)v.link_id=r.link_id(v.link);
+ for(auto&v:s.floor_spheres)v.link_id=r.link_id(v.link);
+ for(auto&v:s.floor_points)v.link_id=r.link_id(v.link);
+ for(auto&v:s.body_points)v.link_id=r.link_id(v.link);
+ for(auto&v:s.sphere_collision.spheres)if(!v.fixed_world&&v.frame>=6)v.link_id=r.link_id(v.link);
+ for(const auto&link:s.floor_points)for(const auto&p:link.points)s.expanded_floor_points.push_back({link.link,p,0.,link.link_id});
  return s;
 }
 }

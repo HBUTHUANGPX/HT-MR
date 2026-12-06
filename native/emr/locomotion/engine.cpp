@@ -2,26 +2,35 @@
 #include <stdexcept>
 namespace htmr::emr {
 namespace {
-void append(ConstraintRows& a,const ConstraintRows& b){auto n=a.G.rows();a.G.conservativeResize(n+b.G.rows(),Eigen::NoChange);a.h.conservativeResize(n+b.h.size());a.penalty.conservativeResize(n+b.penalty.size());a.G.bottomRows(b.G.rows())=b.G;a.h.tail(b.h.size())=b.h;a.penalty.tail(b.penalty.size())=b.penalty;}
-void append(TaskRows&a,const TaskRows&b){auto n=a.J.rows();a.J.conservativeResize(n+b.J.rows(),Eigen::NoChange);a.desired.conservativeResize(n+b.desired.size());a.weight.conservativeResize(n+b.weight.size());a.J.bottomRows(b.J.rows())=b.J;a.desired.tail(b.desired.size())=b.desired;a.weight.tail(b.weight.size())=b.weight;}
+ConstraintRows combine(const std::vector<ConstraintRows>& blocks,int nv){
+ Eigen::Index n=0;for(const auto&b:blocks)n+=b.G.rows();
+ ConstraintRows out{Eigen::MatrixXd(n,nv),Eigen::VectorXd(n),Eigen::VectorXd(n)};Eigen::Index row=0;
+ for(const auto&b:blocks){out.G.middleRows(row,b.G.rows())=b.G;out.h.segment(row,b.h.size())=b.h;out.penalty.segment(row,b.penalty.size())=b.penalty;row+=b.G.rows();}return out;
+}
+TaskRows combine(const std::vector<TaskRows>&blocks,int nv){
+ Eigen::Index n=0;for(const auto&b:blocks)n+=b.J.rows();
+ TaskRows out{Eigen::MatrixXd(n,nv),Eigen::VectorXd(n),Eigen::VectorXd(n)};Eigen::Index row=0;
+ for(const auto&b:blocks){out.J.middleRows(row,b.J.rows())=b.J;out.desired.segment(row,b.desired.size())=b.desired;out.weight.segment(row,b.weight.size())=b.weight;row+=b.J.rows();}return out;
+}
 }
 Linearization linearize_frame(const RobotKinematics&r,const Eigen::VectorXd&q,const EngineFrame&f,const EngineSettings&s,const std::optional<Eigen::Vector4d>&fk_quaternion){
  if(f.targets.size()!=s.tracks.size())throw std::invalid_argument("target count differs from tracked frames");
  const auto pose=fk_quaternion?r.forward_with_root_quaternion(q,*fk_quaternion):r.forward(q);std::vector<TrackedFrame> tracked;
- for(std::size_t i=0;i<s.tracks.size();++i){auto tf=r.frame(pose,s.tracks[i].link);auto J=r.jacobian(pose,s.tracks[i].link);TrackedFrame t;t.position=tf.topRightCorner<3,1>();t.rotation=tf.topLeftCorner<3,3>();t.target=f.targets[i].position;t.target_rotation=f.targets[i].rotation;t.Jv=J.topRows(3);t.Jw=J.bottomRows(3);t.gain_position=t.gain_rotation=s.gain;t.weight_position=s.tracks[i].position_weight;t.weight_rotation=s.tracks[i].rotation_weight;tracked.push_back(std::move(t));}
- auto tasks=frame_task(tracked);
- if(!s.feet.empty()){std::vector<FootPoint> points;for(const auto&p:s.feet){Eigen::Vector3d world=r.point_position(pose,p.link,p.point);points.push_back({world.z(),p.foot,r.jacobian(pose,p.link,p.point).topRows(3)});}Eigen::VectorXd contact=f.contact;if(!contact.size()){int count=0;for(const auto&p:points)count=std::max(count,p.foot+1);contact=Eigen::VectorXd::Zero(count);}append(tasks,no_slip(points,contact,s.no_slip));}
+ for(std::size_t i=0;i<s.tracks.size();++i){auto tf=r.frame(pose,s.tracks[i].link_id>=0?s.tracks[i].link_id:r.link_id(s.tracks[i].link));auto J=r.jacobian(pose,s.tracks[i].link_id>=0?s.tracks[i].link_id:r.link_id(s.tracks[i].link));TrackedFrame t;t.position=tf.topRightCorner<3,1>();t.rotation=tf.topLeftCorner<3,3>();t.target=f.targets[i].position;t.target_rotation=f.targets[i].rotation;t.Jv=J.topRows(3);t.Jw=J.bottomRows(3);t.gain_position=t.gain_rotation=s.gain;t.weight_position=s.tracks[i].position_weight;t.weight_rotation=s.tracks[i].rotation_weight;tracked.push_back(std::move(t));}
+ std::vector<TaskRows> task_blocks;task_blocks.reserve(2);task_blocks.push_back(frame_task(tracked));
+ if(!s.feet.empty()){std::vector<FootPoint> points;for(const auto&p:s.feet){Eigen::Vector3d world=r.point_position(pose,p.link_id>=0?p.link_id:r.link_id(p.link),p.point);points.push_back({world.z(),p.foot,r.jacobian(pose,p.link_id>=0?p.link_id:r.link_id(p.link),p.point).topRows(3)});}Eigen::VectorXd contact=f.contact;if(!contact.size()){int count=0;for(const auto&p:points)count=std::max(count,p.foot+1);contact=Eigen::VectorXd::Zero(count);}task_blocks.push_back(no_slip(points,contact,s.no_slip));}
  Eigen::VectorXd vmax=s.velocity/static_cast<double>(s.trajectory.steps);
- auto constraints=joint_limits(q.tail(q.size()-7),s.lower,s.upper,-vmax,vmax,6,s.limit_gain);
- if(!s.floor_spheres.empty())append(constraints,sphere_floor(r,pose,s.floor_spheres,s.sphere_rows,s.floor_gain,s.floor_penalty,s.floor_margin));
- if(!s.floor_points.empty()){std::vector<FloorSphere> points;for(const auto&link:s.floor_points)for(const auto&p:link.points)points.push_back({link.link,p,0.});append(constraints,sphere_floor(r,pose,points,s.point_rows,s.floor_gain,s.floor_penalty,s.floor_margin));}
- if(!s.body_points.empty())append(constraints,link_point_floor(r,pose,s.body_points,s.body_rows,s.floor_gain,s.floor_penalty,s.floor_margin).rows);
- if(!s.capsule_pairs.empty())append(constraints,capsule_rows(r,pose,s.capsules,s.capsule_pairs,s.collision_rows,s.collision_gain,s.collision_penalty,s.capsule_normal_context).rows);
+ std::vector<ConstraintRows> blocks;blocks.reserve(7);blocks.push_back(joint_limits(q.tail(q.size()-7),s.lower,s.upper,-vmax,vmax,6,s.limit_gain));
+ if(!s.floor_spheres.empty())blocks.push_back(sphere_floor(r,pose,s.floor_spheres,s.sphere_rows,s.floor_gain,s.floor_penalty,s.floor_margin));
+ if(!s.floor_points.empty()){if(s.expanded_floor_points.empty()){std::vector<FloorSphere> points;for(const auto&link:s.floor_points)for(const auto&p:link.points)points.push_back({link.link,p,0.,link.link_id});blocks.push_back(sphere_floor(r,pose,points,s.point_rows,s.floor_gain,s.floor_penalty,s.floor_margin));}else blocks.push_back(sphere_floor(r,pose,s.expanded_floor_points,s.point_rows,s.floor_gain,s.floor_penalty,s.floor_margin));}
+ if(!s.body_points.empty())blocks.push_back(link_point_floor(r,pose,s.body_points,s.body_rows,s.floor_gain,s.floor_penalty,s.floor_margin).rows);
+ if(!s.capsule_pairs.empty())blocks.push_back(capsule_rows(r,pose,s.capsules,s.capsule_pairs,s.collision_rows,s.collision_gain,s.collision_penalty,s.capsule_normal_context).rows);
  if(!s.sphere_collision.pairs.empty()){
-  auto add_spheres=[&](const RobotPose&collision_pose){append(constraints,sphere_collision_rows(r,collision_pose,s.sphere_collision,s.collision_links,s.collision_rows,s.collision_gain,s.collision_penalty,s.collision_pairs_per_link,s.collision_multi_links).rows);};
+  auto add_spheres=[&](const RobotPose&collision_pose){blocks.push_back(sphere_collision_rows(r,collision_pose,s.sphere_collision,s.collision_links,s.collision_rows,s.collision_gain,s.collision_penalty,s.collision_pairs_per_link,s.collision_multi_links).rows);};
   if(s.sphere_collision.context==SphereCollisionContext::EagerLinux)add_spheres(sphere_collision_eager_pose(r,q));
   else add_spheres(pose);
  }
+ auto tasks=combine(task_blocks,r.nv());auto constraints=combine(blocks,r.nv());
  return assemble(tasks,s.regularization,0.,constraints.G,constraints.h,constraints.penalty,Eigen::MatrixXd(0,r.nv()),Eigen::VectorXd(0),s.violation_cost_context);
 }
 Linearization linearize_frame(const RobotKinematics&r,const Eigen::VectorXd&q,const EngineFrame&f,const EngineSettings&s){
@@ -30,6 +39,7 @@ Linearization linearize_frame(const RobotKinematics&r,const Eigen::VectorXd&q,co
 TrajectoryResult retarget_target_frames(const RobotKinematics&r,const Eigen::VectorXd&initial,const std::vector<EngineFrame>&frames,const EngineSettings&settings,const Activity&activity){
  if(frames.empty())throw std::invalid_argument("first frame required");
  auto s=settings;
+ if(s.expanded_floor_points.empty())for(const auto&link:s.floor_points)for(const auto&p:link.points)s.expanded_floor_points.push_back({link.link,p,0.,r.link_id(link.link)});
  const bool whole_offline=s.profile==EngineProfile::WholeOfflineLinuxX64;
 #if !defined(__linux__) || !defined(__x86_64__) || !defined(HTMR_EMR_XLA_AVX_GEMM)
  if(whole_offline)throw std::invalid_argument("WholeOfflineLinuxX64 profile is unavailable on this build");

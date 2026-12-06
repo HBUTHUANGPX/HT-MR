@@ -34,12 +34,12 @@ Result solve(int n,int m,int p,const double* Q,const double* c,
   using namespace htmr_qp_eigen334;
   using Mat=Map<const MatrixXd>;
   using Vec=Map<const VectorXd>;
-  htmr_qp_elastiqp334::das::Solver solver;
+  thread_local htmr_qp_elastiqp334::das::Solver solver;
   solver.settings.eps_abs=eps_abs;solver.settings.max_iter=max_iter;
   solver.settings.ruiz=ruiz;
   solver.setup(Mat(Q,n,n),Vec(c,n),Mat(A,m,n),Vec(b,m),
                Mat(G,p,n),Vec(h,p),Vec(penalty,p));
-  if(warm) solver.set_warm_start(VectorXd(Vec(x,n)),VectorXd(Vec(y,m)),VectorXd(Vec(z,p)));
+  if(warm) solver.set_warm_start(Vec(x,n),Vec(y,m),Vec(z,p));
   Result result;
   result.tight=copy(solver.solve());
   result.relaxed=(target_kappa>0&&p>0)

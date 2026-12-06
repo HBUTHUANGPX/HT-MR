@@ -22,6 +22,12 @@ int main(int argc,char**argv){try{
  size_t values=0,different=0,poses=0;double max_abs=0.;
  auto check_pose=[&](){
  auto result=htmr::emr::capsule_rows(robot,robot.forward(q),capsules,pairs,nr,gain,penalty,htmr::emr::CapsuleNormalContext::WholeOfflineSelected32);++poses;
+ for(size_t n : {size_t(1),size_t(3),size_t(4),size_t(7),size_t(15),size_t(16),pairs.size()}){
+  auto subset=pairs;subset.resize(n);auto pose=robot.forward(q);
+  auto reference=htmr::emr::capsule_rows(robot,pose,capsules,subset,-1,1.,1.);
+  for(bool whole : {false,true}){auto fast=htmr::emr::capsule_clearances(robot,pose,capsules,subset,whole);const auto&expected=whole?reference.rows.h:reference.clearance;
+   if(std::memcmp(fast.data(),expected.data(),n*sizeof(double)))throw std::runtime_error("clearance fast path changed bits");}
+ }
  auto check=[&](double v){auto expected=read<double>(f);++values;if(std::memcmp(&v,&expected,8)){++different;if(different<20)std::cerr<<"index="<<values-1<<" got="<<std::hexfloat<<v<<" expected="<<expected<<'\n';max_abs=std::max(max_abs,std::abs(v-expected));}};
  for(auto v:result.clearance)check(v);for(auto v:result.selected)if(v!=read<int32_t>(f))throw std::runtime_error("capsule selection differs");
  for(unsigned i=0;i<nr;++i)for(unsigned j=0;j<nv;++j)check(result.rows.G(i,j));for(auto v:result.rows.h)check(v);

@@ -1,5 +1,6 @@
 #include "robot.hpp"
 #include <cassert>
+#include <cstring>
 #include <fstream>
 #include <filesystem>
 #include <iostream>
@@ -15,6 +16,10 @@ int main() {
  pose=robot.forward(q);
  for(const auto& name:{"base","tip","slider"}) {
   Eigen::Vector3d local(.2,.3,-.1);auto J=robot.jacobian(pose,name,local);
+  auto fresh=robot.forward(q);auto uncached=robot.jacobian(fresh,robot.link_id(name),local);
+  auto repeated=robot.jacobian(pose,robot.link_id(name),local);
+  assert(std::memcmp(J.data(),uncached.data(),J.size()*sizeof(double))==0);
+  assert(std::memcmp(J.data(),repeated.data(),J.size()*sizeof(double))==0);
   for(int i=0;i<robot.nv();++i) {
    const double h=1e-6;auto qp=q,qm=q;
    if(i<3){qp[i]+=h;qm[i]-=h;}

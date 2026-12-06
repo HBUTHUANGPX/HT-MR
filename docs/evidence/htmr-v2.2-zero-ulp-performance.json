@@ -1,0 +1,2288 @@
+{
+  "measurements": [
+    {
+      "label": "V22-S1-r1-emr",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S1-r1-emr"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "1",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r1-emr/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r1-emr",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 8.93205601349473,
+      "max_rss_mib": 482.57421875,
+      "returncode": 0,
+      "cpu_user_s": 8.637297,
+      "cpu_system_s": 0.246631,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S1-r1-emr/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.020897189,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 527.9530998424326,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 7.47225464
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.841828427,
+        "retarget_wall_s": 7.493690088,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "solve_fps": 527.9530998424326,
+        "solve_s": 7.47225464,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S1-r1-emr/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S1-r1-emr-no-self",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--no-self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S1-r1-emr-no-self"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "1",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r1-emr-no-self/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r1-emr-no-self",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 7.832449562847614,
+      "max_rss_mib": 486.734375,
+      "returncode": 0,
+      "cpu_user_s": 7.565895,
+      "cpu_system_s": 0.22577899999999998,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S1-r1-emr-no-self/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.019965753,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007521887673138682,
+              "foot_ee_z_min": 0.005639773453495721,
+              "foot_ee_z_p5": 0.005643028806593788,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.1158428390367554,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8740549648379878,
+              "root_z_median": 0.7211486036980778,
+              "root_z_min": 0.3773570369797919,
+              "self_collision_min_dist": -0.07334417250903415,
+              "sphere_bottom_min": 0.000962000905271751
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 645.7016137708957,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 6.109633174
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.834657447,
+        "retarget_wall_s": 6.130857262,
+        "robot": "unitree_g1",
+        "self_collision": false,
+        "solve_fps": 645.7016137708957,
+        "solve_s": 6.109633174,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S1-r1-emr-no-self/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S1-r2-emr",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S1-r2-emr"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "1",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r2-emr/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r2-emr",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 9.072435315698385,
+      "max_rss_mib": 481.73828125,
+      "returncode": 0,
+      "cpu_user_s": 8.766641,
+      "cpu_system_s": 0.25759499999999996,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S1-r2-emr/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.021037906,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 519.8749452033852,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 7.588363387
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.839776349,
+        "retarget_wall_s": 7.609848355,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "solve_fps": 519.8749452033852,
+        "solve_s": 7.588363387,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S1-r1-emr/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S1-r2-emr-no-self",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--no-self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S1-r2-emr-no-self"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "1",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r2-emr-no-self/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r2-emr-no-self",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 7.975755453109741,
+      "max_rss_mib": 486.64453125,
+      "returncode": 0,
+      "cpu_user_s": 7.68365,
+      "cpu_system_s": 0.250255,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S1-r2-emr-no-self/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.019980494,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007521887673138682,
+              "foot_ee_z_min": 0.005639773453495721,
+              "foot_ee_z_p5": 0.005643028806593788,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.1158428390367554,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8740549648379878,
+              "root_z_median": 0.7211486036980778,
+              "root_z_min": 0.3773570369797919,
+              "self_collision_min_dist": -0.07334417250903415,
+              "sphere_bottom_min": 0.000962000905271751
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 633.205313204628,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 6.230206724
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.83981604,
+        "retarget_wall_s": 6.252631739,
+        "robot": "unitree_g1",
+        "self_collision": false,
+        "solve_fps": 633.205313204628,
+        "solve_s": 6.230206724,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S1-r1-emr-no-self/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S1-r3-emr",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S1-r3-emr"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "1",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r3-emr/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r3-emr",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 8.803620457649231,
+      "max_rss_mib": 485.8125,
+      "returncode": 0,
+      "cpu_user_s": 8.500483,
+      "cpu_system_s": 0.256534,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S1-r3-emr/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.020804451,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 536.7757837351577,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 7.349437362
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.837368509,
+        "retarget_wall_s": 7.370661873,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "solve_fps": 536.7757837351577,
+        "solve_s": 7.349437362,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S1-r1-emr/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S1-r3-emr-no-self",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--no-self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S1-r3-emr-no-self"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "1",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r3-emr-no-self/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-r3-emr-no-self",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 7.838638711720705,
+      "max_rss_mib": 486.734375,
+      "returncode": 0,
+      "cpu_user_s": 7.550893,
+      "cpu_system_s": 0.24663,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S1-r3-emr-no-self/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.020073332,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007521887673138682,
+              "foot_ee_z_min": 0.005639773453495721,
+              "foot_ee_z_p5": 0.005643028806593788,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.1158428390367554,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8740549648379878,
+              "root_z_median": 0.7211486036980778,
+              "root_z_min": 0.3773570369797919,
+              "self_collision_min_dist": -0.07334417250903415,
+              "sphere_bottom_min": 0.000962000905271751
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 644.6129773953567,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 6.119951255
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.83347468,
+        "retarget_wall_s": 6.141716817,
+        "robot": "unitree_g1",
+        "self_collision": false,
+        "solve_fps": 644.6129773953567,
+        "solve_s": 6.119951255,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S1-r1-emr-no-self/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S1-warmup-emr",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S1-warmup-emr"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "1",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-warmup-emr/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-warmup-emr",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 8.817039024084806,
+      "max_rss_mib": 481.53125,
+      "returncode": 0,
+      "cpu_user_s": 8.524577,
+      "cpu_system_s": 0.24566,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S1-warmup-emr/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.020843633,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 536.2146470869578,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 7.357128384
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.845356731,
+        "retarget_wall_s": 7.378725646,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "solve_fps": 536.2146470869578,
+        "solve_s": 7.357128384,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S1-r1-emr/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S1-warmup-emr-no-self",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--no-self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S1-warmup-emr-no-self"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "1",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-warmup-emr-no-self/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S1-warmup-emr-no-self",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 7.993403263390064,
+      "max_rss_mib": 484.7109375,
+      "returncode": 0,
+      "cpu_user_s": 7.703597,
+      "cpu_system_s": 0.24864599999999998,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S1-warmup-emr-no-self/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.019974149,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007521887673138682,
+              "foot_ee_z_min": 0.005639773453495721,
+              "foot_ee_z_p5": 0.005643028806593788,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.1158428390367554,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8740549648379878,
+              "root_z_median": 0.7211486036980778,
+              "root_z_min": 0.3773570369797919,
+              "self_collision_min_dist": -0.07334417250903415,
+              "sphere_bottom_min": 0.000962000905271751
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 631.023872453346,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 6.251744462
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.841750977,
+        "retarget_wall_s": 6.274145738,
+        "robot": "unitree_g1",
+        "self_collision": false,
+        "solve_fps": 631.023872453346,
+        "solve_s": 6.251744462,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S1-r1-emr-no-self/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S8-r1-emr",
+      "command": [
+        "taskset",
+        "-c",
+        "0-7",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S8-r1-emr"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "8",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r1-emr/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r1-emr",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 8.822474997490644,
+      "max_rss_mib": 487.75,
+      "returncode": 0,
+      "cpu_user_s": 8.557127,
+      "cpu_system_s": 0.23819099999999999,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S8-r1-emr/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.020816333,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 535.0561421735459,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 7.373058057
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.835280313,
+        "retarget_wall_s": 7.393440944,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "solve_fps": 535.0561421735459,
+        "solve_s": 7.373058057,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S8-r1-emr/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S8-r1-emr-no-self",
+      "command": [
+        "taskset",
+        "-c",
+        "0-7",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--no-self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S8-r1-emr-no-self"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "8",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r1-emr-no-self/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r1-emr-no-self",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 7.816436965018511,
+      "max_rss_mib": 486.7421875,
+      "returncode": 0,
+      "cpu_user_s": 7.544816,
+      "cpu_system_s": 0.24551199999999998,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S8-r1-emr-no-self/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.01998226,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007521887673138682,
+              "foot_ee_z_min": 0.005639773453495721,
+              "foot_ee_z_p5": 0.005643028806593788,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.1158428390367554,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8740549648379878,
+              "root_z_median": 0.7211486036980778,
+              "root_z_min": 0.3773570369797919,
+              "self_collision_min_dist": -0.07334417250903415,
+              "sphere_bottom_min": 0.000962000905271751
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 645.9298725569015,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 6.107474151
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.832261503,
+        "retarget_wall_s": 6.128458713,
+        "robot": "unitree_g1",
+        "self_collision": false,
+        "solve_fps": 645.9298725569015,
+        "solve_s": 6.107474151,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S8-r1-emr-no-self/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S8-r2-emr",
+      "command": [
+        "taskset",
+        "-c",
+        "0-7",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S8-r2-emr"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "8",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r2-emr/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r2-emr",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 9.0587895847857,
+      "max_rss_mib": 487.68359375,
+      "returncode": 0,
+      "cpu_user_s": 8.782138,
+      "cpu_system_s": 0.24812499999999998,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S8-r2-emr/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.020820338,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 519.907683088438,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 7.587885558
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.835264295,
+        "retarget_wall_s": 7.608121408,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "solve_fps": 519.907683088438,
+        "solve_s": 7.587885558,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S8-r1-emr/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S8-r2-emr-no-self",
+      "command": [
+        "taskset",
+        "-c",
+        "0-7",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--no-self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S8-r2-emr-no-self"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "8",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r2-emr-no-self/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r2-emr-no-self",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 7.800539072602987,
+      "max_rss_mib": 486.734375,
+      "returncode": 0,
+      "cpu_user_s": 7.536776,
+      "cpu_system_s": 0.23918799999999998,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S8-r2-emr-no-self/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.019904422,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007521887673138682,
+              "foot_ee_z_min": 0.005639773453495721,
+              "foot_ee_z_p5": 0.005643028806593788,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.1158428390367554,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8740549648379878,
+              "root_z_median": 0.7211486036980778,
+              "root_z_min": 0.3773570369797919,
+              "self_collision_min_dist": -0.07334417250903415,
+              "sphere_bottom_min": 0.000962000905271751
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 647.7342803927232,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 6.090460424
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.830918641,
+        "retarget_wall_s": 6.110415583,
+        "robot": "unitree_g1",
+        "self_collision": false,
+        "solve_fps": 647.7342803927232,
+        "solve_s": 6.090460424,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S8-r1-emr-no-self/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S8-r3-emr",
+      "command": [
+        "taskset",
+        "-c",
+        "0-7",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S8-r3-emr"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "8",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r3-emr/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r3-emr",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 8.835782341659069,
+      "max_rss_mib": 487.76171875,
+      "returncode": 0,
+      "cpu_user_s": 8.554773,
+      "cpu_system_s": 0.251289,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S8-r3-emr/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.020771079,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 534.3464651394004,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 7.382850374
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.831712943,
+        "retarget_wall_s": 7.402790434,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "solve_fps": 534.3464651394004,
+        "solve_s": 7.382850374,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S8-r1-emr/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S8-r3-emr-no-self",
+      "command": [
+        "taskset",
+        "-c",
+        "0-7",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--no-self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S8-r3-emr-no-self"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "8",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r3-emr-no-self/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-r3-emr-no-self",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 7.801264539361,
+      "max_rss_mib": 486.74609375,
+      "returncode": 0,
+      "cpu_user_s": 7.521852,
+      "cpu_system_s": 0.25386,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S8-r3-emr-no-self/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.019981751,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007521887673138682,
+              "foot_ee_z_min": 0.005639773453495721,
+              "foot_ee_z_p5": 0.005643028806593788,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.1158428390367554,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8740549648379878,
+              "root_z_median": 0.7211486036980778,
+              "root_z_min": 0.3773570369797919,
+              "self_collision_min_dist": -0.07334417250903415,
+              "sphere_bottom_min": 0.000962000905271751
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 647.501967126979,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 6.092645583
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.8285131,
+        "retarget_wall_s": 6.113060922,
+        "robot": "unitree_g1",
+        "self_collision": false,
+        "solve_fps": 647.501967126979,
+        "solve_s": 6.092645583,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S8-r1-emr-no-self/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S8-warmup-emr",
+      "command": [
+        "taskset",
+        "-c",
+        "0-7",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S8-warmup-emr"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "8",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-warmup-emr/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-warmup-emr",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 8.873244807124138,
+      "max_rss_mib": 486.73046875,
+      "returncode": 0,
+      "cpu_user_s": 8.577932,
+      "cpu_system_s": 0.251926,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S8-warmup-emr/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.02067337,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007589284197894033,
+              "foot_ee_z_min": 0.005636215577939158,
+              "foot_ee_z_p5": 0.005643355519435632,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.012420785804816223,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8656157073065837,
+              "root_z_median": 0.7231492243512652,
+              "root_z_min": 0.3770208602480483,
+              "self_collision_min_dist": -0.0008307173437054616,
+              "sphere_bottom_min": 0.0007441552115713332
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 531.0325919084733,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 7.428922556
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.830283573,
+        "retarget_wall_s": 7.448655133,
+        "robot": "unitree_g1",
+        "self_collision": true,
+        "solve_fps": 531.0325919084733,
+        "solve_s": 7.428922556,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S8-r1-emr/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    },
+    {
+      "label": "V22-S8-warmup-emr-no-self",
+      "command": [
+        "taskset",
+        "-c",
+        "0-7",
+        "/tmp/htmr-speed-bench/package-v22-adapted/bin/emr-native",
+        "retarget",
+        "locomotion",
+        "--motion",
+        "/tmp/htmr-speed-bench/inputs/dance1_subject2.npz",
+        "--robot",
+        "unitree_g1",
+        "--no-self-collision",
+        "--devices",
+        "1",
+        "--body-models",
+        "/tmp/htmr-speed-bench/inputs/body-models",
+        "--out-dir",
+        "/tmp/htmr-speed-bench/runs/V22-S8-warmup-emr-no-self"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/tmp/htmr-speed-bench",
+        "LANG": "C",
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "TORCH_NUM_THREADS": "8",
+        "CUDA_VISIBLE_DEVICES": "",
+        "EMR_ASSETS_DIR": "/tmp/htmr-speed-bench/inputs/assets",
+        "EMR_BODY_MODELS_DIR": "/tmp/htmr-speed-bench/inputs/body-models",
+        "EMR_CACHE_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-warmup-emr-no-self/cache",
+        "EMR_OUTPUTS_DIR": "/tmp/htmr-speed-bench/runs/V22-S8-warmup-emr-no-self",
+        "EMR_DATA_DIR": "/tmp/htmr-speed-bench/inputs",
+        "UMR_SOMA_ASSETS_PATH": "/tmp/htmr-speed-bench/inputs/soma",
+        "UMR_BATCH_PROFILE": "1"
+      },
+      "wall_total_s": 7.812149863690138,
+      "max_rss_mib": 486.76171875,
+      "returncode": 0,
+      "cpu_user_s": 7.540856,
+      "cpu_system_s": 0.245969,
+      "output": {
+        "path": "/tmp/htmr-speed-bench/runs/V22-S8-warmup-emr-no-self/dance1_subject2.npz",
+        "shape": [
+          3945,
+          36
+        ],
+        "dtype": "<f8",
+        "nonfinite": 0
+      },
+      "summary": {
+        "build_s": 0.019984592,
+        "clips": {
+          "dance1_subject2": {
+            "clip_params": {
+              "floor_dz": 0.023255284828434017,
+              "human_ankle_height": 0.0817278940624595,
+              "human_leg": 0.8601401470418022,
+              "human_upper": 1.1648319199162587,
+              "leg_scale": 0.7127956188851894,
+              "upper_scale": 0.7127956188851894
+            },
+            "fps": 30.0,
+            "frames": 3945,
+            "sanity": {
+              "foot_ee_z_median": 0.007521887673138682,
+              "foot_ee_z_min": 0.005639773453495721,
+              "foot_ee_z_p5": 0.005643028806593788,
+              "frames": 3945.0,
+              "frames_below_floor": 0.0,
+              "frames_self_collision": 0.1158428390367554,
+              "limit_violation_config": 0.0,
+              "limit_violation_robot": 0.0,
+              "nonfinite": 0.0,
+              "root_z_max": 0.8740549648379878,
+              "root_z_median": 0.7211486036980778,
+              "root_z_min": 0.3773570369797919,
+              "self_collision_min_dist": -0.07334417250903415,
+              "sphere_bottom_min": 0.000962000905271751
+            },
+            "timing": {
+              "batch_compile_s": 0.0,
+              "batch_devices": 1.0,
+              "batch_fps": 649.936790105048,
+              "batch_frames": 3945.0,
+              "batch_index": 0.0,
+              "batch_padded_frames": 4096.0,
+              "batch_solve_s": 6.069821035
+            }
+          }
+        },
+        "compile_s": 0.0,
+        "config": "locomotion/smplx_to_unitree_g1.json",
+        "devices": 1,
+        "floor": true,
+        "frames": 3945,
+        "load_s": 0.852829682,
+        "retarget_wall_s": 6.090201224,
+        "robot": "unitree_g1",
+        "self_collision": false,
+        "solve_fps": 649.936790105048,
+        "solve_s": 6.069821035,
+        "spheres": "fitted"
+      },
+      "parity": {
+        "q_npy_bytes_equal": true,
+        "sanity_equal": true,
+        "reference": "/tmp/htmr-speed-bench/runs/D-S8-r1-emr-no-self/dance1_subject2.npz",
+        "max_abs_diff": 0.0,
+        "ulp": 0
+      }
+    }
+  ],
+  "logs": {
+    "runs/V22-S1-r1-emr-no-self/stdout.log": "loaded 1 clips (3945 frames) in 0.834657 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 6.10963 s; wrote /tmp/htmr-speed-bench/runs/V22-S1-r1-emr-no-self\n",
+    "runs/V22-S8-warmup-emr-no-self/stdout.log": "loaded 1 clips (3945 frames) in 0.85283 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 6.06982 s; wrote /tmp/htmr-speed-bench/runs/V22-S8-warmup-emr-no-self\n",
+    "runs/V22-S1-warmup-emr/stdout.log": "loaded 1 clips (3945 frames) in 0.845357 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 7.35713 s; wrote /tmp/htmr-speed-bench/runs/V22-S1-warmup-emr\n",
+    "runs/V22-S1-r2-emr/stdout.log": "loaded 1 clips (3945 frames) in 0.839776 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 7.58836 s; wrote /tmp/htmr-speed-bench/runs/V22-S1-r2-emr\n",
+    "runs/V22-S8-r3-emr-no-self/stdout.log": "loaded 1 clips (3945 frames) in 0.828513 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 6.09265 s; wrote /tmp/htmr-speed-bench/runs/V22-S8-r3-emr-no-self\n",
+    "runs/V22-S1-r1-emr/stdout.log": "loaded 1 clips (3945 frames) in 0.841828 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 7.47225 s; wrote /tmp/htmr-speed-bench/runs/V22-S1-r1-emr\n",
+    "runs/V22-S1-warmup-emr-no-self/stdout.log": "loaded 1 clips (3945 frames) in 0.841751 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 6.25174 s; wrote /tmp/htmr-speed-bench/runs/V22-S1-warmup-emr-no-self\n",
+    "runs/V22-S8-warmup-emr/stdout.log": "loaded 1 clips (3945 frames) in 0.830284 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 7.42892 s; wrote /tmp/htmr-speed-bench/runs/V22-S8-warmup-emr\n",
+    "runs/V22-S1-r2-emr-no-self/stdout.log": "loaded 1 clips (3945 frames) in 0.839816 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 6.23021 s; wrote /tmp/htmr-speed-bench/runs/V22-S1-r2-emr-no-self\n",
+    "runs/V22-S8-r1-emr/stdout.log": "loaded 1 clips (3945 frames) in 0.83528 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 7.37306 s; wrote /tmp/htmr-speed-bench/runs/V22-S8-r1-emr\n",
+    "runs/V22-S1-r3-emr-no-self/stdout.log": "loaded 1 clips (3945 frames) in 0.833475 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 6.11995 s; wrote /tmp/htmr-speed-bench/runs/V22-S1-r3-emr-no-self\n",
+    "runs/V22-S1-r3-emr/stdout.log": "loaded 1 clips (3945 frames) in 0.837369 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 7.34944 s; wrote /tmp/htmr-speed-bench/runs/V22-S1-r3-emr\n",
+    "runs/V22-S8-r2-emr-no-self/stdout.log": "loaded 1 clips (3945 frames) in 0.830919 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 6.09046 s; wrote /tmp/htmr-speed-bench/runs/V22-S8-r2-emr-no-self\n",
+    "runs/V22-S8-r2-emr/stdout.log": "loaded 1 clips (3945 frames) in 0.835264 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 7.58789 s; wrote /tmp/htmr-speed-bench/runs/V22-S8-r2-emr\n",
+    "runs/V22-S8-r3-emr/stdout.log": "loaded 1 clips (3945 frames) in 0.831713 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 7.38285 s; wrote /tmp/htmr-speed-bench/runs/V22-S8-r3-emr\n",
+    "runs/V22-S8-r1-emr-no-self/stdout.log": "loaded 1 clips (3945 frames) in 0.832262 s\ndance1_subject2 T=3945 nonfinite=0\n3945 frames: solve 6.10747 s; wrote /tmp/htmr-speed-bench/runs/V22-S8-r1-emr-no-self\n",
+    "runs/V22-S1-r1-emr-no-self/stderr.log": "",
+    "runs/V22-S8-warmup-emr-no-self/stderr.log": "",
+    "runs/V22-S1-warmup-emr/stderr.log": "",
+    "runs/V22-S1-r2-emr/stderr.log": "",
+    "runs/V22-S8-r3-emr-no-self/stderr.log": "",
+    "runs/V22-S1-r1-emr/stderr.log": "",
+    "runs/V22-S1-warmup-emr-no-self/stderr.log": "",
+    "runs/V22-S8-warmup-emr/stderr.log": "",
+    "runs/V22-S1-r2-emr-no-self/stderr.log": "",
+    "runs/V22-S8-r1-emr/stderr.log": "",
+    "runs/V22-S1-r3-emr-no-self/stderr.log": "",
+    "runs/V22-S1-r3-emr/stderr.log": "",
+    "runs/V22-S8-r2-emr-no-self/stderr.log": "",
+    "runs/V22-S8-r2-emr/stderr.log": "",
+    "runs/V22-S8-r3-emr/stderr.log": "",
+    "runs/V22-S8-r1-emr-no-self/stderr.log": ""
+  },
+  "hardware": "Architecture:                       x86_64\nCPU op-mode(s):                     32-bit, 64-bit\nAddress sizes:                      52 bits physical, 57 bits virtual\nByte Order:                         Little Endian\nCPU(s):                             128\nOn-line CPU(s) list:                0-27,64-91\nOff-line CPU(s) list:               28-63,92-127\nVendor ID:                          GenuineIntel\nModel name:                         Intel(R) Xeon(R) Gold 6462C\nCPU family:                         6\nModel:                              143\nThread(s) per core:                 2\nCore(s) per socket:                 32\nSocket(s):                          2\nStepping:                           8\nCPU max MHz:                        3900.0000\nCPU min MHz:                        800.0000\nBogoMIPS:                           6600.00\nFlags:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 invpcid_single intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm uintr md_clear serialize tsxldtrk pconfig arch_lbr amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nVirtualization:                     VT-x\nL1d cache:                          3 MiB (64 instances)\nL1i cache:                          2 MiB (64 instances)\nL2 cache:                           128 MiB (64 instances)\nL3 cache:                           120 MiB (2 instances)\nNUMA node(s):                       2\nNUMA node0 CPU(s):                  0-31,64-95\nNUMA node1 CPU(s):                  32-63,96-127\nVulnerability Itlb multihit:        Not affected\nVulnerability L1tf:                 Not affected\nVulnerability Mds:                  Not affected\nVulnerability Meltdown:             Not affected\nVulnerability Mmio stale data:      Not affected\nVulnerability Retbleed:             Not affected\nVulnerability Spec rstack overflow: Not affected\nVulnerability Spec store bypass:    Mitigation; Speculative Store Bypass disabled via prctl and seccomp\nVulnerability Spectre v1:           Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:           Mitigation; Enhanced / Automatic IBRS, IBPB conditional, RSB filling, PBRSB-eIBRS SW sequence\nVulnerability Srbds:                Not affected\nVulnerability Tsx async abort:      Not affected\n",
+  "table": {
+    "1": {
+      "emr": {
+        "wall_s": 8.93205601349473,
+        "load_s": 0.839776349,
+        "solve_s": 7.47225464,
+        "non_solve_s": 1.45980137349473,
+        "fps": 441.667628823623,
+        "times_realtime": 14.722254294120766,
+        "rss_mib": 485.8125,
+        "speedup_v21": 3.188345042443309,
+        "speedup_umr": 3.1595255024069138,
+        "baseline_v21": {
+          "rounds_wall_s": [
+            28.478476509451866,
+            28.595355439931154,
+            28.442317835986614
+          ],
+          "wall_median_s": 28.478476509451866,
+          "wall_mean_s": 28.505383261789877,
+          "wall_range_s": 0.15303760394454002,
+          "peak_rss_mib": 491.0078125,
+          "ms_per_frame": 7.2188787096202445,
+          "fps": 138.52566862875105,
+          "times_realtime": 4.617522287625035,
+          "source_instrumented_s": 0.845909198,
+          "solve_s": 20.061879091,
+          "build_s": 0.021975652,
+          "retarget_wall_s": 20.083752689,
+          "solve_fps": 196.64159982749442,
+          "speedup_e2e": 0.9909609720238091,
+          "speedup_solve": 0.4371611573481385
+        },
+        "baseline_umr": {
+          "rounds_wall_s": [
+            28.11280160024762,
+            28.221058763563633,
+            28.307173311710358
+          ],
+          "wall_median_s": 28.221058763563633,
+          "wall_mean_s": 28.213677891840536,
+          "wall_range_s": 0.19437171146273613,
+          "peak_rss_mib": 2642.01171875,
+          "ms_per_frame": 7.153627063007258,
+          "fps": 139.78922736567955,
+          "times_realtime": 4.659640912189318,
+          "source_instrumented_s": 10.742721361000001,
+          "source_note": "Body forward+D2H and self-contact stages only; source setup has no enclosing timer in this non-cache path. Not total source preparation.",
+          "solve_s": 8.770274281999981,
+          "filter_s": 0.916067985,
+          "solve_filter_s": 9.872709244,
+          "solve_fps": 449.8148943980779
+        },
+        "solve_fps": 527.9530998424326,
+        "solve_speedup_v21": 2.684849494235116,
+        "solve_speedup_umr": 1.1737119122053878
+      },
+      "emr-no-self": {
+        "wall_s": 7.838638711720705,
+        "load_s": 0.834657447,
+        "solve_s": 6.119951255,
+        "non_solve_s": 1.7228163888476145,
+        "fps": 503.2761612167746,
+        "times_realtime": 16.775872040559154,
+        "rss_mib": 486.734375,
+        "speedup_v21": 1.566274674163378,
+        "speedup_umr": 3.6002499670467225,
+        "baseline_v21": {
+          "rounds_wall_s": [
+            12.277461294084787,
+            12.247513666749,
+            12.325828585773706
+          ],
+          "wall_median_s": 12.277461294084787,
+          "wall_mean_s": 12.283601182202498,
+          "wall_range_s": 0.07831491902470589,
+          "peak_rss_mib": 491.0,
+          "ms_per_frame": 3.1121574889948764,
+          "fps": 321.32049985779054,
+          "times_realtime": 10.710683328593019,
+          "source_instrumented_s": 0.845274772,
+          "solve_s": 10.429749675,
+          "build_s": 0.021110941,
+          "retarget_wall_s": 10.451602805,
+          "solve_fps": 378.24493616142325,
+          "speedup_e2e": 2.2986070236817104,
+          "speedup_solve": 0.8408901992175551
+        },
+        "baseline_umr": {
+          "rounds_wall_s": [
+            28.11280160024762,
+            28.221058763563633,
+            28.307173311710358
+          ],
+          "wall_median_s": 28.221058763563633,
+          "wall_mean_s": 28.213677891840536,
+          "wall_range_s": 0.19437171146273613,
+          "peak_rss_mib": 2642.01171875,
+          "ms_per_frame": 7.153627063007258,
+          "fps": 139.78922736567955,
+          "times_realtime": 4.659640912189318,
+          "source_instrumented_s": 10.742721361000001,
+          "source_note": "Body forward+D2H and self-contact stages only; source setup has no enclosing timer in this non-cache path. Not total source preparation.",
+          "solve_s": 8.770274281999981,
+          "filter_s": 0.916067985,
+          "solve_filter_s": 9.872709244,
+          "solve_fps": 449.8148943980779
+        },
+        "solve_fps": 644.6129773953567,
+        "solve_speedup_v21": 1.7042210371330808,
+        "solve_speedup_umr": 1.433062767425585
+      }
+    },
+    "8": {
+      "emr": {
+        "wall_s": 8.835782341659069,
+        "load_s": 0.835264295,
+        "solve_s": 7.382850374,
+        "non_solve_s": 1.4529319676590688,
+        "fps": 446.4799886932546,
+        "times_realtime": 14.882666289775154,
+        "rss_mib": 487.76171875,
+        "speedup_v21": 3.257097673929705,
+        "speedup_umr": 3.1689470198567107,
+        "baseline_v21": {
+          "rounds_wall_s": [
+            28.779006112366915,
+            28.806062627583742,
+            28.763789601624012
+          ],
+          "wall_median_s": 28.779006112366915,
+          "wall_mean_s": 28.78295278052489,
+          "wall_range_s": 0.04227302595973015,
+          "peak_rss_mib": 490.96875,
+          "ms_per_frame": 7.295058583616455,
+          "fps": 137.07909107760167,
+          "times_realtime": 4.569303035920056,
+          "source_instrumented_s": 0.845878412,
+          "solve_s": 20.402212232,
+          "build_s": 0.021994409,
+          "retarget_wall_s": 20.422376831,
+          "solve_fps": 193.36138430186682,
+          "speedup_e2e": 0.9729358272616245,
+          "speedup_solve": 0.42624119806774186
+        },
+        "baseline_umr": {
+          "rounds_wall_s": [
+            28.059456650167704,
+            28.000126119703054,
+            27.980454295873642
+          ],
+          "wall_median_s": 28.000126119703054,
+          "wall_mean_s": 28.013345688581467,
+          "wall_range_s": 0.07900235429406166,
+          "peak_rss_mib": 2641.91796875,
+          "ms_per_frame": 7.0976238579728905,
+          "fps": 140.89222252552617,
+          "times_realtime": 4.6964074175175385,
+          "source_instrumented_s": 10.745131806,
+          "source_note": "Body forward+D2H and self-contact stages only; source setup has no enclosing timer in this non-cache path. Not total source preparation.",
+          "solve_s": 8.696263385000018,
+          "filter_s": 0.89661511,
+          "solve_filter_s": 9.781241623,
+          "solve_fps": 453.6431137544245
+        },
+        "solve_fps": 534.3464651394004,
+        "solve_speedup_v21": 2.7634600727992487,
+        "solve_speedup_umr": 1.1779005322423208
+      },
+      "emr-no-self": {
+        "wall_s": 7.801264539361,
+        "load_s": 0.830918641,
+        "solve_s": 6.092645583,
+        "non_solve_s": 1.708962814018511,
+        "fps": 505.687248534599,
+        "times_realtime": 16.85624161781997,
+        "rss_mib": 486.74609375,
+        "speedup_v21": 1.5790436398036352,
+        "speedup_umr": 3.5891778798718366,
+        "baseline_v21": {
+          "rounds_wall_s": [
+            12.31845473498106,
+            12.318537153303623,
+            12.333674468100071
+          ],
+          "wall_median_s": 12.318537153303623,
+          "wall_mean_s": 12.323555452128252,
+          "wall_range_s": 0.015219733119010925,
+          "peak_rss_mib": 491.0,
+          "ms_per_frame": 3.1225696206092834,
+          "fps": 320.24906455244303,
+          "times_realtime": 10.674968818414769,
+          "source_instrumented_s": 0.842631053,
+          "solve_s": 10.479287261,
+          "build_s": 0.021059634,
+          "retarget_wall_s": 10.499869547,
+          "solve_fps": 376.456900335371,
+          "speedup_e2e": 2.2730074010609203,
+          "speedup_solve": 0.8298525623363975
+        },
+        "baseline_umr": {
+          "rounds_wall_s": [
+            28.059456650167704,
+            28.000126119703054,
+            27.980454295873642
+          ],
+          "wall_median_s": 28.000126119703054,
+          "wall_mean_s": 28.013345688581467,
+          "wall_range_s": 0.07900235429406166,
+          "peak_rss_mib": 2641.91796875,
+          "ms_per_frame": 7.0976238579728905,
+          "fps": 140.89222252552617,
+          "times_realtime": 4.6964074175175385,
+          "source_instrumented_s": 10.745131806,
+          "source_note": "Body forward+D2H and self-contact stages only; source setup has no enclosing timer in this non-cache path. Not total source preparation.",
+          "solve_s": 8.696263385000018,
+          "filter_s": 0.89661511,
+          "solve_filter_s": 9.781241623,
+          "solve_fps": 453.6431137544245
+        },
+        "solve_fps": 647.501967126979,
+        "solve_speedup_v21": 1.7199896363970066,
+        "solve_speedup_umr": 1.4273378069561047
+      }
+    }
+  },
+  "adaptation": {
+    "changes": [
+      {
+        "file": "bin/emr-native",
+        "before_sha256": "e8a609442a983edc12cde50286a8ee56bcc02379be4f64354dad17cc40c5f3d1",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "ffe1140a0a97129d48dc60bec819d93533d41030b43965fac9e2d5155898f96f"
+      },
+      {
+        "file": "bin/ffmpeg",
+        "before_sha256": "77359bacaa564b7bfe0c5ed03c6d2f46f5ce8b2c7563cf9db6bc0b960387dcea",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "e81bf50c0dcc98f70e3c27ef44d280d977aaa63266f3a27ed28ff523cca02fcf"
+      },
+      {
+        "file": "bin/htmr-compare-dexterous-cli",
+        "before_sha256": "ad7d16c24e3f3503975bd259f4648902a56491170c65d1ce2b8e3b3693c748b0",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "4c8ca2a59263b7d3a4a0216cf6fb52de0acf1bfaa430a16039663c310fe967fe"
+      },
+      {
+        "file": "bin/htmr-compare-hoi-cli",
+        "before_sha256": "6890dc570cf00a4bd51d367020947f96e1d6ef78f95fb9b345053996d2a9d24b",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "c471d50fb66af7e131fd6deb465d3e12d6ac95fbeb9e4fd2171b94f3929df499"
+      },
+      {
+        "file": "bin/htmr-emr-eval",
+        "before_sha256": "0081894a54795691a54c3f018fc3f29f1a8d157d9f3fe982819f3d48bd8da4cc",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "8b32a3b93f1c5301b335611b3b094cd5bc5daf6ab473d2e42970ce7653261f2c"
+      },
+      {
+        "file": "bin/htmr-emr-hand-map",
+        "before_sha256": "0e02aa3403902ce3ab2f454c7b80119bece9bbb6324661a69c91fc82a2cb25f2",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "5813d2253617797ca5f9db0d00af79a41d45e91b47e1a6acac8a9bf1c9bca5ff"
+      },
+      {
+        "file": "bin/htmr-emr-hand-retarget",
+        "before_sha256": "53e6680a51a214cd1768b16f643f960abb63bc99d2b661ddabf5d55605587037",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "ea873a5fc2af14fb8581f476cf3af177845671d51fed51f0252e75173405f959"
+      },
+      {
+        "file": "bin/htmr-emr-hoi-retarget",
+        "before_sha256": "6d418c1d556afc9bada0d179fb86d53f62f1effceb46b7cb14838d2814c918c4",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "384015f01bd9d9efd29a34e1ee2a37a2b08622f5a94ed48787ea4fd96f8f3e2a"
+      },
+      {
+        "file": "bin/htmr-emr-retarget",
+        "before_sha256": "f3c070cc445c3f5b97f9e5c932adfd0549c4a3657401306b574496aa4d73f1ec",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "eb2a2578afa31be403d6181565e889e766e210348a79ad554719006698791291"
+      },
+      {
+        "file": "bin/htmr-generate-emr-hoi-geometry-oracle",
+        "before_sha256": "2cfe27a451756840905529add635eb03cf36d2193a5b07acf849c0f8f3d5bf27",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "1b65271d4655c6bde922f207e7f68c7cb42f69ce5bcdcba8362ceed6cc2ea754"
+      },
+      {
+        "file": "bin/htmr-generate-emr-hoi-humoto-input-oracle",
+        "before_sha256": "8e1f715d924fc1a2127c5dbc0ff8b2894b85501fb8eaf24c106503e3a26624ca",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "c729c6deb24ca21a2e7bf148486084708d1534e08461ca357f013bd22b8b2422"
+      },
+      {
+        "file": "bin/htmr-generate-emr-robot-model-oracle",
+        "before_sha256": "cfe18d577b87b252e2109686d2a840b84bcfb85444caf7ee8a680c424b1da80c",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "262f0fa6aeebd5a3271acfe736a73f44fe9b295d644ebe5219c2ad91b6f38ce7"
+      },
+      {
+        "file": "bin/htmr-generate-emr-vis-render-oracle",
+        "before_sha256": "376618ccc97aec7f4fe3be55dff0878d8e0db2cbe016fc84eae47960b30b565d",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "e8fcc0ff4bc9c60c41b74f1d8f05558a9b71d9862e2c4d1ea4742fab97be9d38"
+      },
+      {
+        "file": "bin/htmr-generate-emr-vis-robot-oracle",
+        "before_sha256": "3e7f65b141ffc4bb20cbb8db86d4ddce3cfcbfc868094df59485bb423e1a3c31",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "cdc112e79bcef2431bf32af7383981942aa1d971d08474ed7c7d5d7cf3255423"
+      },
+      {
+        "file": "bin/umr-native",
+        "before_sha256": "a75fde4f572ce70162713465d8b08d6107f1d0ec8b024bad533c0a5ff288be8f",
+        "old_interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "new_interpreter": "/tmp/htmr-speed-bench/package-v22-adapted/lib/ld-linux-x86-64.so.2",
+        "after_sha256": "b8712ea3c336ea827a8b7054e93a23397a218212f9bdd17c5359b26eb0f6df3e"
+      }
+    ],
+    "changed_files": [
+      "bin/emr-native",
+      "bin/emr-native.runtime",
+      "bin/ffmpeg",
+      "bin/htmr-compare-dexterous-cli",
+      "bin/htmr-compare-dexterous-cli.runtime",
+      "bin/htmr-compare-hoi-cli",
+      "bin/htmr-compare-hoi-cli.runtime",
+      "bin/htmr-emr-eval",
+      "bin/htmr-emr-eval.runtime",
+      "bin/htmr-emr-hand-map",
+      "bin/htmr-emr-hand-map.runtime",
+      "bin/htmr-emr-hand-retarget",
+      "bin/htmr-emr-hand-retarget.runtime",
+      "bin/htmr-emr-hoi-retarget",
+      "bin/htmr-emr-hoi-retarget.runtime",
+      "bin/htmr-emr-retarget",
+      "bin/htmr-emr-retarget.runtime",
+      "bin/htmr-generate-emr-hoi-geometry-oracle",
+      "bin/htmr-generate-emr-hoi-geometry-oracle.runtime",
+      "bin/htmr-generate-emr-hoi-humoto-input-oracle",
+      "bin/htmr-generate-emr-hoi-humoto-input-oracle.runtime",
+      "bin/htmr-generate-emr-robot-model-oracle",
+      "bin/htmr-generate-emr-robot-model-oracle.runtime",
+      "bin/htmr-generate-emr-vis-render-oracle",
+      "bin/htmr-generate-emr-vis-render-oracle.runtime",
+      "bin/htmr-generate-emr-vis-robot-oracle",
+      "bin/htmr-generate-emr-vis-robot-oracle.runtime",
+      "bin/umr-native",
+      "bin/umr-native.runtime"
+    ],
+    "scope": "ELF interpreter only; runtime manifests rehashed and .htmr_sha resealed"
+  },
+  "relocation_audit": {
+    "forbidden_successful_calls": [],
+    "commands": [
+      "setup fetch-assets --groups sharpa_wave --no-download",
+      "retarget locomotion SOMA 3 frames self-collision"
+    ],
+    "environment": "env -i; no EMR_CONFIG_DIR; empty cwd"
+  },
+  "base_commit": "0857716ab5dafd66e2c00d68058d913d12eb9ec6",
+  "ctest": {
+    "passed": 506,
+    "failed": 0,
+    "exit_code": 0,
+    "retry": false,
+    "wall_s": 816.56,
+    "environment": "PATH=/tmp/htmr-no-python:/usr/bin:/bin; python and python3 blockers exit 127",
+    "logs": {
+      "htmr-v22-final-ctest.log": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/v22-performance/htmr-v22-final-ctest.log",
+        "sha256": "f13eccd0ca9b436d185e213fa675c62a391cf0bb5aea07118b4a41ae35e0ee56"
+      },
+      "htmr-v22-ctest.log": {
+        "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/v22-performance/htmr-v22-ctest.log",
+        "sha256": "1781ab276bac9ff25cc5d12132de74f9aa210a87964d26530c562eaf91b18f77"
+      }
+    },
+    "initial_run": {
+      "passed": 503,
+      "failed": 3,
+      "tests": [
+        "emr.sphere_collision_reference",
+        "emr.sphere_collision_exact_reference",
+        "emr.sphere_collision_compiled_exact_reference"
+      ],
+      "cause": "Virtual floating-base spheres do not necessarily name a real robot link.",
+      "fix": "Resolve link_id only for non-fixed-world spheres with frame >= 6."
+    }
+  },
+  "boundaries": [
+    "CPU S1 CPU0 and S8 CPU0-7; no GPU timing; three measured rounds after warmup per group.",
+    "UMR/v2.1 baseline from previous same-host experiment; optimized runs are sequential groups, not simultaneous comparison.",
+    "16 optimized outputs compared as q.npy bytes and sanity numeric JSON against v2.1; all equal.",
+    "Initial full regression caught three virtual-base sphere indexing failures; fixed frame>=6 guard; final fresh full run passed 506/506 without retries.",
+    "Relocation smoke covers setup offline and three-frame SOMA locomotion, not all CLI families."
+  ],
+  "package": {
+    "path": "/home/ubuntu/HPX_LOCO_2/htmr-full-closure/distribution/htmr-release-v2.2-final",
+    "emr_sha256": "e8a609442a983edc12cde50286a8ee56bcc02379be4f64354dad17cc40c5f3d1",
+    "audit_passed": true
+  },
+  "phase_tests": {
+    "clearance": 5,
+    "kinematics": 19,
+    "batch": 3,
+    "allocations": 3
+  },
+  "review": "Read-only independent review: no concrete blocking issues",
+  "python_source_files": 0
+}

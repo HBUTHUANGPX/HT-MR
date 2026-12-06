@@ -430,7 +430,7 @@ prepare_hand_clip(const HandProductionGeometry &g,
     if (!production_float) {
     // The initializer is a Torch consumer. Keep its Rodrigues and unfused
     // matrix products local; shared RobotKinematics also serves JAX consumers.
-    RobotPose poses;
+    RobotPose poses;model.robot().initialize_pose(poses);
     poses.links[model.robot().root_link()] = Eigen::Matrix4d::Identity();
     auto prod = [](const Eigen::Matrix4d &a, const Eigen::Matrix4d &b) {
       Eigen::Matrix4d c;

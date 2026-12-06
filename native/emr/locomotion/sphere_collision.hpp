@@ -9,6 +9,7 @@ struct CollisionSphere {
  double radius=0.;
  int frame=5,slot=0;
  bool fixed_world=false;
+ int link_id=-1;
 };
 struct SpherePair { int a,b; double tolerance=0.,margin=0.; };
 struct SphereCollisionBlock {

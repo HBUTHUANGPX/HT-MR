@@ -31,7 +31,7 @@ QpResult solve_qp(const Qp& q,const std::optional<WarmStart>& warm,const QpOptio
  };
  return {copy(raw.tight),copy(raw.relaxed)};
 #else
- elastiqp::das::Solver solver;
+ thread_local elastiqp::das::Solver solver;
  solver.settings.eps_abs=options.eps_abs;
  solver.settings.max_iter=options.max_iter;
  solver.settings.ruiz=options.ruiz;

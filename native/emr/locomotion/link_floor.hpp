@@ -5,6 +5,7 @@ namespace htmr::emr {
 struct LinkFloorPoints {
   std::string link;
   std::vector<Eigen::Vector3d> points;
+  int link_id=-1;
 };
 struct LinkFloorRows {
   ConstraintRows rows;
