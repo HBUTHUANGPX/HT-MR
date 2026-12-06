@@ -1,7 +1,7 @@
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 find_package(ZLIB REQUIRED)
 add_library(htmr-emr-data STATIC cli.cpp manifest.cpp splits.cpp noisy.cpp
-  humoto_conversion.cpp humoto_to_smplx.cpp humoto_object_parts.cpp bvh_io.cpp roots.cpp lafan.cpp style.cpp bones.cpp smplx_fit.cpp)
+  humoto_conversion.cpp humoto_to_smplx.cpp humoto_object_parts.cpp bvh_io.cpp roots.cpp lafan.cpp style.cpp bones.cpp smplx_fit.cpp soma_conversion.cpp soma_bvh.cpp bones_soma.cpp style_soma.cpp lafan_soma.cpp)
 target_compile_features(htmr-emr-data PUBLIC cxx_std_20)
 target_compile_options(htmr-emr-data PRIVATE -ffp-contract=off -fno-fast-math)
 target_include_directories(htmr-emr-data PRIVATE ${PROJECT_SOURCE_DIR}/native/src)
@@ -10,13 +10,13 @@ target_compile_definitions(htmr-emr-data PUBLIC HTMR_EMR_SOURCE_ROOT="${PROJECT_
 target_link_libraries(htmr-emr-data PUBLIC htmr-emr-config htmr-emr-human htmr-emr-smplx htmr-emr-motion
   htmr-emr-hoi-dataset-inputs umr-lafan-convert umr-coacd umr-mesh-process
   umr-storage umr-numerics umr-scipy-rotation OpenSSL::Crypto ZLIB::ZLIB htmr-emr-locomotion-cli htmr-emr-dexterous-production htmr-emr-dexterous-surface "${HTMR_HOI_SVD_LIBRARY}")
-foreach(command oakink2-manifest humoto-to-smplx humoto-object-parts bones-seed-splits noisy-inputs lafan1-to-smplx 100style-to-smplx bones-seed-to-smplx)
+foreach(command oakink2-manifest humoto-to-smplx humoto-object-parts bones-seed-splits noisy-inputs lafan1-to-smplx 100style-to-smplx bones-seed-to-smplx bones-seed-to-soma 100style-to-soma lafan1-to-soma)
   string(REPLACE "-" "_" alias "${command}")
   foreach(spelling "${command}" "${alias}")
     add_test(NAME emr.data_${spelling}_help COMMAND htmr-emr-native data ${spelling} --help)
   endforeach()
 endforeach()
-foreach(pair "dexterous|oakink2-manifest" "hoi|humoto-to-smplx" "hoi|humoto-object-parts" "locomotion|bones-seed-splits" "locomotion|noisy-inputs" "locomotion|lafan1-to-smplx" "locomotion|100style-to-smplx" "locomotion|bones-seed-to-smplx")
+foreach(pair "dexterous|oakink2-manifest" "hoi|humoto-to-smplx" "hoi|humoto-object-parts" "locomotion|bones-seed-splits" "locomotion|noisy-inputs" "locomotion|lafan1-to-smplx" "locomotion|100style-to-smplx" "locomotion|bones-seed-to-smplx" "locomotion|bones-seed-to-soma" "locomotion|100style-to-soma" "locomotion|lafan1-to-soma")
   string(REPLACE "|" ";" parts "${pair}")
   list(GET parts 0 group)
   list(GET parts 1 command)
@@ -80,3 +80,46 @@ if(HTMR_EMR_SMPLX_MODEL_ROOT)
   set_tests_properties(emr.data_smplx_model_reuse PROPERTIES ENVIRONMENT
     "OMP_NUM_THREADS=1;MKL_NUM_THREADS=1;OPENBLAS_NUM_THREADS=1")
 endif()
+
+# SOMA identity uses existing native rig, RBF, Warp alignment and LBS kernels.
+add_library(htmr-emr-data-soma-model STATIC soma_model.cpp)
+target_compile_features(htmr-emr-data-soma-model PUBLIC cxx_std_20)
+target_compile_options(htmr-emr-data-soma-model PRIVATE -ffp-contract=off -fno-fast-math)
+target_link_libraries(htmr-emr-data-soma-model PUBLIC umr-soma-skeleton umr-soma-skinning)
+add_executable(htmr-test-emr-data-soma-model test_soma_model.cpp roots.cpp)
+target_compile_definitions(htmr-test-emr-data-soma-model PRIVATE HTMR_EMR_SOURCE_ROOT="${PROJECT_SOURCE_DIR}")
+target_link_libraries(htmr-test-emr-data-soma-model PRIVATE htmr-emr-data-soma-model)
+
+target_link_libraries(htmr-emr-data PUBLIC htmr-emr-data-soma-model)
+
+set(HTMR_EMR_DATA_SOMA_FIXTURE "" CACHE PATH "Isolated Step 5C SOMA conversion oracle fixtures")
+set(HTMR_EMR_DATA_SOMA_ASSETS "" CACHE PATH "SOMA-X neutral PCA and template rig assets")
+if(HTMR_EMR_DATA_SOMA_FIXTURE AND HTMR_EMR_DATA_SOMA_ASSETS)
+  foreach(case low_zero low_nonzero mid_zero mid_nonzero)
+    add_test(NAME emr.data_soma_model_${case} COMMAND htmr-test-emr-data-soma-model
+      ${HTMR_EMR_DATA_SOMA_ASSETS} ${HTMR_EMR_DATA_SOMA_FIXTURE}/component/${case}.npz
+      ${CMAKE_CURRENT_BINARY_DIR}/soma-model-${case}.npz)
+    set_tests_properties(emr.data_soma_model_${case} PROPERTIES ENVIRONMENT
+      "OMP_NUM_THREADS=1;MKL_NUM_THREADS=1;OPENBLAS_NUM_THREADS=1;EMR_CACHE_DIR=${CMAKE_CURRENT_BINARY_DIR}/soma-model-cache-${case};CUDA_VISIBLE_DEVICES=" PROCESSORS 2)
+  endforeach()
+endif()
+
+if(HTMR_EMR_DATA_SOMA_FIXTURE AND HTMR_EMR_DATA_SOMA_ASSETS)
+  add_executable(htmr-test-emr-data-soma-parity test_soma_parity.cpp)
+  target_link_libraries(htmr-test-emr-data-soma-parity PRIVATE htmr-emr-data)
+  foreach(case bones_all bones_shard bones_skip bones_overwrite
+      style_flat_legs style_flat_all style_bone_legs style_bone_all
+      lafan_fit0_toe0 lafan_fit0_toe1 lafan_fit1_toe0 lafan_fit1_toe1)
+    add_test(NAME emr.data_soma_${case} COMMAND ${CMAKE_COMMAND}
+      -DEMR=$<TARGET_FILE:htmr-emr-native>
+      -DCHECKER=$<TARGET_FILE:htmr-test-emr-data-soma-parity>
+      -DFIXTURE=${HTMR_EMR_DATA_SOMA_FIXTURE}
+      -DWORK_ROOT=${CMAKE_CURRENT_BINARY_DIR}/soma-parity -DCASE=${case}
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/test_soma_parity.cmake)
+    set_tests_properties(emr.data_soma_${case} PROPERTIES
+      SKIP_REGULAR_EXPRESSION "SOMA_PARITY_SKIP:" PROCESSORS 2)
+  endforeach()
+endif()
+add_test(NAME emr.native_route_contract COMMAND ${CMAKE_COMMAND}
+  -DEMR=$<TARGET_FILE:htmr-emr-native> -DSOURCE_ROOT=${PROJECT_SOURCE_DIR}
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/test_routes.cmake)

@@ -14,38 +14,39 @@
 
 | Reference script | Native target | Current state |
 |---|---|---|
-| `scripts/data/dexterous/oakink2_manifest.py` | `native/emr/data/manifest.cpp` | in-process manifest selection; Step 5A isolated deterministic oracle |
-| `scripts/data/hoi/humoto_object_parts.py` | `native/emr/data/humoto_object_parts.cpp` | in-process standalone V-HACD 4.1, mesh hash and surface checks; Step 5A evidence |
-| `scripts/data/hoi/humoto_to_smplx.py` | `native/emr/data/humoto_to_smplx.cpp + humoto_conversion.cpp` | in-process character reuse, bind checks, atomic NPZ and merged summary; Step 5A evidence |
-| `scripts/data/locomotion/100style_to_smplx.py` | `native/emr/data/style.cpp + smplx_fit.cpp` | in-process SMPL-X shape fit, rotation transfer, windows, grounding and summaries; Step 5B evidence |
-| `scripts/data/locomotion/100style_to_soma.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/bones_seed_splits.py` | `native/emr/data/splits.cpp` | in-process metadata filtering and CPython integer-seeded shuffle; Step 5A deterministic oracle |
-| `scripts/data/locomotion/bones_seed_to_smplx.py` | `native/emr/data/bones.cpp + smplx_fit.cpp` | in-process SOMA77 transfer, float64 L-BFGS marker fit and AMASS outputs; Step 5B evidence |
-| `scripts/data/locomotion/bones_seed_to_soma.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/bvh_io.py` | `native/emr/data/bvh_io.cpp` | native BVH parse, intrinsic Euler FK and slicing; Step 5A oracle |
-| `scripts/data/locomotion/lafan1_to_smplx.py` | `native/emr/data/lafan.cpp` | in-process conversion, ground alignment, aliases and merged summary; Step 5A short fixture evidence |
-| `scripts/data/locomotion/lafan1_to_soma.py` | `native/emr/data/ (to be added)` | missing |
-| `scripts/data/locomotion/noisy_inputs.py` | `native/emr/data/noisy.cpp` | in-process CRC32/PCG64 translation noise; Step 5A exact deterministic oracle |
-| `scripts/data/locomotion/roots.py` | `native/emr/data/roots.cpp` | native environment roots and relative-only output paths |
-| `scripts/eval/compare_dexterous_runs.py` | `native/emr/eval/compare_dexterous.cpp` | in-process aggregation, subsets, target consistency, feasible-box checks and independent Eq. 1/solver objective replay; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
-| `scripts/eval/hoi.py` | `native/emr/eval/hoi_{cli,metrics,geometry,reports,io}.cpp` | in-process eight-group evaluation, MuJoCo hull sampling, part SDF/cavity/hand-pocket geometry, floating references, gates, cache, groups/tags and workers implemented; Step 2B evidence below |
-| `scripts/eval/locomotion.py` | `native/emr/eval/{robot_model,locomotion,locomotion_cli}.cpp` | in-process MuJoCo evaluation and collision-only geometry, SMPL-X/SOMA source reconstruction, shared result format, all summary/literature metrics and reports; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
-| `scripts/retarget/dexterous.py` | `native/emr/dexterous/retarget_cli.cpp` + shared static CLI library | in-process standard/legacy CLI, manifests, multi-method/bimanual outputs, resume and worker claims implemented; short synthetic CLI comparisons in `docs/evidence/batch1b-dexterous-parity.json`; all tested NPZ keys/shapes/dtypes match; runtime/source fingerprint differences are recorded separately |
-| `scripts/retarget/hoi.py` | `native/emr/hoi/retarget_cli.cpp` | in-process hand_first/decoupled, clip expansion, environment paths and finite worker batching implemented; short same-argument comparisons in `docs/evidence/batch1a-locomotion-hoi-parity.json` |
-| `scripts/retarget/locomotion.py` | `native/emr/locomotion/retarget_cli.cpp` | in-process CLI; short same-argument numeric/schema comparison in `docs/evidence/batch1a-locomotion-hoi-parity.json`; runtime JSON string width differs |
-| `scripts/setup/build_hoi_robot.py` | `native/emr/setup/build_hoi.cpp` | in-process body-sphere reuse, stock-hand refit, palm slab grouping and composed collision pairs; Step 4A evidence below |
+| `scripts/data/dexterous/oakink2_manifest.py` | `native/emr/data/manifest.cpp` | completed: in-process manifest selection; Step 5A isolated deterministic oracle |
+| `scripts/data/hoi/humoto_object_parts.py` | `native/emr/data/humoto_object_parts.cpp` | completed: in-process standalone V-HACD 4.1, mesh hash and surface checks; Step 5A evidence |
+| `scripts/data/hoi/humoto_to_smplx.py` | `native/emr/data/humoto_to_smplx.cpp + humoto_conversion.cpp` | completed: in-process character reuse, bind checks, atomic NPZ and merged summary; Step 5A evidence |
+| `scripts/data/locomotion/100style_to_smplx.py` | `native/emr/data/style.cpp + smplx_fit.cpp` | completed: in-process SMPL-X shape fit, rotation transfer, windows, grounding and summaries; Step 5B evidence |
+| `scripts/data/locomotion/100style_to_soma.py` | `native/emr/data/style_soma.cpp + soma_conversion.cpp + soma_model.cpp` | completed: in-process SOMA PCA/scales, motion transfer, windows, grounding and Kimodo BVH export; Step 5C evidence |
+| `scripts/data/locomotion/bones_seed_splits.py` | `native/emr/data/splits.cpp` | completed: in-process metadata filtering and CPython integer-seeded shuffle; Step 5A deterministic oracle |
+| `scripts/data/locomotion/bones_seed_to_smplx.py` | `native/emr/data/bones.cpp + smplx_fit.cpp` | completed: in-process SOMA77 transfer, float64 L-BFGS marker fit and AMASS outputs; Step 5B evidence |
+| `scripts/data/locomotion/bones_seed_to_soma.py` | `native/emr/data/bones_soma.cpp + soma_bvh.cpp` | completed: in-process SOMA77 re-expression, rest/elevated detection, MHR metadata and batch/shard controls; Step 5C evidence |
+| `scripts/data/locomotion/bvh_io.py` | `native/emr/data/bvh_io.cpp` | completed: native BVH parse, intrinsic Euler FK and slicing; Step 5A oracle |
+| `scripts/data/locomotion/lafan1_to_smplx.py` | `native/emr/data/lafan.cpp` | completed: in-process conversion, ground alignment, aliases and merged summary; Step 5A short fixture evidence |
+| `scripts/data/locomotion/lafan1_to_soma.py` | `native/emr/data/lafan_soma.cpp + soma_conversion.cpp + soma_model.cpp` | completed: in-process PCA/shoulder fit, sole constraint, toe lift, grounding and BVH export; Step 5C evidence |
+| `scripts/data/locomotion/noisy_inputs.py` | `native/emr/data/noisy.cpp` | completed: in-process CRC32/PCG64 translation noise; Step 5A exact deterministic oracle |
+| `scripts/data/locomotion/roots.py` | `native/emr/data/roots.cpp` | completed: native environment roots and relative-only output paths |
+| `scripts/eval/compare_dexterous_runs.py` | `native/emr/eval/compare_dexterous.cpp` | completed: in-process aggregation, subsets, target consistency, feasible-box checks and independent Eq. 1/solver objective replay; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
+| `scripts/eval/hoi.py` | `native/emr/eval/hoi_{cli,metrics,geometry,reports,io}.cpp` | completed: in-process eight-group evaluation, MuJoCo hull sampling, part SDF/cavity/hand-pocket geometry, floating references, gates, cache, groups/tags and workers implemented; Step 2B evidence below |
+| `scripts/eval/locomotion.py` | `native/emr/eval/{robot_model,locomotion,locomotion_cli}.cpp` | completed: in-process MuJoCo evaluation and collision-only geometry, SMPL-X/SOMA source reconstruction, shared result format, all summary/literature metrics and reports; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
+| `scripts/retarget/dexterous.py` | `native/emr/dexterous/retarget_cli.cpp` + shared static CLI library | completed: in-process standard/legacy CLI, manifests, multi-method/bimanual outputs, resume and worker claims implemented; short synthetic CLI comparisons in `docs/evidence/batch1b-dexterous-parity.json`; all tested NPZ keys/shapes/dtypes match; runtime/source fingerprint differences are recorded separately |
+| `scripts/retarget/hoi.py` | `native/emr/hoi/retarget_cli.cpp` | completed: in-process hand_first/decoupled, clip expansion, environment paths and finite worker batching implemented; short same-argument comparisons in `docs/evidence/batch1a-locomotion-hoi-parity.json` |
+| `scripts/retarget/locomotion.py` | `native/emr/locomotion/retarget_cli.cpp` | completed: in-process CLI; short same-argument numeric/schema comparison in `docs/evidence/batch1a-locomotion-hoi-parity.json`; runtime JSON string width differs |
+| `scripts/setup/build_hoi_robot.py` | `native/emr/setup/build_hoi.cpp` | completed: in-process body-sphere reuse, stock-hand refit, palm slab grouping and composed collision pairs; Step 4A evidence below |
 | `scripts/setup/derive_dex5.py` | `native/emr/setup/derive_dex5.cpp` | completed: in-process Qhull and Manifold derivation; Step 4B evidence and STL topology boundary below |
 | `scripts/setup/fetch_assets.py` | `native/emr/setup/fetch_assets.cpp` | completed: native links/checks and pinned git retrieval; offline differential validation, online retrieval not exercised |
-| `scripts/setup/fit_collision_capsules.py` | `native/emr/setup/capsules.cpp` | in-process PCA/Nelder–Mead capsule fitting, two-means splits and sampled MuJoCo pair checks; Step 4A evidence below |
-| `scripts/setup/fit_collision_spheres.py` | `native/emr/setup/spheres.cpp` | in-process greedy sphere coverage, evaluation/collision geometry, sole supports and named config writes; Step 4A evidence below |
-| `scripts/setup/fit_floor_points.py` | `native/emr/setup/floor.cpp` | in-process render-geometry directional support selection; Step 4A evidence below |
+| `scripts/setup/fit_collision_capsules.py` | `native/emr/setup/capsules.cpp` | completed: in-process PCA/Nelder–Mead capsule fitting, two-means splits and sampled MuJoCo pair checks; Step 4A evidence below |
+| `scripts/setup/fit_collision_spheres.py` | `native/emr/setup/spheres.cpp` | completed: in-process greedy sphere coverage, evaluation/collision geometry, sole supports and named config writes; Step 4A evidence below |
+| `scripts/setup/fit_floor_points.py` | `native/emr/setup/floor.cpp` | completed: in-process render-geometry directional support selection; Step 4A evidence below |
 | `scripts/setup/fit_thumb_map.py` | `native/emr/setup/fit_thumb_map.cpp`, `dexterous/bench_thumb.cpp` | completed: GRAB selection, bounded Eq. 8 targets, ridge fit, heldout and synthetic fitting; Step 4B evidence below |
-| `scripts/tools/check_certified_geometry.py` | `native/emr/eval/certified_geometry.cpp` | uncached exact/certified extraction and scoring, conservative bounds with exact fallback, directory/cache/run comparison; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
-| `scripts/visualize/dexterous.py` | `native/emr/vis/dexterous_cli.cpp` | in-process episode/anchors/multi-method panels, metadata, skip, bounded jobs and concat; Step 3B short differential evidence below |
-| `scripts/visualize/dexterous_bimanual.py` | `native/emr/vis/dexterous_cli.cpp` | in-process world-space left reflection, face winding, two-hand panels, jobs and concat; Step 3B evidence below |
-| `scripts/visualize/hoi.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | in-process CPU human/robot/object/table rendering, original flags/defaults, MP4 and PNG still; Step 3A short image/video comparison below; all-five-command dispatch regression extended in Step 3B |
-| `scripts/visualize/hoi_compare.py` | `native/emr/vis/hoi_compare_cli.cpp` | in-process tracked panels, anchors/SDF labels, eval overlays, sheets/stills and finite worker queue; Step 3B evidence below |
-| `scripts/visualize/locomotion.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | in-process CPU visual/collision geometry and aligned source skeleton, streaming MP4; Step 3A short image/video comparison below; all-five-command dispatch regression extended in Step 3B |
+| `scripts/tools/check_certified_geometry.py` | `native/emr/eval/certified_geometry.cpp` | completed: uncached exact/certified extraction and scoring, conservative bounds with exact fallback, directory/cache/run comparison; Step 2A evidence below; active-contact/H2 extensions in Step 2B |
+| `scripts/visualize/dexterous.py` | `native/emr/vis/dexterous_cli.cpp` | completed: in-process episode/anchors/multi-method panels, metadata, skip, bounded jobs and concat; Step 3B short differential evidence below |
+| `scripts/visualize/dexterous_bimanual.py` | `native/emr/vis/dexterous_cli.cpp` | completed: in-process world-space left reflection, face winding, two-hand panels, jobs and concat; Step 3B evidence below |
+| `scripts/visualize/hoi.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | completed: in-process CPU human/robot/object/table rendering, original flags/defaults, MP4 and PNG still; Step 3A short image/video comparison below; all-five-command dispatch regression extended in Step 3B |
+| `scripts/visualize/hoi_compare.py` | `native/emr/vis/hoi_compare_cli.cpp` | completed: in-process tracked panels, anchors/SDF labels, eval overlays, sheets/stills and finite worker queue; Step 3B evidence below |
+| `scripts/visualize/locomotion.py` | `native/emr/vis/{cli,input,render,robot,video}.cpp` | completed: in-process CPU visual/collision geometry and aligned source skeleton, streaming MP4; Step 3A short image/video comparison below; all-five-command dispatch regression extended in Step 3B |
+
 
 ## Reference package inventory
 
@@ -61,7 +62,7 @@ The reference package contains 102 Python modules outside its cache. The native 
 | `tasks/hoi/*` | `native/emr/hoi/` | hand_first and decoupled plus standard/legacy CLI implemented; Batch 1A short acceptance |
 | `eval/*` | `native/emr/eval/` | locomotion and dexterous comparison migrated in Step 2A; HOI evaluation migrated in Step 2B; acceptance is scoped to the recorded differential fixtures |
 | `vis/*` | `native/emr/vis/` | CPU render/robot/video implemented; locomotion and HOI CLIs migrated in Step 3A; all five visualization CLIs migrated in Steps 3A/3B; differential acceptance is limited to the recorded synthetic fixtures |
-| `datasets/*` | `native/emr/data/` | partial dataset adapters; complete conversion command parity incomplete |
+| `datasets/*` | `native/emr/data/` | all eleven data commands and the two shared script helpers implemented in-process; differential acceptance is scoped to Steps 5A–5C fixtures |
 | `geometry/*`, `robots/*`, `human/*` | existing native EMR geometry/kinematics/human libraries | partial; require API/output matrix |
 | `prep.py`, `setup/*` | `native/emr/setup/` | all seven setup commands implemented in-process in Steps 4A/4B; prep remains separate work |
 
@@ -530,3 +531,60 @@ translation errors are **0 degrees / 0 mm**. Summary numeric error is
 **6.68e-13** for 100STYLE and **0** for BONES-SEED. Coverage is CPU-only,
 using short synthetic motion fixtures and the real neutral SMPL-X model;
 CUDA and long production clips remain outside this measured acceptance.
+
+
+## Step 5C — SOMA conversion and complete script coverage
+
+The script inventory now has **32/32 native implementations**: 30 executable
+scripts and the two shared `bvh_io`/`roots` helpers. All three remaining SOMA
+converters call `htmr-emr-data` in process, including grouped and underscore
+aliases. The central dispatcher also calls the three pre-existing UMR dataset
+and training workflows directly; its external sibling-runner forwarding has
+been removed. Native git provenance and ffmpeg encoding, and explicit finite
+worker processes in the earlier batch commands, remain supported utilities.
+
+The SOMA identity adapter reuses the native USD rig, PCA identity, RBF skeleton
+transfer, and Warp alignment kernels. It implements the public 77-joint rig,
+60 scales, optional low LOD, root pinning, and non-procedural skinning. Its LBS
+matches SOMA-X's normalized top-eight weight order: the previously used dense
+LBS changed small float32 differences that materially changed finite-difference
+identity fitting. Low/mid LOD with both zero and nonzero identity/scales now
+matches every tested joint and vertex bit-for-bit. The shared body adapter
+supports 32-coefficient Gauss–Newton identity fitting, shoulder bounds and sole
+constraints. Kimodo export preserves its float32 operation order, including
+its original near-gimbal-lock behavior.
+
+Measured evidence is recorded in
+`docs/evidence/batch5c-data-soma-parity.json`. The main twelve same-argument
+public-CLI cases cover missing-file continuation, elevated support detection,
+overwrite/skip and sharding, both foot offsets/root-fit modes, optional BVH,
+and all four LAFAN trunk-fit/toe-lift combinations. Seven additional STYLE
+cases exercise windows/spans, filtering, shards, key precedence, and no ground
+shift; two additional LAFAN cases cover bone offsets/all-root fitting with a
+shard/no-BVH and an empty shard. Bare config-name oracle checks supply the same
+JSON by explicit path because the original script hardcodes its config root;
+that adaptation is recorded, not claimed to be identical command-line text.
+
+This is CPU acceptance using short deterministic BVH fixtures and real SOMA-X
+assets, not a claim of exhaustive licensed-capture or GPU coverage. The pinned
+NumPy 1.26 oracle writes an `allow_pickle` boolean scalar through its older
+`savez_compressed` API; native output deliberately preserves that field.
+Elapsed `wall_s` values are independently measured and excluded from equality.
+The original exporter has internal BVH readback error up to 0.4202 mm on these
+fixtures; the cross-implementation differences are tested separately against
+the unchanged 0.01/0.001 mm max/mean gates.
+
+Across the twelve primary cases (25 NPZ files), NPZ position error is zero;
+rotation geodesic differences are at most `2.04e-13 deg` for BONES and
+`3.08e-15 deg` for LAFAN, with STYLE numeric fields bit-exact. Exported BVH
+cross-implementation FK maximum errors are `0.0002993 mm` (STYLE) and
+`0.0001051 mm` (LAFAN); maximum BVH rotation error is `0.00007735 deg`.
+The C++ parity checker independently rejects ten dtype/key/NaN/physical-gate
+mutations. Route contracts run with an unusable executable PATH, and an actual
+STYLE conversion process trace contains only the initial executable launch.
+
+Final Step 5C full regression: **490/490 CTests passed**, including 26 new
+tests and all 464 baseline tests, in **819.15 seconds** with `ctest -j4` and
+no retries. All existing build switches stayed unchanged; tracked assets,
+configs and the 21 legacy Python test helpers retain their original hashes.
+No tracked Python files were added.

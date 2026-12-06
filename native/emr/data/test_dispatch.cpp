@@ -11,13 +11,17 @@ int humoto_object_parts_main(int, char **) { return 14; }
 int lafan_main(int, char **) { return 15; }
 int style_main(int, char **) { return 16; }
 int bones_main(int, char **) { return 17; }
+int bones_soma_main(int, char **) { return 18; }
+int style_soma_main(int, char **) { return 19; }
+int lafan_soma_main(int, char **) { return 20; }
 } // namespace htmr::emr::data
 int main() {
   const std::vector<std::string> names{
       "oakink2-manifest", "bones-seed-splits",   "noisy-inputs",
       "humoto-to-smplx",  "humoto-object-parts", "lafan1-to-smplx",
-      "100style-to-smplx", "bones-seed-to-smplx"};
-  for (int i = 0; i < 8; ++i) {
+      "100style-to-smplx", "bones-seed-to-smplx",
+      "bones-seed-to-soma", "100style-to-soma", "lafan1-to-soma"};
+  for (int i = 0; i < 11; ++i) {
     for (std::string group : {"", "dexterous", "hoi", "locomotion"}) {
       auto command = names[i];
       for (int alias = 0; alias < 2; ++alias) {

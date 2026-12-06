@@ -17,12 +17,15 @@ int data_main(int argc, char **argv) {
         << "emr-native data [dexterous|hoi|locomotion] COMMAND [options]\n"
            "  oakink2-manifest  humoto-to-smplx  humoto-object-parts\n"
            "  bones-seed-splits  noisy-inputs  lafan1-to-smplx\n"
-           "  100style-to-smplx  bones-seed-to-smplx\n";
+           "  100style-to-smplx  bones-seed-to-smplx\n  bones-seed-to-soma  100style-to-soma  lafan1-to-soma\n";
     return argc ? 0 : 2;
   }
   std::string command = argv[0];
   std::replace(command.begin(), command.end(), '_', '-');
   try {
+    if (command == "bones-seed-to-soma") return bones_soma_main(argc, argv);
+    if (command == "100style-to-soma") return style_soma_main(argc, argv);
+    if (command == "lafan1-to-soma") return lafan_soma_main(argc, argv);
     if (command == "oakink2-manifest")
       return manifest_main(argc, argv);
     if (command == "bones-seed-splits")
