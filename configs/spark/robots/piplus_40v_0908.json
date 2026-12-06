@@ -1,0 +1,49 @@
+{
+  "name": "piplus_40v_0908",
+  "urdf": "assets/piplus_40v_0908/piplus_40v_260908.urdf",
+  "mjcf": "assets/piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml",
+  "foot_meshes": {
+    "left": "assets/piplus_40v_0908/meshes/l_ankle_roll_link.STL",
+    "right": "assets/piplus_40v_0908/meshes/r_ankle_roll_link.STL"
+  },
+  "root_link": "base_link",
+  "default_base_height": 0.385,
+  "ankle_sole_offset_z": -0.050,
+  "friction_mu": 0.7,
+  "keyframes": {
+    "waist": "base_link",
+    "torso": "torso_link",
+    "left_hip": "l_hip_roll_link",
+    "left_knee": "l_calf_link",
+    "left_ankle": "l_ankle_roll_link",
+    "right_hip": "r_hip_roll_link",
+    "right_knee": "r_calf_link",
+    "right_ankle": "r_ankle_roll_link",
+    "left_shoulder": "l_shoulder_roll_link",
+    "left_elbow": "l_elbow_link",
+    "left_wrist": "l_hand_center_link",
+    "right_shoulder": "r_shoulder_roll_link",
+    "right_elbow": "r_elbow_link",
+    "right_wrist": "r_hand_center_link"
+  },
+  "tpose_joint_overrides": {
+    "l_shoulder_roll_joint": 1.5707963267948966,
+    "r_shoulder_roll_joint": -1.5707963267948966
+  },
+  "velocity_limit_override": 14.9,
+  "collision_pairs": [
+    ["l_ankle_roll_link", "r_ankle_roll_link", 0.075],
+    ["l_calf_link", "r_calf_link", 0.075],
+    ["l_ankle_roll_link", "r_calf_link", 0.075],
+    ["r_ankle_roll_link", "l_calf_link", 0.075],
+    ["l_hand_center_link", "base_link", 0.09],
+    ["r_hand_center_link", "base_link", 0.09],
+    ["l_hand_center_link", "torso_link", 0.10],
+    ["r_hand_center_link", "torso_link", 0.10],
+    ["l_hand_center_link", "l_hip_roll_link", 0.085],
+    ["r_hand_center_link", "r_hip_roll_link", 0.085],
+    ["l_elbow_link", "torso_link", 0.09],
+    ["r_elbow_link", "torso_link", 0.09],
+    ["l_hand_center_link", "r_hand_center_link", 0.065]
+  ]
+}

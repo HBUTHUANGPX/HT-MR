@@ -12,9 +12,11 @@ if(HTMR_ENABLE_EMR)
   add_subdirectory(native/emr)
 endif()
 add_test(NAME repository.no_python COMMAND ${CMAKE_COMMAND} -DROOT=${CMAKE_SOURCE_DIR} -P ${CMAKE_SOURCE_DIR}/cmake/no_python.cmake)
-add_test(NAME deployment.trace_audit COMMAND bash
-  ${CMAKE_SOURCE_DIR}/native/packaging/test_trace_audit.sh
-  ${CMAKE_SOURCE_DIR}/native/packaging/audit_trace.sh)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  add_test(NAME deployment.trace_audit COMMAND bash
+    ${CMAKE_SOURCE_DIR}/native/packaging/test_trace_audit.sh
+    ${CMAKE_SOURCE_DIR}/native/packaging/audit_trace.sh)
+endif()
 # Native tests must execute their assertions in Release builds too.
 function(htmr_enable_test_assertions directory)
   get_property(targets DIRECTORY ${directory} PROPERTY BUILDSYSTEM_TARGETS)
@@ -30,4 +32,10 @@ function(htmr_enable_test_assertions directory)
 endfunction()
 htmr_enable_test_assertions(${CMAKE_CURRENT_SOURCE_DIR})
 
-include(native/packaging/finalize_runtime.cmake)
+option(HTMR_ENABLE_SPARK "Build native SPARK kinodynamic retargeting components" ON)
+if(HTMR_ENABLE_SPARK)
+  add_subdirectory(native/spark)
+endif()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  include(native/packaging/finalize_runtime.cmake)
+endif()

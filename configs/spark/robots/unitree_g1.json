@@ -1,0 +1,51 @@
+{
+  "name": "unitree_g1",
+  "urdf": "native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf",
+  "foot_meshes": {
+    "left": "assets/g1/meshes/left_ankle_roll_link.STL",
+    "right": "assets/g1/meshes/right_ankle_roll_link.STL"
+  },
+  "collision_spheres_yaml": "configs/emr/robots/collision/unitree_g1.yml",
+  "root_link": "pelvis",
+  "default_base_height": 0.793,
+  "ankle_sole_offset_z": -0.035,
+  "friction_mu": 0.7,
+  "keyframes": {
+    "waist": "pelvis",
+    "torso": "torso_link",
+    "left_hip": "left_hip_roll_link",
+    "left_knee": "left_knee_link",
+    "left_ankle": "left_ankle_roll_link",
+    "right_hip": "right_hip_roll_link",
+    "right_knee": "right_knee_link",
+    "right_ankle": "right_ankle_roll_link",
+    "left_shoulder": "left_shoulder_roll_link",
+    "left_elbow": "left_elbow_link",
+    "left_wrist": "left_wrist_yaw_link",
+    "right_shoulder": "right_shoulder_roll_link",
+    "right_elbow": "right_elbow_link",
+    "right_wrist": "right_wrist_yaw_link"
+  },
+  "tpose_joint_overrides": {
+    "left_shoulder_roll_joint": 1.5707963267948966,
+    "left_elbow_joint": 1.5707963267948966,
+    "right_shoulder_roll_joint": -1.5707963267948966,
+    "right_elbow_joint": 1.5707963267948966
+  },
+  "velocity_limit_override": 14.9,
+  "collision_pairs": [
+    ["left_ankle_roll_link", "right_ankle_roll_link", 0.09],
+    ["left_knee_link", "right_knee_link", 0.09],
+    ["left_ankle_roll_link", "right_knee_link", 0.09],
+    ["right_ankle_roll_link", "left_knee_link", 0.09],
+    ["left_wrist_yaw_link", "pelvis", 0.11],
+    ["right_wrist_yaw_link", "pelvis", 0.11],
+    ["left_wrist_yaw_link", "torso_link", 0.12],
+    ["right_wrist_yaw_link", "torso_link", 0.12],
+    ["left_wrist_yaw_link", "left_hip_roll_link", 0.10],
+    ["right_wrist_yaw_link", "right_hip_roll_link", 0.10],
+    ["left_elbow_link", "torso_link", 0.11],
+    ["right_elbow_link", "torso_link", 0.11],
+    ["left_wrist_yaw_link", "right_wrist_yaw_link", 0.08]
+  ]
+}
