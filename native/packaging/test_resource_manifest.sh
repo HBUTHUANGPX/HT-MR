@@ -54,8 +54,10 @@ while IFS=$'\t' read -r identity hash relative; do
 done < "$exe.runtime"
 ((count >= 33))
 # Overrides change location, not provider bytes.
-cp "$bundle/bin/ffmpeg" "$work/ffmpeg-copy"
-env -i PATH=/usr/bin:/bin IMAGEIO_FFMPEG_EXE="$work/ffmpeg-copy" "$exe" "$work/output" > "$work/override-exact.log" 2>&1
+mkdir -p "$work/alt/bin"
+ln -s "$bundle/lib" "$work/alt/lib"
+cp "$bundle/bin/ffmpeg" "$work/alt/bin/ffmpeg-copy"
+env -i PATH=/usr/bin:/bin IMAGEIO_FFMPEG_EXE="$work/alt/bin/ffmpeg-copy" "$exe" "$work/output" > "$work/override-exact.log" 2>&1
 if env -i PATH=/usr/bin:/bin IMAGEIO_FFMPEG_EXE=/usr/bin/true "$exe" "$work/output" > "$work/override-wrong.log" 2>&1; then exit 1; fi
 grep -F 'SHA256 mismatch' "$work/override-wrong.log"
 # Restore and demonstrate real encoding still succeeds.
