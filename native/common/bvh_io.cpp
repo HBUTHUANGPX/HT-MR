@@ -83,7 +83,7 @@ ParsedBvh parse(std::istream& in) {
     } else if (t[0] == "CHANNELS") {
       std::size_t used = 0;
       const int n = std::stoi(t.at(1), &used);
-      if (used != t[1].size() || n < 0 || t.size() < static_cast<std::size_t>(n + 2)) {
+      if (used != t[1].size() || n < 0 || t.size() < static_cast<std::size_t>(n) + 2U) {
         throw std::invalid_argument("invalid BVH channels");
       }
       b.channels.back().assign(t.begin() + 2, t.begin() + 2 + n);
