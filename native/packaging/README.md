@@ -1,11 +1,11 @@
 # Native Runtime Packaging & Sealing (`native/packaging/`)
 
-`native/packaging/` assembles self-contained, relocatable, cryptographically sealed Linux distributions for HT-MR's C++ executables (`umr-native`, `emr-native`, `spark-native`) with **zero Python files or `libpython` dependencies**.
+`native/packaging/` assembles self-contained, relocatable, cryptographically sealed Linux distributions for HT-MR's C++ executables (`htmr`, `umr-native`, `emr-native`, `spark-native`) with **zero Python files or `libpython` dependencies**.
 
 ## 1. Packaging Architecture & Security Contract
 
 1. **Direct C++ ELF Entry (`__wrap_main`)**:
-   - On Linux builds, `runtime.cmake` links `htmr-runtime` (`native/src/runtime_library.cpp` and `native/src/runtime_entry.cpp`) into production and test executables with `-Wl,--wrap=main`.
+   - On Linux builds, `runtime.cmake` links `htmr-runtime` (`native/common/runtime_library.cpp` and `native/common/runtime_entry.cpp`) into production and test executables with `-Wl,--wrap=main`.
    - Each sealed executable `<exe>` is paired with a sibling `<exe>.runtime` manifest whose SHA-256 digest is embedded directly inside `<exe>`'s `.htmr_sha` ELF section (`seal_runtime.cmake`).
    - Before `main()` runs, `__wrap_main` verifies `<exe>.runtime` against `.htmr_sha` and verifies the SHA-256 of every bundled `resource/*` payload (configs, UI assets, optional CUDA CUBINs). Any byte modification causes immediate rejection before user code executes.
 
@@ -53,13 +53,14 @@ HTMR_FFMPEG=/usr/bin/ffmpeg \
 │   ├── ldd.txt                    # Clean env -i ldd verification log
 │   └── host-driver-requirements.tsv
 ├── bin/
+│   ├── htmr (+ .runtime)
 │   ├── umr-native (+ .runtime)
 │   ├── emr-native (+ .runtime)
 │   ├── spark-native (+ .runtime)
 │   └── ffmpeg
 ├── lib/                           # Relative $ORIGIN shared-library closure (+ lib/ffmpeg/, lib/htmr/mkl/, lib/usd/)
 └── share/
-    ├── htmr/configs/{emr,spark}/  # Sealed default configs discovered relative to ../share/htmr/configs/
+    ├── htmr/configs/{umr,emr,spark}/ # Sealed default configs discovered relative to ../share/htmr/configs/
     ├── umr/{viser-1.1.1,soma_warp,warp,cuda}/
     └── licenses/
 ```

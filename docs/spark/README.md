@@ -38,8 +38,8 @@ HT-MR / RL Reference Bundle (.npz) + JumpHigher / ConnectStanding Editing
 | :--- | :--- | :--- | :--- |
 | `htmr-spark-contracts` | `contracts/{constants,skeleton,options,trajectory}.hpp`, `contracts/contracts.cpp` | Compile-time dimension constants (`static_assert`), strongly-typed immutable `Options`/`Config` structs with `.validate()`, `StageObserver` non-intrusive telemetry hook, and trajectory/skeleton data contracts | `Eigen3::Eigen` |
 | `htmr-spark-math` | `math/{cwc,so3,mesh_aabb}.{hpp,cpp}` | 17-row linear 6D Contact Wrench Cone ($\mathbf{C}_{\text{CWC}}\mathbf{w} \le \mathbf{0}$), `SO(3)` Rodrigues/Euler/affine-shear/minimum-jerk math, and binary/ASCII `.STL`/`.OBJ` sole AABB geometry | `htmr-spark-contracts` |
-| `htmr-spark-core` | `core/{robot_spec,human_urdf,ik,id_qp,kto,kdto,edit}.{hpp,cpp}` | `RobotProvider` / `RobotRegistry` factory (including `make_synthetic_biped_spec()`), pre-cached frame/joint index tables, zero-allocation hot-path `IK`, `KTO`, `ID QP`, `KDTO`, and physics-consistent motion editing | `htmr-spark-math`, `Pinocchio` (`nlohmann_json`, `elastiqp`, `ipopt` `PRIVATE`) |
-| `htmr-spark-io` | `io/motion_io.{hpp,cpp}` | Isolated disk codec for `SMPL-X` / `SOMA` / `BVH` ingestion, right-handed rest-frame assembly, contact phase detection, and `.npz` export | `htmr-spark-math` (`htmr-emr-{motion,result}` `PRIVATE`) |
+| `htmr-spark-core` | `core/{robot_spec,human_urdf,ik,id_qp,kto,kdto,trajectory_metrics,edit}.{hpp,cpp}` | `RobotProvider` / `RobotRegistry` factory (including `make_synthetic_biped_spec()`), pre-cached frame/joint index tables, zero-allocation hot-path `IK`, `KTO`, `ID QP`, `KDTO`, shared trajectory residual metrics, and physics-consistent motion editing | `htmr-spark-math`, `Pinocchio` (`htmr-common-platform`, `nlohmann_json`, `elastiqp`, `ipopt` `PRIVATE`) |
+| `htmr-spark-io` | `io/motion_io.{hpp,cpp}` | Isolated disk codec for `SMPL-X` / `SOMA` / `BVH` ingestion (`htmr-common-io`), right-handed rest-frame assembly, contact phase detection, and `.npz` export | `htmr-spark-math` (`htmr-common-io`, `htmr-common-platform`, `htmr-emr-{motion,result}` `PRIVATE`) |
 | `htmr-spark-service` | `service/workflows.{hpp,cpp}` | Request/outcome orchestration (`run_calibrate`, `run_retarget`, `run_batch`, `run_edit`, `run_eval`) | `htmr-spark-core`, `htmr-spark-io` |
 | `spark-native` | `cli/spark_main.cpp` | Thin CLI parser (`calibrate`, `retarget`, `batch`, `edit`, `eval`) accepting `--target <name>` (or `--robot <name>`) | `htmr-spark-service` |
 
@@ -100,9 +100,9 @@ spark-native eval --robot g1 --motion clip.npz --frames 120 --out-report outputs
 ```
 
 ### Environment Variables & Relocated Discovery
-- `SPARK_CONFIG_DIR`: Robot JSON config directory (default search: `--repo <dir>/configs/spark` $\to$ `./configs/spark` $\to$ `<exe_dir>/../share/htmr/configs/spark`).
-- `SPARK_ASSETS_DIR`: Robot URDF & foot mesh root directory (fallback: `EMR_ASSETS_DIR` $\to$ package root).
-- `SPARK_BODY_MODELS_DIR`: Directory containing `SMPLX_NEUTRAL.npz` (fallback: `SPARK_SMPLX_DIR` $\to$ `EMR_BODY_MODELS_DIR`).
+- `HTMR_CONFIG_DIR` / `SPARK_CONFIG_DIR`: Robot JSON config directory (default search: `--repo <dir>/configs/spark` $\to$ `./configs/spark` $\to$ `<exe_dir>/../share/htmr/configs/spark`).
+- `HTMR_ASSETS_DIR` / `SPARK_ASSETS_DIR`: Robot URDF & foot mesh root directory (fallback: `EMR_ASSETS_DIR` $\to$ package root).
+- `HTMR_BODY_MODELS_DIR` / `SPARK_BODY_MODELS_DIR`: Directory containing `SMPLX_NEUTRAL.npz` (fallback: `SPARK_SMPLX_DIR` $\to$ `EMR_BODY_MODELS_DIR`).
 
 ## 4. Output `.npz` Binary Contract & Downstream RL Integration
 

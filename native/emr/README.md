@@ -21,6 +21,7 @@
 
 ## Contracts & Configuration
 
-- **Configuration Discovery**: `EMR_CONFIG_DIR` $>$ `<repo>/configs/emr` $>$ `<exe>/../share/htmr/configs/emr`.
-- **Asset & Data Roots**: Controlled via `HTMR_EMR_ROOT`, `EMR_ASSETS_DIR`, `EMR_DATA_DIR`, `EMR_BODY_MODELS_DIR`, and `EMR_OUTPUTS_DIR`.
+- **Test & Fixture Isolation**: Production library sources reside at `<module>/*.{hpp,cpp}`, module unit/replay tests are isolated under `<module>/tests/`, and regression fixtures reside under `../../tests/fixtures/emr/`.
+- **Configuration Discovery**: `HTMR_CONFIG_DIR` / `EMR_CONFIG_DIR` $>$ `<repo>/configs/emr` $>$ `<exe>/../share/htmr/configs/emr`.
+- **Asset & Data Roots**: Controlled via `HTMR_EMR_ROOT`, `HTMR_ASSETS_DIR` / `EMR_ASSETS_DIR`, `HTMR_DATA_DIR` / `EMR_DATA_DIR`, `HTMR_BODY_MODELS_DIR` / `EMR_BODY_MODELS_DIR`, `HTMR_OUTPUTS_DIR` / `EMR_OUTPUTS_DIR`, and `HTMR_CACHE_DIR` / `EMR_CACHE_DIR`.
 - **`FAST` Mode Contract**: `LocomotionRunner` validates `RunnerOptions` on construction—`fast_steps` ($\in \{1, 2\}$) and `fast_tol` ($> 0$) require `fast = true` and an AVX2/FMA-capable x86-64 build (`fast_solver_available()`). Default mode remains bit-exact and isolated from `FAST` thread-local state.

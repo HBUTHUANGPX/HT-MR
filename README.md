@@ -1,6 +1,6 @@
 # HT-MR
 
-HT-MR is a zero-Python **C++20/Rust** humanoid and dexterous motion-retargeting suite providing three unified native executables: **`umr-native`**, **`emr-native`**, and **`spark-native`**.
+HT-MR is a zero-Python **C++20/Rust** humanoid and dexterous motion-retargeting suite with a unified top-level CLI (**`htmr`**) dispatching three specialized native engines: **`umr-native`**, **`emr-native`**, and **`spark-native`**.
 
 ## Visual Demonstrations
 
@@ -71,56 +71,58 @@ Measured machine-readable reports are stored under [`docs/archive/evidence/`](do
 
 ## 3. CLI Usage & Environment Contracts
 
-### 3.1 `spark-native` (Kinodynamic Retargeting & Motion Editing)
+All subcommands can be invoked either through the unified `htmr <spark|emr|umr> ...` entrypoint or directly via `{spark,emr,umr}-native`.
+
+### 3.1 `htmr spark` / `spark-native` (Kinodynamic Retargeting & Motion Editing)
 
 ```sh
 # Full Stage 1 + Stage 2 (KTO -> ID -> KDTO) retargeting with feedforward torques & wrenches
-spark-native retarget --robot g1 --motion sample_data/lafan1_smplx/dance1_subject2.npz \
+htmr spark retarget --target g1 --motion sample_data/lafan1_smplx/dance1_subject2.npz \
   --smplx-dir /path/to/smplx --start 600 --frames 180 --stage kdto --out outputs/g1_kdto.npz
 
 # Subsample 90 Hz mocap by stride 3 to 30 Hz and retarget onto HighTorque PiPlus (22 DoF)
-spark-native retarget --robot piplus --motion /path/to/soccer5771-zup.npz \
+htmr spark retarget --target piplus --motion /path/to/soccer5771-zup.npz \
   --start 900 --frames 540 --stride 3 --stage kdto --out outputs/piplus_kdto.npz
 
 # Batch-retarget a folder of .npz / .bvh clips
-spark-native batch --robot piplus --in-dir /path/to/clips --out-dir /path/to/out_npz --stage kdto
+htmr spark batch --target piplus --in-dir /path/to/clips --out-dir /path/to/out_npz --stage kdto
 
 # Physics-consistent motion editing: ballistic jump scaling & smooth standing transitions
-spark-native edit --robot g1 --motion jump.bvh --mode jump_higher --scale 1.6 --out outputs/g1_jump_1p6x.npz
-spark-native edit --robot piplus --motion jump.bvh --mode connect_standing --prepend 24 --append 24 --out outputs/piplus_connected.npz
+htmr spark edit --target g1 --motion jump.bvh --mode jump_higher --scale 1.6 --out outputs/g1_jump_1p6x.npz
+htmr spark edit --target piplus --motion jump.bvh --mode connect_standing --prepend 24 --append 24 --out outputs/piplus_connected.npz
 
 # Export calibrated Human URDF XML or run uncalibrated-vs-calibrated stage ablation
-spark-native calibrate --robot g1 --motion clip.bvh --out-urdf outputs/human_calibrated.urdf
-spark-native eval --robot g1 --motion clip.npz --frames 120 --out-report outputs/eval.json
+htmr spark calibrate --target g1 --motion clip.bvh --out-urdf outputs/human_calibrated.urdf
+htmr spark eval --target g1 --motion clip.npz --frames 120 --out-report outputs/eval.json
 ```
 
-Environment overrides for `spark-native` (configs resolve automatically relative to `../share/htmr/configs/spark` in relocated bundles): `SPARK_CONFIG_DIR`, `SPARK_ASSETS_DIR` (fallback: `EMR_ASSETS_DIR`), `SPARK_BODY_MODELS_DIR` (fallback: `EMR_BODY_MODELS_DIR`). Full manual: [`docs/spark/README.md`](docs/spark/README.md).
+Environment overrides (configs resolve automatically relative to `../share/htmr/configs/spark` in relocated bundles): `HTMR_CONFIG_DIR` / `SPARK_CONFIG_DIR`, `HTMR_ASSETS_DIR` / `SPARK_ASSETS_DIR`, `HTMR_BODY_MODELS_DIR` / `SPARK_BODY_MODELS_DIR`. Full manual: [`docs/spark/README.md`](docs/spark/README.md).
 
-### 3.2 `emr-native` (Locomotion, Dexterous & HOI Differential-IK Suite)
+### 3.2 `htmr emr` / `emr-native` (Locomotion, Dexterous & HOI Differential-IK Suite)
 
 ```sh
 # Locomotion retargeting (default deterministic profile, or opt-in AVX2/FMA --fast)
-emr-native retarget locomotion --motion /path/to/clip.npz --robot unitree_g1 --out-dir outputs/loco
-emr-native retarget locomotion --fast --fast-steps 2 --fast-tol 0.0002 --motion /path/to/clip.npz --robot piplus_40v_0908 --out-dir outputs/loco_fast
+htmr emr retarget locomotion --motion /path/to/clip.npz --robot unitree_g1 --out-dir outputs/loco
+htmr emr retarget locomotion --fast --fast-steps 2 --fast-tol 0.0002 --motion /path/to/clip.npz --robot piplus_40v_0908 --out-dir outputs/loco_fast
 
 # Whole-body human-object interaction (HOI) and MANO dexterous hand retargeting
-emr-native retarget hoi --clips grab:s1/clip --method decoupled --max-frames 150
-emr-native retarget dexterous --clips s1/clip --methods contact_frax --max-frames 150
+htmr emr retarget hoi --clips grab:s1/clip --method decoupled --max-frames 150
+htmr emr retarget dexterous --clips s1/clip --methods contact_frax --max-frames 150
 
 # Native evaluation, CPU video rendering, asset verification, and dataset preparation
-emr-native eval locomotion --run native=/path/to/results --out /path/to/eval
-emr-native eval hoi --run native=/path/to/hoi-run --clips grab:s1/clip --out /path/to/table
-emr-native visualize locomotion --result /path/to/result.npz --human --out /path/to/video.mp4
-emr-native setup fetch-assets --link-from /path/to/local-assets --no-download --check
+htmr emr eval locomotion --run native=/path/to/results --out /path/to/eval
+htmr emr eval hoi --run native=/path/to/hoi-run --clips grab:s1/clip --out /path/to/table
+htmr emr visualize locomotion --result /path/to/result.npz --human --out /path/to/video.mp4
+htmr emr setup fetch-assets --link-from /path/to/local-assets --no-download --check
 ```
 
-Environment overrides for `emr-native`: `EMR_CONFIG_DIR`, `EMR_ASSETS_DIR`, `EMR_DATA_DIR`, `EMR_BODY_MODELS_DIR`, `EMR_MANO_DIR`, `EMR_OUTPUTS_DIR`, `EMR_CACHE_DIR`, and optional `HTMR_EMR_PROFILE=/path/to/profile.json` (disable profiling when measuring throughput).
+Environment overrides for `emr-native`: `HTMR_CONFIG_DIR` / `EMR_CONFIG_DIR`, `HTMR_ASSETS_DIR` / `EMR_ASSETS_DIR`, `HTMR_DATA_DIR` / `EMR_DATA_DIR`, `HTMR_BODY_MODELS_DIR` / `EMR_BODY_MODELS_DIR`, `EMR_MANO_DIR`, `HTMR_OUTPUTS_DIR` / `EMR_OUTPUTS_DIR`, `HTMR_CACHE_DIR` / `EMR_CACHE_DIR`, and optional `HTMR_EMR_PROFILE=/path/to/profile.json` (disable profiling when measuring throughput).
 
-### 3.3 `umr-native` (Mesh/Correspondence Retargeting & Viser Server)
+### 3.3 `htmr umr` / `umr-native` (Mesh/Correspondence Retargeting & Viser Server)
 
 ```sh
-umr-native retarget --root /path/to/project --config /path/to/config.yaml --out /path/to/result.npz
-umr-native --help
+htmr umr retarget --root /path/to/project --config configs/umr/robots/humanoid_retarget_unitree_g1_example.json --out /path/to/result.npz
+htmr umr --help
 ```
 
 ---
@@ -159,8 +161,9 @@ PATCHELF=/usr/bin/patchelf HTMR_FFMPEG=/usr/bin/ffmpeg \
 native/packaging/audit_bundle.sh /absolute/htmr-release
 
 cp -a /absolute/htmr-release /tmp/htmr-relocated
-env -i HOME=/tmp PATH=/usr/bin:/bin /tmp/htmr-relocated/bin/spark-native --version
-env -i HOME=/tmp PATH=/usr/bin:/bin /tmp/htmr-relocated/bin/emr-native --help
+env -i HOME=/tmp PATH=/usr/bin:/bin /tmp/htmr-relocated/bin/htmr --version
+env -i HOME=/tmp PATH=/usr/bin:/bin /tmp/htmr-relocated/bin/htmr spark --version
+env -i HOME=/tmp PATH=/usr/bin:/bin /tmp/htmr-relocated/bin/htmr emr --help
 ```
 
 See [`native/packaging/README.md`](native/packaging/README.md) for `.htmr_sha` runtime manifest verification, license collection, optional `--gpu-cubin` sealing, and `strace` isolation audits (`audit_trace.sh`).
@@ -170,17 +173,20 @@ See [`native/packaging/README.md`](native/packaging/README.md) for `.htmr_sha` r
 ## 5. Extending HT-MR & Repository Layout
 
 ### Onboarding a New Humanoid Robot
-- **For `spark-native`**: Add a floating-base URDF (with link `<inertial>` tags, joint `<limit effort="..." velocity="..."/>`, and `.STL`/`.OBJ` foot meshes) and create `configs/spark/robots/<robot>.json` following [`configs/spark/README.md`](configs/spark/README.md) (or register a custom `spark::RobotProvider` with `spark::RobotRegistry` for programmatic/synthetic targets). Pass `--target <robot>` (or `--robot <robot>`) to any `spark-native` subcommand; wrist rotational DoFs and rectangular sole support half-extents $(X, Y)$ are inferred automatically at startup.
-- **For `emr-native`**: Add robot kinematics and sphere/capsule/floor collision specs under `configs/emr/robots/<robot>.json` and task mappings under `configs/emr/locomotion/`. Note that the baseline 52 `configs/emr` files listed in `configs/emr/registry-sha256.txt` retain frozen checksums; new robots are added as separate files alongside them.
+- **For `spark-native`**: Place a floating-base URDF (with link `<inertial>` tags, joint `<limit effort="..." velocity="..."/>`, and `.STL`/`.OBJ` foot meshes) under `assets/robots/<vendor>_<model>/` and create `configs/spark/robots/<robot>.json` following [`configs/spark/README.md`](configs/spark/README.md) (or register a custom `spark::RobotProvider` with `spark::RobotRegistry` for programmatic/synthetic targets). Pass `--target <robot>` (or `--robot <robot>`) to any `htmr spark` subcommand; wrist rotational DoFs and rectangular sole support half-extents $(X, Y)$ are inferred automatically at startup.
+- **For `emr-native`**: Place robot URDF/MJCF assets under `assets/robots/<vendor>_<model>/`, add robot kinematics and sphere/capsule/floor collision specs under `configs/emr/robots/<robot>.json`, and add task mappings under `configs/emr/locomotion/`.
 
 ### Directory Layout
 
-- `Cargo.toml`, `Cargo.lock`: Root Rust workspace governing `native/clarabel_runtime` (`umr-clarabel-runtime`) and `native/rust/clarabel_core` (`hpx_clarabel_core`).
-- `native/src`, `native/include`: `umr-native` core workflow, storage, Viser server, and runtime sealing library (`htmr-runtime`; see [`native/README.md`](native/README.md)).
-- `native/emr`: `emr-native` command families (`locomotion`, `dexterous`, `hoi`, `eval`, `vis`, `setup`, `data`, `piplus`) and C++ test suites (see [`native/emr/README.md`](native/emr/README.md)).
-- `native/spark`: `spark-native` 5-layer unidirectional architecture (`contracts`, `math`, `core`, `io`, `service`, `cli`) and C++ test suites (see [`docs/spark/README.md`](docs/spark/README.md)).
-- `native/rust`, `native/clarabel_runtime`, `native/vendor/elastiqp`: Native optimization solver backends.
-- `native/packaging`: Linux ELF sealing, transitive closure bundler, license collector, and `strace` audit scripts.
-- `configs/umr`, `configs/emr`, `configs/spark`: Shipped robot, task, collision, dataset, and benchmark configurations.
-- `assets/`: Shipped robot MJCF/URDF descriptions and visual/collision meshes (`g1`, `piplus_40v_0908`, etc.).
-- `docs/`: Documentation index ([`docs/README.md`](docs/README.md)), evergreen SPARK specifications ([`docs/spark/`](docs/spark/)), media ([`docs/media/`](docs/media/)), and historical archives & verification evidence ([`docs/archive/`](docs/archive/)).
+- `Cargo.toml`, `Cargo.lock`: Root Rust workspace governing `native/solvers/clarabel_runtime` (`htmr-clarabel-runtime`) and `native/solvers/clarabel_legacy` (`htmr-clarabel-legacy`).
+- `native/app`: Unified top-level `htmr` CLI dispatcher (`htmr <spark|emr|umr> ...`).
+- `native/common`: Shared cross-platform foundation (`htmr-common-platform`, pure-Eigen `htmr-common-io` BVH reader, and `htmr-runtime` ELF sealing library).
+- `native/umr`: `umr-native` modular CMake build (`cmake/`), core workflow (`src/`, `include/umr/`), static viewer assets (`assets/`), and tests (`tests/`).
+- `native/emr`: `emr-native` command families (`locomotion`, `dexterous`, `hoi`, `eval`, `vis`, `setup`, `data`, `piplus`) with isolated `<module>/tests/` suites (see [`native/emr/README.md`](native/emr/README.md)).
+- `native/spark`: `spark-native` 5-layer unidirectional architecture (`contracts`, `math`, `core`, `io`, `service`, `cli`) and `tests/` suite (see [`docs/spark/README.md`](docs/spark/README.md)).
+- `native/solvers`, `native/third_party`: Rust Clarabel C-ABI crates and vendored C/C++ libraries (`elastiqp`, `sleef`, `svml`, `scipy-ckdtree`).
+- `native/packaging`: Linux ELF sealing, transitive closure bundler, license collector, and `strace` audit scripts (see [`native/packaging/README.md`](native/packaging/README.md)).
+- `configs/{umr,emr,spark}`: Shipped robot, task, collision, dataset, and benchmark configurations.
+- `assets/robots/`: Standardized `<vendor>_<model>` robot MJCF/URDF descriptions and meshes (`unitree_g1`, `unitree_h2`, `hightorque_piplus_40v`, `hightorque_piplus_pro`, `booster_k1`, `engineai_t800`, `mimickit_humanoid`), plus `assets/smplx_parts_segm.npz`.
+- `tests/fixtures/{emr,umr}`: Isolated binary and JSON numerical regression fixtures.
+- `docs/`: Documentation index ([`docs/README.md`](docs/README.md)), cross-subsystem architecture ([`docs/architecture/README.md`](docs/architecture/README.md)), SPARK specifications ([`docs/spark/`](docs/spark/)), media ([`docs/media/`](docs/media/)), and historical archives ([`docs/archive/`](docs/archive/)).

@@ -8,8 +8,9 @@ Evergreen documents and source-code comments describe **only what the current co
 
 ## 1. Evergreen Canonical Documentation
 
-- **[Repository Overview & Quickstart (`../README.md`)](../README.md)**: Unified system architecture (`umr-native`, `emr-native`, `spark-native`), visual demonstrations, performance & physical-fidelity benchmarks, CLI usage, build/packaging instructions, and extension guide.
-- **[Native Subsystems & Cargo Workspace (`../native/README.md`)](../native/README.md)**: CMake/Cargo workspace boundaries, C-ABI FFI solver contracts (`umr-clarabel-runtime`, `hpx_clarabel_core`), header hygiene, and subsystem layout.
+- **[Repository Overview & Quickstart (`../README.md`)](../README.md)**: Unified system architecture (`htmr`, `umr-native`, `emr-native`, `spark-native`), visual demonstrations, performance & physical-fidelity benchmarks, CLI usage, build/packaging instructions, and extension guide.
+- **[Unified Architecture & Contracts (`architecture/README.md`)](architecture/README.md)**: Repository directory blueprint, unidirectional layering, process-level BLAS isolation, Z-up/`wxyz` `.npz` trajectory contracts, `HTMR_*` environment variables, and dot-hierarchical CTest domains.
+- **[Native Subsystems & Cargo Workspace (`../native/README.md`)](../native/README.md)**: CMake/Cargo workspace boundaries, C-ABI FFI solver contracts (`htmr-clarabel-runtime`, `htmr-clarabel-legacy`), header hygiene, and subsystem layout.
 - **[EMR Native Architecture (`../native/emr/README.md`)](../native/emr/README.md)**: Modular target graph, command families (`locomotion`, `dexterous`, `hoi`, `eval`, `vis`, `setup`), and registry/config resolution for `emr-native`.
 - **[SPARK Architecture & User Manual (`spark/README.md`)](spark/README.md)**: 5-layer unidirectional target graph, pipeline stages, `RobotRegistry` / `StageObserver` extension points, `spark-native` CLI reference, `.npz` output specification, and downstream RL integration contract.
 - **[SPARK Mathematical & Numerical Specification (`spark/mathematical-specification.md`)](spark/mathematical-specification.md)**: Exact equations, coordinate frames, Lie-group/RNEA analytical derivatives, 17-row Contact Wrench Cone (CWC), dimensionless KDTO formulation, and motion-editing algorithms implemented in `native/spark/`.
