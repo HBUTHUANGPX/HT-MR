@@ -26,10 +26,10 @@ target_include_directories(htmr-emr-dexterous-object-parts PUBLIC ${CMAKE_CURREN
   PRIVATE ${HTMR_DEXTEROUS_QHULL_INCLUDE})
 target_link_libraries(htmr-emr-dexterous-object-parts PUBLIC htmr-emr-dexterous-hand-model umr-coacd
   PRIVATE ${HTMR_DEXTEROUS_QHULL_LIBRARY} ${HTMR_DEXTEROUS_NUMPY_LIBRARY})
-add_executable(htmr-test-emr-object-parts ${CMAKE_CURRENT_LIST_DIR}/test_object_parts.cpp)
+add_executable(htmr-test-emr-object-parts ${CMAKE_CURRENT_LIST_DIR}/tests/test_object_parts.cpp)
 target_link_libraries(htmr-test-emr-object-parts PRIVATE htmr-emr-dexterous-object-parts)
 target_compile_options(htmr-test-emr-object-parts PRIVATE -UNDEBUG -ffp-contract=off -fno-fast-math)
-set(HTMR_DEXTEROUS_OBJECT_PARTS_REFERENCE "${CMAKE_CURRENT_LIST_DIR}/fixtures/object-parts/original-v1.bin"
+set(HTMR_DEXTEROUS_OBJECT_PARTS_REFERENCE "${PROJECT_SOURCE_DIR}/tests/fixtures/emr/dexterous/object-parts/original-v1.bin"
   CACHE FILEPATH "Unchanged original object-parts and native CoACD fixture")
 add_test(NAME emr.dexterous_object_parts_byte_exact_reference COMMAND htmr-test-emr-object-parts
   ${HTMR_DEXTEROUS_OBJECT_PARTS_REFERENCE})

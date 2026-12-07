@@ -19,7 +19,7 @@ int main(int argc, char **argv) {
     options.repository_root = argv[1];
     options.human_model = "soma";
     LocomotionRunner runner(options);
-    auto motion = load_motion_npz(options.repository_root / "native/emr/human/fixtures/soma-random.npz").slice(0,frame_count);
+    auto motion = load_motion_npz(options.repository_root / "tests/fixtures/emr/human/soma-random.npz").slice(0,frame_count);
     const auto result = retarget_many(runner, {motion}, 1, 128);
     const auto &q = result.at(0).q;
     if (q.rows()!=frame_count || q.cols()!=36 || !q.allFinite())

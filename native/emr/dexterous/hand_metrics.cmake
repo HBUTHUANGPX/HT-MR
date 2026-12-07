@@ -25,9 +25,9 @@ target_compile_options(htmr-emr-dexterous-hand-metrics PRIVATE -ffp-contract=off
 target_include_directories(htmr-emr-dexterous-hand-metrics PUBLIC ${CMAKE_CURRENT_LIST_DIR})
 target_link_libraries(htmr-emr-dexterous-hand-metrics PUBLIC htmr-emr-dexterous-robot-production
  PRIVATE htmr-emr-dexterous-surface htmr-emr-dexterous-contact umr-body-model)
-add_executable(htmr-test-hand-metrics ${CMAKE_CURRENT_LIST_DIR}/test_hand_metrics.cpp)
+add_executable(htmr-test-hand-metrics ${CMAKE_CURRENT_LIST_DIR}/tests/test_hand_metrics.cpp)
 target_link_libraries(htmr-test-hand-metrics PRIVATE htmr-emr-dexterous-hand-metrics)
-set(HTMR_HAND_METRICS_REFERENCE "${CMAKE_CURRENT_LIST_DIR}/fixtures/hand-metrics/original-v2.json" CACHE FILEPATH "Unchanged original hand metrics fixture")
+set(HTMR_HAND_METRICS_REFERENCE "${PROJECT_SOURCE_DIR}/tests/fixtures/emr/dexterous/hand-metrics/original-v2.json" CACHE FILEPATH "Unchanged original hand metrics fixture")
 add_test(NAME emr.hand_metrics_original_byte_exact COMMAND htmr-test-hand-metrics ${HTMR_HAND_METRICS_REFERENCE})
 target_include_directories(htmr-emr-dexterous-hand-metrics PRIVATE ${CMAKE_CURRENT_LIST_DIR}/../../third_party/scipy-ckdtree)
 if(TARGET umr-kdtree)
@@ -42,5 +42,5 @@ target_link_libraries(htmr-emr-dexterous-hand-metrics PRIVATE ${HTMR_DEXTEROUS_Q
 
 foreach(case mesh primitives ties field no-palmar field-rotated)
  add_test(NAME emr.hand_metrics_${case}_byte_exact COMMAND htmr-test-hand-metrics
-  "${CMAKE_CURRENT_LIST_DIR}/fixtures/hand-metrics/${case}-original-v1.json")
+  "${PROJECT_SOURCE_DIR}/tests/fixtures/emr/dexterous/hand-metrics/${case}-original-v1.json")
 endforeach()

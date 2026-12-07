@@ -1,6 +1,6 @@
 add_library(htmr-emr-hoi-smooth-targets ${CMAKE_CURRENT_LIST_DIR}/smooth_targets.cpp)
 target_link_libraries(htmr-emr-hoi-smooth-targets PUBLIC htmr-emr-human PRIVATE htmr-emr-hoi-numeric)
 target_compile_options(htmr-emr-hoi-smooth-targets PRIVATE -ffp-contract=off -fno-fast-math)
-add_executable(htmr-test-emr-hoi-smooth-targets ${CMAKE_CURRENT_LIST_DIR}/test_smooth_targets.cpp)
+add_executable(htmr-test-emr-hoi-smooth-targets ${CMAKE_CURRENT_LIST_DIR}/tests/test_smooth_targets.cpp)
 target_link_libraries(htmr-test-emr-hoi-smooth-targets PRIVATE htmr-emr-hoi-smooth-targets)
-add_test(NAME emr.hoi_smooth_targets_exact_reference COMMAND htmr-test-emr-hoi-smooth-targets ${CMAKE_CURRENT_LIST_DIR}/fixtures/smooth-targets-original.txt)
+add_test(NAME emr.hoi_smooth_targets_exact_reference COMMAND htmr-test-emr-hoi-smooth-targets ${PROJECT_SOURCE_DIR}/tests/fixtures/emr/hoi/smooth-targets-original.txt)

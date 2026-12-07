@@ -78,7 +78,7 @@ LocomotionRunner::LocomotionRunner(RunnerOptions options,ConfigValue normalized)
  fs::path urdf=options_.assets_root/field(robot_config_,"urdf").text;
  // The bundled G1 URDF is the same source asset used by the differential runner.
  // Explicit asset roots always take precedence and are never silently replaced.
- if(!fs::exists(urdf)&&implicit_assets&&field(robot_config_,"urdf").text=="robots/unitree_g1/g1_29dof_rev_1_0.urdf")urdf=options_.repository_root/"native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf";
+ if(!fs::exists(urdf)&&implicit_assets&&field(robot_config_,"urdf").text=="robots/unitree_g1/g1_29dof_rev_1_0.urdf")urdf=options_.repository_root/"assets/g1/g1_29dof_rev_1_0.urdf";
  if(!fs::is_regular_file(urdf))throw std::runtime_error("robot URDF not found: "+urdf.string());
  for(const auto&[name,child]:field(robot_config_,"joint_to_child").entries)joint_names_.push_back(name);
  robot_=RobotKinematics::from_urdf(urdf.string(),joint_names_);

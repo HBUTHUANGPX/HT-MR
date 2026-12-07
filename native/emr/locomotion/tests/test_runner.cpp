@@ -6,7 +6,7 @@
 #include <cstdlib>
 int main(int argc,char**argv){try{
  if(argc!=2)return 2;std::filesystem::path root=argv[1];
- std::ifstream f(root/"native/emr/tests/fixtures/linux-x86_64/runner-metadata.json");auto expected=umr::parse_json(std::string(std::istreambuf_iterator<char>(f),{}));
+ std::ifstream f(root/"tests/fixtures/emr/core/linux-x86_64/runner-metadata.json");auto expected=umr::parse_json(std::string(std::istreambuf_iterator<char>(f),{}));
  htmr::emr::HumanMotion motion;motion.human_model="smplx";motion.meta.set("source",umr::Value::string("test/dance.npz"));htmr::emr::ClipParams params{{.8,.9,.1},1.,2.,3.};
  for(auto key:{"default","disabled","alternate"}){
   htmr::emr::RunnerOptions o;o.repository_root=root;
@@ -53,7 +53,7 @@ int main(int argc,char**argv){try{
  o.assets_root=temp.path/"assets";
  auto urdf=o.assets_root/"robots/unitree_g1/g1_29dof_rev_1_0.urdf";
  std::filesystem::create_directories(urdf.parent_path());
- std::filesystem::copy_file(root/"native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf",urdf);
+ std::filesystem::copy_file(root/"tests/fixtures/emr/kinematics/g1_29dof_rev_1_0.urdf",urdf);
  check_profile(o,true,"relocated identical robot assets");
  // Use the actual default name rather than assuming a collision-set spelling.
  o.spheres=htmr::emr::LocomotionRunner(htmr::emr::RunnerOptions{.repository_root=root}).robot_config().find("default_spheres")->text;
@@ -75,7 +75,7 @@ int main(int argc,char**argv){try{
  std::filesystem::copy_file(root/"configs/emr/locomotion/smplx_to_unitree_g1.json",cfg_path,std::filesystem::copy_options::overwrite_existing);
  {std::ofstream out(urdf,std::ios::app);out<<"\n<!-- changed asset identity -->\n";}
  check_profile(o,false,"unverified URDF content");
- std::filesystem::copy_file(root/"native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf",urdf,std::filesystem::copy_options::overwrite_existing);
+ std::filesystem::copy_file(root/"tests/fixtures/emr/kinematics/g1_29dof_rev_1_0.urdf",urdf,std::filesystem::copy_options::overwrite_existing);
  {std::ofstream out(o.config_root/"robots/collision/unitree_g1_capsules.yml",std::ios::app);out<<"\n# changed geometry asset identity\n";}
  check_profile(o,false,"unverified geometry content");
  std::filesystem::copy_file(root/"configs/emr/robots/collision/unitree_g1_capsules.yml",o.config_root/"robots/collision/unitree_g1_capsules.yml",std::filesystem::copy_options::overwrite_existing);
@@ -83,9 +83,9 @@ int main(int argc,char**argv){try{
  auto replica=temp.path/"repo";
  std::filesystem::create_directories(replica/"configs");
  std::filesystem::copy(root/"configs/emr",replica/"configs/emr",std::filesystem::copy_options::recursive);
- auto replica_urdf=replica/"native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf";
+ auto replica_urdf=replica/"tests/fixtures/emr/kinematics/g1_29dof_rev_1_0.urdf";
  std::filesystem::create_directories(replica_urdf.parent_path());
- std::filesystem::copy_file(root/"native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf",replica_urdf);
+ std::filesystem::copy_file(root/"tests/fixtures/emr/kinematics/g1_29dof_rev_1_0.urdf",replica_urdf);
  htmr::emr::RunnerOptions bundled;bundled.repository_root=replica;
  check_profile(bundled,true,"relocated repository");
  {std::ofstream out(replica/"configs/emr/locomotion/smplx_to_unitree_g1.json");out<<cfg.json();}

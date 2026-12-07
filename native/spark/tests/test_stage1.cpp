@@ -201,7 +201,7 @@ int main(int argc, char** argv) {
     }
 
     // 3. Load real SOMA fixture & verify uncalibrated Human URDF identity replay (< 1e-12)
-    const auto soma_seq = load_human_sequence(repo / "native/emr/human/fixtures/soma-random.npz");
+    const auto soma_seq = load_human_sequence(repo / "tests/fixtures/emr/human/soma-random.npz");
     {
       const auto raw_urdf = build_human_urdf(soma_seq);
       const auto q_hum = extract_human_generalized_coords(soma_seq, raw_urdf);

@@ -31,7 +31,7 @@ foreach(steps IN ITEMS 1 2)
   execute_process(COMMAND "${CMAKE_COMMAND}" -E env "HTMR_EMR_ROOT=${ROOT}"
     PJRT_NPROC=32 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
     ${command} --fast --fast-steps ${steps} --fast-tol 0.0002
-    --motion "${ROOT}/native/emr/human/fixtures/soma-random.npz"
+    --motion "${ROOT}/tests/fixtures/emr/human/soma-random.npz"
     --max-frames 3 --bucket 8 --out-dir "${OUT}/steps-${steps}"
     RESULT_VARIABLE status OUTPUT_VARIABLE output ERROR_VARIABLE error)
   if(NOT status EQUAL 0)

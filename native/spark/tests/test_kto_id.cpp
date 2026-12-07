@@ -23,7 +23,7 @@ void require(bool cond, const std::string& msg) {
 
 htmr::spark::SkeletonSequence build_self_contained_jump_fixture(const fs::path& repo) {
   using namespace htmr::spark;
-  SkeletonSequence base = load_human_sequence(repo / "native/emr/human/fixtures/soma-random.npz");
+  SkeletonSequence base = load_human_sequence(repo / "tests/fixtures/emr/human/soma-random.npz");
   const std::size_t T = 54;
   const std::size_t nb = base.bone_names.size();
   base.fps = 30.0;

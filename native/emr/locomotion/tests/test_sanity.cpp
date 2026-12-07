@@ -4,7 +4,7 @@
 #include <cstring>
 #include <cmath>
 int main(int argc,char**argv){try{
- if(argc!=2)return 2;std::filesystem::path root=argv[1];std::ifstream f(root/"native/emr/tests/fixtures/linux-x86_64/sanity.json");auto fixture=umr::parse_json(std::string(std::istreambuf_iterator<char>(f),{}));auto&rows=fixture.find("q")->items;Eigen::MatrixXd q(rows.size(),36);for(size_t i=0;i<rows.size();++i)for(int j=0;j<36;++j)q(i,j)=rows[i].items[j].real;
+ if(argc!=2)return 2;std::filesystem::path root=argv[1];std::ifstream f(root/"tests/fixtures/emr/core/linux-x86_64/sanity.json");auto fixture=umr::parse_json(std::string(std::istreambuf_iterator<char>(f),{}));auto&rows=fixture.find("q")->items;Eigen::MatrixXd q(rows.size(),36);for(size_t i=0;i<rows.size();++i)for(int j=0;j<36;++j)q(i,j)=rows[i].items[j].real;
  size_t count=0,different=0;
  for(auto key:{"default","disabled","alternate"}){
   htmr::emr::RunnerOptions o;o.repository_root=root;if(std::string(key)=="disabled"){o.floor=false;o.self_collision=false;}if(std::string(key)=="alternate")o.spheres="fitted_collision_geoms";

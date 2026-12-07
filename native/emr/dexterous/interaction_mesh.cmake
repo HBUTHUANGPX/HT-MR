@@ -20,14 +20,14 @@ if(NOT TARGET htmr-emr-interaction-mesh)
   target_link_libraries(htmr-emr-interaction-mesh PRIVATE "${HTMR_DEXTEROUS_NUMPY_LIBRARY}")
  endif()
  target_compile_options(htmr-emr-interaction-mesh PRIVATE -ffp-contract=off)
- add_executable(htmr-test-interaction-mesh "${CMAKE_CURRENT_LIST_DIR}/test_interaction_mesh.cpp")
+ add_executable(htmr-test-interaction-mesh "${CMAKE_CURRENT_LIST_DIR}/tests/test_interaction_mesh.cpp")
  target_link_libraries(htmr-test-interaction-mesh PRIVATE htmr-emr-interaction-mesh)
  if(HTMR_INTERACTION_REFERENCE)
   add_test(NAME emr.interaction-mesh.reference COMMAND htmr-test-interaction-mesh "${HTMR_INTERACTION_REFERENCE}")
  endif()
 endif()
 if(NOT TARGET htmr-test-interaction-solve)
- add_executable(htmr-test-interaction-solve "${CMAKE_CURRENT_LIST_DIR}/test_interaction_mesh_solver.cpp")
+ add_executable(htmr-test-interaction-solve "${CMAKE_CURRENT_LIST_DIR}/tests/test_interaction_mesh_solver.cpp")
  target_link_libraries(htmr-test-interaction-solve PRIVATE htmr-emr-interaction-mesh)
  if(HTMR_INTERACTION_REFERENCE_DIR)
   if(EXISTS "${HTMR_INTERACTION_REFERENCE_DIR}/geometry-curved.txt")
@@ -37,14 +37,14 @@ if(NOT TARGET htmr-test-interaction-solve)
   foreach(case IN ITEMS far near articulated no-cluster recorded)
    if(EXISTS "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-input.txt" AND EXISTS "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-result.txt")
     add_test(NAME emr.interaction-mesh.${case}.strict COMMAND htmr-test-interaction-solve
-     "${CMAKE_CURRENT_LIST_DIR}/fixtures/sharpa"
+     "${PROJECT_SOURCE_DIR}/tests/fixtures/emr/dexterous/sharpa"
      "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-input.txt"
      "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-result.txt"
      "${CMAKE_CURRENT_BINARY_DIR}/interaction-${case}-actual.txt")
    endif()
    if(EXISTS "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-prep-planes-reference.txt")
     add_test(NAME emr.interaction-mesh.${case}.preprocess.strict COMMAND htmr-test-interaction-solve
-     "${CMAKE_CURRENT_LIST_DIR}/fixtures/sharpa"
+     "${PROJECT_SOURCE_DIR}/tests/fixtures/emr/dexterous/sharpa"
      "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-input.txt"
      "${HTMR_INTERACTION_REFERENCE_DIR}/${case}-prep-planes-reference.txt"
      "${CMAKE_CURRENT_BINARY_DIR}/interaction-${case}-prep-actual.txt" --prepare-only)
@@ -54,7 +54,7 @@ if(NOT TARGET htmr-test-interaction-solve)
 endif()
 
 if(NOT TARGET htmr-test-interaction-feasibility)
- add_executable(htmr-test-interaction-feasibility "${CMAKE_CURRENT_LIST_DIR}/test_interaction_feasibility.cpp")
+ add_executable(htmr-test-interaction-feasibility "${CMAKE_CURRENT_LIST_DIR}/tests/test_interaction_feasibility.cpp")
  target_link_libraries(htmr-test-interaction-feasibility PRIVATE htmr-emr-interaction-mesh)
  if(HTMR_INTERACTION_FEASIBILITY_REFERENCE)
   add_test(NAME emr.interaction-mesh.feasibility.reference COMMAND htmr-test-interaction-feasibility "${HTMR_INTERACTION_FEASIBILITY_REFERENCE}")

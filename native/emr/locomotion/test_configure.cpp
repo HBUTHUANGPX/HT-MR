@@ -1,7 +1,0 @@
-#include "configure.hpp"
-#include "geometry_assets.hpp"
-#include "emr/config/config.hpp"
-#include <fstream>
-#include <sstream>
-#include <stdexcept>
-int main(int argc,char**argv){using namespace htmr::emr;if(argc!=2)return 2;std::filesystem::path root=argv[1];auto read=[](auto p){std::ifstream f(p);std::ostringstream s;s<<f.rdbuf();return umr::parse_json(s.str());};auto robot=read(root/"configs/emr/robots/unitree_g1.json");std::vector<std::string>names;for(auto&[name,v]:robot.find("joint_to_child")->entries)names.push_back(name);auto r=RobotKinematics::from_urdf((root/"native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf").string(),names);auto cfg=load_locomotion_config("locomotion/soma_to_unitree_g1.json",root/"configs/emr");ResolvedEngineGeometry g;bool failed=false;try{configure_engine(r,cfg,robot,60.,g);}catch(const std::invalid_argument&){failed=true;}if(!failed)throw std::runtime_error("unresolved geometry accepted");g.feet_resolved=true;auto s=configure_engine(r,cfg,robot,60.,g,false,false);if(s.tracks.empty()||s.trajectory.dt!=1./60.||s.trajectory.steps!=2||s.regularization.size()!=35||s.trajectory.smooth.accel_weight.size()!=35)throw std::runtime_error("normalized config wiring");auto geometry=resolve_geometry_assets(r,cfg,robot,root/"configs/emr");auto full=configure_engine(r,cfg,robot,60.,geometry);if(full.capsules.size()!=36||full.capsule_pairs.empty()||full.body_points.empty()||full.floor_points.size()!=2)throw std::runtime_error("G1 geometry asset integration");}

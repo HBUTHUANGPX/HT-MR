@@ -52,7 +52,7 @@ if(TARGET umr-kdtree)
   target_link_libraries(umr-test-source-contact-profile PRIVATE umr-kdtree)
   add_test(NAME umr.source_contacts_numpy126_exact_reference
     COMMAND umr-test-source-contact-profile
-      "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/source-contacts/g1-frame1234.npz")
+      "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/fixtures/umr/source-contacts/g1-frame1234.npz")
   set_tests_properties(umr.source_contacts_numpy126_exact_reference PROPERTIES
     ENVIRONMENT "OMP_NUM_THREADS=16;MKL_NUM_THREADS=16;OPENBLAS_NUM_THREADS=16"
     SKIP_RETURN_CODE 77)

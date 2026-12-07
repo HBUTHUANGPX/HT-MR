@@ -16,7 +16,7 @@ if(UMR_SOMA4644_REGRESSION_CASE)
     "-DROOT=${UMR_SOMA4644_REFERENCE_ROOT}"
     "-DBINARY=$<TARGET_FILE:umr-native>"
     "-DOUTPUT=${_soma_output}"
-    "-DPINS=${CMAKE_CURRENT_LIST_DIR}/fixtures/soma4644/provenance.json"
+    "-DPINS=${CMAKE_CURRENT_LIST_DIR}/../../../tests/fixtures/umr/soma4644/provenance.json"
     -P "${CMAKE_CURRENT_LIST_DIR}/run_full_qpos_reference.cmake")
   add_test(NAME umr.soma4644_qpos_exact_reference COMMAND umr-test-full-qpos-reference
     "${UMR_SOMA4644_REGRESSION_CASE}/reference.npz" "${_soma_output}" 4644 36)

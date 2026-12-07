@@ -3,7 +3,7 @@ if(NOT DEFINED CLI OR NOT DEFINED ROOT OR NOT DEFINED OUT OR NOT OUT MATCHES "/e
 endif()
 file(REMOVE_RECURSE "${OUT}")
 execute_process(COMMAND "${CMAKE_COMMAND}" -E env "HTMR_EMR_ROOT=${ROOT}" PJRT_NPROC=32 OMP_NUM_THREADS=16 MKL_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16
-  "${CLI}" --motion "${ROOT}/native/emr/human/fixtures/soma-random.npz" --max-frames 3 --bucket 8 --out-dir "${OUT}"
+  "${CLI}" --motion "${ROOT}/tests/fixtures/emr/human/soma-random.npz" --max-frames 3 --bucket 8 --out-dir "${OUT}"
   RESULT_VARIABLE status OUTPUT_VARIABLE stdout ERROR_VARIABLE stderr)
 if(NOT status EQUAL 0)
   message(FATAL_ERROR "native CLI failed: ${stdout}\n${stderr}")

@@ -10,20 +10,20 @@ foreach(command locomotion compare-dexterous compare_dexterous_runs)
   add_test(NAME emr.eval_${command}_help COMMAND htmr-emr-native eval ${command} --help)
 endforeach()
 add_test(NAME emr.certified_geometry_help COMMAND htmr-emr-native tools check-certified-geometry --help)
-add_executable(htmr-test-emr-eval-locomotion test_locomotion.cpp)
+add_executable(htmr-test-emr-eval-locomotion tests/test_locomotion.cpp)
 target_link_libraries(htmr-test-emr-eval-locomotion PRIVATE htmr-emr-evaluation)
 add_test(NAME emr.eval_locomotion_metrics COMMAND htmr-test-emr-eval-locomotion)
-add_executable(htmr-test-emr-eval-compare test_compare_dexterous.cpp)
+add_executable(htmr-test-emr-eval-compare tests/test_compare_dexterous.cpp)
 target_link_libraries(htmr-test-emr-eval-compare PRIVATE htmr-emr-evaluation)
 target_include_directories(htmr-test-emr-eval-compare PRIVATE ${HTMR_HOI_QHULL_INCLUDE_DIR})
 add_test(NAME emr.eval_compare_dexterous_kernels COMMAND htmr-test-emr-eval-compare
-  ${CMAKE_CURRENT_SOURCE_DIR}/../dexterous/fixtures/selection_hand.urdf
-  ${CMAKE_CURRENT_SOURCE_DIR}/../dexterous/fixtures/hand-metrics/robot.urdf)
-add_executable(htmr-test-emr-certified-geometry test_certified_geometry.cpp)
+  ${PROJECT_SOURCE_DIR}/tests/fixtures/emr/dexterous/selection_hand.urdf
+  ${PROJECT_SOURCE_DIR}/tests/fixtures/emr/dexterous/hand-metrics/robot.urdf)
+add_executable(htmr-test-emr-certified-geometry tests/test_certified_geometry.cpp)
 target_link_libraries(htmr-test-emr-certified-geometry PRIVATE htmr-emr-evaluation)
 add_test(NAME emr.certified_geometry_kernels COMMAND htmr-test-emr-certified-geometry)
 add_test(NAME emr.eval_parity_comparator COMMAND htmr-test-emr-batch2a-parity self-test)
-add_executable(htmr-test-emr-eval-robot-model test_robot_model.cpp)
+add_executable(htmr-test-emr-eval-robot-model tests/test_robot_model.cpp)
 target_link_libraries(htmr-test-emr-eval-robot-model PRIVATE htmr-emr-evaluation)
 set(HTMR_EMR_EVAL_ROBOT_ORACLES "" CACHE STRING "Semicolon-separated original MuJoCo robot trajectory oracle files")
 if(HTMR_EMR_EVAL_ROBOT_ORACLES)
@@ -45,14 +45,14 @@ if(HTMR_HOI_GRAB_INPUT_FIXTURE)
     ENVIRONMENT "OMP_NUM_THREADS=1;MKL_NUM_THREADS=1;OPENBLAS_NUM_THREADS=1")
 endif()
 
-add_executable(htmr-test-emr-hoi-reports test_hoi_reports.cpp)
+add_executable(htmr-test-emr-hoi-reports tests/test_hoi_reports.cpp)
 target_link_libraries(htmr-test-emr-hoi-reports PRIVATE htmr-emr-evaluation)
 add_test(NAME emr.eval_hoi_reports COMMAND htmr-test-emr-hoi-reports ${PROJECT_SOURCE_DIR}/configs/emr/benchmarks/hoi_metrics.json)
 add_test(NAME emr.eval_hoi_cli COMMAND htmr-test-emr-hoi-cli $<TARGET_FILE:htmr-emr-native>)
-add_executable(htmr-test-emr-hoi-io test_hoi_io.cpp)
+add_executable(htmr-test-emr-hoi-io tests/test_hoi_io.cpp)
 target_link_libraries(htmr-test-emr-hoi-io PRIVATE htmr-emr-evaluation htmr-emr-hoi-result)
 add_test(NAME emr.eval_hoi_io COMMAND htmr-test-emr-hoi-io)
-add_executable(htmr-test-emr-hoi-geometry test_hoi_geometry.cpp)
+add_executable(htmr-test-emr-hoi-geometry tests/test_hoi_geometry.cpp)
 target_link_libraries(htmr-test-emr-hoi-geometry PRIVATE htmr-emr-evaluation)
 add_test(NAME emr.eval_hoi_geometry COMMAND htmr-test-emr-hoi-geometry)
 set(HTMR_EMR_HOI_GEOMETRY_ORACLE "" CACHE FILEPATH "Original HOI hull and SDF oracle")
@@ -68,12 +68,12 @@ if(HTMR_EMR_HOI_PARITY_ORACLE_ROOT)
 endif()
 set_tests_properties(emr.eval_hoi_geometry emr.eval_hoi_io emr.eval_hoi_reports
  PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=1;MKL_NUM_THREADS=1;OPENBLAS_NUM_THREADS=1")
-add_executable(htmr-test-emr-hoi-metrics test_hoi_metrics.cpp)
+add_executable(htmr-test-emr-hoi-metrics tests/test_hoi_metrics.cpp)
 target_link_libraries(htmr-test-emr-hoi-metrics PRIVATE htmr-emr-evaluation)
 add_test(NAME emr.eval_hoi_metrics COMMAND htmr-test-emr-hoi-metrics)
 set_tests_properties(emr.eval_hoi_metrics PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=1;MKL_NUM_THREADS=1;OPENBLAS_NUM_THREADS=1")
 
-add_executable(htmr-test-emr-hoi-humoto test_hoi_humoto_input.cpp)
+add_executable(htmr-test-emr-hoi-humoto tests/test_hoi_humoto_input.cpp)
 target_link_libraries(htmr-test-emr-hoi-humoto PRIVATE htmr-emr-evaluation)
 set(HTMR_EMR_HOI_HUMOTO_ORACLES "" CACHE STRING "Semicolon-separated converted HUMOTO input reference oracle files")
 set(_htmr_humoto_oracle_index 0)
@@ -91,12 +91,12 @@ unset(_htmr_humoto_oracle_index)
 # values are external, independently generated and SHA256-verified on import.
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 foreach(_pair IN ITEMS
-    "htmr-test-emr-batch2a-parity|test_batch2a_parity.cpp"
-    "htmr-test-emr-batch2b-parity|test_batch2b_parity.cpp"
-    "htmr-test-emr-hoi-cli|test_hoi_cli.cpp"
-    "htmr-generate-emr-hoi-geometry-oracle|generate_hoi_geometry_oracle.cpp"
-    "htmr-generate-emr-hoi-humoto-input-oracle|generate_hoi_humoto_input_oracle.cpp"
-    "htmr-generate-emr-robot-model-oracle|generate_robot_model_oracle.cpp")
+    "htmr-test-emr-batch2a-parity|tests/test_batch2a_parity.cpp"
+    "htmr-test-emr-batch2b-parity|tests/test_batch2b_parity.cpp"
+    "htmr-test-emr-hoi-cli|tests/test_hoi_cli.cpp"
+    "htmr-generate-emr-hoi-geometry-oracle|tests/generate_hoi_geometry_oracle.cpp"
+    "htmr-generate-emr-hoi-humoto-input-oracle|tests/generate_hoi_humoto_input_oracle.cpp"
+    "htmr-generate-emr-robot-model-oracle|tests/generate_robot_model_oracle.cpp")
   string(REPLACE "|" ";" _parts "${_pair}")
   list(GET _parts 0 _target)
   list(GET _parts 1 _source)
@@ -152,3 +152,14 @@ if(HTMR_EMR_EVAL_FROZEN_ROOT)
   unset(_humoto_mano_models)
   unset(_field)
 endif()
+
+get_property(_htmr_mod_targets DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY BUILDSYSTEM_TARGETS)
+foreach(_htmr_tgt IN LISTS _htmr_mod_targets)
+  get_target_property(_htmr_type ${_htmr_tgt} TYPE)
+  if(_htmr_type STREQUAL "EXECUTABLE")
+    target_include_directories(${_htmr_tgt} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+  endif()
+endforeach()
+unset(_htmr_mod_targets)
+unset(_htmr_tgt)
+unset(_htmr_type)

@@ -217,4 +217,4 @@ add_test(NAME spark.cli_version
   COMMAND spark-native --version)
 add_test(NAME spark.cli_alias_calibrate
   COMMAND spark-native calibrate --repo ${PROJECT_SOURCE_DIR} --target piplus
-          --motion ${PROJECT_SOURCE_DIR}/native/emr/human/fixtures/soma-random.npz --frames 8)
+          --motion ${PROJECT_SOURCE_DIR}/tests/fixtures/emr/human/soma-random.npz --frames 8)

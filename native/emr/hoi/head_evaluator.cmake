@@ -8,7 +8,7 @@ target_include_directories(htmr-emr-hoi-head-evaluator PRIVATE ${HTMR_HOI_HEAD_M
 target_compile_options(htmr-emr-hoi-head-evaluator PRIVATE -ffp-contract=off -fno-fast-math -Wall -Wextra)
 set(HTMR_HOI_HEAD_EVALUATOR_REFERENCE "" CACHE FILEPATH "Original evaluator model oracle")
 if(HTMR_HOI_HEAD_EVALUATOR_REFERENCE)
- add_executable(htmr-test-hoi-head-evaluator ${CMAKE_CURRENT_LIST_DIR}/test_head_evaluator.cpp)
+ add_executable(htmr-test-hoi-head-evaluator ${CMAKE_CURRENT_LIST_DIR}/tests/test_head_evaluator.cpp)
  target_include_directories(htmr-test-hoi-head-evaluator PRIVATE ${HTMR_HOI_HEAD_MUJOCO_ROOT}/include ${HTMR_HOI_JSON_INCLUDE})
  target_link_libraries(htmr-test-hoi-head-evaluator PRIVATE htmr-emr-hoi-head-evaluator htmr-emr-hoi-robot-composition ${HTMR_HOI_HEAD_MUJOCO_LIBRARY})
  add_test(NAME emr.hoi_head_evaluator_exact COMMAND htmr-test-hoi-head-evaluator ${HTMR_HOI_HEAD_EVALUATOR_REFERENCE})

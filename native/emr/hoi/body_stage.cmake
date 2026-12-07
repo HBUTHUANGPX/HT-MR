@@ -19,15 +19,15 @@ endif()
 set(HTMR_HOI_BODY_STAGE_REFERENCE "" CACHE FILEPATH "External unchanged original full BodyStage fixture")
 set(HTMR_HOI_BODY_STAGE_ASSETS "" CACHE PATH "Original composed-robot assets for BodyStage reference")
 if(HTMR_HOI_BODY_STAGE_REFERENCE AND HTMR_HOI_BODY_STAGE_ASSETS)
-  add_executable(htmr-test-hoi-palm-fk-reference ${CMAKE_CURRENT_LIST_DIR}/test_palm_fk_reference.cpp)
+  add_executable(htmr-test-hoi-palm-fk-reference ${CMAKE_CURRENT_LIST_DIR}/tests/test_palm_fk_reference.cpp)
   target_include_directories(htmr-test-hoi-palm-fk-reference PRIVATE "${HTMR_HOI_JSON_INCLUDE}")
   target_link_libraries(htmr-test-hoi-palm-fk-reference PRIVATE htmr-emr-hoi-body-stage)
   add_test(NAME emr.hoi_palm_fk_original_exact
-    COMMAND htmr-test-hoi-palm-fk-reference "${CMAKE_CURRENT_LIST_DIR}/fixtures/palm-fk/original.json"
+    COMMAND htmr-test-hoi-palm-fk-reference "${PROJECT_SOURCE_DIR}/tests/fixtures/emr/hoi/palm-fk/original.json"
       "${PROJECT_SOURCE_DIR}/configs/emr" "${HTMR_HOI_BODY_STAGE_ASSETS}")
   set_tests_properties(emr.hoi_palm_fk_original_exact PROPERTIES
     ENVIRONMENT "OMP_NUM_THREADS=16;MKL_NUM_THREADS=16;OPENBLAS_NUM_THREADS=16")
-  add_executable(htmr-test-emr-hoi-body-stage ${CMAKE_CURRENT_LIST_DIR}/test_body_stage_reference.cpp)
+  add_executable(htmr-test-emr-hoi-body-stage ${CMAKE_CURRENT_LIST_DIR}/tests/test_body_stage_reference.cpp)
   target_include_directories(htmr-test-emr-hoi-body-stage PRIVATE "${HTMR_HOI_JSON_INCLUDE}")
   target_link_libraries(htmr-test-emr-hoi-body-stage PRIVATE htmr-emr-hoi-body-stage)
   add_test(NAME emr.hoi_body_stage_original_exact_reference COMMAND htmr-test-emr-hoi-body-stage "${HTMR_HOI_BODY_STAGE_REFERENCE}" "${CMAKE_CURRENT_LIST_DIR}/../../../configs/emr" "${HTMR_HOI_BODY_STAGE_ASSETS}")

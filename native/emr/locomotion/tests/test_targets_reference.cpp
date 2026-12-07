@@ -14,9 +14,9 @@ int main(int argc,char**argv){
  const auto robot=umr::parse_json(std::string(std::istreambuf_iterator<char>(config_file),{}));
  std::vector<std::string> names;
  for(const auto&[name,value]:robot.find("joint_to_child")->entries)names.push_back(name);
- const auto r=RobotKinematics::from_urdf((root/"native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf").string(),names);
+ const auto r=RobotKinematics::from_urdf((root/"tests/fixtures/emr/kinematics/g1_29dof_rev_1_0.urdf").string(),names);
  const auto config=load_locomotion_config("locomotion/soma_to_unitree_g1.json",root/"configs/emr");
- const auto motion=load_prepared_soma_npz(root/"native/emr/human/fixtures/soma-random.npz");
+ const auto motion=load_prepared_soma_npz(root/"tests/fixtures/emr/human/soma-random.npz");
  const auto geometry=resolve_geometry_assets(r,config,robot,root/"configs/emr");
  const auto settings=configure_engine(r,config,robot,motion.fps,geometry);
  auto options=configure_human_frames(motion,r,config,robot,settings);
@@ -25,7 +25,7 @@ int main(int argc,char**argv){
  if(!compiled)options.prepared.target_context=TargetContext::StandaloneVmapLinux;
 #endif
  const auto frames=frames_from_human(motion,options);
- std::ifstream expected(argc>=3?std::filesystem::path(argv[2]):root/"native/emr/tests/fixtures/targets-expected.bin",std::ios::binary);
+ std::ifstream expected(argc>=3?std::filesystem::path(argv[2]):root/"tests/fixtures/emr/core/targets-expected.bin",std::ios::binary);
  std::size_t count=0;
  auto check=[&](double actual){double value;expected.read(reinterpret_cast<char*>(&value),sizeof(value));
   if(!expected||std::memcmp(&actual,&value,sizeof(value)))throw std::runtime_error("target reference mismatch at double "+std::to_string(count));

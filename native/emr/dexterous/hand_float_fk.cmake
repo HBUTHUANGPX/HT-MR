@@ -9,7 +9,7 @@ set(HTMR_HAND_FLOAT_FK_REFERENCE "" CACHE PATH "Original float32 RobotHand capsu
 set(HTMR_HAND_FLOAT_FK_GEOMETRY "" CACHE FILEPATH "Source hand geometry table")
 set(HTMR_HAND_FLOAT_FK_URDF "" CACHE FILEPATH "Source hand URDF")
 if(HTMR_HAND_FLOAT_FK_REFERENCE)
-  add_executable(htmr-test-hand-float-fk ${CMAKE_CURRENT_LIST_DIR}/test_hand_float_fk.cpp)
+  add_executable(htmr-test-hand-float-fk ${CMAKE_CURRENT_LIST_DIR}/tests/test_hand_float_fk.cpp)
   target_link_libraries(htmr-test-hand-float-fk PRIVATE htmr-emr-hand-float-fk umr-body-model)
   add_test(NAME emr.hand_float_fk_16_exact COMMAND htmr-test-hand-float-fk
     ${HTMR_HAND_FLOAT_FK_GEOMETRY} ${HTMR_HAND_FLOAT_FK_URDF} ${HTMR_HAND_FLOAT_FK_REFERENCE})

@@ -1,4 +1,4 @@
-#include "emr/hoi/cli_test_support.hpp"
+#include "emr/hoi/tests/cli_test_support.hpp"
 namespace fs = std::filesystem;
 using namespace htmr::emr::cli_test;
 int main(int argc,char** argv){try{

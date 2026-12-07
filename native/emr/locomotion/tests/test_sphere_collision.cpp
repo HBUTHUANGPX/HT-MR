@@ -34,12 +34,23 @@ struct DifferenceStats {
 };
 int main(int argc,char**argv){try{
  if(argc<2||argc>4)return 2;bool exact=false,compiled=false;for(int i=2;i<argc;++i){std::string arg=argv[i];if(arg=="--exact")exact=true;else if(arg=="--compiled")compiled=true;else return 2;}std::filesystem::path root=argv[1];
- std::ifstream f(root/"native/emr/locomotion/fixtures/sphere-collision-oracle.json");require(bool(f),"missing original oracle fixture");auto fixture=umr::parse_json(std::string(std::istreambuf_iterator<char>(f),{}));
- V compiled_fixture;if(compiled){std::ifstream cf(root/"native/emr/locomotion/fixtures/sphere-collision-compiled-rows.json");require(bool(cf),"missing original compiled rows fixture");compiled_fixture=umr::parse_json(std::string(std::istreambuf_iterator<char>(cf),{}));}
+ std::ifstream f(root/"tests/fixtures/emr/locomotion/sphere-collision-oracle.json");require(bool(f),"missing original oracle fixture");auto fixture=umr::parse_json(std::string(std::istreambuf_iterator<char>(f),{}));
+ V compiled_fixture;if(compiled){std::ifstream cf(root/"tests/fixtures/emr/locomotion/sphere-collision-compiled-rows.json");require(bool(cf),"missing original compiled rows fixture");compiled_fixture=umr::parse_json(std::string(std::istreambuf_iterator<char>(cf),{}));}
  int cases=0;double max_error=0.;bool tolerance_failed=false;DifferenceStats total;std::map<std::string,DifferenceStats> fields;V reports=V::array();
  for(const auto&model:at(fixture,"models").items){
-  const auto&robot=at(model,"robot");std::vector<std::string>order;for(const auto&[n,v]:at(robot,"joint_to_child").entries)order.push_back(n);
-  auto r=RobotKinematics::from_urdf((root/"native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf").string(),order);
+  auto robot=at(model,"robot");
+  auto rewrite_paths=[](auto&self,V&node)->void{
+   if(node.kind==V::Kind::String){
+    const std::string old_sub="../../native/emr/locomotion/fixtures/";
+    if(auto pos=node.text.find(old_sub);pos!=std::string::npos)node.text.replace(pos,old_sub.size(),"../../tests/fixtures/emr/locomotion/");
+   }else{
+    for(auto&item:node.items)self(self,item);
+    for(auto&[k,val]:node.entries)self(self,val);
+   }
+  };
+  rewrite_paths(rewrite_paths,robot);
+  std::vector<std::string>order;for(const auto&[n,v]:at(robot,"joint_to_child").entries)order.push_back(n);
+  auto r=RobotKinematics::from_urdf((root/"tests/fixtures/emr/kinematics/g1_29dof_rev_1_0.urdf").string(),order);
   for(const auto&test:at(model,"cases").items){
    const std::string label=at(model,"name").text+"/"+at(test,"mode").text+"/case="+std::to_string(cases);DifferenceStats stats;
    const auto& expected=compiled?at(compiled_fixture,"cases").items.at(cases):test;if(compiled)require(at(expected,"case").text==label,"compiled fixture case identity");
@@ -90,7 +101,7 @@ int main(int argc,char**argv){try{
   require(cases==static_cast<int>(at(compiled_fixture,"cases").items.size()),"compiled fixture case count");
   const V*model=nullptr;for(const auto&m:at(fixture,"models").items)if(at(m,"name").text=="g1")model=&m;require(model,"missing G1 fixture model");
   const auto&robot=at(*model,"robot");std::vector<std::string>order;for(const auto&[name,v]:at(robot,"joint_to_child").entries)order.push_back(name);
-  auto r=RobotKinematics::from_urdf((root/"native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf").string(),order);
+  auto r=RobotKinematics::from_urdf((root/"tests/fixtures/emr/kinematics/g1_29dof_rev_1_0.urdf").string(),order);
   for(const auto&expected:at(compiled_fixture,"full_qp_cases").items){
    const auto label=at(expected,"case").text;const bool links=at(expected,"mode").text=="links";DifferenceStats stats;
    auto cfg=load_locomotion_config("locomotion/soma_to_unitree_g1.json",root/"configs/emr");cfg.find("self_collision")->set("selection",at(expected,"mode"));cfg.find("self_collision")->set("zero_pose_clearance",V::logical(links));
