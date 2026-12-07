@@ -1,0 +1,433 @@
+<?xml version="1.0"?>
+<!-- Generated from piplus_40v_260908_no_hyperextension.xml by native/emr/piplus/export_urdf.cpp.
+     Floating base is provided by EMR; base height 0.385 belongs in config.
+     Velocity 14.9 rad/s is an explicit retargeting policy, not a manufacturer rating. -->
+<robot name="piplus_40v_0908">
+  <link name="base_link">
+    <inertial><origin xyz="-0.00056268 -1.51e-06 -0.0400787" rpy="0 0 0"/><mass value="1.08902"/><inertia ixx="0.001493151126171111" ixy="-2.6699565398695719e-06" ixz="1.6909778282103657e-05" iyy="0.0008447104852497368" iyz="-5.0902228761349234e-06" izz="0.0013991723885791528"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/base_link.STL" scale="1 1 1"/></geometry><material name="base_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="base_link_1"><origin xyz="0.035000000000000003 0 -0.040000000000000001" rpy="0 -0 0"/><geometry><box size="0.01 0.050000000000000003 0.040000000000000001"/></geometry></collision>
+    <collision name="base_link_2"><origin xyz="0 0 -0.050000000000000003" rpy="0 -0 0"/><geometry><box size="0.02 0.0911 0.059999999999999998"/></geometry></collision>
+    <collision name="base_link_3"><origin xyz="-0.034000000000000002 0 -0.040000000000000001" rpy="0 -0 0"/><geometry><box size="0.01 0.050000000000000003 0.040000000000000001"/></geometry></collision>
+    <collision name="base_link_4"><origin xyz="0.02 0 -0.050999999999999997" rpy="0 -0 0"/><geometry><box size="0.02 0.089999999999999997 0.050000000000000003"/></geometry></collision>
+    <collision name="base_link_5"><origin xyz="-0.019 0 -0.050999999999999997" rpy="0 -0 0"/><geometry><box size="0.019 0.089999999999999997 0.050000000000000003"/></geometry></collision>
+  </link>
+  <joint name="torso_link_fixed_joint" type="fixed">
+    <parent link="base_link"/><child link="torso_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="torso_link">
+    <inertial><origin xyz="0 0 0.0710379" rpy="0 0 0"/><mass value="4.54426"/><inertia ixx="0.033323199999999997" ixy="0" ixz="0" iyy="0.031314099999999997" iyz="0" izz="0.021585500000000001"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/torso_link.STL" scale="1 1 1"/></geometry><material name="torso_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="torso_link_1"><origin xyz="-0.0050000000000000001 0 0.089999999999999997" rpy="0 -0 0"/><geometry><box size="0.19800000000000001 0.10000000000000001 0.13"/></geometry></collision>
+    <collision name="torso_link_2"><origin xyz="0 0.072499999999999995 0.089999999999999997" rpy="0 -0 0"/><geometry><box size="0.080000000000000002 0.050000000000000003 0.13"/></geometry></collision>
+    <collision name="torso_link_3"><origin xyz="0 -0.072499999999999995 0.089999999999999997" rpy="0 -0 0"/><geometry><box size="0.080000000000000002 0.050000000000000003 0.13"/></geometry></collision>
+    <collision name="torso_link_4_cylinder"><origin xyz="-0.098000000000000004 0 0.188" rpy="1.5700001242847266 -0 0"/><geometry><cylinder radius="0.017999999999999999" length="0.040000000000000001"/></geometry></collision>
+    <collision name="torso_link_4_minus"><origin xyz="-0.098000000000000004 0.019999993660615965 0.18798407595147909" rpy="1.5700001242847266 -0 0"/><geometry><sphere radius="0.017999999999999999"/></geometry></collision>
+    <collision name="torso_link_4_plus"><origin xyz="-0.098000000000000004 -0.019999993660615965 0.18801592404852091" rpy="1.5700001242847266 -0 0"/><geometry><sphere radius="0.017999999999999999"/></geometry></collision>
+    <collision name="torso_link_5_cylinder"><origin xyz="0.055 0.062 0.065000000000000002" rpy="-0.094999928289666941 0 0"/><geometry><cylinder radius="0.025000000000000001" length="0.070000000000000007"/></geometry></collision>
+    <collision name="torso_link_5_minus"><origin xyz="0.055 0.058680001596334921 0.030157818515488134" rpy="-0.094999928289666941 0 0"/><geometry><sphere radius="0.025000000000000001"/></geometry></collision>
+    <collision name="torso_link_5_plus"><origin xyz="0.055 0.065319998403665078 0.099842181484511877" rpy="-0.094999928289666941 0 0"/><geometry><sphere radius="0.025000000000000001"/></geometry></collision>
+    <collision name="torso_link_6_cylinder"><origin xyz="0.055 -0.062 0.065000000000000002" rpy="0.094999928289666941 -0 0"/><geometry><cylinder radius="0.025000000000000001" length="0.070000000000000007"/></geometry></collision>
+    <collision name="torso_link_6_minus"><origin xyz="0.055 -0.058680001596334921 0.030157818515488134" rpy="0.094999928289666941 -0 0"/><geometry><sphere radius="0.025000000000000001"/></geometry></collision>
+    <collision name="torso_link_6_plus"><origin xyz="0.055 -0.065319998403665078 0.099842181484511877" rpy="0.094999928289666941 -0 0"/><geometry><sphere radius="0.025000000000000001"/></geometry></collision>
+  </link>
+  <joint name="r_shoulder_pitch_joint" type="revolute">
+    <parent link="torso_link"/><child link="r_shoulder_pitch_link"/>
+    <origin xyz="0 -0.1084 0.117" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-4.1799999999999997" upper="1.04" effort="10" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_shoulder_pitch_link">
+    <inertial><origin xyz="0.00113579 -0.0175416 0.00021416" rpy="0 0 0"/><mass value="0.200908"/><inertia ixx="0.00010128979329467233" ixy="-7.8300263127723866e-06" ixz="2.6984913940180649e-07" iyy="0.00018650015634598253" iyz="-1.0400191364108757e-06" izz="0.00021623005035934517"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_shoulder_pitch_link.STL" scale="1 1 1"/></geometry><material name="r_shoulder_pitch_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+  </link>
+  <joint name="r_shoulder_roll_joint" type="revolute">
+    <parent link="r_shoulder_pitch_link"/><child link="r_shoulder_roll_link"/>
+    <origin xyz="0 -0.038 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="-3.0920000000000001" upper="0.090999999999999998" effort="10" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_shoulder_roll_link">
+    <inertial><origin xyz="-0.00127795 -0.00018558 -0.00371445" rpy="0 0 0"/><mass value="0.354915"/><inertia ixx="0.00018378996296673105" ixy="1.7000508605780924e-07" ixz="1.6600371281809154e-06" iyy="0.00019593028828325654" iyz="-1.3100454367534784e-06" izz="0.0001740897487500124"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_shoulder_roll_link.STL" scale="1 1 1"/></geometry><material name="r_shoulder_roll_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+  </link>
+  <joint name="r_upper_arm_joint" type="revolute">
+    <parent link="r_shoulder_roll_link"/><child link="r_upper_arm_link"/>
+    <origin xyz="0 0 -0.0724" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-2.1600000000000001" upper="2.1600000000000001" effort="10" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_upper_arm_link">
+    <inertial><origin xyz="-0.00011614 0.00062446 0.00362573" rpy="0 0 0"/><mass value="0.452217"/><inertia ixx="0.00044495990015773116" ixy="-1.7799947154848513e-06" ixz="-1.6501129763668887e-06" iyy="0.00034184034340934306" iyz="-7.0000685642877269e-07" izz="0.00029069975643292574"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_upper_arm_link.STL" scale="1 1 1"/></geometry><material name="r_upper_arm_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="r_upper_arm_link_1_cylinder"><origin xyz="0 0 0.040000000000000001" rpy="0 -0 0"/><geometry><cylinder radius="0.035000000000000003" length="0.059999999999999998"/></geometry></collision>
+    <collision name="r_upper_arm_link_1_minus"><origin xyz="0 0 0.010000000000000002" rpy="0 -0 0"/><geometry><sphere radius="0.035000000000000003"/></geometry></collision>
+    <collision name="r_upper_arm_link_1_plus"><origin xyz="0 0 0.070000000000000007" rpy="0 -0 0"/><geometry><sphere radius="0.035000000000000003"/></geometry></collision>
+    <collision name="r_upper_arm_link_2_cylinder"><origin xyz="0 0 -0.017999999999999999" rpy="0 -0 0"/><geometry><cylinder radius="0.041000000000000002" length="0.02"/></geometry></collision>
+    <collision name="r_upper_arm_link_2_minus"><origin xyz="0 0 -0.027999999999999997" rpy="0 -0 0"/><geometry><sphere radius="0.041000000000000002"/></geometry></collision>
+    <collision name="r_upper_arm_link_2_plus"><origin xyz="0 0 -0.0079999999999999984" rpy="0 -0 0"/><geometry><sphere radius="0.041000000000000002"/></geometry></collision>
+  </link>
+  <joint name="r_elbow_joint" type="revolute">
+    <parent link="r_upper_arm_link"/><child link="r_elbow_link"/>
+    <origin xyz="0 0 -0.038" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-1.7450000000000001" upper="0" effort="10" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_elbow_link">
+    <inertial><origin xyz="2.953e-05 -0.00130322 -0.00200304" rpy="0 0 0"/><mass value="0.326039"/><inertia ixx="0.00016113966165126096" ixy="3.9996909727043688e-08" ixz="-4.6997915755270037e-07" iyy="0.00014522015134593353" iyz="-1.690011290792966e-06" izz="0.00014929018700280558"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_elbow_link.STL" scale="1 1 1"/></geometry><material name="r_elbow_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+  </link>
+  <joint name="r_wrist_link_fixed_joint" type="fixed">
+    <parent link="r_elbow_link"/><child link="r_wrist_link"/>
+    <origin xyz="0 0 -0.029" rpy="0 0 0"/>
+  </joint>
+  <link name="r_wrist_link">
+    <inertial><origin xyz="1.939e-05 -3.08e-06 -0.0494959" rpy="0 0 0"/><mass value="0.149923"/><inertia ixx="0.0002498097382836885" ixy="-4.5032275081768283e-07" ixz="1.2999967352304854e-07" iyy="0.00025042017671606187" iyz="-2.0000347725245616e-08" izz="4.6429985000249292e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_wrist_link.STL" scale="1 1 1"/></geometry><material name="r_wrist_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="r_wrist_link_1"><origin xyz="0 0 -0.097000000000000003" rpy="0 -0 0"/><geometry><sphere radius="0.0298"/></geometry></collision>
+    <collision name="r_wrist_link_2_cylinder"><origin xyz="0 0 -0.050000000000000003" rpy="0 -0 0"/><geometry><cylinder radius="0.02" length="0.050000000000000003"/></geometry></collision>
+    <collision name="r_wrist_link_2_minus"><origin xyz="0 0 -0.075000000000000011" rpy="0 -0 0"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision name="r_wrist_link_2_plus"><origin xyz="0 0 -0.025000000000000001" rpy="0 -0 0"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision name="r_wrist_link_3"><origin xyz="0 0 -0.025000000000000001" rpy="0 -0 0"/><geometry><sphere radius="0.0298"/></geometry></collision>
+  </link>
+  <joint name="r_hand_center_link_fixed_joint" type="fixed">
+    <parent link="r_wrist_link"/><child link="r_hand_center_link"/>
+    <origin xyz="0 0 -0.097" rpy="0 0 0"/>
+  </joint>
+  <link name="r_hand_center_link">
+  </link>
+  <joint name="l_shoulder_pitch_joint" type="revolute">
+    <parent link="torso_link"/><child link="l_shoulder_pitch_link"/>
+    <origin xyz="0 0.1084 0.117" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-4.1799999999999997" upper="1.04" effort="10" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_shoulder_pitch_link">
+    <inertial><origin xyz="0.00113579 0.0175416 0.00021416" rpy="0 0 0"/><mass value="0.200908"/><inertia ixx="0.00010128979329467233" ixy="7.8300263127723866e-06" ixz="2.6984913940180649e-07" iyy="0.00018650015634598253" iyz="1.0400191364108757e-06" izz="0.00021623005035934517"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_shoulder_pitch_link.STL" scale="1 1 1"/></geometry><material name="l_shoulder_pitch_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+  </link>
+  <joint name="l_shoulder_roll_joint" type="revolute">
+    <parent link="l_shoulder_pitch_link"/><child link="l_shoulder_roll_link"/>
+    <origin xyz="0 0.038 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="-0.090999999999999998" upper="3.0920000000000001" effort="10" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_shoulder_roll_link">
+    <inertial><origin xyz="-0.00127795 0.00018558 -0.00371445" rpy="0 0 0"/><mass value="0.354915"/><inertia ixx="0.00018378996296673105" ixy="-1.7000508605780924e-07" ixz="1.6600371281809154e-06" iyy="0.00019593028828325654" iyz="1.3100454367534784e-06" izz="0.0001740897487500124"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_shoulder_roll_link.STL" scale="1 1 1"/></geometry><material name="l_shoulder_roll_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+  </link>
+  <joint name="l_upper_arm_joint" type="revolute">
+    <parent link="l_shoulder_roll_link"/><child link="l_upper_arm_link"/>
+    <origin xyz="0 0 -0.0724" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-2.1600000000000001" upper="2.1600000000000001" effort="10" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_upper_arm_link">
+    <inertial><origin xyz="-0.00011614 -0.00062446 0.00362573" rpy="0 0 0"/><mass value="0.452217"/><inertia ixx="0.00044495990015773116" ixy="1.7799947154848513e-06" ixz="-1.6501129763668887e-06" iyy="0.00034184034340934306" iyz="7.0000685642877269e-07" izz="0.00029069975643292574"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_upper_arm_link.STL" scale="1 1 1"/></geometry><material name="l_upper_arm_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="l_upper_arm_link_1_cylinder"><origin xyz="0 0 0.040000000000000001" rpy="0 -0 0"/><geometry><cylinder radius="0.035000000000000003" length="0.059999999999999998"/></geometry></collision>
+    <collision name="l_upper_arm_link_1_minus"><origin xyz="0 0 0.010000000000000002" rpy="0 -0 0"/><geometry><sphere radius="0.035000000000000003"/></geometry></collision>
+    <collision name="l_upper_arm_link_1_plus"><origin xyz="0 0 0.070000000000000007" rpy="0 -0 0"/><geometry><sphere radius="0.035000000000000003"/></geometry></collision>
+    <collision name="l_upper_arm_link_2_cylinder"><origin xyz="0 0 -0.017999999999999999" rpy="0 -0 0"/><geometry><cylinder radius="0.041000000000000002" length="0.02"/></geometry></collision>
+    <collision name="l_upper_arm_link_2_minus"><origin xyz="0 0 -0.027999999999999997" rpy="0 -0 0"/><geometry><sphere radius="0.041000000000000002"/></geometry></collision>
+    <collision name="l_upper_arm_link_2_plus"><origin xyz="0 0 -0.0079999999999999984" rpy="0 -0 0"/><geometry><sphere radius="0.041000000000000002"/></geometry></collision>
+  </link>
+  <joint name="l_elbow_joint" type="revolute">
+    <parent link="l_upper_arm_link"/><child link="l_elbow_link"/>
+    <origin xyz="0 0 -0.038" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-1.7450000000000001" upper="0" effort="10" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_elbow_link">
+    <inertial><origin xyz="2.953e-05 0.00130322 -0.00200304" rpy="0 0 0"/><mass value="0.326039"/><inertia ixx="0.00016113966165126096" ixy="-3.9996909727044535e-08" ixz="-4.6997915755270048e-07" iyy="0.0001452201513459335" iyz="1.690011290792966e-06" izz="0.00014929018700280555"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_elbow_link.STL" scale="1 1 1"/></geometry><material name="l_elbow_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+  </link>
+  <joint name="l_wrist_link_fixed_joint" type="fixed">
+    <parent link="l_elbow_link"/><child link="l_wrist_link"/>
+    <origin xyz="0 0 -0.029" rpy="0 0 0"/>
+  </joint>
+  <link name="l_wrist_link">
+    <inertial><origin xyz="1.939e-05 3.08e-06 -0.0494959" rpy="0 0 0"/><mass value="0.149923"/><inertia ixx="0.00024980973828368861" ixy="4.5032275081766927e-07" ixz="1.2999967352304857e-07" iyy="0.00025042017671606198" iyz="2.0000347725245549e-08" izz="4.6429985000249292e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_wrist_link.STL" scale="1 1 1"/></geometry><material name="l_wrist_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="l_wrist_link_1"><origin xyz="0 0 -0.097000000000000003" rpy="0 -0 0"/><geometry><sphere radius="0.0298"/></geometry></collision>
+    <collision name="l_wrist_link_2_cylinder"><origin xyz="0 0 -0.050000000000000003" rpy="0 -0 0"/><geometry><cylinder radius="0.02" length="0.050000000000000003"/></geometry></collision>
+    <collision name="l_wrist_link_2_minus"><origin xyz="0 0 -0.075000000000000011" rpy="0 -0 0"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision name="l_wrist_link_2_plus"><origin xyz="0 0 -0.025000000000000001" rpy="0 -0 0"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision name="l_wrist_link_3"><origin xyz="0 0 -0.025000000000000001" rpy="0 -0 0"/><geometry><sphere radius="0.0298"/></geometry></collision>
+  </link>
+  <joint name="l_hand_center_link_fixed_joint" type="fixed">
+    <parent link="l_wrist_link"/><child link="l_hand_center_link"/>
+    <origin xyz="0 0 -0.097" rpy="0 0 0"/>
+  </joint>
+  <link name="l_hand_center_link">
+  </link>
+  <joint name="head_yaw_joint" type="revolute">
+    <parent link="torso_link"/><child link="head_yaw_link"/>
+    <origin xyz="0 -0.00025 0.1981" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-1.5708" upper="1.5708" effort="3.7000000000000002" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="head_yaw_link">
+    <inertial><origin xyz="0 0 0.0190006" rpy="0 0 0"/><mass value="0.270382"/><inertia ixx="0.000150455" ixy="0" ixz="0" iyy="0.000150455" iyz="0" izz="0.00011632"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/head_yaw_link.STL" scale="1 1 1"/></geometry><material name="head_yaw_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="head_yaw_link_1"><origin xyz="0 0 0.0195" rpy="0 -0 0"/><geometry><box size="0.035000000000000003 0.040000000000000001 0.035000000000000003"/></geometry></collision>
+  </link>
+  <joint name="head_pitch_joint" type="revolute">
+    <parent link="head_yaw_link"/><child link="head_pitch_link"/>
+    <origin xyz="0 0 0.0275" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-1.05" upper="0.99399999999999999" effort="3.7000000000000002" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="head_pitch_link">
+    <inertial><origin xyz="0.0111337 4.629e-05 0.0620516" rpy="0 0 0"/><mass value="0.622507"/><inertia ixx="0.001664033250875872" ixy="8.2798877538071352e-06" ixz="-9.5757671044009542e-05" iyy="0.0011828201942563673" iyz="1.6830896381984914e-05" izz="0.0019467765548677614"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/head_pitch_link.STL" scale="1 1 1"/></geometry><material name="head_pitch_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="head_pitch_link_1"><origin xyz="0.0089999999999999993 0 0.059999999999999998" rpy="0 -0 0"/><geometry><box size="0.125 0.14999999999999999 0.044999999999999998"/></geometry></collision>
+    <collision name="head_pitch_link_2"><origin xyz="0.032500000000000001 0 0.091999999999999998" rpy="0 -0 0"/><geometry><box size="0.089999999999999997 0.1825 0.02"/></geometry></collision>
+    <collision name="head_pitch_link_3"><origin xyz="-0.014 0 0.078" rpy="0 -0 0"/><geometry><box size="0.10000000000000001 0.10000000000000001 0.01"/></geometry></collision>
+  </link>
+  <joint name="camera_link_fixed_joint" type="fixed">
+    <parent link="head_pitch_link"/><child link="camera_link"/>
+    <origin xyz="0.047642 0.031484 0.071792" rpy="0 0 0"/>
+  </joint>
+  <link name="camera_link">
+    <inertial><origin xyz="0.00195789 -0.0242456 7.52e-06" rpy="0 0 0"/><mass value="0.06"/><inertia ixx="7.8520013908298924e-05" ixy="1.0600005598782627e-06" ixz="0" iyy="5.9799960917010839e-06" iyz="0" izz="7.8410000000000003e-05"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/camera_link.STL" scale="1 1 1"/></geometry><material name="camera_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+  </link>
+  <joint name="r_hip_pitch_joint" type="revolute">
+    <parent link="base_link"/><child link="r_hip_pitch_link"/>
+    <origin xyz="0 -0.0474 -0.0435" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-1.6000000000000001" upper="1.6000000000000001" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_hip_pitch_link">
+    <inertial><origin xyz="0.00028637 -0.0322289 -6.59e-06" rpy="0 0 0"/><mass value="0.494398"/><inertia ixx="0.00030714971005338441" ixy="1.6100205997994133e-06" ixz="6.4998600334139861e-07" iyy="0.00029954963771830153" iyz="-7.900173793861764e-07" izz="0.00031360965222831423"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_hip_pitch_link.STL" scale="1 1 1"/></geometry><material name="r_hip_pitch_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="r_hip_pitch_link_1_cylinder"><origin xyz="0 -0.034000000000000002 0.00050000000000000001" rpy="0 1.5700001242847266 0"/><geometry><cylinder radius="0.035499999999999997" length="0.017999999999999999"/></geometry></collision>
+    <collision name="r_hip_pitch_link_1_minus"><origin xyz="-0.0089999971472771827 -0.034000000000000002 0.00049283417816558357" rpy="0 1.5700001242847266 0"/><geometry><sphere radius="0.035499999999999997"/></geometry></collision>
+    <collision name="r_hip_pitch_link_1_plus"><origin xyz="0.0089999971472771827 -0.034000000000000002 0.00050716582183441645" rpy="0 1.5700001242847266 0"/><geometry><sphere radius="0.035499999999999997"/></geometry></collision>
+  </link>
+  <joint name="r_hip_roll_joint" type="revolute">
+    <parent link="r_hip_pitch_link"/><child link="r_hip_roll_link"/>
+    <origin xyz="0 -0.0341 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="-2.3599999999999999" upper="0.19" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_hip_roll_link">
+    <inertial><origin xyz="0.00077706 -0.00028159 -0.0541482" rpy="0 0 0"/><mass value="0.574061"/><inertia ixx="0.0006610704226386934" ixy="-1.0199603131279921e-06" ixz="-3.847998960783682e-05" iyy="0.00079705009788515885" iyz="2.3800956500709686e-06" izz="0.00046616047947614804"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_hip_roll_link.STL" scale="1 1 1"/></geometry><material name="r_hip_roll_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="r_hip_roll_link_1"><origin xyz="0 -0.002 -0.048000000000000001" rpy="0 -0 0"/><geometry><box size="0.059999999999999998 0.059999999999999998 0.02"/></geometry></collision>
+  </link>
+  <joint name="r_thigh_joint" type="revolute">
+    <parent link="r_hip_roll_link"/><child link="r_thigh_link"/>
+    <origin xyz="-0.00035 0 -0.0924" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-2.8799999999999999" upper="2.8799999999999999" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_thigh_link">
+    <inertial><origin xyz="-0.00013038 0.00199098 -0.022861" rpy="0 0 0"/><mass value="0.272491"/><inertia ixx="0.00032971043126706436" ixy="4.9999354063628982e-07" ixz="1.1100139759728156e-06" iyy="0.00020532969518234319" iyz="-6.4200272823741167e-06" izz="0.00029330987355059249"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_thigh_link.STL" scale="1 1 1"/></geometry><material name="r_thigh_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="r_thigh_link_1_cylinder"><origin xyz="0 0 -0.017000000000000001" rpy="0 -0 0"/><geometry><cylinder radius="0.043999999999999997" length="0.055"/></geometry></collision>
+    <collision name="r_thigh_link_1_minus"><origin xyz="0 0 -0.044499999999999998" rpy="0 -0 0"/><geometry><sphere radius="0.043999999999999997"/></geometry></collision>
+    <collision name="r_thigh_link_1_plus"><origin xyz="0 0 0.010499999999999999" rpy="0 -0 0"/><geometry><sphere radius="0.043999999999999997"/></geometry></collision>
+  </link>
+  <joint name="r_calf_joint" type="revolute">
+    <parent link="r_thigh_link"/><child link="r_calf_link"/>
+    <origin xyz="0 0 -0.05" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="0" upper="2.1800000000000002" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_calf_link">
+    <inertial><origin xyz="1.325e-05 -0.0023461 -0.0653976" rpy="0 0 0"/><mass value="0.910644"/><inertia ixx="0.0044461654394709355" ixy="-3.9971401967950037e-08" ixz="4.1899947979902834e-06" iyy="0.0044301049746782294" iyz="-7.7500609729691141e-06" izz="0.00047073958585083482"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_calf_link.STL" scale="1 1 1"/></geometry><material name="r_calf_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="r_calf_link_1"><origin xyz="0 0 -0.070000000000000007" rpy="0 -0 0"/><geometry><box size="0.01 0.02 0.055"/></geometry></collision>
+  </link>
+  <joint name="r_ankle_pitch_joint" type="revolute">
+    <parent link="r_calf_link"/><child link="r_ankle_pitch_link"/>
+    <origin xyz="0 0 -0.14" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.92500000000000004" upper="0.97699999999999998" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_ankle_pitch_link">
+    <inertial><origin xyz="0.00674712 -0.00043184 -0.00019202" rpy="0 0 0"/><mass value="0.190273"/><inertia ixx="0.00013412970165837125" ixy="-5.5000330599451658e-07" ixz="1.9201172844984959e-06" iyy="0.00024475021967456387" iyz="-5.9998161949426861e-07" izz="0.00033867007866706484"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_ankle_pitch_link.STL" scale="1 1 1"/></geometry><material name="r_ankle_pitch_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="r_ankle_pitch_link_1"><origin xyz="0.0035000000000000001 0 0" rpy="0 -0 0"/><geometry><box size="0.070000000000000007 0.070000000000000007 0.042000000000000003"/></geometry></collision>
+  </link>
+  <joint name="r_ankle_roll_joint" type="revolute">
+    <parent link="r_ankle_pitch_link"/><child link="r_ankle_roll_link"/>
+    <origin xyz="0.051 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="-0.78500000000000003" upper="0.78500000000000003" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="r_ankle_roll_link">
+    <inertial><origin xyz="0.00447437 -7.632e-05 -0.0143535" rpy="0 0 0"/><mass value="0.712427"/><inertia ixx="0.00065053088349528829" ixy="8.0015588772214127e-07" ixz="-0.00029151079601548024" iyy="0.0017540666699281989" iyz="2.3099462091637737e-06" izz="0.0015426214465765128"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/r_ankle_roll_link.STL" scale="1 1 1"/></geometry><material name="r_ankle_roll_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="r_ankle_roll_link_1"><origin xyz="0.028000000000000001 0 0" rpy="0 -0 0"/><geometry><box size="0.059999999999999998 0.059999999999999998 0.042000000000000003"/></geometry></collision>
+    <collision name="r_ankle_roll_link_2_cylinder"><origin xyz="-0.017000000000000001 -0.025000000000000001 -0.040000000000000001" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><cylinder radius="0.01" length="0.13"/></geometry></collision>
+    <collision name="r_ankle_roll_link_2_minus"><origin xyz="-0.081999999999415013 -0.025000000000000001 -0.03999972422824568" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="r_ankle_roll_link_2_plus"><origin xyz="0.047999999999415011 -0.025000000000000001 -0.040000275771754322" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="r_ankle_roll_link_3_cylinder"><origin xyz="-0.027199999999999998 -0.0089999999999999993 -0.040000000000000001" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><cylinder radius="0.01" length="0.153"/></geometry></collision>
+    <collision name="r_ankle_roll_link_3_minus"><origin xyz="0.049299999999311506 -0.0089999999999999993 -0.039999675437858366" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="r_ankle_roll_link_3_plus"><origin xyz="-0.10369999999931151 -0.0089999999999999993 -0.040000324562141636" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="r_ankle_roll_link_4_cylinder"><origin xyz="-0.027199999999999998 0.0089999999999999993 -0.040000000000000001" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><cylinder radius="0.01" length="0.154"/></geometry></collision>
+    <collision name="r_ankle_roll_link_4_minus"><origin xyz="0.04979999999930701 0.0089999999999999993 -0.039999673316537178" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="r_ankle_roll_link_4_plus"><origin xyz="-0.10419999999930701 0.0089999999999999993 -0.040000326683462824" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="r_ankle_roll_link_5_cylinder"><origin xyz="-0.017000000000000001 0.025000000000000001 -0.040000000000000001" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><cylinder radius="0.01" length="0.13"/></geometry></collision>
+    <collision name="r_ankle_roll_link_5_minus"><origin xyz="-0.081999999999415013 0.025000000000000001 -0.03999972422824568" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="r_ankle_roll_link_5_plus"><origin xyz="0.047999999999415011 0.025000000000000001 -0.040000275771754322" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+  </link>
+  <joint name="r_foot_contact_front_outer_fixed_joint" type="fixed">
+    <parent link="r_ankle_roll_link"/><child link="r_foot_contact_front_outer"/>
+    <origin xyz="0.04 -0.025 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="r_foot_contact_front_outer">
+  </link>
+  <joint name="r_foot_contact_rear_outer_fixed_joint" type="fixed">
+    <parent link="r_ankle_roll_link"/><child link="r_foot_contact_rear_outer"/>
+    <origin xyz="-0.085 -0.025 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="r_foot_contact_rear_outer">
+  </link>
+  <joint name="r_foot_contact_front_inner_fixed_joint" type="fixed">
+    <parent link="r_ankle_roll_link"/><child link="r_foot_contact_front_inner"/>
+    <origin xyz="0.04 0.025 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="r_foot_contact_front_inner">
+  </link>
+  <joint name="r_foot_contact_rear_inner_fixed_joint" type="fixed">
+    <parent link="r_ankle_roll_link"/><child link="r_foot_contact_rear_inner"/>
+    <origin xyz="-0.085 0.025 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="r_foot_contact_rear_inner">
+  </link>
+  <joint name="r_foot_contact_toe_fixed_joint" type="fixed">
+    <parent link="r_ankle_roll_link"/><child link="r_foot_contact_toe"/>
+    <origin xyz="0.05 0 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="r_foot_contact_toe">
+  </link>
+  <joint name="r_ankle_center_fixed_joint" type="fixed">
+    <parent link="r_calf_link"/><child link="r_ankle_center"/>
+    <origin xyz="0 0 -0.14" rpy="0 0 0"/>
+  </joint>
+  <link name="r_ankle_center">
+  </link>
+  <joint name="l_hip_pitch_joint" type="revolute">
+    <parent link="base_link"/><child link="l_hip_pitch_link"/>
+    <origin xyz="0 0.0474 -0.0435" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-1.6000000000000001" upper="1.6000000000000001" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_hip_pitch_link">
+    <inertial><origin xyz="0.00028637 0.0322289 -6.59e-06" rpy="0 0 0"/><mass value="0.494398"/><inertia ixx="0.00030714971005338441" ixy="-1.6100205997993184e-06" ixz="6.4998600334141174e-07" iyy="0.00029954963771830153" iyz="7.9001737938623061e-07" izz="0.00031360965222831423"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_hip_pitch_link.STL" scale="1 1 1"/></geometry><material name="l_hip_pitch_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="l_hip_pitch_link_1_cylinder"><origin xyz="0 0.034000000000000002 0.00050000000000000001" rpy="0 1.5700001242847266 0"/><geometry><cylinder radius="0.035499999999999997" length="0.017999999999999999"/></geometry></collision>
+    <collision name="l_hip_pitch_link_1_minus"><origin xyz="-0.0089999971472771827 0.034000000000000002 0.00049283417816558357" rpy="0 1.5700001242847266 0"/><geometry><sphere radius="0.035499999999999997"/></geometry></collision>
+    <collision name="l_hip_pitch_link_1_plus"><origin xyz="0.0089999971472771827 0.034000000000000002 0.00050716582183441645" rpy="0 1.5700001242847266 0"/><geometry><sphere radius="0.035499999999999997"/></geometry></collision>
+  </link>
+  <joint name="l_hip_roll_joint" type="revolute">
+    <parent link="l_hip_pitch_link"/><child link="l_hip_roll_link"/>
+    <origin xyz="0 0.0341 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="-0.19" upper="2.3599999999999999" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_hip_roll_link">
+    <inertial><origin xyz="0.00077706 0.00028159 -0.0541482" rpy="0 0 0"/><mass value="0.574061"/><inertia ixx="0.0006610704226386934" ixy="1.019960313127904e-06" ixz="-3.847998960783682e-05" iyy="0.00079705009788515885" iyz="-2.3800956500709686e-06" izz="0.00046616047947614804"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_hip_roll_link.STL" scale="1 1 1"/></geometry><material name="l_hip_roll_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="l_hip_roll_link_1"><origin xyz="0 0.002 -0.048000000000000001" rpy="0 -0 0"/><geometry><box size="0.059999999999999998 0.059999999999999998 0.02"/></geometry></collision>
+  </link>
+  <joint name="l_thigh_joint" type="revolute">
+    <parent link="l_hip_roll_link"/><child link="l_thigh_link"/>
+    <origin xyz="-0.00035 0 -0.0924" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-2.8799999999999999" upper="2.8799999999999999" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_thigh_link">
+    <inertial><origin xyz="-0.00013038 -0.00199098 -0.022861" rpy="0 0 0"/><mass value="0.272491"/><inertia ixx="0.00032971043126706436" ixy="-4.9999354063628898e-07" ixz="1.1100139759728156e-06" iyy="0.00020532969518234319" iyz="6.4200272823740828e-06" izz="0.00029330987355059249"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_thigh_link.STL" scale="1 1 1"/></geometry><material name="l_thigh_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="l_thigh_link_1_cylinder"><origin xyz="0 0 -0.017000000000000001" rpy="0 -0 0"/><geometry><cylinder radius="0.043999999999999997" length="0.055"/></geometry></collision>
+    <collision name="l_thigh_link_1_minus"><origin xyz="0 0 -0.044499999999999998" rpy="0 -0 0"/><geometry><sphere radius="0.043999999999999997"/></geometry></collision>
+    <collision name="l_thigh_link_1_plus"><origin xyz="0 0 0.010499999999999999" rpy="0 -0 0"/><geometry><sphere radius="0.043999999999999997"/></geometry></collision>
+  </link>
+  <joint name="l_calf_joint" type="revolute">
+    <parent link="l_thigh_link"/><child link="l_calf_link"/>
+    <origin xyz="0 0 -0.05" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="0" upper="2.1819999999999999" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_calf_link">
+    <inertial><origin xyz="1.325e-05 0.0023461 -0.0653976" rpy="0 0 0"/><mass value="0.910644"/><inertia ixx="0.0044461654394709355" ixy="3.9971401967950037e-08" ixz="4.1899947979902834e-06" iyy="0.0044301049746782294" iyz="7.7500609729691141e-06" izz="0.00047073958585083482"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_calf_link.STL" scale="1 1 1"/></geometry><material name="l_calf_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="l_calf_link_1"><origin xyz="0 0 -0.070000000000000007" rpy="0 -0 0"/><geometry><box size="0.01 0.02 0.055"/></geometry></collision>
+  </link>
+  <joint name="l_ankle_pitch_joint" type="revolute">
+    <parent link="l_calf_link"/><child link="l_ankle_pitch_link"/>
+    <origin xyz="0 0 -0.14" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="-0.92500000000000004" upper="0.97699999999999998" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_ankle_pitch_link">
+    <inertial><origin xyz="0.00674712 0.00043184 -0.00019202" rpy="0 0 0"/><mass value="0.190273"/><inertia ixx="0.00013412970165837125" ixy="5.5000330599451658e-07" ixz="1.9201172844984959e-06" iyy="0.00024475021967456387" iyz="5.9998161949426861e-07" izz="0.00033867007866706484"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_ankle_pitch_link.STL" scale="1 1 1"/></geometry><material name="l_ankle_pitch_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="l_ankle_pitch_link_1"><origin xyz="0.0035000000000000001 0 0" rpy="0 -0 0"/><geometry><box size="0.070000000000000007 0.070000000000000007 0.042000000000000003"/></geometry></collision>
+  </link>
+  <joint name="l_ankle_roll_joint" type="revolute">
+    <parent link="l_ankle_pitch_link"/><child link="l_ankle_roll_link"/>
+    <origin xyz="0.051 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="-0.78500000000000003" upper="0.78500000000000003" effort="21" velocity="14.9"/>
+    <dynamics damping="0.02"/>
+  </joint>
+  <link name="l_ankle_roll_link">
+    <inertial><origin xyz="0.00447437 7.632e-05 -0.0143535" rpy="0 0 0"/><mass value="0.712427"/><inertia ixx="0.00065053088349528829" ixy="-8.0015588772238776e-07" ixz="-0.00029151079601548024" iyy="0.0017540666699281989" iyz="-2.3099462091636009e-06" izz="0.0015426214465765128"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="meshes/l_ankle_roll_link.STL" scale="1 1 1"/></geometry><material name="l_ankle_roll_link_material"><color rgba="0.752941 0.752941 0.752941 1"/></material></visual>
+    <collision name="l_ankle_roll_link_1"><origin xyz="0.028000000000000001 0 0" rpy="0 -0 0"/><geometry><box size="0.059999999999999998 0.059999999999999998 0.042000000000000003"/></geometry></collision>
+    <collision name="l_ankle_roll_link_2_cylinder"><origin xyz="-0.017000000000000001 -0.025000000000000001 -0.040000000000000001" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><cylinder radius="0.01" length="0.13"/></geometry></collision>
+    <collision name="l_ankle_roll_link_2_minus"><origin xyz="-0.081999999999415013 -0.025000000000000001 -0.03999972422824568" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="l_ankle_roll_link_2_plus"><origin xyz="0.047999999999415011 -0.025000000000000001 -0.040000275771754322" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="l_ankle_roll_link_3_cylinder"><origin xyz="-0.027199999999999998 -0.0089999999999999993 -0.040000000000000001" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><cylinder radius="0.01" length="0.154"/></geometry></collision>
+    <collision name="l_ankle_roll_link_3_minus"><origin xyz="0.04979999999930701 -0.0089999999999999993 -0.039999673316537178" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="l_ankle_roll_link_3_plus"><origin xyz="-0.10419999999930701 -0.0089999999999999993 -0.040000326683462824" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="l_ankle_roll_link_4_cylinder"><origin xyz="-0.027199999999999998 0.0089999999999999993 -0.040000000000000001" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><cylinder radius="0.01" length="0.153"/></geometry></collision>
+    <collision name="l_ankle_roll_link_4_minus"><origin xyz="0.049299999999311506 0.0089999999999999993 -0.039999675437858366" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="l_ankle_roll_link_4_plus"><origin xyz="-0.10369999999931151 0.0089999999999999993 -0.040000324562141636" rpy="3.1415926535897931 -1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="l_ankle_roll_link_5_cylinder"><origin xyz="-0.017000000000000001 0.025000000000000001 -0.040000000000000001" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><cylinder radius="0.01" length="0.13"/></geometry></collision>
+    <collision name="l_ankle_roll_link_5_minus"><origin xyz="-0.081999999999415013 0.025000000000000001 -0.03999972422824568" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+    <collision name="l_ankle_roll_link_5_plus"><origin xyz="0.047999999999415011 0.025000000000000001 -0.040000275771754322" rpy="3.1415926535897931 1.5707920841525222 3.1415926535897931"/><geometry><sphere radius="0.01"/></geometry></collision>
+  </link>
+  <joint name="l_foot_contact_front_outer_fixed_joint" type="fixed">
+    <parent link="l_ankle_roll_link"/><child link="l_foot_contact_front_outer"/>
+    <origin xyz="0.04 0.025 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="l_foot_contact_front_outer">
+  </link>
+  <joint name="l_foot_contact_rear_outer_fixed_joint" type="fixed">
+    <parent link="l_ankle_roll_link"/><child link="l_foot_contact_rear_outer"/>
+    <origin xyz="-0.085 0.025 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="l_foot_contact_rear_outer">
+  </link>
+  <joint name="l_foot_contact_front_inner_fixed_joint" type="fixed">
+    <parent link="l_ankle_roll_link"/><child link="l_foot_contact_front_inner"/>
+    <origin xyz="0.04 -0.025 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="l_foot_contact_front_inner">
+  </link>
+  <joint name="l_foot_contact_rear_inner_fixed_joint" type="fixed">
+    <parent link="l_ankle_roll_link"/><child link="l_foot_contact_rear_inner"/>
+    <origin xyz="-0.085 -0.025 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="l_foot_contact_rear_inner">
+  </link>
+  <joint name="l_foot_contact_toe_fixed_joint" type="fixed">
+    <parent link="l_ankle_roll_link"/><child link="l_foot_contact_toe"/>
+    <origin xyz="0.05 0 -0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="l_foot_contact_toe">
+  </link>
+  <joint name="l_ankle_center_fixed_joint" type="fixed">
+    <parent link="l_calf_link"/><child link="l_ankle_center"/>
+    <origin xyz="0 0 -0.14" rpy="0 0 0"/>
+  </joint>
+  <link name="l_ankle_center">
+  </link>
+</robot>

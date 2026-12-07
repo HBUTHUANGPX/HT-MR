@@ -1,3 +1,4 @@
+#include "../profiling.hpp"
 #include "sanity.hpp"
 #include <algorithm>
 #include <cmath>
@@ -18,7 +19,7 @@ double percentile(std::vector<double> values,double q){
  std::sort(values.begin(),values.end());double index=(values.size()-1)*q;size_t lo=static_cast<size_t>(index),hi=std::min(lo+1,values.size()-1);double f=index-lo,diff=values[hi]-values[lo];return f<.5?values[lo]+diff*f:values[hi]-diff*(1.-f);
 }
 }
-umr::Value trajectory_sanity(const LocomotionRunner&runner,const Eigen::MatrixXd&q,double floor_tolerance){
+umr::Value trajectory_sanity(const LocomotionRunner&runner,const Eigen::MatrixXd&q,double floor_tolerance){HTMR_PROFILE_SCOPE("sanity");
  if(q.rows()==0||q.cols()!=runner.robot().nq())throw std::invalid_argument("sanity needs a nonempty robot trajectory");
  if(!std::isfinite(floor_tolerance)||floor_tolerance<0)throw std::invalid_argument("invalid floor tolerance");
  const auto&r=runner.robot();const auto&g=runner.geometry();const auto&config=runner.config();auto settings=runner.settings(30.);

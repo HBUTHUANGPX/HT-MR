@@ -157,6 +157,7 @@ endif()
 
 # MuJoCo setup and pure CPU rendering, linked into the public dispatcher.
 if(TARGET htmr-emr-evaluation)
+  add_subdirectory(piplus)
   add_subdirectory(setup)
   target_link_libraries(htmr-emr-native PRIVATE htmr-emr-setup)
   target_compile_definitions(htmr-emr-native PRIVATE HTMR_ENABLE_EMR_SETUP=1)

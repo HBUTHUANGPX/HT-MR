@@ -1,12 +1,24 @@
-# HT-MR v2.1
+# HT-MR v2.3
+
+## Motion demonstrations
+
+Each robot's UMR/EMR pair uses the same source motion and frame interval.
+The native renderer shows the robot mesh beside the source human skeleton;
+the bundled FFmpeg encodes these six-second, 20 fps GIFs.
+
+| Robot | UMR | EMR |
+| --- | --- | --- |
+| Unitree G1 | ![UMR G1 dance](docs/media/g1_umr.gif) | ![EMR G1 dance](docs/media/g1_emr.gif) |
+| HighTorque PiPlus, 22 DOF | ![UMR PiPlus motion](docs/media/piplus_umr.gif) | ![EMR PiPlus motion](docs/media/piplus_emr.gif) |
 
 HT-MR is a C++20/Rust motion-retargeting implementation with two unified
 executables: `umr-native` and `emr-native`. The source tree contains **zero
 Python files**. EMR's **32/32 command scripts** have native in-process routes
 across `retarget`, `eval`, `tools`, `visualize`, `setup`, and `data`.
 
-The full `configs/emr` payload is shipped unchanged: **52 configuration/support
-files plus `registry-sha256.txt` (53 files total)**. Model and dataset assets are
+The original **52 configuration/support files and `registry-sha256.txt`**
+retain their frozen bytes. PiPlus robot, locomotion and generated collision
+configurations are additional files. Model and dataset assets are
 separate inputs; their licenses and availability are not implied by the binary
 package. See the [parity map](docs/design/emr-full-parity-map.md) and
 [release evidence](docs/evidence/htmr-v2.0-release-verification.json).
@@ -15,6 +27,108 @@ Acceptance covers the recorded synthetic/short fixtures, not arbitrary full
 production datasets. Native test drivers use independently generated, SHA-checked
 frozen references; new original-reference scenarios require offline preparation
 outside this repository. Historical evidence describes its recorded revision.
+
+## v2.3 execution modes
+
+The default locomotion path retains the frozen floating-point arithmetic profile.
+It avoids unused QP relaxation/diagnostics, reuses allocation capacity, and caches
+immutable SMPL-X model tensors within a process. Model files must remain unchanged
+for that process's lifetime. The verified small Gram-matrix region evaluates on
+the calling thread; larger shapes retain the original thread-pool implementation.
+
+`emr-native retarget locomotion --fast` and `htmr-emr-retarget --fast` explicitly
+select a separate AVX2/FMA assembly and incremental QP backend. Its Eigen and
+ElastiQP symbols and compiler flags are isolated from the default implementation.
+FAST is not a bitwise-parity mode. `--fast-steps` and `--fast-tol` are experimental
+overrides requiring `--fast`; neither disables joint, floor, no-slip or configured
+self-collision constraints. Availability is checked before entering AVX2 code.
+
+Set `HTMR_EMR_PROFILE=/absolute/report.json` for inclusive native stage timings.
+Nested scope times overlap and must not be added together; disable profiling for
+throughput measurements. Measured improvements do not establish a theoretical
+instruction-set or mathematical performance limit.
+
+## v2.3 performance evidence
+
+CPU-only Xeon Gold 6462C measurements; S1 pins CPU 0 with one thread, S8 pins
+CPUs 0–7 with eight threads. G1 uses the complete 3,945-frame `dance1_subject2`
+input. Values are wall / native solve seconds, each the median of three measured
+rounds after one excluded warmup.
+
+| G1 mode | S1 wall / solve (s) | S8 wall / solve (s) | Recorded quality status |
+| --- | ---: | ---: | --- |
+| Historical UMR | 28.221 / 8.770† | 28.000 / 8.696† | Different method; historical result |
+| EMR v2.2 self | 8.932 / 7.472 | 8.836 / 7.383 | Reference |
+| EMR v2.2 no-self | 7.839 / 6.120 | 7.801 / 6.093 | Reference ablation |
+| EMR v2.3 default self | 6.351 / 4.913 | 6.334 / 4.905 | q bits and sanity equal to reference |
+| EMR v2.3 default no-self | 5.499 / 3.800 | 5.487 / 3.800 | q bits and sanity equal to reference |
+| EMR v2.3 FAST self | 5.758 / 4.336 | 5.743 / 4.328 | Engineering gate passed; fast2-tol6 |
+| EMR v2.3 FAST no-self | 4.381 / 2.691 | 4.368 / 2.684 | Engineering gate passed; fast2-tol6 |
+
+† Historical UMR wall is the three-round `table_A` median; solve is its recorded
+solve-stage value, not a new three-round solve median. Filter/selection costs are separate. These UMR
+results are reused. UMR/EMR objectives and contact conventions differ; no-self is
+an ablation, not an accuracy-equivalent comparison. Existing G1 and historical
+reports retain their earlier Python orchestration/timing boundary; they do not
+establish a Python-free benchmark harness. Retargeting itself uses native binaries.
+
+The finalized FAST engineering gate requires nonfinite=0, no increase in below-floor frames, configured-limit worsening <= `1e-4 rad`, clearance reduction <= `0.5 mm`, and joint RMS difference <= `0.02 rad`. The selected `fast2-tol6` candidate uses two substeps and `fast_tol=2e-4`; both self and no-self groups pass this gate. FAST is an explicitly approximate mode and is not a 0ULP mode.
+
+Hilbert’s isolated follow-up completed **eight full 3,945-frame runs**, testing
+cold setup and Ruiz refresh ratios 0, 1 and 2 in both groups. All four self
+candidates passed; all four no-self candidates failed the unchanged exact
+clearance gate. **Dual-group gate: false**; these candidates do not replace the
+recorded benchmark settings. The isolated harness overrides only FAST backend settings;
+its single-run solve timings are retained in the evidence, separate from the
+three-round server benchmark above.
+
+A further **eight full arithmetic-trial runs** tested four configurations in
+both groups: original FAST at `eps_abs=1e-7`, AVX2 without contraction, product
+assembly, and scalar arithmetic without contraction. All four self runs passed;
+all four no-self runs failed, so the **dual-group gate remains false**.
+**FAST no-self is not accepted.** The final bounded sweep with the original backend completed six additional
+full no-self runs at `eps_abs=3e-6, 7e-6, 8e-6, 3e-5, 8e-5, 2e-4`: **0/6 accepted**
+under the unchanged exact gate. No self runs were performed in this sweep.
+Selection remains provisional; no successful dual-group selection is declared. These
+finite experiments do not establish a theoretical performance lower bound.
+
+PiPlus shell/native server follow-up: S8, complete `soccer5771` (5,771 frames),
+warmup **7.016 s**, measured wall **6.987 / 7.009 / 7.024 s** (median **7.009 s**),
+native solve **5.373715776 / 5.397513132 / 5.410017570 s** (median **5.397513132 s**).
+The main agent measured these runs with shell/native commands on `aliyun-4090-4`,
+separately from the earlier Python timing boundary. All three retrieved outputs
+have shape **5,771 × 29**, float64, and **0 nonfinite values**. Source SHA-256 is
+`15826c63ec322723098c03ad8af1bbb0f8b167176c5cf147ee855f79c58bb548`;
+server binary SHA-256 is
+`350468998dca02c75d20b24d515f54b683a88b5b56dc319d8b575ba6c1bc75ce`.
+The three summaries and output arrays were retrieved and checked.
+
+The PiPlus demonstration reuses historical UMR qpos unchanged. Its dynamic source
+uses the motion betas, shared with EMR; UMR template betas belong to static
+template/slots/scaling. The human overlay copies `clip_params` from the paired
+EMR result for scale/floor placement; these are **not UMR solver parameters**.
+The local independent geometry evaluation reports 1.26% self-collision frames
+(maximum depth 3.5 mm), distinct from configured solver sanity.
+
+The final source suite, including the robust HOI metadata fix, passed
+**517/517 CTests**, with **0 failures and 0 retries**, under restricted PATH in
+**1088.21 s**. The focused HOI metadata regression passed **11/11** in **58.72 s**,
+covering pipeline configuration, body-stage references, HUMOTO raw/model/fit/
+conversion/without-IK stages, full/window adapters and synthetic full/window
+production regressions. The earlier 682.54 s pass remains historical; the five
+prior TTY/FFmpeg timeouts remain recorded.
+
+The earlier Fermat package remains historical evidence. The current final-source
+package at `/home/ubuntu/HPX_LOCO_2/htmr-full-closure/v23-verified-final` is
+installed and audited: **1,089 payload SHA-256 checks passed**, and its final
+trace passed with **3 execve, 167 successful opens, 0 Python executions, and
+0 forbidden successful opens**. A relocated **10-frame `--fast` smoke** exited
+0 with zero nonfinite values, floor/self-collision frames, or joint-limit
+violations. That smoke checks deployment only; it does **not** satisfy FAST's
+full-trajectory strict gate. **FAST no-self remains failed and unaccepted.**
+**Release incomplete; no commit, tag or upload.**
+See [v2.3 evidence](docs/evidence/htmr-v2.3-performance-fast-piplus.json)
+for raw runs, quality candidates, provenance and historical limitations.
 
 ## v2.1 upstream integration
 

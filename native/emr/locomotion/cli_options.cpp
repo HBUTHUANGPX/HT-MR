@@ -29,8 +29,13 @@ CliOptions parse_cli_options(const std::vector<std::string>&input){
   else if(arg=="--self-collision")options.runner.self_collision=true;
   else if(arg=="--no-self-collision")options.runner.self_collision=false;
   else if(arg=="--no-floor")options.runner.floor=false;
+  else if(arg=="--fast")options.runner.fast=true;
+  else if(arg=="--fast-steps")options.runner.fast_steps=integer(value());
+  else if(arg=="--fast-tol"){auto text=value();size_t used=0;double tol=std::stod(text,&used);if(used!=text.size()||!std::isfinite(tol)||tol<=0.)throw std::invalid_argument("fast-tol must be finite and positive");options.runner.fast_tol=tol;}
   else throw std::invalid_argument("unknown argument: "+arg);
  }
+ if(!options.runner.fast&&(options.runner.fast_steps||options.runner.fast_tol))throw std::invalid_argument("--fast-steps and --fast-tol require --fast");
+ if(options.runner.fast_steps&&*options.runner.fast_steps!=1&&*options.runner.fast_steps!=2)throw std::invalid_argument("--fast-steps must be 1 or 2");
  if(options.devices<1)throw std::invalid_argument("devices must be >= 1");if(options.bucket&&*options.bucket<1)throw std::invalid_argument("bucket must be positive");return options;
 }
 std::filesystem::path cli_repository_root(const std::filesystem::path& executable,const std::filesystem::path& source_fallback){

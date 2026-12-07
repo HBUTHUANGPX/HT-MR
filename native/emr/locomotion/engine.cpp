@@ -1,4 +1,5 @@
 #include "engine.hpp"
+#include "../profiling.hpp"
 #include <stdexcept>
 namespace htmr::emr {
 namespace {
@@ -14,11 +15,12 @@ TaskRows combine(const std::vector<TaskRows>&blocks,int nv){
 }
 }
 Linearization linearize_frame(const RobotKinematics&r,const Eigen::VectorXd&q,const EngineFrame&f,const EngineSettings&s,const std::optional<Eigen::Vector4d>&fk_quaternion){
+ HTMR_PROFILE_SCOPE("linearize");
  if(f.targets.size()!=s.tracks.size())throw std::invalid_argument("target count differs from tracked frames");
- const auto pose=fk_quaternion?r.forward_with_root_quaternion(q,*fk_quaternion):r.forward(q);std::vector<TrackedFrame> tracked;
+ const auto pose=fk_quaternion?r.forward_with_root_quaternion(q,*fk_quaternion):r.forward(q);thread_local std::vector<TrackedFrame> tracked;tracked.clear();tracked.reserve(s.tracks.size());
  for(std::size_t i=0;i<s.tracks.size();++i){auto tf=r.frame(pose,s.tracks[i].link_id>=0?s.tracks[i].link_id:r.link_id(s.tracks[i].link));auto J=r.jacobian(pose,s.tracks[i].link_id>=0?s.tracks[i].link_id:r.link_id(s.tracks[i].link));TrackedFrame t;t.position=tf.topRightCorner<3,1>();t.rotation=tf.topLeftCorner<3,3>();t.target=f.targets[i].position;t.target_rotation=f.targets[i].rotation;t.Jv=J.topRows(3);t.Jw=J.bottomRows(3);t.gain_position=t.gain_rotation=s.gain;t.weight_position=s.tracks[i].position_weight;t.weight_rotation=s.tracks[i].rotation_weight;tracked.push_back(std::move(t));}
  std::vector<TaskRows> task_blocks;task_blocks.reserve(2);task_blocks.push_back(frame_task(tracked));
- if(!s.feet.empty()){std::vector<FootPoint> points;for(const auto&p:s.feet){Eigen::Vector3d world=r.point_position(pose,p.link_id>=0?p.link_id:r.link_id(p.link),p.point);points.push_back({world.z(),p.foot,r.jacobian(pose,p.link_id>=0?p.link_id:r.link_id(p.link),p.point).topRows(3)});}Eigen::VectorXd contact=f.contact;if(!contact.size()){int count=0;for(const auto&p:points)count=std::max(count,p.foot+1);contact=Eigen::VectorXd::Zero(count);}task_blocks.push_back(no_slip(points,contact,s.no_slip));}
+ if(!s.feet.empty()){thread_local std::vector<FootPoint> points;points.clear();points.reserve(s.feet.size());for(const auto&p:s.feet){Eigen::Vector3d world=r.point_position(pose,p.link_id>=0?p.link_id:r.link_id(p.link),p.point);points.push_back({world.z(),p.foot,r.jacobian(pose,p.link_id>=0?p.link_id:r.link_id(p.link),p.point).topRows(3)});}Eigen::VectorXd contact=f.contact;if(!contact.size()){int count=0;for(const auto&p:points)count=std::max(count,p.foot+1);contact=Eigen::VectorXd::Zero(count);}task_blocks.push_back(no_slip(points,contact,s.no_slip));}
  Eigen::VectorXd vmax=s.velocity/static_cast<double>(s.trajectory.steps);
  std::vector<ConstraintRows> blocks;blocks.reserve(7);blocks.push_back(joint_limits(q.tail(q.size()-7),s.lower,s.upper,-vmax,vmax,6,s.limit_gain));
  if(!s.floor_spheres.empty())blocks.push_back(sphere_floor(r,pose,s.floor_spheres,s.sphere_rows,s.floor_gain,s.floor_penalty,s.floor_margin));
@@ -31,6 +33,7 @@ Linearization linearize_frame(const RobotKinematics&r,const Eigen::VectorXd&q,co
   else add_spheres(pose);
  }
  auto tasks=combine(task_blocks,r.nv());auto constraints=combine(blocks,r.nv());
+ if(s.fast)return assemble_fast(tasks,s.regularization,0.,constraints.G,constraints.h,constraints.penalty,Eigen::MatrixXd(0,r.nv()),Eigen::VectorXd(0));
  return assemble(tasks,s.regularization,0.,constraints.G,constraints.h,constraints.penalty,Eigen::MatrixXd(0,r.nv()),Eigen::VectorXd(0),s.violation_cost_context);
 }
 Linearization linearize_frame(const RobotKinematics&r,const Eigen::VectorXd&q,const EngineFrame&f,const EngineSettings&s){
@@ -45,7 +48,7 @@ TrajectoryResult retarget_target_frames(const RobotKinematics&r,const Eigen::Vec
  if(whole_offline)throw std::invalid_argument("WholeOfflineLinuxX64 profile is unavailable on this build");
 #endif
  if(whole_offline){
-  if(r.nv()!=35||s.trajectory.dt!=1./30.||s.trajectory.steps!=2||s.capsule_pairs.size()<=32||s.collision_rows!=32)
+  if(r.nv()!=35||s.trajectory.dt!=1./30.||(s.trajectory.steps!=2&&!(s.fast&&s.trajectory.steps==1))||s.capsule_pairs.size()<=32||s.collision_rows!=32)
    throw std::invalid_argument("WholeOfflineLinuxX64 requires the validated 32-row capsule configuration");
   s.capsule_normal_context=CapsuleNormalContext::WholeOfflineSelected32;
   s.violation_cost_context=ViolationCostContext::WholeOffline372;
@@ -69,6 +72,7 @@ TrajectoryResult retarget_target_frames(const RobotKinematics&r,const Eigen::Vec
  std::vector<FrameProgram> programs;programs.reserve(frames.size());
  for(std::size_t i=0;i<frames.size();++i)programs.push_back({[&,i](const Eigen::VectorXd&q){return whole_offline?linearize_frame(r,q,frames[i],s,fk_quaternion):linearize_frame(r,q,frames[i],s);},frames[i].root_velocity,[&]{fk_quaternion.reset();}});
  auto options=s.trajectory;
+ options.qp.fast=s.fast;
  if(options.smooth.accel_weight.size()==0)options.smooth.accel_weight=Eigen::VectorXd::Zero(r.nv());
  double max_gain=std::max(s.gain,s.limit_gain);
  if(!s.floor_spheres.empty()||!s.floor_points.empty()||!s.body_points.empty())max_gain=std::max(max_gain,s.floor_gain);

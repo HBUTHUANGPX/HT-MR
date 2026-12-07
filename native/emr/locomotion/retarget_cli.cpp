@@ -25,6 +25,12 @@ void help(){std::cout<<"Native SMPL-X / SOMA / GRAB to humanoid locomotion\n"
  "  --self-collision | --no-self-collision\n"
  "  --no-floor --spheres NAME\n"
  "  --devices N --bucket N --max-frames N\n"
+ "  --fast                    opt-in AVX2/FMA assembly and incremental QP\n"
+ "  --fast-steps {1,2}         FAST-only substeps (default: configured value)\n"
+ "                            Keep 2 for normal use (G1 default).\n"
+ "                            1 is experimental, not quality-validated;\n"
+ "                            observed severe degradation on dance3945.\n"
+ "  --fast-tol EPS             FAST-only QP absolute tolerance\n"
  "Roots: EMR_ASSETS_DIR, EMR_DATA_DIR, EMR_OUTPUTS_DIR,\n"
  "       EMR_BODY_MODELS_DIR, EMR_GRAB_DIR; HTMR_EMR_ROOT overrides repository root.\n";}
 }
@@ -57,6 +63,7 @@ int run_locomotion_retarget(int argc,char**argv){try{
  fs::path out=options.out_dir.empty()?fs::path("smplx_to_robot")/runner.options().robot:options.out_dir;if(out.is_relative())out=outputs/out;
  V summary=V::object(),clips=V::object();summary.set("robot",V::string(runner.options().robot));summary.set("config",*runner.config().find("path"));summary.set("self_collision",V::logical(options.runner.self_collision));summary.set("floor",*results.front().meta.find("floor_constraint"));summary.set("spheres",*results.front().meta.find("spheres"));summary.set("devices",V::integer(std::to_string(options.devices)));
  summary.set("load_s",V::floating(load_s));summary.set("build_s",V::floating(build_s));summary.set("retarget_wall_s",V::floating(retarget_s));
+ if(options.runner.fast){summary.set("fast",V::logical(true)); auto* fs=results.front().meta.find("fast_steps"); auto* ft=results.front().meta.find("fast_tol"); summary.set("fast_steps", fs ? *fs : V::integer(std::to_string(options.runner.fast_steps.value_or(2)))); summary.set("fast_tol", ft ? *ft : V::floating(options.runner.fast_tol.value_or(1e-5)));}
  // Validate all summaries before creating outputs, so a failed clip cannot
  // leave a successful-looking summary for only part of the requested batch.
  for(size_t i=0;i<results.size();++i){const auto&result=results[i];V clip=V::object();clip.set("frames",V::integer(std::to_string(result.q.rows())));clip.set("fps",V::floating(result.fps));clip.set("clip_params",*result.meta.find("clip_params"));clip.set("timing",result.timing);clip.set("sanity",trajectory_sanity(runner,result.q));clips.set(names[i],clip);}

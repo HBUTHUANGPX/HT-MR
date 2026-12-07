@@ -1,3 +1,4 @@
+#include "../profiling.hpp"
 #include "capsules.hpp"
 #include "geometry.hpp"
 #include <cmath>
@@ -25,7 +26,7 @@ std::array<double,32> whole_offline_capsule_lengths32(
 }
 Eigen::VectorXd capsule_clearances(const RobotKinematics& r,const RobotPose& pose,const std::vector<Capsule>& caps,const std::vector<CapsulePair>& pairs,bool whole_activity) {
   if (caps.empty() || pairs.empty()) throw std::invalid_argument("capsules and pairs required");
-  std::vector<std::pair<Eigen::Vector3d, Eigen::Vector3d>> ends;
+  thread_local std::vector<std::pair<Eigen::Vector3d, Eigen::Vector3d>> ends;ends.clear();
   ends.reserve(caps.size());
   for (const auto& c : caps) {
     const auto T = r.frame(pose, c.link_id>=0?c.link_id:r.link_id(c.link));
@@ -79,7 +80,7 @@ CapsuleRows capsule_rows(const RobotKinematics& r, const RobotPose& pose,
                          const std::vector<Capsule>& caps,
                          const std::vector<CapsulePair>& pairs,
                          int max_rows, double gain, double penalty,
-                         CapsuleNormalContext context) {
+                         CapsuleNormalContext context) {HTMR_PROFILE_SCOPE("rows.capsules");
   if (context != CapsuleNormalContext::Standalone &&
       context != CapsuleNormalContext::WholeOfflineSelected32)
     throw std::invalid_argument("unknown capsule normal context");
@@ -90,7 +91,7 @@ CapsuleRows capsule_rows(const RobotKinematics& r, const RobotPose& pose,
   if (whole) throw std::invalid_argument("whole-Offline capsule context requires Linux x86_64");
 #endif
   if (caps.empty() || pairs.empty()) throw std::invalid_argument("capsules and pairs required");
-  std::vector<std::pair<Eigen::Vector3d, Eigen::Vector3d>> ends, closest;
+  thread_local std::vector<std::pair<Eigen::Vector3d, Eigen::Vector3d>> ends, closest;ends.clear();closest.clear();
   ends.reserve(caps.size());
   closest.reserve(pairs.size());
   for (const auto& c : caps) {

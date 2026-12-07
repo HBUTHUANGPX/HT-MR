@@ -11,6 +11,10 @@ int main(){
   std::optional<WarmStart>w;
   if(use_warm)w=WarmStart{Eigen::VectorXd::Zero(2),Eigen::VectorXd(0),Eigen::VectorXd::Zero(2)};
   auto r=solve_qp(q,w);
+  QpOptions step_options;step_options.target_kappa=0.;
+  auto minimal=solve_qp_primal_dual(q,w,step_options);
+  equal(minimal.x,r.tight.x);equal(minimal.y,r.tight.y);equal(minimal.z,r.tight.z);
+  check(minimal.iters==r.tight.iters&&minimal.converged==r.tight.converged);
   elastiqp::das::Solver oracle;oracle.settings.eps_abs=1e-5;oracle.settings.ruiz=true;
   oracle.setup(q.P,q.c,q.A,q.b,q.G,q.h,q.penalty);
   if(w)oracle.set_warm_start(w->x,w->y,w->z);

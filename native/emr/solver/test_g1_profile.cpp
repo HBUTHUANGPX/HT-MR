@@ -1,5 +1,6 @@
 #include "qp.hpp"
 #include <array>
+#include <cstring>
 #include <bit>
 #include <cstdint>
 #include <fstream>
@@ -32,6 +33,11 @@ int main(int argc,char** argv)try {
   read_array(f,q.P);read_array(f,q.c);read_array(f,q.G);read_array(f,q.h);read_array(f,q.penalty);
   WarmStart w{Eigen::VectorXd(n),Eigen::VectorXd(0),Eigen::VectorXd(p)};read_array(f,w.x);read_array(f,w.z);
   auto result=solve_qp(q,warm?std::optional<WarmStart>(w):std::nullopt,options);
+  auto minimal_options=options;minimal_options.target_kappa=0.;
+  auto minimal=solve_qp_primal_dual(q,warm?std::optional<WarmStart>(w):std::nullopt,minimal_options);
+  for(auto pair:{std::pair{&minimal.x,&result.tight.x},std::pair{&minimal.y,&result.tight.y},std::pair{&minimal.z,&result.tight.z}})
+   if(pair.first->size()!=pair.second->size()||std::memcmp(pair.first->data(),pair.second->data(),pair.first->size()*sizeof(double)))throw std::runtime_error("minimal QP result differs");
+  if(minimal.iters!=result.tight.iters||minimal.converged!=result.tight.converged)throw std::runtime_error("minimal QP status differs");
   uint64_t local=0;int field=0;
   auto check=[&](double actual){const double expected=read<double>(f);++values[mode];
    if(std::bit_cast<uint64_t>(actual)!=std::bit_cast<uint64_t>(expected)){++different[mode];++local;++fields[mode][field];}};

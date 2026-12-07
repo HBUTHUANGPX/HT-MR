@@ -1,3 +1,4 @@
+#include "../profiling.hpp"
 #include "result.hpp"
 #include "umr/array.hpp"
 #include "umr/unicode.hpp"
@@ -99,6 +100,7 @@ std::string result_json(const umr::Value& value, int indent) {
  return json_ascii(value, indent);
 }
 void LocomotionResult::save(const std::filesystem::path& path) const {
+ HTMR_PROFILE_SCOPE("save");
  relative(meta);
  if(q.cols()<7)throw std::invalid_argument("EMR q requires at least seven columns");
  auto metadata=umr::Value::object();metadata.set("robot",umr::Value::string(robot));metadata.set("root_link",umr::Value::string(root_link));metadata.set("timing",timing);for(auto&[k,v]:meta.entries)metadata.set(k,v);

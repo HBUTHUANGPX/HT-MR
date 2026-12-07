@@ -1,4 +1,28 @@
 add_library(htmr-emr-qp qp.cpp)
+# FAST is a separate translation unit: neither its ISA nor contraction flags
+# may reach the default QP/assembly/engine targets. Runtime opt-in is --fast.
+set(_htmr_fast_supported OFF)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$" AND CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang)$")
+  set(_htmr_fast_supported ON)
+endif()
+option(HTMR_EMR_FAST_BACKEND "Build isolated opt-in AVX2/FMA FAST backend" ${_htmr_fast_supported})
+if(HTMR_EMR_FAST_BACKEND)
+  if(NOT _htmr_fast_supported)
+    message(FATAL_ERROR "HTMR_EMR_FAST_BACKEND requires GNU/Clang on x86-64")
+  endif()
+  add_library(htmr-emr-fast-backend STATIC fast_backend.cpp)
+  set_target_properties(htmr-emr-fast-backend PROPERTIES
+    POSITION_INDEPENDENT_CODE ON UNITY_BUILD OFF DISABLE_PRECOMPILE_HEADERS ON
+    INTERPROCEDURAL_OPTIMIZATION FALSE)
+  target_link_libraries(htmr-emr-fast-backend PRIVATE Eigen3::Eigen)
+  target_include_directories(htmr-emr-fast-backend PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../vendor/elastiqp/include")
+  target_compile_options(htmr-emr-fast-backend PRIVATE -O3 -mavx2 -mfma -ffp-contract=fast -fno-lto)
+  find_package(Threads REQUIRED)
+  add_executable(htmr-test-emr-fast-backend test_fast_backend.cpp)
+  target_link_libraries(htmr-test-emr-fast-backend PRIVATE htmr-emr-fast-backend Threads::Threads)
+  add_test(NAME emr.fast_backend COMMAND htmr-test-emr-fast-backend)
+  set_tests_properties(emr.fast_backend PROPERTIES SKIP_RETURN_CODE 77 LABELS "fast")
+endif()
 target_include_directories(htmr-emr-qp PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(htmr-emr-qp PUBLIC elastiqp)
 add_executable(htmr-test-emr-qp test_qp.cpp)

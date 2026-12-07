@@ -55,14 +55,23 @@ void contract(const double*weighted,double*output,std::ptrdiff_t rows,std::ptrdi
  TensorMap<Tensor<const double,2>,Alignment> lhs(weighted,cols,rows),rhs(weighted,cols,rows);
  TensorMap<Tensor<double,2>,Alignment> result(output,cols,cols);
  std::array<Tensor<double,2>::DimensionPair,1> dimensions{{{1,1}}};
+ // Empirically bitwise equal to the pool kernel in this bounded region
+ // (Eigen 3.4.0, AVX, aligned and unaligned inputs). Larger shapes can
+ // shard the contraction dimension and change the reduction tree.
+ if(rows>=4&&rows<=256&&cols>=4&&cols<=41){
+  result.device(DefaultDevice())=lhs.contract(rhs,dimensions);
+  return;
+ }
  Notification done;
  result.device(context().device,[&done]{done.Notify();})=lhs.contract(rhs,dimensions);
  done.Wait();
 }
 }
 void xla_avx_gram(const double*weighted,double*output,std::ptrdiff_t rows,std::ptrdiff_t cols){
- // Match TypedMatMul's alignment dispatch. Eigen itself chooses outer/inner
- // sharding and the reduction tree for every shape; no fixture-sized cutoffs.
+ // Keep the PJRT concurrency fixed at first use, including fast-path calls.
+ (void)context();
+ // Match TypedMatMul's alignment dispatch. Outside the verified region,
+ // preserve the pool's blocking, sharding and reduction tree.
  if(reinterpret_cast<std::uintptr_t>(weighted)%16==0&&reinterpret_cast<std::uintptr_t>(output)%16==0)
   contract<HtmrXlaEigen::Aligned16>(weighted,output,rows,cols);
  else contract<HtmrXlaEigen::Unaligned>(weighted,output,rows,cols);

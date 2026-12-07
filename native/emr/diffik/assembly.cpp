@@ -1,13 +1,44 @@
+#include "../profiling.hpp"
 #include "assembly.hpp"
+#ifdef HTMR_EMR_FAST_BACKEND
+#include "../solver/fast_backend.hpp"
+#endif
 #ifdef HTMR_EMR_XLA_AVX_GEMM
 #include "xla_gram.hpp"
 #include "xla_small_dot.hpp"
 #endif
 #include <stdexcept>
 #include <cmath>
+#include <vector>
+#include <limits>
 namespace htmr::emr {
+Linearization assemble_fast(const TaskRows&t,const Eigen::VectorXd&reg,double damping,const Eigen::MatrixXd&G,const Eigen::VectorXd&h,const Eigen::VectorXd&penalty,const Eigen::MatrixXd&A,const Eigen::VectorXd&b){
+ if(!fast_solver_available())throw std::runtime_error("FAST requires an enabled AVX2/FMA backend and compatible CPU");
+#ifdef HTMR_EMR_FAST_BACKEND
+ const auto n=t.J.cols(),r=t.J.rows();
+ if(n>std::numeric_limits<int>::max()||r>std::numeric_limits<int>::max()||t.desired.size()!=r||t.weight.size()!=r||reg.size()!=n||G.cols()!=n||G.rows()!=h.size()||h.size()!=penalty.size()||A.cols()!=n||A.rows()!=b.size())throw std::invalid_argument("FAST diff IK row dimensions");
+ thread_local Eigen::MatrixXd weighted;
+ thread_local Eigen::VectorXd desired;
+ weighted=t.weight.asDiagonal()*t.J;desired=t.weight.cwiseProduct(t.desired);
+ Qp q;q.P.resize(n,n);q.c.resize(n);double error=0.;
+ fast_backend::assemble(static_cast<int>(r),static_cast<int>(n),weighted.data(),desired.data(),reg.data(),damping,q.P.data(),q.c.data(),&error);
+ q.G=G;q.h=h;q.penalty=penalty;q.A=A;q.b=b;
+ return {std::move(q),error+(-h).cwiseMax(0.).dot(penalty)+1e6*b.cwiseAbs().sum()};
+#else
+ throw std::runtime_error("FAST backend was not compiled");
+#endif
+}
 namespace {
 #ifdef HTMR_EMR_XLA_AVX_GEMM
+struct AlignedBuffer {
+ std::vector<double,Eigen::aligned_allocator<double>> storage;
+ double* data(Eigen::Index size){
+  if(storage.size()<static_cast<std::size_t>(size))storage.resize(size);
+  return storage.data();
+ }
+};
+struct AssemblyScratch { AlignedBuffer weighted,desired,transposed,gram; };
+
 double whole_offline_violation372(const Eigen::VectorXd& h,
                                  const Eigen::VectorXd& penalty) {
  // Frozen bitcast_dot_fusion.8/.1: four four-lane FMA accumulators,
@@ -33,6 +64,7 @@ Linearization assemble(const TaskRows&t,const Eigen::VectorXd&reg,double damping
  return assemble(t,reg,damping,G,h,penalty,A,b,ViolationCostContext::Standalone);
 }
 Linearization assemble(const TaskRows&t,const Eigen::VectorXd&reg,double damping,const Eigen::MatrixXd&G,const Eigen::VectorXd&h,const Eigen::VectorXd&penalty,const Eigen::MatrixXd&A,const Eigen::VectorXd&b,ViolationCostContext context){
+ HTMR_PROFILE_SCOPE("assemble");
  if(context!=ViolationCostContext::Standalone&&context!=ViolationCostContext::WholeOffline372)
   throw std::invalid_argument("unknown violation cost context");
  if(context==ViolationCostContext::WholeOffline372){
@@ -43,7 +75,16 @@ Linearization assemble(const TaskRows&t,const Eigen::VectorXd&reg,double damping
  }
  const auto n=t.J.cols(),r=t.J.rows();
  if(t.desired.size()!=r||t.weight.size()!=r||reg.size()!=n||G.cols()!=n||G.rows()!=h.size()||h.size()!=penalty.size()||A.cols()!=n||A.rows()!=b.size())throw std::invalid_argument("diff IK row dimensions");
+#ifdef HTMR_EMR_XLA_AVX_GEMM
+ // Per-thread high-water buffers survive shape changes. Materialize the
+ // same products in the same layouts; no output aliases this scratch.
+ thread_local AssemblyScratch scratch;
+ Eigen::Map<Eigen::MatrixXd,Eigen::Aligned16> WJ(scratch.weighted.data(r*n),r,n);
+ Eigen::Map<Eigen::VectorXd,Eigen::Aligned16> wv(scratch.desired.data(r),r);
+ WJ=t.weight.asDiagonal()*t.J;wv=t.weight.cwiseProduct(t.desired);
+#else
  Eigen::MatrixXd WJ=t.weight.asDiagonal()*t.J;Eigen::VectorXd wv=t.weight.cwiseProduct(t.desired);
+#endif
  double error=wv.squaredNorm();Qp q;
 #ifdef HTMR_EMR_XLA_AVX_GEMM
  // XLA TreeReductionRewriter splits long reductions into SAME-padded
@@ -65,7 +106,10 @@ Linearization assemble(const TaskRows&t,const Eigen::VectorXd&reg,double damping
  // separate compiled kernels. This branch is only its Eigen runtime region.
  if(n>3&&r>3&&(r>128||n>32)){
   if(!__builtin_cpu_supports("avx"))throw std::runtime_error("the configured XLA Gram profile requires AVX");
-  Eigen::Matrix<double,Eigen::Dynamic,Eigen::Dynamic,Eigen::RowMajor> packed=WJ,gram(n,n);
+  using RowMajorMatrix=Eigen::Matrix<double,Eigen::Dynamic,Eigen::Dynamic,Eigen::RowMajor>;
+  Eigen::Map<RowMajorMatrix,Eigen::Aligned16> packed(scratch.transposed.data(r*n),r,n);
+  Eigen::Map<RowMajorMatrix,Eigen::Aligned16> gram(scratch.gram.data(n*n),n,n);
+  packed=WJ;
   detail::xla_avx_gram(packed.data(),gram.data(),r,n);q.P=gram;
  }else if(n>1){
   // TiledSmallGemmEmitter and EmitNaiveLlvmIrGemm both accumulate in

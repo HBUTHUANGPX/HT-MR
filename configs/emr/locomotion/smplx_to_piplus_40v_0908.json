@@ -1,0 +1,476 @@
+{
+  "name": "smplx_to_piplus_40v_0908",
+  "description": "Native PiPlus22 locomotion. Rotation offsets derive from identity body frames and straight arms down: C^T for body/legs/head, C^T Rx(+/-pi/2) for left/right arms. Ankle-center position and foot orientation are separate tasks. New profile; no claim of original EMR trajectory parity.",
+  "human_model": "smplx",
+  "robot": "piplus_40v_0908",
+  "frames": [
+    {
+      "robot": "base_link",
+      "human": "pelvis",
+      "pos_weight": 50,
+      "rot_weight": 200,
+      "position": "root",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": ""
+    },
+    {
+      "robot": "torso_link",
+      "human": "spine3",
+      "pos_weight": 0,
+      "rot_weight": 20,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": ""
+    },
+    {
+      "robot": "head_pitch_link",
+      "human": "head",
+      "pos_weight": 0,
+      "rot_weight": 5,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": ""
+    },
+    {
+      "robot": "l_thigh_link",
+      "human": "left_hip",
+      "pos_weight": 0,
+      "rot_weight": 10,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": ""
+    },
+    {
+      "robot": "l_calf_link",
+      "human": "left_knee",
+      "pos_weight": 0,
+      "rot_weight": 10,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": ""
+    },
+    {
+      "robot": "l_ankle_center",
+      "human": "left_ankle",
+      "pos_weight": 100,
+      "rot_weight": 0,
+      "position": "leg",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": ""
+    },
+    {
+      "robot": "l_ankle_roll_link",
+      "human": "left_ankle",
+      "pos_weight": 0,
+      "rot_weight": 10,
+      "position": "leg",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": "",
+      "human_rot": "left_foot"
+    },
+    {
+      "robot": "l_upper_arm_link",
+      "human": "left_shoulder",
+      "pos_weight": 0,
+      "rot_weight": 50,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0.7071067811865476,
+        0,
+        -0.7071067811865476,
+        0
+      ],
+      "match_pose": "z-90"
+    },
+    {
+      "robot": "l_elbow_link",
+      "human": "left_elbow",
+      "pos_weight": 0,
+      "rot_weight": 10,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0.7071067811865476,
+        0,
+        -0.7071067811865476,
+        0
+      ],
+      "match_pose": "z-90"
+    },
+    {
+      "robot": "l_hand_center_link",
+      "human": "left_wrist",
+      "pos_weight": 10,
+      "rot_weight": 0,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0.7071067811865476,
+        0,
+        -0.7071067811865476,
+        0
+      ],
+      "match_pose": "z-90"
+    },
+    {
+      "robot": "r_thigh_link",
+      "human": "right_hip",
+      "pos_weight": 0,
+      "rot_weight": 10,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": ""
+    },
+    {
+      "robot": "r_calf_link",
+      "human": "right_knee",
+      "pos_weight": 0,
+      "rot_weight": 10,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": ""
+    },
+    {
+      "robot": "r_ankle_center",
+      "human": "right_ankle",
+      "pos_weight": 100,
+      "rot_weight": 0,
+      "position": "leg",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": ""
+    },
+    {
+      "robot": "r_ankle_roll_link",
+      "human": "right_ankle",
+      "pos_weight": 0,
+      "rot_weight": 10,
+      "position": "leg",
+      "rot_offset_wxyz": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "match_pose": "",
+      "human_rot": "right_foot"
+    },
+    {
+      "robot": "r_upper_arm_link",
+      "human": "right_shoulder",
+      "pos_weight": 0,
+      "rot_weight": 50,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "match_pose": "z90"
+    },
+    {
+      "robot": "r_elbow_link",
+      "human": "right_elbow",
+      "pos_weight": 0,
+      "rot_weight": 10,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "match_pose": "z90"
+    },
+    {
+      "robot": "r_hand_center_link",
+      "human": "right_wrist",
+      "pos_weight": 10,
+      "rot_weight": 0,
+      "position": "upper",
+      "rot_offset_wxyz": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "match_pose": "z90"
+    }
+  ],
+  "scaling": {
+    "note": "one uniform scale for legs and upper body: the robot's leg plus upper-body chain length over the human's, the scale the evaluation applies to the human",
+    "hip_center": [
+      "left_hip",
+      "right_hip"
+    ],
+    "robot_hip_center": [
+      "l_hip_pitch_link",
+      "r_hip_pitch_link"
+    ],
+    "leg": {
+      "robot": [
+        [
+          "l_hip_pitch_link",
+          "l_calf_link",
+          "l_ankle_center"
+        ],
+        [
+          "r_hip_pitch_link",
+          "r_calf_link",
+          "r_ankle_center"
+        ]
+      ],
+      "human": [
+        [
+          "left_hip",
+          "left_knee",
+          "left_ankle"
+        ],
+        [
+          "right_hip",
+          "right_knee",
+          "right_ankle"
+        ]
+      ]
+    },
+    "upper": {
+      "robot": [
+        [
+          [
+            "l_hip_pitch_link",
+            "r_hip_pitch_link"
+          ],
+          "l_shoulder_roll_link",
+          "l_elbow_link",
+          "l_hand_center_link"
+        ],
+        [
+          [
+            "l_hip_pitch_link",
+            "r_hip_pitch_link"
+          ],
+          "r_shoulder_roll_link",
+          "r_elbow_link",
+          "r_hand_center_link"
+        ]
+      ],
+      "human": [
+        [
+          [
+            "left_hip",
+            "right_hip"
+          ],
+          "left_shoulder",
+          "left_elbow",
+          "left_wrist"
+        ],
+        [
+          [
+            "left_hip",
+            "right_hip"
+          ],
+          "right_shoulder",
+          "right_elbow",
+          "right_wrist"
+        ]
+      ]
+    }
+  },
+  "floor": {
+    "human_ankles": [
+      "left_ankle",
+      "right_ankle"
+    ],
+    "note": "Ankle centers sit 0.05 m above the sole; explicit native fitted points constrain feet and body.",
+    "constraint": {
+      "enabled": true,
+      "gain": 30,
+      "margin": 0.001,
+      "max_rows": null,
+      "link_points": true,
+      "body_points": {
+        "source": "config:robots/collision/piplus_40v_0908_floor_points.yml",
+        "rows_per_link": 4
+      }
+    }
+  },
+  "gain": 30,
+  "joint_limits": {
+    "gain": 10,
+    "velocity_overrides": {
+      "r_shoulder_pitch_joint": 14.9,
+      "r_shoulder_roll_joint": 14.9,
+      "r_upper_arm_joint": 14.9,
+      "r_elbow_joint": 14.9,
+      "l_shoulder_pitch_joint": 14.9,
+      "l_shoulder_roll_joint": 14.9,
+      "l_upper_arm_joint": 14.9,
+      "l_elbow_joint": 14.9,
+      "head_yaw_joint": 14.9,
+      "head_pitch_joint": 14.9,
+      "r_hip_pitch_joint": 14.9,
+      "r_hip_roll_joint": 14.9,
+      "r_thigh_joint": 14.9,
+      "r_calf_joint": 14.9,
+      "r_ankle_pitch_joint": 14.9,
+      "r_ankle_roll_joint": 14.9,
+      "l_hip_pitch_joint": 14.9,
+      "l_hip_roll_joint": 14.9,
+      "l_thigh_joint": 14.9,
+      "l_calf_joint": 14.9,
+      "l_ankle_pitch_joint": 14.9,
+      "l_ankle_roll_joint": 14.9
+    },
+    "overrides": {
+      "head_yaw_joint": [
+        -1.57,
+        1.57
+      ],
+      "head_pitch_joint": [
+        -0.7,
+        0.7
+      ]
+    },
+    "note": "Physical limits from the original MJCF; head solver bounds follow PiPlus local-region settings. 14.9 rad/s is a retargeting policy, not a hardware specification."
+  },
+  "damping": {
+    "default": 10,
+    "groups": {
+      "shoulder": {
+        "joints": [
+          "r_shoulder_pitch_joint",
+          "r_shoulder_roll_joint",
+          "r_upper_arm_joint",
+          "l_shoulder_pitch_joint",
+          "l_shoulder_roll_joint",
+          "l_upper_arm_joint"
+        ],
+        "value": 1000
+      },
+      "ankle": {
+        "joints": [
+          "r_ankle_pitch_joint",
+          "r_ankle_roll_joint",
+          "l_ankle_pitch_joint",
+          "l_ankle_roll_joint"
+        ],
+        "value": 300
+      }
+    }
+  },
+  "self_collision": {
+    "max_rows": 32,
+    "gain": 30,
+    "margin": 0.002,
+    "selection": "capsules",
+    "capsules": "config:robots/collision/piplus_40v_0908_capsules.yml",
+    "extra_pairs": [],
+    "zero_pose_clearance": true,
+    "penalty": 100000000,
+    "note": "Native setup fits the PiPlus evaluation model; explicit bilateral pairs include folded fixed-link geometry."
+  },
+  "rest_calibration": {
+    "enabled": true,
+    "bones": {
+      "left_shoulder": [
+        "left_elbow",
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "right_shoulder": [
+        "right_elbow",
+        [
+          -1,
+          0,
+          0
+        ]
+      ]
+    },
+    "note": "the SMPL-X template rest pose is not the canonical T-pose the rotation offsets assume (its upper arms hang below level, its forearms are slightly bent), so the arm frames are built on the canonical upper-arm direction and the subject's rest bones. SOMA's rest pose is canonical; its configs turn this off"
+  },
+  "arm_frames": {
+    "enabled": true,
+    "blend_deg": 35,
+    "note": "upper-arm and forearm targets from the bones and the elbow plane (tasks/locomotion/arms.py) instead of the human joint rotations, whose split of the arm twist between shoulder and elbow the robot arm cannot follow"
+  },
+  "contact_lock": {
+    "enabled": true,
+    "target_lock_frames": 8,
+    "target_lock_settle": 5,
+    "no_slip_weight": 200,
+    "no_slip_points": 32,
+    "speed_thresh": 0.45,
+    "ramp_in_frames": 4,
+    "blend_frames": 4,
+    "height_margin": 0.05,
+    "plant_weight": 100,
+    "plant_gain": 10,
+    "plant_sigma": 0.03,
+    "note": "Left foot points precede right foot points, matching left/right human contact channels."
+  },
+  "smoothing": {
+    "sigma_rot": 0.05,
+    "sigma_pos": 0
+  },
+  "solver": {
+    "solver_tol": 0.00001,
+    "converge_max_iters": 300,
+    "converge_tol": 0.001,
+    "bucket": 1024,
+    "steps_per_frame": 2,
+    "root_smooth_weight": 30000,
+    "sca_smooth_weight": 1000,
+    "sca_smooth_decay": 0.85
+  }
+}

@@ -38,6 +38,7 @@ struct EngineSettings {
  ViolationCostContext violation_cost_context=ViolationCostContext::Standalone;
  EngineProfile profile=EngineProfile::Standalone;
  TrajectoryOptions trajectory;
+ bool fast=false;
 };
 // Internal integration boundary: targets have already undergone original human
 // preprocessing. This is not a raw-motion frontend or complete EMR workflow.

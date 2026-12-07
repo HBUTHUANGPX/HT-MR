@@ -7,12 +7,49 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <map>
+#include <memory>
+#include <mutex>
 #include <stdexcept>
 namespace htmr::emr {
 namespace {
 using at::indexing::Slice;
 const umr::Array& field(const umr::Cache&c,const std::string&key){for(const auto&[k,a]:c)if(k==key)return a;throw std::invalid_argument("SMPL-X model missing "+key);}
 at::Tensor tensor(const umr::Cache&c,const std::string&key,bool numpy_float32=true){auto t=umr::array_tensor(field(c,key));if(numpy_float32)t=t.to(at::kFloat);return t.to(at::kDouble);}
+// Model assets are immutable for the process lifetime. Cache only model data;
+// beta lengths, subject templates, expressions and motion stay call-local.
+struct StaticModel {
+ umr::Cache arrays;
+ std::map<std::string,at::Tensor> tensors;
+ std::mutex mutex;
+ explicit StaticModel(const std::filesystem::path&path):arrays(umr::load_cache(path)){
+  arrays.erase(std::remove_if(arrays.begin(),arrays.end(),[](const auto&entry){
+   const auto&key=entry.first;
+   return key!="shapedirs"&&key!="J_regressor"&&key!="v_template"&&key!="kintree_table"&&key!="hands_meanl"&&key!="hands_meanr";
+  }),arrays.end());
+ }
+ at::Tensor get(const std::string&key,bool numpy_float32=true){
+  std::lock_guard<std::mutex> lock(mutex);
+  auto found=tensors.find(key);if(found!=tensors.end())return found->second;
+  // Preserve the original float32 rounding, but keep the full shape space in
+  // float32. Each requested shape/expression slice is packed before widening.
+  auto value=key=="shapedirs"?umr::array_tensor(field(arrays,key)).to(at::kFloat):tensor(arrays,key,numpy_float32);
+  tensors.emplace(key,value);
+  // array_tensor owns its storage, so decoded NPZ bytes can be released.
+  arrays.erase(std::remove_if(arrays.begin(),arrays.end(),[&](const auto&entry){return entry.first==key;}),arrays.end());
+  return value;
+ }
+};
+std::shared_ptr<StaticModel> static_model(const std::filesystem::path&path){
+ static std::mutex mutex;
+ static std::map<std::filesystem::path,std::shared_ptr<StaticModel>> models;
+ // Absolute keys distinguish identical relative paths used from different CWDs.
+ const auto key=std::filesystem::absolute(path);
+ std::lock_guard<std::mutex> lock(mutex);
+ auto found=models.find(key);if(found!=models.end())return found->second;
+ auto model=std::make_shared<StaticModel>(key);
+ models.emplace(key,model);return model;
+}
 at::Tensor rodrigues(const at::Tensor&v){
  auto angle=at::norm(v+1e-8,2,{1},true),direction=v/angle;
  auto cosine=at::cos(angle).unsqueeze(1),sine=at::sin(angle).unsqueeze(1);
@@ -34,25 +71,25 @@ HumanMotion smplx_motion(const SmplxParams&p,const std::filesystem::path&root,in
  if(batch<=0||frames<=0||p.poses.cols()!=165||p.translation.rows()!=frames||p.translation.cols()!=3)throw std::invalid_argument("SMPL-X pose/translation/batch dimensions");
  std::string gender=p.gender;std::transform(gender.begin(),gender.end(),gender.begin(),[](unsigned char c){return std::toupper(c);});
  auto model_path=root/"smplx"/("SMPLX_"+gender+".npz");
- auto c=umr::load_cache(model_path);
- auto dirs=tensor(c,"shapedirs"),regressor=tensor(c,"J_regressor");
- auto base=p.template_vertices?umr::array_tensor(*p.template_vertices).to(at::kDouble):tensor(c,"v_template");
+ auto model=static_model(model_path);
+ auto dirs=model->get("shapedirs"),regressor=model->get("J_regressor");
+ auto base=p.template_vertices?umr::array_tensor(*p.template_vertices).to(at::kDouble):model->get("v_template");
  if(dirs.dim()!=3||dirs.size(1)!=3||base.dim()!=2||base.size(0)!=dirs.size(0)||base.size(1)!=3||regressor.dim()!=2||regressor.size(0)!=55||regressor.size(1)!=base.size(0))throw std::invalid_argument("SMPL-X model array dimensions");
  const int64_t num_betas=std::max<int64_t>(p.betas.size(),1),available=dirs.size(2)<300?10:300;
  if(num_betas>available)throw std::invalid_argument("SMPL-X beta count exceeds model shape space");
  auto options=at::TensorOptions().dtype(at::kDouble);auto beta=at::zeros({1,num_betas},options);
  for(int64_t i=0;i<p.betas.size();++i)beta.data_ptr<double>()[i]=p.betas[i];
  // np.array's dtype conversion packs a sliced last dimension before Torch construction.
- auto shape_dirs=dirs.slice(2,0,num_betas).contiguous();
+ auto shape_dirs=dirs.slice(2,0,num_betas).contiguous().to(at::kDouble);
  auto shaped=base.unsqueeze(0)+at::einsum("bl,mkl->bmk",{beta,shape_dirs});
  auto rest=umr::body_joint_regression(shaped,regressor)[0];
- auto parents=tensor(c,"kintree_table").select(0,0).to(at::kLong).contiguous();parents[0]=-1;
+ auto parents=model->get("kintree_table").select(0,0).to(at::kLong).contiguous();parents[0]=-1;
  if(parents.numel()!=55)throw std::invalid_argument("SMPL-X parent count");
  auto mean=at::zeros({55,3},options);
- if(!p.flat_hand_mean){mean.slice(0,25,40).copy_(tensor(c,"hands_meanl",false).reshape({15,3}));mean.slice(0,40,55).copy_(tensor(c,"hands_meanr",false).reshape({15,3}));}
+ if(!p.flat_hand_mean){mean.slice(0,25,40).copy_(model->get("hands_meanl",false).reshape({15,3}));mean.slice(0,40,55).copy_(model->get("hands_meanr",false).reshape({15,3}));}
  at::Tensor expression_joints;
  if(p.expression){auto expression=umr::array_tensor(*p.expression).to(at::kDouble);if(expression.dim()!=2||expression.size(0)!=frames)throw std::invalid_argument("SMPL-X expression dimensions");
-  if(expression.ne(0).any().item<bool>()){const int64_t start=dirs.size(2)<400?10:300,n=std::min<int64_t>(expression.size(1),10);auto expr_dirs=dirs.slice(2,start,start+n).contiguous();auto jx=umr::body_expression_joint_regression(regressor,expr_dirs);expression_joints=at::einsum("jck,tk->tjc",{jx,expression.slice(1,0,n)});}
+  if(expression.ne(0).any().item<bool>()){const int64_t start=dirs.size(2)<400?10:300,n=std::min<int64_t>(expression.size(1),10);auto expr_dirs=dirs.slice(2,start,start+n).contiguous().to(at::kDouble);auto jx=umr::body_expression_joint_regression(regressor,expr_dirs);expression_joints=at::einsum("jck,tk->tjc",{jx,expression.slice(1,0,n)});}
  }
  HumanMotion out;out.human_model="smplx";out.fps=p.fps;out.floor_z=p.floor_z;out.joint_names=smplx_joint_names();out.rest_ground=shaped.index({0,Slice(),1}).min().item<double>();
  auto rest_c=rest.contiguous();for(int j=0;j<55;++j){int parent=parents.data_ptr<int64_t>()[j];if(parent>=j||parent< -1)throw std::invalid_argument("SMPL-X parent ordering");out.parents.push_back(parent);out.rest_positions.emplace_back(rest_c.data_ptr<double>()[j*3],rest_c.data_ptr<double>()[j*3+1],rest_c.data_ptr<double>()[j*3+2]);}

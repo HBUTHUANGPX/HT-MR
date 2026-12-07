@@ -13,5 +13,5 @@ struct Result { Solution tight,relaxed; };
 Result solve(int n,int m,int p,const double* Q,const double* c,
     const double* A,const double* b,const double* G,const double* h,
     const double* penalty,const double* x,const double* y,const double* z,
-    bool warm,double eps_abs,int max_iter,bool ruiz,double target_kappa);
+    bool warm,double eps_abs,int max_iter,bool ruiz,double target_kappa,bool diagnostics=true);
 }

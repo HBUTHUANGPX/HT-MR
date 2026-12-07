@@ -14,6 +14,10 @@
 
 #include "elastiqp/common.hpp"
 
+#ifndef ELASTIQP_PROFILE_SCOPE
+#define ELASTIQP_PROFILE_SCOPE(name) ((void)0)
+#endif
+
 namespace elastiqp::das {
 
 struct Settings {
@@ -106,7 +110,8 @@ class Solver {
     // on large problems, roughly, once n*(m+p)>16384.
     Qs_.resize(n_, n_);
     Cts_.resize(n_, mp_);
-    llt_ = Eigen::LLT<MatrixXd, Eigen::Upper>(n_);
+    // compute() fully overwrites the factor and retains same-size capacity.
+    if (llt_size_ != n_) { llt_ = Eigen::LLT<MatrixXd, Eigen::Upper>(n_); llt_size_ = n_; }
     qs_.resize(n_);
     rhss_.resize(mp_);
     ws_.resize(p_);
@@ -240,7 +245,10 @@ class Solver {
   bool refactored() const { return refactored_; }
   int refactors() const { return refactors_; }
 
-  const Solution& solve() {
+  // Diagnostics are optional only for callers consuming primal/dual state.
+  const Solution& solve(bool diagnostics = true) {
+    diagnostics_ = diagnostics;
+    ELASTIQP_PROFILE_SCOPE("qp.solve");
     sol_.iters = 0;
     sol_.outer_iters = 0;
     refactors_ = 0;
@@ -648,6 +656,7 @@ class Solver {
   // Cholesky of Q_s, doubling the prox shift until pivots are acceptable; then
   // M = L^{-1} C_s^T.
   bool factor(double eps_start = 0.0) {
+    ELASTIQP_PROFILE_SCOPE("qp.cholesky");
     double scale = 0.0;
     for (int i = 0; i < n_; ++i) scale = std::max(scale, std::abs(Qs_(i, i)));
     eps_ = eps_start;
@@ -781,6 +790,7 @@ class Solver {
   // Applies the current scaling; re-equilibrates from the user frame
   // (preserving x) when invalid or drifted.
   void rescale_matrices() {
+    ELASTIQP_PROFILE_SCOPE("qp.ruiz");
     apply_matrix_scaling();
     if (!settings.ruiz) return;
     bool refresh = !scaled_valid_;
@@ -798,8 +808,11 @@ class Solver {
       apply_matrix_scaling();
       for (int it = 0; it < settings.ruiz_max_iter; ++it) {
         if (scaling_pass(fx_, fr_) <= settings.ruiz_tol) break;
-        Qs_ = fx_.asDiagonal() * Qs_ * fx_.asDiagonal();
-        Cts_ = fx_.asDiagonal() * Cts_ * fr_.asDiagonal();
+        // Preserve (left * entry) * right, including signed zeros.
+        for (int j=0;j<n_;++j) for (int i=0;i<n_;++i)
+          Qs_(i,j) = (fx_[i] * Qs_(i,j)) * fx_[j];
+        for (int j=0;j<mp_;++j) for (int i=0;i<n_;++i)
+          Cts_(i,j) = (fx_[i] * Cts_(i,j)) * fr_[j];
         dx_ = dx_.cwiseProduct(fx_);
         dr_ = dr_.cwiseProduct(fr_);
         const double gamma = ruiz_cost_gamma(Qs_);
@@ -815,8 +828,10 @@ class Solver {
     rhs_dirty_ = true;
   }
   void apply_matrix_scaling() {
-    Qs_ = c_ * dx_.asDiagonal() * Q_ * dx_.asDiagonal();
-    Cts_ = dx_.asDiagonal() * Ct_ * dr_.asDiagonal();
+    for (int j=0;j<n_;++j) for (int i=0;i<n_;++i)
+      Qs_(i,j) = ((c_ * dx_[i]) * Q_(i,j)) * dx_[j];
+    for (int j=0;j<mp_;++j) for (int i=0;i<n_;++i)
+      Cts_(i,j) = (dx_[i] * Ct_(i,j)) * dr_[j];
     for (int i = 0; i < p_; ++i) ws_[i] = c_ * penalty_[i] / dr_[m_ + i];
   }
   void rescale_vectors() {
@@ -1140,6 +1155,7 @@ class Solver {
   }
 
   Status ldp(int& iters) {
+    ELASTIQP_PROFILE_SCOPE("qp.ldp");
     // +1: new row came from inactive (lam rising from 0); -1: from saturated
     // (falling from hi).
     int singular_sign = 0;
@@ -1282,6 +1298,7 @@ class Solver {
   // Unscales the solution and computes residuals and objectives in the user
   // frame.
   const Solution& finish(Status st) {
+    ELASTIQP_PROFILE_SCOPE("qp.finish");
     sol_.status = st;
     sol_.x = dx_.cwiseProduct(x_);
     sol_.n_active = sol_.n_saturated = 0;
@@ -1309,6 +1326,7 @@ class Solver {
     }
     sol_.converged = st == Status::kSolved ? 1 : 0;
     have_solution_ = st == Status::kSolved;
+    if (!diagnostics_) return sol_;
     res_.noalias() = Ct_.transpose() * sol_.x;
     res_ -= rhs_;
     // Hard rows (penalty = inf) have no elastic slack: t = 0, z_t = inf, and
@@ -1343,9 +1361,11 @@ class Solver {
   VectorXd q_, rhs_, penalty_, qs_, rhss_, ws_, dx_, dr_;
   double c_ = 1.0, drift_ = 1.0, eq_infeas_ = 0.0;
   bool scaled_valid_ = false;
+  bool diagnostics_ = true;
   int n_eq_ = 0, n_dropped_ = 0;
   // Cholesky of Q_s and LDP data in the whitened frame; Mt_ = M.
   Eigen::LLT<MatrixXd, Eigen::Upper> llt_;
+  int llt_size_ = -1;
   double eps_ = 0.0;
   MatrixXd Mt_;
   VectorXd scale_, hi_, d_, v_, u_, uS_, mu_, x_, xc_, lam_full_;

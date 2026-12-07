@@ -1,3 +1,4 @@
+#include "../profiling.hpp"
 // frax f5e87ab FrameTask and rotation_utils.orientation_error_quat.
 #include "frame_task.hpp"
 #include <stdexcept>
@@ -10,7 +11,7 @@ Eigen::Vector4d frax_matrix_quaternion(const Eigen::Matrix3d&R){
  if(ww>=xx&&ww>=yy&&ww>=zz)q<<ww,wx,wy,wz;else if(xx>=yy&&xx>=zz)q<<wx,xx,xy,xz;else if(yy>=zz)q<<wy,xy,yy,yz;else q<<wz,xz,yz,zz;
  return q/std::sqrt(std::fma(q[3],q[3],std::fma(q[2],q[2],std::fma(q[0],q[0],q[1]*q[1]))));
 }
-TaskRows frame_task(const std::vector<TrackedFrame>&frames){
+TaskRows frame_task(const std::vector<TrackedFrame>&frames){HTMR_PROFILE_SCOPE("rows.frame_task");
  if(frames.empty())throw std::invalid_argument("FrameTask needs frames");const auto nv=frames[0].Jv.cols();TaskRows t{Eigen::MatrixXd(frames.size()*6,nv),Eigen::VectorXd(frames.size()*6),Eigen::VectorXd(frames.size()*6)};
  for(std::size_t i=0;i<frames.size();++i){const auto&f=frames[i];if(f.Jv.rows()!=3||f.Jw.rows()!=3||f.Jv.cols()!=nv||f.Jw.cols()!=nv)throw std::invalid_argument("frame Jacobian dimensions");
  const auto row=i*6;t.J.middleRows(row,3)=f.Jv;t.J.middleRows(row+3,3)=f.Jw;

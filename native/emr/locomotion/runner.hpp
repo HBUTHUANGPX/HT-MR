@@ -10,6 +10,9 @@ struct RunnerOptions {
  std::optional<std::string> spheres;
  std::optional<bool> floor;
  bool self_collision=true;
+ bool fast=false;
+ std::optional<int> fast_steps;
+ std::optional<double> fast_tol; // QP eps_abs, only with fast=true.
 };
 class LocomotionRunner {
 public:

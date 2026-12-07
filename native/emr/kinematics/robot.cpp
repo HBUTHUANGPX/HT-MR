@@ -1,3 +1,4 @@
+#include "../profiling.hpp"
 #include "robot.hpp"
 #include <boost/property_tree/ptree.hpp>
 #include <boost/property_tree/xml_parser.hpp>
@@ -164,7 +165,7 @@ double RobotJoint::coordinate(const Eigen::Ref<const Eigen::VectorXd>&actuated)c
 RobotPose RobotKinematics::forward(const Eigen::VectorXd&q)const{return forward_impl(q,false);}
 RobotPose RobotKinematics::forward_with_root_quaternion(const Eigen::VectorXd&q,const Eigen::Vector4d&quat)const{return forward_impl(q,false,&quat);}
 RobotPose RobotKinematics::forward_sanity(const Eigen::VectorXd&q)const{return forward_impl(q,true);}
-RobotPose RobotKinematics::forward_impl(const Eigen::VectorXd& q,bool sanity,const Eigen::Vector4d* root_quaternion) const {
+RobotPose RobotKinematics::forward_impl(const Eigen::VectorXd& q,bool sanity,const Eigen::Vector4d* root_quaternion) const {HTMR_PROFILE_SCOPE("kinematics.fk");
   if(q.size()!=nq()||(!sanity&&!q.allFinite())) throw std::invalid_argument("invalid robot configuration");
   // Frax normalizes the quaternion on every matrix conversion.
   Eigen::Quaterniond quat(q[3],q[4],q[5],q[6]);
@@ -211,7 +212,7 @@ Eigen::MatrixXd RobotKinematics::jacobian(const RobotPose&p,int id,const Eigen::
   }
   return reduced;
 }
-Eigen::MatrixXd RobotKinematics::jacobian_impl(const RobotPose& p,int id,const Eigen::Vector3d& local,bool expanded) const {
+Eigen::MatrixXd RobotKinematics::jacobian_impl(const RobotPose& p,int id,const Eigen::Vector3d& local,bool expanded) const {HTMR_PROFILE_SCOPE("kinematics.jacobian");
   const int ncols=expanded?6+expanded_dofs_:nv();
   const auto column=[&](const RobotJoint&j){return expanded?j.expanded_actuator:j.actuator;};
   const auto& tf=p.links.values.at(id);

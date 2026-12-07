@@ -1,12 +1,45 @@
 // frax f5e87ab: ik/solver.py DiffIKSolver step/converge, core/robot.py integrate.
 #include "step.hpp"
+#ifdef HTMR_EMR_FAST_BACKEND
+#include "../solver/fast_backend.hpp"
+#endif
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 namespace htmr::emr {
+bool fast_solver_available() noexcept {
+#if defined(HTMR_EMR_FAST_BACKEND) && (defined(__GNUC__) || defined(__clang__)) && defined(__x86_64__)
+ return __builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma");
+#else
+ return false;
+#endif
+}
+void reset_fast_solver(){
+ if(!fast_solver_available())throw std::runtime_error("FAST requires an enabled AVX2/FMA backend and compatible CPU");
+#ifdef HTMR_EMR_FAST_BACKEND
+ fast_backend::reset();
+#endif
+}
 namespace {
 StepResult solve(const State&s,const Linearize&linearize,const QpOptions&o){
- auto l=linearize(s.q);auto r=solve_qp(l.qp,s.warm,o);
- return {{s.q,{r.tight.x,r.tight.y,r.tight.z}},r.tight.x,r.tight.iters,r.tight.converged!=0,l.cost};
+ auto l=linearize(s.q);auto tight_options=o;
+ if(o.fast){
+  if(!fast_solver_available())throw std::runtime_error("FAST requires an enabled AVX2/FMA backend and compatible CPU");
+#ifdef HTMR_EMR_FAST_BACKEND
+  const auto&q=l.qp;const auto n=q.c.size(),m=q.b.size(),p=q.h.size();
+  if(n<=0||n>=std::numeric_limits<int>::max()||m>std::numeric_limits<int>::max()||p>std::numeric_limits<int>::max()||q.P.rows()!=n||q.P.cols()!=n||q.A.rows()!=m||q.A.cols()!=n||q.G.rows()!=p||q.G.cols()!=n||q.penalty.size()!=p)
+   throw std::invalid_argument("FAST QP shape mismatch");
+  if(s.warm.x.size()!=n||s.warm.y.size()!=m||s.warm.z.size()!=p)throw std::invalid_argument("FAST warm-start shape mismatch");
+  PrimalDualResult r;r.x.resize(n);r.y.resize(m);r.z.resize(p);
+  fast_backend::Settings settings;settings.eps_abs=o.eps_abs;settings.max_iter=o.max_iter;settings.ruiz=o.ruiz;
+  settings.reuse=o.fast_reuse;settings.ruiz_refresh_ratio=o.fast_ruiz_refresh_ratio;
+  const auto result=fast_backend::solve(static_cast<int>(n),static_cast<int>(m),static_cast<int>(p),q.P.data(),q.c.data(),q.A.data(),q.b.data(),q.G.data(),q.h.data(),q.penalty.data(),s.warm.x.data(),s.warm.y.data(),s.warm.z.data(),r.x.data(),r.y.data(),r.z.data(),settings);
+  return {{s.q,{r.x,r.y,r.z}},r.x,result.iters,result.converged!=0,l.cost};
+#endif
+ }
+ // DiffIK only consumes the tight solution; relaxation has no trajectory consumer.
+ tight_options.target_kappa=0.;auto r=solve_qp_primal_dual(l.qp,s.warm,tight_options);
+ return {{s.q,{r.x,r.y,r.z}},r.x,r.iters,r.converged!=0,l.cost};
 }
 }
 StepResult step(const State&s,const Linearize&l,const Integrate&i,double dt,const QpOptions&o){
