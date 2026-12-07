@@ -1,5 +1,5 @@
 #include "floating_overlap.hpp"
-#include "../dexterous/geometry_backend.hpp"
+#include "emr/dexterous/geometry_backend.hpp"
 #include <mujoco/mujoco.h>
 #include <Eigen/LU>
 #include <algorithm>

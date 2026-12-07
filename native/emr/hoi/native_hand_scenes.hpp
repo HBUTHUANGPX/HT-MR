@@ -1,7 +1,7 @@
 #pragma once
 #include "dataset_inputs.hpp"
 #include "hand_grab.hpp"
-#include "../dexterous/hand_mirror.hpp"
+#include "emr/dexterous/hand_mirror.hpp"
 
 namespace htmr::emr::hoi {
 // raw_bodies carries mesh provenance; its poses may be uncropped (HUMOTO) or

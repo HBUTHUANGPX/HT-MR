@@ -1,5 +1,5 @@
 #include "registry.hpp"
-#include "../data/roots.hpp"
+#include "emr/data/roots.hpp"
 #include <cerrno>
 #include <cstdlib>
 #include <filesystem>
@@ -10,16 +10,33 @@
 #include <unistd.h>
 #include <vector>
 #include <algorithm>
+#include <cstdint>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
 
 namespace fs = std::filesystem;
 using namespace htmr::emr;
 namespace {
+fs::path current_executable() {
+#ifdef __APPLE__
+  std::uint32_t sz = 0;
+  _NSGetExecutablePath(nullptr, &sz);
+  std::string buf(sz, '\0');
+  if (_NSGetExecutablePath(buf.data(), &sz) != 0) {
+    throw std::runtime_error("_NSGetExecutablePath failed");
+  }
+  return fs::canonical(buf.c_str());
+#else
+  return fs::canonical("/proc/self/exe");
+#endif
+}
 void require(bool ok, const char *message) {
   if (!ok) throw std::runtime_error(message);
 }
 void child(const fs::path &prefix) {
-  const auto installed = prefix / "share/htmr/configs/emr";
-  require(fs::canonical("/proc/self/exe") == prefix / "bin/registry-probe",
+  const auto installed = fs::canonical(prefix) / "share/htmr/configs/emr";
+  require(current_executable() == fs::canonical(prefix / "bin/registry-probe"),
           "probe must be a real executable copy");
   require(emr_roots().config == installed, "installed config discovery");
   require(data::roots().config == installed, "data installed config discovery");
@@ -80,31 +97,37 @@ int main(int argc, char **argv) {
       fs::path path;
       ~Cleanup() { std::error_code ec; fs::remove_all(path, ec); }
     } cleanup{temp};
-    const auto source_executable = fs::canonical("/proc/self/exe");
+    const auto source_executable = current_executable();
     const auto source_manifest = fs::path(source_executable.string() + ".runtime");
-    std::ifstream manifest(source_manifest);
-    require(bool(manifest), "sealed runtime manifest required");
     std::vector<fs::path> resources;
     int parent_depth = 0;
-    for (std::string line; std::getline(manifest, line);) {
-      const auto a = line.find('\t');
-      const auto b = line.find('\t', a == std::string::npos ? a : a + 1);
-      require(a != std::string::npos && b != std::string::npos,
-              "malformed runtime manifest");
-      // runtime_entry verifies this group before entering main. Keep the
-      // original sealed manifest byte-for-byte; never reseal or skip checks.
-      if (!line.starts_with("resource/")) continue;
-      fs::path relative = line.substr(b + 1);
-      require(!relative.empty() && !relative.is_absolute(), "relative runtime resource required");
-      int depth = 0;
-      for (const auto &part : relative) {
-        if (part == "..") --depth;
-        else if (part != ".") ++depth;
-        parent_depth = std::max(parent_depth, -depth);
+    const bool has_manifest = fs::is_regular_file(source_manifest);
+#ifdef __linux__
+    require(has_manifest, "sealed runtime manifest required");
+#endif
+    if (has_manifest) {
+      std::ifstream manifest(source_manifest);
+      require(bool(manifest), "sealed runtime manifest required");
+      for (std::string line; std::getline(manifest, line);) {
+        const auto a = line.find('\t');
+        const auto b = line.find('\t', a == std::string::npos ? a : a + 1);
+        require(a != std::string::npos && b != std::string::npos,
+                "malformed runtime manifest");
+        // runtime_entry verifies this group before entering main. Keep the
+        // original sealed manifest byte-for-byte; never reseal or skip checks.
+        if (!line.starts_with("resource/")) continue;
+        fs::path relative = line.substr(b + 1);
+        require(!relative.empty() && !relative.is_absolute(), "relative runtime resource required");
+        int depth = 0;
+        for (const auto &part : relative) {
+          if (part == "..") --depth;
+          else if (part != ".") ++depth;
+          parent_depth = std::max(parent_depth, -depth);
+        }
+        resources.push_back(relative);
       }
-      resources.push_back(relative);
+      require(manifest.eof(), "read runtime manifest");
     }
-    require(manifest.eof(), "read runtime manifest");
     // Build manifests may reach source resources through several ../ levels.
     // Pad the temporary layout so every copied resource stays inside cleanup.
     auto prefix = fs::path(temp);
@@ -116,7 +139,9 @@ int main(int argc, char **argv) {
     fs::create_directories(cwd);
     fs::create_directories(prefix / "share/htmr/configs");
     fs::copy_file(source_executable, executable);
-    fs::copy_file(source_manifest, executable.string() + ".runtime");
+    if (has_manifest) {
+      fs::copy_file(source_manifest, executable.string() + ".runtime");
+    }
     fs::copy(fs::absolute(argv[1]), prefix / "share/htmr/configs/emr",
              fs::copy_options::recursive);
     for (const auto &relative : resources) {

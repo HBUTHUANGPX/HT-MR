@@ -5,7 +5,7 @@
 #include <unistd.h>
 int main() {
  namespace fs=std::filesystem;
- const auto dir=fs::temp_directory_path()/("htmr-source-path-"+std::to_string(getpid()));
+ const auto dir=fs::weakly_canonical(fs::temp_directory_path())/("htmr-source-path-"+std::to_string(getpid()));
  struct Cleanup { fs::path path; ~Cleanup(){fs::remove_all(path);} } cleanup{dir};
  fs::create_directories(dir/"repo/data");
  fs::create_directories(dir/"storage/child");

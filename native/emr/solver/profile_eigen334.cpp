@@ -1,5 +1,5 @@
 #include "profile_bridge.hpp"
-#include "../profiling.hpp"
+#include "emr/profiling.hpp"
 #define ELASTIQP_PROFILE_SCOPE(name) HTMR_PROFILE_SCOPE(name)
 // Namespace isolation prevents weak Eigen/ElastiQP template symbols from
 // coalescing with the system-Eigen implementations elsewhere in the process.

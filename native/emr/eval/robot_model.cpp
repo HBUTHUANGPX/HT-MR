@@ -1,6 +1,6 @@
 #include "robot_model.hpp"
-#include "../config/registry.hpp"
-#include "../hoi/head_evaluator.hpp"
+#include "emr/config/registry.hpp"
+#include "emr/hoi/head_evaluator.hpp"
 #include <algorithm>
 #include <boost/property_tree/ptree.hpp>
 #include <boost/property_tree/xml_parser.hpp>

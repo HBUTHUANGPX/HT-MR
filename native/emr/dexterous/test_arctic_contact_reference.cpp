@@ -4,8 +4,8 @@
 #include "hand_mirror.hpp"
 #include "contact_preparation.hpp"
 #include "hand_pipeline.hpp"
-#include "../hoi/dataset_inputs.hpp"
-#include "../human/numeric.hpp"
+#include "emr/hoi/dataset_inputs.hpp"
+#include "emr/human/numeric.hpp"
 #include <bit>
 #include <iostream>
 #include <map>

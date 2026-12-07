@@ -1,7 +1,7 @@
 #pragma once
 #include "hand_pair.hpp"
 #include "hand_labels.hpp"
-#include "../hoi/dataset_inputs.hpp"
+#include "emr/hoi/dataset_inputs.hpp"
 
 namespace htmr::emr {
 // Raw dataset preparation only. CLI policy, robot settings and solving belong

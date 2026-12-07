@@ -1,10 +1,10 @@
 #include "input.hpp"
-#include "../eval/hoi_humoto_input.hpp"
-#include "../eval/hoi_reports.hpp"
-#include "../hoi/dataset_inputs.hpp"
-#include "../hoi/hoi_clips.hpp"
-#include "../human/motion.hpp"
-#include "../locomotion/cli_options.hpp"
+#include "emr/eval/hoi_humoto_input.hpp"
+#include "emr/eval/hoi_reports.hpp"
+#include "emr/hoi/dataset_inputs.hpp"
+#include "emr/hoi/hoi_clips.hpp"
+#include "emr/human/motion.hpp"
+#include "emr/locomotion/cli_options.hpp"
 namespace htmr::emr::vis {
 namespace fs = std::filesystem;
 using eval::hoi_eval::from_value;

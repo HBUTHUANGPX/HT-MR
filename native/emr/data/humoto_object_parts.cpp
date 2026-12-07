@@ -1,5 +1,5 @@
-#include "../dexterous/production_geometry.hpp"
-#include "../dexterous/surface_grid.hpp"
+#include "emr/dexterous/production_geometry.hpp"
+#include "emr/dexterous/surface_grid.hpp"
 #include "humoto.hpp"
 #include "humoto_io.hpp"
 #include "umr/random.hpp"
@@ -11,7 +11,7 @@
 #include <set>
 #define ENABLE_VHACD_IMPLEMENTATION 1
 #define VHACD_DISABLE_THREADING 0
-#include "../../vendor/vhacd/VHACD.h"
+#include "vendor/vhacd/VHACD.h"
 namespace htmr::emr::data {
 namespace {
 using namespace humoto_detail;

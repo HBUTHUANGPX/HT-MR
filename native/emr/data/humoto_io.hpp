@@ -1,7 +1,7 @@
 #pragma once
-#include "../config/registry.hpp"
+#include "emr/config/registry.hpp"
 #include "roots.hpp"
-#include "../locomotion/cli_options.hpp"
+#include "emr/locomotion/cli_options.hpp"
 #include "umr/array.hpp"
 #include "umr/smplx.hpp"
 #include "umr/unicode.hpp"

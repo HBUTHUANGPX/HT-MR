@@ -1,6 +1,6 @@
 #pragma once
 #include "hand_input.hpp"
-#include "../dexterous/hand_pair.hpp"
+#include "emr/dexterous/hand_pair.hpp"
 namespace htmr::emr::hoi {
 // Native GRAB/MANO output -> raw hand/contact scenes for the production solver.
 // No external surface, anchors, object planes or solved palms. Left is mirrored

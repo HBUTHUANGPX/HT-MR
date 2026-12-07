@@ -1,6 +1,6 @@
 #pragma once
-#include "../dexterous/hand_metrics.hpp"
-#include "../hoi/robot_composition.hpp"
+#include "emr/dexterous/hand_metrics.hpp"
+#include "emr/hoi/robot_composition.hpp"
 #include "robot_model.hpp"
 #include <nlohmann/json.hpp>
 #include <optional>

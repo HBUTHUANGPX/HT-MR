@@ -1,7 +1,7 @@
 #include "constraints.hpp"
 #include "numpy_gaussian.hpp"
 #include "numpy_math.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/scipy_math.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

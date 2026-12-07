@@ -1,7 +1,7 @@
 #pragma once
 #include "pipeline.hpp"
 #include "result.hpp"
-#include "../config/config.hpp"
+#include "emr/config/config.hpp"
 namespace htmr::emr {
 struct RunnerOptions {
  std::filesystem::path repository_root,config_root,assets_root;

@@ -1,6 +1,6 @@
 #include "hoi_reports.hpp"
-#include "../config/registry.hpp"
-#include "../locomotion/cli_options.hpp"
+#include "emr/config/registry.hpp"
+#include "emr/locomotion/cli_options.hpp"
 #include <cmath>
 #include <fstream>
 #include <iomanip>

@@ -1,4 +1,4 @@
-#include "../human/numeric.hpp"
+#include "emr/human/numeric.hpp"
 #include "contact_preparation.hpp"
 #include "hand_labels.hpp"
 #ifdef HTMR_HAND_CONTACT_MAPPING_TEST

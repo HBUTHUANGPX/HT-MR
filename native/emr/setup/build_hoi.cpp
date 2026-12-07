@@ -1,4 +1,4 @@
-#include "../hoi/robot_composition.hpp"
+#include "emr/hoi/robot_composition.hpp"
 #include "common.hpp"
 #include <algorithm>
 #include <boost/property_tree/ptree.hpp>

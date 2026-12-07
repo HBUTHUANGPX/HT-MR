@@ -1,7 +1,7 @@
 // frax f5e87ab: ik/solver.py DiffIKSolver step/converge, core/robot.py integrate.
 #include "step.hpp"
 #ifdef HTMR_EMR_FAST_BACKEND
-#include "../solver/fast_backend.hpp"
+#include "emr/solver/fast_backend.hpp"
 #endif
 #include <cmath>
 #include <limits>

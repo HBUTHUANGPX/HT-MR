@@ -1,5 +1,5 @@
 #pragma once
-#include "../human/smplx.hpp"
+#include "emr/human/smplx.hpp"
 namespace htmr::emr::hoi {
 // Original GRAB fullpose is absolute 55-joint axis-angle, with subject
 // template, expression, zero betas and flat_hand_mean=true. nullopt retains

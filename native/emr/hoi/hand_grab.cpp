@@ -1,5 +1,5 @@
 #include "hand_grab.hpp"
-#include "../dexterous/hand_mirror.hpp"
+#include "emr/dexterous/hand_mirror.hpp"
 namespace htmr::emr::hoi {
 std::array<HandPairInput,2> grab_hand_scenes(const GrabHoiInput& input){
  const auto hands=grab_hand_inputs(input);

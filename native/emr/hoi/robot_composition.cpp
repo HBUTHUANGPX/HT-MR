@@ -1,5 +1,5 @@
 #include "robot_composition.hpp"
-#include "../human/poses.hpp"
+#include "emr/human/poses.hpp"
 #include <boost/property_tree/ptree.hpp>
 #include <boost/property_tree/xml_parser.hpp>
 #include <fstream>

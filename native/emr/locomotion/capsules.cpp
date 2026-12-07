@@ -1,4 +1,4 @@
-#include "../profiling.hpp"
+#include "emr/profiling.hpp"
 #include "capsules.hpp"
 #include "geometry.hpp"
 #include <cmath>

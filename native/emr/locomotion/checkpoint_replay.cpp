@@ -1,5 +1,5 @@
 #include "pipeline.hpp"
-#include "../config/config.hpp"
+#include "emr/config/config.hpp"
 #include "motion.hpp"
 #include <fstream>
 #include <iostream>

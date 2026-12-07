@@ -1,5 +1,5 @@
 #pragma once
-#include "../kinematics/robot.hpp"
+#include "emr/kinematics/robot.hpp"
 #include <array>
 #include <limits>
 #include <span>

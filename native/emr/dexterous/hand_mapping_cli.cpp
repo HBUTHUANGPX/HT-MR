@@ -1,5 +1,5 @@
-#include "../human/motion.hpp"
-#include "../human/numeric.hpp"
+#include "emr/human/motion.hpp"
+#include "emr/human/numeric.hpp"
 #include "hand_mapping.hpp"
 #include <fstream>
 #include <iomanip>

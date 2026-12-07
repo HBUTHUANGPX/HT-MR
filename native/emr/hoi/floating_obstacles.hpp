@@ -1,6 +1,6 @@
 #pragma once
-#include "../dexterous/object_parts.hpp"
-#include "../dexterous/hand_float_fk.hpp"
+#include "emr/dexterous/object_parts.hpp"
+#include "emr/dexterous/hand_float_fk.hpp"
 namespace htmr::emr::hoi {
 // Original coupled pass: one convex surface hull per other-hand link, using
 // the original float32 Torch FK and opposite-hand scene reflection.

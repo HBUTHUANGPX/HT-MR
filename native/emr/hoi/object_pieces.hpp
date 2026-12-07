@@ -1,6 +1,6 @@
 #pragma once
 #include "head_avoidance.hpp"
-#include "../dexterous/hand_pipeline.hpp"
+#include "emr/dexterous/hand_pipeline.hpp"
 namespace htmr::emr::hoi {
 std::vector<Points> hoi_head_object_pieces(const Points&, const std::vector<Points>&, bool open_cavity);
 struct HoiObjectPieces {

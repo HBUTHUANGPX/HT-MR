@@ -1,6 +1,6 @@
 #include "bench_options.hpp"
-#include "../locomotion/cli_options.hpp"
-#include "../human/numeric.hpp"
+#include "emr/locomotion/cli_options.hpp"
+#include "emr/human/numeric.hpp"
 #include "umr/pickle.hpp"
 #include "umr/unicode.hpp"
 #include <algorithm>

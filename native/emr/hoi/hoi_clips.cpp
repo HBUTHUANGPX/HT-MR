@@ -1,5 +1,5 @@
 #include "hoi_clips.hpp"
-#include "../config/registry.hpp"
+#include "emr/config/registry.hpp"
 #include "umr/value.hpp"
 #include <algorithm>
 #include <fstream>

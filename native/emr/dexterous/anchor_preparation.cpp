@@ -1,6 +1,6 @@
 #include "human_preparation.hpp"
 #include "numpy_profile.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/scipy_math.hpp"
 #include <algorithm>
 namespace htmr::emr {
 namespace {

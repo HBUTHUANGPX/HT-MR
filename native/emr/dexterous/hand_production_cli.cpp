@@ -6,16 +6,16 @@
 #endif
 #include "hand_mirror.hpp"
 #ifdef HTMR_HAND_GRAB
-#include "../hoi/hand_grab.hpp"
+#include "emr/hoi/hand_grab.hpp"
 #ifdef HTMR_HAND_DATASETS
-#include "../hoi/dataset_inputs.hpp"
-#include "../hoi/hand_input.hpp"
+#include "emr/hoi/dataset_inputs.hpp"
+#include "emr/hoi/hand_input.hpp"
 #endif
 #endif
 #ifdef HTMR_HAND_PAIR
 #include "hand_pair.hpp"
 #endif
-#include "../human/numeric.hpp"
+#include "emr/human/numeric.hpp"
 #include <fstream>
 #include <iostream>
 #include <map>

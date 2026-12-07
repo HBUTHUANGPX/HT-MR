@@ -1,4 +1,4 @@
-#include "../profiling.hpp"
+#include "emr/profiling.hpp"
 #include "result.hpp"
 #include "umr/array.hpp"
 #include "umr/unicode.hpp"

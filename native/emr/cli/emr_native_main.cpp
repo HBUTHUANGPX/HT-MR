@@ -3,27 +3,27 @@
 #include <string>
 #include <vector>
 #include <algorithm>
-#include "../locomotion/retarget_entry.hpp"
+#include "emr/locomotion/retarget_entry.hpp"
 #ifdef HTMR_ENABLE_EMR_DEXTEROUS
-#include "../dexterous/retarget_entry.hpp"
+#include "emr/dexterous/retarget_entry.hpp"
 #endif
 #ifdef HTMR_ENABLE_EMR_HOI
-#include "../hoi/retarget_entry.hpp"
+#include "emr/hoi/retarget_entry.hpp"
 #endif
 
 #ifdef HTMR_ENABLE_EMR_VIS
-#include "../vis/cli.hpp"
-#include "../vis/dexterous_cli.hpp"
-#include "../vis/hoi_compare_cli.hpp"
+#include "emr/vis/cli.hpp"
+#include "emr/vis/dexterous_cli.hpp"
+#include "emr/vis/hoi_compare_cli.hpp"
 #endif
 #ifdef HTMR_ENABLE_EMR_EVAL
-#include "../eval/locomotion.hpp"
-#include "../eval/hoi_cli.hpp"
-#include "../eval/compare_dexterous.hpp"
-#include "../eval/certified_geometry.hpp"
+#include "emr/eval/locomotion.hpp"
+#include "emr/eval/hoi_cli.hpp"
+#include "emr/eval/compare_dexterous.hpp"
+#include "emr/eval/certified_geometry.hpp"
 #endif
 #ifdef HTMR_ENABLE_EMR_DATA
-#include "../data/cli.hpp"
+#include "emr/data/cli.hpp"
 #endif
 #ifdef HTMR_ENABLE_EMR_TRAINING
 #include "umr/arguments.hpp"
@@ -31,7 +31,7 @@
 #include "umr/training_workflow.hpp"
 #endif
 #ifdef HTMR_ENABLE_EMR_SETUP
-#include "../setup/common.hpp"
+#include "emr/setup/common.hpp"
 #endif
 namespace {
 void usage(std::ostream& out) {

@@ -1,4 +1,4 @@
-#include "../config/registry.hpp"
+#include "emr/config/registry.hpp"
 #include <algorithm>
 #include <cctype>
 #include <cerrno>

@@ -4,8 +4,8 @@
 #include "floating_obstacles.hpp"
 #include "object_pieces.hpp"
 #include "object_parts_io.hpp"
-#include "../dexterous/cavity_object_parts.hpp"
-#include "../locomotion/batch.hpp"
+#include "emr/dexterous/cavity_object_parts.hpp"
+#include "emr/locomotion/batch.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cmath>

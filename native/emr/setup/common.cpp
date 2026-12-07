@@ -1,6 +1,6 @@
 #include "common.hpp"
-#include "../hoi/robot_composition.hpp"
-#include "../locomotion/cli_options.hpp"
+#include "emr/hoi/robot_composition.hpp"
+#include "emr/locomotion/cli_options.hpp"
 #include <Eigen/Geometry>
 #include <charconv>
 #include <fstream>

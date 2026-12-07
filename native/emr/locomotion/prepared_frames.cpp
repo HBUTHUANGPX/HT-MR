@@ -1,6 +1,6 @@
 #include "prepared_frames.hpp"
 #include "smoothing.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/scipy_math.hpp"
 #include "htmr/emr/preprocess.hpp"
 #include <stdexcept>
 namespace htmr::emr {

@@ -1,6 +1,6 @@
 #include "hand_grab.hpp"
-#include "../dexterous/hand_pipeline.hpp"
-#include "../dexterous/cavity_object_parts.hpp"
+#include "emr/dexterous/hand_pipeline.hpp"
+#include "emr/dexterous/cavity_object_parts.hpp"
 #include <bit>
 #include <iostream>
 using namespace htmr::emr;

@@ -1,5 +1,5 @@
 #include "geometry_assets.hpp"
-#include "../config/config.hpp"
+#include "emr/config/config.hpp"
 #include <fstream>
 #include <iostream>
 #include <stdexcept>

@@ -1,6 +1,6 @@
 #include "hoi_geometry.hpp"
-#include "../config/registry.hpp"
-#include "../hoi/robot_composition.hpp"
+#include "emr/config/registry.hpp"
+#include "emr/hoi/robot_composition.hpp"
 #include "umr/array.hpp"
 #include "umr/unicode.hpp"
 #include <Eigen/Geometry>

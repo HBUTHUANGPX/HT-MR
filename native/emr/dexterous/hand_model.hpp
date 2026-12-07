@@ -1,7 +1,7 @@
 #pragma once
 #include "prepared_solver.hpp"
 #include "clusters.hpp"
-#include "../kinematics/robot.hpp"
+#include "emr/kinematics/robot.hpp"
 #include <istream>
 #include <string>
 namespace htmr::emr {

@@ -1,5 +1,5 @@
 #include "pad_geometry.hpp"
-#include "../dexterous/object_parts.hpp"
+#include "emr/dexterous/object_parts.hpp"
 #include <Eigen/LU>
 #include <algorithm>
 #include <cmath>

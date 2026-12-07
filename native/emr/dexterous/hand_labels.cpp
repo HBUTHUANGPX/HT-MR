@@ -1,5 +1,5 @@
 #include "hand_labels.hpp"
-#include "../hoi/mano.hpp"
+#include "emr/hoi/mano.hpp"
 #include <algorithm>
 #include <numeric>
 namespace htmr::emr {

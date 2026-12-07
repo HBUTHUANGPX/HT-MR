@@ -1,5 +1,5 @@
 #include "head_evaluator.hpp"
-#include "../dexterous/production_geometry.hpp"
+#include "emr/dexterous/production_geometry.hpp"
 #include <algorithm>
 #include <cstring>
 #include <fstream>
@@ -9,7 +9,7 @@
 extern "C" {
 #include <libqhull_r/qhull_ra.h>
 }
-#include "../human/poses.hpp"
+#include "emr/human/poses.hpp"
 #include <boost/property_tree/ptree.hpp>
 #include <boost/property_tree/xml_parser.hpp>
 #include <regex>

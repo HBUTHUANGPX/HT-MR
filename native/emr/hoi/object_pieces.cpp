@@ -1,6 +1,6 @@
 #include "object_pieces.hpp"
-#include "../dexterous/object_parts.hpp"
-#include "../dexterous/cavity_object_parts.hpp"
+#include "emr/dexterous/object_parts.hpp"
+#include "emr/dexterous/cavity_object_parts.hpp"
 #include <cmath>
 #include <stdexcept>
 namespace htmr::emr::hoi {

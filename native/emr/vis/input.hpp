@@ -1,8 +1,8 @@
 #pragma once
-#include "../config/registry.hpp"
-#include "../hoi/grab_input.hpp"
-#include "../hoi/hoi_result.hpp"
-#include "../io/result.hpp"
+#include "emr/config/registry.hpp"
+#include "emr/hoi/grab_input.hpp"
+#include "emr/hoi/hoi_result.hpp"
+#include "emr/io/result.hpp"
 namespace htmr::emr::vis {
 struct DisplayPart {
   hoi::RawMesh mesh;

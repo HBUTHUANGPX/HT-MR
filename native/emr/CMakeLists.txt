@@ -1,6 +1,6 @@
 include(sleef.cmake)
 add_library(htmr-emr-primitives INTERFACE)
-target_include_directories(htmr-emr-primitives INTERFACE include)
+target_include_directories(htmr-emr-primitives INTERFACE include ${PROJECT_SOURCE_DIR}/native ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(htmr-emr-primitives INTERFACE htmr-emr-math)
 target_compile_features(htmr-emr-primitives INTERFACE cxx_std_20)
 target_compile_options(htmr-emr-primitives INTERFACE -ffp-contract=off -fno-fast-math)
@@ -62,6 +62,7 @@ add_subdirectory(config)
 add_subdirectory(locomotion)
 add_subdirectory(kinematics)
 add_executable(htmr-emr-native cli/emr_native_main.cpp)
+target_include_directories(htmr-emr-native PRIVATE ${PROJECT_SOURCE_DIR}/native ${CMAKE_CURRENT_SOURCE_DIR})
 set_target_properties(htmr-emr-native PROPERTIES OUTPUT_NAME emr-native)
 if(TARGET htmr-emr-dexterous-cli)
   target_link_libraries(htmr-emr-native PRIVATE htmr-emr-dexterous-cli)
@@ -74,7 +75,7 @@ if(TARGET htmr-emr-hoi-cli)
   target_link_libraries(htmr-emr-native PRIVATE htmr-emr-hoi-cli)
 endif()
 install(TARGETS htmr-emr-native RUNTIME DESTINATION bin)
-option(HTMR_ENABLE_EMR_HOI "Build HOI core (requires explicit pinned SVD library; cascade acceptance pending)" ON)
+option(HTMR_ENABLE_EMR_HOI "Build HOI core (requires explicit pinned SVD library)" ON)
 if(HTMR_ENABLE_EMR_HOI)
   add_subdirectory(hoi)
 endif()
@@ -88,7 +89,7 @@ if(TARGET htmr-emr-dexterous-cli AND TARGET htmr-emr-hoi-dataset-inputs AND TARG
     dexterous/bench_input.cpp dexterous/bench_output.cpp dexterous/bench_diagnostics.cpp dexterous/bench_thumb.cpp dexterous/bench_penetration.cpp)
   target_link_libraries(htmr-emr-dexterous-cli PUBLIC htmr-emr-config htmr-emr-locomotion-cli
     htmr-emr-hoi-object-parts-io OpenSSL::Crypto)
-  # Native source changes must invalidate resume keys just as Python package changes do.
+  # Native source or configuration changes must invalidate resume cache keys.
   file(GLOB_RECURSE _dexterous_key_sources CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/native/emr/*.cpp" "${PROJECT_SOURCE_DIR}/native/emr/*.hpp"
     "${PROJECT_SOURCE_DIR}/native/emr/*.inc" "${PROJECT_SOURCE_DIR}/configs/emr/*.json")

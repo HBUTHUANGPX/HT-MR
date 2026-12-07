@@ -1,5 +1,5 @@
 #include "grab_body.hpp"
-#include "../locomotion/batch.hpp"
+#include "emr/locomotion/batch.hpp"
 #include "umr/array.hpp"
 #include <bit>
 #include <cmath>

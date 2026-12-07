@@ -1,4 +1,4 @@
-#include "../hoi/cli_test_support.hpp"
+#include "emr/hoi/cli_test_support.hpp"
 using namespace cli_test;
 int main(int argc,char** argv){try{
  require(argc==5,"usage: test_bench_cli EXE CONFIG ASSETS GRAB");auto exe=fs::absolute(argv[1]),config=fs::absolute(argv[2]),assets=fs::absolute(argv[3]),grab=fs::absolute(argv[4]);Temp tmp("htmr-dexterous-cli-");auto root=tmp.path;

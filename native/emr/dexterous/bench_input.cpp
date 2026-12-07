@@ -4,7 +4,7 @@
 #include "hand_mirror.hpp"
 #include "object_parts.hpp"
 #include "numpy_profile.hpp"
-#include "../hoi/raw_mesh.hpp"
+#include "emr/hoi/raw_mesh.hpp"
 #include "umr/array.hpp"
 #include "umr/kdtree.hpp"
 #include "umr/unicode.hpp"

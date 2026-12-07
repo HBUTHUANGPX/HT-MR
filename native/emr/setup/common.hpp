@@ -1,11 +1,33 @@
 #pragma once
-#include "../config/registry.hpp"
-#include "../eval/robot_model.hpp"
-#include "../geometry/sphere_fit.hpp"
+#include "emr/config/registry.hpp"
+#include "emr/eval/robot_model.hpp"
+#include "emr/geometry/sphere_fit.hpp"
 #include <map>
 #include <mujoco/mujoco.h>
 namespace htmr::emr::setup {
-using namespace geometry;
+using geometry::CapsulePart;
+using geometry::FitSettings;
+using geometry::Hull;
+using geometry::HullPart;
+using geometry::Json;
+using geometry::LinkSpheres;
+using geometry::Part;
+using geometry::Points;
+using geometry::SpherePart;
+using geometry::Vec3;
+using geometry::convex_hull;
+using geometry::coverage_gap;
+using geometry::coverage_stats;
+using geometry::fibonacci_directions;
+using geometry::fit_link;
+using geometry::hull_surface_samples;
+using geometry::part_area;
+using geometry::part_depth;
+using geometry::part_surface_samples;
+using geometry::part_vertices;
+using geometry::spheres_overlap;
+using geometry::support_points;
+using geometry::union_surface_samples;
 using Path = std::filesystem::path;
 EmrRoots setup_roots();
 Json read_json(const Path &);

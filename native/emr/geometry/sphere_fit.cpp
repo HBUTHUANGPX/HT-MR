@@ -1,5 +1,5 @@
 #include "sphere_fit.hpp"
-#include "../dexterous/bench_thumb_random.hpp"
+#include "emr/dexterous/bench_thumb_random.hpp"
 #include <Eigen/Geometry>
 #include <algorithm>
 #include <cmath>

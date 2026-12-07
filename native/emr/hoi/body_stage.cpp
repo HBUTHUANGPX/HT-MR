@@ -1,7 +1,7 @@
 #include "body_stage.hpp"
 #include "htmr/emr/preprocess.hpp"
 #include "numpy_gaussian.hpp"
-#include "../locomotion/joint_limits.hpp"
+#include "emr/locomotion/joint_limits.hpp"
 #include <Eigen/Cholesky>
 #include <fstream>
 #include <unistd.h>

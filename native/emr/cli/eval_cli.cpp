@@ -1,4 +1,4 @@
-#include "../io/result.hpp"
+#include "emr/io/result.hpp"
 #include "umr/array.hpp"
 #include <cmath>
 #include <cstring>

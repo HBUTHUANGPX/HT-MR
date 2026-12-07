@@ -1,4 +1,4 @@
-#include "../profiling.hpp"
+#include "emr/profiling.hpp"
 // EMR locomotion/constraints.py NoSlipTask, centroid XY then per-point Z.
 #include "no_slip.hpp"
 #include "htmr/emr/math.hpp"

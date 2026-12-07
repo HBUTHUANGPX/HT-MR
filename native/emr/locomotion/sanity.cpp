@@ -1,4 +1,4 @@
-#include "../profiling.hpp"
+#include "emr/profiling.hpp"
 #include "sanity.hpp"
 #include <algorithm>
 #include <cmath>

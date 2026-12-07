@@ -1,6 +1,6 @@
 #include "configure.hpp"
 #include "geometry_assets.hpp"
-#include "../config/config.hpp"
+#include "emr/config/config.hpp"
 #include <fstream>
 #include <sstream>
 #include <stdexcept>

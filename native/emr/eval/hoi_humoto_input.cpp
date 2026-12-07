@@ -1,6 +1,6 @@
 #include "hoi_humoto_input.hpp"
-#include "../dexterous/geometry_backend.hpp"
-#include "../dexterous/hand_mirror.hpp"
+#include "emr/dexterous/geometry_backend.hpp"
+#include "emr/dexterous/hand_mirror.hpp"
 #include "hoi_reports.hpp"
 #include "umr/smplx.hpp"
 #include "umr/unicode.hpp"

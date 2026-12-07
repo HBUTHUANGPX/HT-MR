@@ -1,6 +1,6 @@
 #pragma once
 #include "hand_pipeline.hpp"
-#include "../config/registry.hpp"
+#include "emr/config/registry.hpp"
 #include <map>
 #include <set>
 

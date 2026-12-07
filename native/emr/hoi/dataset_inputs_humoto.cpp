@@ -1,6 +1,6 @@
 #include "dataset_inputs_humoto.hpp"
-#include "../dexterous/geometry_backend.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/dexterous/geometry_backend.hpp"
+#include "emr/human/scipy_math.hpp"
 #include <algorithm>
 #include <cmath>
 #include <limits>

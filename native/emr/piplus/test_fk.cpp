@@ -1,4 +1,4 @@
-#include "../kinematics/robot.hpp"
+#include "emr/kinematics/robot.hpp"
 #include <mujoco/mujoco.h>
 #include <Eigen/Geometry>
 #include <algorithm>

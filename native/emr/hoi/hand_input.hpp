@@ -1,5 +1,5 @@
 #pragma once
-#include "../dexterous/hand_labels.hpp"
+#include "emr/dexterous/hand_labels.hpp"
 #include "grab_input.hpp"
 namespace htmr::emr::hoi {
 // Raw dataset -> native human hand surfaces/keypoints/fixed flat-rest bindings.

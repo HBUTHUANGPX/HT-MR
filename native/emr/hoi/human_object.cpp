@@ -1,5 +1,5 @@
 #include "human_object.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/scipy_math.hpp"
 #include <cstdint>
 #include <cmath>
 #include <stdexcept>

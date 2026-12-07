@@ -1,5 +1,5 @@
 #include "bench_thumb.hpp"
-#include "../human/numeric.hpp"
+#include "emr/human/numeric.hpp"
 #include "bench_thumb_solver.hpp"
 #include "bench_thumb_synthetic.hpp"
 #include "hand_initialization.hpp"

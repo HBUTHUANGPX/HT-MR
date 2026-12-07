@@ -1,9 +1,9 @@
 #include "prepared_solver.hpp"
 #include "bounds.hpp"
 #ifdef HTMR_EMR_HAND_XLA_ASSEMBLY
-#include "../diffik/xla_gram.hpp"
-#include "../diffik/step.hpp"
-#include "../diffik/xla_small_dot.hpp"
+#include "emr/diffik/xla_gram.hpp"
+#include "emr/diffik/step.hpp"
+#include "emr/diffik/xla_small_dot.hpp"
 #endif
 #include <algorithm>
 #include <cmath>

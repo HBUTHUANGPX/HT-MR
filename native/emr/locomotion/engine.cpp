@@ -1,5 +1,5 @@
 #include "engine.hpp"
-#include "../profiling.hpp"
+#include "emr/profiling.hpp"
 #include <stdexcept>
 namespace htmr::emr {
 namespace {

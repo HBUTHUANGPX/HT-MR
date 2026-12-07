@@ -1,6 +1,6 @@
 #include "pad_targets.hpp"
 #include "numpy_gaussian.hpp"
-#include "../dexterous/numpy_profile.hpp"
+#include "emr/dexterous/numpy_profile.hpp"
 #include <algorithm>
 #include <cmath>
 #include <limits>

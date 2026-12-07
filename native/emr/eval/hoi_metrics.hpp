@@ -1,7 +1,7 @@
 #pragma once
-#include "../dexterous/bench_input.hpp"
-#include "../hoi/grab_input.hpp"
-#include "../hoi/hoi_result.hpp"
+#include "emr/dexterous/bench_input.hpp"
+#include "emr/hoi/grab_input.hpp"
+#include "emr/hoi/hoi_result.hpp"
 #include "hoi_geometry.hpp"
 
 namespace htmr::emr::eval::hoi_eval {

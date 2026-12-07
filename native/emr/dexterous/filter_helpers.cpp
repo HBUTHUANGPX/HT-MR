@@ -1,6 +1,6 @@
 #include "filter_helpers.hpp"
-#include "../human/poses.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/poses.hpp"
+#include "emr/human/scipy_math.hpp"
 #include "filter_torch_profile.hpp"
 #include <Eigen/Geometry>
 #include <algorithm>

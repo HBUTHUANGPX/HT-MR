@@ -1,8 +1,8 @@
 #include "certified_geometry.hpp"
-#include "../config/registry.hpp"
-#include "../dexterous/bench_input.hpp"
-#include "../dexterous/bench_options.hpp"
-#include "../dexterous/bench_output.hpp"
+#include "emr/config/registry.hpp"
+#include "emr/dexterous/bench_input.hpp"
+#include "emr/dexterous/bench_options.hpp"
+#include "emr/dexterous/bench_output.hpp"
 #include "umr/kdtree.hpp"
 #include "umr/unicode.hpp"
 #include <ATen/Parallel.h>

@@ -1,4 +1,4 @@
-#include "../human/numeric.hpp"
+#include "emr/human/numeric.hpp"
 #include "bench_thumb.hpp"
 #include "umr/array.hpp"
 #include "umr/npy_header.hpp"

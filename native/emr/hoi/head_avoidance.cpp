@@ -1,6 +1,6 @@
 #include "head_avoidance.hpp"
-#include "../human/poses.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/poses.hpp"
+#include "emr/human/scipy_math.hpp"
 #include "numpy_gaussian.hpp"
 #include "numpy_math.hpp"
 #include "object_geometry.hpp"

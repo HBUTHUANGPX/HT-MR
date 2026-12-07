@@ -101,7 +101,7 @@ foreach(_pair IN ITEMS
   list(GET _parts 0 _target)
   list(GET _parts 1 _source)
   add_executable(${_target} ${_source})
-  target_include_directories(${_target} PRIVATE ${HTMR_HOI_JSON_INCLUDE})
+  target_include_directories(${_target} PRIVATE ${HTMR_HOI_JSON_INCLUDE} ${PROJECT_SOURCE_DIR}/native ${PROJECT_SOURCE_DIR}/native/emr)
   target_link_libraries(${_target} PRIVATE umr-storage OpenSSL::Crypto)
   target_compile_options(${_target} PRIVATE -Wall -Wextra -ffp-contract=off -fno-fast-math)
 endforeach()

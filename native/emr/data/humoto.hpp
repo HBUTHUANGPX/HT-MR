@@ -1,5 +1,5 @@
 #pragma once
-#include "../hoi/dataset_inputs_humoto_convert.hpp"
+#include "emr/hoi/dataset_inputs_humoto_convert.hpp"
 #include <nlohmann/json.hpp>
 namespace htmr::emr::data {
 int humoto_to_smplx_main(int, char **);

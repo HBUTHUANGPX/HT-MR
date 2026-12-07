@@ -1,5 +1,5 @@
 #pragma once
-#include "../dexterous/production_geometry.hpp"
+#include "emr/dexterous/production_geometry.hpp"
 #include <nlohmann/json.hpp>
 namespace htmr::emr::setup {
 int derive_dex5_main(int, char **);

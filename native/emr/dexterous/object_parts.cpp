@@ -1,5 +1,5 @@
 #include "object_parts.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/scipy_math.hpp"
 #include <libqhull_r/qhull_ra.h>
 #include <algorithm>
 #include <climits>

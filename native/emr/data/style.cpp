@@ -2,7 +2,7 @@
 #include "smplx_fit.hpp"
 #include "bvh_io.hpp"
 #include "roots.hpp"
-#include "../config/registry.hpp"
+#include "emr/config/registry.hpp"
 #include "umr/unicode.hpp"
 #include <ATen/Parallel.h>
 #include <ATen/core/grad_mode.h>

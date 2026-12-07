@@ -7,9 +7,9 @@
 #include "native_hand_scenes.hpp"
 #include "floating_overlap.hpp"
 #include "floating_obstacles.hpp"
-#include "../dexterous/cavity_object_parts.hpp"
-#include "../dexterous/hand_mirror.hpp"
-#include "../locomotion/motion_setup.hpp"
+#include "emr/dexterous/cavity_object_parts.hpp"
+#include "emr/dexterous/hand_mirror.hpp"
+#include "emr/locomotion/motion_setup.hpp"
 #include <chrono>
 #include <Eigen/LU>
 #include <numbers>

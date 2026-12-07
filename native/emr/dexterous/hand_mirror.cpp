@@ -1,6 +1,6 @@
 #include "hand_mirror.hpp"
-#include "../human/poses.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/poses.hpp"
+#include "emr/human/scipy_math.hpp"
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>

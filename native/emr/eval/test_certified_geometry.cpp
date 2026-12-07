@@ -1,5 +1,5 @@
-#include "../dexterous/bench_input.hpp"
-#include "../dexterous/hand_metrics.hpp"
+#include "emr/dexterous/bench_input.hpp"
+#include "emr/dexterous/hand_metrics.hpp"
 #include "certified_geometry.hpp"
 #include "umr/unicode.hpp"
 #include <ATen/Parallel.h>

@@ -4,7 +4,7 @@ add_library(htmr-emr-data STATIC cli.cpp manifest.cpp splits.cpp noisy.cpp
   humoto_conversion.cpp humoto_to_smplx.cpp humoto_object_parts.cpp bvh_io.cpp roots.cpp lafan.cpp style.cpp bones.cpp smplx_fit.cpp soma_conversion.cpp soma_bvh.cpp bones_soma.cpp style_soma.cpp lafan_soma.cpp)
 target_compile_features(htmr-emr-data PUBLIC cxx_std_20)
 target_compile_options(htmr-emr-data PRIVATE -ffp-contract=off -fno-fast-math)
-target_include_directories(htmr-emr-data PRIVATE ${PROJECT_SOURCE_DIR}/native/src)
+target_include_directories(htmr-emr-data PRIVATE ${PROJECT_SOURCE_DIR}/native ${PROJECT_SOURCE_DIR}/native/emr ${PROJECT_SOURCE_DIR}/native/src)
 target_compile_definitions(htmr-emr-data PRIVATE HTMR_HUMOTO_SVML=1)
 target_compile_definitions(htmr-emr-data PUBLIC HTMR_EMR_SOURCE_ROOT="${PROJECT_SOURCE_DIR}")
 target_link_libraries(htmr-emr-data PUBLIC htmr-emr-config htmr-emr-human htmr-emr-smplx htmr-emr-motion
@@ -23,6 +23,7 @@ foreach(pair "dexterous|oakink2-manifest" "hoi|humoto-to-smplx" "hoi|humoto-obje
   add_test(NAME emr.data_group_${command}_help COMMAND htmr-emr-native data ${group} ${command} --help)
 endforeach()
 add_executable(htmr-test-emr-data-dispatch cli.cpp test_dispatch.cpp)
+target_include_directories(htmr-test-emr-data-dispatch PRIVATE ${PROJECT_SOURCE_DIR}/native ${PROJECT_SOURCE_DIR}/native/emr)
 target_compile_features(htmr-test-emr-data-dispatch PRIVATE cxx_std_20)
 add_test(NAME emr.data_dispatch_aliases COMMAND htmr-test-emr-data-dispatch)
 add_test(NAME emr.data_cli_reject_unknown COMMAND ${CMAKE_COMMAND}

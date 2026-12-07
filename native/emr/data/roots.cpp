@@ -1,5 +1,5 @@
 #include "roots.hpp"
-#include "../config/registry.hpp"
+#include "emr/config/registry.hpp"
 #include <array>
 #include <cctype>
 #include <cerrno>

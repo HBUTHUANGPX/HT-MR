@@ -3,7 +3,7 @@
 #include "hand_grab.hpp"
 #include "hoi_result.hpp"
 #include "robot_composition.hpp"
-#include "../locomotion/runner.hpp"
+#include "emr/locomotion/runner.hpp"
 
 namespace htmr::emr::hoi {
 // Independent locomotion and floating-hand solves; only finger angles are

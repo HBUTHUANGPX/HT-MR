@@ -1,5 +1,5 @@
 #pragma once
-#include "../human/body.hpp"
+#include "emr/human/body.hpp"
 #include <array>
 namespace htmr::emr::hoi {
 struct HoiSmoothTargets {

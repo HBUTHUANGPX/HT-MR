@@ -1,6 +1,6 @@
 #pragma once
 #include "human_preparation.hpp"
-#include "../human/smplx.hpp"
+#include "emr/human/smplx.hpp"
 namespace htmr::emr {
 enum class SmplxHandReductionProfile { StandaloneLocal1, ProductionAmbient };
 struct SmplxHandBodySurface {

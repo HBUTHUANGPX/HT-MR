@@ -1,6 +1,6 @@
 #include "dataset_inputs_gltf.hpp"
-#include "../human/poses.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/poses.hpp"
+#include "emr/human/scipy_math.hpp"
 #include <algorithm>
 #include <bit>
 #include <cmath>

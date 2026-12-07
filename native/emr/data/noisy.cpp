@@ -1,6 +1,6 @@
 #include "noisy.hpp"
-#include "../human/numeric.hpp"
-#include "../human/smplx.hpp"
+#include "emr/human/numeric.hpp"
+#include "emr/human/smplx.hpp"
 #include "roots.hpp"
 #include "umr/random.hpp"
 #include "umr/unicode.hpp"

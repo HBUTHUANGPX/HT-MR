@@ -1,7 +1,7 @@
 #include "object_motion.hpp"
 #include "numpy_gaussian.hpp"
-#include "../human/poses.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/poses.hpp"
+#include "emr/human/scipy_math.hpp"
 #include <algorithm>
 #include <array>
 #include <cstdint>

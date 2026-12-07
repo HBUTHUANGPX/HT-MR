@@ -1,6 +1,6 @@
 // EMR locomotion/arms.py. Numerical-byte validation remains pending.
 #include "arms.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/scipy_math.hpp"
 #include <Eigen/Geometry>
 #include <algorithm>
 #include <cmath>

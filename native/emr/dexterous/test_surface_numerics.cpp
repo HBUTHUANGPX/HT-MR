@@ -1,7 +1,7 @@
 #include "surface_numerics.hpp"
 #include "surface_numeric_evidence.hpp"
 #include <fstream>
-#include "../diffik/xla_gram.hpp"
+#include "emr/diffik/xla_gram.hpp"
 #include "surface_vector_dot.hpp"
 #include "surface_linear.hpp"
 using namespace htmr::emr;

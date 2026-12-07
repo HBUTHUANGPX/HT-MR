@@ -6,8 +6,8 @@
 #include "hoi_result.hpp"
 #include "hoi_clips.hpp"
 #include "object_parts_io.hpp"
-#include "../config/registry.hpp"
-#include "../locomotion/cli_options.hpp"
+#include "emr/config/registry.hpp"
+#include "emr/locomotion/cli_options.hpp"
 #include <ATen/Parallel.h>
 #include <algorithm>
 #include <charconv>

@@ -1,9 +1,30 @@
 #include "registry.hpp"
+#include <cstdint>
 #include <cstdlib>
 #include <stdexcept>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
 
 namespace htmr::emr {
 namespace {
+std::filesystem::path self_executable_path() {
+  namespace fs = std::filesystem;
+  std::error_code ec;
+#ifdef __APPLE__
+  std::uint32_t sz = 0;
+  _NSGetExecutablePath(nullptr, &sz);
+  std::string buf(sz, '\0');
+  if (_NSGetExecutablePath(buf.data(), &sz) == 0) {
+    auto p = fs::canonical(buf.c_str(), ec);
+    if (!ec) return p;
+  }
+#else
+  auto p = fs::read_symlink("/proc/self/exe", ec);
+  if (!ec) return p;
+#endif
+  return {};
+}
 std::filesystem::path env_or(std::string_view key, const std::filesystem::path& fallback, const std::filesystem::path& package) {
   if (const char* p = std::getenv(std::string(key).c_str()); p && *p) {
     auto v = std::filesystem::path(p);
@@ -25,10 +46,10 @@ EmrRoots emr_roots(const std::filesystem::path& package_root) {
   std::error_code ec;
   if (!(config_env && *config_env) && package_root.empty() &&
       !std::filesystem::is_directory(fallback, ec)) {
-    ec.clear();
-    auto exe = std::filesystem::read_symlink("/proc/self/exe", ec);
-    if (!ec) {
+    const auto exe = self_executable_path();
+    if (!exe.empty()) {
       auto installed = (exe.parent_path() / "../share/htmr/configs/emr").lexically_normal();
+      ec.clear();
       if (std::filesystem::is_directory(installed, ec) && !ec)
         fallback = installed;
     }

@@ -1,5 +1,5 @@
 add_library(htmr-emr-result result.cpp)
-target_include_directories(htmr-emr-result PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(htmr-emr-result PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/native ${PROJECT_SOURCE_DIR}/native/emr)
 target_link_libraries(htmr-emr-result PUBLIC umr-storage Eigen3::Eigen)
 add_executable(htmr-test-emr-result test_result.cpp)
 target_link_libraries(htmr-test-emr-result PRIVATE htmr-emr-result)

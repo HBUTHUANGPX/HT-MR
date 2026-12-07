@@ -2,7 +2,7 @@
 #include "hand_metrics.hpp"
 #include "geometry_accelerators.hpp"
 #include "numpy_profile.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/scipy_math.hpp"
 #include "geometry_backend.hpp"
 #include "ckdtree_decl.h"
 #include <libqhull_r/qhull_ra.h>

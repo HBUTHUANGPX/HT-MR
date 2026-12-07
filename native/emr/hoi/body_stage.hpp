@@ -1,6 +1,6 @@
 #pragma once
 #include "robot_composition.hpp"
-#include "../locomotion/runner.hpp"
+#include "emr/locomotion/runner.hpp"
 #include <memory>
 
 namespace htmr::emr::hoi {

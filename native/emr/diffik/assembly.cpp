@@ -1,7 +1,7 @@
-#include "../profiling.hpp"
+#include "emr/profiling.hpp"
 #include "assembly.hpp"
 #ifdef HTMR_EMR_FAST_BACKEND
-#include "../solver/fast_backend.hpp"
+#include "emr/solver/fast_backend.hpp"
 #endif
 #ifdef HTMR_EMR_XLA_AVX_GEMM
 #include "xla_gram.hpp"

@@ -1,9 +1,9 @@
 #include "compare_dexterous.hpp"
-#include "../dexterous/bench_input.hpp"
-#include "../dexterous/bench_options.hpp"
-#include "../dexterous/bench_output.hpp"
-#include "../dexterous/bench_thumb.hpp"
-#include "../human/numeric.hpp"
+#include "emr/dexterous/bench_input.hpp"
+#include "emr/dexterous/bench_options.hpp"
+#include "emr/dexterous/bench_output.hpp"
+#include "emr/dexterous/bench_thumb.hpp"
+#include "emr/human/numeric.hpp"
 #include <ATen/ATen.h>
 #include <ATen/TensorIndexing.h>
 #include <algorithm>

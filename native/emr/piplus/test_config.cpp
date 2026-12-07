@@ -1,4 +1,4 @@
-#include "../kinematics/robot.hpp"
+#include "emr/kinematics/robot.hpp"
 #include <boost/property_tree/json_parser.hpp>
 #include <algorithm>
 #include <cmath>

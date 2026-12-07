@@ -1,5 +1,5 @@
 #pragma once
-#include "../dexterous/geometry_accelerators.hpp"
+#include "emr/dexterous/geometry_accelerators.hpp"
 #include "umr/array.hpp"
 #include "umr/value.hpp"
 #include <functional>

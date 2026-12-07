@@ -1,5 +1,5 @@
 #include "object_geometry.hpp"
-#include "../human/scipy_math.hpp"
+#include "emr/human/scipy_math.hpp"
 #include "ckdtree_decl.h"
 extern "C" {
 #include <libqhull_r/qhull_ra.h>

@@ -1,5 +1,5 @@
 #include "capsules.hpp"
-#include "../dexterous/bench_thumb_random.hpp"
+#include "emr/dexterous/bench_thumb_random.hpp"
 #include <Eigen/Geometry>
 #include <algorithm>
 #include <array>

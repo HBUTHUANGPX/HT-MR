@@ -49,6 +49,14 @@ bool matches_bundled_profile(const RunnerOptions& options,V config,const V& robo
 LocomotionRunner::LocomotionRunner(RunnerOptions options):LocomotionRunner(std::move(options),ConfigValue{}){}
 LocomotionRunner::LocomotionRunner(RunnerOptions options,ConfigValue normalized):options_(std::move(options)){
  namespace fs=std::filesystem;
+ if(!options_.fast&&(options_.fast_steps||options_.fast_tol))
+  throw std::invalid_argument("fast_steps and fast_tol require fast=true");
+ if(options_.fast_steps&&*options_.fast_steps!=1&&*options_.fast_steps!=2)
+  throw std::invalid_argument("fast_steps must be 1 or 2");
+ if(options_.fast_tol&&(!std::isfinite(*options_.fast_tol)||*options_.fast_tol<=0.))
+  throw std::invalid_argument("fast_tol must be finite and positive");
+ if(options_.fast&&!fast_solver_available())
+  throw std::runtime_error("FAST requires an enabled AVX2/FMA backend and compatible CPU");
  if(options_.repository_root.empty())options_.repository_root=fs::current_path();
  options_.repository_root=fs::absolute(options_.repository_root).lexically_normal();
  if(options_.config_root.empty())options_.config_root=options_.repository_root/"configs/emr";
@@ -83,8 +91,13 @@ LocomotionRunner::LocomotionRunner(RunnerOptions options,ConfigValue normalized)
 }
 EngineSettings LocomotionRunner::settings(double fps) const {
  auto settings=configure_engine(robot_,config_,robot_config_,fps,geometry_,options_.floor,options_.self_collision);
+ if(options_.fast){
+  settings.fast=true;
+  if(options_.fast_steps)settings.trajectory.steps=*options_.fast_steps;
+  if(options_.fast_tol)settings.trajectory.qp.eps_abs=*options_.fast_tol;
+ }
 #if defined(__linux__) && defined(__x86_64__) && defined(HTMR_EMR_XLA_AVX_GEMM)
- if(whole_offline_profile_&&fps==30.&&settings.trajectory.steps==2&&
+ if(whole_offline_profile_&&fps==30.&&(settings.trajectory.steps==2||(settings.fast&&settings.trajectory.steps==1))&&
     settings.collision_rows==32&&settings.capsule_pairs.size()>32)
   settings.profile=EngineProfile::WholeOfflineLinuxX64;
 #endif

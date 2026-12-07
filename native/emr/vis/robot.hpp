@@ -1,6 +1,6 @@
 #pragma once
-#include "../eval/robot_model.hpp"
-#include "../human/body.hpp"
+#include "emr/eval/robot_model.hpp"
+#include "emr/human/body.hpp"
 #include "render.hpp"
 
 namespace htmr::emr::vis {

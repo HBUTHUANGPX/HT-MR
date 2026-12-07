@@ -1,7 +1,7 @@
 #pragma once
 #include "object_trajectory.hpp"
 #include "head_asset.hpp"
-#include "../human/motion.hpp"
+#include "emr/human/motion.hpp"
 namespace htmr::emr::hoi {
 struct HumanObjectRobot {
   double leg_length=0, ankle_height=0;
