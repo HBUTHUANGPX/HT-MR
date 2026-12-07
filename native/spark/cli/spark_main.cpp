@@ -44,11 +44,10 @@ fs::path resolve_smplx_dir(std::span<const std::string> args) {
   if (std::string explicit_dir = get_arg(args, "--smplx-dir"); !explicit_dir.empty()) {
     return explicit_dir;
   }
-  if (const char* env_s = std::getenv("SPARK_BODY_MODELS_DIR"); env_s && *env_s) {
-    return env_s;
-  }
-  if (const char* env_e = std::getenv("EMR_BODY_MODELS_DIR"); env_e && *env_e) {
-    return env_e;
+  for (const char* key : {"HTMR_BODY_MODELS_DIR", "SPARK_BODY_MODELS_DIR", "EMR_BODY_MODELS_DIR"}) {
+    if (const char* val = std::getenv(key); val && *val) {
+      return val;
+    }
   }
   return {};
 }

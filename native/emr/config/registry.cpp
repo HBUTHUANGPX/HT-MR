@@ -1,37 +1,10 @@
 #include "registry.hpp"
-#include <cstdint>
+#include "common/platform.hpp"
 #include <cstdlib>
 #include <stdexcept>
-#ifdef __APPLE__
-#include <mach-o/dyld.h>
-#endif
 
 namespace htmr::emr {
 namespace {
-std::filesystem::path self_executable_path() {
-  namespace fs = std::filesystem;
-  std::error_code ec;
-#ifdef __APPLE__
-  std::uint32_t sz = 0;
-  _NSGetExecutablePath(nullptr, &sz);
-  std::string buf(sz, '\0');
-  if (_NSGetExecutablePath(buf.data(), &sz) == 0) {
-    auto p = fs::canonical(buf.c_str(), ec);
-    if (!ec) return p;
-  }
-#else
-  auto p = fs::read_symlink("/proc/self/exe", ec);
-  if (!ec) return p;
-#endif
-  return {};
-}
-std::filesystem::path env_or(std::string_view key, const std::filesystem::path& fallback, const std::filesystem::path& package) {
-  if (const char* p = std::getenv(std::string(key).c_str()); p && *p) {
-    auto v = std::filesystem::path(p);
-    return v.is_absolute() ? v : package / v;
-  }
-  return fallback;
-}
 std::filesystem::path checked(const std::filesystem::path& p) {
   if (!std::filesystem::exists(p)) throw std::runtime_error("EMR path does not exist: " + p.string());
   return p;
@@ -42,11 +15,11 @@ EmrRoots emr_roots(const std::filesystem::path& package_root) {
   auto fallback = pkg / "configs" / "emr";
   // Explicit package roots remain authoritative, including missing directories.
   // Discovery is read-only and never creates files in the installation tree.
-  const char *config_env = std::getenv("EMR_CONFIG_DIR");
+  const char *config_env = htmr::common::first_non_empty_env({"EMR_CONFIG_DIR", "HTMR_EMR_CONFIG_DIR"});
   std::error_code ec;
-  if (!(config_env && *config_env) && package_root.empty() &&
+  if (!config_env && package_root.empty() &&
       !std::filesystem::is_directory(fallback, ec)) {
-    const auto exe = self_executable_path();
+    const auto exe = htmr::common::executable_path_or_empty();
     if (!exe.empty()) {
       auto installed = (exe.parent_path() / "../share/htmr/configs/emr").lexically_normal();
       ec.clear();
@@ -54,9 +27,13 @@ EmrRoots emr_roots(const std::filesystem::path& package_root) {
         fallback = installed;
     }
   }
-  auto config = env_or("EMR_CONFIG_DIR", fallback, pkg);
-  return {pkg, env_or("EMR_ASSETS_DIR", pkg / "assets", pkg), env_or("EMR_DATA_DIR", pkg / "data", pkg),
-          env_or("EMR_CACHE_DIR", pkg / "cache", pkg), env_or("EMR_OUTPUTS_DIR", pkg / "outputs", pkg), config};
+  auto config = htmr::common::resolve_env_path({"EMR_CONFIG_DIR", "HTMR_EMR_CONFIG_DIR"}, fallback, pkg);
+  return {pkg,
+          htmr::common::resolve_env_path({"EMR_ASSETS_DIR", "HTMR_ASSETS_DIR"}, pkg / "assets", pkg),
+          htmr::common::resolve_env_path({"EMR_DATA_DIR", "HTMR_DATA_DIR"}, pkg / "data", pkg),
+          htmr::common::resolve_env_path({"EMR_CACHE_DIR", "HTMR_CACHE_DIR"}, pkg / "cache", pkg),
+          htmr::common::resolve_env_path({"EMR_OUTPUTS_DIR", "HTMR_OUTPUTS_DIR"}, pkg / "outputs", pkg),
+          config};
 }
 std::filesystem::path resolve_emr_config(const EmrRoots& r, std::string_view relative) {
   return checked(r.config / std::filesystem::path(relative));

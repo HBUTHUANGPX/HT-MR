@@ -1,4 +1,5 @@
 #pragma once
+#include "common/platform.hpp"
 #include "emr/config/registry.hpp"
 #include "roots.hpp"
 #include "emr/locomotion/cli_options.hpp"
@@ -12,7 +13,7 @@
 namespace htmr::emr::data::humoto_detail {
 using Json = nlohmann::ordered_json;
 inline EmrRoots roots() {
-  auto exe = std::filesystem::canonical("/proc/self/exe");
+  auto exe = htmr::common::executable_path();
   auto registered = emr_roots(environment_root("HTMR_EMR_ROOT",
                                     cli_repository_root(exe,
 #ifdef HTMR_EMR_SOURCE_ROOT

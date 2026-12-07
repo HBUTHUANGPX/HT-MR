@@ -9,7 +9,8 @@
 #include <cstring>
 #include <stdexcept>
 
-#include "emr/data/bvh_io.hpp"
+#include "common/bvh_io.hpp"
+#include "common/platform.hpp"
 #include "emr/human/motion.hpp"
 #include "emr/human/numeric.hpp"
 #include "emr/human/smplx.hpp"
@@ -53,7 +54,8 @@ std::vector<std::filesystem::path> smplx_candidate_paths(const std::string& fnam
     candidates.push_back(d / "smpl" / fname);
   };
   add_dir(hint_dir);
-  for (const char* key : {"SPARK_BODY_MODELS_DIR", "SPARK_SMPLX_DIR", "EMR_BODY_MODELS_DIR"}) {
+  for (const char* key : {"HTMR_BODY_MODELS_DIR", "SPARK_BODY_MODELS_DIR", "SPARK_SMPLX_DIR",
+                          "EMR_BODY_MODELS_DIR"}) {
     if (const char* env = std::getenv(key); env && *env) {
       add_dir(fs::path(env));
     }
@@ -291,7 +293,7 @@ SkeletonSequence from_emr_motion(const emr::HumanMotion& m) {
 }
 
 SkeletonSequence from_bvh_file(const std::filesystem::path& path) {
-  auto bvh = emr::data::load_bvh(path);
+  auto bvh = htmr::common::load_bvh(path);
   if (bvh.names.size() >= 2 && bvh.names[0] == "Root" && bvh.names[1] == "Hips") {
     const std::size_t old_nb = bvh.names.size();
     const std::size_t new_nb = old_nb - 1;

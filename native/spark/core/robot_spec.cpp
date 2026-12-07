@@ -10,30 +10,11 @@
 #include <pinocchio/algorithm/kinematics.hpp>
 #include <pinocchio/parsers/urdf.hpp>
 #include <stdexcept>
-#ifdef __APPLE__
-#include <mach-o/dyld.h>
-#endif
+
+#include "common/platform.hpp"
 
 namespace htmr::spark {
 namespace {
-
-std::filesystem::path executable_path_or_empty() {
-  namespace fs = std::filesystem;
-  std::error_code ec;
-#ifdef __APPLE__
-  std::uint32_t sz = 0;
-  _NSGetExecutablePath(nullptr, &sz);
-  std::string buf(sz, '\0');
-  if (_NSGetExecutablePath(buf.data(), &sz) == 0) {
-    auto p = fs::canonical(buf.c_str(), ec);
-    if (!ec) return p;
-  }
-#else
-  auto p = fs::read_symlink("/proc/self/exe", ec);
-  if (!ec) return p;
-#endif
-  return {};
-}
 
 std::filesystem::path resolve_asset_file(const SparkRoots& roots,
                                          const std::filesystem::path& cfg_dir,
@@ -442,10 +423,11 @@ SparkRoots resolve_spark_roots(const std::filesystem::path& repo_root) {
   fs::path pkg = explicit_repo ? fs::absolute(repo_root) : fs::current_path();
   fs::path cfg_fallback = pkg / "configs" / "spark";
 
-  const char* cfg_env = std::getenv("SPARK_CONFIG_DIR");
+  const char* cfg_env =
+      htmr::common::first_non_empty_env({"HTMR_SPARK_CONFIG_DIR", "SPARK_CONFIG_DIR"});
   std::error_code ec;
-  if (!(cfg_env && *cfg_env) && !explicit_repo && !fs::is_directory(cfg_fallback, ec)) {
-    const fs::path exe = executable_path_or_empty();
+  if (!cfg_env && !explicit_repo && !fs::is_directory(cfg_fallback, ec)) {
+    const fs::path exe = htmr::common::executable_path_or_empty();
     if (!exe.empty()) {
       const fs::path installed =
           (exe.parent_path() / "../share/htmr/configs/spark").lexically_normal();
@@ -463,20 +445,10 @@ SparkRoots resolve_spark_roots(const std::filesystem::path& repo_root) {
     }
   }
 
-  fs::path cfg = cfg_fallback;
-  if (cfg_env && *cfg_env) {
-    const fs::path v(cfg_env);
-    cfg = v.is_absolute() ? v : (pkg / v);
-  }
-
-  fs::path assets = pkg;
-  if (const char* a_env = std::getenv("SPARK_ASSETS_DIR"); a_env && *a_env) {
-    const fs::path v(a_env);
-    assets = v.is_absolute() ? v : (pkg / v);
-  } else if (const char* emr_a = std::getenv("EMR_ASSETS_DIR"); emr_a && *emr_a) {
-    const fs::path v(emr_a);
-    assets = v.is_absolute() ? v : (pkg / v);
-  }
+  const fs::path cfg = htmr::common::resolve_env_path({"HTMR_SPARK_CONFIG_DIR", "SPARK_CONFIG_DIR"},
+                                                      cfg_fallback, pkg);
+  const fs::path assets = htmr::common::resolve_env_path(
+      {"HTMR_ASSETS_DIR", "SPARK_ASSETS_DIR", "EMR_ASSETS_DIR"}, pkg, pkg);
 
   return {pkg, cfg, assets};
 }

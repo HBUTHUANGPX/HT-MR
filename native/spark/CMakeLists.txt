@@ -113,6 +113,7 @@ target_link_libraries(htmr-spark-core PUBLIC
   ${SPARK_BOOST_FILESYSTEM_LIB}
   ${SPARK_BOOST_SERIALIZATION_LIB}
   PRIVATE
+  htmr-common-platform
   nlohmann_json::nlohmann_json
   elastiqp
   ${SPARK_IPOPT_LIBRARY}
@@ -126,7 +127,6 @@ target_compile_options(htmr-spark-core PRIVATE
 # -----------------------------------------------------------------------------
 add_library(htmr-spark-io
   io/motion_io.cpp
-  ${PROJECT_SOURCE_DIR}/native/emr/data/bvh_io.cpp
 )
 target_include_directories(htmr-spark-io PUBLIC
   ${PROJECT_SOURCE_DIR}/native
@@ -135,6 +135,8 @@ target_link_libraries(htmr-spark-io PUBLIC
   htmr-spark-contracts
   htmr-spark-math
   PRIVATE
+  htmr-common-io
+  htmr-common-platform
   htmr-emr-motion
   htmr-emr-result
 )

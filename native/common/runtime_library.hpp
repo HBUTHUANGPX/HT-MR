@@ -11,4 +11,4 @@ bool configured(const std::string& identity);
 void verify_loaded(const std::string& identity);
 void verify_prefix(const std::string& prefix);
 void verify_prefix_at(const std::string& prefix, const std::filesystem::path& directory);
-}
+}  // namespace htmr::runtime

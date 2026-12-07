@@ -1,5 +1,5 @@
 #include "surface_preparation.hpp"
-#include "umr/runtime_library.hpp"
+#include "common/runtime_library.hpp"
 #include <ATen/ATen.h>
 #include <ATen/TensorIndexing.h>
 #include <torch/csrc/autograd/autograd.h>

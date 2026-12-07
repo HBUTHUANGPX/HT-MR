@@ -1,4 +1,4 @@
-#include "umr/runtime_library.hpp"
+#include "common/runtime_library.hpp"
 // EMR SciPy 1.18.1 profile: independent of UMR's provider and overrides.
 // A separate ELF namespace prevents internal OpenBLAS symbol interposition.
 #include <dlfcn.h>

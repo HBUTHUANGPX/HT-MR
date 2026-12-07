@@ -4,7 +4,7 @@
 #include "umr/soma_rig.hpp"
 #include "umr/soma_skeleton.hpp"
 #include "umr/soma_skinning.hpp"
-#include "umr/runtime_library.hpp"
+#include "common/runtime_library.hpp"
 #include <ATen/TensorIndexing.h>
 #include <ATen/core/grad_mode.h>
 #include <fstream>

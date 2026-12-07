@@ -1,4 +1,4 @@
-#include "umr/runtime_library.hpp"
+#include "common/runtime_library.hpp"
 // Preserve the pinned SciPy BLAS's private lookup scope. Its exported kernel
 // names overlap with NumPy's ILP64 OpenBLAS despite the scipy_ API prefix.
 #include <cstdlib>

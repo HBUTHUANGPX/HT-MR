@@ -2,7 +2,7 @@
 #define _GNU_SOURCE
 #endif
 #include "umr/process.hpp"
-#include "umr/runtime_library.hpp"
+#include "common/runtime_library.hpp"
 #include "umr/value.hpp"
 #include <array>
 #include <cerrno>

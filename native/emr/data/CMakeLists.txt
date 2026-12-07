@@ -1,13 +1,13 @@
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 find_package(ZLIB REQUIRED)
 add_library(htmr-emr-data STATIC cli.cpp manifest.cpp splits.cpp noisy.cpp
-  humoto_conversion.cpp humoto_to_smplx.cpp humoto_object_parts.cpp bvh_io.cpp roots.cpp lafan.cpp style.cpp bones.cpp smplx_fit.cpp soma_conversion.cpp soma_bvh.cpp bones_soma.cpp style_soma.cpp lafan_soma.cpp)
+  humoto_conversion.cpp humoto_to_smplx.cpp humoto_object_parts.cpp roots.cpp lafan.cpp style.cpp bones.cpp smplx_fit.cpp soma_conversion.cpp soma_bvh.cpp bones_soma.cpp style_soma.cpp lafan_soma.cpp)
 target_compile_features(htmr-emr-data PUBLIC cxx_std_20)
 target_compile_options(htmr-emr-data PRIVATE -ffp-contract=off -fno-fast-math)
 target_include_directories(htmr-emr-data PRIVATE ${PROJECT_SOURCE_DIR}/native ${PROJECT_SOURCE_DIR}/native/emr ${PROJECT_SOURCE_DIR}/native/src)
 target_compile_definitions(htmr-emr-data PRIVATE HTMR_HUMOTO_SVML=1)
 target_compile_definitions(htmr-emr-data PUBLIC HTMR_EMR_SOURCE_ROOT="${PROJECT_SOURCE_DIR}")
-target_link_libraries(htmr-emr-data PUBLIC htmr-emr-config htmr-emr-human htmr-emr-smplx htmr-emr-motion
+target_link_libraries(htmr-emr-data PUBLIC htmr-common-io htmr-emr-config htmr-emr-human htmr-emr-smplx htmr-emr-motion
   htmr-emr-hoi-dataset-inputs umr-lafan-convert umr-coacd umr-mesh-process
   umr-storage umr-numerics umr-scipy-rotation OpenSSL::Crypto ZLIB::ZLIB htmr-emr-locomotion-cli htmr-emr-dexterous-production htmr-emr-dexterous-surface "${HTMR_HOI_SVD_LIBRARY}")
 foreach(command oakink2-manifest humoto-to-smplx humoto-object-parts bones-seed-splits noisy-inputs lafan1-to-smplx 100style-to-smplx bones-seed-to-smplx bones-seed-to-soma 100style-to-soma lafan1-to-soma)
@@ -28,8 +28,8 @@ target_compile_features(htmr-test-emr-data-dispatch PRIVATE cxx_std_20)
 add_test(NAME emr.data_dispatch_aliases COMMAND htmr-test-emr-data-dispatch)
 add_test(NAME emr.data_cli_reject_unknown COMMAND ${CMAKE_COMMAND}
   -DEMR=$<TARGET_FILE:htmr-emr-native> -P ${CMAKE_CURRENT_SOURCE_DIR}/test_cli_contract.cmake)
-add_executable(htmr-test-emr-data-bvh bvh_io.cpp roots.cpp test_bvh_roots.cpp)
-target_link_libraries(htmr-test-emr-data-bvh PRIVATE Eigen3::Eigen htmr-emr-config)
+add_executable(htmr-test-emr-data-bvh roots.cpp test_bvh_roots.cpp)
+target_link_libraries(htmr-test-emr-data-bvh PRIVATE Eigen3::Eigen htmr-common-io htmr-emr-config)
 target_compile_features(htmr-test-emr-data-bvh PRIVATE cxx_std_20)
 add_test(NAME emr.data_bvh_roots COMMAND htmr-test-emr-data-bvh ${CMAKE_CURRENT_BINARY_DIR}/bvh-roots-test)
 add_executable(htmr-test-emr-data-generators test_data_generators.cpp)

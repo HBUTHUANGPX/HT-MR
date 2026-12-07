@@ -7,9 +7,7 @@
 #ifdef HTMR_EMR_GRAB_AVAILABLE
 #include "emr/hoi/grab_body.hpp"
 #endif
-#ifdef __APPLE__
-#include <mach-o/dyld.h>
-#endif
+#include "common/platform.hpp"
 #include <chrono>
 #include <fstream>
 #include <iostream>
@@ -40,17 +38,8 @@ void help(){std::cout<<"Native SMPL-X / SOMA / GRAB to humanoid locomotion\n"
 int run_locomotion_retarget(int argc,char**argv){try{
  namespace fs=std::filesystem;using namespace htmr::emr;std::vector<std::string> args(argv+1,argv+argc);auto options=parse_cli_options(args);if(options.help){help();return 0;}
  if(options.motion.empty()&&options.grab.empty()){std::cerr<<"nothing to do: pass --motion and/or --grab\n";return 2;}
- std::error_code path_error;
- fs::path executable;
-#ifdef __APPLE__
- {
-  std::uint32_t sz=0;_NSGetExecutablePath(nullptr,&sz);std::string buf(sz,'\0');
-  if(_NSGetExecutablePath(buf.data(),&sz)==0)executable=fs::canonical(buf.c_str(),path_error);
- }
-#else
- executable=fs::canonical("/proc/self/exe",path_error);
-#endif
- if(path_error||executable.empty())executable=fs::absolute(argv[0]);
+ fs::path executable=htmr::common::executable_path_or_empty();
+ if(executable.empty())executable=fs::absolute(argv[0]);
  const fs::path repository=environment_root("HTMR_EMR_ROOT",cli_repository_root(executable,fs::current_path()),fs::current_path());options.runner.repository_root=repository;
  const auto data=environment_root("EMR_DATA_DIR","data",repository),outputs=environment_root("EMR_OUTPUTS_DIR","outputs",repository);
  if(options.body_models.empty())options.body_models=environment_root("EMR_BODY_MODELS_DIR",data/"body_models",repository);
