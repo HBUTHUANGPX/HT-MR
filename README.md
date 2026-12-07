@@ -127,10 +127,15 @@ umr-native --help
 
 ## 4. Build, Test & Sealed Distribution
 
-### 4.1 Configure, Build & Run Python-Free CTests
+### 4.1 Configure, Build & Run Python-Free Tests
 
 ```sh
-# Full UMR + EMR + SPARK build (supply environment-specific library paths via -C or -DCMAKE_PREFIX_PATH)
+# Validate Rust Clarabel C-ABI solver workspace
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace --locked
+
+# Full UMR + EMR + SPARK C++20 build (supply environment-specific library paths via -C or -DCMAKE_PREFIX_PATH)
 native/packaging/configure_full_build.sh /absolute/build -C /absolute/dependency-cache.cmake -DHTMR_ENABLE_SPARK=ON
 cmake --build /absolute/build -j8
 
@@ -142,7 +147,7 @@ env PATH=/absolute/python-denial-bin:/usr/bin:/bin \
 
 Key CMake feature flags:
 - `HTMR_ENABLE_EMR` (`ON`): Build `emr-native` and shared kinematics/motion/QP libraries.
-- `HTMR_ENABLE_SPARK` (`ON`): Build `spark-native` and `htmr-spark-core` (`Pinocchio`, `IPOPT`, `Coal`/`HPP-FCL`, `URDFDOM`).
+- `HTMR_ENABLE_SPARK` (`ON`): Build `spark-native` and the 5-layer `htmr-spark-{contracts,math,core,io,service}` targets (`Pinocchio`, `IPOPT`, `Coal`/`HPP-FCL`, `URDFDOM`).
 - `HTMR_EMR_FAST_BACKEND` (`ON` on GNU/Clang `x86_64`): Build isolated opt-in `--fast` AVX2/FMA QP solver.
 - `HTMR_ENABLE_EMR_HOI` (`ON`): Build HOI pipeline (requires explicit pinned `HTMR_HOI_SVD_LIBRARY`; set `OFF` for locomotion/SPARK-only builds).
 
@@ -165,14 +170,15 @@ See [`native/packaging/README.md`](native/packaging/README.md) for `.htmr_sha` r
 ## 5. Extending HT-MR & Repository Layout
 
 ### Onboarding a New Humanoid Robot
-- **For `spark-native`**: Add a floating-base URDF (with link `<inertial>` tags, joint `<limit effort="..." velocity="..."/>`, and `.STL`/`.OBJ` foot meshes) and create `configs/spark/robots/<robot>.json` following [`configs/spark/README.md`](configs/spark/README.md). Wrist rotational DoFs and rectangular sole support half-extents $(X, Y)$ are inferred automatically at startup.
+- **For `spark-native`**: Add a floating-base URDF (with link `<inertial>` tags, joint `<limit effort="..." velocity="..."/>`, and `.STL`/`.OBJ` foot meshes) and create `configs/spark/robots/<robot>.json` following [`configs/spark/README.md`](configs/spark/README.md) (or register a custom `spark::RobotProvider` with `spark::RobotRegistry` for programmatic/synthetic targets). Pass `--target <robot>` (or `--robot <robot>`) to any `spark-native` subcommand; wrist rotational DoFs and rectangular sole support half-extents $(X, Y)$ are inferred automatically at startup.
 - **For `emr-native`**: Add robot kinematics and sphere/capsule/floor collision specs under `configs/emr/robots/<robot>.json` and task mappings under `configs/emr/locomotion/`. Note that the baseline 52 `configs/emr` files listed in `configs/emr/registry-sha256.txt` retain frozen checksums; new robots are added as separate files alongside them.
 
 ### Directory Layout
 
-- `native/src`, `native/include`: `umr-native` core workflow, storage, Viser server, and runtime sealing library (`htmr-runtime`).
-- `native/emr`: `emr-native` command families (`locomotion`, `dexterous`, `hoi`, `eval`, `vis`, `setup`, `data`, `piplus`) and C++ test suites.
-- `native/spark`: `spark-native` Stage 1 alignment/IK, Stage 2 `KTO -> ID QP -> KDTO` kinodynamic trajectory optimization, motion editing, and C++ test suites.
+- `Cargo.toml`, `Cargo.lock`: Root Rust workspace governing `native/clarabel_runtime` (`umr-clarabel-runtime`) and `native/rust/clarabel_core` (`hpx_clarabel_core`).
+- `native/src`, `native/include`: `umr-native` core workflow, storage, Viser server, and runtime sealing library (`htmr-runtime`; see [`native/README.md`](native/README.md)).
+- `native/emr`: `emr-native` command families (`locomotion`, `dexterous`, `hoi`, `eval`, `vis`, `setup`, `data`, `piplus`) and C++ test suites (see [`native/emr/README.md`](native/emr/README.md)).
+- `native/spark`: `spark-native` 5-layer unidirectional architecture (`contracts`, `math`, `core`, `io`, `service`, `cli`) and C++ test suites (see [`docs/spark/README.md`](docs/spark/README.md)).
 - `native/rust`, `native/clarabel_runtime`, `native/vendor/elastiqp`: Native optimization solver backends.
 - `native/packaging`: Linux ELF sealing, transitive closure bundler, license collector, and `strace` audit scripts.
 - `configs/emr`, `configs/spark`: Shipped robot, task, collision, dataset, and benchmark configurations.

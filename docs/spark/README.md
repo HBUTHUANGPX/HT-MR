@@ -7,44 +7,41 @@
 ```text
 Human Motion (.npz SMPL-X / SOMA, or .bvh)
    │
-   ▼  [Stage 1A/B: Skeleton-Parameter Alignment — human_urdf.{hpp,cpp}]
+   ▼  [Stage 1A/B: Skeleton-Parameter Alignment — core/human_urdf.{hpp,cpp}]
 Explicit Human URDF in Aligned Frame A + 5-Group Geometric Calibration
 (EE Alignment, Scalar Arm Scaling, 3D Leg Replacement, Main-Body Affine Shear, s_root)
    │
-   ▼  [Stage 1C: Constrained Differential SQP IK — ik.{hpp,cpp}]
+   ▼  [Stage 1C: Constrained Differential SQP IK — core/ik.{hpp,cpp}]
 Kinematic Seed q_IK[0..T-1]  (Pinocchio FK/Jacobians + ElastiQP + Armijo line search)
    │
-   ▼  [Stage 2A: Kinematic Trajectory Optimization (KTO) — kto.{hpp,cpp}]
+   ▼  [Stage 2A: Kinematic Trajectory Optimization (KTO) — core/kto.{hpp,cpp}]
 Time-Consistent Smooth Kinematics (q_KTO, v_KTO, a_KTO)
 (IPOPT + MUMPS on SO(3) tangent space: Lie-group Euler integration, stance z=0, no-slip, collision)
    │
-   ▼  [Stage 2B: Per-Frame Convex Inverse Dynamics QP (ID) — id_qp.{hpp,cpp}]
+   ▼  [Stage 2B: Per-Frame Convex Inverse Dynamics QP (ID) — core/id_qp.{hpp,cpp}]
 Dynamically Feasible Warm-Start (a_ID, tau_ID, w_L, w_R)
 (ElastiQP with Pinocchio CRBA M(q) + RNEA H(q,v), 17-row linear CWC, torque bounds)
    │
-   ▼  [Stage 2C: Full Kinodynamic Trajectory Optimization (KDTO) — kdto.{hpp,cpp}]
+   ▼  [Stage 2C: Full Kinodynamic Trajectory Optimization (KDTO) — core/kdto.{hpp,cpp}]
 Jointly Optimal Whole-Body Trajectory (q*, v*, a*, tau*, w_L*, w_R*)
 (Dimensionless reduced-coordinate IPOPT + analytical Pinocchio computeRNEADerivatives)
    │
-   ▼  [Export / Motion Editing — edit.{hpp,cpp}, motion_io.{hpp,cpp}]
+   ▼  [Export / Motion Editing — core/edit.{hpp,cpp}, io/motion_io.{hpp,cpp}]
 HT-MR / RL Reference Bundle (.npz) + JumpHigher / ConnectStanding Editing
 ```
 
-## 2. Source Modules (`native/spark/`)
+## 2. Unidirectional Layering & Source Targets (`native/spark/`)
 
-| Module | Contract & Responsibility | Core Dependencies |
-| :--- | :--- | :--- |
-| `mesh_aabb.{hpp,cpp}` | Parses binary/ASCII `.STL` & `.OBJ` foot meshes to extract rectangular support half-extents $(X, Y)$ and sole center offset | C++20 STL |
-| `robot_spec.{hpp,cpp}` | Loads floating-base URDF into Pinocchio, counts wrist rotational DoFs, registers `spark_{left,right}_sole` frames, applies joint/standing overrides, resolves relocated config/asset roots | Pinocchio, `nlohmann_json` |
-| `motion_io.{hpp,cpp}` | Unified `SMPL-X` / `SOMA` / `BVH` loader, right-handed ($\det=+1$) rest-frame builder, `slice`/`subsample`, contact phase detector (`Swing` / `FirstContact` / `Stance`), `.npz` writer | Eigen, `htmr-emr-motion` |
-| `human_urdf.{hpp,cpp}` | Constructs Human URDF in aligned frame $\mathcal{A}$, exports `<robot>` XML, applies 5-group geometric calibration, replays exact $SO(3)$ generalized coordinates | Eigen, Pinocchio URDF |
-| `ik.{hpp,cpp}` | Solves per-frame constrained Gauss-Newton SQP IK tracking 14 link positions and $N_{\text{EE}} \in \{2, 4\}$ orientations within joint and step-velocity bounds | Pinocchio, `ElastiQP` |
-| `cwc.{hpp,cpp}` | Builds exact 17-row linear 6D rectangular Contact Wrench Cone matrix $\mathbf{C}_{\text{CWC}}(X, Y, \mu)\mathbf{w} \le \mathbf{0}$ | Eigen |
-| `kto.{hpp,cpp}` | Sliding-window $SO(3)$ tangent-space Kinematic TO (`Ipopt::TNLP`) with analytical `dIntegrate`, `dDifference`, and `LOCAL` frame velocity Jacobians | Pinocchio, `IPOPT` |
-| `id_qp.{hpp,cpp}` | Per-frame convex Inverse Dynamics QP solving $(a, \tau_j, w_L, w_R)$ subject to floating-base EoM, swing zero-wrench, 17-row CWC, and torque limits | Pinocchio CRBA/RNEA, `ElastiQP` |
-| `kdto.{hpp,cpp}` | Full Kinodynamic TO (`Ipopt::TNLP`) warm-started from `KTO + ID`, eliminating redundant $(a, \tau_j)$ variables and using analytical `computeRNEADerivatives` | Pinocchio RNEA Deriv, `IPOPT` |
-| `edit.{hpp,cpp}` | `edit_jump_higher` (ballistic $\sqrt{\alpha_{\text{CoM}}}$ aerial resampling) and `edit_connect_standing` (footprint-matched minimum-jerk standing transitions) | `KTO -> ID -> KDTO` |
-| `spark_main.cpp` | Unified CLI entry point (`calibrate`, `retarget`, `batch`, `edit`, `eval`) | All above |
+`native/spark/` enforces compiler-checked unidirectional CMake target boundaries (`cli` $\to$ `service` $\to$ `core` & `io` $\to$ `math` $\to$ `contracts`):
+
+| CMake Target | Directory & Modules | Contract & Responsibility | PUBLIC Dependencies |
+| :--- | :--- | :--- | :--- |
+| `htmr-spark-contracts` | `contracts/{constants,skeleton,options,trajectory}.hpp`, `contracts/contracts.cpp` | Compile-time dimension constants (`static_assert`), strongly-typed immutable `Options`/`Config` structs with `.validate()`, `StageObserver` non-intrusive telemetry hook, and trajectory/skeleton data contracts | `Eigen3::Eigen` |
+| `htmr-spark-math` | `math/{cwc,so3,mesh_aabb}.{hpp,cpp}` | 17-row linear 6D Contact Wrench Cone ($\mathbf{C}_{\text{CWC}}\mathbf{w} \le \mathbf{0}$), `SO(3)` Rodrigues/Euler/affine-shear/minimum-jerk math, and binary/ASCII `.STL`/`.OBJ` sole AABB geometry | `htmr-spark-contracts` |
+| `htmr-spark-core` | `core/{robot_spec,human_urdf,ik,id_qp,kto,kdto,edit}.{hpp,cpp}` | `RobotProvider` / `RobotRegistry` factory (including `make_synthetic_biped_spec()`), pre-cached frame/joint index tables, zero-allocation hot-path `IK`, `KTO`, `ID QP`, `KDTO`, and physics-consistent motion editing | `htmr-spark-math`, `Pinocchio` (`nlohmann_json`, `elastiqp`, `ipopt` `PRIVATE`) |
+| `htmr-spark-io` | `io/motion_io.{hpp,cpp}` | Isolated disk codec for `SMPL-X` / `SOMA` / `BVH` ingestion, right-handed rest-frame assembly, contact phase detection, and `.npz` export | `htmr-spark-math` (`htmr-emr-{motion,result}` `PRIVATE`) |
+| `htmr-spark-service` | `service/workflows.{hpp,cpp}` | Request/outcome orchestration (`run_calibrate`, `run_retarget`, `run_batch`, `run_edit`, `run_eval`) | `htmr-spark-core`, `htmr-spark-io` |
+| `spark-native` | `cli/spark_main.cpp` | Thin CLI parser (`calibrate`, `retarget`, `batch`, `edit`, `eval`) accepting `--target <name>` (or `--robot <name>`) | `htmr-spark-service` |
 
 ## 3. CLI Reference (`spark-native`)
 
@@ -128,10 +125,10 @@ $$r_{\tau_j} = \exp\!\left(-\frac{\|\bm{\tau}_j^{\text{sim}} - \bm{\tau}_j^{\tex
 ## 5. Extending SPARK to a New Humanoid Robot
 
 1. Provide a floating-base URDF with `<inertial>` mass/inertia tags on all links, `<limit lower="..." upper="..." effort="..." velocity="..."/>` on all actuated joints, and `.STL` or `.OBJ` foot sole meshes.
-2. Add `configs/spark/robots/<robot_name>.json` following [`configs/spark/README.md`](../../configs/spark/README.md) (mapping the 14 `keyframes`, `foot_meshes`, `ankle_sole_offset_z`, `tpose_joint_overrides`, `standing_joint_overrides`, optional physiological `joint_limit_overrides`, and `collision_pairs`).
-3. Verify calibration and full KDTO retargeting:
+2. Add `configs/spark/robots/<robot_name>.json` following [`configs/spark/README.md`](../../configs/spark/README.md) (mapping the 14 `keyframes`, `foot_meshes`, `ankle_sole_offset_z`, `tpose_joint_overrides`, `standing_joint_overrides`, optional physiological `joint_limit_overrides`, and `collision_pairs`), or register an in-memory `spark::RobotProvider` via `spark::RobotRegistry::register_provider(...)`.
+3. Verify calibration and full KDTO retargeting (`--target` and `--robot` are interchangeable):
    ```sh
-   spark-native calibrate --robot configs/spark/robots/<robot_name>.json --motion clip.bvh --out-urdf /tmp/human_cal.urdf
-   spark-native eval --robot configs/spark/robots/<robot_name>.json --motion clip.bvh --frames 60
+   spark-native calibrate --target configs/spark/robots/<robot_name>.json --motion clip.bvh --out-urdf /tmp/human_cal.urdf
+   spark-native eval --target configs/spark/robots/<robot_name>.json --motion clip.bvh --frames 60
    ```
 4. For mathematical formulations and solver internals, see [`mathematical-specification.md`](mathematical-specification.md).

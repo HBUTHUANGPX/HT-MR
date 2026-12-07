@@ -1,27 +1,26 @@
-# Native EMR — implementation in progress
+# Native EMR Engine (`native/emr/`)
 
-Pinned upstream EMR: 67ad41c3997b810b0a6b779155f7d9dd57928074.
-Pinned frax: f5e87ab59a0b82ba43095e882c1b88c9b0dacf07.
-ElastiQP: 0.2.1, native upstream source retained under ../vendor/elastiqp.
+`emr-native` is the standalone C++20 differential-IK and ElastiQP Dual Active-Set retargeting, setup, evaluation, and visualization dispatcher in HT-MR.
 
-- `solver`: DAS dispatch preserving explicit warm state and post-solve relaxation;
-  QP text replay for differential validation.
-- `diffik`: weighted row assembly, initial convergence state machine, integration.
-- `kinematics`: URDF FK and analytic Jacobian component plus replay.
-- `locomotion`: frame targets/tasks, elastic limits, floor/contact rows, substep state.
-- `include`, `src`: common rotation, contact and preprocessing helpers.
-- `tests`: native tests and externally generated reference fixtures.
+## Module Layout
 
-No complete retargeting command is exposed yet. In particular these components
-have not replaced all EMR data preparation, collision paths, dexterous SQP,
-HOI stages, smoothing, evaluation or export. Strict reference mismatch tests remain
-failing rather than silently accepting a numerical tolerance.
+| Directory | CMake Targets | Responsibility |
+| :--- | :--- | :--- |
+| `include/`, `src/` | `htmr-emr-math`, `htmr-emr-primitives`, `htmr-emr-preprocess` | Rotation primitives, SLEEF / isolated MKL math kernels, and trajectory preprocessing. |
+| `kinematics/`, `piplus/` | `htmr-emr-kinematics`, `htmr-export-piplus-urdf` | Analytic URDF forward kinematics, geometric Jacobians, mimic joints, and PiPlus MJCF-to-URDF verification. |
+| `solver/` | `htmr-emr-qp`, `htmr-emr-fast-backend` | ElastiQP 0.2.1 Dual Active-Set wrapper and isolated AVX2/FMA incremental `FAST` solver backend. |
+| `diffik/` | `htmr-emr-diffik` | Weighted least-squares QP row assembly, initial pose convergence, and floating-base quaternion integration. |
+| `config/` | `htmr-emr-config` | Robot/task JSON & YAML schema loading and relocated `share/htmr/configs/emr` root discovery. |
+| `human/`, `io/` | `htmr-emr-human`, `htmr-emr-smplx`, `htmr-emr-motion`, `htmr-emr-result` | SMPL-X and SOMA motion loaders, canonical frame preparation, and `.npz` trajectory serialization. |
+| `locomotion/` | `htmr-emr-locomotion-rows`, `htmr-emr-runner`, `htmr-emr-locomotion-cli` | Locomotion task/floor/capsule/sphere-collision rows, multi-clip `LocomotionRunner`, and `--fast` mode. |
+| `dexterous/` | `htmr-emr-dexterous-*`, `htmr-emr-dexterous-cli` | Dexterous hand retargeting, cluster bounds, interaction-mesh residuals, and surface contact preparation. |
+| `hoi/` | `htmr-emr-hoi*`, `htmr-emr-hoi-cli` | Hand-object interaction (HOI) stages, object trajectory fitting, and decoupled whole-body/hand execution. |
+| `setup/`, `geometry/` | `htmr-emr-sphere-fit`, `htmr-emr-setup` | Collision sphere/capsule fitting, floor-point extraction, thumb-map fitting, and composite robot assembly. |
+| `eval/`, `vis/`, `data/` | `htmr-emr-evaluation`, `htmr-emr-vis`, `htmr-emr-data` | Kinematic/contact evaluation metrics, pure-CPU software rendering, and dataset conversion pipelines. |
+| `cli/` | `htmr-emr-native` (`emr-native`) | Thin unified CLI entry (`retarget`, `eval`, `visualize`, `setup`, `data`, `tools`). |
 
-The original Python reference and development oracle environments are outside
-HT-MR. This directory has no Python runtime dependency.
+## Contracts & Configuration
 
-Additional modules now present: `config` (locomotion and hand config), `io`
-(locomotion NPZ), `human` (motion container and partial prepared SOMA reader),
-`dexterous` (clusters and feasible-box primitives only). Current strict passing
-fixtures cover QP solves, G1 origin FK, Torch rotation primitives and NPZ fields.
-QP assembly, nonzero-point fused rows and SOMA random-motion FK remain blockers.
+- **Configuration Discovery**: `EMR_CONFIG_DIR` $>$ `<repo>/configs/emr` $>$ `<exe>/../share/htmr/configs/emr`.
+- **Asset & Data Roots**: Controlled via `HTMR_EMR_ROOT`, `EMR_ASSETS_DIR`, `EMR_DATA_DIR`, `EMR_BODY_MODELS_DIR`, and `EMR_OUTPUTS_DIR`.
+- **`FAST` Mode Contract**: `LocomotionRunner` validates `RunnerOptions` on construction—`fast_steps` ($\in \{1, 2\}$) and `fast_tol` ($> 0$) require `fast = true` and an AVX2/FMA-capable x86-64 build (`fast_solver_available()`). Default mode remains bit-exact and isolated from `FAST` thread-local state.
