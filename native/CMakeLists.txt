@@ -71,7 +71,7 @@ add_executable(umr-test-unicode-scalars tests/unicode_scalars.cpp)
 target_link_libraries(umr-test-unicode-scalars PRIVATE umr-storage)
 option(UMR_ENABLE_SOLVER "Build native Clarabel C ABI consumers" OFF)
 if(UMR_ENABLE_SOLVER)
-  set(UMR_SOLVER_LIBRARY "${CMAKE_CURRENT_SOURCE_DIR}/clarabel_runtime/target/release/${CMAKE_SHARED_LIBRARY_PREFIX}umr_clarabel_runtime${CMAKE_SHARED_LIBRARY_SUFFIX}" CACHE FILEPATH "Built native Clarabel library")
+  set(UMR_SOLVER_LIBRARY "${CMAKE_CURRENT_SOURCE_DIR}/../target/release/${CMAKE_SHARED_LIBRARY_PREFIX}umr_clarabel_runtime${CMAKE_SHARED_LIBRARY_SUFFIX}" CACHE FILEPATH "Built native Clarabel library")
   add_library(umr-solver src/solver.cpp)
   target_include_directories(umr-solver PUBLIC include)
   target_link_libraries(umr-solver PUBLIC umr-config "${UMR_SOLVER_LIBRARY}")
@@ -118,7 +118,7 @@ if(UMR_ENABLE_NUMERICS AND UMR_ENABLE_SOLVER)
     COMMAND "${UMR_CARGO_EXECUTABLE}" build --release --locked
       --manifest-path "${UMR_LEGACY_CORE_DIR}/Cargo.toml"
       --target-dir "${CMAKE_CURRENT_BINARY_DIR}/legacy_core"
-    DEPENDS "${UMR_LEGACY_CORE_DIR}/Cargo.toml" "${UMR_LEGACY_CORE_DIR}/Cargo.lock" "${UMR_LEGACY_CORE_DIR}/src/lib.rs"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/../Cargo.toml" "${CMAKE_CURRENT_SOURCE_DIR}/../Cargo.lock" "${UMR_LEGACY_CORE_DIR}/Cargo.toml" "${UMR_LEGACY_CORE_DIR}/src/lib.rs"
     VERBATIM)
   add_custom_target(umr-legacy-core-build DEPENDS "${UMR_LEGACY_CORE_LIBRARY}")
   add_library(umr-legacy-core SHARED IMPORTED)
@@ -1196,24 +1196,6 @@ if(TARGET umr-kinematics)
   add_executable(umr-test-normal-backend tests/normal_backend.cpp)
   target_link_libraries(umr-test-normal-backend PRIVATE umr-kinematics)
   add_test(NAME normal_backend_scope COMMAND umr-test-normal-backend)
-endif()
-
-option(UMR_ENABLE_GPU_QDLDL_EXPERIMENT "Build isolated GPU QDLDL trajectory driver" OFF)
-if(UMR_ENABLE_GPU_QDLDL_EXPERIMENT AND TARGET umr-retarget)
-  set(UMR_GPU_QDLDL_RUNTIME "" CACHE FILEPATH "Isolated patched Clarabel runtime")
-  set(UMR_GPU_QDLDL_PROBE "" CACHE FILEPATH "Isolated QDLDL CUDA host library")
-  add_executable(umr-test-qp-gpu-retarget tests/parallel_retarget.cpp clarabel_runtime/experiments/qdldl_coordinator.cpp)
-  target_compile_definitions(umr-test-qp-gpu-retarget PRIVATE UMR_GPU_QDLDL=1)
-  target_include_directories(umr-test-qp-gpu-retarget PRIVATE clarabel_runtime/experiments)
-  target_link_libraries(umr-test-qp-gpu-retarget PRIVATE "${UMR_GPU_QDLDL_RUNTIME}" "${UMR_GPU_QDLDL_PROBE}" umr-retarget)
-endif()
-
-option(UMR_ENABLE_GPU_FUSED_V4_EXPERIMENT "Build isolated fused GPU refinement trajectory driver" OFF)
-if(UMR_ENABLE_GPU_FUSED_V4_EXPERIMENT AND TARGET umr-retarget)
-  add_executable(umr-test-fused-v4-retarget tests/parallel_retarget.cpp)
-  target_compile_definitions(umr-test-fused-v4-retarget PRIVATE UMR_GPU_FUSED_V4=1)
-  target_include_directories(umr-test-fused-v4-retarget PRIVATE clarabel_runtime/experiments/v4)
-  target_link_libraries(umr-test-fused-v4-retarget PRIVATE umr-retarget ${CMAKE_DL_LIBS})
 endif()
 
 # Opt-in deployment gate: a successful minimal configure must not be mistaken for

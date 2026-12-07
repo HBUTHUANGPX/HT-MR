@@ -26,6 +26,8 @@ mkdir -p "$evidence"
 if [[ ${UMR_NUMERICS_SCOPE_ONLY:-0} == 1 ]]; then
   source=$deps/numerics-source
   mkdir -p "$source/native"
+  ln -sfn "$root/Cargo.toml" "$source/Cargo.toml"
+  ln -sfn "$root/Cargo.lock" "$source/Cargo.lock"
   for directory in src include kernels vendor probes tests rust clarabel_runtime; do
     ln -sfn "$root/native/$directory" "$source/native/$directory"
   done
