@@ -1,6 +1,10 @@
 #include "umr/runtime_library.hpp"
 #include <openssl/evp.h>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#else
 #include <link.h>
+#endif
 #include <array>
 #include <cstdlib>
 #include <fstream>
@@ -13,7 +17,11 @@
 // Populated by the build/packaging finalizer AFTER ELF RPATH rewriting. The
 // manifest cannot authorize different bytes without changing this executable.
 extern "C" {
+#ifdef __APPLE__
+__attribute__((used, section("__DATA,__htmr_sha"), visibility("hidden")))
+#else
 __attribute__((used, section(".htmr_sha"), visibility("hidden")))
+#endif
 char htmr_runtime_manifest_sha[65] = "UNSEALED";
 }
 namespace htmr::runtime {
@@ -32,10 +40,22 @@ std::string sha(const std::filesystem::path& path) {
   if(EVP_DigestFinal_ex(ctx,digest,&size)!=1||size!=32)throw std::runtime_error("runtime SHA final failed");
   std::ostringstream out;for(unsigned i=0;i<size;++i)out<<std::hex<<std::setw(2)<<std::setfill('0')<<unsigned(digest[i]);return out.str();
 }
+std::filesystem::path current_executable() {
+#ifdef __APPLE__
+  uint32_t sz = 0;
+  _NSGetExecutablePath(nullptr, &sz);
+  std::string buf(sz, '\0');
+  if (_NSGetExecutablePath(buf.data(), &sz) != 0)
+    throw std::runtime_error("cannot resolve macOS executable path");
+  return std::filesystem::canonical(buf.c_str());
+#else
+  return std::filesystem::canonical("/proc/self/exe");
+#endif
+}
 struct Entry {std::string hash; std::filesystem::path path;};
 const std::map<std::string,Entry>& entries(){
  static const auto result=[] {
-  const auto exe=std::filesystem::canonical("/proc/self/exe");
+  const auto exe=current_executable();
   const auto manifest=std::filesystem::path(exe.string()+".runtime");
   if(std::string(htmr_runtime_manifest_sha,64)!=sha(manifest))
     throw std::runtime_error("runtime manifest SHA256 mismatch: "+manifest.string());
@@ -68,13 +88,20 @@ void verify_prefix_at(const std::string& prefix,const std::filesystem::path& dir
 }
 void verify_loaded(const std::string& identity){
  const auto expected=library(identity);std::vector<std::filesystem::path> paths;
+#ifdef __APPLE__
+ const uint32_t count = _dyld_image_count();
+ for (uint32_t i = 0; i < count; ++i) {
+  if (const char* name = _dyld_get_image_name(i); name && *name) paths.emplace_back(name);
+ }
+#else
  dl_iterate_phdr([](dl_phdr_info* info,size_t,void* data){if(info->dlpi_name&&*info->dlpi_name)static_cast<std::vector<std::filesystem::path>*>(data)->emplace_back(info->dlpi_name);return 0;},&paths);
+#endif
  bool found=false;for(const auto& path:paths)if(path.filename()==expected.filename()){verify(identity,path);found=true;}
  if(!found)throw std::runtime_error("runtime provider not loaded: "+identity);
 }
 void verify_all(){for(const auto& [name,e]:entries())verify(name,e.path);}
 bool configured(const std::string& identity){
- const auto exe=std::filesystem::canonical("/proc/self/exe");
+ const auto exe=current_executable();
  if(!std::filesystem::is_regular_file(exe.string()+".runtime")) return false;
  return entries().contains(identity);
 }
