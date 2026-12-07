@@ -39,6 +39,25 @@ Eigen::Matrix3d rodrigues_rotvec(const Eigen::Vector3d& v) {
   return Eigen::AngleAxisd(angle, axis).toRotationMatrix();
 }
 
+std::vector<std::filesystem::path> smplx_candidate_paths(
+    const std::string& fname, const std::filesystem::path& hint_dir) {
+  namespace fs = std::filesystem;
+  std::vector<fs::path> candidates;
+  auto add_dir = [&](const fs::path& d) {
+    if (d.empty()) return;
+    candidates.push_back(d / fname);
+    candidates.push_back(d / "smplx" / fname);
+    candidates.push_back(d / "smpl" / fname);
+  };
+  add_dir(hint_dir);
+  for (const char* key : {"SPARK_BODY_MODELS_DIR", "SPARK_SMPLX_DIR", "EMR_BODY_MODELS_DIR"}) {
+    if (const char* env = std::getenv(key); env && *env) {
+      add_dir(fs::path(env));
+    }
+  }
+  return candidates;
+}
+
 std::filesystem::path find_smplx_model_file(const std::string& gender_raw,
                                             const std::filesystem::path& hint_dir) {
   namespace fs = std::filesystem;
@@ -46,31 +65,16 @@ std::filesystem::path find_smplx_model_file(const std::string& gender_raw,
   std::transform(gender.begin(), gender.end(), gender.begin(),
                  [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
   const std::string fname = "SMPLX_" + gender + ".npz";
-  std::vector<fs::path> candidates;
-  if (!hint_dir.empty()) {
-    candidates.push_back(hint_dir / fname);
-    candidates.push_back(hint_dir / "smplx" / fname);
-    candidates.push_back(hint_dir / "smpl" / fname);
-  }
-  if (const char* env = std::getenv("SPARK_SMPLX_DIR"); env && *env) {
-    candidates.push_back(fs::path(env) / fname);
-    candidates.push_back(fs::path(env) / "smplx" / fname);
-  }
-  if (const char* env = std::getenv("EMR_BODY_MODELS_DIR"); env && *env) {
-    candidates.push_back(fs::path(env) / "smplx" / fname);
-    candidates.push_back(fs::path(env) / fname);
-  }
-  candidates.push_back("/Users/huangpeixin/HPXLoco_ht/UMR/smpl/" + fname);
-  candidates.push_back("/home/ubuntu/HPX_LOCO_2/htmr-regression/umr_assets/smplx/" + fname);
-
-  for (const auto& p : candidates) {
+  for (const auto& p : smplx_candidate_paths(fname, hint_dir)) {
     std::error_code ec;
     if (fs::is_regular_file(p, ec)) return p;
   }
   if (gender != "NEUTRAL") {
     return find_smplx_model_file("NEUTRAL", hint_dir);
   }
-  throw std::runtime_error("Cannot locate " + fname + "; pass --body-models <dir>");
+  throw std::runtime_error(
+      "Cannot locate " + fname +
+      "; pass --smplx-dir <dir> or set SPARK_BODY_MODELS_DIR / EMR_BODY_MODELS_DIR");
 }
 
 emr::HumanMotion load_smplx_pure_eigen(const std::filesystem::path& npz_path,
@@ -560,6 +564,15 @@ FootContactSchedule detect_foot_contacts(const SkeletonSequence& seq,
   classify_side(la, lf, out.left);
   classify_side(ra, rf, out.right);
   return out;
+}
+
+bool has_smplx_model(const std::filesystem::path& smplx_model_dir) {
+  namespace fs = std::filesystem;
+  for (const auto& p : smplx_candidate_paths("SMPLX_NEUTRAL.npz", smplx_model_dir)) {
+    std::error_code ec;
+    if (fs::is_regular_file(p, ec)) return true;
+  }
+  return false;
 }
 
 SkeletonSequence load_human_sequence(const std::filesystem::path& motion_path,

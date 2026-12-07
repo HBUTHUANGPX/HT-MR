@@ -163,9 +163,9 @@ int main(int argc, char** argv) {
               "Alias load_robot_spec succeeds");
     }
 
-    // 6. Real SMPL-X 3945-frame dance1_subject2 benchmark (if SMPLX_NEUTRAL.npz available)
+    // 6. Real SMPL-X 3945-frame dance1_subject2 benchmark (when SMPLX_NEUTRAL.npz is configured)
     const fs::path dance_npz = repo / "sample_data/lafan1_smplx/dance1_subject2.npz";
-    if (fs::exists(dance_npz)) {
+    if (fs::exists(dance_npz) && has_smplx_model()) {
       const auto dance_full = load_human_sequence(dance_npz, {}, 300);  // 300 frames quick gate in unit test
       for (const RobotSpec* rob : {&g1, &piplus}) {
         const auto ref_uncal = build_calibrated_reference(dance_full, *rob, false);

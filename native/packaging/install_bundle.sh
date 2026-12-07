@@ -104,6 +104,29 @@ for ((i=0;i<root_count;++i)); do
  done < <(awk '/=> \/.* \(/ {print $3} /^[[:space:]]*\/.* \(/ {print $1}' "$dest/audit/ldd-current.txt")
 done
 rm -f "$dest/audit/ldd-current.txt"
+# glibc ldd deduplicates by inode: when two DT_NEEDED SONAMEs (e.g. liblapack.so.3
+# and libblas.so.3) point to the same underlying OpenBLAS shared object, ldd only
+# emits the first one. Materialize any missing same-inode sibling SONAMEs.
+declare -A real_copied
+for rel in "${!origins[@]}"; do
+ real_copied["$(realpath "${origins[$rel]}")"]=1
+done
+for rel in "${!origins[@]}"; do
+ readelf -h "$dest/$rel" >/dev/null 2>&1 || continue
+ dependency_dir=lib
+ if [[ $rel == bin/ffmpeg || $rel == lib/ffmpeg/* ]]; then dependency_dir=lib/ffmpeg; fi
+ while IFS= read -r soname; do
+  [[ -z ${origins["$dependency_dir/$soname"]:-} ]] || continue
+  case $soname in ld-linux*|libmkl*|libcuda.so*|libnvidia-*.so*|libGLX_nvidia.so*|libEGL_nvidia.so*) continue;; esac
+  for existing_src in "${origins[@]}"; do
+   cand="$(dirname "$existing_src")/$soname"
+   if [[ -f $cand && -n ${real_copied["$(realpath "$cand")"]:-} ]]; then
+    copy_file "$cand" "$dependency_dir/$soname"
+    break
+   fi
+  done
+ done < <(LC_ALL=C readelf -d "$dest/$rel" 2>/dev/null | sed -n 's/.*(NEEDED).*\[\(.*\)\].*/\1/p')
+done
 sort -u -o "$dest/audit/host-driver-requirements.tsv" "$dest/audit/host-driver-requirements.tsv"
 # Capture licenses before provenance paths are removed from the installed tree.
 bash "$tooling/collect_licenses.sh" "$dest" "$source_root"

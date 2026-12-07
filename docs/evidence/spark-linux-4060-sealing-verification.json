@@ -1,0 +1,47 @@
+{
+  "suite": "spark-linux-4060-sealing-verification",
+  "host": "Ubuntu 22.04.5 LTS (x86_64, Linux 6.8.0-138-generic, GCC 11.4.0, NVIDIA RTX 4060)",
+  "cmake_version": "3.31.6",
+  "python_files_in_repo": 0,
+  "libpython_linked": false,
+  "elf_htmr_sha_section_present": true,
+  "linux_ctest_gate": {
+    "total_tests": 9,
+    "passed_tests": 9,
+    "failed_tests": 0,
+    "total_seconds": 61.83,
+    "tests": [
+      "repository.no_python",
+      "deployment.trace_audit",
+      "deployment.runtime_hashes",
+      "spark.stage1_calibration_and_ik",
+      "spark.stage2_kto_and_id",
+      "spark.stage2_kdto_and_editing",
+      "spark.cli_help",
+      "spark.cli_version",
+      "spark.cli_alias_calibrate"
+    ]
+  },
+  "sealed_bundle_relocation_gate": {
+    "install_bundle_pass": true,
+    "audit_bundle_pass": true,
+    "relocated_env_i_kdto_retarget": {
+      "robot": "unitree_g1",
+      "frames": 12,
+      "all_converged": true,
+      "max_eom_residual_N": 2.1265830696393095e-7,
+      "max_cwc_violation": 0.0,
+      "max_vel_defect": 1.7763568394002505e-15,
+      "max_kin_defect": 3.1936361576984606e-11
+    },
+    "strace_audit": {
+      "execve": 1,
+      "python_execve": 0,
+      "successful_openat": 131,
+      "forbidden_successful_openat": 0,
+      "violations": [],
+      "pass": true
+    },
+    "spark_config_tamper_rejection_verified": true
+  }
+}

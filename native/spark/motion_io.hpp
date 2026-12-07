@@ -62,6 +62,8 @@ struct SkeletonSequence {
   SkeletonSequence slice(std::size_t start, std::size_t count) const;
 };
 
+bool has_smplx_model(const std::filesystem::path& smplx_model_dir = {});
+
 SkeletonSequence load_human_sequence(
     const std::filesystem::path& motion_path,
     const std::filesystem::path& smplx_model_dir = {},

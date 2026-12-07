@@ -29,7 +29,10 @@ This checklist documents the exact procedure for merging `feat/native-spark` ont
 Before configuring with `-DHTMR_ENABLE_SPARK=ON` on the Linux packaging host, ensure native C++ libraries for Pinocchio, URDFDOM, Coal/HPP-FCL, and IPOPT+MUMPS are installed (zero Python runtime dependencies):
 
 ```sh
-# Ubuntu / Debian (or robotpkg / Conda C++ prefix without libpython linkage)
+# Ubuntu / Debian (or robotpkg / Conda-forge pure C++ prefix without libpython linkage)
+# Note on Ubuntu 22.04 (GCC 11.4): when linking against a newer Conda-forge libpinocchio/libcoal
+# prefix ($DEPS), create `ln -sf $DEPS/lib/libstdc++.so.6 $DEPS/lib/libstdc++.so` and pass
+# `-DCMAKE_EXE_LINKER_FLAGS="-L$DEPS/lib -Wl,-rpath-link,$DEPS/lib"` so ld resolves GLIBCXX_3.4.31+.
 sudo apt-get update && sudo apt-get install -y \
   coinor-libipopt-dev \
   liburdfdom-dev \

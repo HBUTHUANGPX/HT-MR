@@ -7,6 +7,7 @@
 #include "motion_io.hpp"
 #include "robot_spec.hpp"
 #include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <stdexcept>
@@ -18,6 +19,40 @@ namespace {
 void require(bool cond, const std::string& msg) {
   if (!cond) throw std::runtime_error("TEST FAILED: " + msg);
 }
+
+SkeletonSequence build_self_contained_jump_fixture(const fs::path& repo) {
+  SkeletonSequence base =
+      load_human_sequence(repo / "native/emr/human/fixtures/soma-random.npz");
+  const std::size_t T = 54;
+  const std::size_t nb = base.bone_names.size();
+  base.fps = 30.0;
+  base.num_frames = T;
+  base.positions.assign(T * nb, Eigen::Vector3d::Zero());
+  base.rotations.assign(T * nb, Eigen::Matrix3d::Identity());
+  for (std::size_t k = 0; k < T; ++k) {
+    double dz = 0.0;
+    if (k >= 16 && k < 34) {
+      const double u = static_cast<double>(k - 15) / 19.0;
+      dz = 0.24 * 4.0 * u * (1.0 - u);  // smooth 24 cm ballistic jump
+    } else if ((k >= 10 && k < 16) || (k >= 34 && k < 40)) {
+      dz = -0.04;
+    }
+    for (std::size_t b = 0; b < nb; ++b) {
+      Eigen::Vector3d p = base.rest_positions[b];
+      p.z() -= base.rest_sole_z;
+      if (dz > 0.0) {
+        p.z() += dz;
+      } else if (dz < 0.0 && p.z() > 0.12) {
+        p.z() += dz * std::min(1.0, (p.z() - 0.12) / 0.70);
+      }
+      base.positions[k * nb + b] = p;
+      base.rotations[k * nb + b] = base.rest_rotations[b];
+    }
+  }
+  base.floor_z = 0.0;
+  base.contacts = detect_foot_contacts(base);
+  return base;
+}
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -28,21 +63,12 @@ int main(int argc, char** argv) {
     const RobotSpec g1 = load_robot_spec("unitree_g1", repo);
     const RobotSpec piplus = load_robot_spec("piplus_40v_0908", repo);
 
-    const fs::path soma_jump =
-        "/Users/huangpeixin/HPXLoco_ht/soma-retargeter/assets/motions/bvh/high_jump_R_001__A277.bvh";
-    const fs::path jump_bvh =
-        "/Users/huangpeixin/HPXLoco_ht/datasets/lafan1/raw/jumps1_subject1.bvh";
-    const fs::path dance_npz = repo / "sample_data/lafan1_smplx/dance1_subject2.npz";
-    const fs::path smplx_dir = "/Users/huangpeixin/HPXLoco_ht/UMR/smpl";
-
+    const char* jump_env = std::getenv("SPARK_TEST_JUMP_BVH");
     SkeletonSequence seq;
-    if (fs::exists(soma_jump)) {
-      seq = load_human_sequence(soma_jump, {}, 90);
-    } else if (fs::exists(jump_bvh)) {
-      const auto full_jump = load_human_sequence(jump_bvh, {}, 150);
-      seq = full_jump.slice(45, 45);
+    if (jump_env && *jump_env && fs::exists(jump_env)) {
+      seq = load_human_sequence(jump_env, {}, 90);
     } else {
-      seq = load_human_sequence(dance_npz, smplx_dir, 45);
+      seq = build_self_contained_jump_fixture(repo);
     }
     std::cout << "  Loaded motion (" << seq.format << "): frames=" << seq.num_frames
               << " fps=" << seq.fps << "\n";
