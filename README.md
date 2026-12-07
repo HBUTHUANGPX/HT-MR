@@ -56,12 +56,12 @@ Single-process CPU measurements on Apple M5 Max (`arm64`, `-O3`, `IPOPT` + seque
 
 | Robot & Task (`180` frames @ 30 Hz = `6.0 s` unless noted) | Stage / Mode | Solve Time | Throughput | Full RNEA EoM Residual | Max 6D CWC Violation | Min Foot $z$ | Max Stance Slip | Torque Ratio ($\|\bm{\tau}\|_\infty / \tau_{\max}$) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Unitree G1** (`dance1_subject2` f600–779) | Stage 2A `KTO` | 6.985 s | 25.8 FPS | *(kinematic)* | — | `-2.7e-9 m` | `1.5e-8 m/s` | — |
-| **Unitree G1** (`dance1_subject2` f600–779) | Stage 2B `ID QP` | 0.022 s | 8,215 FPS | `2.09e-10 N` | `9.08e-11` | `-2.7e-9 m` | `1.5e-8 m/s` | `1.000` |
-| **Unitree G1** (`dance1_subject2` f600–779) | Stage 2C `KDTO` | 7.648 s | **23.5 FPS** | **`5.01e-5 N`** | **`3.13e-6`** | **`-7.4e-9 m`** | **`6.1e-8 m/s`** | **`1.000`** |
-| **HighTorque PiPlus** (`soccer5771` f900–1439, s3) | Stage 2A `KTO` | 3.685 s | 48.8 FPS | *(kinematic)* | — | `-2.4e-8 m` | `2.5e-8 m/s` | — |
-| **HighTorque PiPlus** (`soccer5771` f900–1439, s3) | Stage 2B `ID QP` | 0.015 s | 12,360 FPS | `2.80e-10 N` | `1.30e-10` | `-2.4e-8 m` | `2.5e-8 m/s` | `0.774` |
-| **HighTorque PiPlus** (`soccer5771` f900–1439, s3) | Stage 2C `KDTO` | 4.074 s | **44.2 FPS** | **`2.35e-5 N`** | **`1.44e-6`** | **`-9.2e-9 m`** | **`3.2e-8 m/s`** | **`1.000`** |
+| **Unitree G1** (`dance1_subject2` f600–779) | Stage 2A `KTO` | 11.592 s | 15.5 FPS | *(kinematic)* | — | `-9.3e-9 m` | `1.0e-9 m/s` | — |
+| **Unitree G1** (`dance1_subject2` f600–779) | Stage 2B `ID QP` | 0.024 s | 7,541 FPS | `1.44e-9 N` | `3.50e-10` | `-9.3e-9 m` | `1.0e-9 m/s` | `1.000` |
+| **Unitree G1** (`dance1_subject2` f600–779) | Stage 2C `KDTO` | 7.392 s | **24.4 FPS** | **`2.59e-5 N`** | **`3.10e-6`** | **`-8.6e-9 m`** | **`2.1e-8 m/s`** | **`1.000`** |
+| **HighTorque PiPlus** (`soccer5771` f900–1439, s3) | Stage 2A `KTO` | 5.845 s | 30.8 FPS | *(kinematic)* | — | `-9.8e-9 m` | `2.0e-8 m/s` | — |
+| **HighTorque PiPlus** (`soccer5771` f900–1439, s3) | Stage 2B `ID QP` | 0.015 s | 11,675 FPS | `4.62e-10 N` | `2.70e-10` | `-9.8e-9 m` | `2.0e-8 m/s` | `0.767` |
+| **HighTorque PiPlus** (`soccer5771` f900–1439, s3) | Stage 2C `KDTO` | 5.372 s | **33.5 FPS** | **`2.13e-5 N`** | **`3.65e-7`** | **`-7.8e-9 m`** | **`9.7e-9 m/s`** | **`0.992`** |
 | **Unitree G1** (`high_jump` 85f, `edit --mode jump_higher --scale 1.6`) | `JumpHigher` (`KDTO`) | 5.12 s | 16.6 FPS | **`1.18e-5 N`** | **`0.0`** | `-4.1e-9 m` | `2.9e-8 m/s` | `1.000` *(flight `18 -> 23`f, CoM `+47.0 cm`)* |
 | **HighTorque PiPlus** (`high_jump` 128f, `edit --mode connect_standing`) | `ConnectStanding` (`KDTO`) | 4.38 s | 29.2 FPS | **`8.94e-6 N`** | **`0.0`** | `-3.8e-9 m` | `1.9e-8 m/s` | `0.912` *(smooth quintic splice)* |
 

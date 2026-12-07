@@ -25,6 +25,8 @@ void require_nonnegative(double val, const char* name) {
 void ContactDetectionConfig::validate() const {
   require_positive(height_thresh_m, "ContactDetectionConfig::height_thresh_m");
   require_positive(speed_thresh_mps, "ContactDetectionConfig::speed_thresh_mps");
+  require_nonnegative(grounded_support_height_m,
+                      "ContactDetectionConfig::grounded_support_height_m");
   if (!std::isfinite(floor_percentile) || floor_percentile < 0.0 || floor_percentile >= 1.0) {
     throw std::invalid_argument("ContactDetectionConfig::floor_percentile must be in [0, 1)");
   }
@@ -186,15 +188,24 @@ FootContactSchedule detect_foot_contacts(const SkeletonSequence& seq,
   const int ra = seq.bone_index(seq.roles.right_ankle);
   const int rf = seq.bone_index(seq.roles.right_foot);
 
-  auto foot_low_z = [&](std::size_t k, int ank, int toe) {
-    return std::min(seq.pos(k, ank).z(), seq.pos(k, toe).z());
+  double ankle_rest_offset_l = 0.0;
+  double ankle_rest_offset_r = 0.0;
+  if (seq.rest_positions.size() == seq.bone_names.size()) {
+    ankle_rest_offset_l = std::max(0.0, seq.rest_positions[static_cast<std::size_t>(la)].z() -
+                                            seq.rest_positions[static_cast<std::size_t>(lf)].z());
+    ankle_rest_offset_r = std::max(0.0, seq.rest_positions[static_cast<std::size_t>(ra)].z() -
+                                            seq.rest_positions[static_cast<std::size_t>(rf)].z());
+  }
+
+  auto foot_effective_z = [&](std::size_t k, int ank, int toe, double ank_offset) {
+    return std::min(seq.pos(k, ank).z() - ank_offset, seq.pos(k, toe).z());
   };
 
   std::vector<double> zs;
   zs.reserve(T * 2);
   for (std::size_t k = 0; k < T; ++k) {
-    zs.push_back(foot_low_z(k, la, lf));
-    zs.push_back(foot_low_z(k, ra, rf));
+    zs.push_back(foot_effective_z(k, la, lf, ankle_rest_offset_l));
+    zs.push_back(foot_effective_z(k, ra, rf, ankle_rest_offset_r));
   }
   std::sort(zs.begin(), zs.end());
   const std::size_t p_idx =
@@ -203,18 +214,29 @@ FootContactSchedule detect_foot_contacts(const SkeletonSequence& seq,
   const double z_floor = zs[p_idx];
   const double dt = 1.0 / std::max(seq.fps, 1e-6);
 
-  auto classify_side = [&](int ank, int toe, std::vector<ContactPhase>& dst) {
+  auto joint_speed = [&](std::size_t k, int bone) {
+    if (T <= 1) return 0.0;
+    const std::size_t k0 = k > 0 ? k - 1 : 0;
+    const std::size_t k1 = k + 1 < T ? k + 1 : T - 1;
+    const double span = static_cast<double>(k1 - k0) * dt;
+    return (seq.pos(k1, bone) - seq.pos(k0, bone)).norm() / std::max(span, 1e-9);
+  };
+
+  std::vector<double> h_left(T, 0.0);
+  std::vector<double> h_right(T, 0.0);
+
+  auto classify_side = [&](int ank, int toe, double ank_offset, std::vector<ContactPhase>& dst,
+                           std::vector<double>& h_out) {
     std::vector<bool> raw(T, false);
     for (std::size_t k = 0; k < T; ++k) {
-      const double h = foot_low_z(k, ank, toe) - z_floor;
-      double speed = 0.0;
-      if (T > 1) {
-        const std::size_t k0 = k > 0 ? k - 1 : 0;
-        const std::size_t k1 = k + 1 < T ? k + 1 : T - 1;
-        const double span = static_cast<double>(k1 - k0) * dt;
-        speed = (seq.pos(k1, ank) - seq.pos(k0, ank)).norm() / std::max(span, 1e-9);
-      }
-      raw[k] = (h <= cfg.height_thresh_m) && (speed <= cfg.speed_thresh_mps);
+      const double ha = (seq.pos(k, ank).z() - ank_offset) - z_floor;
+      const double ht = seq.pos(k, toe).z() - z_floor;
+      h_out[k] = std::min(ha, ht);
+      const double va = joint_speed(k, ank);
+      const double vt = joint_speed(k, toe);
+      const bool ank_planted = (ha <= cfg.height_thresh_m) && (va <= cfg.speed_thresh_mps);
+      const bool toe_planted = (ht <= cfg.height_thresh_m) && (vt <= cfg.speed_thresh_mps);
+      raw[k] = ank_planted || toe_planted;
     }
     for (std::size_t k = 1; k + 1 < T; ++k) {
       if (!raw[k] && raw[k - 1] && raw[k + 1]) raw[k] = true;
@@ -233,8 +255,26 @@ FootContactSchedule detect_foot_contacts(const SkeletonSequence& seq,
     }
   };
 
-  classify_side(la, lf, out.left);
-  classify_side(ra, rf, out.right);
+  classify_side(la, lf, ankle_rest_offset_l, out.left, h_left);
+  classify_side(ra, rf, ankle_rest_offset_r, out.right, h_right);
+
+  // Disambiguate true aerial flight (both feet lifted clear of the floor) from grounded
+  // pivots/spins/shuffles where a supporting foot remains on the floor while rotating faster than
+  // the strict zero-slip Stance threshold. Assigning FirstContact keeps the supporting sole flat
+  // at z = 0 with an active 6D CWC wrench without over-constraining yaw pivot velocity.
+  if (cfg.grounded_support_height_m > 0.0) {
+    for (std::size_t k = 0; k < T; ++k) {
+      if (out.left[k] == ContactPhase::Swing && out.right[k] == ContactPhase::Swing) {
+        if (std::min(h_left[k], h_right[k]) <= cfg.grounded_support_height_m) {
+          if (h_left[k] <= h_right[k]) {
+            out.left[k] = ContactPhase::FirstContact;
+          } else {
+            out.right[k] = ContactPhase::FirstContact;
+          }
+        }
+      }
+    }
+  }
   return out;
 }
 

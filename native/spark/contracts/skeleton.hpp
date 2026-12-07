@@ -72,8 +72,9 @@ struct SkeletonSequence {
 };
 
 struct ContactDetectionConfig {
-  double height_thresh_m = 0.045;
-  double speed_thresh_mps = 0.35;
+  double height_thresh_m = 0.048;
+  double speed_thresh_mps = 0.38;
+  double grounded_support_height_m = 0.065;
   double floor_percentile = 0.05;
 
   void validate() const;
