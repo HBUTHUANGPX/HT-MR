@@ -55,14 +55,24 @@ pinocchio::FrameIndex RobotSpec::require_frame(const std::string& link_name) con
   return model.getFrameId(link_name);
 }
 
-Eigen::VectorXd RobotSpec::neutral_standing_q() const {
+Eigen::VectorXd RobotSpec::zero_standing_q() const {
   Eigen::VectorXd q = pinocchio::neutral(model);
   q[2] = default_base_height;
   return q;
 }
 
+Eigen::VectorXd RobotSpec::neutral_standing_q() const {
+  Eigen::VectorXd q = zero_standing_q();
+  for (const auto& [jname, val] : standing_joint_overrides) {
+    if (!model.existJointName(jname)) continue;
+    const auto jid = model.getJointId(jname);
+    q[model.idx_qs[jid]] = val;
+  }
+  return q;
+}
+
 Eigen::VectorXd RobotSpec::tpose_q() const {
-  Eigen::VectorXd q = neutral_standing_q();
+  Eigen::VectorXd q = zero_standing_q();
   for (const auto& [jname, val] : tpose_joint_overrides) {
     if (!model.existJointName(jname)) continue;
     const auto jid = model.getJointId(jname);
@@ -140,6 +150,12 @@ RobotSpec load_robot_spec(const std::string& robot_or_config,
       spec.tpose_joint_overrides[it.key()] = it.value().get<double>();
     }
   }
+  if (j.contains("standing_joint_overrides")) {
+    for (auto it = j["standing_joint_overrides"].begin();
+         it != j["standing_joint_overrides"].end(); ++it) {
+      spec.standing_joint_overrides[it.key()] = it.value().get<double>();
+    }
+  }
 
   if (!fs::exists(spec.urdf_path)) {
     throw std::runtime_error("URDF not found: " + spec.urdf_path.string());
@@ -157,6 +173,20 @@ RobotSpec load_robot_spec(const std::string& robot_or_config,
 
   spec.q_lower = spec.model.lowerPositionLimit.tail(nj);
   spec.q_upper = spec.model.upperPositionLimit.tail(nj);
+  if (j.contains("joint_limit_overrides")) {
+    for (auto it = j["joint_limit_overrides"].begin();
+         it != j["joint_limit_overrides"].end(); ++it) {
+      const std::string& jname = it.key();
+      const double lo = it.value().at(0).get<double>();
+      const double hi = it.value().at(1).get<double>();
+      for (int i = 0; i < nj; ++i) {
+        if (spec.actuated_joint_names[static_cast<std::size_t>(i)] == jname) {
+          spec.q_lower[i] = std::max(spec.q_lower[i], lo);
+          spec.q_upper[i] = std::min(spec.q_upper[i], hi);
+        }
+      }
+    }
+  }
   spec.v_limit = spec.model.velocityLimit.tail(nj);
   for (int i = 0; i < nj; ++i) {
     if (spec.velocity_limit_override > 0.0) {

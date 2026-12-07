@@ -42,6 +42,7 @@ struct RobotSpec {
 
   RobotKeyframes keyframes;
   std::map<std::string, double> tpose_joint_overrides;
+  std::map<std::string, double> standing_joint_overrides;
 
   // Pinocchio floating-base model:
   // q = [px, py, pz, qx, qy, qz, qw, joints...] (nq = 7 + nj)
@@ -66,6 +67,7 @@ struct RobotSpec {
   std::vector<CollisionLinkPair> collision_pairs;
 
   pinocchio::FrameIndex require_frame(const std::string& link_name) const;
+  Eigen::VectorXd zero_standing_q() const;
   Eigen::VectorXd neutral_standing_q() const;
   Eigen::VectorXd tpose_q() const;
 

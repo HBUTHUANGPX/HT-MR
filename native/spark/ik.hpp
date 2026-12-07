@@ -10,7 +10,9 @@ struct IkOptions {
   // SPARK Sec. V-A: uniform tracking weights = 1.0 on positions and EE orientations!
   double w_pos = 1.0;
   double w_rot = 1.0;
-  double w_joint_reg = 1e-3;
+  double w_pelvis_rot = 0.25;
+  double w_joint_reg = 2e-3;
+  double w_posture_reg = 3e-3;
   double base_damping = 1e-5;
   int max_iters_first_frame = 60;
   int max_iters_per_frame = 15;

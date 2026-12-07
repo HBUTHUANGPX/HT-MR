@@ -32,6 +32,24 @@
     "right_shoulder_roll_joint": -1.5707963267948966,
     "right_elbow_joint": 1.5707963267948966
   },
+  "standing_joint_overrides": {
+    "left_shoulder_roll_joint": 0.18,
+    "left_elbow_joint": 1.25,
+    "right_shoulder_roll_joint": -0.18,
+    "right_elbow_joint": 1.25
+  },
+  "joint_limit_overrides": {
+    "left_elbow_joint": [-1.047, 1.54],
+    "right_elbow_joint": [-1.047, 1.54],
+    "left_knee_joint": [0.0, 2.65],
+    "right_knee_joint": [0.0, 2.65],
+    "left_hip_yaw_joint": [-1.0, 1.0],
+    "right_hip_yaw_joint": [-1.0, 1.0],
+    "left_hip_roll_joint": [-0.45, 1.45],
+    "right_hip_roll_joint": [-1.45, 0.45],
+    "waist_roll_joint": [-0.45, 0.45],
+    "waist_pitch_joint": [-0.50, 0.55]
+  },
   "velocity_limit_override": 14.9,
   "collision_pairs": [
     ["left_ankle_roll_link", "right_ankle_roll_link", 0.09],

@@ -1,4 +1,5 @@
 #include "edit.hpp"
+#include <Eigen/Cholesky>
 #include <pinocchio/spatial.hpp>
 #include <pinocchio/algorithm/center-of-mass.hpp>
 #include <pinocchio/algorithm/frames.hpp>
@@ -24,30 +25,89 @@ double compute_max_com_z(const RobotSpec& robot, const std::vector<Eigen::Vector
   return zmax;
 }
 
-// Build a neutral standing pose aligned in horizontal (x, y, yaw) with a reference frame q_anchor.
+// Build a natural upright standing pose whose feet sit on the exact ground footprint of q_anchor.
 Eigen::VectorXd make_aligned_standing_q(const RobotSpec& robot, const Eigen::VectorXd& q_anchor) {
+  pinocchio::Data data(robot.model);
+  pinocchio::forwardKinematics(robot.model, data, q_anchor);
+  pinocchio::updateFramePlacements(robot.model, data);
+  const Eigen::Vector3d pL_anc = data.oMf[robot.left_sole_frame].translation();
+  const Eigen::Vector3d pR_anc = data.oMf[robot.right_sole_frame].translation();
+  const Eigen::Matrix3d RL_anc = data.oMf[robot.left_sole_frame].rotation();
+  const Eigen::Matrix3d RR_anc = data.oMf[robot.right_sole_frame].rotation();
+
   Eigen::VectorXd q_stand = robot.neutral_standing_q();
-  // Extract yaw from q_anchor quaternion [qx, qy, qz, qw]
   const Eigen::Quaterniond qa(q_anchor[6], q_anchor[3], q_anchor[4], q_anchor[5]);
   const Eigen::Matrix3d Ra = qa.normalized().toRotationMatrix();
   const double yaw = std::atan2(Ra(1, 0), Ra(0, 0));
   const Eigen::Quaterniond q_yaw(Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ()));
 
-  q_stand[0] = q_anchor[0];
-  q_stand[1] = q_anchor[1];
+  q_stand[0] = 0.5 * (pL_anc.x() + pR_anc.x());
+  q_stand[1] = 0.5 * (pL_anc.y() + pR_anc.y());
   q_stand[3] = q_yaw.x();
   q_stand[4] = q_yaw.y();
   q_stand[5] = q_yaw.z();
   q_stand[6] = q_yaw.w();
 
-  // Calibrate z so soles touch z = 0 cleanly
-  pinocchio::Data data(robot.model);
   pinocchio::forwardKinematics(robot.model, data, q_stand);
   pinocchio::updateFramePlacements(robot.model, data);
   const double sole_z = 0.5 * (data.oMf[robot.left_sole_frame].translation().z() +
                                data.oMf[robot.right_sole_frame].translation().z());
   q_stand[2] -= sole_z;
+
+  // Match horizontal foot stance (pL_xy, pR_xy, flat yaw) cleanly via damped Gauss-Newton
+  auto flat_yaw_rot = [](const Eigen::Matrix3d& R) {
+    const double fy = std::atan2(R(1, 0), R(0, 0));
+    return Eigen::AngleAxisd(fy, Eigen::Vector3d::UnitZ()).toRotationMatrix();
+  };
+  const Eigen::Vector3d target_pL(pL_anc.x(), pL_anc.y(), 0.0);
+  const Eigen::Vector3d target_pR(pR_anc.x(), pR_anc.y(), 0.0);
+  const Eigen::Matrix3d target_RL = flat_yaw_rot(RL_anc);
+  const Eigen::Matrix3d target_RR = flat_yaw_rot(RR_anc);
+  const Eigen::VectorXd q_nom = q_stand;
+  const int nv = robot.model.nv;
+  const int nj = nv - 6;
+  Eigen::MatrixXd JL(6, nv), JR(6, nv);
+
+  for (int it = 0; it < 15; ++it) {
+    pinocchio::computeJointJacobians(robot.model, data, q_stand);
+    pinocchio::updateFramePlacements(robot.model, data);
+    JL.setZero();
+    JR.setZero();
+    pinocchio::getFrameJacobian(
+        robot.model, data, robot.left_sole_frame, pinocchio::LOCAL_WORLD_ALIGNED, JL);
+    pinocchio::getFrameJacobian(
+        robot.model, data, robot.right_sole_frame, pinocchio::LOCAL_WORLD_ALIGNED, JR);
+
+    Eigen::MatrixXd H = 0.05 * Eigen::MatrixXd::Identity(nv, nv);
+    Eigen::VectorXd g = 0.05 * pinocchio::difference(robot.model, q_nom, q_stand);
+    // Keep upper body & pelvis upright near q_nom
+    H.diagonal().segment<3>(3).array() += 5.0;
+
+    auto add_foot_task = [&](pinocchio::FrameIndex sf, const Eigen::MatrixXd& J,
+                             const Eigen::Vector3d& tp, const Eigen::Matrix3d& tR) {
+      const auto& oMf = data.oMf[sf];
+      Eigen::Matrix<double, 6, 1> err;
+      err.head<3>() = oMf.translation() - tp;
+      err.tail<3>() = pinocchio::log3(oMf.rotation() * tR.transpose());
+      H.noalias() += 50.0 * (J.transpose() * J);
+      g.noalias() += 50.0 * (J.transpose() * err);
+    };
+    add_foot_task(robot.left_sole_frame, JL, target_pL, target_RL);
+    add_foot_task(robot.right_sole_frame, JR, target_pR, target_RR);
+
+    const Eigen::VectorXd dv = -H.ldlt().solve(g);
+    q_stand = pinocchio::integrate(robot.model, q_stand, 0.8 * dv);
+    for (int j = 0; j < nj; ++j) {
+      q_stand[7 + j] = std::clamp(q_stand[7 + j], robot.q_lower[j], robot.q_upper[j]);
+    }
+    if (dv.lpNorm<Eigen::Infinity>() < 1e-5) break;
+  }
   return q_stand;
+}
+
+double min_jerk_alpha(double s) {
+  s = std::clamp(s, 0.0, 1.0);
+  return s * s * s * (10.0 + s * (-15.0 + 6.0 * s));
 }
 
 }  // namespace
@@ -222,8 +282,17 @@ ConnectMotionsResult edit_connect_standing(const RobotSpec& robot,
   res.spliced_contacts.left.reserve(T_total);
   res.spliced_contacts.right.reserve(T_total);
 
+  const std::size_t hold_pre = prepend_frames / 3;
+  const std::size_t ramp_pre = prepend_frames - hold_pre;
   for (std::size_t i = 0; i < prepend_frames; ++i) {
-    res.q_spliced_ref.push_back(q_stand_start);
+    if (i < hold_pre || ramp_pre == 0) {
+      res.q_spliced_ref.push_back(q_stand_start);
+    } else {
+      const double u =
+          static_cast<double>(i - hold_pre + 1) / static_cast<double>(ramp_pre + 1);
+      res.q_spliced_ref.push_back(
+          pinocchio::interpolate(robot.model, q_stand_start, q_ik.front(), min_jerk_alpha(u)));
+    }
     const ContactPhase cp = (i == 0) ? ContactPhase::FirstContact : ContactPhase::Stance;
     res.spliced_contacts.left.push_back(cp);
     res.spliced_contacts.right.push_back(cp);
@@ -239,8 +308,16 @@ ConnectMotionsResult edit_connect_standing(const RobotSpec& robot,
     res.spliced_contacts.left.push_back(cl);
     res.spliced_contacts.right.push_back(cr);
   }
+  const std::size_t hold_post = append_frames / 3;
+  const std::size_t ramp_post = append_frames - hold_post;
   for (std::size_t i = 0; i < append_frames; ++i) {
-    res.q_spliced_ref.push_back(q_stand_end);
+    if (i < ramp_post && ramp_post > 0) {
+      const double u = static_cast<double>(i + 1) / static_cast<double>(ramp_post + 1);
+      res.q_spliced_ref.push_back(
+          pinocchio::interpolate(robot.model, q_ik.back(), q_stand_end, min_jerk_alpha(u)));
+    } else {
+      res.q_spliced_ref.push_back(q_stand_end);
+    }
     ContactPhase cl = ContactPhase::Stance;
     ContactPhase cr = ContactPhase::Stance;
     if (i == 0 && !res.spliced_contacts.left.empty()) {

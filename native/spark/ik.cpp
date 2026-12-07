@@ -87,7 +87,9 @@ IkResult solve_stage1_ik(const RobotSpec& robot,
   qp_solver.settings.max_iter = 500;
   qp_solver.settings.ruiz = true;
 
-  // Initialize frame 0 at calibrated root pose + neutral joint angles
+  // Initialize frame 0 at calibrated root pose + natural standing joint angles
+  const Eigen::VectorXd qj_nom = robot.neutral_standing_q().tail(nj);
+  const pinocchio::FrameIndex waist_frame = robot.require_frame(robot.keyframes.waist);
   Eigen::VectorXd q_prev = robot.neutral_standing_q();
   q_prev.head<3>() = ref.q_human[0].root_pos;
   const auto& rq0 = ref.q_human[0].root_quat;
@@ -123,8 +125,15 @@ IkResult solve_stage1_ik(const RobotSpec& robot,
         cost += opts.w_rot * dR.squaredNorm();
       }
     }
+    if (opts.w_pelvis_rot > 0.0 && k < ref.q_human.size()) {
+      const Eigen::Matrix3d R_pelvis_ref = ref.q_human[k].root_quat.toRotationMatrix();
+      const Eigen::Vector3d dR_p =
+          pinocchio::log3(R_pelvis_ref.transpose() * data.oMf[waist_frame].rotation());
+      cost += opts.w_pelvis_rot * dR_p.squaredNorm();
+    }
     if (apply_prev_reg) {
       cost += opts.w_joint_reg * (q.tail(nj) - qj_anchor).squaredNorm();
+      cost += opts.w_posture_reg * (q.tail(nj) - qj_nom).squaredNorm();
     }
     return cost;
   };
@@ -190,10 +199,23 @@ IkResult solve_stage1_ik(const RobotSpec& robot,
         }
       }
 
-      // Joint proximity regularization ||q_j + dq_j - q_{j,prev}||^2_{W_qj}
+      if (opts.w_pelvis_rot > 0.0 && k < ref.q_human.size()) {
+        J6.setZero();
+        pinocchio::getFrameJacobian(
+            robot.model, data, waist_frame, pinocchio::LOCAL_WORLD_ALIGNED, J6);
+        const Eigen::Matrix3d R_pelvis_ref = ref.q_human[k].root_quat.toRotationMatrix();
+        const Eigen::Vector3d err_p =
+            pinocchio::log3(data.oMf[waist_frame].rotation() * R_pelvis_ref.transpose());
+        const auto Jw = J6.bottomRows<3>();
+        H.noalias() += (2.0 * opts.w_pelvis_rot) * (Jw.transpose() * Jw);
+        g.noalias() += (2.0 * opts.w_pelvis_rot) * (Jw.transpose() * err_p);
+      }
+
+      // Joint proximity & natural posture regularization
       const Eigen::VectorXd dq_reg = q.tail(nj) - qj_prev;
-      H.diagonal().tail(nj).array() += 2.0 * opts.w_joint_reg;
-      g.tail(nj).noalias() += (2.0 * opts.w_joint_reg) * dq_reg;
+      const Eigen::VectorXd dq_nom = q.tail(nj) - qj_nom;
+      H.diagonal().tail(nj).array() += 2.0 * (opts.w_joint_reg + opts.w_posture_reg);
+      g.tail(nj).noalias() += (2.0 * opts.w_joint_reg) * dq_reg + (2.0 * opts.w_posture_reg) * dq_nom;
 
       for (int j = 0; j < nj; ++j) {
         h[j] = qj_hi[j] - q[7 + j];

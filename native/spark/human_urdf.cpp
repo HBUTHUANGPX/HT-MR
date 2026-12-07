@@ -244,9 +244,9 @@ CalibratedReference build_calibrated_reference(const SkeletonSequence& seq,
   sum.num_end_effectors = robot.num_end_effectors();
   sum.wrist_orientation_enabled = robot.track_wrist_orientation();
 
-  // Compute robot neutral standing poses & T-pose poses in world (= aligned frame A)
+  // Compute robot zero-joint standing poses & T-pose poses in world (= aligned frame A)
   pinocchio::Data rdata_stand(robot.model), rdata_tpose(robot.model);
-  const Eigen::VectorXd q_stand = robot.neutral_standing_q();
+  const Eigen::VectorXd q_stand = robot.zero_standing_q();
   const Eigen::VectorXd q_tpose = robot.tpose_q();
   pinocchio::forwardKinematics(robot.model, rdata_stand, q_stand);
   pinocchio::updateFramePlacements(robot.model, rdata_stand);

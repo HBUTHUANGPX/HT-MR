@@ -343,26 +343,43 @@ SkeletonSequence from_bvh_file(const std::filesystem::path& path) {
   const int re = seq.bone_index(seq.roles.right_elbow);
   const int rw = seq.bone_index(seq.roles.right_wrist);
 
-  // Pick the most upright standing frame k0 in the clip and remove global yaw,
-  // then align limbs into an exact canonical Z-up T-pose while preserving the
-  // exact rigid BVH local bone vectors (0.01 * bvh.offsets[c])!
+  // Estimate floor_z FIRST from 5th percentile of minimum foot height across clip
+  std::vector<double> min_z;
+  min_z.reserve(seq.num_frames);
+  for (std::size_t k = 0; k < seq.num_frames; ++k) {
+    min_z.push_back(std::min({seq.pos(k, la).z(), seq.pos(k, ra).z(),
+                              seq.pos(k, lf).z(), seq.pos(k, rf).z()}));
+  }
+  std::sort(min_z.begin(), min_z.end());
+  seq.floor_z = min_z.empty() ? 0.0 : min_z[min_z.size() / 20];
+
+  // Pick the most upright FLAT-FOOTED standing frame best_k in the clip (never a mid-air jump frame!)
   std::size_t best_k = 0;
   double best_upright = -1e9;
+  bool found_grounded = false;
   for (std::size_t k = 0; k < seq.num_frames; ++k) {
+    const double lz = std::min(seq.pos(k, la).z(), seq.pos(k, lf).z()) - seq.floor_z;
+    const double rz = std::min(seq.pos(k, ra).z(), seq.pos(k, rf).z()) - seq.floor_z;
+    const bool grounded = (lz <= 0.06 && rz <= 0.06);
     const double h = seq.pos(k, t_idx).z() - 0.5 * (seq.pos(k, la).z() + seq.pos(k, ra).z());
-    if (h > best_upright) {
+    if (grounded && (!found_grounded || h > best_upright)) {
+      found_grounded = true;
+      best_upright = h;
+      best_k = k;
+    } else if (!found_grounded && h > best_upright) {
       best_upright = h;
       best_k = k;
     }
   }
 
-  // Align pelvis horizontal heading so right_hip -> left_hip points along +Y (forward = +X, up = +Z)
+  // Align pelvis horizontal heading in RIGHT-HANDED SO(3) (det == +1!):
+  // +Y = horizontal(left_hip - right_hip), +Z = UnitZ, +X = +Y x +Z = (hip_lat.y(), -hip_lat.x(), 0)!
   Eigen::Vector3d hip_lat = seq.pos(best_k, lh) - seq.pos(best_k, rh);
   hip_lat.z() = 0.0;
   Eigen::Matrix3d R_yaw_align = Eigen::Matrix3d::Identity();
   if (hip_lat.norm() > 1e-4) {
     hip_lat.normalize();
-    const Eigen::Vector3d fwd(-hip_lat.y(), hip_lat.x(), 0.0);
+    const Eigen::Vector3d fwd = hip_lat.cross(Eigen::Vector3d::UnitZ()).normalized();
     Eigen::Matrix3d R_world_pelvis;
     R_world_pelvis.col(0) = fwd;
     R_world_pelvis.col(1) = hip_lat;
@@ -374,8 +391,11 @@ SkeletonSequence from_bvh_file(const std::filesystem::path& path) {
   for (std::size_t i = 0; i < nb; ++i) {
     seq.rest_rotations[i] = R_yaw_align * seq.rot(best_k, static_cast<int>(i));
   }
+  // Save flat-standing world foot orientations BEFORE leg straightening so soles stay 0-deg flat!
+  const Eigen::Matrix3d R_la_flat = seq.rest_rotations[static_cast<std::size_t>(la)];
+  const Eigen::Matrix3d R_ra_flat = seq.rest_rotations[static_cast<std::size_t>(ra)];
 
-  // Straighten primary limb segments into canonical T-pose (+Y/-Y arms, -Z legs, +X feet)
+  // Straighten primary limb segments into canonical T-pose (+Y/-Y arms, -Z legs)
   auto align_bone_to_dir = [&](int parent_bone, int child_bone, const Eigen::Vector3d& target_dir) {
     if (seq.parents[static_cast<std::size_t>(child_bone)] != parent_bone) return;
     const Eigen::Vector3d v_cur =
@@ -385,7 +405,6 @@ SkeletonSequence from_bvh_file(const std::filesystem::path& path) {
     const Eigen::Matrix3d R_corr =
         Eigen::Quaterniond::FromTwoVectors(v_cur.normalized(), target_dir.normalized())
             .toRotationMatrix();
-    // Apply R_corr to parent_bone and its subtree so wrist/ankle twists stay coherent
     std::vector<bool> in_sub(nb, false);
     in_sub[static_cast<std::size_t>(parent_bone)] = true;
     seq.rest_rotations[static_cast<std::size_t>(parent_bone)] =
@@ -401,14 +420,33 @@ SkeletonSequence from_bvh_file(const std::filesystem::path& path) {
 
   align_bone_to_dir(lh, lk, -Eigen::Vector3d::UnitZ());
   align_bone_to_dir(lk, la, -Eigen::Vector3d::UnitZ());
-  align_bone_to_dir(la, lf, Eigen::Vector3d::UnitX());
   align_bone_to_dir(rh, rk, -Eigen::Vector3d::UnitZ());
   align_bone_to_dir(rk, ra, -Eigen::Vector3d::UnitZ());
-  align_bone_to_dir(ra, rf, Eigen::Vector3d::UnitX());
+
+  // Restore flat-standing pitch/roll on both ankles, zeroing only residual horizontal toe yaw
+  auto restore_flat_foot = [&](int ank_idx, int toe_idx, const Eigen::Matrix3d& R_flat) {
+    const Eigen::Vector3d v_toe = R_flat * (0.01 * bvh.offsets[static_cast<std::size_t>(toe_idx)]);
+    double yaw_off = 0.0;
+    if (v_toe.head<2>().norm() > 1e-4) {
+      yaw_off = std::atan2(v_toe.y(), v_toe.x());
+    }
+    const Eigen::Matrix3d Rz =
+        Eigen::AngleAxisd(-yaw_off, Eigen::Vector3d::UnitZ()).toRotationMatrix();
+    seq.rest_rotations[static_cast<std::size_t>(ank_idx)] = Rz * R_flat;
+  };
+  restore_flat_foot(la, lf, R_la_flat);
+  restore_flat_foot(ra, rf, R_ra_flat);
+
   align_bone_to_dir(ls, le, Eigen::Vector3d::UnitY());
   align_bone_to_dir(le, lw, Eigen::Vector3d::UnitY());
   align_bone_to_dir(rs, re, -Eigen::Vector3d::UnitY());
   align_bone_to_dir(re, rw, -Eigen::Vector3d::UnitY());
+
+  for (std::size_t i = 0; i < nb; ++i) {
+    if (std::abs(seq.rest_rotations[i].determinant() - 1.0) > 1e-4) {
+      throw std::logic_error("BVH rest_rotation is not a proper SO(3) matrix (det != +1)");
+    }
+  }
 
   // Forward-propagate exact metric bone offsets (0.01 * bvh.offsets[i])
   seq.rest_positions.assign(nb, Eigen::Vector3d::Zero());
@@ -430,16 +468,6 @@ SkeletonSequence from_bvh_file(const std::filesystem::path& path) {
     rp.z() -= raw_sole;
   }
   seq.rest_sole_z = 0.0;
-
-  // Estimate floor_z from 5th percentile of minimum foot height across clip
-  std::vector<double> min_z;
-  min_z.reserve(seq.num_frames);
-  for (std::size_t k = 0; k < seq.num_frames; ++k) {
-    min_z.push_back(std::min({seq.pos(k, la).z(), seq.pos(k, ra).z(),
-                              seq.pos(k, lf).z(), seq.pos(k, rf).z()}));
-  }
-  std::sort(min_z.begin(), min_z.end());
-  seq.floor_z = min_z.empty() ? 0.0 : min_z[min_z.size() / 20];
   seq.contacts = detect_foot_contacts(seq);
   return seq;
 }
