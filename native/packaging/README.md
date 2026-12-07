@@ -1,108 +1,87 @@
-# Native runtime packaging
+# Native Runtime Packaging & Sealing (`native/packaging/`)
 
-HT-MR uses the unified sealed installer below. The [upstream closeout](../../docs/native_delivery_closeout_20261204.md)
-is historical upstream evidence; its RTX4060 CUBIN and external evidence directory
-are not shipped by this repository. Current acceptance is recorded separately in
-`docs/evidence/htmr-v2.1-umr-independent-workers-merge.json`.
+`native/packaging/` assembles self-contained, relocatable, cryptographically sealed Linux distributions for HT-MR's C++ executables (`umr-native`, `emr-native`, `spark-native`) with **zero Python files or `libpython` dependencies**.
 
-Build `umr-native` with all required CMake features first. Packaging runs on the
-pinned Linux host and uses Bash, binutils, rsync and patchelf (tested 0.14.3).
-The installed program itself is the C++ ELF executable, not a shell/Python wrapper.
+## 1. Packaging Architecture & Security Contract
+
+1. **Direct C++ ELF Entry (`__wrap_main`)**:
+   - On Linux builds, `runtime.cmake` links `htmr-runtime` (`native/src/runtime_library.cpp` and `native/src/runtime_entry.cpp`) into production and test executables with `-Wl,--wrap=main`.
+   - Each sealed executable `<exe>` is paired with a sibling `<exe>.runtime` manifest whose SHA-256 digest is embedded directly inside `<exe>`'s `.htmr_sha` ELF section (`seal_runtime.cmake`).
+   - Before `main()` runs, `__wrap_main` verifies `<exe>.runtime` against `.htmr_sha` and verifies the SHA-256 of every bundled `resource/*` payload (configs, UI assets, optional CUDA CUBINs). Any byte modification causes immediate rejection before user code executes.
+
+2. **Transitive ELF Closure & Relative `$ORIGIN` RPATHs**:
+   - `install_bundle.sh` resolves each executable's shared-library closure via `ldd` (including same-inode sibling `DT_NEEDED` `SONAME`s such as `libblas.so.3` alongside `liblapack.so.3`), isolates `bin/ffmpeg`'s library closure under `lib/ffmpeg/`, rejects any `libpython*` or `*.cpython-*` dependency, and rewrites all ELF RPATHs to relative `$ORIGIN:$ORIGIN/../lib` via `patchelf` (leaving `ld-linux*` untouched).
+   - Host-owned NVIDIA kernel/driver libraries (`libcuda.so*`, `libnvidia-*.so*`, `libGLX_nvidia.so*`, `libEGL_nvidia.so*`) are intentionally excluded from `lib/` and recorded by hash in `audit/host-driver-requirements.tsv`.
+
+3. **License & Provenance Sidecars**:
+   - `collect_licenses.sh` requires a matching license/copyright file for every bundled ELF artifact (via system `dpkg`, `providers.tsv`, or explicit `HTMR_LICENSE_MAP`) and writes `share/licenses/index.tsv`.
+   - Developer-path provenance manifests (`<dest>.source-identity.tsv` and `<dest>.final-inputs.tsv`) are emitted **beside** the installed directory rather than inside it, keeping build-host paths out of distributed files.
+
+---
+
+## 2. Assembling & Auditing a Bundle
+
+Build the configured Linux targets first, then assemble and audit into a fresh destination directory:
 
 ```sh
-PATCHELF=/path/to/patchelf HTMR_FFMPEG=/path/to/ffmpeg \
-  ./native/packaging/install_bundle.sh /absolute/build /fresh/install/path
-# Optional: append --gpu-cubin /path/to/normal_jacobian.cubin
-/fresh/install/path/bin/umr-native retarget --root PROJECT --config CONFIG --out RESULT
+PATCHELF=/usr/bin/patchelf \
+HTMR_FFMPEG=/usr/bin/ffmpeg \
+  ./native/packaging/install_bundle.sh /absolute/build /absolute/htmr-bundle
+  # Optional flags:
+  #   --include-tests            Include test executables in bin/
+  #   --gpu-cubin /path/to.cubin Seal GPU normal-Jacobian CUBIN at share/umr/cuda/normal_jacobian.cubin
+
+./native/packaging/audit_bundle.sh /absolute/htmr-bundle
 ```
 
-The Warp input contains `bin/warp.so`, `bin/warp-clang.so` and `native/` headers.
-The installer copies native ELF dependencies, cuDNN/NVRTC dynamic components,
-CoACD, Warp, USD plugin resources and Viser. It rejects Python payloads and missing
-linked libraries, detects colliding library basenames, rewrites development RPATHs
-to relative paths, and writes source hashes and installed file hashes under `audit`.
-`ASSEMBLED` means packaging finished; it is not a full-workflow acceptance certificate.
-Supply the original FFmpeg binary, not one whose RPATH was already rewritten by
-an older bundle. Otherwise its dependency closure can resolve old, patched system
-libraries and correctly trigger the duplicate-basename conflict check.
-The optional `--gpu-cubin CUBIN` installer flag supplies a GPU normal-Jacobian
-CUBIN. It is copied to `share/umr/cuda/normal_jacobian.cubin` and included in the
-hash manifest. Set `batch.normal_jacobian_cubin` to that path under the relocated
-bundle when selecting the CUDA backend; the CUBIN must match the target GPU.
-Never rewrite the ELF interpreter's own RPATH: an initial packaging experiment
-segfaulted before strace startup; preserving the interpreter bytes fixed it.
+### Environment Variables Consumed by `install_bundle.sh`
 
-FFmpeg resolves from `IMAGEIO_FFMPEG_EXE`, then the executable's sibling `ffmpeg`,
-then PATH. Viser retains its explicit override and project resource lookup, with
-an installed `share/umr/viser-1.1.1` fallback. Warp and CoACD already resolve their
-installed native resource paths. User model assets and robot/config/data files
-are supplied separately. NVIDIA kernel/graphics drivers stay host-owned.
+| Variable | Purpose |
+| :--- | :--- |
+| `PATCHELF` | Path to `patchelf` binary (defaults to `patchelf` on `PATH`; supply `>= 0.14.3`) |
+| `HTMR_FFMPEG` | Path to an unpatched native `ffmpeg` ELF binary (bundled into `bin/ffmpeg` + `lib/ffmpeg/`) |
+| `HTMR_LICENSE_MAP` | Optional TSV file (`<lib_basename>\t<license_dir>`) supplying license directories for non-system C++ libraries |
+| `HTMR_BUNDLE_EXECUTABLE_LIST` | Optional newline-separated override file listing specific built executables to bundle (defaults to `runtime-production-executables.txt`) |
 
-`native/tests/run_isolated_bundle.sh` relocates the installed tree to `/opt/umr`
-and mounts only an explicit TSV allowlist of input/output assets. It exposes the
-host's native GPU driver closure and strace tooling, not a Python installation.
-Its trace rejects successful Python/venv file access. `check_bundle_viser.sh`
-uses this environment for the public folder capture differential suite.
-The isolation runner explicitly preserves SOMA model/wrap/device selectors and
-`CUDA_VISIBLE_DEVICES`, including an empty selector for CPU-only checks. Referenced
-assets still require explicit mounts; development Python directories are not exposed.
+### Installed Directory Layout
 
-Measured deployment checks (correctness, not performance):
+```text
+<bundle>/
+├── ASSEMBLED
+├── audit/
+│   ├── SHA256SUMS                 # SHA-256 of every file under bin/, lib/, share/
+│   ├── ldd.txt                    # Clean env -i ldd verification log
+│   └── host-driver-requirements.tsv
+├── bin/
+│   ├── umr-native (+ .runtime)
+│   ├── emr-native (+ .runtime)
+│   ├── spark-native (+ .runtime)
+│   └── ffmpeg
+├── lib/                           # Relative $ORIGIN shared-library closure (+ lib/ffmpeg/, lib/htmr/mkl/, lib/usd/)
+└── share/
+    ├── htmr/configs/{emr,spark}/  # Sealed default configs discovered relative to ../share/htmr/configs/
+    ├── umr/{viser-1.1.1,soma_warp,warp,cuda}/
+    └── licenses/
+```
 
-- Cold 256-point dataset, three CUDA training epochs, 12 frames: all six dataset,
-  checkpoint, slots and output artifacts match the original.
-- Complete 3945-frame G1 with raw SMPL-X input preprocessing: all 12 result fields
-  match; 7890 directional solver calls complete without Python visible.
-- Complete 5771-frame PiPlus soccer: all 12 fields match.
-- Complete 3945-frame raw LAFAN BVH conversion: all five fields match.
-- Eight folder screenshot/recording/concurrency/failure scenarios match the
-  original wire responses and encoded downloads.
-- Four-frame G1 EGL render and FFmpeg MP4 export complete without a configured
-  FFmpeg environment override. This check makes no new pixel-equality claim.
+---
 
-Evidence is in `docs/native_full_evidence/deployment`. Cold/capture evidence uses
-the first bundle; the full G1 check also includes the later NPZ member fix.
-Final package alignment is recorded in `docs/native_full_evidence/deployment_final`:
-bundle9 uses the binary built from commit `81e90e6935d855e00d71cb5593d5fb69f0101f51`.
-All 761 tracked native files were hash-compared with the build workspace; the
-only initially stale file was the non-compiled feature contract, synchronized
-before packaging. Binary hashes and the bundle file-manifest hash are recorded.
-A fresh isolated 256-point dataset, three CUDA training epochs and 12-frame G1
-run matched all six existing oracle artifacts, including checkpoint contents.
-Fresh outputs were mounted at the oracle's logical paths to preserve metadata;
-the oracle payload itself was not exposed to the isolated process. The trace
-recorded no Python/venv access. This final check is correctness evidence, not a
-new performance measurement or a repeat of every earlier source/viewer test.
-Preserve version/ABI pins from `native/dependencies.json`; the bundle is not a
-claim of arbitrary-host or arbitrary-driver numerical equivalence.
+## 3. Relocation & `strace` Isolation Verification
 
-The optimized final package is bundle10, aligned to commit `d23d949` without
-changing compiled sources. The source audit found only documentation/contract
-metadata differences, synchronized before packaging. Evidence and exact binary
-and bundle-manifest hashes are in `docs/native_full_evidence/deployment_optimized`.
-A fresh isolated cold run again matched all six oracle artifacts (256 points,
-three CUDA epochs, 12 G1 frames), retaining the same logical metadata paths.
-The isolation trace passed the Python/venv-access rejection check. This is a
-correctness regression only, not a new performance result.
+Verify relocated execution from an empty working directory under `env -i` and audit system calls with `audit_trace.sh` (do not wrap CTest itself in an outer `strace`, as internal deployment tests invoke `ptrace` directly):
 
-## v2.0 trace acceptance
+```sh
+cp -a /absolute/htmr-bundle /tmp/htmr-relocated
+mkdir -p /tmp/empty-cwd /tmp/trace-out
 
-Trace relocated production commands separately with
-`strace -f -qq -s 4096 -e trace=execve,openat`, under `env -i` from an empty cwd.
-Use `audit_trace.sh TRACE...` to reject Python exec attempts and successful
-opens of Python files, libpython, Python environment directories or the source
-checkout. It merges PID-matched unfinished/resumed records and rejects incomplete
-traces. `test_trace_audit.sh` exercises negative controls. Do not wrap all of
-CTest in strace: internal deployment tests use ptrace themselves.
+(cd /tmp/empty-cwd && env -i HOME=/tmp PATH=/usr/bin:/bin \
+  SPARK_ASSETS_DIR=/path/to/readonly-assets \
+  strace -f -qq -s 4096 -e trace=execve,openat -o /tmp/trace-out/spark.strace \
+  /tmp/htmr-relocated/bin/spark-native retarget \
+    --robot g1 --motion /path/to/clip.npz --frames 20 --stage kdto \
+    --out /tmp/trace-out/out.npz)
 
-`install_bundle.sh` emits `<bundle>.source-identity.tsv` and
-`<bundle>.final-inputs.tsv` beside the package to keep developer provenance paths
-out of runtime discovery. Include these sidecars in audit archives. The package
-ships 52 EMR configuration/support files plus the registry checksum list.
+./native/packaging/audit_trace.sh /tmp/trace-out/spark.strace
+```
 
-Host NVIDIA driver libraries are not bundled. `audit/host-driver-requirements.tsv`
-records their basenames and SHA256 hashes without developer paths. Full input
-provenance remains in external `.source-identity.tsv` / `.final-inputs.tsv`
-sidecars. A supplied cubin must have a valid ELF header and explicit license
-provenance through `HTMR_LICENSE_MAP` when it is not built from repository code.
-Its hash is sealed as a resource; it is not processed as a host shared library.
+`audit_trace.sh` parses split/resumed multi-thread `strace` records and exits non-zero if any `python*` execution or any successful `openat` to `.py`/`.pyc` files, `libpython`, `.venv`, `site-packages`, `anaconda`, or build checkouts occurs.

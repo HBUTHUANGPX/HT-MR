@@ -60,6 +60,7 @@ struct SkeletonSequence {
     return rotations[frame * bone_names.size() + static_cast<std::size_t>(bone)];
   }
   SkeletonSequence slice(std::size_t start, std::size_t count) const;
+  SkeletonSequence subsample(std::size_t stride) const;
 };
 
 bool has_smplx_model(const std::filesystem::path& smplx_model_dir = {});

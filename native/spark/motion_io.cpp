@@ -501,6 +501,27 @@ SkeletonSequence SkeletonSequence::slice(std::size_t start, std::size_t count) c
   return out;
 }
 
+SkeletonSequence SkeletonSequence::subsample(std::size_t stride) const {
+  if (stride == 0) throw std::invalid_argument("stride must be positive");
+  if (stride == 1) return *this;
+  const std::size_t nb = bone_names.size();
+  const std::size_t T = (num_frames + stride - 1) / stride;
+  SkeletonSequence out = *this;
+  out.fps = fps / static_cast<double>(stride);
+  out.num_frames = T;
+  out.positions.resize(T * nb);
+  out.rotations.resize(T * nb);
+  for (std::size_t k = 0; k < T; ++k) {
+    const std::size_t src_k = k * stride;
+    std::copy_n(positions.begin() + static_cast<std::ptrdiff_t>(src_k * nb), nb,
+                out.positions.begin() + static_cast<std::ptrdiff_t>(k * nb));
+    std::copy_n(rotations.begin() + static_cast<std::ptrdiff_t>(src_k * nb), nb,
+                out.rotations.begin() + static_cast<std::ptrdiff_t>(k * nb));
+  }
+  out.contacts = detect_foot_contacts(out);
+  return out;
+}
+
 FootContactSchedule detect_foot_contacts(const SkeletonSequence& seq,
                                          double height_thresh,
                                          double speed_thresh) {

@@ -1,8 +1,8 @@
 {
-  "htmr_current_acceptance": "docs/evidence/htmr-v2.1-umr-independent-workers-merge.json",
+  "htmr_current_acceptance": "docs/evidence/htmr-v3.0-release-verification.json",
   "historical_upstream_compatibility_audit": {
     "provenance": "HT_UMR 315b40e upstream evidence; not current HT-MR acceptance",
-    "report": "docs/native_delivery_closeout_20261204.md",
+    "report": "docs/archive/native_delivery_closeout_20261204.md",
     "native_binary_sha256": "64a7ad35705f25ab52aa3962e424b930e247a78d24493a3d5746ce93a0ed5d45",
     "confirmed_missing_implementations": [],
     "fixed_implementations": [

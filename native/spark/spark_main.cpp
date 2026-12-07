@@ -147,9 +147,13 @@ void write_json_file(const fs::path& p, const json& j) {
 SkeletonSequence load_sliced_motion_file(const fs::path& motion_path,
                                          const fs::path& smplx_dir,
                                          const std::string& start_s,
-                                         const std::string& frames_s) {
+                                         const std::string& frames_s,
+                                         const std::string& stride_s = "") {
   const std::size_t start =
       start_s.empty() ? 0 : static_cast<std::size_t>(std::stoul(start_s));
+  const std::size_t stride =
+      stride_s.empty() ? 1 : static_cast<std::size_t>(std::stoul(stride_s));
+  if (stride == 0) throw std::invalid_argument("--stride must be >= 1");
   std::optional<std::size_t> max_load = std::nullopt;
   if (!frames_s.empty()) {
     max_load = start + static_cast<std::size_t>(std::stoul(frames_s));
@@ -162,6 +166,9 @@ SkeletonSequence load_sliced_motion_file(const fs::path& motion_path,
                                     static_cast<std::size_t>(std::stoul(frames_s)));
     seq = seq.slice(start, cnt);
   }
+  if (stride > 1) {
+    seq = seq.subsample(stride);
+  }
   return seq;
 }
 
@@ -169,7 +176,8 @@ SkeletonSequence load_sliced_motion(const std::vector<std::string>& args) {
   const std::string motion_str = get_arg(args, "--motion");
   if (motion_str.empty()) throw std::invalid_argument("Missing --motion <path>");
   return load_sliced_motion_file(motion_str, resolve_smplx_dir(args),
-                                 get_arg(args, "--start"), get_arg(args, "--frames"));
+                                 get_arg(args, "--start"), get_arg(args, "--frames"),
+                                 get_arg(args, "--stride"));
 }
 
 json run_retarget_clip(const RobotSpec& robot,
@@ -249,7 +257,8 @@ void print_usage() {
       << "  --repo <dir>          Repository/package root override\n"
       << "  --smplx-dir <dir>     SMPL-X model directory (contains SMPLX_NEUTRAL.npz)\n"
       << "  --start <frame>       Start frame index (default: 0)\n"
-      << "  --frames <count>      Max frames to load/retarget\n"
+      << "  --frames <count>      Source frames to slice before striding\n"
+      << "  --stride <step>       Frame subsampling stride (default: 1)\n"
       << "  --mu <coeff>          Override foot-ground Coulomb friction coefficient\n"
       << "  --no-calibration      Disable Stage 1 skeleton-parameter alignment (ablation)\n\n"
       << "Environment overrides:\n"
@@ -305,6 +314,7 @@ int main(int argc, char** argv) {
       const fs::path smplx_dir = resolve_smplx_dir(args);
       const std::string start_s = get_arg(args, "--start");
       const std::string frames_s = get_arg(args, "--frames");
+      const std::string stride_s = get_arg(args, "--stride");
 
       std::vector<fs::path> clips;
       for (const auto& entry : fs::recursive_directory_iterator(in_dir)) {
@@ -329,7 +339,7 @@ int main(int argc, char** argv) {
         dst.replace_extension(".npz");
         try {
           const SkeletonSequence seq =
-              load_sliced_motion_file(clip, smplx_dir, start_s, frames_s);
+              load_sliced_motion_file(clip, smplx_dir, start_s, frames_s, stride_s);
           json r = run_retarget_clip(robot, seq, stage, do_cal, dst);
           r["clip"] = rel.generic_string();
           r["out_npz"] = dst.generic_string();
