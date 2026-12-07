@@ -20,6 +20,5 @@ Evergreen documents and source-code comments describe **only what the current co
 
 Do **not** infer current API or CLI behavior from archived documents; always consult the evergreen documents above.
 
-- **[`evidence/`](evidence/)**: Measured JSON verification reports for current and past releases (including [`htmr-v3.0-release-verification.json`](evidence/htmr-v3.0-release-verification.json)).
-- **[`archive/`](archive/)**: Historical release notes ([`release-history-v2.0-to-v3.0.md`](archive/release-history-v2.0-to-v3.0.md)), completed engineering plans, migration logs, and historical optimization studies.
-- **[`design/`](design/)** & **[`native_full_evidence/`](native_full_evidence/)**: Frozen parity datasets, SHA-256 manifests, and historical kernel-level verification artifacts referenced by regression fixtures.
+- **[`archive/evidence/`](archive/evidence/)**: Measured JSON verification reports for current and past releases (including [`htmr-v3.0-release-verification.json`](archive/evidence/htmr-v3.0-release-verification.json)), frozen parity manifests, and full closure artifacts.
+- **[`archive/`](archive/)**: Historical release notes ([`release-history-v2.0-to-v3.0.md`](archive/release-history-v2.0-to-v3.0.md)), design notes ([`archive/design/`](archive/design/)), migration manifests ([`archive/migration_manifests/`](archive/migration_manifests/)), and historical optimization studies.

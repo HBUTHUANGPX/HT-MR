@@ -76,7 +76,8 @@ Value parse_region_prepare_arguments(const std::vector<std::string> &cli,
     s.set("default",
           std::string(key) == "profile"
               ? Value::string(
-                    (root / "robot_configs/local_regions/piplus_40v_0908.json")
+                    (root /
+                     "configs/umr/robots/local_regions/piplus_40v_0908.json")
                         .string())
               : Value{});
     s.set("action", Value::string("store"));

@@ -19,7 +19,7 @@ for lib in "${libs[@]}"; do
   args+=(--ro-bind "$lib" "/runtime/lib/$base")
   case "$base" in ld-linux*) args+=(--ro-bind "$lib" "/lib64/$base");; esac
 done
-args+=(--ro-bind "$root/robot_configs" "$root/robot_configs" --ro-bind "$config" "$config" --ro-bind "$motion" "$motion" --ro-bind "$model" "$model" --ro-bind "$assets" "$assets")
+args+=(--ro-bind "$root/configs/umr" "$root/configs/umr" --ro-bind "$config" "$config" --ro-bind "$motion" "$motion" --ro-bind "$model" "$model" --ro-bind "$assets" "$assets")
 args+=(--bind "$output" "$output" --chdir "$output" --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv HOME "$output")
 bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o "$output/dataset.trace" /bin/umr-native build-correspondence --root "$root" --config "$config" --out "$output/dataset.npz" > "$output/dataset.log" 2>&1
 if grep -E 'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+' "$output/dataset.trace"; then

@@ -273,7 +273,8 @@ Value parse_batch_arguments(const std::vector<std::string> &argv,
     if (text(flag, "dest") == "batch_config")
       flag.set("default",
                Value::string(
-                   (root / "humanoid_retarget_defaults_batch.json").string()));
+                   (root / "configs/umr/humanoid_retarget_defaults_batch.json")
+                       .string()));
   return parse_schema_arguments(argv, spec);
 }
 std::vector<fs::path>

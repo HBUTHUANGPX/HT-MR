@@ -152,8 +152,9 @@ bool result_compatible(const fs::path &file) {
 Value load_character_pipeline_config(const fs::path &file,
                                      const fs::path &root) {
   auto defaults = load_config(
-           root / "humanoid_retarget_defaults_humanoid_character.json", root,
-           false),
+           root /
+               "configs/umr/humanoid_retarget_defaults_humanoid_character.json",
+           root, false),
        override = load_config(file, root, false);
   auto c = merge(defaults, override);
   for (auto key : {"_config_path", "_config_dir"})

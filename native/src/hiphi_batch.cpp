@@ -109,14 +109,17 @@ Value schema(const fs::path &root) {
       fallback = Value::integer("0");
     else if (k == "config")
       fallback = Value::string(
-          (root / "robot_configs/humanoid_retarget_unitree_g1_example.json")
+          (root /
+           "configs/umr/robots/humanoid_retarget_unitree_g1_example.json")
               .string());
     else if (k == "defaults")
       fallback = Value::string(
-          (root / "humanoid_retarget_defaults_hiphi.json").string());
+          (root / "configs/umr/humanoid_retarget_defaults_hiphi.json")
+              .string());
     else if (k == "batch_config")
       fallback = Value::string(
-          (root / "humanoid_retarget_defaults_batch_hiphi.json").string());
+          (root / "configs/umr/humanoid_retarget_defaults_batch_hiphi.json")
+              .string());
     auto spec = Value::object();
     spec.set("flags", strings({"--" + flag}));
     spec.set("dest", Value::string(k));

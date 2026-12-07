@@ -3,7 +3,7 @@
   "robot": {
     "name": "unitree_g1_27dof_left_racket_object_contact_adapt",
     "slot_name": "unitree_g1_racket",
-    "xml": "../assets/g1/g1_27dof_left_racket_adapt.xml",
+    "xml": "assets/g1/g1_27dof_left_racket_adapt.xml",
     "point_cloud_center": "body:waist_yaw_link",
     "sample_pose": "tpose",
     "tpose_qpos": {

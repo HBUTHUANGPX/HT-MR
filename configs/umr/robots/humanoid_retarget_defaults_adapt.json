@@ -11,7 +11,7 @@
     "slots_field": "reconstructed_slots",
     "smpl_name": "smplx_racket_tpose",
     "dataset": {
-      "out": "../output/correspondence_unitree_g1_racket_adapt/dataset.npz",
+      "out": "output/correspondence_unitree_g1_racket_adapt/dataset.npz",
       "num_points": 4096,
       "seed": 0,
       "smpl_center": "spine1",
@@ -25,7 +25,7 @@
       "exterior_ray_distance": 0.0
     },
     "train": {
-      "out_dir": "../output/correspondence_unitree_g1_racket_adapt",
+      "out_dir": "output/correspondence_unitree_g1_racket_adapt",
       "template_name": "smplx_racket_tpose",
       "template_sort": "y_z_x",
       "normalize": "per_sample_height",
@@ -57,7 +57,7 @@
     }
   },
   "motion": {
-    "data": "../output/adapt_prepared/DUANXIRAN_FQ_2qu_pingji_neijiao_T1_30fps_smplx.npz",
+    "data": "output/adapt_prepared/DUANXIRAN_FQ_2qu_pingji_neijiao_T1_30fps_smplx.npz",
     "seq_key": "DUANXIRAN_FQ_2qu_pingji_neijiao_T1_30fps_smplx",
     "seq_index": 0,
     "start": 0,
@@ -77,9 +77,9 @@
       "object_contact_target": "composite_racket_slots",
       "composite_racket": {
         "enabled": true,
-        "source_tpose_npz": "../sample_data/adapt/duanxiran_fq2/source_smplx_tpose.npz",
-        "tpose_npz": "../sample_data/adapt/duanxiran_fq2/source_racket_tpose.npz",
-        "trajectory_npz": "../output/adapt_prepared/FQ_2qu_pingji_neijiao_T1_30fps_racket_trajectory.npz"
+        "source_tpose_npz": "sample_data/adapt/duanxiran_fq2/source_smplx_tpose.npz",
+        "tpose_npz": "sample_data/adapt/duanxiran_fq2/source_racket_tpose.npz",
+        "trajectory_npz": "output/adapt_prepared/FQ_2qu_pingji_neijiao_T1_30fps_racket_trajectory.npz"
       }
     },
     "ground_contact_map_cost": 10.0,
@@ -153,7 +153,7 @@
     "project_robot_slots": true
   },
   "retarget": {
-    "out": "../output/unitree_g1_racket_retarget_adapt/DUANXIRAN_FQ_2qu_pingji_neijiao_T1_adapt.npz",
+    "out": "output/unitree_g1_racket_retarget_adapt/DUANXIRAN_FQ_2qu_pingji_neijiao_T1_adapt.npz",
     "human_height": 0.0,
     "mat_height": 0.0,
     "source_ground_align": "none",
@@ -182,13 +182,13 @@
   },
   "adapt": {
     "source_slot_name": "smplx_racket_tpose",
-    "source_motion_npz": "../sample_data/adapt/duanxiran_fq2/source_motion.npz",
-    "racket_trajectory_npz": "../sample_data/adapt/duanxiran_fq2/source_racket_trajectory.npz",
-    "source_tpose_npz": "../sample_data/adapt/duanxiran_fq2/source_smplx_tpose.npz",
-    "racket_tpose_npz": "../sample_data/adapt/duanxiran_fq2/source_racket_tpose.npz",
-    "prepared_motion_npz": "../output/adapt_prepared/DUANXIRAN_FQ_2qu_pingji_neijiao_T1_30fps_smplx.npz",
-    "prepared_racket_trajectory_npz": "../output/adapt_prepared/FQ_2qu_pingji_neijiao_T1_30fps_racket_trajectory.npz",
-    "correspondence_viewer_out": "../output/adapt_correspondence_viewer",
+    "source_motion_npz": "sample_data/adapt/duanxiran_fq2/source_motion.npz",
+    "racket_trajectory_npz": "sample_data/adapt/duanxiran_fq2/source_racket_trajectory.npz",
+    "source_tpose_npz": "sample_data/adapt/duanxiran_fq2/source_smplx_tpose.npz",
+    "racket_tpose_npz": "sample_data/adapt/duanxiran_fq2/source_racket_tpose.npz",
+    "prepared_motion_npz": "output/adapt_prepared/DUANXIRAN_FQ_2qu_pingji_neijiao_T1_30fps_smplx.npz",
+    "prepared_racket_trajectory_npz": "output/adapt_prepared/FQ_2qu_pingji_neijiao_T1_30fps_racket_trajectory.npz",
+    "correspondence_viewer_out": "output/adapt_correspondence_viewer",
     "downsample_stride": 4,
     "target_fps": 30.0,
     "source_output_up": "y"

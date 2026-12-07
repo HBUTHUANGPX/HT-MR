@@ -65,7 +65,7 @@ Single-process CPU measurements on Apple M5 Max (`arm64`, `-O3`, `IPOPT` + seque
 | **Unitree G1** (`high_jump` 85f, `edit --mode jump_higher --scale 1.6`) | `JumpHigher` (`KDTO`) | 5.12 s | 16.6 FPS | **`1.18e-5 N`** | **`0.0`** | `-4.1e-9 m` | `2.9e-8 m/s` | `1.000` *(flight `18 -> 23`f, CoM `+47.0 cm`)* |
 | **HighTorque PiPlus** (`high_jump` 128f, `edit --mode connect_standing`) | `ConnectStanding` (`KDTO`) | 4.38 s | 29.2 FPS | **`8.94e-6 N`** | **`0.0`** | `-3.8e-9 m` | `1.9e-8 m/s` | `0.912` *(smooth quintic splice)* |
 
-Measured machine-readable reports are stored under [`docs/evidence/`](docs/evidence/) (including [`htmr-v3.0-release-verification.json`](docs/evidence/htmr-v3.0-release-verification.json)).
+Measured machine-readable reports are stored under [`docs/archive/evidence/`](docs/archive/evidence/) (including [`htmr-v3.0-release-verification.json`](docs/archive/evidence/htmr-v3.0-release-verification.json)).
 
 ---
 
@@ -181,6 +181,6 @@ See [`native/packaging/README.md`](native/packaging/README.md) for `.htmr_sha` r
 - `native/spark`: `spark-native` 5-layer unidirectional architecture (`contracts`, `math`, `core`, `io`, `service`, `cli`) and C++ test suites (see [`docs/spark/README.md`](docs/spark/README.md)).
 - `native/rust`, `native/clarabel_runtime`, `native/vendor/elastiqp`: Native optimization solver backends.
 - `native/packaging`: Linux ELF sealing, transitive closure bundler, license collector, and `strace` audit scripts.
-- `configs/emr`, `configs/spark`: Shipped robot, task, collision, dataset, and benchmark configurations.
+- `configs/umr`, `configs/emr`, `configs/spark`: Shipped robot, task, collision, dataset, and benchmark configurations.
 - `assets/`: Shipped robot MJCF/URDF descriptions and visual/collision meshes (`g1`, `piplus_40v_0908`, etc.).
-- `docs/`: Documentation index ([`docs/README.md`](docs/README.md)), evergreen SPARK specifications ([`docs/spark/`](docs/spark/)), media ([`docs/media/`](docs/media/)), measured verification JSONs ([`docs/evidence/`](docs/evidence/)), and historical archives ([`docs/archive/`](docs/archive/)).
+- `docs/`: Documentation index ([`docs/README.md`](docs/README.md)), evergreen SPARK specifications ([`docs/spark/`](docs/spark/)), media ([`docs/media/`](docs/media/)), and historical archives & verification evidence ([`docs/archive/`](docs/archive/)).

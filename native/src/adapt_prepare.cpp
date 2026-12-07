@@ -184,7 +184,7 @@ void run_adapt_prepare(const std::vector<std::string> &cli,
         k == "config"
             ? Value::string(
                   (root /
-                   "robot_configs/"
+                   "configs/umr/robots/"
                    "humanoid_retarget_unitree_g1_racket_example_adapt.json")
                       .string())
             : Value::logical(false));

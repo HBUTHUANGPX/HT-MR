@@ -1,7 +1,7 @@
 {
   "robot": {
     "name": "booster_k1",
-    "xml": "../assets/booster_k1/K1_serial_tpose_mjcf.xml",
+    "xml": "assets/booster_k1/K1_serial_tpose_mjcf.xml",
     "point_cloud_center": "body:Trunk",
     "xml_policy": {
       "floating_root_body": "k1_float_root",

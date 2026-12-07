@@ -111,11 +111,12 @@ Value parse_nr_pipeline_arguments(const std::vector<std::string> &cli,
       def = Value::string("all");
     if (name == "config")
       def = Value::string(
-          (root / "robot_configs/humanoid_retarget_unitree_g1_example.json")
+          (root /
+           "configs/umr/robots/humanoid_retarget_unitree_g1_example.json")
               .string());
     if (name == "defaults")
-      def =
-          Value::string((root / "humanoid_retarget_defaults_nr.json").string());
+      def = Value::string(
+          (root / "configs/umr/humanoid_retarget_defaults_nr.json").string());
     spec.set("default", def);
     Value choices;
     if (name == "stage") {

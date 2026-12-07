@@ -1,7 +1,7 @@
 {
   "robot": {
     "name": "pipluspro",
-    "xml": "../assets/PiPlusPro/xml/PiPlusPro_S_12L10A2G2H1W_ZedMini.xml",
+    "xml": "assets/PiPlusPro/xml/PiPlusPro_S_12L10A2G2H1W_ZedMini.xml",
     "point_cloud_center": "body:waist_yaw_link",
     "tpose_qpos": {
       "r_hip_pitch_joint": 0.0,

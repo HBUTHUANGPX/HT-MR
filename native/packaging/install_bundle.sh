@@ -58,7 +58,7 @@ fi
 : > "$dest/audit/host-driver-requirements.tsv"
 # Configuration defaults are discovered relative to the installed executable.
 mkdir -p "$dest/share/htmr/configs"
-for cfg_family in emr spark; do
+for cfg_family in umr emr spark; do
  [[ -d "$source_root/configs/$cfg_family" ]] || continue
  while IFS= read -r -d '' resource; do
   rel="share/htmr/configs/${resource#"$source_root/configs/"}"

@@ -25,7 +25,7 @@ done
 for device in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/nvidia-uvm-tools; do args+=(--dev-bind "$device" "$device"); done
 mapfile -t drivers < <(ldconfig -p | awk '/libcuda.so.1 |libnvidia-ptxjitcompiler.so.1 |libnvidia-nvvm.so.4 / {if ($0 ~ /x86-64/) print $NF}')
 for lib in "${drivers[@]}"; do args+=(--ro-bind "$lib" "/runtime/lib/$(basename "$lib")"); done
-args+=(--ro-bind "$source_root/robot_configs" "$source_root/robot_configs")
+args+=(--ro-bind "$source_root/configs/umr" "$source_root/configs/umr")
 args+=(--ro-bind "$source_root/assets/smplx_parts_segm.pkl" "$source_root/assets/smplx_parts_segm.pkl")
 for file in "$config" "$batch_config" "$slots" "$model_dir/SMPLX_NEUTRAL.npz" "$inputs"; do args+=(--ro-bind "$file" "$file"); done
 args+=(--bind "$output/robot_assets" "$robot_assets" --bind "$output" /output --chdir "$source_root" --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv HOME /output --setenv UMR_BATCH_PROFILE 1)

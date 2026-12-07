@@ -25,25 +25,46 @@ fs::path resolve(const fs::path &p) {
 bool legacy(const std::string &s) {
   return s == "humanoid_retarget_defaults.json" ||
          s == "configs/humanoid_retarget_defaults.json" ||
+         s == "configs/umr/humanoid_retarget_defaults.json" ||
          s == "robot_configs/humanoid_retarget_defaults.json";
 }
 fs::path config_path(const fs::path &p, const fs::path &root) {
   if (fs::exists(p))
     return resolve(p);
+  if (!p.is_absolute()) {
+    if (auto umr_direct = root / "configs/umr" / p; fs::exists(umr_direct))
+      return resolve(umr_direct);
+    if (auto umr_robot = root / "configs/umr/robots" / p; fs::exists(umr_robot))
+      return resolve(umr_robot);
+  }
   fs::path relative;
   if (p.is_absolute()) {
-    relative = p.lexically_relative(root / "configs");
-    if (relative.empty() || *relative.begin() == "..")
+    for (auto prefix : {"configs", "robot_configs"}) {
+      auto rel = p.lexically_relative(root / prefix);
+      if (!rel.empty() && *rel.begin() != "..") {
+        relative = rel;
+        break;
+      }
+    }
+    if (relative.empty()) {
+      if (auto umr_fname = root / "configs/umr" / p.filename();
+          p.parent_path() == resolve(root) && fs::exists(umr_fname))
+        return resolve(umr_fname);
       return resolve(p);
+    }
   } else {
     auto i = p.begin();
-    if (i == p.end() || *i != "configs")
+    if (i == p.end() || (*i != "configs" && *i != "robot_configs"))
       return resolve(p);
     for (++i; i != p.end(); ++i)
       relative /= *i;
   }
-  auto candidate = root / "robot_configs" / relative;
-  return resolve(fs::exists(candidate) ? candidate : p);
+  for (auto dir : {"configs/umr/robots", "configs/umr"}) {
+    auto candidate = root / dir / relative;
+    if (fs::exists(candidate))
+      return resolve(candidate);
+  }
+  return resolve(p);
 }
 Value read(const fs::path &p) {
   if (fs::is_directory(p))
@@ -70,7 +91,9 @@ Value load(const fs::path &raw, const fs::path &root, bool defaults,
     throw Error("RecursionError",
                 "Recursive config inheritance: " + path.string());
   auto data = read(path);
-  auto def = root / "humanoid_retarget_defaults.json";
+  auto def = root / "configs/umr/humanoid_retarget_defaults.json";
+  if (!fs::exists(def))
+    def = root / "humanoid_retarget_defaults.json";
   auto ptr = data.find("extends");
   Value ext = ptr ? *ptr : Value{};
   if (!ext.truth() && defaults && path != def && fs::exists(def))

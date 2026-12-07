@@ -32,7 +32,7 @@ fi
 for device in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/nvidia-uvm-tools; do args+=(--dev-bind "$device" "$device"); done
 mapfile -t drivers < <(ldconfig -p | awk '/libcuda.so.1 |libnvidia-ptxjitcompiler.so.1 |libnvidia-nvvm.so.4 / {if ($0 ~ /x86-64/) print $NF}')
 for lib in "${drivers[@]}"; do args+=(--ro-bind "$lib" "/runtime/lib/$(basename "$lib")"); done
-args+=(--ro-bind "$source_root/robot_configs" "$source_root/robot_configs")
+args+=(--ro-bind "$source_root/configs/umr" "$source_root/configs/umr")
 args+=(--ro-bind "$source_root/assets/smplx_parts_segm.pkl" "$source_root/assets/smplx_parts_segm.pkl")
 for file in "$config" "$motion"; do args+=(--ro-bind "$file" "$file"); done
 if [[ -n "${9:-}" ]]; then

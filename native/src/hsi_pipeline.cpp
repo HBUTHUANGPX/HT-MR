@@ -95,12 +95,14 @@ Value parse_hsi_arguments(const std::vector<std::string> &cli,
       fallback = Value::string("all");
     else if (k == "config")
       fallback = Value::string(
-          (root / "robot_configs/humanoid_retarget_unitree_g1_example.json")
+          (root /
+           "configs/umr/robots/humanoid_retarget_unitree_g1_example.json")
               .string());
     else if (k == "defaults")
       fallback = Value::string(
-          (root / (hiphi ? "humanoid_retarget_defaults_hiphi.json"
-                         : "humanoid_retarget_defaults_hsi_hoi_standard.json"))
+          (root / "configs/umr" /
+           (hiphi ? "humanoid_retarget_defaults_hiphi.json"
+                  : "humanoid_retarget_defaults_hsi_hoi_standard.json"))
               .string());
     spec.set("default", fallback);
     Value choices;

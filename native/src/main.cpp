@@ -243,7 +243,7 @@ int main(int argc, char **argv) {
           })) {
         cli.push_back("--config");
         cli.push_back((std::filesystem::path(argv[3]) /
-                       "robot_configs/"
+                       "configs/umr/robots/"
                        "humanoid_retarget_unitree_g1_racket_example_adapt.json")
                           .string());
       }

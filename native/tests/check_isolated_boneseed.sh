@@ -24,7 +24,7 @@ done
 for lib in "$warp_bundle"/bin/*.so; do args+=(--ro-bind "$lib" "/warp/bin/$(basename "$lib")"); done
 if find "$warp_bundle/native" -type f \( -name '*.py' -o -name '*.pyc' \) | grep -q .; then exit 1; fi
 args+=(--ro-bind "$warp_bundle/native" /warp/native --ro-bind "$sources" /sources --ro-bind "$assets" "$assets")
-args+=(--ro-bind "$fixture" "$fixture" --bind "$output/robot_assets" "$robot_assets" --ro-bind "$root/robot_configs" "$root/robot_configs" --ro-bind "$root/assets" "$root/assets" --bind "$output" /output)
+args+=(--ro-bind "$fixture" "$fixture" --bind "$output/robot_assets" "$robot_assets" --ro-bind "$root/configs/umr" "$root/configs/umr" --ro-bind "$root/assets" "$root/assets" --bind "$output" /output)
 args+=(--chdir /output --clearenv --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv HOME /output --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv UMR_SOMA_DEVICE cpu --setenv UMR_SOMA_ASSETS_PATH "$assets" --setenv UMR_WARP_ROOT /warp --setenv UMR_WARP_SOURCES /sources --setenv UMR_WARP_CACHE /output/cold_warp_cache)
 bwrap "${args[@]}" /bin/strace -f -e trace=execve,openat -o /output/runtime.trace /bin/umr-native retarget --root "$root" --config "$fixture/config.json" --slots "$fixture/slots.npz" --out /output/result.npz > "$output/runtime.log" 2>&1
 if grep -E 'execve\(.*python|libpython.*= [0-9]+|\.py[c]?".*= [0-9]+' "$output/runtime.trace"; then echo 'Unexpected Python access' >&2; exit 1; fi
