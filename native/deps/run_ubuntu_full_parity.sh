@@ -52,7 +52,7 @@ for name in ['solver','numerics','sparse','body-model','kinematics','frame','ret
     assert caps.get(name)=='enabled',('incomplete native build',name,caps.get(name))
 def sha(p):
     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-pins=json.loads((root/'native/rust/clarabel_core/native_pins.json').read_text())
+pins=json.loads((root/'native/solvers/clarabel_legacy/native_pins.json').read_text())
 for name,want in pins.items():assert sha(ref/'scripts'/name)==want,('changed original',name)
 versions={}
 for name,want in [('numpy','1.26.4'),('scipy','1.17.1'),('clarabel','0.11.1'),('mujoco','3.3.7')]:

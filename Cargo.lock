@@ -530,10 +530,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
-name = "hpx_clarabel_core"
+name = "htmr-clarabel-legacy"
 version = "0.1.0"
 dependencies = [
  "clarabel",
+]
+
+[[package]]
+name = "htmr-clarabel-runtime"
+version = "0.1.0"
+dependencies = [
+ "clarabel",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1108,15 +1117,6 @@ name = "ucd-trie"
 version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f20bdbfc9915686faa18fb5bbe8b4552778505defbf9f12289beefbc44092a6"
-
-[[package]]
-name = "umr-clarabel-runtime"
-version = "0.1.0"
-dependencies = [
- "clarabel",
- "serde",
- "serde_json",
-]
 
 [[package]]
 name = "unicode-ident"

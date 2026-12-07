@@ -2,7 +2,8 @@
 // This driver never starts Python and never uses a native result as an oracle.
 #include "test_support.hpp"
 #include <umr/value.hpp>
-using namespace setup_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::setup_test;
 const fs::path base="/home/ubuntu/HPX_LOCO_2";
 const fs::path default_work=base/"htmr-full-closure/batch4a-setup-parity";
 Json payload(const fs::path& p) {

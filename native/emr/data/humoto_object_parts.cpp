@@ -11,7 +11,8 @@
 #include <set>
 #define ENABLE_VHACD_IMPLEMENTATION 1
 #define VHACD_DISABLE_THREADING 0
-#include "vendor/vhacd/VHACD.h"
+#include "third_party/vhacd/VHACD.h"
+namespace fs = std::filesystem;
 namespace htmr::emr::data {
 namespace {
 using namespace humoto_detail;

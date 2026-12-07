@@ -1,5 +1,6 @@
 #include "test_support.hpp"
-using namespace vis_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::vis_test;
 int main(int argc,char** argv) try {
  check(argc>=2&&argc<=3,"usage: test_video_decode VIDEO_BINARY [FFMPEG]");
  Temp tmp;auto root=tmp.path;auto encoder=argc==3?argv[2]:ffmpeg();setenv("IMAGEIO_FFMPEG_EXE",encoder.c_str(),1);

@@ -11,6 +11,7 @@
 #include <map>
 #include <nlohmann/json.hpp>
 #include <set>
+namespace fs = std::filesystem;
 namespace htmr::emr::data {
 using at::indexing::Slice;
 using at::indexing::Ellipsis;

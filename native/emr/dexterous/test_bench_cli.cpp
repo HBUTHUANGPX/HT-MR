@@ -1,5 +1,6 @@
 #include "emr/hoi/cli_test_support.hpp"
-using namespace cli_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::cli_test;
 int main(int argc,char** argv){try{
  require(argc==5,"usage: test_bench_cli EXE CONFIG ASSETS GRAB");auto exe=fs::absolute(argv[1]),config=fs::absolute(argv[2]),assets=fs::absolute(argv[3]),grab=fs::absolute(argv[4]);Temp tmp("htmr-dexterous-cli-");auto root=tmp.path;
  std::map<std::string,std::string> env{{"EMR_CONFIG_DIR",config.string()},{"EMR_ASSETS_DIR",assets.string()},{"EMR_GRAB_DIR",grab.string()},{"EMR_MANO_DIR",(grab/"mano").string()},{"EMR_OUTPUTS_DIR",(root/"outputs").string()},{"EMR_CACHE_DIR",(root/"cache").string()},{"OMP_NUM_THREADS","1"},{"MKL_NUM_THREADS","1"},{"OPENBLAS_NUM_THREADS","1"},{"PATH","/nonexistent"}};

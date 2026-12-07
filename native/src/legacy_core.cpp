@@ -2,11 +2,12 @@
 #include <limits>
 #include <memory>
 extern "C" {
-void *hpx_new(size_t, size_t, const size_t *, const size_t *, const double *,
-              const double *, const size_t *, const size_t *, const double *,
-              const double *, size_t, const int32_t *, const size_t *);
-int32_t hpx_solve(void *, double *, uint32_t *);
-void hpx_free(void *);
+void *htmr_clarabel_legacy_new(size_t, size_t, const size_t *, const size_t *,
+                               const double *, const double *, const size_t *,
+                               const size_t *, const double *, const double *,
+                               size_t, const int32_t *, const size_t *);
+int32_t htmr_clarabel_legacy_solve(void *, double *, uint32_t *);
+void htmr_clarabel_legacy_free(void *);
 }
 namespace umr {
 namespace {
@@ -25,20 +26,21 @@ SolverResult solve_legacy_core(const QpProblem &p) {
     types.push_back(cone.kind - 1);
     dimensions.push_back(cone.dimension);
   }
-  std::unique_ptr<void, decltype(&hpx_free)> handle(
-      hpx_new(p.p.rows, p.a.rows, data(p.p.colptr), data(p.p.rowval),
-              data(p.p.values), data(p.q), data(p.a.colptr), data(p.a.rowval),
-              data(p.a.values), data(p.b), types.size(), data(types),
-              data(dimensions)),
-      hpx_free);
+  std::unique_ptr<void, decltype(&htmr_clarabel_legacy_free)> handle(
+      htmr_clarabel_legacy_new(p.p.rows, p.a.rows, data(p.p.colptr),
+                               data(p.p.rowval), data(p.p.values), data(p.q),
+                               data(p.a.colptr), data(p.a.rowval),
+                               data(p.a.values), data(p.b), types.size(),
+                               data(types), data(dimensions)),
+      htmr_clarabel_legacy_free);
   if (!handle)
     throw Error("RuntimeError", "Clarabel core constructor failed");
   SolverResult result{};
   result.x.resize(p.p.rows);
   double empty = 0.;
-  int status =
-      hpx_solve(handle.get(), result.x.empty() ? &empty : result.x.data(),
-                &result.iterations);
+  int status = htmr_clarabel_legacy_solve(
+      handle.get(), result.x.empty() ? &empty : result.x.data(),
+      &result.iterations);
   result.status = status == 0   ? "Solved"
                   : status == 1 ? "AlmostSolved"
                                 : "CoreFailed";

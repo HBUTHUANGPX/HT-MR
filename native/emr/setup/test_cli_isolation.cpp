@@ -1,5 +1,6 @@
 #include "test_support.hpp"
-using namespace setup_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::setup_test;
 void parser_checks(const std::string& binary,const fs::path& root,const Env& env) {
  std::vector<std::string> failures;
  for(std::string command:{"fit-collision-spheres","fit-floor-points","fit-collision-capsules","build-hoi-robot"}) {

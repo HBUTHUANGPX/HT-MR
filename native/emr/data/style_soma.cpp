@@ -18,6 +18,7 @@
 #include <optional>
 #include <set>
 #include <stdexcept>
+namespace fs = std::filesystem;
 namespace htmr::emr::data {
 namespace {
 namespace fs=std::filesystem;

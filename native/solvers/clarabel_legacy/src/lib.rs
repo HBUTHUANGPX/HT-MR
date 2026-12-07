@@ -40,7 +40,7 @@ unsafe fn matrix(
 /// - `q` must point to `n` elements and `b` to `m` elements.
 /// - `types` and `dims` must each point to `nc` elements (`0` = nonnegative, `1` = SOC).
 #[no_mangle]
-pub unsafe extern "C" fn hpx_new(
+pub unsafe extern "C" fn htmr_clarabel_legacy_new(
     n: usize,
     m: usize,
     pp: *const usize,
@@ -56,7 +56,7 @@ pub unsafe extern "C" fn hpx_new(
     dims: *const usize,
 ) -> *mut c_void {
     catch_unwind(|| {
-        // SAFETY: Validated by the FFI caller contract documented on `hpx_new`.
+        // SAFETY: Validated by the FFI caller contract documented on `htmr_clarabel_legacy_new`.
         let (p, a, q_slice, b_slice, type_slice, dim_slice) = unsafe {
             (
                 matrix(n, n, pp, pi, pv),
@@ -89,11 +89,15 @@ pub unsafe extern "C" fn hpx_new(
 /// Solve the conic QP owned by `ptr` and copy the primal solution into `out`.
 ///
 /// # Safety
-/// - `ptr` must be a live handle returned by `hpx_new` and not concurrently aliased.
+/// - `ptr` must be a live handle returned by `htmr_clarabel_legacy_new` and not concurrently aliased.
 /// - `out` must point to at least `n` writable `f64` elements.
 /// - `iterations` must point to a writable `u32`.
 #[no_mangle]
-pub unsafe extern "C" fn hpx_solve(ptr: *mut c_void, out: *mut f64, iterations: *mut u32) -> i32 {
+pub unsafe extern "C" fn htmr_clarabel_legacy_solve(
+    ptr: *mut c_void,
+    out: *mut f64,
+    iterations: *mut u32,
+) -> i32 {
     catch_unwind(AssertUnwindSafe(|| {
         // SAFETY: `ptr`, `out`, and `iterations` satisfy the FFI contract above.
         unsafe {
@@ -112,14 +116,14 @@ pub unsafe extern "C" fn hpx_solve(ptr: *mut c_void, out: *mut f64, iterations: 
     .unwrap_or(-1)
 }
 
-/// Free a solver handle returned by `hpx_new`.
+/// Free a solver handle returned by `htmr_clarabel_legacy_new`.
 ///
 /// # Safety
-/// - `ptr` must either be null or a live pointer returned by `hpx_new`.
+/// - `ptr` must either be null or a live pointer returned by `htmr_clarabel_legacy_new`.
 #[no_mangle]
-pub unsafe extern "C" fn hpx_free(ptr: *mut c_void) {
+pub unsafe extern "C" fn htmr_clarabel_legacy_free(ptr: *mut c_void) {
     if !ptr.is_null() {
-        // SAFETY: `ptr` was allocated via `Box::into_raw` in `hpx_new`.
+        // SAFETY: `ptr` was allocated via `Box::into_raw` in `htmr_clarabel_legacy_new`.
         unsafe { drop(Box::from_raw(ptr.cast::<Handle>())) };
     }
 }
@@ -129,7 +133,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn solve_1d_box_via_hpx_c_abi() {
+    fn solve_1d_box_via_legacy_c_abi() {
         let pp = [0usize, 1usize];
         let pi = [0usize];
         let pv = [2.0f64];
@@ -144,7 +148,7 @@ mod tests {
 
         // SAFETY: All slices are valid stack arrays matching n=1, m=1, nc=1.
         unsafe {
-            let h = hpx_new(
+            let h = htmr_clarabel_legacy_new(
                 1,
                 1,
                 pp.as_ptr(),
@@ -162,11 +166,11 @@ mod tests {
             assert!(!h.is_null());
             let mut x = [0.0f64];
             let mut iters = 0u32;
-            let status = hpx_solve(h, x.as_mut_ptr(), &mut iters);
+            let status = htmr_clarabel_legacy_solve(h, x.as_mut_ptr(), &mut iters);
             assert_eq!(status, 0);
             assert!(iters > 0);
             assert!((x[0] - 1.5).abs() < 1e-6);
-            hpx_free(h);
+            htmr_clarabel_legacy_free(h);
         }
     }
 }

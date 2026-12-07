@@ -28,10 +28,10 @@ run_logged() {
 }
 [[ $(rustc --version) == 'rustc 1.100.1 '* ]]
 run_logged cpu-cargo-runtime cargo build --release --locked \
-  --manifest-path "$root/native/clarabel_runtime/Cargo.toml" \
+  --manifest-path "$root/native/solvers/clarabel_runtime/Cargo.toml" \
   --target-dir "$deps/build-umr/clarabel"
 run_logged cpu-cargo-legacy cargo build --release --locked \
-  --manifest-path "$root/native/rust/clarabel_core/Cargo.toml" \
+  --manifest-path "$root/native/solvers/clarabel_legacy/Cargo.toml" \
   --target-dir "$build/native/legacy_core"
 run_logged cpu-configure cmake -S "$root" -B "$build" \
   -DCMAKE_BUILD_TYPE=Release -DHTMR_ENABLE_EMR=OFF \
@@ -43,7 +43,7 @@ run_logged cpu-configure cmake -S "$root" -B "$build" \
   -DUMR_REQUIRE_RETARGET_PIPELINE=ON -DUMR_ENABLE_GPU_BATCH=OFF \
   -DATEN_ROOT="$wheelroot/torch" -DATEN_CXX11_ABI=1 \
   -DMUJOCO_ROOT="$envs/gmr/lib/python3.10/site-packages/mujoco" \
-  -DUMR_SOLVER_LIBRARY="$deps/build-umr/clarabel/release/libumr_clarabel_runtime.so" \
+  -DUMR_SOLVER_LIBRARY="$deps/build-umr/clarabel/release/libhtmr_clarabel_runtime.so" \
   -DUMR_BLAS_LIBRARY="$numpy/libopenblas64_p-r0-0cf96a72.3.23.dev.so" \
   -DUMR_SCIPY_BLAS_LIBRARY="$scipy/libscipy_openblas-6cdc3b4a.so" \
   -DUMR_EMBREE_LIBRARY="$envs/hsde-lab/lib/python3.11/site-packages/embreex.libs/libembree4-4aef3270.so.4" \

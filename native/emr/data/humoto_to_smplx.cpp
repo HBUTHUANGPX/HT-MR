@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <chrono>
 #include <iostream>
+namespace fs = std::filesystem;
 namespace htmr::emr::data {
 namespace {
 using namespace humoto_detail;

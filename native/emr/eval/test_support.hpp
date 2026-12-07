@@ -27,21 +27,20 @@
 #include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
-namespace eval_test {
-namespace fs = std::filesystem;
+namespace htmr::emr::eval_test {
 using J = nlohmann::ordered_json;
 inline void need(bool ok, const std::string &why) {
   if (!ok)
     throw std::runtime_error(why);
 }
-inline std::string bytes(const fs::path &p) {
+inline std::string bytes(const std::filesystem::path &p) {
   std::ifstream f(p, std::ios::binary);
   need(bool(f), "cannot read " + p.string());
   return {std::istreambuf_iterator<char>(f), {}};
 }
-inline void put(const fs::path &p, const std::string &s) {
+inline void put(const std::filesystem::path &p, const std::string &s) {
   if (!p.parent_path().empty())
-    fs::create_directories(p.parent_path());
+    std::filesystem::create_directories(p.parent_path());
   std::ofstream f(p, std::ios::binary);
   f << s;
   need(bool(f), "cannot write " + p.string());
@@ -78,9 +77,9 @@ inline J convert(const umr::Value &v) {
     throw std::runtime_error("unexpected JSON binary");
   }
 }
-inline J read(const fs::path &p) { return convert(umr::parse_json(bytes(p))); }
-inline void write(const fs::path &p, const J &j) { put(p, j.dump(2) + "\n"); }
-inline std::string sha(const fs::path &p) {
+inline J read(const std::filesystem::path &p) { return convert(umr::parse_json(bytes(p))); }
+inline void write(const std::filesystem::path &p, const J &j) { put(p, j.dump(2) + "\n"); }
+inline std::string sha(const std::filesystem::path &p) {
   auto s = bytes(p);
   unsigned char out[EVP_MAX_MD_SIZE];
   unsigned n = 0;
@@ -91,19 +90,19 @@ inline std::string sha(const fs::path &p) {
     o << std::hex << std::setw(2) << std::setfill('0') << int(out[i]);
   return o.str();
 }
-inline std::set<std::string> files(const fs::path &p) {
+inline std::set<std::string> files(const std::filesystem::path &p) {
   std::set<std::string> s;
-  if (fs::exists(p))
-    for (auto &e : fs::recursive_directory_iterator(p))
+  if (std::filesystem::exists(p))
+    for (auto &e : std::filesystem::recursive_directory_iterator(p))
       if (e.is_regular_file())
         s.insert(e.path().lexically_relative(p).generic_string());
   return s;
 }
-inline J hashes(const fs::path &p, bool skip_eval = false) {
+inline J hashes(const std::filesystem::path &p, bool skip_eval = false) {
   J j = J::object();
   for (auto &s : files(p)) {
     bool skip = false;
-    for (auto &part : fs::path(s))
+    for (auto &part : std::filesystem::path(s))
       if (part == "eval")
         skip = true;
     if (!skip_eval || !skip)
@@ -111,23 +110,23 @@ inline J hashes(const fs::path &p, bool skip_eval = false) {
   }
   return j;
 }
-inline void copy(const fs::path &a, const fs::path &b) {
-  need(fs::exists(a), "missing frozen input " + a.string());
-  if (fs::is_directory(a)) {
-    fs::create_directories(b);
-    fs::copy(a, b,
-             fs::copy_options::recursive |
-                 fs::copy_options::overwrite_existing);
+inline void copy(const std::filesystem::path &a, const std::filesystem::path &b) {
+  need(std::filesystem::exists(a), "missing frozen input " + a.string());
+  if (std::filesystem::is_directory(a)) {
+    std::filesystem::create_directories(b);
+    std::filesystem::copy(a, b,
+             std::filesystem::copy_options::recursive |
+                 std::filesystem::copy_options::overwrite_existing);
   } else {
-    fs::create_directories(b.parent_path());
-    fs::copy_file(a, b, fs::copy_options::overwrite_existing);
+    std::filesystem::create_directories(b.parent_path());
+    std::filesystem::copy_file(a, b, std::filesystem::copy_options::overwrite_existing);
   }
 }
 struct Temp {
-  fs::path path;
+  std::filesystem::path path;
   Temp() {
     std::string s =
-        (fs::temp_directory_path() / "htmr-eval-test-XXXXXX").string();
+        (std::filesystem::temp_directory_path() / "htmr-eval-test-XXXXXX").string();
     std::vector<char> b(s.begin(), s.end());
     b.push_back(0);
     auto *p = mkdtemp(b.data());
@@ -136,13 +135,13 @@ struct Temp {
   }
   ~Temp() {
     std::error_code e;
-    fs::remove_all(path, e);
+    std::filesystem::remove_all(path, e);
   }
 };
 struct Lock {
   int fd = -1;
-  explicit Lock(const fs::path &p) {
-    fs::create_directories(p);
+  explicit Lock(const std::filesystem::path &p) {
+    std::filesystem::create_directories(p);
     fd = open((p / ".parity.lock").c_str(), O_CREAT | O_RDWR, 0600);
     if (fd < 0 || flock(fd, LOCK_EX | LOCK_NB)) {
       if (fd >= 0)
@@ -158,10 +157,10 @@ struct Lock {
   }
 };
 inline auto deadline = std::chrono::steady_clock::time_point::max();
-inline int run(const std::vector<std::string> &args, const fs::path &cwd,
-               const J &env, const fs::path &log, double timeout = 300) {
+inline int run(const std::vector<std::string> &args, const std::filesystem::path &cwd,
+               const J &env, const std::filesystem::path &log, double timeout = 300) {
   need(!args.empty(), "empty command");
-  fs::create_directories(log.parent_path());
+  std::filesystem::create_directories(log.parent_path());
   pid_t pid = fork();
   need(pid >= 0, "fork failed");
   if (pid == 0) {
@@ -413,7 +412,7 @@ inline long double numeric(const umr::Array &a, size_t i) {
 #undef GET
   throw std::runtime_error("unsupported numeric dtype " + a.dtype);
 }
-inline J compare_npz(const fs::path &a, const fs::path &b,
+inline J compare_npz(const std::filesystem::path &a, const std::filesystem::path &b,
                      Stats *total = nullptr) {
   auto x = umr::load_cache(a), y = umr::load_cache(b);
   std::map<std::string, umr::Array> yy(y.begin(), y.end());
@@ -477,7 +476,7 @@ inline Md split_md(const std::string &s) {
   m.spans.push_back(s.substr(end));
   return m;
 }
-inline J compare_md(const fs::path &a, const fs::path &b,
+inline J compare_md(const std::filesystem::path &a, const std::filesystem::path &b,
                     Stats *total = nullptr) {
   auto sa = bytes(a), sb = bytes(b);
   auto x = split_md(sa), y = split_md(sb);
@@ -495,8 +494,8 @@ inline J compare_md(const fs::path &a, const fs::path &b,
            {"python_number_count", x.values.size()},
            {"statistics", s.json()}};
 }
-inline void compare_log(const fs::path &a, const fs::path &b) {
-  auto stable = [](const fs::path &p) {
+inline void compare_log(const std::filesystem::path &a, const std::filesystem::path &b) {
+  auto stable = [](const std::filesystem::path &p) {
     std::istringstream f(bytes(p));
     std::string line, out;
     bool begun = false, verdict = false, diff = false;

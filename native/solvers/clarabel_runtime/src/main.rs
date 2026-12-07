@@ -22,7 +22,7 @@ fn bits(values: &[f64]) -> Vec<u64> {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = env::args().collect();
     if args.len() != 3 {
-        return Err("usage: umr-clarabel-runtime input.json output.json".into());
+        return Err("usage: htmr-clarabel-runtime input.json output.json".into());
     }
     let problems: Vec<Problem> = serde_json::from_slice(&fs::read(&args[1])?)?;
     let mut results = Vec::with_capacity(problems.len());

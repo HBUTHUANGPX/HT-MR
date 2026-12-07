@@ -1,5 +1,6 @@
 #include "test_support.hpp"
-using namespace vis_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::vis_test;
 int main(int argc,char** argv) try {
  check(argc==3,"usage: test_robot_config_path BINARY BASE");fs::path b=fs::absolute(argv[2]);auto env=json(b/"environment.json");Temp temp;auto root=temp.path,dir=root/"run";fs::create_directories(dir);
  for(auto suffix:{"","_left"})for(auto ext:{".npz",".json"}){std::string name=std::string("s1_fixture")+suffix+ext;fs::copy_file(b/"fixtures/paired"/name,dir/name);}

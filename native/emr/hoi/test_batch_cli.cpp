@@ -1,5 +1,6 @@
 #include "cli_test_support.hpp"
-using namespace cli_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::cli_test;
 int main(int argc,char** argv){try{
  require(argc==2,"usage: test_batch_cli EXE");auto exe=fs::absolute(argv[1]);std::vector<std::string> prefix{exe.string()};if(exe.filename()=="emr-native")prefix.insert(prefix.end(),{"retarget","hoi"});Temp tmp("htmr-hoi-batch-");auto root=tmp.path;auto configs=root/"configs/emr/datasets";fs::create_directories(configs);
  write_json(configs/"hoi_small17.json",{{"clips",Json::array({{{"dataset","grab"},{"sequence","s1/first"},{"window",{4,12}},{"tags",{"first"}}},{{"dataset","arctic"},{"sequence","s01/box_use_01"}},{{"dataset","humoto"},{"sequence","seq/cup"}}})}});

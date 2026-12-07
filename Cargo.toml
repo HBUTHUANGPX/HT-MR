@@ -1,8 +1,8 @@
 [workspace]
 resolver = "2"
 members = [
-    "native/clarabel_runtime",
-    "native/rust/clarabel_core",
+    "native/solvers/clarabel_runtime",
+    "native/solvers/clarabel_legacy",
 ]
 
 [workspace.package]

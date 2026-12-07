@@ -10,25 +10,24 @@
 #include <fstream>
 #include <nlohmann/json.hpp>
 namespace htmr::emr::data::humoto_detail {
-namespace fs = std::filesystem;
 using Json = nlohmann::ordered_json;
 inline EmrRoots roots() {
-  auto exe = fs::canonical("/proc/self/exe");
+  auto exe = std::filesystem::canonical("/proc/self/exe");
   auto registered = emr_roots(environment_root("HTMR_EMR_ROOT",
                                     cli_repository_root(exe,
 #ifdef HTMR_EMR_SOURCE_ROOT
                                                         HTMR_EMR_SOURCE_ROOT
 #else
-                                                        fs::current_path()
+                                                        std::filesystem::current_path()
 #endif
                                                         ),
-                                    fs::current_path()));
+                                    std::filesystem::current_path()));
   registered.config = htmr::emr::data::roots().config;
   return registered;
 }
-inline fs::path env(const char *k, fs::path fallback) {
+inline std::filesystem::path env(const char *k, std::filesystem::path fallback) {
   const char *v = std::getenv(k);
-  return v && *v ? fs::path(v) : fallback;
+  return v && *v ? std::filesystem::path(v) : fallback;
 }
 // Match json.dumps(sort_keys=True), including separators and ASCII escaping.
 inline std::string metadata_json(const nlohmann::json &j) {
@@ -51,7 +50,7 @@ inline std::string metadata_json(const nlohmann::json &j) {
   }
   return out;
 }
-inline Json read_json(const fs::path &p) {
+inline Json read_json(const std::filesystem::path &p) {
   std::ifstream f(p);
   if (!f)
     throw std::runtime_error("cannot read " + p.string());
@@ -59,7 +58,7 @@ inline Json read_json(const fs::path &p) {
   f >> j;
   return j;
 }
-inline void write_json(const fs::path &p, const Json &j) {
+inline void write_json(const std::filesystem::path &p, const Json &j) {
   std::ofstream f(p);
   if (!f)
     throw std::runtime_error("cannot write " + p.string());

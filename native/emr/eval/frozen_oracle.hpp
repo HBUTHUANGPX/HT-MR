@@ -1,11 +1,11 @@
 #pragma once
 #include "parity_runner.hpp"
-namespace eval_test {
+namespace htmr::emr::eval_test {
 // Oracle generation is a byte-preserving export of independently generated,
 // SHA256-sealed original-EMR data, never a native evaluator invocation.
 inline int export_oracle(int argc, char **argv, const std::string &kind) {
   try {
-    fs::path source, out, ref;
+    std::filesystem::path source, out, ref;
     std::string sequence;
     std::map<std::string, std::string> options;
     std::vector<std::string> robots;
@@ -18,7 +18,7 @@ inline int export_oracle(int argc, char **argv, const std::string &kind) {
       else if (key == "--out" || key == "--output")
         out = value;
       else if (key == "--reference-root")
-        ref = fs::absolute(value);
+        ref = std::filesystem::absolute(value);
       else if (key == "--robot")
         robots.push_back(value);
       else if (key == "--sequence")
@@ -35,7 +35,7 @@ inline int export_oracle(int argc, char **argv, const std::string &kind) {
     auto manifest = read(source / "frozen-manifest.json");
     validate_manifest(source, manifest);
     if (!ref.empty())
-      need(ref == fs::path(manifest.at("reference_root").get<std::string>()),
+      need(ref == std::filesystem::path(manifest.at("reference_root").get<std::string>()),
            "reference root differs from frozen provenance");
     if (kind == "robot") {
       need(robots.empty() || options.count("--assets-root"),
@@ -44,10 +44,10 @@ inline int export_oracle(int argc, char **argv, const std::string &kind) {
           "mixed",     "visual",        "auto", "collision",
           "tree_zero", "zero_contacts", "urdf"};
       for (auto &r : robots)
-        selected.insert(fs::path(r).stem().string());
+        selected.insert(std::filesystem::path(r).stem().string());
       for (auto &name : selected) {
         auto p = sealed_candidate(source, manifest, name + ".oracle.json");
-        need(fs::exists(p), "no independent frozen oracle for robot " + name);
+        need(std::filesystem::exists(p), "no independent frozen oracle for robot " + name);
         auto j = read(p);
         need(j.at("schema") == 1 && j.at("q").size() == 30,
              "robot oracle schema/frames");
@@ -57,16 +57,16 @@ inline int export_oracle(int argc, char **argv, const std::string &kind) {
                    {"--config-root", "config_root"},
                    {"--assets-root", "assets_root"}})
             if (options.count(key))
-              need(fs::absolute(options.at(key)) ==
-                       fs::path(j.at(field).get<std::string>()),
+              need(std::filesystem::absolute(options.at(key)) ==
+                       std::filesystem::path(j.at(field).get<std::string>()),
                    "frozen robot root mismatch");
         }
-        eval_test::copy(p, out / p.filename());
+        htmr::emr::eval_test::copy(p, out / p.filename());
       }
       // Never recursively copy an unvalidated directory: every asset is sealed.
       for (const auto &relative : files(source / "synthetic")) {
-        const auto candidate = fs::path("synthetic") / relative;
-        eval_test::copy(sealed_candidate(source, manifest, candidate),
+        const auto candidate = std::filesystem::path("synthetic") / relative;
+        htmr::emr::eval_test::copy(sealed_candidate(source, manifest, candidate),
                         out / candidate);
       }
       J exported = read(sealed_candidate(source, manifest, "manifest.json"));
@@ -87,12 +87,12 @@ inline int export_oracle(int argc, char **argv, const std::string &kind) {
         need(sha(ref / "extreme_motion_retargeting/eval/hoi.py") ==
                  j.at("reference_sha256").get<std::string>(),
              "geometry reference source changed");
-      eval_test::copy(p, out);
+      htmr::emr::eval_test::copy(p, out);
     } else {
       need(!sequence.empty(), "--sequence required");
-      fs::path found;
+      std::filesystem::path found;
       for (auto &name : files(source)) {
-        if (fs::path(name).extension() != ".json" ||
+        if (std::filesystem::path(name).extension() != ".json" ||
             name == "frozen-manifest.json")
           continue;
         auto candidate = sealed_candidate(source, manifest, name);
@@ -106,8 +106,8 @@ inline int export_oracle(int argc, char **argv, const std::string &kind) {
                  {"--body-models", "body_models"},
                  {"--mano-models", "mano_models"}}) {
           need(options.count(key), key + " required");
-          match &= fs::absolute(options.at(key)) ==
-                   fs::path(j.at(field).get<std::string>());
+          match &= std::filesystem::absolute(options.at(key)) ==
+                   std::filesystem::path(j.at(field).get<std::string>());
         }
         if (!match)
           continue;
@@ -124,7 +124,7 @@ inline int export_oracle(int argc, char **argv, const std::string &kind) {
       }
       need(!found.empty(), "no frozen independent HUMOTO oracle matches "
                            "requested input; generate new reference offline");
-      eval_test::copy(
+      htmr::emr::eval_test::copy(
           sealed_candidate(source, manifest, found.lexically_relative(source)),
           out);
     }
@@ -169,17 +169,17 @@ inline void frozen_export_self_test() {
   auto invoke = [&] {
     return export_oracle(int(argv.size()), argv.data(), "humoto");
   };
-  need(invoke() != 0 && !fs::exists(output),
+  need(invoke() != 0 && !std::filesystem::exists(output),
        "unsealed matching HUMOTO JSON was exported");
   // Seal the exact same candidate: it must now succeed byte-for-byte.
   manifest["files"]["matching.json"] = sha(source / "matching.json");
   write(source / "frozen-manifest.json", manifest);
   need(invoke() == 0 && bytes(output) == bytes(source / "matching.json"),
        "sealed matching HUMOTO JSON did not export");
-  fs::remove(output);
+  std::filesystem::remove(output);
   put(source / "matching.json", bytes(source / "matching.json") + " ");
   rejects([&] { sealed_candidate(source, manifest, "matching.json"); });
-  need(invoke() != 0 && !fs::exists(output),
+  need(invoke() != 0 && !std::filesystem::exists(output),
        "tampered sealed JSON was exported");
   // Fixed-name geometry/robot candidates and recursive robot assets use the
   // same membership check, even when their bytes equal a sealed file.

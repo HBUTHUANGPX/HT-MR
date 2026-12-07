@@ -1,8 +1,8 @@
 #pragma once
 #include "test_support.hpp"
-namespace eval_test {
-inline const fs::path workspace = "/home/ubuntu/HPX_LOCO_2";
-inline const fs::path reference = workspace / "htmr-reference-emr";
+namespace htmr::emr::eval_test {
+inline const std::filesystem::path workspace = "/home/ubuntu/HPX_LOCO_2";
+inline const std::filesystem::path reference = workspace / "htmr-reference-emr";
 inline const std::vector<std::string> cases_a = {"locomotion",
                                                  "locomotion-reference",
                                                  "locomotion-multi-shared",
@@ -19,17 +19,17 @@ inline const std::vector<std::string> cases_b = {
 inline bool starts(const std::string &s, const std::string &p) {
   return s.rfind(p, 0) == 0;
 }
-inline J row_hashes(const fs::path &r) {
+inline J row_hashes(const std::filesystem::path &r) {
   J h = J::object();
   for (auto &s : files(r)) {
-    fs::path p = s;
+    std::filesystem::path p = s;
     if (p.extension() == ".json" && p.parent_path().filename() == "eval")
       h[s] = sha(r / s);
   }
   return h;
 }
-inline fs::path sealed_candidate(const fs::path &root, const J &manifest,
-                                 const fs::path &relative) {
+inline std::filesystem::path sealed_candidate(const std::filesystem::path &root, const J &manifest,
+                                 const std::filesystem::path &relative) {
   need(!relative.empty() && !relative.is_absolute(), "invalid candidate path");
   for (const auto &part : relative)
     need(part != "..", "candidate traversal");
@@ -41,11 +41,11 @@ inline fs::path sealed_candidate(const fs::path &root, const J &manifest,
        "frozen candidate hash mismatch: " + key);
   return root / relative;
 }
-inline void validate_manifest(const fs::path &root, const J &m) {
+inline void validate_manifest(const std::filesystem::path &root, const J &m) {
   need(m.at("origin") == "independent-original-emr", "reference origin");
   need(!m.at("files").empty(), "empty frozen reference");
   for (auto i = m.at("files").begin(); i != m.at("files").end(); ++i) {
-    fs::path rel = i.key();
+    std::filesystem::path rel = i.key();
     need(!rel.is_absolute(), "absolute manifest path");
     for (auto &c : rel)
       need(c != "..", "manifest traversal");
@@ -53,7 +53,7 @@ inline void validate_manifest(const fs::path &root, const J &m) {
          "frozen reference changed: " + rel.string());
   }
 }
-inline void stability(const fs::path &base, bool b) {
+inline void stability(const std::filesystem::path &base, bool b) {
   auto manifest = read(base / "cpp-reference-manifest.json");
   validate_manifest(base, manifest);
   if (b) {
@@ -62,14 +62,14 @@ inline void stability(const fs::path &base, bool b) {
          "frozen fixtures changed");
     auto rows = base / "python/hoi-overwrite/rows";
     for (auto &s : files(rows))
-      if (fs::path(s).extension() == ".json")
+      if (std::filesystem::path(s).extension() == ".json")
         for (auto c : {"hoi-cache", "hoi-no-f1", "hoi-workers"})
           need(exact(read(rows / s).at("self_pairs"),
                      read(base / "python" / c / "rows" / s).at("self_pairs")),
                "nondeterministic reference self_pairs: " + s);
   }
 }
-inline void prepare_checks(const fs::path &base, bool b) {
+inline void prepare_checks(const std::filesystem::path &base, bool b) {
   stability(base, b);
   if (!b)
     return;
@@ -110,10 +110,10 @@ inline void prepare_checks(const fs::path &base, bool b) {
     }
   need(active, "hand fixture has no active anchors");
 }
-inline void behavior(const fs::path &snapshot, const std::string &name) {
+inline void behavior(const std::filesystem::path &snapshot, const std::string &name) {
   size_t n = 0;
   for (auto &s : files(snapshot / "rows")) {
-    if (fs::path(s).extension() != ".json")
+    if (std::filesystem::path(s).extension() != ".json")
       continue;
     ++n;
     auto row = read(snapshot / "rows" / s);
@@ -132,34 +132,34 @@ inline void behavior(const fs::path &snapshot, const std::string &name) {
   }
   need(n == (starts(name, "hoi-scaled") ? 2 : 4), "missing per-run clip rows");
 }
-inline void run_cases(const fs::path &base, bool b,
+inline void run_cases(const std::filesystem::path &base, bool b,
                       const std::vector<std::string> &selected,
-                      const fs::path &binary, double timeout) {
+                      const std::filesystem::path &binary, double timeout) {
   auto manifest = read(base / "cases.json"),
        env = read(base / "environment.json");
   auto dest = base / "native", work = base / "work", runs = work / "runs";
-  fs::create_directories(dest);
-  fs::remove_all(fs::path(env.at("EMR_CACHE_DIR").get<std::string>()));
+  std::filesystem::create_directories(dest);
+  std::filesystem::remove_all(std::filesystem::path(env.at("EMR_CACHE_DIR").get<std::string>()));
   if (b) {
-    fs::remove_all(runs);
+    std::filesystem::remove_all(runs);
     if (std::any_of(selected.begin(), selected.end(),
                     [](auto &s) { return starts(s, "hoi-"); }))
-      eval_test::copy(base / "fixtures/hoi", runs);
+      htmr::emr::eval_test::copy(base / "fixtures/hoi", runs);
     else
-      fs::create_directories(runs);
-    for (auto &e : fs::directory_iterator(runs))
+      std::filesystem::create_directories(runs);
+    for (auto &e : std::filesystem::directory_iterator(runs))
       if (e.is_directory())
-        fs::remove_all(e.path() / "eval");
-  } else if (selected != cases_a && fs::exists(dest / "cache"))
-    eval_test::copy(dest / "cache", work / "cache");
+        std::filesystem::remove_all(e.path() / "eval");
+  } else if (selected != cases_a && std::filesystem::exists(dest / "cache"))
+    htmr::emr::eval_test::copy(dest / "cache", work / "cache");
   // Invalidate every selected result before starting. An interrupted deadline
   // must never compare against a successful snapshot from a previous run.
   for (const auto &name : selected) {
-    fs::remove(dest / (name + ".command.json"));
-    fs::remove_all(dest / name);
+    std::filesystem::remove(dest / (name + ".command.json"));
+    std::filesystem::remove_all(dest / name);
     if (!b)
       for (auto ext : {".json", ".md"})
-        fs::remove(dest / (name + ext));
+        std::filesystem::remove(dest / (name + ext));
   }
   std::vector<std::string> failed;
   for (auto &name : selected) {
@@ -168,23 +168,23 @@ inline void run_cases(const fs::path &base, bool b,
     auto c = manifest.at(name);
     auto argv = c.at("argv").get<std::vector<std::string>>();
     auto product = (b ? work / "reports" : work) / name, snapshot = dest / name;
-    fs::remove_all(snapshot);
-    fs::remove(dest / (name + ".command.json"));
+    std::filesystem::remove_all(snapshot);
+    std::filesystem::remove(dest / (name + ".command.json"));
     if (!b)
       for (auto ext : {".json", ".md"})
-        fs::remove(dest / (name + ext));
+        std::filesystem::remove(dest / (name + ext));
     if (name != "certified-compare") {
-      fs::remove_all(product);
+      std::filesystem::remove_all(product);
       for (auto ext : {".json", ".md"})
-        fs::remove(fs::path(product.string() + ext));
+        std::filesystem::remove(std::filesystem::path(product.string() + ext));
     }
     if (b && name == "hoi-cache" && row_hashes(runs).empty()) {
       auto prior = dest / "hoi-overwrite/rows";
-      need(fs::exists(prior), "run hoi-overwrite before hoi-cache");
+      need(std::filesystem::exists(prior), "run hoi-overwrite before hoi-cache");
       for (auto &s : files(prior))
-        if (fs::path(s).extension() == ".json")
-          eval_test::copy(prior / s, runs / fs::path(s).parent_path() / "eval" /
-                                         fs::path(s).filename());
+        if (std::filesystem::path(s).extension() == ".json")
+          htmr::emr::eval_test::copy(prior / s, runs / std::filesystem::path(s).parent_path() / "eval" /
+                                         std::filesystem::path(s).filename());
     }
     if (name == "certified-compare")
       for (auto dep : {"certified-exact", "certified-certified"}) {
@@ -192,9 +192,9 @@ inline void run_cases(const fs::path &base, bool b,
         if (b)
           src /= "output";
         auto target = (b ? work / "reports" : work) / dep;
-        need(fs::exists(src), "run certified dependencies first");
-        fs::remove_all(target);
-        eval_test::copy(src, target);
+        need(std::filesystem::exists(src), "run certified dependencies first");
+        std::filesystem::remove_all(target);
+        htmr::emr::eval_test::copy(src, target);
       }
     auto before = row_hashes(runs);
     std::vector<std::string> command{binary.string()};
@@ -215,22 +215,22 @@ inline void run_cases(const fs::path &base, bool b,
       rec["fixture_hashes"] = hashes(base / "fixtures", true);
       rec["input_hashes"] = hashes(base / "inputs", true);
       rec["source_sha256"] = sha(reference / c.at("script").get<std::string>());
-      fs::create_directories(snapshot);
-      if (fs::is_directory(product))
-        eval_test::copy(product, snapshot / "output");
+      std::filesystem::create_directories(snapshot);
+      if (std::filesystem::is_directory(product))
+        htmr::emr::eval_test::copy(product, snapshot / "output");
       for (auto ext : {".json", ".md"})
-        if (fs::exists(product.string() + ext))
-          eval_test::copy(product.string() + ext,
+        if (std::filesystem::exists(product.string() + ext))
+          htmr::emr::eval_test::copy(product.string() + ext,
                           snapshot / (std::string("report") + ext));
       if (starts(name, "hoi-")) {
         for (auto &s : files(runs)) {
-          fs::path p = s;
+          std::filesystem::path p = s;
           if (p.extension() != ".json" || p.parent_path().filename() != "eval")
             continue;
           auto method = p.parent_path().parent_path().filename();
           if ((method == "scaled") != starts(name, "hoi-scaled"))
             continue;
-          eval_test::copy(runs / p, snapshot / "rows" / method / p.filename());
+          htmr::emr::eval_test::copy(runs / p, snapshot / "rows" / method / p.filename());
         }
         if (name == "hoi-cache") {
           rec["cache_unchanged"] =
@@ -256,11 +256,11 @@ inline void run_cases(const fs::path &base, bool b,
           sha(reference / c.at("script").get<std::string>());
       rec["log"] = (dest / (name + ".log")).string();
       if (name != "certified-compare") {
-        if (fs::is_directory(product))
-          eval_test::copy(product, snapshot);
+        if (std::filesystem::is_directory(product))
+          htmr::emr::eval_test::copy(product, snapshot);
         for (auto ext : {".json", ".md"})
-          if (fs::exists(product.string() + ext))
-            eval_test::copy(product.string() + ext, dest / (name + ext));
+          if (std::filesystem::exists(product.string() + ext))
+            htmr::emr::eval_test::copy(product.string() + ext, dest / (name + ext));
       }
     }
     write(dest / (name + ".command.json"), rec);
@@ -268,13 +268,13 @@ inline void run_cases(const fs::path &base, bool b,
     if (rc)
       failed.push_back(name);
   }
-  if (!b && fs::exists(work / "cache")) {
-    fs::remove_all(dest / "cache");
-    eval_test::copy(work / "cache", dest / "cache");
+  if (!b && std::filesystem::exists(work / "cache")) {
+    std::filesystem::remove_all(dest / "cache");
+    htmr::emr::eval_test::copy(work / "cache", dest / "cache");
   }
   need(failed.empty(), "CLI/behavior failures; see native command records");
 }
-inline void compare_cases(const fs::path &base, bool b,
+inline void compare_cases(const std::filesystem::path &base, bool b,
                           const std::vector<std::string> &selected) {
   J report = {{"absolute_tolerance", 1e-4},
               {"relative_tolerance", 0},
@@ -310,7 +310,7 @@ inline void compare_cases(const fs::path &base, bool b,
     } catch (const std::exception &e) {
       fail(e.what());
     }
-    auto artifact = [&](const fs::path &rel,
+    auto artifact = [&](const std::filesystem::path &rel,
                         const std::vector<std::string> &dur) {
       try {
         auto pa = a / rel, pb = n / rel;
@@ -343,27 +343,27 @@ inline void compare_cases(const fs::path &base, bool b,
           dur = {"/eval_s"};
         else if (f.ends_with("timings.json"))
           dur = {"/[^/]+/load_s", "/[^/]+/extract_s", "/[^/]+/score_s/[^/]+"};
-        artifact(fs::path(name) / f, dur);
+        artifact(std::filesystem::path(name) / f, dur);
       }
     } else if (starts(name, "locomotion")) {
-      artifact(fs::path(name) / "eval.json", {"/eval_s"});
-      artifact(fs::path(name) / "eval.md", {});
+      artifact(std::filesystem::path(name) / "eval.json", {"/eval_s"});
+      artifact(std::filesystem::path(name) / "eval.md", {});
     } else if (name == "compare" || name == "objective") {
       artifact(name + ".json", {});
       artifact(name + ".md", {});
     } else if (name != "certified-compare") {
       std::set<std::string> fa, fb;
       for (auto &s : files(a / name))
-        if (fs::path(s).extension() == ".npz")
+        if (std::filesystem::path(s).extension() == ".npz")
           fa.insert(s);
       for (auto &s : files(n / name))
-        if (fs::path(s).extension() == ".npz")
+        if (std::filesystem::path(s).extension() == ".npz")
           fb.insert(s);
       if (fa.empty() || fa != fb)
         fail("empty/different certified NPZ inventory");
       for (auto &s : fa)
-        artifact(fs::path(name) / s, {});
-      artifact(fs::path(name) / "timings.json",
+        artifact(std::filesystem::path(name) / s, {});
+      artifact(std::filesystem::path(name) / "timings.json",
                {"/[^/]+/load_s", "/[^/]+/extract_s", "/[^/]+/score_s/[^/]+"});
     }
     if (name == "certified-compare")
@@ -394,7 +394,7 @@ inline int parity_main(int argc, char **argv, bool b) {
     need(argc > 1, "action required: prepare, compare, run native, "
                    "verify-native, self-test");
     std::string action = argv[1], side;
-    fs::path base = workspace / "htmr-full-closure" /
+    std::filesystem::path base = workspace / "htmr-full-closure" /
                     (b ? "batch2b-eval-parity" : "batch2a-eval-parity"),
              binary;
     double timeout = 300, total = b ? 1800 : 600;
@@ -408,9 +408,9 @@ inline int parity_main(int argc, char **argv, bool b) {
       need(i + 1 < argc, "missing option value");
       std::string v = argv[++i];
       if (k == "--base")
-        base = fs::absolute(v);
+        base = std::filesystem::absolute(v);
       else if (k == "--binary")
-        binary = fs::absolute(v);
+        binary = std::filesystem::absolute(v);
       else if (k == "--timeout")
         timeout = std::stod(v);
       else if (k == "--total-timeout")
@@ -454,7 +454,7 @@ inline int parity_main(int argc, char **argv, bool b) {
          "requires native");
     deadline = std::chrono::steady_clock::now() +
                std::chrono::milliseconds(static_cast<long long>(total * 1000));
-    fs::remove(base / "comparison.json");
+    std::filesystem::remove(base / "comparison.json");
     std::string error;
     try {
       run_cases(base, b, selected, binary, timeout);

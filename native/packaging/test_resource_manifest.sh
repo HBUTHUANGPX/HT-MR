@@ -7,7 +7,7 @@ mkdir -p "$2"
 work=$(mktemp -d "$(realpath "$2")/resource-acceptance.XXXXXX")
 echo "Evidence: $work"
 source="$work/source"
-mkdir -p "$source/native/assets" "$source/native/vendor" "$source/native/third_party" "$source/native/src/source_sort_numpy126"
+mkdir -p "$source/native/assets" "$source/native/third_party" "$source/native/src/source_sort_numpy126"
 cp -a "$repo/configs" "$source/configs"
 cp -a "$repo/native/assets/viser-1.1.1" "$source/native/assets/"
 cp "$repo/LICENSE" "$source/LICENSE"

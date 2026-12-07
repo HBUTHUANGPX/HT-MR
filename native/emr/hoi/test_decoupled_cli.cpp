@@ -1,5 +1,6 @@
 #include "cli_array_support.hpp"
-using namespace cli_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::cli_test;
 int main(int argc,char** argv){try{
  require(argc>=4&&argc<=6,"usage: test_decoupled_cli EXE COMMAND.json OUTPUT [MAX_FRAMES] [REFERENCE.npz]");std::string exe=fs::absolute(argv[1]).string();fs::path output=argv[3];int limit=argc>4?std::stoi(argv[4]):3;
  std::vector<std::pair<std::vector<std::string>,std::string>> bad{{{"--method","invalid"},"invalid HOI method"},{{"--method","decoupled","--max-frames","0"},"invalid --max-frames"},{{"--max-frames","-1"},"invalid --max-frames"},{{"--max-frames","3x"},"invalid --max-frames"}};

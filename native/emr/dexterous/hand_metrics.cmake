@@ -29,13 +29,13 @@ add_executable(htmr-test-hand-metrics ${CMAKE_CURRENT_LIST_DIR}/test_hand_metric
 target_link_libraries(htmr-test-hand-metrics PRIVATE htmr-emr-dexterous-hand-metrics)
 set(HTMR_HAND_METRICS_REFERENCE "${CMAKE_CURRENT_LIST_DIR}/fixtures/hand-metrics/original-v2.json" CACHE FILEPATH "Unchanged original hand metrics fixture")
 add_test(NAME emr.hand_metrics_original_byte_exact COMMAND htmr-test-hand-metrics ${HTMR_HAND_METRICS_REFERENCE})
-target_include_directories(htmr-emr-dexterous-hand-metrics PRIVATE ${CMAKE_CURRENT_LIST_DIR}/../../vendor/scipy-ckdtree)
+target_include_directories(htmr-emr-dexterous-hand-metrics PRIVATE ${CMAKE_CURRENT_LIST_DIR}/../../third_party/scipy-ckdtree)
 if(TARGET umr-kdtree)
  target_link_libraries(htmr-emr-dexterous-hand-metrics PRIVATE umr-kdtree)
 else()
  target_sources(htmr-emr-dexterous-hand-metrics PRIVATE
-  ${CMAKE_CURRENT_LIST_DIR}/../../vendor/scipy-ckdtree/build.cxx
-  ${CMAKE_CURRENT_LIST_DIR}/../../vendor/scipy-ckdtree/query.cxx)
+  ${CMAKE_CURRENT_LIST_DIR}/../../third_party/scipy-ckdtree/build.cxx
+  ${CMAKE_CURRENT_LIST_DIR}/../../third_party/scipy-ckdtree/query.cxx)
 endif()
 target_include_directories(htmr-emr-dexterous-hand-metrics PRIVATE ${HTMR_DEXTEROUS_QHULL_INCLUDE})
 target_link_libraries(htmr-emr-dexterous-hand-metrics PRIVATE ${HTMR_DEXTEROUS_QHULL_LIBRARY})

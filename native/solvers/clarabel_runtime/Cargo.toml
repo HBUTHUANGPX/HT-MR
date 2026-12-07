@@ -1,5 +1,5 @@
 [package]
-name = "umr-clarabel-runtime"
+name = "htmr-clarabel-runtime"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
@@ -10,7 +10,7 @@ serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
 
 [lib]
-name = "umr_clarabel_runtime"
+name = "htmr_clarabel_runtime"
 crate-type = ["cdylib", "rlib"]
 
 [features]

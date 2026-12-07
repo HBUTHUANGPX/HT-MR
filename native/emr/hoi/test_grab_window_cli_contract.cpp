@@ -1,5 +1,6 @@
 #include "cli_test_support.hpp"
-using namespace cli_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::cli_test;
 int main(int argc,char** argv){try{
  require(argc==3,"usage: grab_window_cli_contract EXE OUT");fs::path out=argv[2];fs::create_directories(out);
  struct Case{std::string name;std::vector<std::string> args;std::string error;};

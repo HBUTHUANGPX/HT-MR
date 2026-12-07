@@ -28,7 +28,7 @@ if [[ ${UMR_NUMERICS_SCOPE_ONLY:-0} == 1 ]]; then
   mkdir -p "$source/native"
   ln -sfn "$root/Cargo.toml" "$source/Cargo.toml"
   ln -sfn "$root/Cargo.lock" "$source/Cargo.lock"
-  for directory in src include kernels vendor probes tests rust clarabel_runtime; do
+  for directory in src include kernels third_party probes tests solvers; do
     ln -sfn "$root/native/$directory" "$source/native/$directory"
   done
   sed '/^option(UMR_ENABLE_BODY_MODEL /,$d' "$root/native/CMakeLists.txt" \
@@ -65,10 +65,10 @@ rustc --version | tee "$evidence/rustc-version.txt"
 cargo --version | tee "$evidence/cargo-version.txt"
 [[ $(rustc --version) == 'rustc 1.100.1 '* ]]
 run_logged cargo-runtime cargo build --release --locked \
-  --manifest-path "$root/native/clarabel_runtime/Cargo.toml" \
+  --manifest-path "$root/native/solvers/clarabel_runtime/Cargo.toml" \
   --target-dir "$build/clarabel"
 run_logged cargo-legacy cargo build --release --locked \
-  --manifest-path "$root/native/rust/clarabel_core/Cargo.toml" \
+  --manifest-path "$root/native/solvers/clarabel_legacy/Cargo.toml" \
   --target-dir "$build/native/legacy_core"
 run_logged cmake-configure cmake -S "$source" -B "$build" \
   -DCMAKE_BUILD_TYPE=Release -DHTMR_ENABLE_EMR=OFF \
@@ -79,7 +79,7 @@ run_logged cmake-configure cmake -S "$source" -B "$build" \
   -DUMR_ENABLE_BODY_MODEL=OFF -DUMR_PROBE_TORCH=OFF \
   -DUMR_REQUIRE_RETARGET_PIPELINE=OFF -DUMR_ENABLE_GPU_BATCH=OFF \
   -DMUJOCO_ROOT="$mujoco" \
-  -DUMR_SOLVER_LIBRARY="$build/clarabel/release/libumr_clarabel_runtime.so" \
+  -DUMR_SOLVER_LIBRARY="$build/clarabel/release/libhtmr_clarabel_runtime.so" \
   -DUMR_BLAS_LIBRARY="$numpy/libopenblas64_p-r0-0cf96a72.3.23.dev.so" \
   -DUMR_SCIPY_BLAS_LIBRARY="$scipy/libscipy_openblas-6cdc3b4a.so"
 run_logged cmake-build cmake --build "$build" --parallel "$CARGO_BUILD_JOBS"

@@ -1,5 +1,6 @@
 #include "test_support.hpp"
-using namespace eval_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::eval_test;
 int main(int argc, char **argv) try {
   need(argc == 2, "usage: test_hoi_cli emr-native");
   fs::path binary = fs::absolute(argv[1]);

@@ -5,9 +5,9 @@
 #include "umr/python_string.hpp"
 #include <bit>
 #include <limits>
-namespace cli_test {
+namespace htmr::emr::cli_test {
 using Arrays=std::map<std::string,umr::Array>;
-inline Arrays arrays(const fs::path& path) { Arrays r;for(auto& [k,a]:umr::load_cache(path)){require(a.dtype.size()>1&&a.dtype[1]!='O',"pickle/object array forbidden: "+k);r.emplace(k,umr::contiguous_array(a));}return r; }
+inline Arrays arrays(const std::filesystem::path& path) { Arrays r;for(auto& [k,a]:umr::load_cache(path)){require(a.dtype.size()>1&&a.dtype[1]!='O',"pickle/object array forbidden: "+k);r.emplace(k,umr::contiguous_array(a));}return r; }
 inline size_t size(const umr::Array& a){return a.nbytes/a.itemsize;}
 inline char kind(const umr::Array& a){require(a.dtype.size()>1,"invalid dtype");return a.dtype[1];}
 inline bool numeric(const umr::Array& a){return kind(a)=='f'||kind(a)=='i'||kind(a)=='u';}

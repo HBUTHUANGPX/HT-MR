@@ -1,5 +1,6 @@
 #include "test_support.hpp"
-using namespace vis_test;
+namespace fs = std::filesystem;
+using namespace htmr::emr::vis_test;
 int main(int argc,char** argv) try {
  check(argc==2,"usage: test_cli BINARY");
  for(auto command:{"locomotion","hoi"}) {
