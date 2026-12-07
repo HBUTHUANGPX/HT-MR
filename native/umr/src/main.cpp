@@ -93,7 +93,7 @@ int main(int argc, char **argv) {
         return 0;
       }
       if (first == "--version" || first == "-V" || first == "version") {
-        std::cout << "umr-native 3.0.1\n";
+        std::cout << "umr-native 3.1.0\n";
         return 0;
       }
     }
