@@ -58,11 +58,14 @@ fi
 : > "$dest/audit/host-driver-requirements.tsv"
 # Configuration defaults are discovered relative to the installed executable.
 mkdir -p "$dest/share/htmr/configs"
-while IFS= read -r -d '' resource; do
- rel="share/htmr/configs/${resource#"$source_root/configs/"}"
- copy_file "$resource" "$rel"
- printf 'resource/config/%s\tBUILD\t%s\n' "${resource#"$source_root/configs/"}" "$dest/$rel" >> "$dest/audit/final-inputs.tsv"
-done < <(find "$source_root/configs/emr" -type f -print0)
+for cfg_family in emr spark; do
+ [[ -d "$source_root/configs/$cfg_family" ]] || continue
+ while IFS= read -r -d '' resource; do
+  rel="share/htmr/configs/${resource#"$source_root/configs/"}"
+  copy_file "$resource" "$rel"
+  printf 'resource/config/%s\tBUILD\t%s\n' "${resource#"$source_root/configs/"}" "$dest/$rel" >> "$dest/audit/final-inputs.tsv"
+ done < <(find "$source_root/configs/$cfg_family" -type f -print0)
+done
 # Native resources are data, not Python vendor packages.
 for resource in viser-1.1.1 soma_warp; do
  root="$source_root/native/assets/$resource"; [[ $resource == soma_warp ]] && root="$source_root/native/reference/$resource"

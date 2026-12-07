@@ -4,11 +4,58 @@
 #include <pinocchio/algorithm/joint-configuration.hpp>
 #include <pinocchio/algorithm/kinematics.hpp>
 #include <pinocchio/parsers/urdf.hpp>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
+#include <cstdlib>
 #include <fstream>
 #include <stdexcept>
 
 namespace htmr::spark {
 namespace {
+
+std::filesystem::path executable_path_or_empty() {
+  namespace fs = std::filesystem;
+  std::error_code ec;
+#ifdef __APPLE__
+  uint32_t sz = 0;
+  _NSGetExecutablePath(nullptr, &sz);
+  std::string buf(sz, '\0');
+  if (_NSGetExecutablePath(buf.data(), &sz) == 0) {
+    auto p = fs::canonical(buf.c_str(), ec);
+    if (!ec) return p;
+  }
+#else
+  auto p = fs::read_symlink("/proc/self/exe", ec);
+  if (!ec) return p;
+#endif
+  return {};
+}
+
+std::filesystem::path resolve_asset_file(const SparkRoots& roots,
+                                         const std::filesystem::path& cfg_dir,
+                                         const std::string& rel_str) {
+  namespace fs = std::filesystem;
+  const fs::path rel(rel_str);
+  if (rel.is_absolute() && fs::exists(rel)) return rel;
+
+  auto try_under = [&](const fs::path& base) -> fs::path {
+    if (base.empty()) return {};
+    const fs::path direct = base / rel;
+    if (fs::exists(direct)) return direct;
+    // Allow SPARK_ASSETS_DIR=/path/to/assets when config says "assets/g1/..."
+    if (!rel.empty() && *rel.begin() == "assets") {
+      const fs::path stripped = base / rel.lexically_relative("assets");
+      if (fs::exists(stripped)) return stripped;
+    }
+    return {};
+  };
+
+  if (auto p = try_under(roots.assets_dir); !p.empty()) return p;
+  if (auto p = try_under(roots.package_root); !p.empty()) return p;
+  if (auto p = try_under(cfg_dir); !p.empty()) return p;
+  return roots.package_root / rel;
+}
 
 int count_rotational_dofs_between(const pinocchio::Model& model,
                                   const std::string& ancestor_link,
@@ -104,24 +151,84 @@ Eigen::VectorXd RobotSpec::from_htmr_q(const Eigen::VectorXd& q_htmr) const {
   return out;
 }
 
+SparkRoots resolve_spark_roots(const std::filesystem::path& repo_root) {
+  namespace fs = std::filesystem;
+  const bool explicit_repo = !repo_root.empty();
+  fs::path pkg = explicit_repo ? fs::absolute(repo_root) : fs::current_path();
+  fs::path cfg_fallback = pkg / "configs" / "spark";
+
+  const char* cfg_env = std::getenv("SPARK_CONFIG_DIR");
+  std::error_code ec;
+  if (!(cfg_env && *cfg_env) && !explicit_repo && !fs::is_directory(cfg_fallback, ec)) {
+    const fs::path exe = executable_path_or_empty();
+    if (!exe.empty()) {
+      const fs::path installed =
+          (exe.parent_path() / "../share/htmr/configs/spark").lexically_normal();
+      ec.clear();
+      if (fs::is_directory(installed, ec) && !ec) {
+        cfg_fallback = installed;
+      } else {
+        // Build-tree convenience: <build>/native/spark/spark-native -> source root
+        const fs::path build_adj = (exe.parent_path() / "../../..").lexically_normal();
+        ec.clear();
+        if (fs::is_directory(build_adj / "configs" / "spark", ec) && !ec) {
+          pkg = build_adj;
+          cfg_fallback = pkg / "configs" / "spark";
+        }
+      }
+    }
+  }
+
+  fs::path cfg = cfg_fallback;
+  if (cfg_env && *cfg_env) {
+    const fs::path v(cfg_env);
+    cfg = v.is_absolute() ? v : (pkg / v);
+  }
+
+  fs::path assets = pkg;
+  if (const char* a_env = std::getenv("SPARK_ASSETS_DIR"); a_env && *a_env) {
+    const fs::path v(a_env);
+    assets = v.is_absolute() ? v : (pkg / v);
+  } else if (const char* emr_a = std::getenv("EMR_ASSETS_DIR"); emr_a && *emr_a) {
+    const fs::path v(emr_a);
+    assets = v.is_absolute() ? v : (pkg / v);
+  }
+
+  return {pkg, cfg, assets};
+}
+
+std::string canonical_robot_name(const std::string& robot_or_alias) {
+  if (robot_or_alias == "g1" || robot_or_alias == "unitree_g1_29dof") {
+    return "unitree_g1";
+  }
+  if (robot_or_alias == "piplus" || robot_or_alias == "piplus_40v") {
+    return "piplus_40v_0908";
+  }
+  return robot_or_alias;
+}
+
 RobotSpec load_robot_spec(const std::string& robot_or_config,
                           const std::filesystem::path& repo_root) {
   namespace fs = std::filesystem;
+  const SparkRoots roots = resolve_spark_roots(repo_root);
   fs::path cfg_path = robot_or_config;
   if (!fs::exists(cfg_path)) {
-    cfg_path = repo_root / "configs" / "spark" / "robots" / (robot_or_config + ".json");
+    const std::string canonical = canonical_robot_name(robot_or_config);
+    cfg_path = roots.config_dir / "robots" / (canonical + ".json");
   }
   if (!fs::exists(cfg_path)) {
-    throw std::runtime_error("Cannot find SPARK robot config: " + robot_or_config);
+    throw std::runtime_error("Cannot find SPARK robot config '" + robot_or_config +
+                             "' (searched " + cfg_path.string() + ")");
   }
   std::ifstream in(cfg_path);
   nlohmann::json j = nlohmann::json::parse(in);
 
   RobotSpec spec;
-  spec.repo_root = fs::absolute(repo_root);
+  spec.repo_root = roots.package_root;
   spec.config_path = fs::absolute(cfg_path);
+  const fs::path cfg_dir = spec.config_path.parent_path();
   spec.name = j.at("name").get<std::string>();
-  spec.urdf_path = spec.repo_root / j.at("urdf").get<std::string>();
+  spec.urdf_path = resolve_asset_file(roots, cfg_dir, j.at("urdf").get<std::string>());
   spec.root_link = j.at("root_link").get<std::string>();
   spec.default_base_height = j.value("default_base_height", 0.75);
   spec.ankle_sole_offset_z = j.value("ankle_sole_offset_z", -0.035);
@@ -209,9 +316,11 @@ RobotSpec load_robot_spec(const std::string& robot_or_config,
   // Extract foot support rectangles (X, Y) from foot STL/OBJ meshes
   const auto& fm = j.at("foot_meshes");
   spec.left_foot_box = extract_foot_support_box(
-      spec.repo_root / fm.at("left").get<std::string>(), spec.ankle_sole_offset_z);
+      resolve_asset_file(roots, cfg_dir, fm.at("left").get<std::string>()),
+      spec.ankle_sole_offset_z);
   spec.right_foot_box = extract_foot_support_box(
-      spec.repo_root / fm.at("right").get<std::string>(), spec.ankle_sole_offset_z);
+      resolve_asset_file(roots, cfg_dir, fm.at("right").get<std::string>()),
+      spec.ankle_sole_offset_z);
 
   // Add explicit operational sole frames right at the bottom center of each foot
   const auto l_ank_fid = spec.require_frame(spec.keyframes.left_ankle);

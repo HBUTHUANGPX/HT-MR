@@ -7,6 +7,8 @@
 #include "motion_io.hpp"
 #include "robot_spec.hpp"
 #include <nlohmann/json.hpp>
+#include <algorithm>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -20,6 +22,9 @@ using json = nlohmann::json;
 using namespace htmr::spark;
 
 namespace {
+
+constexpr const char* kSparkVersion =
+    "spark-native 3.0.0-rc1 (HT-MR native SPARK Stage 1 & Stage 2)";
 
 std::string get_arg(const std::vector<std::string>& args,
                     const std::string& flag,
@@ -35,6 +40,18 @@ bool has_flag(const std::vector<std::string>& args, const std::string& flag) {
     if (a == flag) return true;
   }
   return false;
+}
+
+fs::path resolve_smplx_dir(const std::vector<std::string>& args) {
+  const std::string explicit_dir = get_arg(args, "--smplx-dir");
+  if (!explicit_dir.empty()) return explicit_dir;
+  if (const char* env_s = std::getenv("SPARK_BODY_MODELS_DIR"); env_s && *env_s) {
+    return env_s;
+  }
+  if (const char* env_e = std::getenv("EMR_BODY_MODELS_DIR"); env_e && *env_e) {
+    return env_e;
+  }
+  return {};
 }
 
 Eigen::MatrixXd stack_vecs(const std::vector<Eigen::VectorXd>& vs) {
@@ -127,34 +144,118 @@ void write_json_file(const fs::path& p, const json& j) {
   ofs << j.dump(2) << "\n";
 }
 
-SkeletonSequence load_sliced_motion(const std::vector<std::string>& args) {
-  const std::string motion_str = get_arg(args, "--motion");
-  if (motion_str.empty()) throw std::invalid_argument("Missing --motion <path>");
-  const fs::path smplx_dir = get_arg(args, "--smplx-dir");
-  const std::string start_s = get_arg(args, "--start");
-  const std::string frames_s = get_arg(args, "--frames");
-
-  const std::size_t start = start_s.empty() ? 0 : static_cast<std::size_t>(std::stoul(start_s));
+SkeletonSequence load_sliced_motion_file(const fs::path& motion_path,
+                                         const fs::path& smplx_dir,
+                                         const std::string& start_s,
+                                         const std::string& frames_s) {
+  const std::size_t start =
+      start_s.empty() ? 0 : static_cast<std::size_t>(std::stoul(start_s));
   std::optional<std::size_t> max_load = std::nullopt;
   if (!frames_s.empty()) {
     max_load = start + static_cast<std::size_t>(std::stoul(frames_s));
   }
-  SkeletonSequence seq = load_human_sequence(motion_str, smplx_dir, max_load);
+  SkeletonSequence seq = load_human_sequence(motion_path, smplx_dir, max_load);
   if (start > 0 || !frames_s.empty()) {
-    const std::size_t cnt = frames_s.empty() ? (seq.num_frames - start)
-                                             : static_cast<std::size_t>(std::stoul(frames_s));
+    const std::size_t cnt =
+        frames_s.empty() ? (seq.num_frames - start)
+                         : std::min(seq.num_frames - std::min(start, seq.num_frames),
+                                    static_cast<std::size_t>(std::stoul(frames_s)));
     seq = seq.slice(start, cnt);
   }
   return seq;
 }
 
+SkeletonSequence load_sliced_motion(const std::vector<std::string>& args) {
+  const std::string motion_str = get_arg(args, "--motion");
+  if (motion_str.empty()) throw std::invalid_argument("Missing --motion <path>");
+  return load_sliced_motion_file(motion_str, resolve_smplx_dir(args),
+                                 get_arg(args, "--start"), get_arg(args, "--frames"));
+}
+
+json run_retarget_clip(const RobotSpec& robot,
+                       const SkeletonSequence& seq,
+                       const std::string& stage,
+                       bool do_cal,
+                       const fs::path& out_npz) {
+  const CalibratedReference ref = build_calibrated_reference(seq, robot, do_cal);
+  const IkResult ik = solve_stage1_ik(robot, ref);
+
+  json rep = {
+      {"robot", robot.name},
+      {"stage", stage},
+      {"calibrated", do_cal},
+      {"frames", seq.num_frames},
+      {"fps", seq.fps},
+      {"ik", ik_metrics_json(ik.metrics)},
+  };
+
+  if (stage == "ik") {
+    save_spark_npz(out_npz, robot.name, seq.fps, robot.actuated_joint_names, ik.q_htmr,
+                   nullptr, nullptr, nullptr, nullptr, &seq.contacts);
+  } else if (stage == "kto") {
+    const KtoTrajectory kto = solve_stage2a_kto(robot, ik.q_pin, seq.contacts, seq.fps);
+    const Eigen::MatrixXd V = stack_vecs(kto.v);
+    const Eigen::MatrixXd A = stack_vecs(kto.a);
+    save_spark_npz(out_npz, robot.name, seq.fps, robot.actuated_joint_names, kto.q_htmr,
+                   &V, &A, nullptr, nullptr, &seq.contacts);
+    rep["kto"] = kto_metrics_json(kto.metrics);
+    rep["kto_tracking"] = ik_metrics_json(
+        evaluate_kinematic_tracking(robot, ref, kto.q_pin, kto.metrics.solve_seconds));
+  } else if (stage == "id") {
+    const KtoTrajectory kto = solve_stage2a_kto(robot, ik.q_pin, seq.contacts, seq.fps);
+    const IdQpTrajectory id = solve_stage2b_id_qp(robot, kto, seq.contacts);
+    const Eigen::MatrixXd V = stack_vecs(kto.v);
+    const Eigen::MatrixXd A = stack_vecs(id.a);
+    const Eigen::MatrixXd Tau = stack_vecs(id.tau_j);
+    const Eigen::MatrixXd W = stack_wrenches(id.w_l, id.w_r);
+    save_spark_npz(out_npz, robot.name, seq.fps, robot.actuated_joint_names, kto.q_htmr,
+                   &V, &A, &Tau, &W, &seq.contacts);
+    rep["kto"] = kto_metrics_json(kto.metrics);
+    rep["id"] = id_metrics_json(id.metrics);
+  } else if (stage == "kdto") {
+    const KtoTrajectory kto = solve_stage2a_kto(robot, ik.q_pin, seq.contacts, seq.fps);
+    const IdQpTrajectory id = solve_stage2b_id_qp(robot, kto, seq.contacts);
+    const KdtoTrajectory kdto =
+        solve_stage2c_kdto(robot, ik.q_pin, kto, id, seq.contacts);
+    const Eigen::MatrixXd V = stack_vecs(kdto.v);
+    const Eigen::MatrixXd A = stack_vecs(kdto.a);
+    const Eigen::MatrixXd Tau = stack_vecs(kdto.tau_j);
+    const Eigen::MatrixXd W = stack_wrenches(kdto.w_l, kdto.w_r);
+    save_spark_npz(out_npz, robot.name, seq.fps, robot.actuated_joint_names, kdto.q_htmr,
+                   &V, &A, &Tau, &W, &seq.contacts);
+    rep["kto"] = kto_metrics_json(kto.metrics);
+    rep["id"] = id_metrics_json(id.metrics);
+    rep["kdto"] = kdto_metrics_json(kdto.metrics);
+    rep["kdto_tracking"] = ik_metrics_json(
+        evaluate_kinematic_tracking(robot, ref, kdto.q_pin, kdto.metrics.solve_seconds));
+  } else {
+    throw std::invalid_argument("Unknown --stage: " + stage +
+                                " (expected ik|kto|id|kdto)");
+  }
+  return rep;
+}
+
 void print_usage() {
   std::cout
-      << "Usage: spark-native <calibrate|retarget|edit|eval> [options]\n"
-      << "  calibrate --robot <g1|piplus|json> --motion <file> --out-urdf <human.urdf> [--out-report <r.json>]\n"
-      << "  retarget  --robot <g1|piplus|json> --motion <file> [--stage ik|kto|id|kdto] --out <out.npz> [--out-report <r.json>]\n"
-      << "  edit      --robot <g1|piplus|json> --motion <file> --mode <jump_higher|connect_standing> --out <out.npz> [--out-report <r.json>]\n"
-      << "  eval      --robot <g1|piplus|json> --motion <file> --out-report <bench.json>\n";
+      << kSparkVersion << "\n"
+      << "Usage: spark-native <calibrate|retarget|batch|edit|eval> [options]\n\n"
+      << "Subcommands:\n"
+      << "  calibrate  --robot <g1|piplus|json> --motion <file> [--out-urdf <human.urdf>] [--out-report <r.json>]\n"
+      << "  retarget   --robot <g1|piplus|json> --motion <file> [--stage ik|kto|id|kdto] --out <out.npz> [--out-report <r.json>]\n"
+      << "  batch      --robot <g1|piplus|json> --in-dir <dir> --out-dir <dir> [--stage ik|kto|id|kdto] [--out-report <r.json>]\n"
+      << "  edit       --robot <g1|piplus|json> --motion <file> --mode <jump_higher|connect_standing> --out <out.npz> [--out-report <r.json>]\n"
+      << "  eval       --robot <g1|piplus|json> --motion <file> [--out-report <bench.json>]\n\n"
+      << "Common options:\n"
+      << "  --repo <dir>          Repository/package root override\n"
+      << "  --smplx-dir <dir>     SMPL-X model directory (contains SMPLX_NEUTRAL.npz)\n"
+      << "  --start <frame>       Start frame index (default: 0)\n"
+      << "  --frames <count>      Max frames to load/retarget\n"
+      << "  --mu <coeff>          Override foot-ground Coulomb friction coefficient\n"
+      << "  --no-calibration      Disable Stage 1 skeleton-parameter alignment (ablation)\n\n"
+      << "Environment overrides:\n"
+      << "  SPARK_CONFIG_DIR      Robot config directory (defaults to configs/spark or ../share/htmr/configs/spark)\n"
+      << "  SPARK_ASSETS_DIR      Robot URDF/mesh root directory (fallback: EMR_ASSETS_DIR)\n"
+      << "  SPARK_BODY_MODELS_DIR SMPL-X model directory (fallback: EMR_BODY_MODELS_DIR)\n";
 }
 
 }  // namespace
@@ -170,13 +271,92 @@ int main(int argc, char** argv) {
       print_usage();
       return 0;
     }
+    if (subcmd == "--version" || subcmd == "-V") {
+      std::cout << kSparkVersion << "\n";
+      return 0;
+    }
 
     std::vector<std::string> args(argv + 2, argv + argc);
-    const fs::path repo = get_arg(args, "--repo", fs::current_path().string());
+    if (has_flag(args, "--help") || has_flag(args, "-h")) {
+      print_usage();
+      return 0;
+    }
+
+    const fs::path repo = get_arg(args, "--repo");
     const std::string robot_arg = get_arg(args, "--robot", "unitree_g1");
     RobotSpec robot = load_robot_spec(robot_arg, repo);
     const std::string mu_s = get_arg(args, "--mu");
     if (!mu_s.empty()) robot.friction_mu = std::stod(mu_s);
+
+    if (subcmd == "batch") {
+      const std::string in_dir_s = get_arg(args, "--in-dir");
+      const std::string out_dir_s = get_arg(args, "--out-dir");
+      if (in_dir_s.empty() || out_dir_s.empty()) {
+        throw std::invalid_argument("batch requires --in-dir <dir> and --out-dir <dir>");
+      }
+      const fs::path in_dir = fs::absolute(in_dir_s);
+      const fs::path out_dir = fs::absolute(out_dir_s);
+      if (!fs::is_directory(in_dir)) {
+        throw std::runtime_error("batch --in-dir does not exist: " + in_dir.string());
+      }
+      const std::string stage = get_arg(args, "--stage", "kdto");
+      const bool do_cal = !has_flag(args, "--no-calibration");
+      const bool continue_on_error = has_flag(args, "--continue-on-error");
+      const fs::path smplx_dir = resolve_smplx_dir(args);
+      const std::string start_s = get_arg(args, "--start");
+      const std::string frames_s = get_arg(args, "--frames");
+
+      std::vector<fs::path> clips;
+      for (const auto& entry : fs::recursive_directory_iterator(in_dir)) {
+        if (!entry.is_regular_file()) continue;
+        std::string ext = entry.path().extension().string();
+        std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
+        if (ext == ".npz" || ext == ".bvh") {
+          clips.push_back(entry.path());
+        }
+      }
+      std::sort(clips.begin(), clips.end());
+      if (clips.empty()) {
+        throw std::runtime_error("No .npz or .bvh motion files found in " + in_dir.string());
+      }
+
+      json clip_reports = json::array();
+      std::size_t succeeded = 0;
+      std::size_t failed = 0;
+      for (const auto& clip : clips) {
+        const fs::path rel = clip.lexically_relative(in_dir);
+        fs::path dst = out_dir / rel;
+        dst.replace_extension(".npz");
+        try {
+          const SkeletonSequence seq =
+              load_sliced_motion_file(clip, smplx_dir, start_s, frames_s);
+          json r = run_retarget_clip(robot, seq, stage, do_cal, dst);
+          r["clip"] = rel.generic_string();
+          r["out_npz"] = dst.generic_string();
+          clip_reports.push_back(std::move(r));
+          ++succeeded;
+        } catch (const std::exception& e) {
+          if (!continue_on_error) throw;
+          clip_reports.push_back(
+              {{"clip", rel.generic_string()}, {"error", e.what()}});
+          ++failed;
+        }
+      }
+
+      json summary = {
+          {"robot", robot.name},
+          {"stage", stage},
+          {"calibrated", do_cal},
+          {"clips_discovered", clips.size()},
+          {"clips_succeeded", succeeded},
+          {"clips_failed", failed},
+          {"results", std::move(clip_reports)},
+      };
+      const std::string out_rep = get_arg(args, "--out-report");
+      if (!out_rep.empty()) write_json_file(out_rep, summary);
+      std::cout << summary.dump(2) << "\n";
+      return failed == 0 ? 0 : 2;
+    }
 
     const SkeletonSequence seq = load_sliced_motion(args);
 
@@ -214,61 +394,7 @@ int main(int argc, char** argv) {
       const std::string out_npz = get_arg(args, "--out");
       if (out_npz.empty()) throw std::invalid_argument("retarget requires --out <path.npz>");
 
-      const CalibratedReference ref = build_calibrated_reference(seq, robot, do_cal);
-      const IkResult ik = solve_stage1_ik(robot, ref);
-
-      json rep = {
-          {"robot", robot.name},
-          {"stage", stage},
-          {"calibrated", do_cal},
-          {"frames", seq.num_frames},
-          {"fps", seq.fps},
-          {"ik", ik_metrics_json(ik.metrics)},
-      };
-
-      if (stage == "ik") {
-        save_spark_npz(out_npz, robot.name, seq.fps, robot.actuated_joint_names, ik.q_htmr,
-                       nullptr, nullptr, nullptr, nullptr, &seq.contacts);
-      } else if (stage == "kto") {
-        const KtoTrajectory kto = solve_stage2a_kto(robot, ik.q_pin, seq.contacts, seq.fps);
-        const Eigen::MatrixXd V = stack_vecs(kto.v);
-        const Eigen::MatrixXd A = stack_vecs(kto.a);
-        save_spark_npz(out_npz, robot.name, seq.fps, robot.actuated_joint_names, kto.q_htmr, &V,
-                       &A, nullptr, nullptr, &seq.contacts);
-        rep["kto"] = kto_metrics_json(kto.metrics);
-        rep["kto_tracking"] =
-            ik_metrics_json(evaluate_kinematic_tracking(robot, ref, kto.q_pin, kto.metrics.solve_seconds));
-      } else if (stage == "id") {
-        const KtoTrajectory kto = solve_stage2a_kto(robot, ik.q_pin, seq.contacts, seq.fps);
-        const IdQpTrajectory id = solve_stage2b_id_qp(robot, kto, seq.contacts);
-        const Eigen::MatrixXd V = stack_vecs(kto.v);
-        const Eigen::MatrixXd A = stack_vecs(id.a);
-        const Eigen::MatrixXd Tau = stack_vecs(id.tau_j);
-        const Eigen::MatrixXd W = stack_wrenches(id.w_l, id.w_r);
-        save_spark_npz(out_npz, robot.name, seq.fps, robot.actuated_joint_names, kto.q_htmr, &V,
-                       &A, &Tau, &W, &seq.contacts);
-        rep["kto"] = kto_metrics_json(kto.metrics);
-        rep["id"] = id_metrics_json(id.metrics);
-      } else if (stage == "kdto") {
-        const KtoTrajectory kto = solve_stage2a_kto(robot, ik.q_pin, seq.contacts, seq.fps);
-        const IdQpTrajectory id = solve_stage2b_id_qp(robot, kto, seq.contacts);
-        const KdtoTrajectory kdto =
-            solve_stage2c_kdto(robot, ik.q_pin, kto, id, seq.contacts);
-        const Eigen::MatrixXd V = stack_vecs(kdto.v);
-        const Eigen::MatrixXd A = stack_vecs(kdto.a);
-        const Eigen::MatrixXd Tau = stack_vecs(kdto.tau_j);
-        const Eigen::MatrixXd W = stack_wrenches(kdto.w_l, kdto.w_r);
-        save_spark_npz(out_npz, robot.name, seq.fps, robot.actuated_joint_names, kdto.q_htmr, &V,
-                       &A, &Tau, &W, &seq.contacts);
-        rep["kto"] = kto_metrics_json(kto.metrics);
-        rep["id"] = id_metrics_json(id.metrics);
-        rep["kdto"] = kdto_metrics_json(kdto.metrics);
-        rep["kdto_tracking"] = ik_metrics_json(
-            evaluate_kinematic_tracking(robot, ref, kdto.q_pin, kdto.metrics.solve_seconds));
-      } else {
-        throw std::invalid_argument("Unknown --stage: " + stage);
-      }
-
+      const json rep = run_retarget_clip(robot, seq, stage, do_cal, out_npz);
       const std::string out_rep = get_arg(args, "--out-report");
       if (!out_rep.empty()) write_json_file(out_rep, rep);
       std::cout << rep.dump(2) << "\n";
@@ -303,8 +429,10 @@ int main(int argc, char** argv) {
         rep["resampled_flight_frames"] = jr.resampled_flight_frames;
         rep["kdto"] = kdto_metrics_json(jr.kdto.metrics);
       } else if (mode == "connect_standing") {
-        const std::size_t prep = static_cast<std::size_t>(std::stoul(get_arg(args, "--prepend", "15")));
-        const std::size_t appd = static_cast<std::size_t>(std::stoul(get_arg(args, "--append", "15")));
+        const std::size_t prep =
+            static_cast<std::size_t>(std::stoul(get_arg(args, "--prepend", "15")));
+        const std::size_t appd =
+            static_cast<std::size_t>(std::stoul(get_arg(args, "--append", "15")));
         const ConnectMotionsResult cr =
             edit_connect_standing(robot, ik.q_pin, seq.contacts, seq.fps, prep, appd);
         const Eigen::MatrixXd V = stack_vecs(cr.kdto.v);
@@ -346,12 +474,12 @@ int main(int argc, char** argv) {
           {"ik_uncalibrated", ik_metrics_json(ik_uncal.metrics)},
           {"ik_calibrated", ik_metrics_json(ik_cal.metrics)},
           {"kto", kto_metrics_json(kto.metrics)},
-          {"kto_tracking",
-           ik_metrics_json(evaluate_kinematic_tracking(robot, ref_cal, kto.q_pin, kto.metrics.solve_seconds))},
+          {"kto_tracking", ik_metrics_json(evaluate_kinematic_tracking(
+                               robot, ref_cal, kto.q_pin, kto.metrics.solve_seconds))},
           {"id_qp", id_metrics_json(id.metrics)},
           {"kdto", kdto_metrics_json(kdto.metrics)},
-          {"kdto_tracking",
-           ik_metrics_json(evaluate_kinematic_tracking(robot, ref_cal, kdto.q_pin, kdto.metrics.solve_seconds))},
+          {"kdto_tracking", ik_metrics_json(evaluate_kinematic_tracking(
+                                robot, ref_cal, kdto.q_pin, kdto.metrics.solve_seconds))},
       };
       const std::string out_rep = get_arg(args, "--out-report");
       if (!out_rep.empty()) write_json_file(out_rep, rep);

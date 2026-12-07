@@ -69,7 +69,7 @@ if(UMR_USD_LIBRARY)
  endforeach()
 endif()
 
-if(HTMR_EMR_FILTER_SCIPY_BLAS_LIBRARY)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND HTMR_EMR_FILTER_SCIPY_BLAS_LIBRARY)
  add_test(NAME deployment.runtime_relocation_tamper COMMAND bash
   "${CMAKE_CURRENT_LIST_DIR}/test_runtime_relocation.sh" "$<TARGET_FILE:htmr-test-runtime-library>" emr-scipy
   "${CMAKE_BINARY_DIR}/runtime-relocation-test")

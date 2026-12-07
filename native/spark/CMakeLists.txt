@@ -1,18 +1,33 @@
 find_package(nlohmann_json REQUIRED)
+find_package(urdfdom_headers QUIET)
 find_path(SPARK_PINOCCHIO_INCLUDE_DIR NAMES pinocchio/multibody.hpp REQUIRED)
 find_path(SPARK_URDFDOM_HEADERS_INCLUDE_DIR NAMES urdf_model/model.h PATH_SUFFIXES urdfdom_headers REQUIRED)
 find_path(SPARK_URDFDOM_INCLUDE_DIR NAMES urdf_parser/urdf_parser.h PATH_SUFFIXES urdfdom REQUIRED)
-find_path(SPARK_COAL_INCLUDE_DIR NAMES coal/collision.h REQUIRED)
+find_path(SPARK_COAL_INCLUDE_DIR NAMES coal/collision.h hpp/fcl/collision.h REQUIRED)
 find_library(SPARK_PINOCCHIO_DEFAULT_LIB NAMES pinocchio_default REQUIRED)
 find_library(SPARK_PINOCCHIO_PARSERS_LIB NAMES pinocchio_parsers REQUIRED)
 find_library(SPARK_PINOCCHIO_COLLISION_LIB NAMES pinocchio_collision REQUIRED)
-find_library(SPARK_COAL_LIB NAMES coal REQUIRED)
+find_library(SPARK_COAL_LIB NAMES coal hpp-fcl REQUIRED)
 find_library(SPARK_URDFDOM_MODEL_LIB NAMES urdfdom_model REQUIRED)
 find_library(SPARK_URDFDOM_WORLD_LIB NAMES urdfdom_world REQUIRED)
 find_library(SPARK_BOOST_FILESYSTEM_LIB NAMES boost_filesystem REQUIRED)
 find_library(SPARK_BOOST_SERIALIZATION_LIB NAMES boost_serialization REQUIRED)
 find_path(SPARK_IPOPT_INCLUDE_DIR NAMES coin-or/IpTNLP.hpp IpTNLP.hpp REQUIRED)
 find_library(SPARK_IPOPT_LIBRARY NAMES ipopt REQUIRED)
+
+if(DEFINED urdfdom_headers_VERSION_MAJOR)
+  set(SPARK_URDFDOM_MAJOR "${urdfdom_headers_VERSION_MAJOR}")
+  set(SPARK_URDFDOM_MINOR "${urdfdom_headers_VERSION_MINOR}")
+  set(SPARK_URDFDOM_PATCH "${urdfdom_headers_VERSION_PATCH}")
+elseif(EXISTS "${SPARK_URDFDOM_HEADERS_INCLUDE_DIR}/urdf_model/types.hpp")
+  set(SPARK_URDFDOM_MAJOR 3)
+  set(SPARK_URDFDOM_MINOR 0)
+  set(SPARK_URDFDOM_PATCH 0)
+else()
+  set(SPARK_URDFDOM_MAJOR 1)
+  set(SPARK_URDFDOM_MINOR 0)
+  set(SPARK_URDFDOM_PATCH 0)
+endif()
 
 add_library(htmr-spark-core
   mesh_aabb.cpp
@@ -45,9 +60,9 @@ target_compile_definitions(htmr-spark-core PUBLIC
   PINOCCHIO_WITH_COLLISION
   PINOCCHIO_WITH_HPP_FCL
   PINOCCHIO_WITH_URDFDOM
-  PINOCCHIO_URDFDOM_HEADERS_MAJOR_VERSION=3
-  PINOCCHIO_URDFDOM_HEADERS_MINOR_VERSION=0
-  PINOCCHIO_URDFDOM_HEADERS_PATCH_VERSION=1
+  PINOCCHIO_URDFDOM_HEADERS_MAJOR_VERSION=${SPARK_URDFDOM_MAJOR}
+  PINOCCHIO_URDFDOM_HEADERS_MINOR_VERSION=${SPARK_URDFDOM_MINOR}
+  PINOCCHIO_URDFDOM_HEADERS_PATCH_VERSION=${SPARK_URDFDOM_PATCH}
 )
 target_link_libraries(htmr-spark-core PUBLIC
   ${SPARK_PINOCCHIO_DEFAULT_LIB}
@@ -86,3 +101,8 @@ add_executable(spark-native spark_main.cpp)
 target_link_libraries(spark-native PRIVATE htmr-spark-core)
 add_test(NAME spark.cli_help
   COMMAND spark-native --help)
+add_test(NAME spark.cli_version
+  COMMAND spark-native --version)
+add_test(NAME spark.cli_alias_calibrate
+  COMMAND spark-native calibrate --repo ${PROJECT_SOURCE_DIR} --robot piplus
+          --motion ${PROJECT_SOURCE_DIR}/native/emr/human/fixtures/soma-random.npz --frames 8)

@@ -77,7 +77,21 @@ struct RobotSpec {
   Eigen::VectorXd from_htmr_q(const Eigen::VectorXd& q_htmr) const;
 };
 
+struct SparkRoots {
+  std::filesystem::path package_root;
+  std::filesystem::path config_dir;
+  std::filesystem::path assets_dir;
+};
+
+// Resolution priority (aligned with EMR registry conventions):
+// Configs: SPARK_CONFIG_DIR > explicit repo_root/configs/spark > cwd/configs/spark
+//          > executable-relative ../share/htmr/configs/spark
+// Assets:  SPARK_ASSETS_DIR > EMR_ASSETS_DIR > repo_root
+SparkRoots resolve_spark_roots(const std::filesystem::path& repo_root = {});
+
+std::string canonical_robot_name(const std::string& robot_or_alias);
+
 RobotSpec load_robot_spec(const std::string& robot_or_config,
-                          const std::filesystem::path& repo_root);
+                          const std::filesystem::path& repo_root = {});
 
 }  // namespace htmr::spark

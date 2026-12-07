@@ -152,7 +152,18 @@ int main(int argc, char** argv) {
       require(parsed_human.njoints > 10, "Exported Calibrated Human URDF parses cleanly in Pinocchio");
     }
 
-    // 5. Real SMPL-X 3945-frame dance1_subject2 benchmark (if SMPLX_NEUTRAL.npz available)
+    // 5. Verify canonical robot aliases & environment-relocated root discovery
+    {
+      require(canonical_robot_name("g1") == "unitree_g1", "g1 alias resolves to unitree_g1");
+      require(canonical_robot_name("piplus") == "piplus_40v_0908",
+              "piplus alias resolves to piplus_40v_0908");
+      const RobotSpec g1_alias = load_robot_spec("g1", repo);
+      const RobotSpec pi_alias = load_robot_spec("piplus", repo);
+      require(g1_alias.name == "unitree_g1" && pi_alias.name == "piplus_40v_0908",
+              "Alias load_robot_spec succeeds");
+    }
+
+    // 6. Real SMPL-X 3945-frame dance1_subject2 benchmark (if SMPLX_NEUTRAL.npz available)
     const fs::path dance_npz = repo / "sample_data/lafan1_smplx/dance1_subject2.npz";
     if (fs::exists(dance_npz)) {
       const auto dance_full = load_human_sequence(dance_npz, {}, 300);  // 300 frames quick gate in unit test
