@@ -3,7 +3,7 @@
   "meta": {
     "robot": "piplus_40v_0908",
     "generator": "emr-native setup fit-collision-spheres --robot piplus_40v_0908 --name fitted --geometry evaluation --write-config --set-default",
-    "source_model": "assets:piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml",
+    "source_model": "assets:robots/hightorque_piplus_40v/piplus_40v_260908_no_hyperextension.xml",
     "source_model_sha256": "505c5e469a5cf9190dcfc305b0634d1da82c595cdd29736e0ada393faa6ef0c0",
     "source_commit": "8cbf425b50ec785dcaea983f9fd2e5352cbd2644",
     "geometry": "MuJoCo-compiled evaluation geometry (collision geoms plus the selected visual meshes; mesh convex hulls) in link frames at qpos0",

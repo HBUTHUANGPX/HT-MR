@@ -16,3 +16,5 @@ if(HTMR_ENABLE_SPARK)
   endif()
   add_subdirectory(spark)
 endif()
+
+add_subdirectory(app)

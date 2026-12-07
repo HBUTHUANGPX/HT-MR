@@ -68,8 +68,8 @@ void run_all_view_workflow(const Value &options,
     fs::path xml =
         root /
         (std::string(name) == "h2"
-             ? "assets/h2_description/H2_stl_mjcf.xml"
-             : "assets/PiPlusPro/xml/PiPlusPro_S_12L10A2G2H1W_ZedMini.xml");
+             ? "assets/robots/unitree_h2/H2_stl_mjcf.xml"
+             : "assets/robots/hightorque_piplus_pro/xml/PiPlusPro_S_12L10A2G2H1W_ZedMini.xml");
     if (auto v = field(result, "robot_xml"))
       xml = unicode_scalar_text(*v);
     xml = resolve_view_robot_xml(xml, root);

@@ -6,7 +6,7 @@ int main(int argc, char **argv) {
     return 2;
   namespace fs = std::filesystem;
   auto root = fs::path(argv[3]).parent_path();
-  auto parts = umr::load_smplx_face_parts(root / "assets/smplx_parts_segm.pkl");
+  auto parts = umr::load_smplx_face_parts(root / "assets/smplx_parts_segm.npz");
   auto directory = fs::path(argv[1]) / "SMPLX";
   auto labels = umr::soma_wrap_labels(directory, parts);
   umr::Cache out;

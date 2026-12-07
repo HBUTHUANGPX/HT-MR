@@ -46,7 +46,7 @@ fi
 for device in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/nvidia-uvm-tools; do args+=(--dev-bind "$device" "$device"); done
 mapfile -t drivers < <(ldconfig -p | awk '/libcuda.so.1 |libnvidia-ptxjitcompiler.so.1 |libnvidia-nvvm.so.4 / {if ($0 ~ /x86-64/) print $NF}')
 for lib in "${drivers[@]}"; do args+=(--ro-bind "$lib" "/runtime/lib/$(basename "$lib")"); done
-args+=(--ro-bind "$root/configs/umr" "$root/configs/umr" --ro-bind "$root/assets/smplx_parts_segm.pkl" "$root/assets/smplx_parts_segm.pkl" --ro-bind "$model_dir/SMPLX_NEUTRAL.npz" "$model_dir/SMPLX_NEUTRAL.npz" --ro-bind "$slots" "$slots" --ro-bind "$binding" "$binding")
+args+=(--ro-bind "$root/configs/umr" "$root/configs/umr" --ro-bind "$root/assets/smplx_parts_segm.npz" "$root/assets/smplx_parts_segm.npz" --ro-bind "$model_dir/SMPLX_NEUTRAL.npz" "$model_dir/SMPLX_NEUTRAL.npz" --ro-bind "$slots" "$slots" --ro-bind "$binding" "$binding")
 args+=(--bind "$output/fixture" "$fixture" --bind "$output/robot_assets" "$robot_assets" --bind "$output" /audit --chdir "$root" --clearenv --setenv PXR_PLUGINPATH_NAME /runtime/lib/usd --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv HOME /audit --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv UMR_COACD_LIBRARY /runtime/lib/lib_coacd.so)
 if [[ "$mode" == adapt-pipeline ]]; then
  rm -rf "$output/fixture/output"

@@ -1,7 +1,7 @@
 {
   "robot": {
     "name": "unitree_h2",
-    "xml": "assets/h2_description/H2_stl_mjcf.xml",
+    "xml": "assets/robots/unitree_h2/H2_stl_mjcf.xml",
     "point_cloud_center": "body:waist_yaw_link",
     "xml_policy": {
       "floating_root_body": "h2_float_root",

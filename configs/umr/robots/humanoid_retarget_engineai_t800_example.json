@@ -1,7 +1,7 @@
 {
   "robot": {
     "name": "engineai_t800",
-    "xml": "assets/t800/xml/serial_t800_tpose_mjcf.xml",
+    "xml": "assets/robots/engineai_t800/xml/serial_t800_tpose_mjcf.xml",
     "point_cloud_center": "body:LINK_WAIST_YAW",
     "xml_policy": {
       "floating_root_body": "t800_float_root",

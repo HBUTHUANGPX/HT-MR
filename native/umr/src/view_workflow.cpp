@@ -165,8 +165,8 @@ PreparedViewClip prepare_view_clip(const Value &options,
   fs::path xml =
       root /
       (lower.find("h2_retarget") != std::string::npos || stem.ends_with("_h2")
-           ? "assets/h2_description/H2_stl_mjcf.xml"
-           : "assets/PiPlusPro/xml/PiPlusPro_S_12L10A2G2H1W_ZedMini.xml");
+           ? "assets/robots/unitree_h2/H2_stl_mjcf.xml"
+           : "assets/robots/hightorque_piplus_pro/xml/PiPlusPro_S_12L10A2G2H1W_ZedMini.xml");
   if (auto *a = field("robot_xml"))
     xml = unicode_scalar_text(*a);
   if (options.find("robot_xml")->kind != Value::Kind::Null)

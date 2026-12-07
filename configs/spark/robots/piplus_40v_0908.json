@@ -1,10 +1,10 @@
 {
   "name": "piplus_40v_0908",
-  "urdf": "assets/piplus_40v_0908/piplus_40v_260908.urdf",
-  "mjcf": "assets/piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml",
+  "urdf": "assets/robots/hightorque_piplus_40v/piplus_40v_260908.urdf",
+  "mjcf": "assets/robots/hightorque_piplus_40v/piplus_40v_260908_no_hyperextension.xml",
   "foot_meshes": {
-    "left": "assets/piplus_40v_0908/meshes/l_ankle_roll_link.STL",
-    "right": "assets/piplus_40v_0908/meshes/r_ankle_roll_link.STL"
+    "left": "assets/robots/hightorque_piplus_40v/meshes/l_ankle_roll_link.STL",
+    "right": "assets/robots/hightorque_piplus_40v/meshes/r_ankle_roll_link.STL"
   },
   "root_link": "base_link",
   "default_base_height": 0.385,

@@ -1,7 +1,7 @@
 {
   "robot": {
     "name": "mimickit_humanoid",
-    "xml": "assets/mimickit/humanoid.xml",
+    "xml": "assets/robots/mimickit_humanoid/humanoid.xml",
     "point_cloud_center": "geom:pelvis"
   },
   "correspondence": {

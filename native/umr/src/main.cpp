@@ -74,6 +74,29 @@ namespace umr { int device_self_test(bool require_cuda); }
 #endif
 int main(int argc, char **argv) {
   try {
+    if (argc >= 2) {
+      const std::string_view first(argv[1]);
+      if (first == "--help" || first == "-h" || first == "help") {
+        std::cout
+            << "Usage: umr-native <subcommand> [options...]\n\n"
+            << "Core Subcommands:\n"
+            << "  inspect-config       Inspect and validate a UMR JSON configuration\n"
+            << "  prepare-source-cache Precompute SMPL-X / SOMA source surface features\n"
+            << "  retarget             Run unified mesh/correspondence retargeting\n"
+            << "  pipeline             Run end-to-end training + retargeting + viewer workflow\n"
+            << "  batch                Run multi-worker batch retargeting\n"
+            << "  hsi-pipeline         Run human-scene / object interaction retargeting\n"
+            << "  character-pipeline   Run character-to-humanoid retargeting\n"
+            << "  nr-pipeline          Run neural-rig / FBX retargeting pipeline\n"
+            << "  view                 Launch interactive Viser / GLFW viewer or render MP4\n"
+            << "  device-self-test     Verify CPU / CUDA runtime self-test (--device cpu|cuda)\n";
+        return 0;
+      }
+      if (first == "--version" || first == "-V" || first == "version") {
+        std::cout << "umr-native 3.0.1\n";
+        return 0;
+      }
+    }
 #ifdef UMR_DEVICE_PROBE
     if (argc >= 2 && std::string_view(argv[1]) == "device-self-test") {
       if (argc != 4 || std::string_view(argv[2]) != "--device" ||

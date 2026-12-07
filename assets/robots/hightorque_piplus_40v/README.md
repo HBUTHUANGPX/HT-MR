@@ -17,7 +17,7 @@ Model: `PiPlus_S_12L8A0G2H0W_LSE_ZedMini_40V_260908`.
 The solver settings intentionally narrow some MJCF limits (for example head pitch)
 and are applied by `scripts/local_regions/configure.py`. Use the model together
 with `robot_configs/local_regions/piplus_40v_0908_settings.json` and the calibrated
-local-region profile. Do not substitute the existing `assets/PiPlusPro` model:
+local-region profile. Do not substitute the existing `assets/robots/hightorque_piplus_pro` model:
 it is a different robot variant and its correspondence is not interchangeable.
 
 The source asset package declares BSD in the preserved `source_package.xml`.

@@ -88,7 +88,7 @@ int main(int argc, char **argv) try {
 
  if(argc>1){
   auto repo=std::filesystem::path(argv[1]);
-  xml=repo/"assets/g1/g1_29dof.xml";
+  xml=repo/"assets/robots/unitree_g1/g1_29dof.xml";
   char error[2048]{};
   std::unique_ptr<mjModel,decltype(&mj_deleteModel)> model(mj_loadXML(xml.c_str(),nullptr,error,sizeof(error)),mj_deleteModel);
   if(!model)throw std::runtime_error(error);

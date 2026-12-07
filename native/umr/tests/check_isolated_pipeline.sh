@@ -33,7 +33,7 @@ for device in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/nvidia-uvm-tools;
 mapfile -t drivers < <(ldconfig -p | awk '/libcuda.so.1 |libnvidia-ptxjitcompiler.so.1 |libnvidia-nvvm.so.4 / {if ($0 ~ /x86-64/) print $NF}')
 for lib in "${drivers[@]}"; do args+=(--ro-bind "$lib" "/runtime/lib/$(basename "$lib")"); done
 args+=(--ro-bind "$source_root/configs/umr" "$source_root/configs/umr")
-args+=(--ro-bind "$source_root/assets/smplx_parts_segm.pkl" "$source_root/assets/smplx_parts_segm.pkl")
+args+=(--ro-bind "$source_root/assets/smplx_parts_segm.npz" "$source_root/assets/smplx_parts_segm.npz")
 for file in "$config" "$motion"; do args+=(--ro-bind "$file" "$file"); done
 if [[ -n "${9:-}" ]]; then
   soma_assets=$(realpath "$9")

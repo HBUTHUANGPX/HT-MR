@@ -350,7 +350,11 @@ SmplSourceSetup prepare_smpl_source(Value &args,
         break;
       }
     std::vector<fs::path> seg_candidates{
-        root / "smplx_parts_segm.pkl", root / "assets/smplx_parts_segm.pkl",
+        root / "smplx_parts_segm.npz",
+        root / "assets/smplx_parts_segm.npz",
+        root.parent_path() / "visualizations/smplx_parts_segm.npz",
+        root / "smplx_parts_segm.pkl",
+        root / "assets/smplx_parts_segm.pkl",
         root.parent_path() / "visualizations/smplx_parts_segm.pkl"};
     fs::path segmentation;
     for (auto &p : seg_candidates)

@@ -239,12 +239,35 @@ load_smplx_face_parts(const std::filesystem::path &segmentation,
     for (auto &[k, v] : m->entries)
       map.at(std::stoi(k)) = std::stoi(v.text);
   }
-  auto root = read_pickle(segmentation);
-  auto value = root->find("segm");
-  if (!value || !value->array)
-    throw Error("ValueError",
-                "SMPL-X segmentation pkl must contain array segm");
-  auto &a = *value->array;
+  std::filesystem::path resolved = segmentation;
+  if (!std::filesystem::exists(resolved) && resolved.extension() == ".pkl") {
+    auto npz_sibling = resolved;
+    npz_sibling.replace_extension(".npz");
+    if (std::filesystem::exists(npz_sibling))
+      resolved = npz_sibling;
+  }
+  Array a;
+  if (resolved.extension() == ".npz") {
+    auto cache = load_cache_fields(resolved, {"segm"});
+    bool found = false;
+    for (auto &[name, arr] : cache) {
+      if (name == "segm") {
+        a = contiguous_array(arr);
+        found = true;
+        break;
+      }
+    }
+    if (!found)
+      throw Error("ValueError",
+                  "SMPL-X segmentation npz must contain array segm");
+  } else {
+    auto root = read_pickle(resolved);
+    auto value = root->find("segm");
+    if (!value || !value->array)
+      throw Error("ValueError",
+                  "SMPL-X segmentation pkl must contain array segm");
+    a = *value->array;
+  }
   std::vector<int> out;
   for (size_t i = 0; i < a.nbytes / a.itemsize; ++i) {
     int id;

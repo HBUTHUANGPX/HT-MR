@@ -23,8 +23,8 @@ This directory holds robot kinematics, contact geometry, joint limits, and self-
   "name": "unitree_g1",
   "urdf": "native/emr/kinematics/fixtures/g1_29dof_rev_1_0.urdf",
   "foot_meshes": {
-    "left": "assets/g1/meshes/left_ankle_roll_link.STL",
-    "right": "assets/g1/meshes/right_ankle_roll_link.STL"
+    "left": "assets/robots/unitree_g1/meshes/left_ankle_roll_link.STL",
+    "right": "assets/robots/unitree_g1/meshes/right_ankle_roll_link.STL"
   },
   "root_link": "pelvis",
   "default_base_height": 0.793,

@@ -1,8 +1,8 @@
 {
   "name": "piplus_40v_0908",
   "description": "PiPlus 40V 260908, 22 scalar joints and a quaternion floating base. URDF generated from the original no-hyperextension MJCF; all 41 body frames retained.",
-  "urdf": "piplus_40v_0908/piplus_40v_260908.urdf",
-  "mjcf": "piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml",
+  "urdf": "robots/hightorque_piplus_40v/piplus_40v_260908.urdf",
+  "mjcf": "robots/hightorque_piplus_40v/piplus_40v_260908_no_hyperextension.xml",
   "root_link": "base_link",
   "joint_to_child": {
     "r_shoulder_pitch_joint": "r_shoulder_pitch_link",
@@ -65,7 +65,7 @@
   "default_base_height": 0.385,
   "ankle_height": 0.05,
   "evaluation": {
-    "model": "piplus_40v_0908/piplus_40v_260908_no_hyperextension.xml",
+    "model": "robots/hightorque_piplus_40v/piplus_40v_260908_no_hyperextension.xml",
     "geometry": "visual_supplement",
     "foot_geometry": "visual",
     "keypoints": {

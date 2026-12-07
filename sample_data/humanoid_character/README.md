@@ -3,7 +3,7 @@
 This adapter retargets motion from a skinned MuJoCo humanoid character rather
 than from SMPL-X. The source character is licensed under
 [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0):
-[`assets/mimickit/humanoid.xml`](../../assets/mimickit/humanoid.xml) from
+[`assets/robots/mimickit_humanoid/humanoid.xml`](../../assets/robots/mimickit_humanoid/humanoid.xml) from
 [MimicKit](https://github.com/xbpeng/MimicKit). The included
 `humanoid_spinkick.pkl` comes from MimicKit's separately hosted official motion
 bundle.

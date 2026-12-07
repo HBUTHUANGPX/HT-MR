@@ -1,7 +1,7 @@
 {
   "robot": {
     "name": "unitree_g1",
-    "xml": "assets/g1/g1_29dof.xml",
+    "xml": "assets/robots/unitree_g1/g1_29dof.xml",
     "point_cloud_center": "body:waist_yaw_link",
     "tpose_qpos": {
       "left_shoulder_roll_joint": 1.57079632679,

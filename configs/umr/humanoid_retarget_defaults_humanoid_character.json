@@ -8,7 +8,7 @@
   },
   "source_character": {
     "name": "mimickit_humanoid_character",
-    "xml": "assets/mimickit/humanoid.xml",
+    "xml": "assets/robots/mimickit_humanoid/humanoid.xml",
     "point_cloud_center": "body:pelvis",
     "visual_geom_policy": "auto",
     "to_smpl_frame": false,

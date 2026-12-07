@@ -72,13 +72,10 @@ LocomotionRunner::LocomotionRunner(RunnerOptions options,ConfigValue normalized)
  if(field(config_,"human_model").text!=options_.human_model)throw std::invalid_argument("locomotion config and motion human models differ");
  if(field(config_,"robot").text!=options_.robot)throw std::invalid_argument("locomotion config and robot differ");
  if(options_.spheres){if(!field(robot_config_,"collision_spheres").find(*options_.spheres))throw std::invalid_argument("unknown collision sphere set: "+*options_.spheres);robot_config_.set("default_spheres",V::string(*options_.spheres));}
- const bool implicit_assets=options_.assets_root.empty()&&!std::getenv("EMR_ASSETS_DIR");
- if(options_.assets_root.empty())options_.assets_root=std::getenv("EMR_ASSETS_DIR")?fs::path(std::getenv("EMR_ASSETS_DIR")):options_.repository_root/"assets";
+ const char* assets_env=std::getenv("HTMR_ASSETS_DIR")?std::getenv("HTMR_ASSETS_DIR"):std::getenv("EMR_ASSETS_DIR");
+ if(options_.assets_root.empty())options_.assets_root=assets_env?fs::path(assets_env):options_.repository_root/"assets";
  if(options_.assets_root.is_relative())options_.assets_root=options_.repository_root/options_.assets_root;
  fs::path urdf=options_.assets_root/field(robot_config_,"urdf").text;
- // The bundled G1 URDF is the same source asset used by the differential runner.
- // Explicit asset roots always take precedence and are never silently replaced.
- if(!fs::exists(urdf)&&implicit_assets&&field(robot_config_,"urdf").text=="robots/unitree_g1/g1_29dof_rev_1_0.urdf")urdf=options_.repository_root/"assets/g1/g1_29dof_rev_1_0.urdf";
  if(!fs::is_regular_file(urdf))throw std::runtime_error("robot URDF not found: "+urdf.string());
  for(const auto&[name,child]:field(robot_config_,"joint_to_child").entries)joint_names_.push_back(name);
  robot_=RobotKinematics::from_urdf(urdf.string(),joint_names_);
