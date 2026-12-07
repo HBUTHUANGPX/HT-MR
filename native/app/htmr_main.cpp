@@ -12,7 +12,7 @@
 #include "common/platform.hpp"
 
 #ifndef HTMR_VERSION_STRING
-#define HTMR_VERSION_STRING "3.1.0"
+#define HTMR_VERSION_STRING "3.1.1"
 #endif
 
 namespace {
