@@ -64,7 +64,8 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   add_executable(htmr-test-runtime-library ${CMAKE_CURRENT_LIST_DIR}/../common/tests/test_runtime_library.cpp)
   target_link_libraries(htmr-test-runtime-library PRIVATE htmr-runtime)
   add_test(NAME deployment.runtime_hashes COMMAND htmr-test-runtime-library)
-  add_test(NAME deployment.runtime_resource_manifest COMMAND bash
-   "${CMAKE_CURRENT_LIST_DIR}/test_resource_manifest.sh"
+  add_test(NAME deployment.runtime_resource_manifest COMMAND ${CMAKE_COMMAND} -E env
+   "CMAKE_BIN=${CMAKE_COMMAND}"
+   bash "${CMAKE_CURRENT_LIST_DIR}/test_resource_manifest.sh"
    "${CMAKE_CURRENT_LIST_DIR}/../.." "${CMAKE_BINARY_DIR}/runtime-resource-acceptance")
 endif()

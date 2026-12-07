@@ -24,8 +24,9 @@ add_executable(umr-resource-acceptance "${HTMR_REPOSITORY}/native/umr/tests/runt
 target_link_libraries(umr-resource-acceptance PRIVATE umr-process)
 include("${HTMR_REPOSITORY}/native/packaging/finalize_runtime.cmake")
 CMAKE
-cmake -S "$source" -B "$work/build" "-DHTMR_REPOSITORY=$repo" > "$work/configure.log" 2>&1
-cmake --build "$work/build" --target umr-resource-acceptance -j2 > "$work/build.log" 2>&1
+cmake_bin=${CMAKE_BIN:-cmake}
+"$cmake_bin" -S "$source" -B "$work/build" "-DHTMR_REPOSITORY=$repo" > "$work/configure.log" 2>&1
+"$cmake_bin" --build "$work/build" --target umr-resource-acceptance -j2 > "$work/build.log" 2>&1
 bash "$repo/native/packaging/install_bundle.sh" "$work/build" "$work/bundle" > "$work/install.log" 2>&1
 mv "$work/bundle" "$work/relocated bundle"
 bundle="$work/relocated bundle"
