@@ -1,0 +1,89 @@
+{
+  "release": "HT-MR v3.0.0",
+  "date": "2026-12-07",
+  "base_v2_3_bundle": {
+    "filename": "htmr-v2.3-incremental.bundle",
+    "size_bytes": 17363958,
+    "sha256": "69d0c3c83b223c45adcac9f8854c4c83adf4036b1d3732fc49128710be4d33cb",
+    "v2_3_commit": "21504337fd3f6b829a5d26438dfa2ef2c5742f02",
+    "v2_3_tag_object": "907e26dd9db857df2dfeb27ac558034db1c7a45a"
+  },
+  "spark_branch_head_merged": "cc58006311a716405d2d79a3ad143a78b6009f38",
+  "python_files_in_repo": 0,
+  "unified_executables": [
+    "umr-native",
+    "emr-native",
+    "spark-native"
+  ],
+  "unified_piplus_urdf": {
+    "path": "assets/piplus_40v_0908/piplus_40v_260908.urdf",
+    "shared_by_emr_and_spark": true,
+    "emr_piplus_tests_passed": [
+      "emr.piplus_fk",
+      "emr.piplus_export",
+      "emr.piplus_export_reproducible",
+      "emr.piplus_generated_fk",
+      "emr.piplus_config"
+    ]
+  },
+  "macos_arm64_verification": {
+    "host": "Apple M5 Max (Darwin arm64)",
+    "libpython_linked": false,
+    "spark_and_repo_ctests_passed": "7/7",
+    "dance1_subject2_3945f_stage1_ik": {
+      "unitree_g1_uncal_mpbpe_cm": 5.20,
+      "unitree_g1_spark_mpbpe_cm": 2.73,
+      "unitree_g1_fps": 2703.4,
+      "piplus_uncal_mpbpe_cm": 5.92,
+      "piplus_spark_mpbpe_cm": 2.00,
+      "piplus_fps": 5264.1
+    }
+  },
+  "linux_x86_64_sealed_acceptance": {
+    "host": "Ubuntu 22.04.5 LTS (Linux 6.8.0-138-generic, GCC 11.4.0, NVIDIA RTX 4060)",
+    "cmake_version": "3.31.6",
+    "eigen_version": "3.4.0",
+    "libpython_linked": false,
+    "ctests_passed": {
+      "piplus_suite": "5/5",
+      "spark_and_deployment_and_fast_cli": "14/14"
+    },
+    "sealed_bundle": {
+      "install_bundle_pass": true,
+      "audit_bundle_pass": true,
+      "payload_sha256_entries": 199,
+      "spark_native_sha256": "2ae9e2679586c31adfef99a85ec5d5aee816896e73a73db8b21f2e8ec8250f5b",
+      "emr_native_sha256": "dbd115496e3f84ddebee759980d32d50998dc5d9005fe5a874df75c1e7f51a04"
+    },
+    "relocated_strace_audits": {
+      "spark_g1_kdto_12f": {
+        "all_converged": true,
+        "max_eom_residual_N": 2.1265850591589697e-7,
+        "max_cwc_violation": 0.0,
+        "execve": 1,
+        "python_execve": 0,
+        "successful_openat": 138,
+        "forbidden_successful_openat": 0,
+        "pass": true
+      },
+      "spark_piplus_kdto_12f": {
+        "all_converged": true,
+        "max_eom_residual_N": 2.602175852572941e-7,
+        "max_cwc_violation": 0.0,
+        "execve": 1,
+        "python_execve": 0,
+        "successful_openat": 138,
+        "forbidden_successful_openat": 0,
+        "pass": true
+      },
+      "emr_native_help": {
+        "execve": 1,
+        "python_execve": 0,
+        "successful_openat": 83,
+        "forbidden_successful_openat": 0,
+        "pass": true
+      }
+    },
+    "config_tamper_rejection_verified": true
+  }
+}

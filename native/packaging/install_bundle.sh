@@ -91,7 +91,7 @@ for ((i=0;i<root_count;++i)); do
  if [[ $root_rel == bin/ffmpeg || $root_rel == lib/ffmpeg/* ]]; then dependency_dir=lib/ffmpeg; fi
  closure_key="$dependency_dir/$root"
  [[ -z ${copied[$closure_key]:-} ]] || continue; copied[$closure_key]=1
- LD_LIBRARY_PATH="$(dirname "$root")" ldd "$root" > "$dest/audit/ldd-current.txt" 2>&1 || true
+ LD_LIBRARY_PATH="$(dirname "$root")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ldd "$root" > "$dest/audit/ldd-current.txt" 2>&1 || true
  if grep -q 'not found' "$dest/audit/ldd-current.txt"; then cat "$dest/audit/ldd-current.txt" >&2; exit 1; fi
  while IFS= read -r lib; do
   name=$(basename "$lib")

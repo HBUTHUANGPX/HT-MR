@@ -1,4 +1,4 @@
-# HT-MR v2.3
+# HT-MR v3.0
 
 ## Motion demonstrations
 
@@ -11,10 +11,12 @@ the bundled FFmpeg encodes these six-second, 20 fps GIFs.
 | Unitree G1 | ![UMR G1 dance](docs/media/g1_umr.gif) | ![EMR G1 dance](docs/media/g1_emr.gif) |
 | HighTorque PiPlus, 22 DOF | ![UMR PiPlus motion](docs/media/piplus_umr.gif) | ![EMR PiPlus motion](docs/media/piplus_emr.gif) |
 
-HT-MR is a C++20/Rust motion-retargeting implementation with two unified
-executables: `umr-native` and `emr-native`. The source tree contains **zero
-Python files**. EMR's **32/32 command scripts** have native in-process routes
-across `retarget`, `eval`, `tools`, `visualize`, `setup`, and `data`.
+HT-MR is a C++20/Rust motion-retargeting implementation with three unified
+executables: `umr-native`, `emr-native`, and `spark-native`. The source tree
+contains **zero Python files**. EMR's **32/32 command scripts** have native
+in-process routes across `retarget`, `eval`, `tools`, `visualize`, `setup`, and
+`data`, while `spark-native` adds native floating-base kinodynamic trajectory
+optimization (`KTO -> ID QP -> KDTO`) and physics-consistent motion editing.
 
 The original **52 configuration/support files and `registry-sha256.txt`**
 retain their frozen bytes. PiPlus robot, locomotion and generated collision
@@ -27,6 +29,43 @@ Acceptance covers the recorded synthetic/short fixtures, not arbitrary full
 production datasets. Native test drivers use independently generated, SHA-checked
 frozen references; new original-reference scenarios require offline preparation
 outside this repository. Historical evidence describes its recorded revision.
+
+## v3.0 native SPARK kinodynamic retargeting
+
+HT-MR v3.0 integrates a pure C++20 reproduction of **SPARK: Skeleton-Parameter
+Aligned Retargeting on Humanoid Robots with Kinodynamic Trajectory Optimization**
+(`arXiv:2603.11480`) under `native/spark/` (`spark-native`) and `configs/spark/`,
+supporting both **Unitree G1 (29 DOF)** and **HighTorque PiPlus (`piplus_40v_0908`,
+22 DOF)** on the unified official URDF assets:
+
+- **Stage 1 (`calibrate`, `retarget --stage ik`)**: explicit Human URDF
+  construction in aligned frame $\mathcal{A}$, five-group geometric calibration
+  (end-effector alignment, scalar arm scaling, 3D leg vector replacement,
+  main-body $xz$-shear affine transformation, and root scaling $s_{\text{root}}$),
+  automatic wrist orientation drop when wrist rotational DOFs $< 3$, and
+  constrained Gauss-Newton SQP IK via `ElastiQP` (`dance1_subject2` 3,945 frames:
+  `G1` $E_{\text{mpbpe}}$ `5.20 -> 2.73 cm` at `2,703 FPS`, `PiPlus` `5.92 -> 2.00 cm`
+  at `5,264 FPS` on Apple M5 Max).
+- **Stage 2 (`retarget --stage kto|id|kdto`, `batch`)**: progressive whole-body
+  kinodynamic optimization combining $SO(3)$ tangent-space Kinematic TO (`IPOPT`
+  + Pinocchio analytical `LOCAL` frame velocity derivatives), per-frame convex
+  Inverse Dynamics QP (`ElastiQP` + 17-row linear 6D Contact Wrench Cone), and
+  dimensionless reduced-coordinate full Kinodynamic TO (`IPOPT` + analytical
+  `computeRNEADerivatives`, full floating-base RNEA EoM residual `< 1.5e-5 N`),
+  exporting `qpos`, `qvel`, `qacc`, dynamically consistent feedforward `torques`,
+  `contact_wrenches`, and `contact_labels` to `.npz`.
+- **Motion editing (`edit --mode jump_higher|connect_standing`)**: ballistic
+  $\sqrt{\alpha_{\text{CoM}}}$ aerial flight resampling at fixed $\Delta t$ and
+  footprint-matched minimum-jerk standing transitions optimized through KDTO.
+
+Linux ELF sealing (`-Wl,--wrap=main`, `.htmr_sha` manifest, `install_bundle.sh`
+including same-inode OpenBLAS `SONAME` closure, `audit_bundle.sh`, and relocated
+`env -i` `strace` + `audit_trace.sh` with zero Python/forbidden opens) and
+cryptographic `configs/spark` tamper rejection are verified. See the
+[SPARK manual](docs/spark/README.md),
+[paper fidelity notes](docs/spark/paper-fidelity-and-engineering-notes.md),
+[robot config schema](configs/spark/README.md), and
+[v3.0 release verification](docs/evidence/htmr-v3.0-release-verification.json).
 
 ## v2.3 execution modes
 
@@ -192,6 +231,10 @@ emr-native eval compare-dexterous --run native=/path/to/hand-run:contact_frax --
 emr-native visualize hoi-compare --clips grab:s1/clip --run native=/path/to/run --out /path/to/videos
 emr-native setup fetch-assets --link-from /path/to/local-assets --no-download --check
 emr-native data noisy-inputs --src clean --dst noisy
+spark-native retarget --robot g1 --motion clip.npz --stage kdto --out g1_kdto.npz
+spark-native retarget --robot piplus --motion clip.bvh --stage kdto --out piplus_kdto.npz
+spark-native batch --robot piplus --in-dir clips/ --out-dir kdto_npz/ --stage kdto
+spark-native edit --robot g1 --motion jump.bvh --mode jump_higher --scale 1.6 --out g1_jump_1p6x.npz
 ```
 
 Use each command's `--help` for complete options. Eval locomotion expects
@@ -205,6 +248,7 @@ is explicitly rejected. This is not a claim that all modules execute on GPU.
 
 - `native/src`, `native/include`: UMR workflow and interfaces.
 - `native/emr`: native EMR command families and C++ tests.
+- `native/spark`: native SPARK Stage 1 alignment/IK and Stage 2 kinodynamic trajectory optimization (`KTO -> ID -> KDTO`).
 - `native/rust`, `native/clarabel_runtime`: native solver backends.
 - `native/vendor`, `native/third_party`, `native/reference`: pinned native dependencies.
 - `native/packaging`: assembly, sealing, licenses and deployment audits.

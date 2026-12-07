@@ -24,7 +24,7 @@ using namespace htmr::spark;
 namespace {
 
 constexpr const char* kSparkVersion =
-    "spark-native 3.0.0-rc1 (HT-MR native SPARK Stage 1 & Stage 2)";
+    "spark-native 3.0.0 (HT-MR v3.0 native SPARK Stage 1 & Stage 2)";
 
 std::string get_arg(const std::vector<std::string>& args,
                     const std::string& flag,

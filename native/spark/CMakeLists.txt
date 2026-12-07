@@ -97,8 +97,21 @@ target_link_libraries(htmr-test-spark-kdto-edit PRIVATE htmr-spark-core)
 add_test(NAME spark.stage2_kdto_and_editing
   COMMAND htmr-test-spark-kdto-edit ${PROJECT_SOURCE_DIR})
 
+get_filename_component(SPARK_PINOCCHIO_LIBDIR "${SPARK_PINOCCHIO_DEFAULT_LIB}" DIRECTORY)
+get_filename_component(SPARK_IPOPT_LIBDIR "${SPARK_IPOPT_LIBRARY}" DIRECTORY)
+
 add_executable(spark-native spark_main.cpp)
 target_link_libraries(spark-native PRIVATE htmr-spark-core)
+set_target_properties(
+  spark-native
+  htmr-test-spark-stage1
+  htmr-test-spark-kto-id
+  htmr-test-spark-kdto-edit
+  PROPERTIES
+    BUILD_WITH_INSTALL_RPATH FALSE
+    BUILD_RPATH "${SPARK_PINOCCHIO_LIBDIR};${SPARK_IPOPT_LIBDIR}"
+)
+install(TARGETS spark-native RUNTIME DESTINATION bin)
 add_test(NAME spark.cli_help
   COMMAND spark-native --help)
 add_test(NAME spark.cli_version
