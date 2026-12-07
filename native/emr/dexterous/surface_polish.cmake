@@ -12,7 +12,7 @@ target_link_libraries(htmr-emr-dexterous-surface PUBLIC htmr-emr-dexterous-hand-
 if(TARGET umr-numerics)
  target_link_libraries(htmr-emr-dexterous-surface PRIVATE umr-numerics)
 else()
- target_sources(htmr-emr-dexterous-surface PRIVATE ../../src/random.cpp)
+ target_sources(htmr-emr-dexterous-surface PRIVATE ../../umr/src/random.cpp)
 endif()
 set(HTMR_HAND_SURFACE_REFERENCE "" CACHE PATH "Unmodified original raw-grid, preparation and surface-polish references")
 if(HTMR_HAND_SURFACE_REFERENCE)

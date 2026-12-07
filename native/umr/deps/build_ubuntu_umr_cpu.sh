@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tested Ubuntu dependency paths; CPU comparison profile, not CUDA reproduction.
 set -euo pipefail
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 deps=${UMR_DEPS_ROOT:-$(dirname "$root")/htmr-deps}
 build=${UMR_BUILD_DIR:-$deps/build-umr-cpu}
 evidence=${UMR_EVIDENCE_DIR:-$deps/evidence-umr/full}
@@ -50,4 +50,4 @@ run_logged cpu-configure cmake -S "$root" -B "$build" \
   -DUMR_SPATIALINDEX_LIBRARY="$wheelroot/rtree.libs/libspatialindex-e5350069.so"
 run_logged cpu-build cmake --build "$build" --parallel "$CARGO_BUILD_JOBS"
 run_logged cpu-ctest ctest --test-dir "$build" --output-on-failure
-cp "$build/native/capabilities.txt" "$evidence/cpu-capabilities.txt"
+cp "$build/native/umr/capabilities.txt" "$evidence/cpu-capabilities.txt"

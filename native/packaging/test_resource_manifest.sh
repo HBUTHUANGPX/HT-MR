@@ -7,9 +7,9 @@ mkdir -p "$2"
 work=$(mktemp -d "$(realpath "$2")/resource-acceptance.XXXXXX")
 echo "Evidence: $work"
 source="$work/source"
-mkdir -p "$source/native/assets" "$source/native/third_party" "$source/native/src/source_sort_numpy126"
+mkdir -p "$source/native/umr/assets" "$source/native/third_party" "$source/native/umr/src/source_sort_numpy126"
 cp -a "$repo/configs" "$source/configs"
-cp -a "$repo/native/assets/viser-1.1.1" "$source/native/assets/"
+cp -a "$repo/native/umr/assets/viser-1.1.1" "$source/native/umr/assets/"
 cp "$repo/LICENSE" "$source/LICENSE"
 cat > "$source/CMakeLists.txt" <<'CMAKE'
 cmake_minimum_required(VERSION 3.22)
@@ -17,10 +17,10 @@ project(runtime_resource_acceptance LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 enable_testing()
 include("${HTMR_REPOSITORY}/native/packaging/runtime.cmake")
-add_library(umr-process "${HTMR_REPOSITORY}/native/src/process.cpp" "${HTMR_REPOSITORY}/native/src/value.cpp")
-target_include_directories(umr-process PUBLIC "${HTMR_REPOSITORY}/native/include" "${HTMR_REPOSITORY}/native")
+add_library(umr-process "${HTMR_REPOSITORY}/native/umr/src/process.cpp" "${HTMR_REPOSITORY}/native/umr/src/value.cpp")
+target_include_directories(umr-process PUBLIC "${HTMR_REPOSITORY}/native/umr/include" "${HTMR_REPOSITORY}/native")
 target_link_libraries(umr-process PUBLIC pthread htmr-runtime)
-add_executable(umr-resource-acceptance "${HTMR_REPOSITORY}/native/tests/runtime_resources.cpp")
+add_executable(umr-resource-acceptance "${HTMR_REPOSITORY}/native/umr/tests/runtime_resources.cpp")
 target_link_libraries(umr-resource-acceptance PRIVATE umr-process)
 include("${HTMR_REPOSITORY}/native/packaging/finalize_runtime.cmake")
 CMAKE

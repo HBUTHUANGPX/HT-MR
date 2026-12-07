@@ -73,6 +73,7 @@ add_library(htmr-spark-core
   core/id_qp.cpp
   core/kto.cpp
   core/kdto.cpp
+  core/trajectory_metrics.cpp
   core/edit.cpp
 )
 target_include_directories(htmr-spark-core PUBLIC

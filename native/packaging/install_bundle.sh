@@ -68,14 +68,14 @@ for cfg_family in umr emr spark; do
 done
 # Native resources are data, not Python vendor packages.
 for resource in viser-1.1.1 soma_warp; do
- root="$source_root/native/assets/$resource"; [[ $resource == soma_warp ]] && root="$source_root/native/reference/$resource"
+ root="$source_root/native/umr/assets/$resource"; [[ $resource == soma_warp ]] && root="$source_root/native/umr/reference/$resource"
  if [[ -d $root ]]; then mkdir -p "$dest/share/umr/$resource"; cp -a "$root/." "$dest/share/umr/$resource/"; fi
 done
 while IFS= read -r -d '' resource; do
- rel="share/umr/viser-1.1.1/${resource#"$source_root/native/assets/viser-1.1.1/"}"
+ rel="share/umr/viser-1.1.1/${resource#"$source_root/native/umr/assets/viser-1.1.1/"}"
  copy_file "$resource" "$rel"
- printf 'resource/viser/%s\tBUILD\t%s\n' "${resource#"$source_root/native/assets/viser-1.1.1/"}" "$dest/$rel" >> "$dest/audit/final-inputs.tsv"
-done < <(find "$source_root/native/assets/viser-1.1.1" -type f -print0)
+ printf 'resource/viser/%s\tBUILD\t%s\n' "${resource#"$source_root/native/umr/assets/viser-1.1.1/"}" "$dest/$rel" >> "$dest/audit/final-inputs.tsv"
+done < <(find "$source_root/native/umr/assets/viser-1.1.1" -type f -print0)
 ffmpeg=${HTMR_FFMPEG:-$(command -v ffmpeg || true)}
 [[ -n $ffmpeg ]] || { echo "Set HTMR_FFMPEG to a native FFmpeg executable" >&2; exit 1; }
 copy_file "$ffmpeg" bin/ffmpeg

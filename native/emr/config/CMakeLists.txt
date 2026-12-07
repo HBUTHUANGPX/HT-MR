@@ -1,5 +1,5 @@
 add_library(htmr-emr-config config.cpp hand_config.cpp registry.cpp)
-target_include_directories(htmr-emr-config PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/native ${PROJECT_SOURCE_DIR}/native/emr ${PROJECT_SOURCE_DIR}/native/include)
+target_include_directories(htmr-emr-config PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/native ${PROJECT_SOURCE_DIR}/native/emr ${PROJECT_SOURCE_DIR}/native/umr/include)
 target_link_libraries(htmr-emr-config PUBLIC umr-config htmr-common-platform)
 add_executable(htmr-emr-config-replay replay.cpp)
 target_link_libraries(htmr-emr-config-replay PRIVATE htmr-emr-config)

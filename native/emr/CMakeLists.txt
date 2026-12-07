@@ -35,7 +35,7 @@ if(HTMR_EMR_PRIMITIVES_MKL_LIBRARY)
   set_tests_properties(emr.primitives_mkl_aten_namespace_16_threads PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=16;MKL_NUM_THREADS=16" PROCESSORS 16)
   # Deliberately omit the startup object here: race the same production API on
   # the first invocation, before any serial test warmup or tensor operations.
-  add_executable(htmr-test-aten-concurrent-init ../tests/aten_initialization.cpp)
+  add_executable(htmr-test-aten-concurrent-init ../umr/tests/aten_initialization.cpp)
   target_include_directories(htmr-test-aten-concurrent-init PRIVATE "${HTMR_EMR_PRIMITIVES_TEST_ATEN_ROOT}/include" "${HTMR_EMR_PRIMITIVES_TEST_ATEN_ROOT}/include/torch/csrc/api/include")
   target_link_libraries(htmr-test-aten-concurrent-init PRIVATE umr-aten-runtime "${primitives_torch}" "${HTMR_EMR_PRIMITIVES_TEST_ATEN_ROOT}/lib/libc10.so")
   add_test(NAME emr.aten_concurrent_initialization_16_threads COMMAND htmr-test-aten-concurrent-init)

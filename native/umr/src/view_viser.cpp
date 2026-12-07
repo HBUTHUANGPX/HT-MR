@@ -1092,7 +1092,7 @@ void run_viser_viewer(const std::filesystem::path &xml, const Array &input,
     std::lock_guard lock(event_mutex);
     incoming.push_back({0, id, std::move(message), {}});
   };
-  auto asset = root / "native/assets/viser-1.1.1";
+  auto asset = root / "native/umr/assets/viser-1.1.1";
   if (auto configured = std::getenv("UMR_VISER_CLIENT_ROOT"))
     asset = configured;
   else if (!std::filesystem::is_regular_file(asset / "index.html"))

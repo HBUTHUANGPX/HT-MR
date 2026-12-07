@@ -50,7 +50,7 @@ args+=(--ro-bind "$root/configs/umr" "$root/configs/umr" --ro-bind "$root/assets
 args+=(--bind "$output/fixture" "$fixture" --bind "$output/robot_assets" "$robot_assets" --bind "$output" /audit --chdir "$root" --clearenv --setenv PXR_PLUGINPATH_NAME /runtime/lib/usd --setenv PATH /bin --setenv LD_LIBRARY_PATH /runtime/lib --setenv HOME /audit --setenv OPENBLAS_NUM_THREADS 16 --setenv OMP_NUM_THREADS 16 --setenv MKL_NUM_THREADS 16 --setenv UMR_COACD_LIBRARY /runtime/lib/lib_coacd.so)
 if [[ "$mode" == adapt-pipeline ]]; then
  rm -rf "$output/fixture/output"
- args+=(--ro-bind "$root/native/assets/adapt_correspondence_viewer" "$root/native/assets/adapt_correspondence_viewer")
+ args+=(--ro-bind "$root/native/umr/assets/adapt_correspondence_viewer" "$root/native/umr/assets/adapt_correspondence_viewer")
  command=(adapt-pipeline --root "$root" --config "$fixture/config.json" --stage all --skip-view)
 elif [[ "$mode" == nr-wrapper ]]; then
  raw_nr=$(realpath "${11}")

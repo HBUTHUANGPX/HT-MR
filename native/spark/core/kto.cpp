@@ -682,68 +682,6 @@ double check_kto_jacobian_fd(const RobotSpec& robot, const std::vector<Eigen::Ve
   return (J_ana - J_fd).lpNorm<Eigen::Infinity>();
 }
 
-KtoMetrics evaluate_kto_metrics(const RobotSpec& robot, const std::vector<Eigen::VectorXd>& q_pin,
-                                const std::vector<Eigen::VectorXd>& v,
-                                const FootContactSchedule& contacts, double fps,
-                                double solve_seconds) {
-  KtoMetrics m;
-  m.solve_seconds = solve_seconds;
-  const std::size_t T = q_pin.size();
-  if (T == 0) return m;
-
-  const double dt = 1.0 / std::max(fps, kMinFpsFloor);
-  const int nv = robot.model.nv;
-  const int nj = nv - kFloatingBaseTangentDim;
-  pinocchio::Data data(robot.model);
-  m.min_foot_z_m = std::numeric_limits<double>::infinity();
-  m.min_collision_margin_m = std::numeric_limits<double>::infinity();
-
-  for (std::size_t k = 0; k < T; ++k) {
-    const auto& qk = q_pin[k];
-    const auto& vk = v[k];
-    if (k + 1 < T) {
-      const Eigen::VectorXd qpred = pinocchio::integrate(robot.model, qk, v[k + 1] * dt);
-      const Eigen::VectorXd def = pinocchio::difference(robot.model, qpred, q_pin[k + 1]);
-      m.max_kin_defect = std::max(m.max_kin_defect, def.lpNorm<Eigen::Infinity>());
-    }
-
-    for (int j = 0; j < nj; ++j) {
-      const double qj = qk[kFloatingBaseConfigDim + j];
-      m.max_pos_limit_violation =
-          std::max({m.max_pos_limit_violation, robot.q_lower[j] - qj, qj - robot.q_upper[j]});
-      m.max_vel_limit_violation = std::max(
-          m.max_vel_limit_violation, std::abs(vk[kFloatingBaseTangentDim + j]) - robot.v_limit[j]);
-    }
-
-    pinocchio::forwardKinematics(robot.model, data, qk, vk);
-    pinocchio::updateFramePlacements(robot.model, data);
-
-    auto check_foot = [&](ContactPhase phase, pinocchio::FrameIndex sf) {
-      const auto& oMf = data.oMf[sf];
-      m.min_foot_z_m = std::min(m.min_foot_z_m, oMf.translation().z());
-      if (phase == ContactPhase::FirstContact) {
-        const double cos_t = std::clamp(oMf.rotation()(2, 2), -1.0, 1.0);
-        m.max_first_contact_tilt_deg =
-            std::max(m.max_first_contact_tilt_deg, std::acos(cos_t) * (180.0 / M_PI));
-      } else if (phase == ContactPhase::Stance) {
-        const auto nu = pinocchio::getFrameVelocity(robot.model, data, sf, pinocchio::LOCAL);
-        m.max_stance_vel_mps = std::max(m.max_stance_vel_mps, nu.linear().head<2>().norm());
-        m.max_stance_omega_rps = std::max(m.max_stance_omega_rps, nu.angular().norm());
-      }
-    };
-    check_foot(contacts.left[k], robot.left_sole_frame);
-    check_foot(contacts.right[k], robot.right_sole_frame);
-
-    for (const auto& cp : robot.collision_pairs) {
-      const double dist =
-          (data.oMf[cp.frame_a].translation() - data.oMf[cp.frame_b].translation()).norm();
-      m.min_collision_margin_m = std::min(m.min_collision_margin_m, dist - cp.min_distance);
-    }
-  }
-  if (!std::isfinite(m.min_collision_margin_m)) m.min_collision_margin_m = 0.0;
-  return m;
-}
-
 KtoTrajectory solve_stage2a_kto(const RobotSpec& robot, const std::vector<Eigen::VectorXd>& q_ik,
                                 const FootContactSchedule& contacts, double fps,
                                 const KtoOptions& opts, StageObserver* observer) {

@@ -5,7 +5,7 @@ set -euo pipefail
 repo=$(realpath "$1")
 work=$(realpath -m "$2")
 mkdir -p "$work"
-native="$repo/native"
+native="$repo/native/umr"
 if [[ $# -ge 3 ]]; then
   binary=$(realpath "$3")
 else

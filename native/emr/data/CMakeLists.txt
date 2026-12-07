@@ -4,7 +4,7 @@ add_library(htmr-emr-data STATIC cli.cpp manifest.cpp splits.cpp noisy.cpp
   humoto_conversion.cpp humoto_to_smplx.cpp humoto_object_parts.cpp roots.cpp lafan.cpp style.cpp bones.cpp smplx_fit.cpp soma_conversion.cpp soma_bvh.cpp bones_soma.cpp style_soma.cpp lafan_soma.cpp)
 target_compile_features(htmr-emr-data PUBLIC cxx_std_20)
 target_compile_options(htmr-emr-data PRIVATE -ffp-contract=off -fno-fast-math)
-target_include_directories(htmr-emr-data PRIVATE ${PROJECT_SOURCE_DIR}/native ${PROJECT_SOURCE_DIR}/native/emr ${PROJECT_SOURCE_DIR}/native/src)
+target_include_directories(htmr-emr-data PRIVATE ${PROJECT_SOURCE_DIR}/native ${PROJECT_SOURCE_DIR}/native/emr ${PROJECT_SOURCE_DIR}/native/umr/src)
 target_compile_definitions(htmr-emr-data PRIVATE HTMR_HUMOTO_SVML=1)
 target_compile_definitions(htmr-emr-data PUBLIC HTMR_EMR_SOURCE_ROOT="${PROJECT_SOURCE_DIR}")
 target_link_libraries(htmr-emr-data PUBLIC htmr-common-io htmr-emr-config htmr-emr-human htmr-emr-smplx htmr-emr-motion

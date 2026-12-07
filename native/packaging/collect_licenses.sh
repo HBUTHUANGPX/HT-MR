@@ -68,7 +68,7 @@ done < "$dest/audit/source-identity.tsv"
 # Header-only/static third-party notices are not visible in DT_NEEDED.
 while IFS= read -r -d '' f; do
  rel=${f#"$source_root/"}; mkdir -p "$dest/share/licenses/source/$(dirname "$rel")"; cp "$f" "$dest/share/licenses/source/$rel"
-done < <(find "$source_root/native/third_party" "$source_root/native/src/source_sort_numpy126" -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' \) -print0)
+done < <(find "$source_root/native/third_party" "$source_root/native/umr/src/source_sort_numpy126" -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' \) -print0)
 
 for component in libeigen3-dev libboost1.83-dev; do
  if [[ -f /usr/share/doc/$component/copyright ]]; then

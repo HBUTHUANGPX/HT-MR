@@ -1,4 +1,4 @@
-add_library(htmr-emr-vis STATIC render.cpp robot.cpp video.cpp input.cpp cli.cpp dexterous_cli.cpp hoi_compare_cli.cpp)
+add_library(htmr-emr-vis STATIC glyph_atlas_data.cpp render.cpp robot.cpp video.cpp input.cpp cli.cpp dexterous_cli.cpp hoi_compare_cli.cpp)
 target_link_libraries(htmr-emr-vis PUBLIC htmr-emr-evaluation PRIVATE ${HTMR_HOI_QHULL_LIBRARY} umr-video htmr-emr-hoi-clips)
 target_include_directories(htmr-emr-vis PRIVATE ${HTMR_HOI_HEAD_MUJOCO_ROOT}/include ${HTMR_HOI_QHULL_INCLUDE_DIR})
 target_compile_definitions(htmr-emr-vis PRIVATE HTMR_EMR_SOURCE_ROOT="${PROJECT_SOURCE_DIR}")

@@ -2,7 +2,7 @@
 # Scoped Linux UMR dependency build. No ATen, Python runtime, or full-pipeline claim.
 # Prerequisite: Rust 1.100.1 installed at $UMR_DEPS_ROOT/rust.
 set -euo pipefail
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 deps=${UMR_DEPS_ROOT:-$(dirname "$root")/htmr-deps}
 build=${UMR_BUILD_DIR:-$deps/build-umr}
 evidence=${UMR_EVIDENCE_DIR:-$deps/evidence-umr}
@@ -25,19 +25,22 @@ mkdir -p "$evidence"
 # This is explicitly a numerical-subgraph build, never a root workflow build.
 if [[ ${UMR_NUMERICS_SCOPE_ONLY:-0} == 1 ]]; then
   source=$deps/numerics-source
-  mkdir -p "$source/native"
+  mkdir -p "$source/native/umr"
   ln -sfn "$root/Cargo.toml" "$source/Cargo.toml"
   ln -sfn "$root/Cargo.lock" "$source/Cargo.lock"
-  for directory in src include kernels third_party probes tests solvers; do
+  for directory in common third_party solvers packaging; do
     ln -sfn "$root/native/$directory" "$source/native/$directory"
   done
-  sed '/^option(UMR_ENABLE_BODY_MODEL /,$d' "$root/native/CMakeLists.txt" \
-    > "$source/native/CMakeLists.txt"
+  for directory in src include kernels probes tests cmake aten_runtime.cmake; do
+    ln -sfn "$root/native/umr/$directory" "$source/native/umr/$directory"
+  done
+  sed '/^option(UMR_ENABLE_BODY_MODEL /,$d' "$root/native/umr/cmake/core_and_numerics.cmake" \
+    > "$source/native/umr/CMakeLists.txt"
   cat > "$source/CMakeLists.txt" <<'CMAKE'
 cmake_minimum_required(VERSION 3.22)
 project(umr_numerical_subgraph LANGUAGES CXX)
 enable_testing()
-add_subdirectory(native)
+add_subdirectory(native/umr)
 get_property(targets DIRECTORY native PROPERTY BUILDSYSTEM_TARGETS)
 foreach(target IN LISTS targets)
   if(target MATCHES "test")
@@ -47,7 +50,7 @@ endforeach()
 file(WRITE "${CMAKE_BINARY_DIR}/native/capabilities.txt"
   "scope=numerical-subgraph-only\nconfig=enabled\nstorage=enabled\nsolver=enabled\nnumerics=enabled\nsparse=enabled\nkinematics=enabled\nframe=enabled\nbody-model=disabled\nretarget=disabled\npipeline=disabled\n")
 CMAKE
-  sha256sum "$root/native/CMakeLists.txt" "$source/native/CMakeLists.txt" \
+  sha256sum "$root/native/umr/cmake/core_and_numerics.cmake" "$source/native/CMakeLists.txt" \
     "$source/CMakeLists.txt" > "$evidence/scoped-cmake.sha256"
 fi
 run_logged() {
@@ -84,4 +87,4 @@ run_logged cmake-configure cmake -S "$source" -B "$build" \
   -DUMR_SCIPY_BLAS_LIBRARY="$scipy/libscipy_openblas-6cdc3b4a.so"
 run_logged cmake-build cmake --build "$build" --parallel "$CARGO_BUILD_JOBS"
 run_logged ctest ctest --test-dir "$build" --output-on-failure
-cp "$build/native/capabilities.txt" "$evidence/capabilities.txt"
+cp "$build/native/umr/capabilities.txt" "$evidence/capabilities.txt"

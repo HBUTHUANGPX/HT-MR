@@ -4,27 +4,22 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_compile_options(-ffp-contract=off -fno-fast-math)
 enable_testing()
+
+option(HTMR_ENABLE_UMR "Build native UMR mesh/correspondence retargeting and Viser components" ON)
+option(HTMR_ENABLE_EMR "Build native EMR locomotion, dexterous, and HOI components" ON)
+option(HTMR_ENABLE_SPARK "Build native SPARK kinodynamic retargeting components" ON)
+
 find_package(Eigen3 QUIET NO_MODULE)
 add_subdirectory(native)
-option(HTMR_ENABLE_EMR "Build native EMR components" ON)
-option(HTMR_ENABLE_SPARK "Build native SPARK kinodynamic retargeting components" ON)
-if(HTMR_ENABLE_EMR)
-  find_package(Eigen3 REQUIRED NO_MODULE)
-  add_subdirectory(native/third_party/elastiqp)
-  add_subdirectory(native/emr)
-endif()
-if(HTMR_ENABLE_SPARK)
-  if(NOT HTMR_ENABLE_EMR)
-    message(FATAL_ERROR "HTMR_ENABLE_SPARK requires HTMR_ENABLE_EMR=ON (shares elastiqp and htmr-emr-{kinematics,motion,result}).")
-  endif()
-  add_subdirectory(native/spark)
-endif()
-add_test(NAME repository.no_python COMMAND ${CMAKE_COMMAND} -DROOT=${CMAKE_SOURCE_DIR} -P ${CMAKE_SOURCE_DIR}/cmake/no_python.cmake)
+
+add_test(NAME repository.no_python
+  COMMAND ${CMAKE_COMMAND} -DROOT=${CMAKE_SOURCE_DIR} -P ${CMAKE_SOURCE_DIR}/cmake/no_python.cmake)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   add_test(NAME deployment.trace_audit COMMAND bash
     ${CMAKE_SOURCE_DIR}/native/packaging/test_trace_audit.sh
     ${CMAKE_SOURCE_DIR}/native/packaging/audit_trace.sh)
 endif()
+
 # Native tests must execute their assertions in Release builds too.
 function(htmr_enable_test_assertions directory)
   get_property(targets DIRECTORY ${directory} PROPERTY BUILDSYSTEM_TARGETS)

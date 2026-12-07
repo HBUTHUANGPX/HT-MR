@@ -144,7 +144,7 @@ fs::path export_adapt_viewer(const Value &config, const fs::path &root,
     }
   fs::create_directories(output);
   for (auto name : {"index.html", "app.js"})
-    fs::copy_file(root / "native/assets/adapt_correspondence_viewer" / name,
+    fs::copy_file(root / "native/umr/assets/adapt_correspondence_viewer" / name,
                   output / name, fs::copy_options::overwrite_existing);
   Value specs = Value::array();
   const char *names[] = {"source_input", "source_learned", "g1_input",
